@@ -93,10 +93,10 @@ const planRow=planCard;
 const thead=()=>'';
 function noPlanCard(after){const items=after?[['3 cavalos novos','QRT7A10, QRT7A11 e QRT7A12','truck','']]:[['14 bitrens florestais','42 veículos','link-simple','go:newpick'],['3 cavalos novos','QRT7A10, QRT7A11 e QRT7A12','truck','']];
   return `<div class="pp-nocard">${items.map(([a,b,i,g])=>`<div class="pp-noi"><span class="pp-cic w">${ic(i,'s20')}</span><span class="pp-cn"><b>${a}</b><small>${b}</small></span><span ${g?`data-a="${g}"`:''}>${btn('Criar plano',{variant:'secondary',size:'sm',icon:'plus'})}</span></div>`).join('')}</div>`;}
-const section=(title,n,cards)=>`<section class="pp-sec"><h3 class="pp-sh">${title}<span>${n}</span></h3><div class="pp-cards">${cards}</div></section>`;
+const section=(title,n,cards)=>`<section class="pp-sec"><h3 class="pp-sect">${title}<span>${n}</span></h3><div class="pp-cards">${cards}</div></section>`;
 function planGroups(o={}){
   const groups=PLANS.map(g=>({...g,rows:g.rows.filter(r=>(o.after||r.id!=='bit')&&r.id!==o.hide)})).filter(g=>g.rows.length);
-  return groups.map(g=>section(g.g,g.rows.length,g.rows.map(r=>planCard(r,o)).join(''))).join('')+`<section class="pp-sec"><h3 class="pp-sh">Sem plano<span>${o.after?3:45}</span></h3>${noPlanCard(o.after)}</section>`;}
+  return groups.map(g=>section(g.g,g.rows.length,g.rows.map(r=>planCard(r,o)).join(''))).join('')+`<section class="pp-sec"><h3 class="pp-sect">Sem plano<span>${o.after?3:45}</span></h3>${noPlanCard(o.after)}</section>`;}
 function listPage(o={}){
   return `<div class="bd pp pp-list ${o.cls||''}">${listHead(o)}<div class="pp-scroll">${planGroups(o)}</div>${o.toast||''}${o.over||''}</div>`;}
 const toast=(icon,text,action,undo)=>`<div class="pp-toast" role="status">${ic(icon,'s16')}<span>${text}</span>${action?`<span class="pp-ta">${action}</span>`:''}${undo?`<span class="pp-cd">${undo}</span>`:''}</div>`;
