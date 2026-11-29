@@ -1016,3 +1016,6 @@
 .pp-sug2{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:99px;background:hsl(var(--primary)/.1);color:hsl(var(--primary-ink));font:500 13px Inter;cursor:pointer}
 .pp-ein .fx-btn{align-self:flex-start}
 .dark .pp-eic,.dark .pp-sug2{color:hsl(var(--info-ink))}
+.pp-ein.err{background:hsl(var(--danger-soft)/.35);box-shadow:inset 0 0 0 1.5px hsl(var(--danger)/.45)}
+.pp-ein .pp-ferr{margin:0}
+.pp-sug2.focus{box-shadow:0 0 0 2px hsl(var(--card)),0 0 0 4px hsl(var(--ring)/.6)}

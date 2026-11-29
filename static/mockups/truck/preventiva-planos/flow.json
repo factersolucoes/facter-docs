@@ -412,10 +412,18 @@
     {
       "id": "notrig",
       "lane": "fallback",
-      "label": "Preventiva sem quando",
+      "label": "Preventiva nova · quando fazer",
       "frame": "notebook-1",
       "state": "notrig",
-      "hint": "Erro no campo; Pronto fica desligado"
+      "hint": "Começa perguntando, sem erro"
+    },
+    {
+      "id": "notrigerr",
+      "lane": "fallback",
+      "label": "Salvar sem quando",
+      "frame": "notebook-1",
+      "state": "notrigerr",
+      "hint": "O aviso só depois de tentar salvar"
     },
     {
       "id": "odd",
@@ -1106,6 +1114,11 @@
       "from": "archiveo",
       "to": "archive2",
       "label": "Bitrem florestal"
+    },
+    {
+      "from": "notrig",
+      "to": "notrigerr",
+      "label": "Pronto sem quando"
     }
   ],
   "notes": [
