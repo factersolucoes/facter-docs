@@ -3,6 +3,10 @@
   "mockup": "index.html",
   "lanes": [
     {
+      "id": "guide",
+      "title": "Guia da tela"
+    },
+    {
       "id": "planos",
       "title": "Planos"
     },
@@ -64,6 +68,78 @@
     }
   ],
   "frames": [
+    {
+      "id": "sg-first",
+      "lane": "guide",
+      "label": "Primeira vez em Planos",
+      "frame": "notebook-1",
+      "state": "sgfirst",
+      "hint": "Convite no ?, uma vez só"
+    },
+    {
+      "id": "sg-list",
+      "lane": "guide",
+      "label": "Guia · lista",
+      "frame": "notebook-1",
+      "state": "sglist",
+      "hint": "5 passos"
+    },
+    {
+      "id": "sg-edit",
+      "lane": "guide",
+      "label": "Guia · plano",
+      "frame": "notebook-1",
+      "state": "sgedit",
+      "hint": "5 passos"
+    },
+    {
+      "id": "sg-pkg",
+      "lane": "guide",
+      "label": "Guia · preventiva",
+      "frame": "notebook-1",
+      "state": "sgpkg",
+      "hint": "4 passos"
+    },
+    {
+      "id": "sg-veh",
+      "lane": "guide",
+      "label": "Guia · veículo",
+      "frame": "notebook-1",
+      "state": "sgveh",
+      "hint": "5 passos"
+    },
+    {
+      "id": "sg-gloss",
+      "lane": "guide",
+      "label": "O que é cada coisa",
+      "frame": "notebook-1",
+      "state": "sggloss",
+      "hint": "Os nomes da tela"
+    },
+    {
+      "id": "sg-ph",
+      "lane": "guide",
+      "label": "Celular · guia",
+      "frame": "celular-1",
+      "state": "sgph",
+      "hint": "4 passos"
+    },
+    {
+      "id": "sg-gate",
+      "lane": "guide",
+      "label": "Portaria · guia",
+      "frame": "portaria-1",
+      "state": "sggate",
+      "hint": "3 passos"
+    },
+    {
+      "id": "sg-gkm",
+      "lane": "guide",
+      "label": "Portaria · guia do km",
+      "frame": "portaria-1",
+      "state": "sggkm",
+      "hint": "3 passos"
+    },
     {
       "id": "list",
       "lane": "planos",
@@ -1119,6 +1195,16 @@
       "from": "notrig",
       "to": "notrigerr",
       "label": "Pronto sem quando"
+    },
+    {
+      "from": "sg-first",
+      "to": "sg-list",
+      "label": "Começar o guia"
+    },
+    {
+      "from": "sg-list",
+      "to": "sg-gloss",
+      "label": "O que é cada coisa"
     }
   ],
   "notes": [

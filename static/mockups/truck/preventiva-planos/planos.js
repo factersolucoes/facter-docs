@@ -355,11 +355,11 @@ const VEH={
     km:{big:'412.380 km',src:'hoje às 07h10 · portaria',rate:'roda 640 km por dia',rows:[['412.380 km','hoje 07h10 · portaria','door-open'],['411.900 km','ter 24/11 · portaria','door-open'],['405.300 km','sex 20/11 · OS 1019','wrench']],act:'Registrar'},
     exc:[],hist:[['12/10','Ar-condicionado','OS 1002'],['02/09','Preventiva 20 mil','OS 0981'],['14/06','Revisão 60 mil','OS 0890']]},
   car:{plate:'RTE1J77',kind:'car',badge:'No pátio',sub:['Carreta florestal 3 eixos','Randon · 2020','2ª carreta do C-320'],
-    hero:{name:'Preventiva carreta 40 mil',status:'Venceu há 1.850 km',rate:'640 km por dia com o C-320',t:'d',lead:'<b>Preventiva carreta 40 mil</b> venceu há 1.850 km',when:'Venceu seg 23/11, pelo km de 640 por dia com o C-320',join:'Junta com Lubrificação carreta 15 dias, que vence hoje',day:['23','seg · nov']},
-    tl:[['2026-11-26','Preventiva carreta 40 mil','venceu seg 23/11','d'],['2026-11-26','Lubrificação carreta 15 dias','vence hoje','w'],['2026-12-11','Lubrificação carreta 15 dias','sex 11/12',''],['2027-01-25','Preventiva carreta 40 mil','seg 25/01','']],rep:['2026-12-26','2027-01-10','2027-01-25','2027-02-09','2027-02-24'],later:[],
-    plan:[['c40','Preventiva carreta 40 mil','a cada 30 mil km ou 4 meses · exceção, rota de serra','13/08 · 373.430 km','OS 0931',['d','Venceu há 1.850 km'],0],['lub','Lubrificação carreta 15 dias','a cada 15 dias ou 5 mil km','11/11 · 397.900 km','OS 1012',['w','Vence hoje'],1],['fue','Fueiros e barrotes','não faz · exceção, carreta de cavaco','','',['n','Não faz'],0]],
-    km:{big:'401.580 km',src:'conta pelo engate',rate:'640 km por dia com o C-320',rows:[['+2.140 km','18/11 até hoje · com QRT4B22','link-simple'],['+3.800 km','02/11 a 18/11 · com QRT9B30','link-simple'],['395.640 km','02/11 · hubodômetro na OS 1019','wrench']],act:''},
-    exc:[['Preventiva carreta 40 mil a cada 30 mil km','rota de serra'],['Sem fueiros e barrotes','carreta de cavaco']],hist:[['11/11','Lubrificação carreta 15 dias','OS 1012'],['28/10','Lubrificação carreta 15 dias','OS 0990'],['13/08','Preventiva carreta 40 mil','OS 0931']]}};
+    hero:{name:'Preventiva carreta 40 mil',status:'Venceu há 1.850 km',rate:'640 km por dia com o C-320',t:'d',lead:'<b>Preventiva carreta 40 mil</b> venceu há 1.850 km',when:'640 km por dia com o C-320',join:'Junta com Lubrificação carreta 15 dias, que vence hoje',day:['23','seg · nov']},
+    tl:[['2026-11-26','Preventiva carreta 40 mil','venceu seg 23/11','d'],['2026-11-26','Lubrificação carreta 15 dias','vence hoje · a cada 15 dias','w'],['2027-01-25','Preventiva carreta 40 mil','seg 25/01','']],later:[],
+    plan:[['c40','Preventiva carreta 40 mil','a cada 30 mil km ou 4 meses','13/08 · 373.430 km','OS 0931',['d','Venceu há 1.850 km'],0,'rota de serra'],['lub','Lubrificação carreta 15 dias','a cada 15 dias ou 5 mil km','11/11 · 397.900 km','OS 1012',['w','Vence hoje'],1],['fue','Fueiros e barrotes','não faz nesta carreta','','',['n','Não faz'],0,'carreta de cavaco']],
+    km:{big:'401.580 km',src:'conta pelo engate',rate:'640 km por dia com o C-320',rows:[['+2.140 km','com o cavalo QRT4B22 · 18/11 até hoje','link-simple'],['+3.800 km','com o cavalo QRT9B30 · 02/11 a 18/11','link-simple'],['395.640 km','hubodômetro na OS 1019 · 02/11','wrench']],act:''},
+    exc:[['Preventiva carreta 40 mil a cada 30 mil km (o plano diz 40 mil)','motivo: rota de serra'],['Sem fueiros e barrotes','motivo: carreta de cavaco']],hist:[['11/11','Lubrificação carreta 15 dias','OS 1012'],['28/10','Lubrificação carreta 15 dias','OS 0990'],['13/08','Preventiva carreta 40 mil','OS 0931']]}};
 const TONE_IC={d:'warning',w:'clock','':'calendar-blank',n:'minus-circle'};
 function vHead(v){
   return `<div class="pv-hd">
@@ -386,14 +386,14 @@ function vTimeline(v){
   return `<section class="pv-card pv-tl"><div class="pv-ch"><h3>Próximos 90 dias</h3>${v.later.length?`<span class="pv-later" title="${esc(v.later.join(' · '))}">+${v.later.length} depois</span>`:''}${v.rep?'<span class="pv-hint">Lubrificação a cada 15 dias</span>':''}</div>
     <div class="pv-axis" style="height:${H}px">${mk}<div class="pv-bar">${reps}</div>${ticks.map(([iso,l])=>`<span class="pv-tick ${l==='dez'?'l':''}" style="left:${isoPos(iso)}%">${l}</span>`).join('')}</div></section>`;}
 function vPlan(v){
-  const rows=v.plan.map(([id,n,rule,last,os,[t,due],sub])=>`<div class="pv-pr ${sub?'sub':''} ${t==='n'?'off':''}"><span class="pp-pki">${ic(id==='tac'?'seal-check':id==='ac'?'calendar-blank':'wrench','s16')}</span>
-    <span class="pv-pn"><b>${n}${id==='tac'?' '+tag('Obrigatório'):''}</b><small>${sub?`${ic('stack-simple','s12')}incluída na ${v.plan[0][1]} · `:''}${rule}</small></span>
+  const rows=v.plan.map(([id,n,rule,last,os,[t,due],sub,exr])=>`<div class="pv-pr ${sub?'sub':''} ${t==='n'?'off':''}"><span class="pp-pki">${ic(id==='tac'?'seal-check':id==='ac'?'calendar-blank':'wrench','s16')}</span>
+    <span class="pv-pn"><b>${n}${id==='tac'?' '+tag('Obrigatório'):''}${exr?` <span class="pp-tag" title="Motivo: ${exr}">Exceção</span>`:''}</b><small>${sub?`${ic('stack-simple','s12')}incluída na ${v.plan[0][1]} · `:''}${rule}</small></span>
     <span class="pv-pl">${last?`<small>Última</small><b>${last}</b><span class="lk">${os}</span>`:'<small>Última</small><b>Nunca feita</b>'}</span>
-    <span class="pv-pd">${t==='n'?tag('Exceção'):sit(t,due)}</span></div>`).join('');
+    <span class="pv-pd">${t==='n'?sit('n','Não faz'):sit(t,due)}</span></div>`).join('');
   return `<section class="pv-card"><div class="pv-ch"><h3>Preventivas do plano</h3><span class="pv-mut">Bitrem florestal · versão 3</span>${lk('Abrir o plano ›','go:saved')}</div><div class="pv-prs">${rows}</div></section>`;}
 function vSide(v){const k=v.km;
   const km=`<section class="pv-card"><div class="pv-ch"><h3>Km</h3>${k.act?lk(k.act,'','plus'):''}</div><div class="pv-kmb"><b>${k.big}</b><small>${k.src}</small><small>${k.rate}</small></div>
-    <div class="pv-rds">${k.rows.map(([a,b,i])=>`<div class="pv-rd"><span class="pv-rdi">${ic(i,'s14')}</span><b>${a}</b><small>${b}</small></div>`).join('')}</div>${v.kind==='car'?'<p class="pv-mut">Sem campo para digitar: vem do km do cavalo enquanto engatada</p>':''}</section>`;
+    <div class="pv-rds">${k.rows.map(([a,b,i])=>`<div class="pv-rd"><span class="pv-rdi">${ic(i,'s14')}</span><b>${a}</b><small>${b}</small></div>`).join('')}</div></section>`;
   const exc=`<section class="pv-card"><div class="pv-ch"><h3>Exceções</h3>${v.exc.length?`<span class="cnt">${v.exc.length}</span>${lk('Adicionar','go:exc','plus')}`:''}</div>${v.exc.length?`<div class="pv-exs">${v.exc.map(([a,b])=>`<div class="pv-ex">${ic('pencil-simple','s14')}<span><b>${a}</b><small>${b}</small></span></div>`).join('')}</div>`:emptyIn('check-circle','Nenhum veículo fora da regra',`<span ${go('exc')}>${btn('Adicionar exceção',{variant:'ghost',icon:'plus',size:'sm'})}</span>`)}</section>`;
   const hist=`<section class="pv-card"><div class="pv-ch"><h3>Histórico</h3>${lk('Ver tudo ›')}</div><div class="pv-hs">${v.hist.map(([d,n,os])=>`<div class="pv-h"><span class="pv-hd2">${d}</span><span class="pv-hn">${n}</span><span class="lk">${os}</span></div>`).join('')}</div></section>`;
   return `<aside class="pv-side">${km}${exc}${hist}</aside>`;}
@@ -643,6 +643,50 @@ function gateDone(o={}){const n=C320.prev.length,over=C320.prev.filter(p=>p[2]==
 function gate(s){switch(s){case 'gsearch':return gateSearch();case 'gnf':return gateNotFound();case 'gext':return gateExt();case 'gkm':return gateKm();case 'gjump':return gateKm(1);
   case 'gcpl':return gateCpl();case 'gcplx':return gateCpl(1);case 'gdone':return gateDone();case 'gveh':return phoneVeh(0);case 'gjumpdone':return gateDone({jump:1});case 'goff':return gateDone({off:1});}return gateStart();}
 
+/* ---------- Guia da tela (../_kit/guide.js): the plans' tours, read as a first-time planner ---------- */
+const txt=(app,sel)=>(app.querySelector(sel)?.textContent||'').replace(/\s+/g,' ').trim();
+const PGUIDE=FXGuide.create({key:'fx-guide:rafael-lima:preventiva-planos',renders:/^(pl|ph|gt)$/,primary:'pl',
+  kindOf:app=>app.querySelector('.pp-g .pp-kmd')?'gatekm':app.querySelector('.pp-g')?'gate':app.querySelector('.pv')?'veh':app.querySelector('.pp-dr .pp-trs,.pp-dr .pp-ein')?'pkg':app.querySelector('.pp-edw')?'editor':app.querySelector('.fx-device.phone')?'phlist':'list',
+  steps:{
+    list:app=>[['.pp-stats .pp-stat:first-child','Quantos veículos seguem um plano',`${txt(app,'.pp-stat:first-child b')} veículos. Só quem tem plano aparece na agenda`],
+      ['.pp-stats .pp-stat:nth-child(2)','Sem plano',`${txt(app,'.pp-stat:nth-child(2) b')}. Toque em Ver quem para dar um plano a eles`],
+      ['.pp-card','Cada plano vale para um conjunto, tipo ou modelo','Toque para ver as preventivas e a regra de cada uma'],
+      ['.pp-card .pp-cst','Está em dia?','Mostra se alguma preventiva deste plano já venceu'],
+      ['.fx-ph .fx-pha','Criar um plano','Comece pelos sugeridos: já vêm prontos para a sua frota']],
+    editor:()=>[['.pp-grp header','Cada veículo do conjunto','O cavalo conta pelo painel; cada carreta, pelo km do engate'],
+      ['.pp-pk','Cada preventiva','O nome, quando fazer e o que fazer. Toque para mudar'],
+      ['.pp-pk .vin','O que tem dentro','Os serviços e as peças. Toque para ver um por um'],
+      ['.pp-sum','Resumo do plano','Para quem vale, se junta preventivas na mesma parada e as exceções'],
+      ['.fx-pha>span:last-child','Conferir e salvar','Você vê o que muda na frota antes de salvar']],
+    pkg:()=>[['.pp-dr .pp-trs|.pp-dr .pp-ein','Quando fazer','Km, dias, horas de motor ou data. Vence pelo que chegar primeiro'],
+      ['.pp-dr .pp-warn','Avisar antes','Nesse prazo ela aparece na agenda e pode entrar junto na parada'],
+      ['.pp-dr .pp-svs|.pp-dr .pp-esug','Serviços','Toque num serviço para escolher a posição e as peças'],
+      ['.pp-dr .pf .bb>span:last-child','Pronto','Volta para o plano. Só salva em Conferir e salvar']],
+    veh:app=>{const car=/RTE1J77/.test(txt(app,'.pv-line h1,.fx-tt'));return [
+      ['.pv-hero|.pv-hc','Próxima parada',car?'O que fazer primeiro nesta carreta: a Preventiva carreta 40 mil já venceu. Incluir na OS 1042 resolve hoje':'O que fazer primeiro neste cavalo: a Preventiva 20 mil vence em 1.200 km. Dá para incluir na OS 1042'],
+      ['.pv-tl|.pv-mo','Próximos 90 dias','Quando vem cada preventiva, pelos 640 km por dia'],
+      ['.pv-card:has(.pv-kmb)','Km',car?'Carreta não tem painel: o km vem do cavalo engatado':'A leitura de hoje e quanto roda por dia. É o que prevê as datas'],
+      ['.pv-card:has(.pv-exs)|.pv-card:has(.pp-ein)','Exceções',car?'Regras diferentes só para esta carreta, com o motivo':'Regras diferentes só para este cavalo. Aqui não há nenhuma'],
+      ['.pv-prs','Preventivas do plano','Tudo que o plano pede, e quando foi a última vez']];},
+    phlist:()=>[['.pp-ptabs','Agenda e Planos','Toque em Agenda para ver o que vence'],
+      ['.pp-mcov','Quantos veículos seguem um plano','Toque em Ver para os que estão sem plano'],
+      ['.pp-card','Cada plano vale para um conjunto, tipo ou modelo','Toque para ver as preventivas'],
+      ['.pfab','Criar','Plano de preventiva, preventiva avulsa ou registrar km']],
+    gate:()=>[['.pp-gs','Busque a placa','Ou toque em Ler placa para usar a câmera'],
+      ['.pp-gc','Chegando agora','Quem a agenda espera hoje, com o último km. Toque para registrar'],
+      ['.pp-gdone','Registrados hoje','Os que já passaram pela portaria hoje']],
+    gatekm:()=>[['.pp-gv','O veículo','Confira a placa. Trocar volta para a busca'],
+      ['.pp-kmd','Km no painel','Digite o número do painel. Esperado perto de 412.400'],
+      ['.pp-kmf','Continuar','Depois, confira as carretas que chegaram com ele']]},
+  gloss:()=>[
+    ['No plano',[[`<span class="pp-tag plain">Preventiva 20 mil</span>`,'Preventiva','Um conjunto de serviços e peças feito de uma vez'],
+      [`<span class="sg-tg">${ic('road-horizon','s14')}km</span><span class="sg-tg">${ic('calendar-blank','s14')}dias</span>`,'Quando fazer','Vence pelo que chegar primeiro: km, dias, horas ou data'],
+      [`<span class="pp-tag plain">${ic('stack-simple','s12')} Inclui</span>`,'Inclui a outra','Feita esta, a incluída conta como feita'],
+      [`<span class="pp-tag">Obrigatório</span>`,'Obrigatório','Por lei ou contrato, com a validade do certificado']]],
+    ['No veículo',[[`<span class="pp-tag">Exceção</span>`,'Exceção','Um veículo com outra regra, com o motivo'],
+      [`<span class="pp-tag use">Versão 3 em uso</span>`,'Versão','Cada vez que salva, nasce uma versão. O histórico fica']]]],
+  nudge:{title:'Conheça os planos',sub:'5 passos rápidos, uns 30 segundos',preview:'plans',highlights:[['list-checks','Quem segue qual plano'],['calendar-blank','Quando fazer cada preventiva'],['eye','O que muda antes de salvar']]}});
+const PGST={sgfirst:['list',{act:'nudge'}],sglist:['list',{}],sgedit:['edit',{kind:'editor'}],sgpkg:['pkg',{kind:'pkg'}],sgveh:['veh',{kind:'veh'}],sggloss:['list',{act:'gloss'}],sgph:['list',{kind:'phlist'}],sggate:['gate',{kind:'gate'}],sggkm:['gkm',{kind:'gatekm'}]};
 /* ---------- interactions ---------- */
 const CUR={};
 function redraw(k){KEEP=true;document.querySelectorAll(`[data-render="${k}"]`).forEach(el=>{el.innerHTML=R[k](CUR[k],el.dataset.device||'web',el);});KEEP=false;setTimeout(after);}
@@ -655,10 +699,10 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
 let ADD_DATE=false;
 const _pkg=pkgDrawer;
 const R={
-  pl:(s,dev)=>{CUR.pl=s;if(!KEEP){resetSides();ADD_DATE=false;}setTimeout(()=>titles('pl',s));
+  pl:(s,dev)=>{if(PGST[s]){const [b,o]=PGST[s];setTimeout(()=>setTimeout(()=>PGUIDE.apply('pl',o),80));s=b;}else PGUIDE.close();CUR.pl=s;if(!KEEP){resetSides();ADD_DATE=false;}setTimeout(()=>titles('pl',s));
     if(s==='pkg'&&ADD_DATE) return web('pkgdate',dev)||'';return web(s,dev);},
-  ph:(s)=>{CUR.ph=s;clean('ph');setTimeout(()=>{titles('ph',s);after();});return phone(s);},
-  gt:(s)=>{CUR.gt=s;clean('gt');setTimeout(()=>{after();document.querySelectorAll('[data-render="gt"]').forEach(el=>{const app=el.closest('fx-app');if(app)navFor(app,s==='gveh');});});return gate(s);}};
+  ph:(s)=>{if(PGST[s]){const [b,o]=PGST[s];setTimeout(()=>setTimeout(()=>PGUIDE.apply('ph',o),120));s=b;}CUR.ph=s;clean('ph');setTimeout(()=>{titles('ph',s);after();});return phone(s);},
+  gt:(s)=>{if(PGST[s]){const [b,o]=PGST[s];setTimeout(()=>setTimeout(()=>PGUIDE.apply('gt',o),120));s=b;}CUR.gt=s;clean('gt');setTimeout(()=>{after();document.querySelectorAll('[data-render="gt"]').forEach(el=>{const app=el.closest('fx-app');if(app)navFor(app,s==='gveh');});});return gate(s);}};
 /* pkg with a second trigger added (interactive) */
 const _web=web;
 web=function(s,dev){if(s==='pkgdate'){const cls=dev==='tabp'?'pp-tp':dev!=='web'?'pp-sm':'';return editor({draft:1,on:'c40',cls,over:_pkg('c40',{addDate:1})});}return _web(s,dev);};
@@ -701,7 +745,7 @@ function after(){texture();reveal();document.querySelectorAll('.fx-device.phone 
   document.querySelectorAll('.fx-device.phone,.fx-device.tablet-p,.fx-device.tablet-l').forEach(d=>{d.classList.toggle('pp-kmmode',!!d.querySelector('.pp-kmph'));});}
 function fit(){document.querySelectorAll('.devices .fx-device').forEach(d=>{d.style.zoom='';const box=d.closest('.devices');if(!box)return;const avail=box.clientWidth,w=d.offsetWidth;if(w>avail&&avail>0)d.style.zoom=(avail/w).toFixed(4);});}
 function themes(){document.querySelectorAll('.themebar').forEach(t=>t.querySelectorAll('button').forEach(b=>b.onclick=()=>{t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));t.closest('section').querySelectorAll('.fx-device').forEach(d=>d.classList.toggle('dark',b.dataset.t==='dark'));}));}
-function boot(){patchNav();F.bind(R);after();fit();themes();
+function boot(){patchNav();setTimeout(()=>PGUIDE.boot(),50);F.bind(R);after();fit();themes();
   document.querySelectorAll('.states button').forEach(b=>b.addEventListener('click',()=>setTimeout(after)));
   let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120);});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot));else setTimeout(boot);

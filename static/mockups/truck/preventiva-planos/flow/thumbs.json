@@ -1,6 +1,42 @@
 {
-  "generatedAt": "2026-11-29T20:17:31.694Z",
+  "generatedAt": "2026-11-29T20:42:14.815Z",
   "frames": {
+    "sg-first": {
+      "width": 1440,
+      "height": 900
+    },
+    "sg-list": {
+      "width": 1440,
+      "height": 900
+    },
+    "sg-edit": {
+      "width": 1440,
+      "height": 900
+    },
+    "sg-pkg": {
+      "width": 1440,
+      "height": 900
+    },
+    "sg-veh": {
+      "width": 1440,
+      "height": 900
+    },
+    "sg-gloss": {
+      "width": 1440,
+      "height": 900
+    },
+    "sg-ph": {
+      "width": 414,
+      "height": 868
+    },
+    "sg-gate": {
+      "width": 414,
+      "height": 868
+    },
+    "sg-gkm": {
+      "width": 414,
+      "height": 868
+    },
     "list": {
       "width": 1440,
       "height": 900

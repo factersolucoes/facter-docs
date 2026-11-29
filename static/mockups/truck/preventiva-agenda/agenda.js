@@ -981,90 +981,32 @@ function cardCompare(){
   <h3 class="cmph">No celular</h3><div class="cmpgrid ph">${OPTS.map(([k,t])=>`<div class="copt"><h3>${t}</h3>${col(k,358)}</div>`).join('')}</div>`;}
 const R={cards:()=>cardCompare(),cw:(s,dev)=>{clean('cw');setTimeout(lift);return withTabs(calWeb(s,dev));},cpl:()=>withPTabs(calPhone('month')),cps:(s)=>{clean('cps');setTimeout(lift);return withPTabs(calPhone(s));},a320:()=>phone('sBig'),a720:()=>phone('sLong'),ag:(s,dev)=>{clean('ag');gClose();if(GSTATE[s]){setTimeout(()=>{lift();setTimeout(()=>gApply('ag',s),60);});return withTabs(web(s==='gdrawer'?'visit':'board',dev));}setTimeout(()=>{lift();reveal(s);});const h=web(s,dev);return s==='noperm'?h:withTabs(h);},phl:()=>withPTabs(phone('list')),phs:(s)=>{clean('phs');gClose();if(GSTATE[s]){setTimeout(()=>{lift();setTimeout(()=>gApply('phs',s),60);});return withPTabs(phone(s==='gdrawer'?'visit':'list'));}setTimeout(()=>{lift();midScroll('phs',s);reveal(s);});return withPTabs(phone(s));},lg:(s,dev)=>{clean('lg');setTimeout(()=>{lift();reveal(s);});const h=listWeb(s,dev);return s==='noperm'?h:withTabs(h);},lpl:()=>withPTabs(listPhone('list')),lps:(s)=>{clean('lps');setTimeout(()=>{lift();midScroll('lps',s);reveal(s);});return withPTabs(listPhone(s));}};
 function reveal(s){if(s!=='join'&&s!=='joined')return;document.querySelectorAll('[data-ix] .pb,[data-ix] .sb').forEach(pb=>{const t=pb.querySelector('.jn,.jok,.jt');if(!t)return;const z=parseFloat(getComputedStyle(pb.closest('.fx-device')).zoom)||1;pb.scrollTop+=(t.getBoundingClientRect().top-pb.getBoundingClientRect().top)/z-(s==='joined'?140:12);});}
-/* =====================================================================
-   Guia da tela (proposed DS component ScreenGuide): "?" in the top bar,
-   a first-visit nudge, a spotlight tour on the real elements of the
-   current view, a glossary and a one-tap "Isso ajudou?". Never opens
-   by itself twice: dismissal is kept per user and screen.
-   ===================================================================== */
-const GKEY='fx-guide:rafael-lima:preventiva-agenda';
-const gSeen=()=>{try{return localStorage.getItem(GKEY)==='1';}catch(e){return false;}};
-const gMark=()=>{try{localStorage.setItem(GKEY,'1');}catch(e){}};
-const gReset=()=>{try{localStorage.removeItem(GKEY);}catch(e){}};
-const GSTEPS={
-  board:[['.hero.slim','Quanto está vencido','E quantos veículos já estão no pátio'],['.v2board','Uma coluna por etapa','Cada preventiva anda da esquerda para a direita'],['.v2board .v2col:first-child .v2card','Toque no cartão','Abre o conjunto para incluir na OS'],['.v2board .v2col:nth-child(2)','Arraste para marcar o dia','Solte em Agendada e escolha o dia','drag'],['.vseg.vi','Outras visões','Veja também em lista ou calendário']],
-  list:[['.hero.slim','Quanto está vencido','E quantos veículos já estão no pátio'],['.kfil','Filtre pelo prazo','Vencidas, esta semana, próximas e sem km'],['.lrow','Uma linha por veículo','Escolha a linha para abrir o conjunto'],['.lrow .apss','A ação na linha','Marcar dia ou incluir na OS sem abrir'],['.vseg.vi','Outras visões','Veja também em quadro ou calendário']],
-  cal:[['.calh','Semana ou mês','Ande pelas semanas com as setas'],['.mgrid,.wkv','Cada dia','O que está marcado e as horas livres da oficina'],['.ev,.wev','Toque na preventiva','Abre o conjunto'],['.vseg.vi','Outras visões','Veja também em quadro ou lista']],
-  drawer:[['.tiles2','O conjunto agora','Onde está, quanto atrasou e quanto leva'],['.prow','O que fazer agora','Desmarcada, pede o motivo e quando lembrar'],['.sec.jn','Juntar na mesma parada','O que vence perto entra nesta parada'],['.pf','Um toque','Inclui tudo na OS de uma vez']],
-  phone:[['.pp-ptabs','Agenda e Planos','Troque de tela aqui'],['.fx-mtabs','Etapas','Cada etapa numa aba, com a contagem'],['.v2card,.lcard,.agc','Toque no cartão','Abre o conjunto'],['.pfab','Novo','Plano, preventiva avulsa ou km'],['.vseg.vi','Outras visões','Lista ou calendário']],
-  news:[['.v2board .v2col:nth-child(3) .v2card','Juntar na mesma parada','Abra um conjunto no pátio para ver o que cabe','new'],['.v2board .v2col:nth-child(2)','Dia marcado com desfazer','O cartão espera até você confirmar o dia','new']]};
-const GLOSS=()=>[
-  ['No quadro',[[`${mark([['QRT4B22','cav','w'],['RTF6K38','car',''],['RTE1J77','car','d'],['SRK9H46','car','']])}`,'Traços do conjunto','Um traço por veículo. Vermelho no que venceu'],
-    [`<span class="v2pri tone-d">4.300 km</span><span class="v2pri tone-w">dom 29/11</span>`,'Prazo','Vermelho venceu, âmbar vence esta semana']]],
-  ['Na gaveta',[[`<span class="jai">${ic('link-simple','s16')}</span>`,'Juntar na mesma parada','O que vence perto entra na parada de agora'],
-    [`<span class="spl warn">${ic('package','s14')}Adiada</span>`,'Adiada','Ficou para depois, com motivo e quando lembrar']]],
-  ['No plano',[[`<span class="sg-tg">${ic('road-horizon','s14')}km</span><span class="sg-tg">${ic('calendar-blank','s14')}dias</span>`,'Quando fazer','Vence pelo que chegar primeiro: km, dias, horas ou data']]]];
-const G2={app:null,steps:[],i:0,lastApp:null};
-const gScreen=app=>app.querySelector('.fx-screen');
-const gZoom=app=>parseFloat(getComputedStyle(app.querySelector('.fx-device')).zoom)||1;
-function gLayer(app){const sc=gScreen(app);let l=sc.querySelector(':scope>.sg-layer');if(!l){l=document.createElement('div');l.className='sg-layer';sc.appendChild(l);}return l;}
-function gClose(app){(app?[app]:[...document.querySelectorAll('fx-app')]).forEach(a=>{const sc=gScreen(a);sc&&sc.querySelectorAll(':scope>.sg-layer,:scope>.sg-nudge,:scope>.sg-gloss').forEach(x=>x.remove());});if(!app||G2.app===app)G2.app=null;}
-function gKind(app){if(app.querySelector('[data-ix]:not([hidden]) .pnl,.drawer,.sheet-ov .sheet'))return 'drawer';if(app.querySelector('.fx-device.phone'))return 'phone';if(app.querySelector('.calv'))return 'cal';if(app.querySelector('.lv'))return 'list';return 'board';}
-function gRect(app,el){const sc=gScreen(app),z=gZoom(app),a=el.getBoundingClientRect(),b=sc.getBoundingClientRect();return {x:(a.left-b.left)/z,y:(a.top-b.top)/z,w:a.width/z,h:a.height/z,W:b.width/z,H:b.height/z};}
-function gStart(app,set,at=0){gClose();gMark();G2.app=app;G2.lastApp=app;
-  const kind=set||gKind(app);G2.steps=(GSTEPS[kind]||GSTEPS.board).filter(([sel])=>app.querySelector(sel));if(!G2.steps.length){G2.app=null;return;}G2.i=Math.max(0,Math.min(at,G2.steps.length-1));G2.news=kind==='news';gShow();}
-function gShow(){const app=G2.app;if(!app||!G2.steps[G2.i])return;const [sel,title,line,fx]=G2.steps[G2.i];const el=app.querySelector(sel);if(!el){gClose(app);return;}
-  try{el.scrollIntoView({block:'nearest',inline:'nearest'});}catch(e){}
-  const r=gRect(app,el),pad=6,l=gLayer(app);const last=G2.i===G2.steps.length-1;const n=G2.steps.length;
-  const hole={x:Math.max(6,r.x-pad),y:Math.max(6,r.y-pad),w:Math.min(r.w+pad*2,r.W-12),h:Math.min(r.h+pad*2,r.H-12)};
-  const cw=Math.min(312,r.W-24),ch=fx==='drag'?250:last?236:176;
-  let pl,left,top;
-  if(hole.h>r.H*.5){if(hole.x+hole.w+14+cw<r.W-8){pl='r';left=hole.x+hole.w+14;}else if(hole.x-14-cw>8){pl='l';left=hole.x-14-cw;}else{pl='in';left=Math.max(12,hole.x+hole.w-cw-14);}top=Math.max(12,Math.min(hole.y+20,r.H-ch-12));}
-  else if(hole.y+hole.h+14+ch<r.H){pl='b';top=hole.y+hole.h+14;left=Math.max(12,Math.min(hole.x+hole.w/2-cw/2,r.W-cw-12));}
-  else{pl='t';top=Math.max(12,hole.y-14-ch);left=Math.max(12,Math.min(hole.x+hole.w/2-cw/2,r.W-cw-12));}
-  const ax=pl==='b'||pl==='t'?Math.max(18,Math.min(hole.x+hole.w/2-left,cw-18)):Math.max(18,Math.min(hole.y+Math.min(hole.h/2,60)-top,ch-18));
-  let hEl=l.querySelector('.sg-hole'),cEl=l.querySelector('.sg-card');
-  if(!hEl){l.innerHTML='<div class="sg-hole"></div><div class="sg-card" role="dialog" aria-label="Guia da tela"></div>';hEl=l.querySelector('.sg-hole');cEl=l.querySelector('.sg-card');}
-  Object.assign(hEl.style,{left:hole.x+'px',top:hole.y+'px',width:hole.w+'px',height:hole.h+'px'});
-  cEl.className=`sg-card p-${pl}`;Object.assign(cEl.style,{left:left+'px',top:top+'px',width:cw+'px'});cEl.style.setProperty('--ax',ax+'px');
-  const dots=`<span class="sg-dots" aria-label="Passo ${G2.i+1} de ${n}">${Array.from({length:n},(_,k)=>`<i class="${k===G2.i?'on':''}"></i>`).join('')}</span>`;
-  cEl.innerHTML=`<div class="sg-ch">${fx==='new'?'<b class="sg-new">Novo</b>':''}${dots}<span class="sg-x" role="button" tabindex="0" data-sg="close" aria-label="Fechar">${ic('x','s14')}</span></div>
-    ${fx==='drag'?`<div class="sg-mini" aria-hidden="true"><div class="sg-mc"><span>A agendar</span><i class="sg-mk"></i></div><div class="sg-mc to"><span>Agendada</span></div><i class="sg-mm"><b></b><b></b></i></div>`:''}
-    <b class="sg-tt">${title}</b><p class="sg-tx">${line}</p>
-    ${last?`<div class="sg-more"><span class="lk sg-gl" data-sg="gloss" role="button" tabindex="0">${ic('info','s14')}O que é cada coisa</span><span class="sg-fb"><span>Isso ajudou?</span><span class="sg-yn" data-sg="yes" role="button" tabindex="0">Sim</span><span class="sg-yn" data-sg="no" role="button" tabindex="0">Não</span></span></div>`:''}
-    <div class="sg-ac">${G2.i?`<span data-sg="prev">${btn('Voltar',{variant:'ghost',size:'sm'})}</span>`:'<span></span>'}<span data-sg="${last?'close':'next'}">${btn(last?'Entendi':'Próximo',{action:1,size:'sm'})}</span></div>`;}
-function gGhost(app,r){const card=app.querySelector('.v2board .v2col:first-child .v2card');if(!card)return '';const c=gRect(app,card);
-  return `<div class="sg-ghost" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;--dx:${r.x+16-c.x}px;--dy:${r.y+60-c.y}px">${card.outerHTML.replace(/data-id="[^"]*"/,'')}</div>`;}
-function gNudge(app){if(!app)return;gClose(app);const btnEl=app.querySelector('.sg-q');if(!btnEl)return;const r=gRect(app,btnEl);const sc=gScreen(app);
-  const w=300,left=Math.max(12,Math.min(r.x+r.w-w,r.W-w-12));const n=document.createElement('div');n.className='sg-nudge';n.setAttribute('role','status');n.style.cssText=`left:${left}px;top:${r.y+r.h+10}px;width:${w}px;--ax:${r.x+r.w/2-left}px`;
-  n.innerHTML=`<div class="sg-nh"><span class="sg-ni">${ic('sparkle','s16')}</span><span><b>Novo por aqui?</b><p>Veja a agenda em 30 segundos</p></span></div><div class="sg-ac"><span data-sg="later">${btn('Agora não',{variant:'ghost',size:'sm'})}</span><span data-sg="go">${btn('Ver',{variant:'secondary',size:'sm'})}</span></div>`;
-  sc.appendChild(n);clearTimeout(G2.nt);if(!document.documentElement.classList.contains('fx-frame-mode'))G2.nt=setTimeout(()=>{if(n.isConnected){n.remove();gMark();}},8000);}
-function gGloss(app){const sc=gScreen(app);const l=sc.querySelector(':scope>.sg-layer');if(l)l.remove();
-  const g=document.createElement('div');g.className='sg-gloss';g.setAttribute('role','dialog');g.setAttribute('aria-label','O que é cada coisa');
-  g.innerHTML=`<div class="sg-gp"><div class="sg-gh"><b>O que é cada coisa</b><span class="sg-x" role="button" tabindex="0" data-sg="close" aria-label="Fechar">${ic('x','s14')}</span></div>${GLOSS().map(([g,items])=>`<section class="sg-gg"><p class="sg-ggt">${g}</p>${items.map(([v,t,d])=>`<div class="sg-gi"><span class="sg-vis">${v}</span><span class="sg-gtx"><b>${t}</b><small>${d}</small></span></div>`).join('')}</section>`).join('')}</div>`;sc.appendChild(g);G2.app=app;}
-function gInject(){document.querySelectorAll('fx-app').forEach(app=>{const k=app.querySelector('[data-render]');if(!k||!/^(ag|phs|phl|lg|lps|lpl|cw|cps|cpl)$/.test(k.dataset.render))return;const right=app.querySelector('.fx-right');if(!right||right.querySelector('.sg-q'))return;
-  right.insertAdjacentHTML('afterbegin',`<span class="sg-q" role="button" tabindex="0" aria-label="Guia da tela" data-tip="Guia da tela" data-sg="open">${ic('question','s16')}<i class="sg-dot" hidden></i></span>`);});}
-function gDot(app,on){const d=app&&app.querySelector('.sg-q .sg-dot');if(d)d.hidden=!on;}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-sg]');const app=e.target.closest('fx-app');if(app)G2.lastApp=app;if(t&&t.dataset.sg==='reset'){e.preventDefault();gReset();const ap=document.querySelector('fx-app [data-render="ag"]')?.closest('fx-app');if(ap){ap.scrollIntoView({block:'center'});setTimeout(()=>gNudge(ap),500);}return;}if(!t||!app)return;e.preventDefault();e.stopPropagation();const a=t.dataset.sg;
-  if(a==='open'){gDot(app,false);gStart(app,app.dataset.sgNews?'news':null);delete app.dataset.sgNews;}
-  else if(a==='next'){G2.i++;gShow();}else if(a==='prev'){G2.i--;gShow();}
-  else if(a==='close'){gClose(app);}else if(a==='gloss'){gGloss(app);}
-  else if(a==='later'){gMark();gClose(app);}else if(a==='go'){gStart(app);}
-  else if(a==='yes'||a==='no'){const fb=t.closest('.sg-fb');if(fb)fb.innerHTML=`<span>${a==='yes'?'Obrigado':'Obrigado. Vamos melhorar este guia'}</span>`;}
-  else if(a==='reset'){gReset();const first=document.querySelector('fx-app [data-render="ag"]');if(first){const ap=first.closest('fx-app');ap.scrollIntoView({block:'center'});setTimeout(()=>gNudge(ap),400);}}},true);
-document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName))return;
-  if(e.key==='?'){const app=G2.lastApp||document.querySelector('fx-app [data-render="ag"]')?.closest('fx-app');if(app){e.preventDefault();gStart(app);}return;}
-  if(!G2.app)return;if(e.key==='Escape'){gClose(G2.app);e.stopImmediatePropagation();}else if(e.key==='ArrowRight'&&G2.steps.length&&G2.i<G2.steps.length-1){G2.i++;gShow();}else if(e.key==='ArrowLeft'&&G2.i>0){G2.i--;gShow();}},true);
-/* states of the bar: each one opens the guide on the apps of that bar */
-const GSTATE={gfirst:1,gtour:1,gdrag:1,gend:1,ggloss:1,gnew:1,gdrawer:1};
-function gApply(k,s){const els=[...document.querySelectorAll(`[data-render="${k}"]`)];const tgt=els.find(el=>el.closest('.fx-fm-target'))||els[0];[tgt].filter(Boolean).forEach(el=>{const app=el.closest('fx-app');if(!app)return;gClose(app);
-  if(s==='gfirst')gNudge(app);else if(s==='gtour')gStart(app,null,0);else if(s==='gdrag')gStart(app,null,3);else if(s==='gend')gStart(app,null,99);
-  else if(s==='ggloss')gGloss(app);else if(s==='gnew'){gDot(app,true);app.dataset.sgNews='1';if(k==='ag')gStart(app,'news',0);}else if(s==='gdrawer')gStart(app,'drawer',0);});}
-function gBoot(){gInject();if(!gSeen()&&!document.documentElement.classList.contains('fx-frame-mode')){const ap=document.querySelector('fx-app [data-render="ag"]')?.closest('fx-app');if(ap)setTimeout(()=>gNudge(ap),900);}}
-
-function boot(){patchNav();gInject();F.bind(R);lift();views();themes();
+/* ---------- Guia da tela (../_kit/guide.js): the agenda's tours, read as a first-time planner ---------- */
+const NEWB=['.newb','Criar o que falta','Plano de preventiva, preventiva avulsa ou registrar km'];
+const VIEWS=t=>['.vseg.vi','Outros jeitos de ver',t];
+const OVER=()=>['.hero.slim .big|.hero.slim .tx','Isto já passou do prazo',`${N().big} preventivas em ${N().veh} veículos. ${N().yard} estão no pátio: dá para fazer agora`];
+const GUIDE=FXGuide.create({key:'fx-guide:rafael-lima:preventiva-agenda',renders:/^(ag|phs|phl|lg|lps|lpl|cw|cps|cpl)$/,primary:'ag',
+  kindOf:app=>app.querySelector('[data-ix]:not([hidden]) .pnl,.drawer,.sheet-ov .sheet')?'drawer':app.querySelector('.fx-device.phone')?'phone':app.querySelector('.calv')?'cal':app.querySelector('.lv')?'list':'board',
+  steps:{
+    board:()=>[OVER(),['.v2board .v2col:first-child','Precisa de um dia na oficina',`${STAGES[0].all} veículos. Os mais atrasados ficam em cima`],['.v2card[data-id="dly"]','Cada cartão é um veículo ou conjunto','Toque para ver as preventivas e incluir na OS'],['.v2board .v2col:nth-child(2)','Arraste para marcar o dia','Solte em Agendada e escolha o dia','drag'],NEWB,VIEWS('Em lista ou no calendário')],
+    list:()=>[OVER(),['.kfil .fx-fchip:nth-child(2)','Só o que venceu',`Toque para ver só os ${N().over} veículos vencidos`],['.lrow','Cada linha é um veículo ou conjunto','Toque para ver as preventivas'],['.lrow .apss','Faça sem abrir','Incluir na OS ou marcar o dia direto na linha'],VIEWS('No quadro ou no calendário')],
+    cal:()=>[['.calh .cnav|.calh .tbtn','Andar pelas semanas','Use as setas. Hoje volta para esta semana'],['.mcell:has(.mday.today)','Hoje, qui 26/11','A barra embaixo mostra quanto a oficina ainda tem livre no dia'],['.ev.sched','Preventiva com dia marcado','Arraste para outro dia para remarcar'],['.ev.pred','Prevista pelo km','Ainda sem dia marcado. É quando deve vencer'],VIEWS('No quadro ou em lista')],
+    drawer:()=>[['.tiles2 .wcard','Onde o conjunto está','No pátio, com a OS 1042 aberta: dá para incluir agora'],['.tiles2 .tiles3','Atraso, peças e tempo','1.850 km de atraso, falta 1 peça e leva 5 h 10'],['.prow','Cada preventiva','Desmarque o que fica para depois. Pede o motivo'],['.sec.jn','Juntar na mesma parada','2 preventivas da 1ª carreta vencem logo: dá para fazer agora'],['.pf .bb>span:last-child','Incluir na OS','As marcadas entram na OS 1042 de uma vez']],
+    phone:()=>[['.pp-ptabs','Agenda e Planos','Toque em Planos para ver a regra de cada veículo'],['.fx-mtabs','Etapas',`${STAGES[0].all} a agendar e ${STAGES[1].all} agendadas. Deslize para os lados`],['.v2card','Cada cartão é um veículo ou conjunto','Toque para ver as preventivas e incluir na OS'],['.pfab','Criar o que falta','Plano de preventiva, preventiva avulsa ou registrar km'],VIEWS('Em lista ou no calendário')],
+    news:()=>[['.v2card[data-id="c320"]','Novo: juntar na mesma parada','Abra um conjunto no pátio para ver o que mais cabe nesta parada','new'],['.v2board .v2col:nth-child(2)','Novo: dia marcado com desfazer','O cartão espera até você confirmar o dia','new']]},
+  gloss:()=>[
+    ['No cartão',[[mark([['QRT4B22','cav','w'],['RTF6K38','car',''],['RTE1J77','car','d'],['SRK9H46','car','']]),'Os traços ao lado da placa','Um traço por veículo do conjunto. Vermelho no que venceu'],
+      [`<span class="v2pri tone-d">4.300 km de atraso</span><span class="v2pri tone-w">dom 29/11</span>`,'A etiqueta de prazo','Vermelha: venceu. Âmbar: vence esta semana']]],
+    ['No painel do conjunto',[[`<span class="jai">${ic('link-simple','s16')}</span>`,'Juntar na mesma parada','O que vence perto entra na parada de agora'],
+      [`<span class="spl warn">${ic('package','s14')}Adiada · falta peça</span>`,'Adiada','Ficou para depois, com o motivo e quando lembrar']]],
+    ['No plano',[[`<span class="sg-tg">${ic('road-horizon','s14')}km</span><span class="sg-tg">${ic('calendar-blank','s14')}dias</span>`,'Quando fazer','Vence pelo que chegar primeiro: km, dias, horas ou data']]]],
+  nudge:{title:'Conheça a agenda',sub:'6 passos rápidos, uns 30 segundos',preview:'board',highlights:[['warning','O que está vencido e onde'],['calendar-check','Marcar o dia arrastando'],['link-simple','Juntar preventivas na mesma parada']]}});
+const GSTATE={gfirst:{act:'nudge'},gtour:{},gdrag:{at:3},gend:{at:99},ggloss:{act:'gloss'},gnew:{act:'news'},gdrawer:{kind:'drawer'}};
+const gApply=(k,s)=>GUIDE.apply(k,GSTATE[s]);
+const gClose=()=>GUIDE.close();
+function boot(){patchNav();F.bind(R);lift();views();themes();
   document.querySelectorAll('.states button').forEach(b=>b.addEventListener('click',()=>setTimeout(lift)));
-  gBoot();
+  GUIDE.boot();
   let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120);});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot));else setTimeout(boot);
 })();
