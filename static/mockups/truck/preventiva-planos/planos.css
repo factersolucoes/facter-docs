@@ -709,3 +709,4 @@
 .pp-compat p.w .ic{color:hsl(var(--warning))}
 .sheet .pp-copy{padding-left:12px}
 .pp-rsb{gap:16px!important}
+.pp-sapc{font:400 13px Inter;color:hsl(var(--muted-foreground))}

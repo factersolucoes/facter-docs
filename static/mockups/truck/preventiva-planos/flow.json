@@ -16,7 +16,7 @@
     },
     {
       "id": "pacote",
-      "title": "Pacote"
+      "title": "Preventiva"
     },
     {
       "id": "alinhar",
@@ -82,7 +82,7 @@
       "label": "Sem histórico",
       "frame": "notebook-1",
       "state": "firstB",
-      "hint": "Manual do fabricante e eixos; sem eixos, só pacotes sem posição"
+      "hint": "Manual do fabricante e eixos; sem eixos, só preventivas sem posição"
     },
     {
       "id": "draftB",
@@ -154,7 +154,7 @@
       "label": "Copiar · o que muda",
       "frame": "notebook-1",
       "state": "newcopy2",
-      "hint": "Quantos pacotes vêm e o que fica de fora"
+      "hint": "Quantas preventivas vêm e o que fica de fora"
     },
     {
       "id": "draftcopy",
@@ -178,7 +178,7 @@
       "label": "4 · Rascunho sugerido",
       "frame": "notebook-1",
       "state": "draft",
-      "hint": "Os pacotes do cavalo e das carretas de uma vez"
+      "hint": "As preventivas do cavalo e das carretas de uma vez"
     },
     {
       "id": "review",
@@ -210,12 +210,12 @@
       "label": "Exceção por veículo",
       "frame": "notebook-1",
       "state": "exc",
-      "hint": "Outro intervalo ou sem o pacote, com motivo"
+      "hint": "Outro intervalo ou sem a preventiva, com motivo"
     },
     {
       "id": "pkg",
       "lane": "pacote",
-      "label": "5 · Pacote",
+      "label": "5 · Preventiva",
       "frame": "notebook-1",
       "state": "pkg",
       "hint": "Quando fazer, aviso, serviços e peças"
@@ -274,7 +274,7 @@
       "label": "Preventiva avulsa",
       "frame": "notebook-1",
       "state": "avulsa",
-      "hint": "Veículo, pacote e o dia com horas livres"
+      "hint": "Veículo, preventiva e o dia com horas livres"
     },
     {
       "id": "km",
@@ -343,7 +343,7 @@
     {
       "id": "notrig",
       "lane": "fallback",
-      "label": "Pacote sem quando",
+      "label": "Preventiva sem quando",
       "frame": "notebook-1",
       "state": "notrig",
       "hint": "Erro no campo; Pronto fica desligado"
@@ -447,7 +447,7 @@
     {
       "id": "p-pkg",
       "lane": "phone",
-      "label": "Celular · Pacote",
+      "label": "Celular · Preventiva",
       "frame": "celular-1",
       "state": "pkg",
       "hint": "Serviços e peças na folha"
@@ -624,7 +624,7 @@
     {
       "id": "d-pkg",
       "lane": "dark",
-      "label": "Escuro · pacote",
+      "label": "Escuro · preventiva",
       "frame": "notebook-1",
       "state": "pkg",
       "hint": "Só tokens do tema",
@@ -685,7 +685,7 @@
     {
       "from": "draft",
       "to": "pkg",
-      "label": "Abrir pacote"
+      "label": "Abrir preventiva"
     },
     {
       "from": "pkg",
@@ -734,7 +734,7 @@
     {
       "from": "pkg",
       "to": "notrig",
-      "label": "Pacote novo"
+      "label": "Preventiva nova"
     },
     {
       "from": "pkg",
