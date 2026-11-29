@@ -426,6 +426,30 @@
       "hint": "Sem sinal: fica na fila e envia depois"
     },
     {
+      "id": "partial",
+      "lane": "fallback",
+      "label": "OS feita em parte",
+      "frame": "notebook-1",
+      "state": "partial",
+      "hint": "O que foi feito recomeça; o que faltou volta na agenda"
+    },
+    {
+      "id": "nokm",
+      "lane": "fallback",
+      "label": "Km para conferir",
+      "frame": "notebook-1",
+      "state": "nokm",
+      "hint": "Confirmar ou corrigir; previsão pausada até conferir"
+    },
+    {
+      "id": "p-nokm",
+      "lane": "fallback",
+      "label": "Celular · km para conferir",
+      "frame": "celular-2",
+      "state": "nokm",
+      "hint": "A mesma fila na folha"
+    },
+    {
       "id": "loading",
       "lane": "states",
       "label": "Carregando",
@@ -1023,6 +1047,16 @@
       "from": "scheduled",
       "to": "noshow",
       "label": "Não veio no dia"
+    },
+    {
+      "from": "board",
+      "to": "nokm",
+      "label": "2 veículos sem km · Ver"
+    },
+    {
+      "from": "board",
+      "to": "partial",
+      "label": "Cartão da Feita"
     }
   ],
   "notes": [

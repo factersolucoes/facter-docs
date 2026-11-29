@@ -1994,3 +1994,20 @@
 .v2card.fresh{box-shadow:0 0 0 2px hsl(var(--primary)/.35)}
 .v2miss{display:flex;align-items:center;gap:6px;margin:6px 0 0;font:500 13px Inter;color:hsl(var(--warning-ink))}
 .v2miss .ic{flex:none}
+
+/* ===== review round 3 ===== */
+.prow.pmiss{grid-template-columns:20px minmax(0,1fr) auto;background:hsl(var(--warning-soft)/.55)}
+.pmi{display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:99px;background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.prow.pmiss .pmi{background:transparent;color:hsl(var(--warning-ink))}
+.prt2>small.w{color:hsl(var(--warning-ink));font-weight:500}
+.jok>.ic{flex:none}
+.kmq{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:14px;background:hsl(var(--muted)/.5)}
+.kmq1{display:flex;align-items:center;gap:10px}
+.kmqt{flex:1;min-width:0;display:flex;flex-direction:column}
+.kmqt b{font:600 14.5px Inter}.kmqt small{font-size:13px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kmqv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kmqv>div{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:12px;background:hsl(var(--card))}
+.kmqv small{font-size:12.5px;color:hsl(var(--muted-foreground))}.kmqv b{font:600 16px Inter}.kmqv span{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.kmqp{display:flex;align-items:center;gap:6px;font-size:13px;color:hsl(var(--muted-foreground))}
+.kmqp .ic{flex:none}
+.nokm.on{background:hsl(var(--primary)/.11)!important;color:hsl(var(--primary-ink))}

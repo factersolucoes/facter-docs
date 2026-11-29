@@ -89,6 +89,22 @@
       "hint": "O Truck ajusta com o uso"
     },
     {
+      "id": "use4",
+      "lane": "first",
+      "label": "Usar os 4 planos",
+      "frame": "notebook-1",
+      "state": "use4",
+      "hint": "Antes de salvar, o que muda na frota com os 4"
+    },
+    {
+      "id": "savedag4",
+      "lane": "first",
+      "label": "4 planos na agenda",
+      "frame": "notebook-1",
+      "state": "savedag4",
+      "hint": "A agenda filtrada pelos 4 planos"
+    },
+    {
       "id": "p-firstB",
       "lane": "first",
       "label": "Celular · sem histórico",
@@ -99,10 +115,18 @@
     {
       "id": "saved",
       "lane": "planos",
-      "label": "8 · Salvo",
+      "label": "Versão 4 salva",
       "frame": "notebook-1",
       "state": "saved",
-      "hint": "O plano novo na lista, com a agenda a um toque"
+      "hint": "De volta na lista, com o plano marcado"
+    },
+    {
+      "id": "savedag",
+      "lane": "planos",
+      "label": "8 · Na agenda",
+      "frame": "notebook-1",
+      "state": "savedag",
+      "hint": "A agenda filtrada pelo plano, com as preventivas novas marcadas"
     },
     {
       "id": "sBig",
@@ -273,6 +297,30 @@
       "hint": "Salto impossível não trava; fica a conferir"
     },
     {
+      "id": "kmpick",
+      "lane": "km",
+      "label": "Escolher a placa",
+      "frame": "celular-1",
+      "state": "kmpick",
+      "hint": "Tocar na placa abre a busca"
+    },
+    {
+      "id": "kmnf",
+      "lane": "km",
+      "label": "Placa não encontrada",
+      "frame": "celular-1",
+      "state": "kmnf",
+      "hint": "Confira as letras ou busque pela frota"
+    },
+    {
+      "id": "kmcpl",
+      "lane": "km",
+      "label": "Engate mudou",
+      "frame": "celular-1",
+      "state": "kmcpl",
+      "hint": "Esta carreta está com outro cavalo? Trocar engate"
+    },
+    {
       "id": "veh",
       "lane": "veiculo",
       "label": "Plano no cavalo",
@@ -319,6 +367,30 @@
       "frame": "notebook-1",
       "state": "leave",
       "hint": "Confirma só o que se perde"
+    },
+    {
+      "id": "leave4",
+      "lane": "fallback",
+      "label": "Sair sem salvar · plano em uso",
+      "frame": "notebook-1",
+      "state": "leave4",
+      "hint": "O plano em uso continua como estava"
+    },
+    {
+      "id": "conflict2",
+      "lane": "fallback",
+      "label": "Mudaram a mesma preventiva",
+      "frame": "notebook-1",
+      "state": "conflict2",
+      "hint": "Os dois valores; escolher qual vale"
+    },
+    {
+      "id": "offline",
+      "lane": "fallback",
+      "label": "Sem sinal",
+      "frame": "notebook-1",
+      "state": "offline",
+      "hint": "O rascunho fica guardado; salvar espera a conexão"
     },
     {
       "id": "notrig",
@@ -667,8 +739,8 @@
     },
     {
       "from": "review",
-      "to": "saved",
-      "label": "Salvar plano"
+      "to": "savedag",
+      "label": "Salvar e ver na agenda"
     },
     {
       "from": "first",
@@ -781,6 +853,46 @@
     {
       "from": "p-new",
       "to": "p-new2"
+    },
+    {
+      "from": "review4",
+      "to": "saved",
+      "label": "Salvar versão 4"
+    },
+    {
+      "from": "first",
+      "to": "use4",
+      "label": "Usar os 4 planos"
+    },
+    {
+      "from": "use4",
+      "to": "savedag4",
+      "label": "Salvar e ver na agenda"
+    },
+    {
+      "from": "conflict",
+      "to": "conflict2",
+      "label": "Mesma preventiva"
+    },
+    {
+      "from": "leave",
+      "to": "leave4",
+      "label": "Plano em uso"
+    },
+    {
+      "from": "p-km",
+      "to": "kmpick",
+      "label": "Tocar na placa"
+    },
+    {
+      "from": "kmpick",
+      "to": "kmnf",
+      "label": "Não achou"
+    },
+    {
+      "from": "p-km",
+      "to": "kmcpl",
+      "label": "Engate"
     }
   ],
   "notes": [

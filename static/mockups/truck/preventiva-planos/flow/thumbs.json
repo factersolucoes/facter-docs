@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T18:37:17.789Z",
+  "generatedAt": "2026-11-29T18:46:24.727Z",
   "frames": {
     "list": {
       "width": 1440,
@@ -17,11 +17,23 @@
       "width": 1440,
       "height": 900
     },
+    "use4": {
+      "width": 1440,
+      "height": 900
+    },
+    "savedag4": {
+      "width": 1440,
+      "height": 900
+    },
     "p-firstB": {
       "width": 414,
       "height": 868
     },
     "saved": {
+      "width": 1440,
+      "height": 900
+    },
+    "savedag": {
       "width": 1440,
       "height": 900
     },
@@ -109,6 +121,18 @@
       "width": 1440,
       "height": 900
     },
+    "kmpick": {
+      "width": 414,
+      "height": 868
+    },
+    "kmnf": {
+      "width": 414,
+      "height": 868
+    },
+    "kmcpl": {
+      "width": 414,
+      "height": 868
+    },
     "veh": {
       "width": 1440,
       "height": 900
@@ -130,6 +154,18 @@
       "height": 900
     },
     "leave": {
+      "width": 1440,
+      "height": 900
+    },
+    "leave4": {
+      "width": 1440,
+      "height": 900
+    },
+    "conflict2": {
+      "width": 1440,
+      "height": 900
+    },
+    "offline": {
       "width": 1440,
       "height": 900
     },

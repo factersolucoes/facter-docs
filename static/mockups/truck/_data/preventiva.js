@@ -59,7 +59,7 @@ const CARDS=[
   {id:'rtc',name:'RTC9K21',parts:[['RTC9K21','car']],where:'road',plan:'gra',prev:[['RTC9K21','Km a conferir','nokm','desde ontem']],nokm:{kind:'jump',reading:'412.900 km',jump:'9.800 km em um dia',who:'Motorista',when:'ontem às 18h',last:'403.100 km em ter 24/11'}},
 ];
 const DONE=[
-  {id:'d1',name:'C-512',parts:[['QRT6M30','cav'],['RTN2B11','car']],svc:'Preventiva 20 mil',when:'feita ter 24/11',os:'1031',dur:'levou 1 h 20'},
+  {id:'d1',name:'C-512',parts:[['QRT6M30','cav'],['RTN2B11','car']],svc:'Preventiva carreta 40 mil',when:'feita ter 24/11',os:'1031',dur:'levou 2 h 50',partial:{done:['Rolamentos de cubo','Lonas de freio, eixos 1 a 3','Torque das rodas'],missing:'Buchas da suspensão',km:'412.300 km'}},
   {id:'d2',name:'QRT3K18',parts:[['QRT3K18','cav']],svc:'Lubrificação carreta 15 dias',when:'feita seg 23/11',os:'1027',dur:'levou 40 min'}];
 
 const RANK={over:0,week:1,next:2,nokm:3};

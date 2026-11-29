@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T18:37:57.986Z",
+  "generatedAt": "2026-11-29T18:47:00.631Z",
   "frames": {
     "v-board": {
       "width": 1440,
@@ -176,6 +176,18 @@
     "sOff": {
       "width": 1440,
       "height": 900
+    },
+    "partial": {
+      "width": 1440,
+      "height": 900
+    },
+    "nokm": {
+      "width": 1440,
+      "height": 900
+    },
+    "p-nokm": {
+      "width": 414,
+      "height": 868
     },
     "loading": {
       "width": 1440,
