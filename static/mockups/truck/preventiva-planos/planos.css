@@ -504,3 +504,51 @@
 .pp-mgh{font:600 13px Inter!important;color:hsl(var(--foreground)/.7)}
 .pp-mc .l3 .pp-mut2{margin-left:auto}
 .dark .pp-ntabs span.on{background:hsl(var(--muted))}
+/* plans as cards (v3): header without big number, sections with responsive card grid */
+.pp-head{flex:none;display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:20px;background:hsl(var(--card));box-shadow:var(--e1)}
+.pp-hl{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.pp-desc{font-size:14.5px;color:hsl(var(--foreground)/.8);text-wrap:pretty}
+.pp-head .pp-cov{padding:0}
+.pp-sec{display:flex;flex-direction:column;gap:10px}
+.pp-sh{display:flex;align-items:baseline;gap:8px;padding:6px 4px 0;font:600 15px Inter;color:hsl(var(--foreground))}
+.pp-sh span{font:500 13.5px Inter;color:hsl(var(--muted-foreground))}
+.pp-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@container pp (min-width:1500px){.pp-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container pp (max-width:720px){.pp-cards{grid-template-columns:minmax(0,1fr)}}
+.pp-card{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:20px;background:hsl(var(--card));box-shadow:0 1px 2px hsl(var(--foreground)/.05),0 8px 24px -16px hsl(var(--foreground)/.22);cursor:pointer;transition:transform .15s ease-out,box-shadow .15s ease-out}
+.pp-card:hover{transform:translateY(-2px);box-shadow:0 2px 4px hsl(var(--foreground)/.05),0 14px 30px -16px hsl(var(--foreground)/.3)}
+.pp-card.on,.pp-card.hl{box-shadow:0 0 0 2px hsl(var(--primary)),0 8px 24px -16px hsl(var(--foreground)/.22)}
+.pp-card.sk{cursor:default}
+.pp-ct{display:flex;align-items:center;gap:12px;min-width:0}
+.pp-ct .pp-tag{margin-left:auto;align-self:flex-start}
+.pp-cic{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:12px;background:hsl(var(--primary)/.1);color:hsl(var(--primary))}
+.pp-cic.w{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.pp-cn{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.pp-cn b{font:600 16px Inter;color:hsl(var(--foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-cn small{font-size:13px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-cs{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4px;padding:10px 14px;border-radius:14px;background:hsl(var(--muted)/.55)}
+.pp-cs>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pp-cs small{font-size:11.5px;color:hsl(var(--muted-foreground))}
+.pp-cs b{font:600 15px Inter;color:hsl(var(--foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.pp-cs b.p{color:hsl(var(--primary-ink))}
+.pp-cb{display:flex;align-items:center;gap:12px;min-width:0}
+.pp-cst{display:inline-flex;align-items:center;gap:6px;min-width:0;font:500 13.5px Inter;color:hsl(var(--foreground)/.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-cst.d{color:hsl(var(--danger-ink))}.pp-cst.d .ic{color:hsl(var(--danger))}
+.pp-cst.w .ic{color:hsl(var(--warning))}
+.pp-cst.ok{color:hsl(var(--success-ink))}.pp-cst.ok .ic{color:hsl(var(--success))}
+.pp-cb .lk{margin-left:auto;font-size:13.5px}
+.pp-cb .pp-pm{margin-right:-6px}
+.pp-nocard{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:20px;background:hsl(var(--warning-soft)/.45)}
+.pp-noi{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px}
+.pp-noi .fx-btn{white-space:nowrap}
+.pp-mcov{flex-direction:column;align-items:flex-start}
+.pp-pw .pp-cs{grid-template-columns:1fr 1fr;row-gap:8px}
+.pp-pw .pp-cs>span:first-child{grid-column:1/-1}
+.pp-pw .pp-sec{gap:8px}
+.dark .pp-cs b.p{color:hsl(var(--info-ink))}
+.dark .pp-cic{color:hsl(var(--info-ink))}
+@container pp (max-width:760px){.pp-head{flex-wrap:wrap}.pp-head .pp-r{margin-left:auto}}
+.pp-card.pp-on{box-shadow:0 0 0 2px hsl(var(--primary)),0 8px 24px -16px hsl(var(--foreground)/.22)}
+.pp-pw .pp-cards{grid-template-columns:minmax(0,1fr)}
+.pp-mcov{flex-direction:row;flex-wrap:wrap}
+.pp-mcov .pp-bar{order:3}
