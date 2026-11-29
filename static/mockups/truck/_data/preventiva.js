@@ -27,7 +27,7 @@ const PLANS=[
   {id:'gra',g:'Tipos de veículo',name:'Carreta graneleira 3 eixos',sub:'Graneleiras e basculantes',to:'18 carretas',vehicles:18,n:3,upd:'20/10'},
   {id:'mk',g:'Modelos',name:'Volvo FMX 500 com munck',sub:'Caminhão com guindaste',to:'3 caminhões',vehicles:3,n:2,upd:'03/09'},
   {id:'sca',g:'Modelos',name:'Scania R 450',sub:'Cavalos da operação Suzano',to:'14 cavalos',vehicles:14,n:4,upd:'há 12 min',sap:1,sapPlan:'31207'}];
-const NO_PLAN=[{name:'3 cavalos novos',sub:'QRT7A10, QRT7A11 e QRT7A12',vehicles:3}];
+const NO_PLAN=[{name:'3 cavalos novos',sub:'QRT7A10, QRT7A11 e QRT7A12',vehicles:3,plates:[['QRT7A10','frota 851'],['QRT7A11','frota 852'],['QRT7A12','frota 853']],kind:'cavalos 6×4',match:'c64',why:'mesmo tipo, mesmos eixos'}];
 const SAP_ORDER='4000131';
 
 /* the agenda: one card per vehicle or set. parts = [plate, kind] in coupling order;

@@ -99,6 +99,12 @@ function listPage(o={}){o={after:1,...o};
   return `<div class="bd pp pp-list ${o.cls||''}">${listHead(o)}<div class="pp-scroll">${planGroups(o)}</div>${o.toast||''}${o.over||''}</div>`;}
 const toast=(icon,text,action,undo)=>`<div class="pp-toast" role="status">${ic(icon,'s16')}<span>${text}</span>${action?`<span class="pp-ta">${action}</span>`:''}${undo?`<span class="pp-cd">${undo}</span>`:''}</div>`;
 
+
+/* the vehicles without a plan, opened from the guide */
+function noPlanDrawer(){const np=D.NO_PLAN[0],pl=D.PLANS.find(p=>p.id===np.match);
+  const head=`<div class="phd"><div class="ph"><div class="t"><h2>Veículos sem plano</h2><p>${np.vehicles} ${np.kind}</p></div>${xb('go:list')}</div></div>`;
+  const body=`<div class="sec plain pp-s"><div class="prows">${np.plates.map(([pl2,f])=>`<div class="prow fit"><span class="jfi">${ic('truck','s14')}</span><div class="prt2"><b>${pl2}</b><small>Cavalo 6×4 · ${f}</small></div><span class="prr">${tag('Sem plano','plain')}</span></div>`).join('')}</div></div>`;
+  return `<div class="scrim" ${go('list')}></div><aside class="pnl drawer pp-dr">${head}<div class="pb">${body}</div><div class="pf"><div class="bb">${btn('Fechar',{variant:'ghost'})}<span ${go('new')}>${btn('Dar um plano a eles',{action:1,icon:'plus'})}</span></div></div></aside>`;}
 /* ---------- first run: suggested plans ---------- */
 const SUG={
   A:[{name:'Bitrem florestal',icon:'link-simple',to:'14 conjuntos · 42 veículos',n:7,hint:'A lona tem durado 58 mil km aqui'},
@@ -468,6 +474,8 @@ function web(s,dev){DEV=dev;
   const E=o=>editor({...o,cls});
   switch(s){
     case 'list': return L({});
+    case 'semplano': return L({over:noPlanDrawer()});
+
     case 'new': return L({over:newDialog(1,'set')});
     case 'newtype': return L({over:newDialog(1,'type')});
     case 'newpick': return L({over:newDialog(2)});
@@ -645,39 +653,42 @@ function gate(s){switch(s){case 'gsearch':return gateSearch();case 'gnf':return 
 
 /* ---------- Guia da tela (../_kit/guide.js): the plans' tours, read as a first-time planner ---------- */
 const txt=(app,sel)=>(app.querySelector(sel)?.textContent||'').replace(/\s+/g,' ').trim();
+/* static teaching text (i18n): never the values shown on screen */
+const pst=(sel,t,l,o={})=>[sel,t,l,o.fx||'',o.act||null,o.tip||''];
 const PGUIDE=FXGuide.create({key:'fx-guide:rafael-lima:preventiva-planos',renders:/^(pl|ph|gt)$/,primary:'pl',
   kindOf:app=>app.querySelector('.pp-g .pp-kmd')?'gatekm':app.querySelector('.pp-g')?'gate':app.querySelector('.pv')?'veh':app.querySelector('.pp-dr .pp-trs,.pp-dr .pp-ein')?'pkg':app.querySelector('.pp-edw')?'editor':app.querySelector('.fx-device.phone')?'phlist':'list',
   steps:{
-    list:app=>[['.pp-stats .pp-stat:first-child','Quanto da frota está protegida',`${txt(app,'.pp-stat:first-child b')} veículos. Cada veículo coberto avisa antes de vencer`],
-      ['.pp-stats .pp-stat:nth-child(2)','Estes veículos não avisam quando vence','Sem plano, nenhuma preventiva entra na agenda: só quebram e param. Ver quem e dar um plano a eles'],
-      ['.pp-card','Uma regra para muitos veículos','Mude o plano e vale para todos os veículos dele'],
-      ['.pp-card .pp-cst','Tem algo vencido neste plano?','Vermelho é preventiva vencida em algum veículo: veja na agenda'],
-      ['.fx-ph .fx-pha','Começar sem partir do zero','Os planos sugeridos já vêm com os intervalos da sua frota']],
-    editor:()=>[['.pp-grp header','Cada veículo conta do seu jeito','O cavalo vence pelo painel; cada carreta, pelos km rodados engatada'],
-      ['.pp-pk','O que fazer e quando','Mude o intervalo e a agenda recalcula todos os veículos do plano'],
-      ['.pp-pk .vin','O que vai para a OS','Serviços e peças entram juntos na OS: a peça certa já separada'],
-      ['.pp-sum','Para quem vale e o que junta','Conjunto novo desse modelo entra sozinho. Exceção muda a regra de um veículo só'],
-      ['.fx-pha>span:last-child','Nada muda sem você ver','Conferir mostra quantos veículos mudam antes de salvar']],
-    pkg:()=>[['.pp-dr .pp-trs|.pp-dr .pp-ein','Quando vence','Pelo que chegar primeiro: km, dias, horas de motor ou data'],
-      ['.pp-dr .pp-warn','Tempo para se planejar','Nesse prazo ela aparece na agenda e pode entrar junto numa parada'],
-      ['.pp-dr .pp-svs|.pp-dr .pp-esug','O que o mecânico vai fazer','Toque num serviço para escolher a posição e as peças'],
-      ['.pp-dr .pf .bb>span:last-child','Ainda não salvou','Pronto volta para o plano. Só Conferir e salvar muda a frota']],
+    list:()=>[pst('.pp-stats .pp-stat:first-child','Quanto da frota está protegida','Veículo coberto avisa antes de vencer; o que falta aparece ao lado',{tip:'Decide se vale criar planos para os tipos que ainda faltam'}),
+      pst('.pp-stats .pp-stat:nth-child(2)','Estes veículos não avisam quando vence','Sem plano, nenhuma preventiva entra na agenda: eles só quebram e param',{act:['Ver os veículos sem plano','semplano','arrow-right'],tip:'Use para decidir quais veículos ganham plano primeiro: comece pelos que mais rodam'}),
+      pst('.pp-card','Uma regra para muitos veículos','Mude o plano e vale para todos os veículos dele'),
+      pst('.pp-card .pp-cst','Tem algo vencido neste plano?','Vermelho é preventiva vencida em algum veículo do plano',{act:['Ver na agenda','savedag','calendar-check'],tip:'Vencida que se repete pode ser intervalo longo demais: decide qual plano revisar'}),
+      pst('.fx-ph .fx-pha','Começar sem partir do zero','Os planos sugeridos já vêm com os intervalos da sua frota')],
+    editor:()=>[pst('.pp-grp header','Cada veículo conta do seu jeito','O cavalo vence pelo painel; cada carreta, pelos km rodados engatada'),
+      pst('.pp-pk','O que fazer e quando','Mude o intervalo e a agenda recalcula todos os veículos do plano',{tip:'Se esta preventiva vive vencida, decide encurtar o intervalo'}),
+      pst('.pp-pk .vin','O que vai para a OS','Serviços e peças entram juntos na OS',{tip:'Ajuda a decidir o que comprar antes da parada'}),
+      pst('.pp-sum','Para quem vale e o que junta','Conjunto novo desse modelo entra sozinho. Exceção muda a regra de um veículo só',{tip:'Decide se uma carreta de rota pesada precisa de regra própria'}),
+      pst('.fx-pha>span:last-child','Nada muda sem você ver','Conferir mostra quantos veículos mudam antes de salvar',{tip:'Decide se o impacto na agenda da semana cabe na oficina'})],
+    pkg:()=>[pst('.pp-dr .pp-trs|.pp-dr .pp-ein','Quando vence','Pelo que chegar primeiro: km, dias, horas de motor ou data'),
+      pst('.pp-dr .pp-warn','Tempo para se planejar','Nesse prazo ela aparece na agenda e pode entrar junto numa parada',{tip:'Decide com quanta antecedência a oficina precisa saber'}),
+      pst('.pp-dr .pp-svs|.pp-dr .pp-esug','O que o mecânico vai fazer','Cada serviço com a posição no veículo e as peças'),
+      pst('.pp-dr .pf .bb>span:last-child','Ainda não salvou','Pronto volta para o plano. Só Conferir e salvar muda a frota')],
     veh:app=>{const car=/RTE1J77/.test(txt(app,'.pv-line h1,.fx-tt'));return [
-      ['.pv-hero|.pv-hc',car?'Resolva hoje':'Dá para adiantar hoje',car?'A Preventiva carreta 40 mil já venceu e o conjunto está no pátio: incluir na OS 1042 resolve agora':'A Preventiva 20 mil vence em 1.200 km e o conjunto está no pátio: inclua na OS 1042'],
-      ['.pv-tl|.pv-mo','Quando volta para a oficina','Cada preventiva na data prevista pelos 640 km por dia: dá para planejar as paradas'],
-      ['.pv-card:has(.pv-kmb)',car?'Por que o km da carreta importa':'O km prevê as datas',car?'As preventivas da carreta vencem por km; sem o cavalo engatado, ela não soma':'Leitura errada desloca todas as datas. Registre na portaria'],
-      ['.pv-card:has(.pv-exs)|.pv-card:has(.pp-ein)',car?'Esta carreta tem regra própria':'Sem regra própria',car?'Rota de serra gasta mais lona: por isso a cada 30 mil km':'Este cavalo segue o plano como está'],
-      ['.pv-prs','Tudo que o plano pede','E quando foi a última vez. O que nunca foi feito aparece aqui']];},
-    phlist:()=>[['.pp-ptabs','O que vence agora','Em Agenda ficam as preventivas que vencem'],
-      ['.pp-mcov','Quanto da frota está protegida','Veja quem está sem plano: esses não avisam quando vence'],
-      ['.pp-card','Uma regra para muitos veículos','Toque para ver as preventivas do plano'],
-      ['.pfab','Faltou algo? Crie aqui','Plano de preventiva, preventiva avulsa ou registrar km']],
-    gate:()=>[['.pp-gs','Registrar sem digitar','Ler placa usa a câmera. A busca aceita placa ou frota'],
-      ['.pp-gc','Já sabemos quem chega','Toque no veículo esperado: o último km já está aqui'],
-      ['.pp-gdone','Quem já passou hoje','Toque para corrigir um registro']],
-    gatekm:()=>[['.pp-gv','Confira o veículo','Placa errada põe o km no veículo errado'],
-      ['.pp-kmd','O km decide quando vence','Esperado perto de 412.400. Número muito diferente fica a conferir'],
-      ['.pp-kmf','Depois, as carretas','Elas somam o km do cavalo: confira as que chegaram com ele']]},
+      pst('.pv-hero|.pv-hc','O que fazer primeiro','A preventiva que vence antes e se dá para fazer na OS aberta',{tip:'Decide se inclui agora, com o conjunto parado, ou marca um dia'}),
+      pst('.pv-tl|.pv-mo','Quando volta para a oficina','Cada preventiva na data prevista pelo km por dia',{tip:'Use para combinar a parada com a transportadora antes de vencer'}),
+      car?pst('.pv-card:has(.pv-kmb)','Por que o km da carreta importa','As preventivas da carreta vencem por km; sem o cavalo engatado, ela não soma',{tip:'Se o km parar de subir, a carreta está sem cavalo: confira o engate'})
+         :pst('.pv-card:has(.pv-kmb)','O km prevê as datas','Leitura errada desloca todas as datas',{tip:'Se o km por dia mudar muito, confira a leitura na portaria'}),
+      pst('.pv-card:has(.pv-exs)|.pv-card:has(.pp-ein)','Regra própria deste veículo','Exceções mudam a regra só aqui, com o motivo',car?{tip:'Decide se a regra própria ainda faz sentido quando a rota mudar'}:{}),
+      pst('.pv-prs','Tudo que o plano pede','E quando foi a última vez. O que nunca foi feito aparece aqui')];},
+    phlist:()=>[pst('.pp-ptabs','O que vence agora','A agenda mostra as preventivas que vencem, de todos os planos'),
+      pst('.pp-mcov','Quanto da frota está protegida','Os sem plano não avisam quando vence',{tip:'Decide quais veículos ganham plano primeiro'}),
+      pst('.pp-card','Uma regra para muitos veículos','Mude o plano e vale para todos os veículos dele'),
+      pst('.pfab','Faltou algo? Crie aqui','Plano de preventiva, preventiva avulsa ou registrar km')],
+    gate:()=>[pst('.pp-gs','Registrar sem digitar','Ler placa usa a câmera. A busca aceita placa ou frota'),
+      pst('.pp-gc','Já sabemos quem chega','O último km de cada um já está aqui',{act:['Registrar um veículo','gkm','arrow-right']}),
+      pst('.pp-gdone','Quem já passou hoje','Dá para corrigir um registro feito hoje')],
+    gatekm:()=>[pst('.pp-gv','Confira o veículo','Placa errada põe o km no veículo errado'),
+      pst('.pp-kmd','O km decide quando vence','Mostramos o esperado pelo km por dia. Muito diferente fica a conferir',{tip:'Número muito longe do esperado? Confira o painel antes de registrar'}),
+      pst('.pp-kmf','Depois, as carretas','Elas somam o km do cavalo: confira as que chegaram com ele')]},
   gloss:()=>[
     ['No plano',[[`<span class="pp-tag plain">Preventiva 20 mil</span>`,'Preventiva','Um conjunto de serviços e peças feito de uma vez'],
       [`<span class="sg-tg">${ic('road-horizon','s14')}km</span><span class="sg-tg">${ic('calendar-blank','s14')}dias</span>`,'Quando fazer','Vence pelo que chegar primeiro: km, dias, horas ou data'],
@@ -712,7 +723,7 @@ function navFor(app,veh){const side=app.querySelector('.fx-side');if(side){const
   const mset=(m,on)=>{if(!m)return;m.classList.toggle('on',on);const i=m.querySelector(':scope>i');if(on&&!i)m.insertAdjacentHTML('beforeend','<i></i>');if(!on&&i)i.remove();};mset(ati,veh);mset(more,!veh);}
 function titles(k,s){document.querySelectorAll(`[data-render="${k}"]`).forEach(el=>{const app=el.closest('fx-app');if(!app)return;const [eb,tt]=k==='ph'?phTitle(s):titleOf(s);const e1=app.querySelector('.fx-eb'),e2=app.querySelector('.fx-tt');if(e1)e1.textContent=eb;if(e2){e2.textContent=tt;e2.title=tt;}
   navFor(app,eb==='Veículos');
-  if(k!=='pl')return;const LIST=['archiveo','archive2','use4','list','new','newtype','newpick','newcopy','newcopy2','saved','archive','archived','loading','first','firstB','nores','noperm','error','sBig','sLong'];const EDS=[...EDIT_STATES,'sap','sapsync','hours','sRodo','veh','vehcar'];const isList=LIST.includes(s)||EDS.includes(s);
+  if(k!=='pl')return;const LIST=['semplano','archiveo','archive2','use4','list','new','newtype','newpick','newcopy','newcopy2','saved','archive','archived','loading','first','firstB','nores','noperm','error','sBig','sLong'];const EDS=[...EDIT_STATES,'sap','sapsync','hours','sRodo','veh','vehcar'];const isList=LIST.includes(s)||EDS.includes(s);
   app.querySelector('.fx-device')?.classList.toggle('pp-plain',isList);app.querySelector('.fx-body')?.classList.toggle('pp-p6',isList);
   let cr=app.querySelector('.pp-crumb');const cons=app.querySelector('.fx-cons');if(cons&&!cr){cr=document.createElement('div');cr.className='fx-crumb pp-crumb';cons.before(cr);}if(cr)cr.innerHTML=eb==='Veículos'?`<span class="pp-bc">Veículos</span><span class="pp-bcs">/</span>${tt}`:EDS.includes(s)?`<span class="pp-bc">Preventiva</span><span class="pp-bcs">/</span><span class="pp-bc">Planos</span><span class="pp-bcs">/</span>${tt}`:'Preventiva';
   const ct=app.querySelector('.fx-ct');if(!ct)return;let nt=app.querySelector('.pp-ntabs');if(!nt){nt=document.createElement('div');nt.className='pp-ntabs';nt.setAttribute('role','tablist');ct.appendChild(nt);}

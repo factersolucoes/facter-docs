@@ -2,7 +2,8 @@
    "?" next to the avatar opens a spotlight tour on the real elements of the current view,
    one element at a time; a first-visit invitation shows once per user and screen;
    the last step offers "O que é cada coisa" and "Isso ajudou?".
-   FXGuide.create({key, renders, primary, kindOf(app), steps:{kind:()=>[[selector('|' = union), title, line, fx]]},
+   The guide is static teaching text (it goes to i18n): it never repeats values shown on screen.
+   FXGuide.create({key, renders, primary, kindOf(app), steps:{kind:app=>[[selector('|' = union), title, line, fx, [actionLabel, state, icon], tip]]},
      gloss:()=>[[group,[[visualHtml,title,line]]]], nudge:{title,sub,highlights:[[icon,text]],preview:'board'|'plans'}})
    returns {boot, apply(renderKey,{act,kind,at}), close}. Needs window.FX (kit.js). */
 (function(){
@@ -23,7 +24,7 @@ function create(cfg){
   function layer(app){const sc=screenOf(app);let l=sc.querySelector(':scope>.sg-layer');if(!l){l=document.createElement('div');l.className='sg-layer';sc.appendChild(l);}return l;}
   function start(app,kind,at=0){close();markSeen();S.app=app;S.last=app;const k=kind||cfg.kindOf(app);const fn=cfg.steps[k]||cfg.steps[Object.keys(cfg.steps)[0]];
     S.steps=fn(app).filter(([sel])=>find(app,sel).length);if(!S.steps.length){S.app=null;return;}S.i=Math.max(0,Math.min(at,S.steps.length-1));show();}
-  function show(){const app=S.app;if(!app||!S.steps[S.i])return;const [sel,title,line,fx]=S.steps[S.i];const els=find(app,sel);if(!els.length){close(app);return;}
+  function show(){const app=S.app;if(!app||!S.steps[S.i])return;const [sel,title,line,fx,act,tip]=S.steps[S.i];const els=find(app,sel);if(!els.length){close(app);return;}
     try{els[0].scrollIntoView({block:'nearest',inline:'nearest'});}catch(e){}
     const rs=els.map(e=>rectOf(app,e));const x0=Math.min(...rs.map(q=>q.x)),y0=Math.min(...rs.map(q=>q.y)),x1=Math.max(...rs.map(q=>q.x+q.w)),y1=Math.max(...rs.map(q=>q.y+q.h));
     const r={...rs[0],x:x0,y:y0,w:x1-x0,h:y1-y0},pad=6,l=layer(app),last=S.i===S.steps.length-1,n=S.steps.length;
@@ -36,7 +37,7 @@ function create(cfg){
     const dots=`<span class="sg-dots" aria-label="Passo ${S.i+1} de ${n}">${Array.from({length:n},(_,k)=>`<i class="${k===S.i?'on':''}"></i>`).join('')}</span>`;
     cEl.innerHTML=`<div class="sg-ch">${fx==='new'?'<b class="sg-new">Novo</b>':''}${dots}<span class="sg-x" role="button" tabindex="0" data-sg="close" aria-label="Fechar">${ic('x','s14')}</span></div>
       ${fx==='drag'?`<div class="sg-mini" aria-hidden="true"><div class="sg-mc"><span>A agendar</span></div><div class="sg-mc to"><span>Agendada</span></div><i class="sg-mm"><b></b><b></b></i></div>`:''}
-      <b class="sg-tt">${title}</b><p class="sg-tx">${line}</p>
+      <b class="sg-tt">${title}</b><p class="sg-tx">${line}</p>${tip?`<p class="sg-tip"><span>${ic('sparkle','s12')}</span><span><b>Dica:</b> ${tip}</span></p>`:''}${act?`<span class="sg-act" data-sg="act" data-st="${act[1]}" role="button" tabindex="0">${ic(act[2]||'arrow-right','s14')}${act[0]}</span>`:''}
       ${last?`<div class="sg-more"><span class="lk sg-gl" data-sg="gloss" role="button" tabindex="0">${ic('info','s14')}O que é cada coisa</span><span class="sg-fb"><span>Isso ajudou?</span><span class="sg-yn" data-sg="yes" role="button" tabindex="0">Sim</span><span class="sg-yn" data-sg="no" role="button" tabindex="0">Não</span></span></div>`:''}
       <div class="sg-ac">${S.i?`<span data-sg="prev">${btn('Voltar',{variant:'ghost',size:'sm'})}</span>`:'<span></span>'}<span data-sg="${last?'close':'next'}">${btn(last?'Entendi':'Próximo',{action:1,size:'sm'})}</span></div>`;
     const ch=cEl.getBoundingClientRect().height/zoomOf(app)||200;
@@ -76,6 +77,7 @@ function create(cfg){
     if(!app||!mine(app))return false;S.last=app;if(!t)return false;e.preventDefault();e.stopPropagation();const a=t.dataset.sg;
     if(a==='open'){dot(app,false);start(app,app.dataset.sgNews?'news':null);delete app.dataset.sgNews;}
     else if(a==='next'){S.i++;show();}else if(a==='prev'){S.i--;show();}else if(a==='close'){close(app);}else if(a==='gloss'){gloss(app);}
+    else if(a==='act'){const k=app.querySelector('[data-render]').dataset.render;close(app);const b=document.querySelector(`.states[data-for="${k}"] button[data-s="${t.dataset.st}"]`);if(b)b.click();}
     else if(a==='later'){markSeen();close(app);}else if(a==='go'){start(app);}
     else if(a==='yes'||a==='no'){const fb=t.closest('.sg-fb');if(fb)fb.innerHTML=`<span>${a==='yes'?'Obrigado':'Obrigado. Vamos melhorar este guia'}</span>`;}
     return true;}

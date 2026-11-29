@@ -929,6 +929,14 @@
       "frame": "portaria-1",
       "state": "gveh",
       "hint": "Do registrado, Ver o veículo"
+    },
+    {
+      "id": "semplano",
+      "lane": "planos",
+      "label": "Veículos sem plano",
+      "frame": "notebook-1",
+      "state": "semplano",
+      "hint": "Aberto pelo guia: Ver os 3 veículos"
     }
   ],
   "arrows": [

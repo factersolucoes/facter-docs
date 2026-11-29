@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T20:50:40.981Z",
+  "generatedAt": "2026-11-29T20:56:11.272Z",
   "frames": {
     "sg-first": {
       "width": 1440,
@@ -428,6 +428,10 @@
     "e-gate": {
       "width": 414,
       "height": 868
+    },
+    "semplano": {
+      "width": 1440,
+      "height": 900
     }
   }
 }
