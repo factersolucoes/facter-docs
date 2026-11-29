@@ -554,17 +554,17 @@ function phone(s){
 const C320=D.card('c320');
 const setMark=(c,warn)=>mark(c.parts.map(([pl,k])=>[pl,k,warn&&pl===warn?'w':'']));
 const ARRIVING=[
-  {pl:'QRT4B22',kind:'cav',set:C320,why:'C-320 · voltou da viagem',last:'411.900 km'},
-  {pl:'QRT1A09',kind:'cav',set:D.card('q1a'),why:'Cavalo solto · voltou da viagem',last:'398.700 km'},
-  {pl:'QRT5F80',kind:'cav',set:D.card('c072'),why:'C-072 · fim da viagem hoje',last:'287.300 km'}];
+  {pl:'QRT4B22',kind:'cav',set:C320,why:'C-320 · voltou de viagem',last:'411.900 km'},
+  {pl:'QRT1A09',kind:'cav',set:D.card('q1a'),why:'Cavalo solto · voltou de viagem',last:'398.700 km'},
+  {pl:'QRT5F80',kind:'cav',set:D.card('c072'),why:'C-072 · chega hoje',last:'287.300 km'}];
 const gHead=(inner,o={})=>`<div class="phead pp-gh ${o.slim?'slim':''}">${inner}</div>`;
-const gSearch=(q,o={})=>`<div class="pp-gs ${q?'on':''}" role="search">${ic('magnifying-glass','s20')}<span class="pp-gsq">${q?`<b>${q}</b>`:'Placa ou número de frota'}</span>${q?`<span class="pp-gx" ${go('gate')} role="button" aria-label="Limpar">${ic('x','s16')}</span>`:''}<span class="pp-cam" role="button">${ic('scan','s16')}Ler placa</span></div>`;
+const gSearch=(q,o={})=>`<div class="pp-gs ${q?'on':''}" role="search">${ic('magnifying-glass','s20')}<span class="pp-gsq">${q?`<b>${q}</b>`:'Placa ou número de frota'}</span>${q?`<span class="pp-gx" ${go('gate')} role="button" aria-label="Limpar">${ic('x','s16')}</span>`:''}<span class="pp-cam" role="button" aria-label="Ler placa" title="Ler placa pela câmera">${ic('scan','s18')}<span class="pp-camt">Ler placa</span></span></div>`;
 const hl=(pl,q)=>q?pl.replace(q,`<mark>${q}</mark>`):pl;
 function gCard(a,q,o={}){const car=a.kind==='car';
-  return `<div class="pp-gc ${car?'car':''}" role="button" tabindex="0" ${go(o.to||'gkm')}><span class="pp-gci">${ic(car?'truck-trailer':'truck','s20')}</span><span class="pp-gct"><b><span>${hl(a.pl,q)}</span>${a.set?setMark(a.set):''}</b><small>${a.why}</small></span>${car?`<span class="pp-gck m"><small>km vem do cavalo</small><b>${a.cav}</b></span>`:`<span class="pp-gck"><small>último</small><b>${a.last}</b></span>`}${ic('caret-right','s16 pp-car')}</div>`;}
+  return `<div class="pp-gc ${car?'car':''}" role="button" tabindex="0" ${go(o.to||'gkm')}><span class="pp-gci">${ic(car?'truck-trailer':'truck','s20')}</span><span class="pp-gct"><b><span>${hl(a.pl,q)}</span>${a.set?setMark(a.set):''}${car?'':`<span class="pp-gkm">${a.last}</span>`}</b><small>${a.why}${car?` · km vem do ${a.cav}`:''}</small></span>${ic('caret-right','s16 pp-car')}</div>`;}
 const gWrap=(inner,cls='')=>`<div class="ph-wrap pm pml pp-pw pp-g ${cls}">${inner}<div class="safe"></div></div>`;
 function gateStart(){
-  return gWrap(`${gHead(gSearch(''))}<div class="pp-gl"><div class="pp-gsh"><h3>Chegando agora · ${ARRIVING.length}</h3></div>${ARRIVING.map(a=>gCard(a)).join('')}
+  return gWrap(`${gHead(gSearch(''))}<div class="pp-gl"><div class="pp-gsh"><h3>Chegando agora</h3><span class="pp-gcnt">${ARRIVING.length}</span></div>${ARRIVING.map(a=>gCard(a)).join('')}
     <div class="pp-gdone" role="button" aria-expanded="false"><span>Registrados hoje</span><span class="cnt">2</span>${ic('caret-down','s16')}</div></div>`);}
 function gateSearch(){const q='B2';
   const rows=[{pl:'QRT4B22',kind:'cav',set:C320,why:'Cavalo do C-320',last:'411.900 km'},{pl:'RTB2A41',kind:'car',set:D.card('c118'),why:'1ª carreta do C-118',cav:'QRT7C10'},{pl:'RTB2A42',kind:'car',set:D.card('c118'),why:'2ª carreta do C-118',cav:'QRT7C10'}];

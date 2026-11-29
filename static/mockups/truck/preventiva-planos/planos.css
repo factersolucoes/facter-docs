@@ -960,3 +960,9 @@
 .pv-mi.d>.ic{color:hsl(var(--danger-ink))}.pv-mi.w>.ic{color:hsl(var(--warning-ink))}
 .pv-tick.l{transform:none}
 .pv-phid small{font-size:14px!important;opacity:.9}
+.pp-gcnt{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:hsl(var(--primary-foreground)/.15);color:hsl(var(--primary-foreground));font:600 12.5px Inter}
+.pp-gct b{flex-wrap:nowrap}.pp-gkm{margin-left:auto;font:600 14px Inter;font-variant-numeric:tabular-nums;color:hsl(var(--foreground)/.85);white-space:nowrap}
+.pp-cam{background:hsl(var(--primary)/.12)!important;color:hsl(var(--primary))!important;height:44px}.pp-cam .ic{color:hsl(var(--primary))}
+.dark .pp-cam,.dark .pp-cam .ic{color:hsl(var(--info-ink))!important}
+.fx-device.phone .fx-screen[style*="320"] .pp-camt{display:none}
+.pp-gct b{min-width:0}.pp-gct b>span:first-child{flex:none}.pp-gct b .cm{flex:0 1 auto;min-width:0;overflow:hidden}.pp-gct small{white-space:normal;overflow:visible}
