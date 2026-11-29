@@ -181,18 +181,18 @@
       "clicks": [
         "[data-ixa=\"m:b:vi\"]"
       ],
-      "hint": "O conteúdo do pacote substitui a gaveta; a seta volta"
+      "hint": "O conteúdo da preventiva substitui a gaveta; a seta volta"
     },
     {
       "id": "g-uncheck",
       "lane": "drawer",
-      "label": "Desmarcar um pacote",
+      "label": "Desmarcar uma preventiva",
       "frame": "notebook-1",
       "state": "visit",
       "clicks": [
         "[data-ixa=\"pc:b\"]"
       ],
-      "hint": "O pacote desmarcado ganha as pílulas de adiar"
+      "hint": "A preventiva desmarcada ganha as pílulas de adiar"
     },
     {
       "id": "g-reason",
@@ -256,10 +256,10 @@
     {
       "id": "g-pk044",
       "lane": "drawer",
-      "label": "Pacotes variados",
+      "label": "Preventivas variadas",
       "frame": "notebook-1",
       "state": "pk044",
-      "hint": "Um pacote que inclui outro, um obrigatório, um anual e um por horas de motor"
+      "hint": "Uma preventiva que inclui outra, um obrigatório, um anual e um por horas de motor"
     },
     {
       "id": "g-sap",
@@ -547,7 +547,7 @@
       "clicks": [
         "[data-ixa=\"m:b:vi\"]"
       ],
-      "hint": "O conteúdo do pacote na folha"
+      "hint": "O conteúdo da preventiva na folha"
     },
     {
       "id": "p-defer1",
@@ -972,7 +972,7 @@
     },
     {
       "attach": "g-contents",
-      "text": "O conteúdo do pacote troca a gaveta; a seta volta."
+      "text": "O conteúdo da preventiva troca a gaveta; a seta volta."
     },
     {
       "attach": "g-uncheck",
