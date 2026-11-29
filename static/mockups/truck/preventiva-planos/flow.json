@@ -450,6 +450,22 @@
       "hint": "O histórico fica guardado"
     },
     {
+      "id": "archiveo",
+      "lane": "fallback",
+      "label": "Arquivar · escolher o plano",
+      "frame": "notebook-1",
+      "state": "archiveo",
+      "hint": "Nenhum plano em cinza, os compatíveis embaixo"
+    },
+    {
+      "id": "archive2",
+      "lane": "fallback",
+      "label": "Arquivar · passar para outro plano",
+      "frame": "notebook-1",
+      "state": "archive2",
+      "hint": "16 veículos passam para o plano escolhido"
+    },
+    {
       "id": "archived",
       "lane": "fallback",
       "label": "Desfazer",
@@ -1080,6 +1096,16 @@
       "from": "e-gate",
       "to": "veh-ph",
       "label": "Mesma aba"
+    },
+    {
+      "from": "archive",
+      "to": "archiveo",
+      "label": "Passar para"
+    },
+    {
+      "from": "archiveo",
+      "to": "archive2",
+      "label": "Bitrem florestal"
     }
   ],
   "notes": [

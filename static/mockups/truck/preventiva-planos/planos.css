@@ -1000,3 +1000,19 @@
 .pp-lvn.ok{color:hsl(var(--success-ink))}.pp-lvn.w{color:hsl(var(--warning-ink))}
 .fx-btn.pp-lvx{color:hsl(var(--danger-ink))!important}
 .pp-dlg .fx-dfb{flex-wrap:nowrap}.pp-dlg.sm{max-width:460px}
+.pp-lv1{display:flex;align-items:flex-start;gap:8px}.pp-lv1>.ic{flex:none;margin-top:3px;color:hsl(var(--muted-foreground))}.pp-lv1.w>.ic{color:hsl(var(--warning-ink))}
+.pp-selw{position:relative;margin-top:16px}
+.pp-sel{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:10px;background:hsl(var(--muted)/.6);font-size:14.5px;cursor:pointer}
+.pp-sel>span{flex:1}.pp-sel>span.neu{color:hsl(var(--muted-foreground))}.pp-sel .ic{color:hsl(var(--muted-foreground))}
+.pp-sel.open{box-shadow:0 0 0 2px hsl(var(--ring)/.5)}
+.pp-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:14px;background:hsl(var(--popover));box-shadow:var(--e3)}
+.pp-opt2{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;cursor:pointer}.pp-opt2>span{flex:1;display:flex;flex-direction:column}.pp-opt2 b{font:500 14px Inter}.pp-opt2 small{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.pp-opt2.neu b{color:hsl(var(--muted-foreground))}.pp-opt2.on{background:hsl(var(--accent))}.pp-opt2 .ic{color:hsl(var(--primary))}
+.pp-ein{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:14px;background:hsl(var(--muted)/.5)}
+.pp-einh{display:flex;align-items:center;gap:10px}.pp-einh b{font:600 14.5px Inter}
+.pp-eic{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:99px;background:hsl(var(--primary)/.1);color:hsl(var(--primary))}
+.pp-esrch{height:44px;font-size:14.5px;background:hsl(var(--card))!important}
+.pp-esug{display:flex;flex-wrap:wrap;gap:6px}
+.pp-sug2{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:99px;background:hsl(var(--primary)/.1);color:hsl(var(--primary-ink));font:500 13px Inter;cursor:pointer}
+.pp-ein .fx-btn{align-self:flex-start}
+.dark .pp-eic,.dark .pp-sug2{color:hsl(var(--info-ink))}
