@@ -60,18 +60,20 @@ Todo invariante tem teste de integração. Onde duas pessoas podem agir ao mesmo
 | AST-2 | Um eixo pertence a exatamente um veículo, de qualquer tipo | Banco (FK) | ⬜ 1.11 |
 | AST-3 | Uma posição de roda tem no máximo um pneu montado | Banco (unique) | ⬜ 3.1 |
 | AST-4 | Um pneu está montado em no máximo uma posição | Banco (unique) | ⬜ 3.1 |
-| AST-5 | Dentro de um mesmo medidor instalado, a leitura nunca diminui, salvo correção explícita registrada; troca de painel é um medidor novo, não uma correção | Domínio + verificação | ⬜ 1.11 |
-| AST-6 | Há uma única fonte de hodômetro por ativo | Modelo | ⬜ 1.11 |
+| AST-5 | Dentro de um mesmo medidor instalado, a leitura nunca diminui, salvo correção explícita registrada; troca de painel é um medidor novo, não uma correção | Domínio (`classifyReading`: menor que a anterior fica a conferir) + banco (gatilho recusa leitura válida abaixo de uma válida que ainda vale) | ✅ 2.12, `meter-readings.constraints.spec.ts`, `meter-readings.http.spec.ts` (troca de painel) |
+| AST-6 | Há uma única fonte de hodômetro por ativo: um medidor de cada tipo por veículo por vez | Banco (exclude em `meter_installs`) | ✅ 2.12, `meter-readings.constraints.spec.ts` |
 | AST-7 | Um conjunto de implementos está engatado em no máximo uma unidade tratora por vez; o histórico de engate não tem sobreposição | Banco (exclusion constraint) | ⬜ 1.11 |
 | AST-8 | O custo de um período pertence ao veículo físico, não ao conjunto nem à combinação | Modelo | ⬜ 2.3 |
 | AST-9 | Todo box pertence a uma base, e uma OS em manutenção ocupa um box da base que a executa | Banco (FK) + domínio | ⬜ 2.3 |
 | AST-10 | Um implemento ocupa no máximo uma posição de um conjunto por vez, e cada posição tem no máximo um implemento; histórico sem sobreposição | Banco (exclusion constraint) | ⬜ 1.11 |
 | AST-11 | O número de posições de um conjunto respeita o tipo de conjunto (bitrem = 2, tritrem = 3…) | Domínio + CHECK | ⬜ 1.11 |
 | AST-12 | O km de um implemento vem do hodômetro de cubo dele, ou dos engates com tratora cadastrada, ou do km informado no engate e desengate com tratora de fora; nunca é digitado solto | Modelo | ⬜ 1.11 |
-| AST-13 | Unidade tratora e caminhão sempre têm hodômetro; implemento só quando tem hodômetro de cubo | Banco (CHECK) | ⬜ 1.11 |
+| AST-13 | Unidade tratora e caminhão sempre têm hodômetro; implemento só quando tem hodômetro de cubo | Domínio: o cadastro cria o hodômetro na mesma transação, o registro de km cria o que faltar, e implemento só aceita hodômetro de cubo (sem coluna `has_odometer`: o medidor instalado é o fato) | ✅ 2.12, `meter-readings.http.spec.ts`; falta a verificação diária (2.16) |
 | AST-14 | Todo veículo tem placa, exceto o dolly; placa só no formato antigo ou Mercosul | Domínio | ✅ `vehicle.spec.ts`, `vehicles.http.spec.ts` |
 | AST-15 | Todo engate tem exatamente uma tratora: cadastrada na organização ou de fora (placa) | Banco (CHECK) | ⬜ 1.11 |
 | AST-16 | Toda mudança de status do veículo (inativo, vendido, sucateado, reativado) fica registrada com quando e quem | Domínio (único caminho de escrita) | ⬜ 1.11 |
+| AST-17 | Leitura nunca muda nem some; correção é leitura nova no mesmo medidor, uma por leitura; leitura a conferir não move o km até ser confirmada | Banco (gatilho sem update/delete, FK composta da correção, unique parcial) + domínio (`effectiveReading`, view `meter_readings_effective`) | ✅ 2.12, `meter-readings.constraints.spec.ts`, `meter-readings.http.spec.ts` |
+| AST-18 | Uma leitura a conferir recebe no máximo uma revisão | Banco (unique + gatilho: só leitura a conferir) + domínio (trava do medidor) | ✅ 2.12, dois gestores ao mesmo tempo: um 200, outro 409 |
 
 ## Ordem de serviço (`WO`)
 

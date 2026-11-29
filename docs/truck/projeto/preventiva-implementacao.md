@@ -88,6 +88,8 @@ Todas as tabelas novas seguem o padrão do repositório: `org_id not null` com F
 
 ### 3.2 Km confiável (P0, contexto `assets`)
 
+**Entregue em 29/11/2026 (API, migration `0067_meter_readings`).** Três ajustes ao desenho abaixo, registrados no [schema de ativos](../engenharia/schema-v2/ativos.md#hodômetro-e-horímetro): a leitura não guarda `work_order_vehicle_id` (a OS aponta para a leitura, para `assets` não depender de `maintenance`); `source = 'gate'` e `gate_entry_id` entram com a portaria (2.20), quando a tabela existir para a FK; o limite de 1.500 km por dia é fixo até existir configuração da empresa.
+
 ```sql
 -- Um medidor físico instalado num veículo. Troca de painel é um medidor novo (AST-5), nunca uma correção.
 create table meter_installs (

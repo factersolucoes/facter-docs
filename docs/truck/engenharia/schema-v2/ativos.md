@@ -184,33 +184,50 @@ create table vehicle_operators (               -- transportadora que roda com o 
 
 Uma fonte só por medidor (AST-6). O km de um implemento vem, nesta ordem: do hodômetro de cubo dele, quando tem; do hodômetro da tratora cadastrada, nos períodos de engate; do km informado no engate e no desengate, quando a tratora é de fora (AST-12). É o que dá km e CPK às carretas de quem não tem os cavalos, como a Vale.
 
-```sql
-create table meter_readings (
-  id            uuid primary key,
-  org_id        uuid not null references organizations(id),
-  vehicle_id    uuid not null references vehicles(id),
-  kind          text not null check (kind in ('odometer','hourmeter','hubodometer')),
-  value         numeric(12,1) not null check (value >= 0),
-  read_at       timestamptz not null,
-  source        text not null check (source in ('work_order','manual','telematics','import')),
-  source_ref    uuid,                          -- ex.: a OS em que foi lida
-  recorded_by   uuid not null references actors(id),
-  correction_of uuid references meter_readings(id),  -- AST-5: leitura menor só como correção explícita
-  meter_install_id uuid not null references meter_installs(id)   -- a qual medidor físico a leitura pertence
-);
-create index on meter_readings (vehicle_id, kind, read_at desc);
+No código desde 29/11/2026 (2.12, migration `0067_meter_readings`, contexto `assets/meters`). Desenho completo e o porquê no [plano da preventiva, seção 3.2](../../projeto/preventiva-implementacao.md).
 
-create table meter_installs (                  -- troca de painel ou de hodômetro: a leitura cai sem ser erro
-  id              uuid primary key,
-  org_id          uuid not null references organizations(id),
-  vehicle_id      uuid not null references vehicles(id),
-  kind            text not null check (kind in ('odometer','hourmeter','hubodometer')),
-  installed_at    timestamptz not null,
-  initial_value   numeric(12,1) not null check (initial_value >= 0),
-  previous_final_value numeric(12,1),          -- última leitura do medidor retirado
-  recorded_by     uuid not null references actors(id)
+```sql
+create table meter_installs (                  -- um medidor físico; troca de painel ou de medidor é um medidor novo (AST-5)
+  id, org_id, vehicle_id,
+  kind                 text,                   -- odometer, hourmeter, hubodometer
+  reason               text,                   -- initial, panel_swap, meter_swap
+  initial_value        numeric(12,1),
+  previous_final_value numeric(12,1),          -- o que o medidor retirado marcava; só na troca
+  during               tstzrange,              -- started_at e is_current gerados
+  recorded_by, recorded_at,
+  exclude using gist (vehicle_id with =, kind with =, during with &&)   -- AST-6
+);
+
+create table meter_readings (                  -- fato: só insert; correção é leitura nova (AST-17)
+  id, org_id, vehicle_id, meter_install_id,    -- FK composta (medidor, veículo, org)
+  value          numeric(12,1),
+  read_at        timestamptz,                  -- relógio do servidor; a correção herda o read_at da corrigida
+  source         text,                         -- work_order, manual, import, sap, telematics ('gate' entra com a portaria, 2.20)
+  review_state   text,                         -- valid, needs_review (classificado na gravação, nunca recusado)
+  review_reason  text,                         -- jump_ahead, below_previous
+  expected_value numeric(12,1),                -- "esperado perto de 412.400", para a fila mostrar
+  correction_of  uuid,                         -- FK composta: só no mesmo medidor; unique parcial: uma correção por leitura
+  recorded_by, recorded_at
+);
+
+create table meter_reading_reviews (           -- uma revisão por leitura a conferir (AST-18)
+  id, org_id, reading_id, decision,            -- confirmed, corrected
+  correction_id, reviewed_by, reviewed_at,
+  unique (org_id, reading_id)
+);
+
+create view meter_readings_effective;          -- a regra única: válida ou confirmada, e não corrigida (security_invoker)
+
+create table vehicle_km_current (              -- km atual e km por dia (30 dias), reescrito na transação de cada leitura que passa a valer
+  org_id, vehicle_id, meter_install_id, reading_id, kind, value, read_at, per_day,
+  primary key (org_id, vehicle_id)
 );
 ```
+
+- **Classificação** (`classifyReading`): menor que a última leitura que vale do mesmo medidor é `below_previous`; acima de 1.500 km por dia desde ela (24 h por dia no horímetro; no mínimo um dia de tolerância) é `jump_ahead`, com o valor esperado pelo km por dia. O limite por organização fica para quando houver configuração da empresa.
+- **Concorrência:** todo comando trava a linha do medidor (`for update`) antes de ler a anterior; duas leituras do mesmo medidor nunca correm juntas, e o gatilho recusa leitura válida abaixo de uma válida que ainda vale.
+- **OS:** `work_order_vehicles.entry_reading_id` e `work_orders.arrival_reading_id` apontam para a leitura por FK composta (leitura do mesmo veículo); `entry_km` saiu e `arrival_power_unit_km` ficou só para tratora de fora, que não tem medidor aqui. A manutenção grava a leitura pela porta pública `WorkOrderMeterReadings`, na transação da OS. Diferente do plano, a leitura não guarda `work_order_vehicle_id`: a referência vai só da OS para a leitura, para `assets` não depender de `maintenance`.
+- **Migração:** cada empresa com veículos ganhou um ator de sistema; tratoras e caminhões ganharam o hodômetro inicial; o km digitado nas OSs virou leitura `import`, classificada em ordem; o km digitado em carreta foi descartado (AST-12).
 
 O km rodado num período soma os trechos de cada medidor instalado; a troca não gera km negativo nem km fantasma (AST-5 vale dentro de cada medidor).
 

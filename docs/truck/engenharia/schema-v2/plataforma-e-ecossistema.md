@@ -296,15 +296,32 @@ create index product_update_interests_by_update on product_update_interests (org
 ## Infraestrutura de dados
 
 ```sql
-create table outbox (                          -- eventos gravados na mesma transação do comando
+create table outbox_events (                   -- eventos gravados na mesma transação do comando (0066)
   id            uuid primary key,
   org_id        uuid not null,
-  type          text not null,                 -- work_order.finished…
+  type          text not null,                 -- meter_reading.accepted, work_order.finished…
+  aggregate_id  uuid not null,
   payload       jsonb not null,
-  created_at    timestamptz not null default now(),
-  published_at  timestamptz
+  occurred_at   timestamptz not null default now(),
+  published_at  timestamptz                    -- só o relay (papel facter_relay) carimba, uma vez
 );
-create index on outbox (created_at) where published_at is null;
+create index outbox_events_pending_idx on outbox_events (occurred_at, id) where published_at is null;
+
+create table consumed_events (                 -- marca do consumidor, na transação do efeito
+  org_id        uuid not null,
+  consumer      text not null,
+  event_id      uuid not null,
+  consumed_at   timestamptz not null default now(),
+  primary key (org_id, consumer, event_id)
+);
+
+create table platform.scheduled_job_runs (     -- job agendado uma vez por período
+  job           text not null,
+  period_key    text not null,
+  started_at    timestamptz not null,
+  finished_at   timestamptz not null default now(),
+  primary key (job, period_key)
+);
 
 create table idempotency_keys (
   org_id        uuid not null,

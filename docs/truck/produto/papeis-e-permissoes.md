@@ -81,7 +81,8 @@ A proposta [Detalhe da OS, repensado por papel](./propostas/detalhe-da-os-por-pa
 | `trailer_set.recompose` | Montar ou alterar conjunto de implementos | E | E | E | E | — | — | — | — | — | — | — | — |
 | `coupling.record` | Registrar engate e desengate | E | E | E | E | E | — | — | — | E | — | — | — |
 | `meter.record` | Registrar leitura de km ou horas | E | E | E | E | E | — | — | E | E | — | P | — |
-| `meter.correct` | Corrigir leitura menor que a anterior | E | E | E | — | — | — | — | — | — | — | — | — |
+| `meter.correct` | Corrigir uma leitura (leitura nova no mesmo medidor) e registrar troca de painel ou de medidor | E | E | E | — | — | — | — | — | — | — | — | — |
+| `meter.review` | Confirmar ou corrigir o km a conferir (leitura com salto estranho) | E | E | B | — | — | — | — | — | — | — | — | — |
 
 ## Oficina: ordens de serviço
 
