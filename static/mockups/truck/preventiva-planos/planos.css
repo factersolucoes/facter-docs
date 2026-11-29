@@ -633,3 +633,22 @@
 @container pp (max-width:560px){.pp-sum{grid-template-columns:minmax(0,1fr)}}
 .pp-psum .pp-side{position:static}
 .pp-sent .nw{white-space:nowrap}
+/* editor in the plain shell: PageHeader with status tag */
+.pp-bc{color:hsl(var(--muted-foreground));font-weight:600}
+.pp-bcs{margin:0 8px;color:hsl(var(--muted-foreground)/.6);font-weight:400}
+.pp-eph{flex:none;margin-bottom:20px;align-items:flex-end}
+.pp-eph .fx-pht{min-width:0}
+.pp-eph h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-eph .fx-pht p{display:flex;align-items:center;flex-wrap:wrap;gap:4px 0;font-size:15px;max-width:none}
+.pp-eph .fx-pha{align-items:center}
+.pp-edw{gap:0}
+.pp-edw>.pp-top{margin-bottom:16px}
+.pp-ed2{grid-template-columns:minmax(0,1fr) 380px}
+.pp.pp-sm .pp-ed2{grid-template-columns:minmax(0,1fr) 360px}
+.pp-ok2{white-space:nowrap}
+.pp-sent{white-space:nowrap}
+.pp-srow{align-items:start}
+.pp-sact{min-height:0;align-items:flex-start;margin-top:-2px}
+.pp-sact .pp-tog{margin-top:6px}
+@container pp (max-width:960px){.pp .pp-ed2,.pp.pp-sm .pp-ed2{grid-template-columns:minmax(0,1fr)}}
+@container pp (max-width:760px){.pp-eph{flex-wrap:wrap}.pp-sent,.pp-ok2{white-space:normal}}

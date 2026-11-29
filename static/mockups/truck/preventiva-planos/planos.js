@@ -144,7 +144,7 @@ function planHead(o={}){
   const t=o.title||'Bitrem florestal';
   const status=o.draft?tag('Rascunho','draft'):o.sap?tag('Plano do SAP','sap hd'):o.vdraft?tag('Rascunho da versão 4','draft'):tag(`Versão ${o.vnum||3} em uso`,'use');
   const acts=o.ro?(o.sap?lk('Como mudar no SAP ›'):''):o.draft||o.vdraft?`<span ${go('leave')}>${btn('Descartar',{variant:'ghost'})}</span><span ${go(o.vdraft?'review4':'review')}>${btn('Conferir e salvar',{action:1})}</span>`:`<span class="pp-more" role="button" aria-label="Mais ações" ${go('archive')}>${ic('dots-three-vertical-bold','s16')}</span><span ${go('edit')}>${btn('Mudar o plano',{variant:'outline',icon:'pencil-simple'})}</span>`;
-  return `<div class="pp-ph"><span class="pp-pi lg">${ic(o.icon||'link-simple','s20')}</span><div class="pp-pht"><h2 class="${o.ro?'':'pp-ed'}" title="${esc(t)}">${t}</h2><p>${status}<span>${o.sub||'Cavalo 6x4 e 2 carretas de 3 eixos'}</span></p></div><div class="pp-pha">${acts}</div></div>`;}
+  return `<div class="fx-ph pp-eph"><div class="fx-pht"><h1 class="${o.ro?'':'pp-ed'}" title="${esc(t)}">${t}</h1><p>${status}<span>${o.sub||'Cavalo 6x4 e 2 carretas de 3 eixos'}</span></p></div><div class="fx-pha">${acts}</div></div>`;}
 function editor(o={}){
   const groups=o.groups||GROUPS_BITREM;
   const note=o.note!==undefined?o.note:o.draft?`<div class="pp-note">${ic('sparkle','s16')}<span>${o.src==='B'?'<b>Sugerido pelos manuais.</b> Intervalos da Volvo e da Randon; com o uso, o Truck ajusta pelo que acontece na sua frota':'<b>Sugerido pela frota.</b> Intervalos do manual, ajustados pelo histórico de OS desde mar/2025'}</span></div>`:'';
@@ -471,9 +471,9 @@ const R={
 const _web=web;
 web=function(s,dev){if(s==='pkgdate'){const cls=dev==='tabp'?'pp-tp':dev!=='web'?'pp-sm':'';return editor({draft:1,on:'c40',cls,over:_pkg('c40',{addDate:1})});}return _web(s,dev);};
 function titles(k,s){document.querySelectorAll(`[data-render="${k}"]`).forEach(el=>{const app=el.closest('fx-app');if(!app)return;const [eb,tt]=k==='ph'?phTitle(s):titleOf(s);const e1=app.querySelector('.fx-eb'),e2=app.querySelector('.fx-tt');if(e1)e1.textContent=eb;if(e2){e2.textContent=tt;e2.title=tt;}
-  if(k!=='pl')return;const LIST=['list','new','newpick','saved','archive','archived','loading','first','firstB','nores','noperm','error','sBig','sLong'];const isList=LIST.includes(s);
+  if(k!=='pl')return;const LIST=['list','new','newpick','saved','archive','archived','loading','first','firstB','nores','noperm','error','sBig','sLong'];const EDS=[...EDIT_STATES,'sap','sapsync','hours','sRodo'];const isList=LIST.includes(s)||EDS.includes(s);
   app.querySelector('.fx-device')?.classList.toggle('pp-plain',isList);app.querySelector('.fx-body')?.classList.toggle('pp-p6',isList);
-  let cr=app.querySelector('.pp-crumb');const cons=app.querySelector('.fx-cons');if(cons&&!cr){cr=document.createElement('div');cr.className='fx-crumb pp-crumb';cr.textContent='Preventiva';cons.before(cr);}
+  let cr=app.querySelector('.pp-crumb');const cons=app.querySelector('.fx-cons');if(cons&&!cr){cr=document.createElement('div');cr.className='fx-crumb pp-crumb';cons.before(cr);}if(cr)cr.innerHTML=EDS.includes(s)?'<span class="pp-bc">Preventiva</span><span class="pp-bcs">/</span>Planos':'Preventiva';
   const ct=app.querySelector('.fx-ct');if(!ct)return;let nt=app.querySelector('.pp-ntabs');if(!nt){nt=document.createElement('div');nt.className='pp-ntabs';nt.setAttribute('role','tablist');ct.appendChild(nt);}
   const sec=eb==='Veículos'?'':(eb==='Preventiva'&&tt==='Agenda')?'Agenda':'Planos';const on=!!sec&&eb==='Preventiva'&&!isList;nt.hidden=!on;if(e2)e2.hidden=on;nt.innerHTML=['Agenda','Planos'].map(t=>`<span class="${t===sec?'on':''}" role="tab" aria-selected="${t===sec}">${t}</span>`).join('');});}
 const phTitle=s=>({plan:['Planos','Bitrem florestal'],pkg:['Planos','Bitrem florestal'],veh:['Veículos','QRT4B22'],km:['Portaria','Km'],kmjump:['Portaria','Km'],kmdone:['Portaria','Km'],offline:['Portaria','Km']})[s]||['Preventiva','Planos'];
