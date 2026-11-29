@@ -260,8 +260,11 @@ function conflictDialog(){
     body:`<div class="pp-facts"><div class="pp-fact">${F.initials('Marina Alves')}<span>Ela mudou a <b>Lubrificação carreta 15 dias</b> para a cada 20 dias</span></div><div class="pp-fact">${F.initials('Rafael Lima')}<span>Você mudou a <b>Preventiva carreta 40 mil</b> para a cada 50 mil km</span></div></div><p class="pp-ok">${ic('check-circle','s16')}As duas mudanças não mexem na mesma preventiva</p>`,
     foot:`${btn('Ver a versão dela',{variant:'outline'})}<span ${go('review')}>${btn('Juntar e salvar a versão 5',{action:1})}</span>`});}
 function leaveDialog(inUse){
-  return dlg({title:'Sair sem salvar?',size:'sm',close:inUse?'edit':'draft',body:inUse?`<p class="pp-p">A mudança na Preventiva carreta 40 mil se perde. O plano em uso continua como estava.</p>`:`<p class="pp-p">O rascunho do Bitrem florestal não foi salvo e se perde.</p>`,
-    foot:`<span ${go(inUse?'edit':'draft')}>${btn('Continuar editando',{variant:'outline'})}</span><span ${go('list')}>${btn('Sair sem salvar',{variant:'danger'})}</span>`});}
+  const lost=inUse?`<p class="pp-lv1">Você mudou a <b>Preventiva carreta 40 mil</b>.</p>`
+    :`<p class="pp-lv1">Você mudou <b>3 preventivas</b> do Bitrem florestal.</p><div class="pp-lvc">${['Preventiva 20 mil','Preventiva carreta 40 mil','Fueiros e barrotes'].map(n=>`<span>${n}</span>`).join('')}</div>`;
+  const note=inUse?`<p class="pp-lvn ok">${ic('check-circle','s16')}O plano em uso continua como estava</p>`:`<p class="pp-lvn w">${ic('warning','s16')}O rascunho não foi salvo</p>`;
+  return dlg({title:'Sair sem salvar?',size:'sm',close:inUse?'edit':'draft',body:`${lost}${note}`,
+    foot:`<span ${go('list')}>${btn('Sair sem salvar',{variant:'ghost'}).replace('fx-btn ghost','fx-btn ghost pp-lvx')}</span><span ${go(inUse?'edit':'draft')}>${btn('Continuar editando',{variant:'secondary'})}</span><span ${go(inUse?'review4':'review')}>${btn('Salvar',{action:1})}</span>`});}
 function archiveDialog(){
   return dlg({title:'Arquivar Rodotrem florestal?',size:'sm',close:'list',body:`<p class="pp-p">4 conjuntos ficam sem preventiva planejada. As preventivas feitas continuam no histórico de cada veículo.</p><div class="pp-field"><label>Passar os 16 veículos para</label><div class="fx-input pp-in"><span class="ph">Nenhum plano (opcional)</span>${ic('caret-down','s16 chev')}</div></div>`,
     foot:`<span ${go('list')}>${btn('Cancelar',{variant:'outline'})}</span><span ${go('archived')}>${btn('Arquivar',{variant:'danger'})}</span>`});}
