@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T18:28:02.664Z",
+  "generatedAt": "2026-11-29T18:37:57.986Z",
   "frames": {
     "v-board": {
       "width": 1440,
@@ -101,6 +101,18 @@
       "width": 1440,
       "height": 900
     },
+    "join": {
+      "width": 1440,
+      "height": 900
+    },
+    "joined": {
+      "width": 1440,
+      "height": 900
+    },
+    "p-join": {
+      "width": 414,
+      "height": 868
+    },
     "drag": {
       "width": 1440,
       "height": 900
@@ -109,7 +121,15 @@
       "width": 1440,
       "height": 900
     },
+    "scheduled": {
+      "width": 1440,
+      "height": 900
+    },
     "dropno": {
+      "width": 1440,
+      "height": 900
+    },
+    "noshow": {
       "width": 1440,
       "height": 900
     },

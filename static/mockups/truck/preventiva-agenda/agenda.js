@@ -60,7 +60,7 @@ function tiles(o){let where='';
 function pHead(v,o={}){return `<div class="phd">${o.phone?'<div class="grab"></div>':''}<div class="ph">${o.back?`<span class="xb back" role="button" aria-label="Voltar">${ic('arrow-left','s16')}</span>`:''}<div class="t"><h2>${o.title||v.full}</h2><p>${mark(v.parts)}${o.sub||v.sub}</p></div>${o.back?'':`<span class="xb" role="button" aria-label="Fechar">${ic('x','s16')}</span>`}</div>${o.src?`<p class="src">${ic('arrows-left-right','s14')}${o.src}</p>`:''}${o.status||o.metrics?tiles(o):''}</div>`;}
 /* drawer modes: all = everything checked; none = nothing checked; one = one left for later;
    allDefer = "Adiar todas"; done = after including */
-const VMODE={kitopen:'all',sap:'sap',visit:'all',pick:'none',defer1:'one',deferall:'allDefer',done:'done',left:'left',closed:'closed'};
+const VMODE={kitopen:'all',sap:'sap',visit:'all',pick:'none',defer1:'one',deferall:'allDefer',done:'done',left:'left',closed:'closed',join:'all',joined:'all'};
 const isVisit=s=>s in VMODE;
 let DONE=false; /* after "Feito" the included items leave the agenda; the deferred one moves to its real group */
 const gs=()=>{if(!DONE)return GROUPS_ALL;const [o,w,n,k]=GROUPS_ALL;const oi=o.ids.filter(i=>i!=='c320'),wi=['c320d',...w.ids];
@@ -144,7 +144,7 @@ function visitFootM(m){
    page re-renders from it. Toggle, defer with smart defaults, adiar todas,
    confirm, undo for 10 s, close and reopen from the card.
    ===================================================================== */
-const IXS={visit:'all',kitopen:'all',pick:'none',defer1:'one',deferall:'allDefer',done:'done'};
+const IXS={visit:'all',kitopen:'all',pick:'none',defer1:'one',deferall:'allDefer',done:'done',join:'all',joined:'all'};
 /* packages: the plan's revisions, each with its services and their parts */
 /* packages: the company's own name; meaning comes from the trigger and the due status, both from data */
 const trig=t=>t.text||[t.km?`${(t.km/1000).toLocaleString('pt-BR')} mil km`:'',t.days?(t.days%30===0&&t.days>=60?`${t.days/30} meses`:`${t.days} dias`):'',t.hours?`${t.hours} horas de motor`:''].filter(Boolean).join(' ou ').replace(/^/,'a cada ')+(([t.km,t.days,t.hours].filter(Boolean).length>1)?', o que vier primeiro':'')+(t.reg?` (${t.reg})`:'');
@@ -165,11 +165,11 @@ const PKGS=[
 const defReason=(p,i)=>p.id==='b'&&(i===undefined||i===1)?'Falta peça':'Sem tempo agora';
 const G={inside:null,menu:null,on:{},open:{},parts:{},def:{},edit:null,all:0,prevSel:null,done:0,undo:0,closed:0};
 const allOn=()=>Object.fromEntries(PKGS.map(p=>[p.id,p.svcs.map(()=>1)]));
-function setG(s){const m=IXS[s];const on=allOn();
+function setG(s){if(typeof joinOff==='function')joinOff(0);const m=IXS[s];const on=allOn();
   if(m==='none'||m==='allDefer') PKGS.forEach(p=>on[p.id]=p.svcs.map(()=>0));
   if(m==='one'||m==='done') on.a=on.a.map(()=>0);
   Object.assign(G,{inside:null,menu:null,on,open:{b:1},parts:s==='kitopen'?{b:1}:{},def:{},edit:null,all:m==='allDefer'?1:0,prevSel:m==='allDefer'?allOn():null,done:m==='done'?1:0,undo:m==='done'?10:0,closed:0});
-  if(G.done)startUndo();}
+  if(G.done)startUndo();if(s==='joined')joinOn();}
 const fmtDur=m=>m?`${Math.floor(m/60)} h${m%60?' '+m%60:''}`.replace(/^0 h /,'')+(m<60?' min':''):'0 h';
 const pkOn=p=>G.on[p.id].filter(Boolean).length;
 const pkState=p=>{const n=pkOn(p);return n===p.svcs.length?'on':n===0?'off':'tri';};
@@ -177,7 +177,7 @@ const totMin=()=>PKGS.reduce((a,p)=>a+p.svcs.reduce((b,sv,i)=>b+(G.on[p.id][i]?s
 const svcsOn=()=>PKGS.reduce((a,p)=>a+pkOn(p),0);
 const pkgsOn=()=>PKGS.filter(p=>pkOn(p)>0).length;
 const lackOn=()=>G.on.b&&G.on.b[1];
-const defOf=k=>G.def[k]||{reason:k.length===1?defReason(PKGS.find(p=>p.id===k)):defReason(PKGS.find(p=>p.id===k[0]),+k.split('.')[1]),when:'Na próxima parada'};
+const defOf=k=>G.def[k]||{reason:!k.includes('.')?defReason(PKGS.find(p=>p.id===k)):defReason(PKGS.find(p=>p.id===k.split('.')[0]),+k.split('.')[1]),when:'Na próxima parada'};
 const WHENS2=['Na próxima parada','Em 7 dias','Em 1.000 km','Escolher dia'];
 const WHY={'Falta peça':'por falta de peça','Sem tempo agora':'por falta de tempo','Conjunto vai sair':'porque o conjunto vai sair','Sem mecânico':'por falta de mecânico','Outro':'por outro motivo'};
 const BACK={'Na próxima parada':'Volta na próxima parada.','Em 7 dias':'Volta em 7 dias.','Em 1.000 km':'Volta em 1.000 km.','Escolher dia':'Volta no dia escolhido.'};
@@ -239,7 +239,7 @@ function pkgRow(p){const st=pkState(p), off=st==='off', menu=G.menu===p.id+'|vi'
   return `<div class="prow ${off?'off':''}"><span data-ixa="pc:${p.id}" role="checkbox" aria-checked="${!off}" tabindex="0" class="cbw">${cb3(off?'off':'on')}</span>
     <div class="prt2"><b>${p.name}${p.reg?' <span class="tag reg">Obrigatório</span>':''}</b><small>${meta}</small>${menu&&!RPH?`<div class="pop vipop" role="dialog">${insideHtml(p)}</div>`:''}</div>
     <span class="prr"><span class="sit ${off?'n':p.t||'n'}">${p.due}</span><span class="lk vin2" data-ixa="m:${p.id}:vi" role="button" tabindex="0">${contentsLabel(p)} ›</span></span>${off?`<div class="prdef">${dpill(p.id)}</div>`:''}</div>`;}
-const pkgGroups=list=>[...new Set(list.map(p=>p.veh))].map(v=>`<div class="vgrp"><p class="vh">${v}</p><div class="prows">${list.filter(p=>p.veh===v).map(pkgRow).join('')}</div></div>`).join('');
+const pkgGroups=list=>[...new Set(list.map(p=>p.veh))].map(v=>`<div class="vgrp"><p class="vh">${v}${v===JVEH&&G.join===1?' <span class="tag jt">Adiantadas</span>':''}</p><div class="prows">${list.filter(p=>p.veh===v).map(pkgRow).join('')}</div></div>`).join('');
 function ixBody(){
   const hist=history('Últimas manutenções deste conjunto',[['27/10','Preventiva 30 dias, 2ª carreta','OS 0998'],['02/09','Preventiva 20 mil, cavalo','OS 0954'],['12/05','Preventiva 60 mil, 2ª carreta','OS 0871']]);
   if(G.done){const inc=PKGS.filter(p=>pkOn(p)>0), dfr=PKGS.filter(p=>pkOn(p)===0);
@@ -249,13 +249,13 @@ function ixBody(){
     return `<div class="dnok"><span class="dnc">${ic('check','s20')}</span><div class="dnx"><b>${top}</b><small>${sub}</small>${G.undo>0?`<span class="undo" data-ixa="u" role="button" tabindex="0">Desfazer · <i class="cd10">${G.undo} s</i></span>`:''}</div></div>
     ${inc.length?`<div class="dnl"><p class="vh">Na OS</p>${inc.map(p=>row(p)).join('')}</div>`:''}
     ${dfr.length?`<div class="dnl"><p class="vh">Para depois</p>${dfr.map(p=>row(p,1)).join('')}</div>`:''}`;}
-  const n=pkgsOn(), anyOff=PKGS.some(p=>pkState(p)!=='on');
-  const sub=G.all?'As 3 ficam para depois':n===0?'Nenhuma marcada':n===3?'3 preventivas':`${n} de 3 marcadas`;
+  const n=pkgsOn(), T=PKGS.length, lateOff=PKGS.some(p=>pkState(p)!=='on'&&p.t==='d');
+  const sub=G.all?`As ${T} ficam para depois`:n===0?'Nenhuma marcada':n===T?`${T} preventivas`:`${n} de ${T} marcadas`;
   const miss=lackOn()?`<p class="missl">${ic('warning','s14')}Falta 1 jogo de rebites, chega quinta</p>`:'';
-  return `<div class="sec plain"><div class="sh"><h3>Preventivas para fazer agora</h3><span class="shs">${sub}</span></div>${pkgGroups(PKGS)}${anyOff?`<p class="late">${ic('clock-countdown','s14')}Conta como atraso</p>`:''}${miss}</div>`;}
+  return `<div class="sec plain"><div class="sh"><h3>Preventivas para fazer agora</h3><span class="shs">${sub}</span></div>${pkgGroups(PKGS)}${lateOff?`<p class="late">${ic('clock-countdown','s14')}Conta como atraso</p>`:''}${miss}</div>${joinBox()}`;}
 function ixFoot(){
   if(G.done) return `<div class="pf"><div class="bb"><span data-ixa="c">${btn('Fechar',{variant:'outline'})}</span>${pkgsOn()?btn('Abrir a OS 1042',{icon:'arrow-square-out',action:1}):''}</div></div>`;
-  if(G.all) return `<div class="pf"><div class="bb"><span data-ixa="B">${btn('Voltar',{variant:'outline'})}</span><span data-ixa="ok">${btn('Adiar as 3',{icon:'clock-countdown',action:1})}</span></div></div>`;
+  if(G.all) return `<div class="pf"><div class="bb"><span data-ixa="B">${btn('Voltar',{variant:'outline'})}</span><span data-ixa="ok">${btn(`Adiar as ${PKGS.length}`,{icon:'clock-countdown',action:1})}</span></div></div>`;
   const n=pkgsOn(), full=PKGS.every(p=>pkState(p)!=='tri');
   const fp=PKGS.filter(p=>pkState(p)==='on').length, ps=PKGS.filter(p=>pkState(p)==='tri').reduce((x,p)=>x+pkOn(p),0);
   const pv=x=>`${x} ${x>1?'preventivas':'preventiva'}`, sv=x=>`${x} ${x>1?'serviços':'serviço'}`;
@@ -264,7 +264,7 @@ function ixFoot(){
 function ixDrawer(phone){
   if(G.closed) return phone?'<div class="sheet-ov" data-ix="1" hidden></div>':'<div class="ixw" data-ix="0" hidden></div>';
   const miss=lackOn()&&!G.done;
-  const metricsX=G.done?[['Na OS',`${pkgsOn()} ${pkgsOn()===1?'preventiva':'preventivas'}`,''],['Adiadas',String(3-pkgsOn()),3-pkgsOn()?'w':''],['Duração',fmtDur(totMin()),'']]:[['Atraso','1.850 km','d'],['Peças',miss?'Falta 1':'Em estoque',miss?'w':'s'],['Duração',fmtDur(totMin()),'']];
+  const metricsX=G.done?[['Na OS',`${pkgsOn()} ${pkgsOn()===1?'preventiva':'preventivas'}`,''],['Adiadas',String(PKGS.length-pkgsOn()),PKGS.length-pkgsOn()?'w':''],['Duração',fmtDur(totMin()),'']]:[['Atraso','1.850 km','d'],['Peças',miss?'Falta 1':'Em estoque',miss?'w':'s'],['Duração',fmtDur(totMin()),'']];
   const head=G.done?pHead(V.c320,{phone}):pHead(V.c320,{status:pill('s','garage','No pátio desde ontem · OS 1042 aberta'),metrics:metricsX,phone});
   RPH=!!phone;if(G.inside){const pk=PKGS.find(x=>x.id===G.inside)||PKG044.find(x=>x.id===G.inside);const ih=`<div class="phd">${phone?'<div class="grab"></div>':''}<div class="ph"><span class="xb back" data-ixa="bk" role="button" tabindex="0" aria-label="Voltar">${ic('arrow-left','s16')}</span><div class="t"><h2 class="bkt">Conjunto C-320</h2></div></div></div>`;const body=`${ih}<div class="${phone?'sb':'pb'} insb">${insideHtml(pk)}</div>`;return phone?`<div class="sheet-ov" data-ix="1"><div class="sheet">${body}</div></div>`:`<div class="ixw" data-ix="0">${drawer(body)}</div>`;}
   const inner=`${head.replace(/<\/div>\s*$/,'<span class="lk lastm">Últimas manutenções'+ic('caret-right','s14')+'</span></div>')}<div class="${phone?'sb':'pb'}">${ixBody()}</div>${ixFoot()}${phone?phoneMenu():''}`;
@@ -295,6 +295,9 @@ function ixAct(a){
   else if(k==='ok'){G.done=1;G.all=0;G.edit=null;G.undo=10;startUndo();}
   else if(k==='u'){G.done=0;G.undo=0;clearInterval(undoTimer);}
   else if(k==='c'){G.closed=1;}
+  else if(k==='J'){joinOn();}
+  else if(k==='JU'){joinOff(0);}
+  else if(k==='JX'){joinOff(-1);}
   ixRender();}
 document.addEventListener('click',e=>{const c=e.target.closest('.fx-kb-card[data-id],.ev[data-id],.wev[data-id],.agc[data-id],.cd[data-id]');if(c&&!e.target.closest('[data-ix]')){const sec=c.closest('section.sc');const dev=c.closest('.fx-device');if(sec&&dev&&!dev.querySelector('[data-ix]:not([hidden]),.sheet-ov:not([hidden]) .sheet,.drawer')){const bar=sec.querySelector('.states');const b=bar&&bar.querySelector('button[data-s="visit"]');if(b){b.click();return;}}}
   const t=e.target.closest('[data-ixa]');if(t&&t.closest('[data-ix]')){e.preventDefault();if(t.classList.contains('msheet-ov')&&e.target.closest('.msheet'))return;ixAct(t.dataset.ixa);return;}
@@ -323,7 +326,7 @@ function pk044Drawer(phone){
   return phone?`<div class="sheet-ov"><div class="sheet">${head}<div class="sb">${body}</div>${foot}</div></div>`:drawer(`${head}<div class="pb">${body}</div>${foot}`);}
 const markOn=(html,id)=>html.replace(new RegExp(`(class="(?:cd|fx-aprow lrow)[^"]*)(" data-id="${id}")`),'$1 on$2');
 const withPk044=(html,phone)=>markOn(html,'c044').replace(/<\/div>\s*$/,pk044Drawer(phone)+'</div>');
-const visitDrawer=(s,phone)=>{if(IXS[s]){setG(s);return ixDrawer(phone);}const m=VMODE[s];const head=pHead(V.c320,{...h320(m),phone,...(m==='sap'?{src:'Plano do SAP · ordem 4000131'}:{}),...(m==='allDefer'?{title:'Adiar todas',back:1,sub:'Conjunto C-320'}:{})});
+const visitDrawer=(s,phone)=>{if(IXS[s]){setG(s);return ixDrawer(phone);}if(s==='sap'||s==='left'||s==='closed')return c320Static(s,phone);const m=VMODE[s];const head=pHead(V.c320,{...h320(m),phone,...(m==='sap'?{src:'Plano do SAP · ordem 4000131'}:{}),...(m==='allDefer'?{title:'Adiar todas',back:1,sub:'Conjunto C-320'}:{})});
   return phone?`<div class="sheet-ov"><div class="sheet">${head}<div class="sb">${visitBodyM(m)}</div>${visitFootM(m)}</div></div>`:drawer(`${head}<div class="pb">${visitBodyM(m)}</div>${visitFootM(m)}`);};
 
 const WD=['seg','ter','qua','qui','sex','sáb'];
@@ -451,6 +454,7 @@ const BIG=[['Preventiva 120 mil','No cavalo','Venceu há 42.300 km','d','A cada 
 const kk=(name,locd,t,parts)=>({name,locd,t,parts});
 const BIGKITS=[kk('Kit da Revisão anual do conjunto','cavalo','s',[['40 l','Óleo 15W40','','s']]),kk('Kit lona de freio','1ª carreta, eixos 1 a 3','w',[['12','Lona de freio','2 por lado','w']]),kk('Kit lona de freio','2ª carreta, eixos 1 a 3','w',[['12','Lona','','w']]),kk('Kit lona de freio','3ª carreta, eixos 1 a 3','w',[['12','Lona','','w']]),kk('Kit fueiros','3 carretas','s',[['36','Barrote','','s']]),kk('Kit rolamento de cubo','1ª carreta, eixo 2','s',[['2','Rolamento','1 por lado','s']]),kk('Kit troca de óleo','cavalo','s',[['38 l','Óleo','','s']])];
 function stressDrawer(s,phone){
+  if(s==='sConc'||s==='sOff')return c320Static(s,phone);if(s==='sBig')return bigDrawer(phone);
   let head,body,foot;
   if(s==='sLong'){
     head=pHead(V.rt9,{status:pill('n','road-horizon','Na estrada · Transportadora Rodoviária Irmãos Albuquerque de Mato Grosso do Sul'),metrics:[['Atraso','128.400 km','d'],['Peças','Sem estoque','d'],['Duração','6 h','']],phone});
@@ -490,10 +494,10 @@ const stressHero=s=>s==='sVol'
 const SELS={sLong:'rt9',sBig:'c320',sConc:'c320',sOff:'c320'};
 function stressWeb(s,dev){
   const gsx=stressGroups(s==='sVol'?'sVol':'sLong');
-  const col=g=>`<section class="cl">${colHead(g)}<div class="cards">${g.ids.map(id=>card(id,SELS[s])).join('')}${g.pg||''}</div></section>`;
-  const gx=s==='sBig'||s==='sConc'||s==='sOff'?gs():gsx;
-  const colsHtml=s==='sBig'||s==='sConc'||s==='sOff'?gx.slice(0,3).map(g=>column(g,'c320')).join(''):gx.map(col).join('');
-  return `<div class="bd ${dev==='webs'?'s':''}">${s==='sVol'||s==='sLong'?stressHero(s):slim()}<div class="cols">${colsHtml}</div>${s==='sVol'?'':stressDrawer(s,0)}</div>`;
+  if(s==='sBig'||s==='sConc'||s==='sOff') return `<div class="bd kbv ${dev==='webs'?'s':''}">${slim().replace(nokm(),segView('Por veículo')+nokm())}${kanban('board','c320')}${stressDrawer(s,0)}</div>`;
+  const todo=[...gsx[0].ids,...gsx[1].ids,...gsx[2].ids];const total=s==='sVol'?258:todo.length;
+  const cols=`<div class="v2board">${v2col('A agendar',total,todo.slice(0,8).map(id=>v2card(id,SELS[s])).join(''),{tone:'todo',footer:s==='sVol'?`<div class="more pg">Ver as ${total}${ic('caret-down','s14')}</div>`:''})}${v2col('Agendada',s==='sVol'?14:0,s==='sVol'?v2card('c118',null):'',{tone:'sched',empty:'Nada agendado'})}${v2col('Na oficina',s==='sVol'?6:0,s==='sVol'?v2card('c207',null):'',{tone:'shop',empty:'Nenhum conjunto na oficina'})}${v2col('Feita (7 dias)',s==='sVol'?23:0,s==='sVol'?v2card('d1',null):'',{tone:'done',empty:'Nada feito nos últimos 7 dias'})}</div>`;
+  return `<div class="bd kbv ${dev==='webs'?'s':''}">${stressHero(s)}${cols}${s==='sVol'?'':stressDrawer(s,0)}</div>`;
 }
 function stressList(s){
   const gx=s==='sVol'?stressGroups('sVol'):s==='sLong'?stressGroups('sLong'):gs();
@@ -533,29 +537,34 @@ function kcard(id,sel,o={}){const v0=V[id];const v1=SCHED[id]?{...v0,when:SCHED[
 /* the board: KanbanV2 of the DS (ColumnShell + CardShell from facter-tasks), proposed DS tweaks: no card border, flat header */
 const KDUR=Object.fromEntries([...D.CARDS,...D.DONE].filter(c=>c.dur).map(c=>[c.id,c.dur]));
 const kindOf=v=>v.parts.length>1?'Conjunto':v.parts[0][1]==='cav'?'Cavalo':'Carreta';
-function v2card(id,sel,o={}){const v0=V[id];const v1=SCHED[id]?{...v0,when:SCHED[id],t:'c'}:v0;const due=v1.when.replace(/^venceu há (.+)$/,'$1 de atraso');
+function v2card(id,sel,o={}){const v0=V[id];const v1=o.when?{...v0,when:o.when,t:'c'}:SCHED[id]?{...v0,when:SCHED[id],t:'c'}:v0;const due=v1.when.replace(/^venceu há (.+)$/,'$1 de atraso');
   const w=KWHERE[id]||KWHERE_EXTRA[id]||['road-horizon','Na estrada'];const done=id==='d1'||id==='d2';
-  const act=done?['arrow-square-out','Ver a OS']:SCHED[id]?['calendar-check','Remarcar']:w[1]==='No pátio'?['plus','Incluir na OS']:['calendar-check','Marcar dia'];
+  const act=done?['arrow-square-out','Ver a OS']:SCHED[id]||o.when||o.miss?['calendar-check','Remarcar']:w[1]==='No pátio'?['plus','Incluir na OS']:['calendar-check','Marcar dia'];
   const kind=kindOf(v0);
-  return `<div class="v2card ${sel===id?'on':''} ${o.overlay?'ov':''} ${done?'fin':''}" data-id="${id}" role="button" tabindex="0"><div class="v2top"><div class="v2tl"><span class="v2key">${v0.name}${mark(v0.parts)}</span><h3>${v0.svc}</h3></div><span class="v2pri tone-${v1.t||'n'}">${due}</span></div>
+  return `<div class="v2card ${sel===id?'on':''} ${o.overlay?'ov':''} ${done?'fin':''} ${o.fresh?'fresh':''}" data-id="${id}" role="button" tabindex="0"><div class="v2top"><div class="v2tl"><span class="v2key">${v0.name}${mark(v0.parts)}</span><h3>${v0.svc}</h3></div><span class="v2pri tone-${v1.t||'n'}">${due}</span></div>
     <div class="v2chips"><span class="v2chip">${ic(w[0],'s12')}${w[1]}</span><span class="v2chip">${ic('timer','s12')}${KDUR[id]||'leva 1 h'}</span>${/^\+\d/.test(v0.more)?`<span class="v2chip">${ic('stack','s12')}${v0.more}</span>`:''}${/cronotac/.test(v0.svc)?'<span class="v2chip">Obrigatório</span>':''}</div>
-    <div class="v2foot"><span class="v2kind">${ic(kind==='Cavalo'?'truck':'truck-trailer','s14')}${kind}</span><span class="v2act">${ic(act[0],'s12')}${act[1]}</span></div></div>`;}
+    ${o.miss?`<p class="v2miss">${ic('warning','s12')}${o.miss}</p>`:''}<div class="v2foot"><span class="v2kind">${ic(kind==='Cavalo'?'truck':'truck-trailer','s14')}${kind}</span><span class="v2act">${ic(act[0],'s12')}${act[1]}</span></div></div>`;}
 const v2col=(title,count,body,o={})=>`<section class="v2col ${o.state?'kb-'+o.state:''}"><div class="v2h"><span class="v2dot st-${o.tone||'x'}"></span><h3>${title}</h3><span class="v2n">${count}</span></div>${o.top||''}<div class="v2b">${body||`<div class="v2empty">${o.empty||'Nada aqui'}</div>`}</div>${o.footer?`<div class="v2f">${o.footer}</div>`:''}${o.after||''}</section>`;
+/* drag to Agendada: the card waits in A agendar (a ghost holds its place) until the day is confirmed */
+const DLY_DAY=`${D.dayLabel(D.firstFree(4))} · 8h`;
 function kanban(s,sel){
-  const drag=s==='drag', no=s==='dropno', toSched=s==='schedule'||s==='dropok';
+  const drag=s==='drag', no=s==='dropno', ghost=s==='dropok', moved=s==='scheduled', noshow=s==='noshow';
   const cols=STAGES.map(st=>{
     let ids=st.ids.slice();
-    if(toSched&&st.k==='todo')ids=ids.filter(i=>i!=='dly');
-    let body=ids.map(id=>(drag||no)&&id==='dly'?'<div class="v2slot"></div>':v2card(id,sel)).join('');
-    if(toSched&&st.k==='sched')body=v2card('dly','dly')+body;
+    if(moved&&st.k==='todo')ids=ids.filter(i=>i!=='dly');
+    if(noshow&&st.k==='todo')ids=['q1a',...ids.filter(i=>i!=='q1a')];
+    let body=ids.map(id=>(drag||no)&&id==='dly'?'<div class="v2slot"></div>':v2card(id,sel,noshow&&id==='q1a'?{miss:'Não veio qua 25/11'}:{})).join('');
+    if(moved&&st.k==='sched')body=v2card('dly',null,{when:DLY_DAY,fresh:1})+body;
+    if(ghost&&st.k==='sched')body=`<div class="v2ghost">${ic('calendar-plus','s16')}<span><b>DLY1J07</b> espera o dia</span></div>`+body;
     if(drag&&st.k==='sched')body=`<div class="kslot">${ic('calendar-plus','s16')}Soltar aqui para marcar o dia</div>`+body;
     const state=drag?(st.k==='sched'?'hover':st.k==='done'||st.k==='shop'?'no':''):no&&st.k==='shop'?'nodrop':'';
     const top=no&&st.k==='shop'?`<div class="krefuse">${ic('road-horizon','s16')}<span><b>DLY1J07 está na estrada.</b> Marque um dia na oficina.</span></div>`:'';
-    const n=ids.length+(toSched&&st.k==='sched'?1:0);
+    const n=ids.length+(moved&&st.k==='sched'?1:0);
     const after=(drag&&st.k==='sched')||(no&&st.k==='shop')?v2card('dly',null,{overlay:1}):'';
-    return v2col(st.title,st.k==='todo'?(toSched?st.all-1:st.all):n,body,{state,top,after,tone:st.k,footer:st.k==='todo'?`<div class="more pg">Ver as ${st.all} até 24/12${ic('caret-down','s14')}</div>`:st.k==='done'?'<p class="kdone">Feita vem da OS concluída</p>':''});});
+    const all=st.k==='todo'?(moved?st.all-1:st.all):n;
+    return v2col(st.title,all,body,{state,top,after,tone:st.k,footer:st.k==='todo'?`<div class="more pg">Ver as ${all} até 24/12${ic('caret-down','s14')}</div>`:st.k==='done'?'<p class="kdone">Feita vem da OS concluída</p>':''});});
   const chips=`<div class="kfil">${F.fchip('Todas',{on:1})}${F.fchip('Vencidas',{count:N().over})}${F.fchip('Esta semana',{count:N().week})}${F.fchip('Próximas',{count:N().next})}<i class="kdiv"></i><span class="ksort" role="button" aria-haspopup="menu">${ic('sort-ascending','s14')}Mais urgente primeiro${ic('caret-down','s12')}</span><span class="vsp"></span>${viewSeg('Quadro')}</div>`;
-  return chips+`<div class="v2board">${cols.join('')}</div>`;}
+  return chips+`<div class="v2board">${cols.join('')}</div>`+(moved?toast2(`DLY1J07 marcado para ${DLY_DAY.replace(' · ',' às ')}`,1):'');}
 /* phone kanban: stage tabs and horizontal snap columns */
 function phoneKanban(s){const on=s==='kb2'?'sched':'todo';
   const tabs=`<div class="fx-mtabs jump stg">${STAGES.map(st=>`<span class="${st.k===on?'on':''}">${st.title}<b>${st.k==='todo'?st.all:st.ids.length}</b></span>`).join('')}</div>`;
@@ -622,24 +631,24 @@ function sheetFor(s){return isVisit(s)?visitDrawer(s,1):s==='schedule'||s==='dro
 /* create planning: "Planos" soft + "Novo" primary with a menu; FAB and sheet on phone */
 const CREATE=[['list-checks','Plano de preventiva','Regras de quando fazer cada preventiva'],['calendar-plus','Preventiva avulsa','Uma vez, para um veículo ou conjunto'],['gauge','Registrar km','A leitura do painel de um veículo']];
 const createOpts=()=>CREATE.map(([i,t,d])=>`<div class="cropt"><span class="crx">${ic(i,'s16')}</span><span class="crt"><b>${t}</b><small>${d}</small></span></div>`).join('');
-const pageActs=open=>`<span class="pacts">${btn('Planos',{variant:'outline',icon:'list-checks'})}<span class="newb">${btn('<span>Novo</span>',{icon:'plus'}).replace('</button>',`${ic('caret-down','s14')}</button>`)}${open?`<div class="crmenu" role="menu">${createOpts()}</div>`:''}</span></span>`;
+const pageActs=open=>`<span class="pacts"><span class="newb">${btn('<span>Novo</span>',{icon:'plus'}).replace('</button>',`${ic('caret-down','s14')}</button>`)}${open?`<div class="crmenu" role="menu">${createOpts()}</div>`:''}</span></span>`;
 const fab=()=>`<span class="pfab" role="button" aria-label="Novo">${ic('plus','s24')}</span>`;
 const createSheet=()=>`<div class="sheet-ov"><div class="sheet"><div class="grab"></div><div class="crsh"><b>Novo</b>${createOpts()}</div></div></div>`;
 function web(s,dev){if(s==='create'&&dev!=='phone'){}if(dev==='tabl'||dev==='tabp'){KCOMPACT=true;let out;
     if(dev==='tabl'){out=web(s,'webs').replace('class="bd ','class="bd tlv ');}
     else{const base=isVisit(s)||s==='schedule'||s==='dropok'?'board':s;out=web(base,'webs').replace('class="bd ','class="bd tpv ')+sheetFor(s);}
-    KCOMPACT=false;return out;}if(s==='drag'||s==='dropno')return web('kbdrag:'+s,dev);if(s.startsWith('kbdrag:')){const st=s.slice(7);return `<div class="bd kbv ${dev==='webs'?'s':''}">${slim().replace(nokm(),segView('Por veículo')+nokm())}${kanban(st,null)}</div>`;}if(s==='dropok')s='schedule';if(s==='pk044')return withPk044(web('board',dev),0);if(STRESS[s])return stressWeb(s,dev);KITOPEN=s==='kitopen';
+    KCOMPACT=false;return out;}if(s==='drag'||s==='dropno')return web('kbdrag:'+s,dev);if(s.startsWith('kbdrag:')){const st=s.slice(7);return `<div class="bd kbv ${dev==='webs'?'s':''}">${slim().replace(nokm(),segView('Por veículo')+nokm())}${kanban(st,null)}</div>`;}if(s==='pk044')return withPk044(web('board',dev),0);if(STRESS[s])return stressWeb(s,dev);KITOPEN=s==='kitopen';
   const small=dev==='webs';
   if(s==='loading') return `<div class="bd kbv"><div class="hero slim">${F.sk(48,40,12)}<div class="tx" style="display:flex;flex-direction:column;gap:8px">${F.sk(260,18)}${F.sk(180,12)}</div></div><div class="kfil"><span class="vsp"></span>${viewSeg('Quadro')}</div><div class="v2board">${STAGES.map(st=>v2col(st.title,'',[1,2,3].map(()=>`<div class="v2card">${F.sk('40%',12)}${F.sk('80%',16)}${F.sk('60%',20,99)}</div>`).join(''),{tone:st.k})).join('')}</div></div>`;
   if(s==='empty') return `<div class="bd kbv">${vtop('Quadro')}<div class="hero slim"><span class="halo sm">${ic('calendar-check','s20')}</span><div class="tx"><h2>Frota em dia esta semana</h2><p>A próxima é a Revisão 60 mil do C-044, na qui 10/12.</p></div></div><div class="kfil"><span class="vsp"></span>${viewSeg('Quadro')}</div><div class="v2board">${v2col('A agendar',2,v2card('c044',null)+v2card('q6h',null),{tone:'todo'})}${v2col('Agendada',0,'',{empty:'Nada agendado',tone:'sched'})}${v2col('Na oficina',0,'',{empty:'Nenhum conjunto na oficina',tone:'shop'})}${v2col('Feita (7 dias)',2,v2card('d1',null)+v2card('d2',null),{tone:'done'})}</div></div>`;
   PICK=s==='multi'||s==='multisched';
   if(s==='first'||s==='noperm') return `<div class="bd ${small?'s':''}">${emptyBlock(s)}</div>`;
   if(/^nores/.test(s)) return `<div class="bd ${small?'s':''}"><div class="hero slim"><div class="tx"><h2>Busca na Base Curitiba</h2></div>${searchOn()}</div>${searchBlock(s)}</div>`;
-  if(s==='byservice'){const [o,w,n]=GROUPS_ALL;return `<div class="bd ${small?'s':''}"><div class="hero slim"><span class="big">5</span><div class="tx"><h2>preventivas vencidas</h2><p>em <b>4 serviços</b></p></div>${segView('Por serviço')}</div><div class="cols">${svcColumn(o,'over')}${svcColumn(w,'week')}${svcColumn(n,'next')}</div>${svcDrawer()}</div>`;}
+  if(s==='byservice') return `<div class="bd kbv ${small?'s':''}">${slim().replace(nokm(),segView('Por serviço')+nokm())}${svcBoard('Preventiva carreta 40 mil')}${svcDrawer2(0)}</div>`;
   DONE=s==='done';const [over,week,next]=gs();
   if(s==='empty') return `<div class="bd ${small?'s':''}">${slim({empty:1})}<div class="cols">${column(over,null,'Nada vencido')}${column(week,null,'Nada vence esta semana')}${column({...next,count:'9 veículos'},null)}</div></div>`;
-  DONE=s==='done';const sel=s==='done'?null:s==='schedule'?'dly':isVisit(s)?'c320':null;
-  const dr=s==='schedule'?drawer(`${pHead(V.dly,HDLY)}<div class="pb">${scheduleBody()}</div>${scheduleFoot()}`)
+  DONE=s==='done';const sel=s==='done'?null:s==='schedule'||s==='dropok'?'dly':isVisit(s)?'c320':null;
+  const dr=s==='schedule'||s==='dropok'?drawer(`${pHead(V.dly,HDLY)}<div class="pb">${scheduleBody()}</div>${scheduleFoot()}`)
     :isVisit(s)?visitDrawer(s,0):'';
   const top=s==='error'?errNote():'';
   const hero=(s==='sap'?slim().replace(nokm(),sapChip()):slim().replace(nokm(),segView('Por veículo')+nokm())).replace(/<\/div>$/,pageActs(s==='create')+'</div>');
@@ -728,13 +737,15 @@ function lrow(id,sel){const v=V[id],m=LM[id];const pk=PICK&&MULTI.includes(id);c
 const lsub=g=>`<div class="lsub"><span class="gt ${g.tone}">${ic(g.icon,'s14')}</span><b>${g.title}</b><span class="n">${g.count}</span></div>`;
 let LCREATE=false;
 function listTop(o={}){
-  const head=vtop('Lista')+F.pageHeader('Agenda','O que trazer para a oficina, e quando.',`${F.fchip('Base Curitiba',{menu:1})}${pageActs(LCREATE)}`);
+  const head=(o.zero?slim({empty:1}):slim()).replace(/<\/div>$/,pageActs(LCREATE)+'</div>');
   const kpi=`<div class="fx-kpi4">${[['Vencidas',o.zero?0:5,'d'],['Vencem esta semana',4,'w'],['Próximas semanas',14,''],['Sem km',2,'']].map(([l,v,t])=>`<div><p>${l}</p><b class="k${v?t:''}">${v}</b></div>`).join('')}</div>`;
-  const tools=`<div class="ltools">${F.search('Buscar placa, frota ou conjunto',{width:340})}${F.fchip('Todas as transportadoras',{menu:1})}${F.fchip('Todos os planos',{menu:1})}<span class="vsp"></span>${viewSeg('Lista')}</div>`;
-  return head+`<div class="lstack"><div class="lstack s">${F.dtabs([['Todas',C.all],['Vencidas',N().over],['Esta semana',N().week],['Próximas',N().next],['Sem km',N().nokm]],o.tab||'Todas')}${tools}`;
+  const on=o.tab||'Todas';
+  const chips=`<div class="kfil">${[['Todas',C.all],['Vencidas',o.zero?0:N().over],['Esta semana',N().week],['Próximas',N().next],['Sem km',N().nokm]].map(([l,n])=>F.fchip(l,{on:l===on,count:n})).join('')}<span class="vsp"></span>${viewSeg('Lista')}</div>`;
+  const tools=`<div class="ltools">${F.search('Buscar placa, frota ou conjunto',{width:340})}${F.fchip('Todas as transportadoras',{menu:1})}${F.fchip('Todos os planos',{menu:1})}</div>`;
+  return head+`<div class="lstack"><div class="lstack s">${chips}${tools}`;
 }
 function listWeb(s,dev){LCREATE=s==='create';if(dev==='tabp'){const base=isVisit(s)||s==='schedule'?'list':s;return listWeb(base).replace('class="lv"','class="lv tpv"')+sheetFor(s);}if(s==='pk044')return withPk044(listWeb('list'),0);if(STRESS[s])return stressList(s);KITOPEN=s==='kitopen';DONE=s==='done';PICK=s==='multi'||s==='multisched';
-  if(s==='first'||s==='noperm') return `<div class="lv">${vtop('Lista')}${F.pageHeader('Agenda','O que trazer para a oficina, e quando.','')}${emptyBlock(s)}</div>`;
+  if(s==='first'||s==='noperm') return `<div class="lv">${emptyBlock(s)}</div>`;
   DONE=s==='done';const sel=s==='schedule'?'dly':isVisit(s)?'c320':null;
   let body;
   if(s==='loading') body=`<div style="display:flex;flex-direction:column;gap:8px">${[1,2,3,4,5].map(()=>F.sk('100%',64)).join('')}</div>`;
@@ -771,6 +782,98 @@ function listPhone(s){if(s==='create')return listPhone('list')+createSheet();if(
     ?`<div class="sheet-ov"><div class="sheet">${pHead(V.dly,{...HDLY,phone:1})}<div class="sb">${scheduleBody()}</div>${scheduleFoot()}</div></div>`
     :visitDrawer(s,1));
 }
+
+/* =====================================================================
+   Review round 2: every exception state on top of the current drawer
+   (tiles row, preventives grouped by vehicle, "4 serviços e 5 peças ›",
+   defer pills) and the current KanbanV2 board
+   ===================================================================== */
+const SAPCODE={b:'40000KM',l:'15DIAS',a:'20000KM',jl:'15DIAS',jc:'40000KM'};
+const sDpill=(reason,when)=>`<span class="dpr"><span class="spl warn">${ic(RICON[reason],'s14')}Adiada · ${reason.toLowerCase()}${ic('caret-down','s12')}</span><span class="spl">${ic('calendar-blank','s14')}${when}${ic('caret-down','s12')}</span></span>`;
+function sMeta(p){const trigTok=shortTrig(p).split(' ou ').map((x,i)=>`<span class="nw">${(i?'ou ':'')+x.replace(/ /g,'&nbsp;')}</span>`).join(' ');
+  return `<span class="nw">leva ${fmtDur(p.svcs.reduce((a,sv)=>a+sv.min,0)).replace(/ /g,'&nbsp;')}&nbsp;·</span> ${trigTok} <span class="lk vin">${contentsLabel(p)} ›</span>`;}
+/* st: on | off | inos (already in the OS) | queued (no signal) | fit (can join this stop) */
+function sRow(p,st,o={}){
+  const name=`<b>${p.name}${o.sap?`<span class="sapc"> · pacote ${SAPCODE[p.id]} no SAP</span>`:''}</b>`;
+  if(st==='inos') return `<div class="prow inos"><span class="okk">${ic('check','s12')}</span><div class="prt2">${name}<small>${o.note}</small></div><span class="prr"><span class="sit n">Na OS</span></span></div>`;
+  if(st==='fit') return `<div class="prow fit"><span class="jfi">${ic('calendar-plus','s14')}</span><div class="prt2">${name}<small>${sMeta(p)}</small></div><span class="prr"><span class="sit n">${p.due}</span><span class="lk vin2">${contentsLabel(p)} ›</span></span></div>`;
+  const off=st==='off';
+  return `<div class="prow ${off?'off':''}"><span class="cbw" role="checkbox" aria-checked="${!off}">${cb3(off?'off':'on')}</span><div class="prt2">${name}<small>${sMeta(p)}</small></div><span class="prr"><span class="sit ${st==='queued'?'n':off?'n':p.t||'n'}">${st==='queued'?ic('clock','s12')+'Na fila':p.due}</span><span class="lk vin2">${contentsLabel(p)} ›</span></span>${off?`<div class="prdef">${sDpill(o.reason||'Sem tempo agora',o.when||'Na próxima parada')}</div>`:''}</div>`;}
+const sGroups=list=>[...new Set(list.map(x=>x[0].veh))].map(v=>`<div class="vgrp"><p class="vh">${v}</p><div class="prows">${list.filter(x=>x[0].veh===v).map(x=>sRow(...x)).join('')}</div></div>`).join('');
+const sSec=(title,sub,list,after='')=>`<div class="sec plain"><div class="sh"><h3>${title}</h3><span class="shs">${sub}</span></div>${sGroups(list)}${after}</div>`;
+const bar2=(a,b)=>`<div class="pf"><div class="bb">${a}${b}</div></div>`;
+const sheetOr=(phone,head,body,foot)=>phone?`<div class="sheet-ov"><div class="sheet">${head}<div class="sb">${body}</div>${foot}</div></div>`:drawer(`${head}<div class="pb">${body}</div>${foot}`);
+const P3=()=>Object.fromEntries(PKGS.slice(0,3).map(p=>[p.id,p]));
+const lastm=h=>h.replace(/<\/div>\s*$/,'<span class="lk lastm">Últimas manutenções'+ic('caret-right','s14')+'</span></div>');
+function c320Static(kind,phone){const P=P3();
+  let status=pill('s','garage','No pátio desde ontem · OS 1042 aberta'),metrics=[['Atraso','1.850 km','d'],['Peças','Falta 1','w'],['Duração','5 h 10','']],
+    notice='',title='Preventivas para fazer agora',sub='3 preventivas',list=[[P.b,'on'],[P.l,'on'],[P.a,'on']],after=`<p class="missl">${ic('warning','s14')}Falta 1 jogo de rebites, chega quinta</p>`,foot,src='';
+  const incl=n=>btn(`<span>Incluir ${n}<span class="pvx"> ${n>1?'preventivas':'preventiva'}</span><span class="osx"> na OS 1042</span></span>`,{icon:'plus',action:1});
+  const adiar=btn('<span>Adiar<span class="lgx"> todas</span></span>',{variant:'outline'});
+  if(kind==='sConc'){notice=`<div class="notice-n">${ic('users-three','s16')}<span><b>Mariana incluiu 2 destas preventivas na OS 1042 há 1 minuto.</b> Sobrou 1 para você decidir.</span></div>`;
+    sub='1 de 3 ainda fora da OS';list=[[P.b,'inos',{note:'Já na OS 1042, por Mariana'}],[P.l,'inos',{note:'Já na OS 1042, por Mariana'}],[P.a,'on']];
+    metrics=[['Atraso','1.850 km','d'],['Peças','Em estoque','s'],['Duração','1 h 10','']];after='';foot=bar2(btn('Adiar',{variant:'outline'}),incl(1));}
+  else if(kind==='closed'){status=pill('n','garage','No pátio desde ontem · OS 1042 concluída');
+    notice=`<div class="notice-w">${ic('warning','s16')}<span><b>Carlos concluiu a OS 1042 às 14h52.</b> Sua escolha continua aqui: abra uma OS nova ou marque um dia.</span></div>`;
+    sub='2 de 3 marcadas';list=[[P.b,'on'],[P.l,'on'],[P.a,'off',{reason:'Sem tempo agora'}]];metrics[2]=['Duração','4 h',''];
+    foot=bar2(btn('Marcar dia',{variant:'outline',icon:'calendar-check'}),btn('Abrir OS nova com as 2',{icon:'plus',action:1}));}
+  else if(kind==='left'){status=pill('n','road-horizon','Saiu do pátio às 15h10 · OS 1042 fechada como pronta');title='Preventivas para marcar';
+    foot=bar2(adiar,btn('Marcar dia',{icon:'calendar-check',action:1}));}
+  else if(kind==='sOff'){notice=`<div class="notice-n">${ic('cloud-arrow-up','s16')}<span><b>Sem sinal agora.</b> As 3 preventivas vão para a OS 1042 quando voltar o sinal. Pode fechar a tela.</span></div>`;
+    sub='3 na fila para enviar';list=list.map(([p])=>[p,'queued']);after='';foot=bar2(btn('Desfazer',{variant:'outline'}),btn('Na fila para enviar',{icon:'clock',disabled:1}));}
+  else if(kind==='sap'){src=`Plano do SAP · ordem ${D.SAP_ORDER}`;list=list.map(([p])=>[p,'on',{sap:1}]);
+    foot=`<div class="pf"><p class="sapn">${ic('arrows-left-right','s14')}<span>Adiar e marcar dia ficam no SAP · <span class="lk">ver ordem ${D.SAP_ORDER}</span></span></p>${incl(3)}</div>`;}
+  const head=lastm(pHead(V.c320,{status,metrics,phone,...(src?{src}:{})}));
+  return sheetOr(phone,head,`${notice}${sSec(title,sub,list,after)}`,foot);}
+
+/* Juntar na mesma parada: what else on this set can come forward, its cost, the action, undo */
+const JOIN=[
+  {id:'jl',veh:'1ª carreta RTF6K38',where:'1ª carreta',name:'Lubrificação carreta 15 dias',trigger:{days:15,km:5000},due:'Vence em 6 dias',t:'',svcs:[{n:'Graxa nos balancins e mancal',min:30,parts:[['1 kg','de graxa']]},{n:'Quinta roda e pino-rei',min:20,parts:[['0,5 kg','de graxa']]}]},
+  {id:'jc',veh:'1ª carreta RTF6K38',where:'1ª carreta',name:'Preventiva carreta 40 mil',trigger:{km:40000,days:120},due:'Vence em 2.300 km',t:'',svcs:[{n:'Rolamentos de cubo',min:60,parts:[['6','retentores','1 por cubo']]},{n:'Lonas de freio, eixos 1 a 3',min:70,parts:[['12','lonas','2 por lado'],['24','molas de retorno','4 por lado'],['2','jogos de rebites','1 por lado']]},{n:'Torque das rodas',min:20,parts:[]},{n:'Buchas da suspensão',min:40,parts:[['4','buchas','']]}]}];
+const JVEH='1ª carreta RTF6K38';
+function joinBox(){
+  if(G.join===1) return `<div class="jok">${ic('check-circle','s16')}<span><b>2 preventivas adiantadas.</b> A 1ª carreta não volta daqui a 6 dias.</span><span class="undo" data-ixa="JU" role="button" tabindex="0">Desfazer</span></div>`;
+  if(G.join===-1||G.done||G.all) return '';
+  return `<div class="sec jn"><div class="sh"><span class="jai">${ic('link-simple','s16')}</span><h3>Juntar na mesma parada</h3><span class="shs">${JVEH}</span></div>
+    <div class="prows">${JOIN.map(p=>sRow(p,'fit')).join('')}</div>
+    <p class="jcost">${ic('scales','s16')}<span>Poupa uma parada de 4&nbsp;h daqui a 6 dias · usa 6% da lona antes</span></p>
+    <div class="jfa"><span data-ixa="J">${btn('Adiantar e juntar',{variant:'secondary',icon:'calendar-plus'})}</span><span data-ixa="JX">${btn('Deixar para depois',{variant:'ghost'})}</span></div></div>`;}
+function joinOn(){if(G.join===1)return;JOIN.forEach(p=>{PKGS.push(p);G.on[p.id]=p.svcs.map(()=>1);});G.join=1;}
+function joinOff(v){PKGS.splice(3);JOIN.forEach(p=>delete G.on[p.id]);G.join=v||0;}
+
+/* Por serviço: the same board, a card per preventive with the vehicles that need it */
+function svcAgg(k){const m=new Map();
+  D.stageIds(k).forEach(id=>{const c=D.card(id);const rows=c.prev||[[c.name,c.svc,'done',c.when]];
+    rows.forEach(p=>{const e=m.get(p[1])||{n:p[1],cars:[],over:0,week:0,due:p[3],done:p[2]==='done'};e.cars.push(c.name);if(p[2]==='over')e.over++;if(p[2]==='week')e.week++;m.set(p[1],e);});});
+  return [...m.values()].sort((a,b)=>b.over-a.over||b.week-a.week||b.cars.length-a.cars.length);}
+function svcCard2(e,sel){const n=e.cars.length;const due=e.done?e.due:e.over?`${e.over} ${e.over>1?'vencidas':'vencida'}`:e.week?'esta semana':e.due;const t=e.done?'n':e.over?'d':e.week?'w':'n';
+  return `<div class="v2card ${sel===e.n?'on':''}" role="button" tabindex="0"><div class="v2top"><div class="v2tl"><span class="v2key">${n} ${n>1?'veículos':'veículo'}</span><h3>${e.n}</h3></div><span class="v2pri tone-${t}">${due}</span></div>
+    <div class="v2chips"><span class="v2chip" title="${esc(e.cars.join(', '))}">${ic('truck','s12')}${e.cars.slice(0,3).join(', ')}${n>3?` e mais ${n-3}`:''}</span></div></div>`;}
+function svcBoard(sel){const cols=[['todo','A agendar'],['sched','Agendada'],['shop','Na oficina'],['done','Feita (7 dias)']].map(([k,t])=>{const a=svcAgg(k);return v2col(t,a.length,a.map(e=>svcCard2(e,sel)).join(''),{tone:k,footer:k==='done'?'<p class="kdone">Feita vem da OS concluída</p>':''});}).join('');
+  return `<div class="kfil">${F.fchip('Todas',{on:1})}${F.fchip('Vencidas',{count:N().over})}${F.fchip('Esta semana',{count:N().week})}${F.fchip('Próximas',{count:N().next})}<span class="vsp"></span>${viewSeg('Quadro')}</div><div class="v2board">${cols}</div>`;}
+function svcDrawer2(phone){
+  const rows=[['C-320','2ª carreta RTE1J77','Venceu há 1.850 km','No pátio · OS 1042'],['C-207','1ª carreta RTC3B19','Venceu há 900 km','No pátio · OS 1051']];
+  const head=`<div class="phd">${phone?'<div class="grab"></div>':''}<div class="ph"><div class="t"><h2>Preventiva carreta 40 mil</h2><p>Na oficina em 2 conjuntos</p></div><span class="xb" role="button" aria-label="Fechar">${ic('x','s16')}</span></div><div class="tiles2"><div class="tiles3">${[['truck','Veículos','2',''],['package','Peças','Falta 1','w'],['timer','Duração','6 h 20','p']].map(([i,l,v,t])=>`<div class="tile"><span class="tic">${ic(i,'s16')}</span><span class="tlab"><small>${l}</small><b class="${t}">${v.replace(/(\d) (h|km)/g,'$1&nbsp;$2')}</b></span></div>`).join('')}</div></div></div>`;
+  const body=`<div class="sec plain"><div class="sh"><h3>Onde</h3><span class="shs">2 carretas</span></div><div class="prows">${rows.map(([s,v,d,w])=>`<div class="prow fit"><span class="jfi">${ic('truck-trailer','s14')}</span><div class="prt2"><b>${s} · ${v}</b><small>${w}</small></div><span class="prr"><span class="sit d">${d}</span></span></div>`).join('')}</div></div>
+    <div class="sec plain"><div class="sh"><h3>Peças para as 2</h3><span class="shs">5 peças</span></div><div class="vilist">${partRows([['24','lonas','2 por lado'],['48','molas de retorno','4 por lado'],['4','jogos de rebites','1 por lado','w'],['12','retentores','1 por cubo'],['8','buchas','']])}</div></div>`;
+  return sheetOr(phone,head,body,bar2(btn('Ver por veículo',{variant:'outline'}),btn('Pedir 1 jogo de rebites',{icon:'package',action:1})));}
+
+/* 11 preventives on one set, grouped by vehicle */
+function bigDrawer(phone){
+  const mk=(veh,name,due,t,trig,min,np)=>({veh,name,due,t,trigger:{text:trig},svcs:[{min,parts:Array.from({length:np},()=>['1',''])}]});
+  const L=[[mk('Cavalo QRT6K40','Preventiva 120 mil','Venceu há 42.300 km','d','a cada 120 mil km',180,9),'on'],[mk('Cavalo QRT6K40',D.WORDS.oil,'Vence em 900 km','','a cada 20 mil km',40,4),'on'],
+    [mk('1ª carreta RTS1A01','Preventiva carreta 40 mil','Venceu há 18.900 km','d','a cada 40 mil km',190,5),'on'],[mk('1ª carreta RTS1A01','Fueiros e barrotes','Venceu há 4 meses','d','a cada 30 dias',40,0),'on'],
+    [mk('2ª carreta RTS1A02','Preventiva carreta 40 mil','Venceu há 18.900 km','d','a cada 40 mil km',190,5),'on']];
+  const head=lastm(pHead({full:'Conjunto C-712',sub:'Cavalo QRT6K40 e 3 carretas',parts:[['QRT6K40','cav','d'],['RTS1A01','car','d'],['RTS1A02','car','d'],['RTS1A03','car','d']]},{status:pill('s','garage','No pátio desde hoje às 7h · OS 1101 aberta'),metrics:[['Atraso','42.300 km','d'],['Peças','Falta 3','w'],['Duração','14 h · 2 dias','w']],phone}));
+  const body=`<div class="notice-w">${ic('warning','s16')}<span><b>Não cabe nesta parada.</b> São 14 h de oficina e o conjunto sai amanhã às 8h. Marque o que dá para fazer agora.</span></div>${sSec('Preventivas para fazer agora','11 preventivas',L,`<div class="pk morerow"><span class="lk">Mostrar mais 6</span>${ic('caret-down','s14')}</div>`)}`;
+  return sheetOr(phone,head,body,bar2(btn('<span>Adiar<span class="lgx"> todas</span></span>',{variant:'outline'}),btn('<span>Incluir 11<span class="pvx"> preventivas</span><span class="osx"> na OS 1101</span></span>',{icon:'plus',action:1})));}
+
+/* the Agenda · Planos tabs: the same component on both pages, right under the title */
+const pvTabs=on=>`<div class="fx-dtabs pvtabs" role="tablist">${['Agenda','Planos'].map(t=>`<span class="${t===on?'on':''}" role="tab" aria-selected="${t===on}">${t}</span>`).join('')}</div>`;
+const pvPTabs=on=>`<div class="pp-ptabs" role="tablist">${['Agenda','Planos'].map(t=>`<span class="${t===on?'on':''}" role="tab" aria-selected="${t===on}">${t}</span>`).join('')}</div>`;
+const withTabs=html=>html.replace(/^(\s*<div class="(?:bd|lv)[^"]*">)/,`$1${pvTabs('Agenda')}`);
+const withPTabs=html=>/<div class="phead/.test(html)?html.replace(/<div class="phead([^"]*)">/,`<div class="phead$1">${pvPTabs('Agenda')}`):html.replace('<div class="fx-msticky">',`<div class="fx-msticky"><div class="pvp">${pvPTabs('Agenda')}</div>`);
+const toast2=(text,undo)=>`<div class="pp-toast" role="status">${ic('check-circle','s16')}<span>${text}</span>${undo?`<span class="pp-ta"><span class="undo">Desfazer</span></span><span class="pp-cd">10 s</span>`:''}</div>`;
 
 /* ---------- kit integration: the proposed Preventiva menu item; sheets cover the whole phone screen ---------- */
 function patchNav(){
@@ -844,7 +947,8 @@ function cardCompare(){
   const col=(opt,w)=>opt==='v2'?`<div class="ccol" style="width:${w}px"><div class="v2col"><div class="v2h"><span class="v2dot"></span><h3>A agendar</h3><span class="v2n">15</span><span class="v2plus">${ic('plus','s16')}</span></div><div class="v2b">${CC.map((c,i)=>i===1?`<div class="v2slot"></div>`:cardOpt('v2',c)).join('')}</div>${cardOpt('v2',{...CC[1],overlay:1})}</div></div>`:`<div class="ccol ${opt==='ds'?'dsstory':''}" style="width:${w}px"><div class="fx-kb-col"><div class="fx-kb-h"><h3>A agendar</h3><span class="n">15</span></div><div class="fx-kb-b">${CC.map((c,i)=>cardOpt(opt,{...c,hover:i===0})).join('')}</div></div></div>`;
   return `<div class="cmpgrid">${OPTS.map(([k,t,d])=>`<div class="copt"><h3>${t}</h3><p>${d}</p>${col(k,300)}</div>`).join('')}</div>
   <h3 class="cmph">No celular</h3><div class="cmpgrid ph">${OPTS.map(([k,t])=>`<div class="copt"><h3>${t}</h3>${col(k,358)}</div>`).join('')}</div>`;}
-const R={cards:()=>cardCompare(),cw:(s,dev)=>{clean('cw');setTimeout(lift);return calWeb(s,dev);},cpl:()=>calPhone('month'),cps:(s)=>{clean('cps');setTimeout(lift);return calPhone(s);},a320:()=>phone('sBig'),a720:()=>phone('sLong'),ag:(s,dev)=>{clean('ag');setTimeout(lift);return web(s,dev);},phl:()=>phone('list'),phs:(s)=>{clean('phs');setTimeout(()=>{lift();midScroll('phs',s);});return phone(s);},lg:(s,dev)=>{clean('lg');setTimeout(lift);return listWeb(s,dev);},lpl:()=>listPhone('list'),lps:(s)=>{clean('lps');setTimeout(()=>{lift();midScroll('lps',s);});return listPhone(s);}};
+const R={cards:()=>cardCompare(),cw:(s,dev)=>{clean('cw');setTimeout(lift);return withTabs(calWeb(s,dev));},cpl:()=>withPTabs(calPhone('month')),cps:(s)=>{clean('cps');setTimeout(lift);return withPTabs(calPhone(s));},a320:()=>phone('sBig'),a720:()=>phone('sLong'),ag:(s,dev)=>{clean('ag');setTimeout(()=>{lift();reveal(s);});const h=web(s,dev);return s==='noperm'?h:withTabs(h);},phl:()=>withPTabs(phone('list')),phs:(s)=>{clean('phs');setTimeout(()=>{lift();midScroll('phs',s);reveal(s);});return withPTabs(phone(s));},lg:(s,dev)=>{clean('lg');setTimeout(()=>{lift();reveal(s);});const h=listWeb(s,dev);return s==='noperm'?h:withTabs(h);},lpl:()=>withPTabs(listPhone('list')),lps:(s)=>{clean('lps');setTimeout(()=>{lift();midScroll('lps',s);reveal(s);});return withPTabs(listPhone(s));}};
+function reveal(s){if(s!=='join'&&s!=='joined')return;document.querySelectorAll('[data-ix] .pb,[data-ix] .sb').forEach(pb=>{const t=pb.querySelector('.jn,.jok,.jt');if(!t)return;const z=parseFloat(getComputedStyle(pb.closest('.fx-device')).zoom)||1;pb.scrollTop+=(t.getBoundingClientRect().top-pb.getBoundingClientRect().top)/z-(s==='joined'?140:12);});}
 function boot(){patchNav();F.bind(R);lift();views();themes();
   document.querySelectorAll('.states button').forEach(b=>b.addEventListener('click',()=>setTimeout(lift)));
   let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120);});}

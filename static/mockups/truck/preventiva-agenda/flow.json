@@ -15,6 +15,10 @@
       "title": "Gaveta"
     },
     {
+      "id": "join",
+      "title": "Juntar na mesma parada"
+    },
+    {
       "id": "fallback",
       "title": "E se não der"
     },
@@ -270,6 +274,30 @@
       "hint": "Planos do SAP: o que fica no SAP e o que fica aqui"
     },
     {
+      "id": "join",
+      "lane": "join",
+      "label": "O que cabe nesta parada",
+      "frame": "notebook-1",
+      "state": "join",
+      "hint": "O que a 1ª carreta tem perto de vencer, com o custo de adiantar"
+    },
+    {
+      "id": "joined",
+      "lane": "join",
+      "label": "Adiantou e juntou",
+      "frame": "notebook-1",
+      "state": "joined",
+      "hint": "Entram na mesma OS; Desfazer"
+    },
+    {
+      "id": "p-join",
+      "lane": "join",
+      "label": "Celular · juntar",
+      "frame": "celular-2",
+      "state": "join",
+      "hint": "A mesma seção na folha"
+    },
+    {
       "id": "drag",
       "lane": "schedule",
       "label": "Arrastando um cartão",
@@ -286,12 +314,28 @@
       "hint": "Soltou em Agendada: abre Marcar dia na oficina"
     },
     {
+      "id": "scheduled",
+      "lane": "schedule",
+      "label": "Dia marcado",
+      "frame": "notebook-1",
+      "state": "scheduled",
+      "hint": "Vai para Agendada com dia e hora; Desfazer em 10 s"
+    },
+    {
       "id": "dropno",
       "lane": "schedule",
       "label": "Recusado: está na estrada",
       "frame": "notebook-1",
       "state": "dropno",
       "hint": "Soltou em Na oficina com o conjunto na estrada"
+    },
+    {
+      "id": "noshow",
+      "lane": "schedule",
+      "label": "Não veio no dia",
+      "frame": "notebook-1",
+      "state": "noshow",
+      "hint": "Volta para A agendar com o aviso e Remarcar"
     },
     {
       "id": "schedule",
@@ -959,6 +1003,26 @@
     {
       "from": "tp-board",
       "to": "tp-visit"
+    },
+    {
+      "from": "visit",
+      "to": "join",
+      "label": "Rolar a gaveta"
+    },
+    {
+      "from": "join",
+      "to": "joined",
+      "label": "Adiantar e juntar"
+    },
+    {
+      "from": "dropok",
+      "to": "scheduled",
+      "label": "Marcar dia"
+    },
+    {
+      "from": "scheduled",
+      "to": "noshow",
+      "label": "Não veio no dia"
     }
   ],
   "notes": [

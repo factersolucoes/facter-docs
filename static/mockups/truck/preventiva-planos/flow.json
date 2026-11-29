@@ -19,10 +19,6 @@
       "title": "Preventiva"
     },
     {
-      "id": "alinhar",
-      "title": "Alinhar o conjunto"
-    },
-    {
       "id": "avulsa",
       "title": "Avulsa"
     },
@@ -251,22 +247,6 @@
       "frame": "notebook-1",
       "state": "hours",
       "hint": "Munck: 250 horas ou 6 meses"
-    },
-    {
-      "id": "alg1",
-      "lane": "alinhar",
-      "label": "Na gaveta da agenda",
-      "frame": "notebook-1",
-      "state": "alg1",
-      "hint": "2 preventivas da carreta cabem nesta parada"
-    },
-    {
-      "id": "alg2",
-      "lane": "alinhar",
-      "label": "Adiantar as 2",
-      "frame": "notebook-1",
-      "state": "alg2",
-      "hint": "Entram na mesma OS; dá para desfazer"
     },
     {
       "id": "avulsa",
@@ -589,14 +569,6 @@
       "hint": "Mesma tela, a largura decide"
     },
     {
-      "id": "tp-alg",
-      "lane": "tablet",
-      "label": "Tablet em pé · alinhar",
-      "frame": "notebook-4",
-      "state": "alg1",
-      "hint": "Mesma tela, a largura decide"
-    },
-    {
       "id": "w1180",
       "lane": "tablet",
       "label": "Notebook 1180 · rascunho",
@@ -636,15 +608,6 @@
       "label": "Escuro · posição",
       "frame": "notebook-1",
       "state": "svc",
-      "hint": "Só tokens do tema",
-      "theme": "dark"
-    },
-    {
-      "id": "d-alg",
-      "lane": "dark",
-      "label": "Escuro · alinhar",
-      "frame": "notebook-1",
-      "state": "alg1",
       "hint": "Só tokens do tema",
       "theme": "dark"
     },
@@ -711,16 +674,6 @@
       "from": "first",
       "to": "draft",
       "label": "Ver o plano"
-    },
-    {
-      "from": "review",
-      "to": "alg1",
-      "label": "Na agenda"
-    },
-    {
-      "from": "alg1",
-      "to": "alg2",
-      "label": "Adiantar as 2"
     },
     {
       "from": "edit",
@@ -850,10 +803,6 @@
     {
       "attach": "review",
       "text": "Confirmação calma: o resultado e o que muda. Decidir paradas fica na agenda."
-    },
-    {
-      "attach": "alg1",
-      "text": "Adiantar mostra o custo: a vida da peça gasta antes contra a parada poupada."
     },
     {
       "attach": "kmjump",

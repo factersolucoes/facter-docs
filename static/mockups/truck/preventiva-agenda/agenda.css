@@ -1951,3 +1951,46 @@
 .crsh>b{font:600 17px Inter;padding:4px 10px 8px}
 .crsh .cropt{min-height:56px}
 .hero.slim{overflow:visible;position:relative;z-index:5}
+
+/* ===== review round 2 ===== */
+/* Agenda · Planos: the same tabs on both pages, right under the title */
+.pvtabs{flex:none;align-self:stretch;margin:-2px 0 0;border-bottom:0;box-shadow:inset 0 -1px 0 hsl(var(--border)/.7)}
+.pvtabs span{cursor:pointer}
+.pp-ptabs{display:flex;gap:4px;padding:3px;border-radius:12px;background:hsl(var(--primary-foreground)/.15)}
+.pp-ptabs span{flex:1;display:grid;place-items:center;height:34px;border-radius:9px;font:600 14px Inter;color:hsl(var(--primary-foreground)/.9)}
+.pp-ptabs span.on{background:hsl(var(--card));color:hsl(var(--primary))}
+.fx-msticky .pp-ptabs{background:hsl(var(--secondary))}.fx-msticky .pp-ptabs span{color:hsl(var(--muted-foreground))}.fx-msticky .pp-ptabs span.on{color:hsl(var(--primary-ink))}
+/* toast with undo */
+.pp-toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:10px;max-width:calc(100% - 32px);padding:12px 16px;border-radius:14px;background:hsl(var(--tooltip));color:hsl(var(--tooltip-foreground));font-size:14px;white-space:nowrap;box-shadow:0 12px 32px -12px hsl(var(--foreground)/.35)}
+.pp-toast>.ic{color:hsl(var(--success));flex:none}
+.pp-toast>span:not(.pp-ta):not(.pp-cd){overflow:hidden;text-overflow:ellipsis}
+.pp-toast .undo{color:hsl(var(--tooltip-foreground));text-decoration:underline;text-underline-offset:3px}
+.pp-toast .pp-cd{font-size:12.5px;opacity:.65}
+.dark .pp-toast{box-shadow:0 0 0 1px hsl(var(--border))}
+/* preventive rows: already in the OS, can join this stop, SAP code */
+.prow.inos,.prow.fit{grid-template-columns:20px minmax(0,1fr) auto}
+.prow.inos .okk{display:grid;place-items:center;width:18px;height:18px;margin-top:1px;border-radius:99px;background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.prow.inos .prt2>b{color:hsl(var(--muted-foreground))}
+.prow.fit{background:hsl(var(--card))}
+.jfi{display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:99px;background:hsl(var(--primary)/.1);color:hsl(var(--primary))}
+.prt2 .sapc{font-weight:500;color:hsl(var(--muted-foreground))}
+/* Juntar na mesma parada */
+.pb>.sec.jn,.sheet .sb>.sec.jn{background:hsl(var(--primary)/.06);box-shadow:none}
+.sec.jn{display:flex;flex-direction:column;gap:10px}
+.sec.jn .sh{display:flex;align-items:center;gap:8px}
+.jai{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:99px;background:hsl(var(--primary)/.1);color:hsl(var(--primary))}
+.sec.jn .sh .shs{margin-left:auto}
+.jcost{display:flex;align-items:center;gap:8px;font-size:13.5px;color:hsl(var(--foreground)/.85);text-wrap:pretty}
+.jcost>.ic{flex:none;color:hsl(var(--muted-foreground))}
+.jfa{display:flex;flex-wrap:wrap;gap:8px}
+.jok{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:12px 14px;border-radius:18px;background:hsl(var(--card));box-shadow:var(--e1);font-size:14px}
+.jok>.ic{color:hsl(var(--success));flex:none}.jok b{font-weight:600}
+.jok>span:not(.undo):not(.ic){flex:1 1 200px;min-width:0;text-wrap:pretty}
+.vh .tag.jt{margin-left:6px;background:hsl(var(--primary)/.1);color:hsl(var(--primary-ink))}
+.dark .sec.jn{background:hsl(var(--primary)/.12)}.dark .jai,.dark .jfi,.dark .vh .tag.jt{color:hsl(var(--info-ink))}
+/* board: ghost while the day is chosen, a fresh card after confirming, the no-show line */
+.v2ghost{display:flex;align-items:center;gap:8px;min-height:64px;padding:0 14px;border-radius:8px;border:1.5px dashed hsl(var(--primary)/.35);background:hsl(var(--primary)/.05);color:hsl(var(--primary-ink));font-size:13.5px}
+.v2ghost b{font-weight:600}
+.v2card.fresh{box-shadow:0 0 0 2px hsl(var(--primary)/.35)}
+.v2miss{display:flex;align-items:center;gap:6px;margin:6px 0 0;font:500 13px Inter;color:hsl(var(--warning-ink))}
+.v2miss .ic{flex:none}

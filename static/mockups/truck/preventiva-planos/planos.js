@@ -279,7 +279,7 @@ function agCard([name,parts,svc,due,t,where],sel){
   return `<div class="v2card ${sel===name?'on':''}"><div class="v2top"><div class="v2tl"><span class="v2key">${name}${mark(parts)}</span><h3>${svc}</h3></div><span class="v2pri tone-${t||'n'}">${due}</span></div><div class="v2chips"><span class="v2chip">${ic(where==='No pátio'?'garage':'road-horizon','s12')}${where}</span></div></div>`;}
 const v2col=(title,tone,body)=>`<section class="v2col"><div class="v2h"><span class="v2dot st-${tone}"></span><h3>${title}</h3><span class="v2n">${D.stageIds(tone).length}</span></div><div class="v2b">${body.join('')}</div></section>`;
 function agendaBg(sel){
-  return `<div class="hero slim"><span class="big">${C.overPrev}</span><div class="tx"><h2>preventivas vencidas</h2><p>em <b>${C.over} veículos</b>, <b>${C.overYard}</b> já no pátio</p></div><span class="pacts">${btn('Planos',{variant:'outline',icon:'list-checks'})}${btn('<span>Novo</span>',{icon:'plus'}).replace('</button>',`${ic('caret-down','s14')}</button>`)}</span></div>
+  return `<div class="fx-dtabs pp-sectabs pvtabs" role="tablist"><span class="on" role="tab" aria-selected="true">Agenda</span><span role="tab">Planos</span></div><div class="hero slim"><span class="big">${C.overPrev}</span><div class="tx"><h2>preventivas vencidas</h2><p>em <b>${C.over} veículos</b>, <b>${C.overYard}</b> já no pátio</p></div><span class="pacts">${btn('<span>Novo</span>',{icon:'plus'}).replace('</button>',`${ic('caret-down','s14')}</button>`)}</span></div>
   <div class="v2board">${AGC.map(([t,tone,cards])=>v2col(t,tone,cards.map(c=>agCard(c,sel)))).join('')}</div>`;}
 /* set drawer in the agenda: what to do now + what fits in this stop */
 const ALN=[{id:'l1',veh:'1ª carreta RTF6K38',name:'Lubrificação carreta 15 dias',tr:'leva 50 min · a cada 15 dias ou 5 mil km',due:'Vence em 6 dias',parts:'2 serviços e 2 peças'},
@@ -368,8 +368,6 @@ function web(s,dev){DEV=dev;
     case 'svc': return E({draft:1,on:'c40',over:svcDrawer()});
     case 'review': return E({draft:1,over:reviewDialog()});
     case 'saved': return L({after:1,hl:'bit',toast:toast('check-circle',`Bitrem florestal salvo · ${BIT.vehicles} veículos na agenda`,lk('Ver a agenda'))});
-    case 'alg1': return agendaPage(setDrawer(),'C-320');
-    case 'alg2': return agendaPage(setDrawer({adv:1}),'C-320');
     case 'trigdate': return E({vdraft:1,vnum:4,status:1,on:'ac',over:pkgDrawer('ac')});
     case 'mandatory': return E({vdraft:1,vnum:4,status:1,on:'tac',over:pkgDrawer('tac')});
     case 'hours': return E({vdraft:1,vnum:4,status:1,title:'Volvo FMX 500 com munck',sub:'Caminhão com guindaste · 3 caminhões',icon:'truck',vale:'3 caminhões',valeSub:'Volvo FMX 500 com munck',valeNote:'Caminhão novo desse modelo entra sozinho',noJoin:1,groups:[{id:'mk',title:'Caminhão',sub:'conta pelo painel e pelo horímetro',icon:'truck',pk:['mk']}],on:'mk',over:pkgDrawer('mk')});
@@ -486,9 +484,9 @@ web=function(s,dev){if(s==='pkgdate'){const cls=dev==='tabp'?'pp-tp':dev!=='web'
 function titles(k,s){document.querySelectorAll(`[data-render="${k}"]`).forEach(el=>{const app=el.closest('fx-app');if(!app)return;const [eb,tt]=k==='ph'?phTitle(s):titleOf(s);const e1=app.querySelector('.fx-eb'),e2=app.querySelector('.fx-tt');if(e1)e1.textContent=eb;if(e2){e2.textContent=tt;e2.title=tt;}
   if(k!=='pl')return;const LIST=['list','new','newtype','newpick','newcopy','newcopy2','saved','archive','archived','loading','first','firstB','nores','noperm','error','sBig','sLong'];const EDS=[...EDIT_STATES,'sap','sapsync','hours','sRodo'];const isList=LIST.includes(s)||EDS.includes(s);
   app.querySelector('.fx-device')?.classList.toggle('pp-plain',isList);app.querySelector('.fx-body')?.classList.toggle('pp-p6',isList);
-  let cr=app.querySelector('.pp-crumb');const cons=app.querySelector('.fx-cons');if(cons&&!cr){cr=document.createElement('div');cr.className='fx-crumb pp-crumb';cons.before(cr);}if(cr)cr.innerHTML=EDS.includes(s)?'<span class="pp-bc">Preventiva</span><span class="pp-bcs">/</span>Planos':'Preventiva';
+  let cr=app.querySelector('.pp-crumb');const cons=app.querySelector('.fx-cons');if(cons&&!cr){cr=document.createElement('div');cr.className='fx-crumb pp-crumb';cons.before(cr);}if(cr)cr.innerHTML=EDS.includes(s)?`<span class="pp-bc">Preventiva</span><span class="pp-bcs">/</span><span class="pp-bc">Planos</span><span class="pp-bcs">/</span>${tt}`:'Preventiva';
   const ct=app.querySelector('.fx-ct');if(!ct)return;let nt=app.querySelector('.pp-ntabs');if(!nt){nt=document.createElement('div');nt.className='pp-ntabs';nt.setAttribute('role','tablist');ct.appendChild(nt);}
-  const sec=eb==='Veículos'?'':(eb==='Preventiva'&&tt==='Agenda')?'Agenda':'Planos';const on=!!sec&&eb==='Preventiva'&&!isList;nt.hidden=!on;if(e2)e2.hidden=on;nt.innerHTML=['Agenda','Planos'].map(t=>`<span class="${t===sec?'on':''}" role="tab" aria-selected="${t===sec}">${t}</span>`).join('');});}
+  const sec=eb==='Veículos'?'':(eb==='Preventiva'&&tt==='Agenda')?'Agenda':'Planos';nt.hidden=true;if(e2)e2.hidden=false;nt.innerHTML=['Agenda','Planos'].map(t=>`<span class="${t===sec?'on':''}" role="tab" aria-selected="${t===sec}">${t}</span>`).join('');});}
 const phTitle=s=>({plan:['Planos','Bitrem florestal'],pkg:['Planos','Bitrem florestal'],veh:['Veículos','QRT4B22'],km:['Portaria','Km'],kmjump:['Portaria','Km'],kmdone:['Portaria','Km'],offline:['Portaria','Km']})[s]||['Preventiva','Planos'];
 function clean(k){document.querySelectorAll(`[data-render="${k}"]`).forEach(el=>el.closest('.fx-screen')?.querySelectorAll(':scope>.sheet-ov,:scope>.pfab').forEach(o=>o.remove()));}
 
