@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T19:17:53.943Z",
+  "generatedAt": "2026-11-29T19:22:33.058Z",
   "frames": {
     "list": {
       "width": 1440,
@@ -140,6 +140,10 @@
     "veh-tp": {
       "width": 848,
       "height": 1208
+    },
+    "veh-ph": {
+      "width": 414,
+      "height": 868
     },
     "sap": {
       "width": 1440,
@@ -358,6 +362,22 @@
       "height": 1208
     },
     "g-dark": {
+      "width": 414,
+      "height": 868
+    },
+    "e-ag": {
+      "width": 1440,
+      "height": 900
+    },
+    "e-plan": {
+      "width": 1440,
+      "height": 900
+    },
+    "e-km": {
+      "width": 1440,
+      "height": 900
+    },
+    "e-gate": {
       "width": 414,
       "height": 868
     }

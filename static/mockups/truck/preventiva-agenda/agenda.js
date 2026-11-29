@@ -239,7 +239,7 @@ function pkgRow(p){const st=pkState(p), off=st==='off', menu=G.menu===p.id+'|vi'
   return `<div class="prow ${off?'off':''}"><span data-ixa="pc:${p.id}" role="checkbox" aria-checked="${!off}" tabindex="0" class="cbw">${cb3(off?'off':'on')}</span>
     <div class="prt2"><b>${p.name}${p.reg?' <span class="tag reg">Obrigatório</span>':''}</b><small>${meta}</small>${menu&&!RPH?`<div class="pop vipop" role="dialog">${insideHtml(p)}</div>`:''}</div>
     <span class="prr"><span class="sit ${off?'n':p.t||'n'}">${p.due}</span><span class="lk vin2" data-ixa="m:${p.id}:vi" role="button" tabindex="0">${contentsLabel(p)} ›</span></span>${off?`<div class="prdef">${dpill(p.id)}</div>`:''}</div>`;}
-const pkgGroups=list=>[...new Set(list.map(p=>p.veh))].map(v=>`<div class="vgrp"><p class="vh">${v}${v===JVEH&&G.join===1?' <span class="tag jt">Adiantadas</span>':''}</p><div class="prows">${list.filter(p=>p.veh===v).map(pkgRow).join('')}</div></div>`).join('');
+const pkgGroups=list=>[...new Set(list.map(p=>p.veh))].map(v=>`<div class="vgrp"><p class="vh">${v.replace(/([A-Z]{3}\d[A-Z0-9]\d\d)$/,'<span class="lk vplk" role="link" title="Abrir o veículo">$1</span>')}${v===JVEH&&G.join===1?' <span class="tag jt">Adiantadas</span>':''}</p><div class="prows">${list.filter(p=>p.veh===v).map(pkgRow).join('')}</div></div>`).join('');
 function ixBody(){
   const hist=history('Últimas manutenções deste conjunto',[['27/10','Preventiva 30 dias, 2ª carreta','OS 0998'],['02/09','Preventiva 20 mil, cavalo','OS 0954'],['12/05','Preventiva 60 mil, 2ª carreta','OS 0871']]);
   if(G.done){const inc=PKGS.filter(p=>pkOn(p)>0), dfr=PKGS.filter(p=>pkOn(p)===0);
@@ -891,13 +891,13 @@ function nokmDrawer(phone){const rc=D.card('rtc'),sr=D.card('srt');
   const head=`<div class="phd">${phone?'<div class="grab"></div>':''}<div class="ph"><div class="t"><h2>2 veículos sem km</h2><p>Previsão pausada até ter km</p></div><span class="xb" role="button" aria-label="Fechar">${ic('x','s16')}</span></div></div>`;
   const j=rc.nokm;
   const body=`<div class="sec plain"><div class="sh"><h3>A conferir</h3><span class="shs">1 leitura</span></div>
-    <div class="kmq"><div class="kmq1"><span class="pmi">${ic('gauge','s14')}</span><span class="kmqt"><b>${rc.name}</b><small>Carreta · roda com o QRT9B30</small></span><span class="sit w">${ic('warning','s12')}${j.jump}</span></div>
+    <div class="kmq"><div class="kmq1"><span class="pmi">${ic('gauge','s14')}</span><span class="kmqt"><b><span class="lk vplk" role="link" title="Abrir o veículo">${rc.name}</span></b><small>Carreta · roda com o QRT9B30</small></span><span class="sit w">${ic('warning','s12')}${j.jump}</span></div>
       <div class="kmqv"><div><small>Leitura nova</small><b>${j.reading}</b><span>${j.who}, ${j.when}</span></div><div><small>Última certa</small><b>${j.last.split(' em ')[0]}</b><span>${j.last.split(' em ')[1]}</span></div></div>
-      <p class="kmqp">${ic('pause-circle','s14')}Previsão pausada até conferir · 2 preventivas esperando</p>
+      <p class="kmqp">${ic('clock','s14')}Previsão pausada até conferir · 2 preventivas esperando</p>
       <div class="jfa">${btn('Confirmar',{variant:'secondary',icon:'check'})}${btn('Corrigir',{variant:'ghost',icon:'pencil-simple'})}</div></div></div>
     <div class="sec plain"><div class="sh"><h3>Sem leitura</h3><span class="shs">1 veículo</span></div>
     <div class="kmq"><div class="kmq1"><span class="pmi">${ic('gauge','s14')}</span><span class="kmqt"><b>${sr.name}</b><small>Carreta · sem leitura desde ${sr.nokm.since}</small></span></div>
-      <p class="kmqp">${ic('pause-circle','s14')}Previsão pausada · ${sr.nokm.waiting} preventivas esperando</p>
+      <p class="kmqp">${ic('clock','s14')}Previsão pausada · ${sr.nokm.waiting} preventivas esperando</p>
       <div class="jfa">${btn('Registrar km',{variant:'secondary',icon:'plus'})}</div></div></div>`;
   return sheetOr(phone,head,body,'');}
 /* the Agenda · Planos tabs: the same component on both pages, right under the title */

@@ -2041,3 +2041,4 @@
 @container sheet (max-width:340px){.pf .bb{flex-direction:column-reverse;align-items:stretch}.pf .bb>*,.pf .bb .fx-btn{width:100%}}
 .fx-mc-day .ffd.r{left:auto;right:-2px;transform:none}
 .wcard .tlab{min-width:0}.wcard .wsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vplk{text-decoration:underline;text-decoration-color:hsl(var(--primary)/.35);text-underline-offset:3px;cursor:pointer}

@@ -31,6 +31,10 @@
       "title": "Portaria"
     },
     {
+      "id": "entrada",
+      "title": "Abrir o veículo"
+    },
+    {
       "id": "veiculo",
       "title": "Plano no veículo"
     },
@@ -340,6 +344,14 @@
       "frame": "notebook-4",
       "state": "veh",
       "hint": "Uma coluna; o km embaixo"
+    },
+    {
+      "id": "veh-ph",
+      "lane": "veiculo",
+      "label": "Celular · cavalo",
+      "frame": "celular-1",
+      "state": "veh",
+      "hint": "Próxima parada compacta, 90 dias por mês"
     },
     {
       "id": "sap",
@@ -785,6 +797,38 @@
       "state": "gkm",
       "hint": "Só tokens do tema",
       "theme": "dark"
+    },
+    {
+      "id": "e-ag",
+      "lane": "entrada",
+      "label": "Gaveta · abrir o veículo",
+      "frame": "notebook-1",
+      "state": "entag",
+      "hint": "Cada placa do conjunto é um link"
+    },
+    {
+      "id": "e-plan",
+      "lane": "entrada",
+      "label": "Ver os veículos do plano",
+      "frame": "notebook-1",
+      "state": "planveh",
+      "hint": "14 conjuntos, 42 veículos, com o estado"
+    },
+    {
+      "id": "e-km",
+      "lane": "entrada",
+      "label": "Km a conferir · placa",
+      "frame": "notebook-1",
+      "state": "entkm",
+      "hint": "A placa abre o veículo"
+    },
+    {
+      "id": "e-gate",
+      "lane": "entrada",
+      "label": "Portaria · ver o veículo",
+      "frame": "portaria-1",
+      "state": "gveh",
+      "hint": "Do registrado, Ver o veículo"
     }
   ],
   "arrows": [
@@ -1001,6 +1045,41 @@
       "from": "g-done",
       "to": "g-start",
       "label": "Próximo veículo"
+    },
+    {
+      "from": "e-ag",
+      "to": "veh",
+      "label": "QRT4B22"
+    },
+    {
+      "from": "e-ag",
+      "to": "vehcar",
+      "label": "RTE1J77"
+    },
+    {
+      "from": "edit",
+      "to": "e-plan",
+      "label": "Vale para · Ver os veículos"
+    },
+    {
+      "from": "e-plan",
+      "to": "veh",
+      "label": "QRT4B22"
+    },
+    {
+      "from": "e-km",
+      "to": "vehcar",
+      "label": "Placa"
+    },
+    {
+      "from": "g-done",
+      "to": "e-gate",
+      "label": "Ver o veículo"
+    },
+    {
+      "from": "e-gate",
+      "to": "veh-ph",
+      "label": "Mesma aba"
     }
   ],
   "notes": [
