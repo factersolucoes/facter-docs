@@ -605,3 +605,31 @@
 .pp-sug .pp-sh>.ic{width:16px;height:16px;margin-top:2px}
 .pp-sug{row-gap:12px}
 .pp-trbox{padding:10px 12px}
+/* plan summary: one island, rows by spacing */
+.pp-sum{display:flex;flex-direction:column;gap:18px;padding:18px;border-radius:20px;background:hsl(var(--card));box-shadow:var(--e1)}
+.pp-sumh{font:600 15px Inter}
+.pp-srow{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:start;gap:12px}
+.pp-sic{display:grid;place-items:center;width:36px;height:36px;border-radius:99px;background:hsl(var(--muted));color:hsl(var(--primary))}
+.pp-sv2{display:flex;flex-direction:column;gap:2px;min-width:0;padding-top:1px}
+.pp-sv2>small{font-size:11.5px;color:hsl(var(--muted-foreground))}
+.pp-keyv{font:600 16px Inter;color:hsl(var(--primary-ink))}
+.pp-v{font:600 14.5px Inter;color:hsl(var(--foreground));cursor:help}
+.pp-sub{font-size:13px;color:hsl(var(--muted-foreground))}
+.pp-ok2{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:12.5px;color:hsl(var(--success-ink))}
+.pp-ok2 .ic{color:hsl(var(--success));flex:none}
+.pp-sent{font-size:14px;line-height:2;color:hsl(var(--foreground))}
+.pp-sent b{font-weight:600}
+.pp-spill{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:8px;background:hsl(var(--primary)/.1);color:hsl(var(--primary-ink));font:600 13.5px Inter;white-space:nowrap;cursor:text}
+.pp-spill:hover{background:hsl(var(--primary)/.16)}
+.pp-sact{display:flex;align-items:center;min-height:36px}
+.pp-sact .pp-tog{margin-left:0}
+.pp-sact .fx-btn{height:32px;padding:0 10px;color:hsl(var(--primary-ink))}
+.pp-vt{margin-top:4px}
+.pp-vt .pp-tag{margin-left:0}
+.pp-tag.plain{background:hsl(var(--muted));color:hsl(var(--foreground)/.8)}
+.dark .pp-keyv,.dark .pp-spill,.dark .pp-sact .fx-btn{color:hsl(var(--info-ink))}
+.dark .pp-sic{color:hsl(var(--info-ink))}
+@container pp (max-width:900px){.pp-side{order:-1;display:flex}.pp-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.pp-sumh{grid-column:1/-1}}
+@container pp (max-width:560px){.pp-sum{grid-template-columns:minmax(0,1fr)}}
+.pp-psum .pp-side{position:static}
+.pp-sent .nw{white-space:nowrap}
