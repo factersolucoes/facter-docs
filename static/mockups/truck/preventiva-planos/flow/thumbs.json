@@ -1,0 +1,265 @@
+{
+  "generatedAt": "2026-11-29T14:08:12.762Z",
+  "frames": {
+    "list": {
+      "width": 1440,
+      "height": 900
+    },
+    "first": {
+      "width": 1440,
+      "height": 900
+    },
+    "saved": {
+      "width": 1440,
+      "height": 900
+    },
+    "sBig": {
+      "width": 1440,
+      "height": 900
+    },
+    "sLong": {
+      "width": 1440,
+      "height": 900
+    },
+    "new": {
+      "width": 1440,
+      "height": 900
+    },
+    "newpick": {
+      "width": 1440,
+      "height": 900
+    },
+    "draft": {
+      "width": 1440,
+      "height": 900
+    },
+    "review": {
+      "width": 1440,
+      "height": 900
+    },
+    "edit": {
+      "width": 1440,
+      "height": 900
+    },
+    "review4": {
+      "width": 1440,
+      "height": 900
+    },
+    "exc": {
+      "width": 1440,
+      "height": 900
+    },
+    "pkg": {
+      "width": 1440,
+      "height": 900
+    },
+    "svc": {
+      "width": 1440,
+      "height": 900
+    },
+    "trigdate": {
+      "width": 1440,
+      "height": 900
+    },
+    "mandatory": {
+      "width": 1440,
+      "height": 900
+    },
+    "hours": {
+      "width": 1440,
+      "height": 900
+    },
+    "alg1": {
+      "width": 1440,
+      "height": 900
+    },
+    "alg2": {
+      "width": 1440,
+      "height": 900
+    },
+    "avulsa": {
+      "width": 1440,
+      "height": 900
+    },
+    "km": {
+      "width": 1440,
+      "height": 900
+    },
+    "kmjump": {
+      "width": 1440,
+      "height": 900
+    },
+    "veh": {
+      "width": 1440,
+      "height": 900
+    },
+    "vehcar": {
+      "width": 1440,
+      "height": 900
+    },
+    "sap": {
+      "width": 1440,
+      "height": 900
+    },
+    "sapsync": {
+      "width": 1440,
+      "height": 900
+    },
+    "conflict": {
+      "width": 1440,
+      "height": 900
+    },
+    "leave": {
+      "width": 1440,
+      "height": 900
+    },
+    "notrig": {
+      "width": 1440,
+      "height": 900
+    },
+    "odd": {
+      "width": 1440,
+      "height": 900
+    },
+    "noaxle": {
+      "width": 1440,
+      "height": 900
+    },
+    "saveerr": {
+      "width": 1440,
+      "height": 900
+    },
+    "archive": {
+      "width": 1440,
+      "height": 900
+    },
+    "archived": {
+      "width": 1440,
+      "height": 900
+    },
+    "readonly": {
+      "width": 1440,
+      "height": 900
+    },
+    "loading": {
+      "width": 1440,
+      "height": 900
+    },
+    "nores": {
+      "width": 1440,
+      "height": 900
+    },
+    "noperm": {
+      "width": 1440,
+      "height": 900
+    },
+    "error": {
+      "width": 1440,
+      "height": 900
+    },
+    "p-list": {
+      "width": 414,
+      "height": 868
+    },
+    "p-plan": {
+      "width": 414,
+      "height": 868
+    },
+    "p-pkg": {
+      "width": 414,
+      "height": 868
+    },
+    "p-create": {
+      "width": 414,
+      "height": 868
+    },
+    "p-km": {
+      "width": 414,
+      "height": 868
+    },
+    "p-kmjump": {
+      "width": 414,
+      "height": 868
+    },
+    "p-kmdone": {
+      "width": 414,
+      "height": 868
+    },
+    "p-offline": {
+      "width": 414,
+      "height": 868
+    },
+    "p-veh": {
+      "width": 414,
+      "height": 868
+    },
+    "p-avulsa": {
+      "width": 414,
+      "height": 868
+    },
+    "p-first": {
+      "width": 414,
+      "height": 868
+    },
+    "p320": {
+      "width": 344,
+      "height": 868
+    },
+    "p320l": {
+      "width": 344,
+      "height": 868
+    },
+    "t-list": {
+      "width": 1208,
+      "height": 848
+    },
+    "t-draft": {
+      "width": 1208,
+      "height": 848
+    },
+    "tp-draft": {
+      "width": 848,
+      "height": 1208
+    },
+    "tp-svc": {
+      "width": 848,
+      "height": 1208
+    },
+    "tp-alg": {
+      "width": 848,
+      "height": 1208
+    },
+    "w1180": {
+      "width": 1180,
+      "height": 800
+    },
+    "w1180r": {
+      "width": 1180,
+      "height": 800
+    },
+    "d-list": {
+      "width": 1440,
+      "height": 900
+    },
+    "d-pkg": {
+      "width": 1440,
+      "height": 900
+    },
+    "d-svc": {
+      "width": 1440,
+      "height": 900
+    },
+    "d-alg": {
+      "width": 1440,
+      "height": 900
+    },
+    "d-phone": {
+      "width": 414,
+      "height": 868
+    },
+    "d-km": {
+      "width": 414,
+      "height": 868
+    }
+  }
+}

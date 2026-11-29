@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR" data-icons="local">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planos de preventiva</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="planos.css">
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Planos de preventiva · criar e planejar</h1>
+    <p>A pergunta de quem configura: <b>qual a regra de cada tipo de veículo, e o que muda na frota se eu mexer?</b> O plano nasce pronto, sugerido pela própria frota; quem planeja só revisa e salva. Cada pacote tem o nome da empresa e embaixo a regra em português simples. A agenda aprovada continua sendo onde o dia a dia acontece; aqui é a regra por trás dela. Mesma linguagem visual da <a href="/telas/truck/preventiva-agenda">agenda da preventiva</a>.</p>
+    <div class="meta"><span>Em revisão · 29/11/2026</span><span>Notebook 1440 e 1180, tablet, celular 390 e 320</span><span>Só tokens do tema Truck, claro e escuro</span></div>
+  </div>
+
+  <section class="sc" id="notebook"><h2><span class="tag">1</span>Notebook e tablet</h2>
+    <p class="why"><b>Caminho principal:</b> Planos, Novo plano, escolher para quem (um modelo de conjunto traz os pacotes do cavalo e das carretas de uma vez), começar do sugerido, abrir um pacote, escolher o serviço e a posição na planta, conferir o que muda na frota e salvar. Dá para clicar: os botões e as linhas levam ao próximo passo, e na planta cada lado de eixo liga e desliga, com a quantidade de peças refeita na hora.</p>
+    <p class="why"><b>Alinhar o conjunto</b> aparece em dois lugares: no salvar ("4 conjuntos cabem na mesma parada") e na gaveta da agenda ("2 preventivas da carreta cabem nesta parada · Adiantar"), sempre com o custo de adiantar.</p>
+    <div class="states sg" data-for="pl">
+      <div class="sgr"><span class="sgl">Caminho principal</span><button data-s="list" aria-pressed="true" title="Os planos agrupados pelo que valem: conjunto, tipo, modelo">1 Planos</button><button data-s="new" aria-pressed="false" title="Novo plano: para quem vale">2 Para quem</button><button data-s="newpick" aria-pressed="false" title="Começar do sugerido, copiar ou em branco">3 Começar de</button><button data-s="draft" aria-pressed="false" title="O rascunho sugerido, com os pacotes do cavalo e das carretas">4 Rascunho</button><button data-s="pkg" aria-pressed="false" title="Um pacote aberto: quando fazer, aviso, serviços e peças">5 Pacote</button><button data-s="svc" aria-pressed="false" title="Um serviço: a posição na planta e o kit de peças">6 Serviço e posição</button><button data-s="review" aria-pressed="false" title="O que muda na frota antes de salvar">7 Conferir e salvar</button><button data-s="saved" aria-pressed="false" title="Salvo, com o novo plano na lista">8 Salvo</button></div>
+      <div class="sgr"><span class="sgl">Alinhar o conjunto</span><button data-s="alg1" aria-pressed="false" title="Na gaveta da agenda: 2 preventivas da carreta cabem nesta parada">Na gaveta da agenda</button><button data-s="alg2" aria-pressed="false" title="Adiantadas: entram na mesma OS">Adiantar as 2</button></div>
+      <div class="sgr"><span class="sgl">Outras visões</span><button data-s="trigdate" aria-pressed="false" title="Pacote por data no calendário: todo ano em outubro">Data no calendário</button><button data-s="mandatory" aria-pressed="false" title="Pacote obrigatório com a validade do certificado">Obrigatório</button><button data-s="hours" aria-pressed="false" title="Pacote por horas de motor (munck)">Horas de motor</button><button data-s="exc" aria-pressed="false" title="Exceção para um veículo, com motivo">Exceção por veículo</button><button data-s="edit" aria-pressed="false" title="Mudar um plano em uso abre o rascunho da versão 4">Mudar plano em uso</button><button data-s="review4" aria-pressed="false" title="Salvar a versão 4: quem seguiu a 3 mantém o histórico">Salvar versão 4</button><button data-s="avulsa" aria-pressed="false" title="Preventiva avulsa, pelo Novo da agenda">Preventiva avulsa</button><button data-s="km" aria-pressed="false" title="Registrar km, pelo Novo da agenda">Registrar km</button><button data-s="veh" aria-pressed="false" title="Aba Preventiva no detalhe do cavalo">Plano no veículo</button><button data-s="vehcar" aria-pressed="false" title="Na carreta, o km vem do engate">Plano na carreta</button><button data-s="sap" aria-pressed="false" title="Modo A: o plano é do SAP, só leitura aqui">Plano do SAP</button></div>
+      <div class="sgr"><span class="sgl">E se não der</span><button data-s="conflict" aria-pressed="false" title="Outra pessoa salvou o plano enquanto você editava">Outra pessoa salvou</button><button data-s="leave" aria-pressed="false" title="Sair com mudanças sem salvar">Sair sem salvar</button><button data-s="notrig" aria-pressed="false" title="Pacote novo sem dizer quando">Pacote sem quando</button><button data-s="odd" aria-pressed="false" title="Intervalo que parece digitado errado">Intervalo estranho</button><button data-s="noaxle" aria-pressed="false" title="Veículos sem eixos cadastrados">Sem eixos cadastrados</button><button data-s="kmjump" aria-pressed="false" title="Km com salto impossível: fica a conferir e não trava">Km a conferir</button><button data-s="saveerr" aria-pressed="false" title="Não salvou: o rascunho fica">Não salvou</button><button data-s="sapsync" aria-pressed="false" title="Leitura que não chegou ao SAP">SAP com erro</button><button data-s="archive" aria-pressed="false" title="Arquivar um plano; o histórico fica">Arquivar</button><button data-s="archived" aria-pressed="false" title="Arquivado, com desfazer">Desfazer</button><button data-s="readonly" aria-pressed="false" title="Papel que só vê os planos">Só ver</button></div>
+      <div class="sgr"><span class="sgl">Estados da tela</span><button data-s="loading" aria-pressed="false" title="Carregando">Carregando</button><button data-s="first" aria-pressed="false" title="Primeira vez: planos sugeridos pela frota">Primeira vez</button><button data-s="nores" aria-pressed="false" title="Busca sem resultado">Sem resultado</button><button data-s="noperm" aria-pressed="false" title="Sem permissão">Sem permissão</button><button data-s="error" aria-pressed="false" title="Não carregou">Erro</button></div>
+      <div class="sgr"><span class="sgl">Estresse</span><button data-s="sBig" aria-pressed="false" title="Frota grande: 30 planos">Frota grande</button><button data-s="sLong" aria-pressed="false" title="Nomes longos">Nomes longos</button><button data-s="sRodo" aria-pressed="false" title="Rodotrem com dolly: 9 eixos e 3 grupos">Rodotrem 9 eixos</button></div>
+    </div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app device="web" section="plan" console eyebrow="Preventiva" title="Planos" controls="&lt;span class=&quot;sel&quot;&gt;Base Curitiba&lt;/span&gt;" width="1440" height="900"><div data-render="pl" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1180 × 800</div><fx-app device="web" section="plan" console eyebrow="Preventiva" title="Planos" controls="&lt;span class=&quot;sel&quot;&gt;Base Curitiba&lt;/span&gt;" width="1180" height="800"><div data-render="pl" data-device="webs"></div></fx-app></div></div>
+    <div class="devices"><div class="dv"><div class="devlabel">Tablet deitado · 1180 × 820</div><fx-app device="tablet-l" controls="&lt;span class=&quot;pbpill&quot;&gt;Base Curitiba&lt;/span&gt;" section="plan" console eyebrow="Preventiva" title="Planos"><div data-render="pl" data-device="tabl"></div></fx-app></div></div>
+    <div class="devices"><div class="dv"><div class="devlabel">Tablet em pé · 820 × 1180</div><fx-app device="tablet-p" controls="&lt;span class=&quot;pbpill&quot;&gt;Base Curitiba&lt;/span&gt;" section="plan" console eyebrow="Preventiva" title="Planos"><div data-render="pl" data-device="tabp"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="celular"><h2><span class="tag">2</span>Celular</h2>
+    <p class="why">No celular o plano é para <b>consultar</b> e para o que acontece longe da mesa: registrar o km na portaria (teclado grande, o salto estranho fica a conferir sem travar a fila), ver o plano de um veículo e marcar uma preventiva avulsa. Montar o plano é no computador.</p>
+    <div class="states sg" data-for="ph">
+      <div class="sgr"><span class="sgl">Caminho</span><button data-s="list" aria-pressed="true" title="Planos agrupados">Planos</button><button data-s="plan" aria-pressed="false" title="Um plano aberto, para consultar">Plano</button><button data-s="pkg" aria-pressed="false" title="O que tem dentro de um pacote">Pacote</button><button data-s="create" aria-pressed="false" title="O botão + abre o Novo">Novo</button></div>
+      <div class="sgr"><span class="sgl">Na portaria</span><button data-s="km" aria-pressed="false" title="Registrar km com teclado grande">Registrar km</button><button data-s="kmjump" aria-pressed="false" title="Salto impossível: a conferir, sem travar">Km a conferir</button><button data-s="kmdone" aria-pressed="false" title="Registrado, próximo veículo">Registrado</button></div>
+      <div class="sgr"><span class="sgl">Outras</span><button data-s="veh" aria-pressed="false" title="Preventiva no detalhe do veículo">Plano no veículo</button><button data-s="avulsa" aria-pressed="false" title="Preventiva avulsa na folha de baixo">Preventiva avulsa</button></div>
+      <div class="sgr"><span class="sgl">Estados</span><button data-s="loading" aria-pressed="false" title="Carregando">Carregando</button><button data-s="first" aria-pressed="false" title="Primeira vez">Primeira vez</button><button data-s="noperm" aria-pressed="false" title="Sem permissão">Sem permissão</button><button data-s="offline" aria-pressed="false" title="Sem sinal na portaria: fica na fila">Sem sinal</button></div>
+    </div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices">
+      <div class="dv"><div class="devlabel">Celular · 390</div><fx-app device="phone" controls="&lt;span class=&quot;pbpill&quot;&gt;Base Curitiba&lt;/span&gt;" section="plan" console eyebrow="Preventiva" title="Planos"><div data-render="ph" data-device="phone"></div></fx-app></div>
+      <div class="dv"><div class="devlabel">Celular pequeno · 320</div><fx-app device="phone" controls="&lt;span class=&quot;pbpill&quot;&gt;Base Curitiba&lt;/span&gt;" section="plan" console eyebrow="Preventiva" title="Planos" width="320"><div data-render="ph" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="quem"><h2><span class="tag">A</span>Quem usa, quando e para quê</h2>
+    <div class="why2 q4">
+      <div class="box"><h3>Gestor de manutenção</h3><p class="qq">Qual a regra de cada tipo de veículo, e o que muda na frota se eu mexer?</p><p>Notebook, na implantação e quando muda rota ou fornecedor. Revisa o sugerido, ajusta um intervalo, confere o impacto e salva.</p></div>
+      <div class="box"><h3>Chefe de oficina</h3><p class="qq">O que tem dentro deste pacote, e em que eixo?</p><p>Tablet no pátio. Consulta o plano; adianta o que cabe na parada pela gaveta da agenda. Não muda a regra.</p></div>
+      <div class="box"><h3>Portaria</h3><p class="qq">Qual o km do painel?</p><p>Celular, com fila atrás. Digita e segue; número estranho fica a conferir.</p></div>
+      <div class="box"><h3>Diretoria</h3><p class="qq">A frota toda tem plano, e ele é cumprido?</p><p>Lista de planos: quantos veículos cada um cobre e quantas vencidas. O detalhe fica no Analytics.</p></div>
+    </div>
+  </section>
+
+  <section class="sc" id="complicam"><h2><span class="tag">B</span>Onde eles complicam e como resolvemos</h2>
+    <div class="why2"><div class="box" style="grid-column:1/-1"><table class="cmp"><thead><tr><th>Onde complica</th><th>Quem</th><th>Como resolvemos</th></tr></thead><tbody>
+      <tr><td>Começar do formulário em branco</td><td>todos</td><td>Planos sugeridos pelos tipos de veículo, pelos eixos e pelo histórico ("a lona tem durado 58 mil km aqui"). Valor no primeiro dia</td></tr>
+      <tr><td>Escolher o "motor" antes de dizer o que quer (intervalo legado ou multigatilho, lógica de disparo, alerta em 80%)</td><td>v1</td><td>Um construtor só: "a cada 40 mil km ou 4 meses"; o "o que vier primeiro" aparece sozinho com o segundo gatilho; aviso em km e dias, nunca em percentual</td></tr>
+      <tr><td>Plano do cavalo e plano da carreta separados; carreta "sem hodômetro"</td><td>mercado</td><td>Plano por modelo de conjunto, com os pacotes de cada veículo; cada um conta o próprio km, a carreta pelo engate</td></tr>
+      <tr><td>Aplicar o plano em outro diálogo, sem km de partida</td><td>v1</td><td>"Vale para" dentro do plano; o salvar mostra de onde cada veículo começa a contar e o que muda na frota</td></tr>
+      <tr><td>Uma preventiva por visita; a carreta volta 10 dias depois</td><td>mercado</td><td>Alinhar o conjunto: o que vence perto entra na mesma parada, com o custo de adiantar à vista</td></tr>
+      <tr><td>"Trocar lona" sem dizer de qual eixo</td><td>mercado</td><td>Posição escolhida na planta real do veículo; a quantidade de peças sai do número de lados</td></tr>
+      <tr><td>Mudar o plano reescreve o passado; duas pessoas salvam por cima</td><td>v1</td><td>Versão nova a cada salvar, histórico mantido; quem salva por cima vê o que a outra pessoa mudou e junta</td></tr>
+      <tr><td>ERP e oficina mexendo no mesmo plano</td><td>integrações</td><td>Um dono por plano: no modo A, o plano do SAP é só leitura aqui, com onde mudar e a hora da última troca</td></tr>
+    </tbody></table></div></div>
+  </section>
+
+  <section class="sc" id="decidir"><h2><span class="tag">C</span>Para decidir</h2>
+    <div class="why2"><div class="box" style="grid-column:1/-1"><ol>
+      <li><b>Um plano por veículo.</b> Quando um cavalo cabe em dois planos (o do conjunto e o do tipo), vale o do conjunto, e o salvar mostra quem muda de plano. O veículo fica no plano quando troca de conjunto?</li>
+      <li><b>Janela única:</b> o mesmo "avisa antes" serve para aparecer na agenda e para entrar junto na parada do conjunto. Ou duas janelas (avisar e adiantar)?</li>
+      <li><b>De onde começa a contar</b> num plano novo: do último serviço feito no histórico (proposta) ou do km do dia para todos.</li>
+      <li><b>Preventiva avulsa de um pacote do plano</b> reinicia a contagem do pacote (proposta) ou fica fora do plano?</li>
+      <li><b>Obrigatório</b> (cronotacógrafo, CIPP) no mesmo plano, com a validade do certificado, ou num cadastro de documentos à parte.</li>
+    </ol></div></div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script src="planos.js"></script>
+</body>
+</html>

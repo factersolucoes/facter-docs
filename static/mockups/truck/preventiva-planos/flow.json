@@ -1,0 +1,755 @@
+{
+  "title": "Planos de preventiva",
+  "mockup": "index.html",
+  "lanes": [
+    {
+      "id": "planos",
+      "title": "Planos"
+    },
+    {
+      "id": "criar",
+      "title": "Criar plano"
+    },
+    {
+      "id": "pacote",
+      "title": "Pacote"
+    },
+    {
+      "id": "alinhar",
+      "title": "Alinhar o conjunto"
+    },
+    {
+      "id": "avulsa",
+      "title": "Avulsa"
+    },
+    {
+      "id": "km",
+      "title": "Registrar km"
+    },
+    {
+      "id": "veiculo",
+      "title": "Plano no veículo"
+    },
+    {
+      "id": "sap",
+      "title": "SAP"
+    },
+    {
+      "id": "fallback",
+      "title": "E se não der"
+    },
+    {
+      "id": "states",
+      "title": "Estados"
+    },
+    {
+      "id": "phone",
+      "title": "Celular"
+    },
+    {
+      "id": "tablet",
+      "title": "Tablet"
+    },
+    {
+      "id": "dark",
+      "title": "Escuro"
+    }
+  ],
+  "frames": [
+    {
+      "id": "list",
+      "lane": "planos",
+      "label": "1 · Planos",
+      "frame": "notebook-1",
+      "state": "list",
+      "hint": "Agrupados pelo que valem: conjunto, tipo, modelo"
+    },
+    {
+      "id": "first",
+      "lane": "planos",
+      "label": "Primeira vez · planos sugeridos",
+      "frame": "notebook-1",
+      "state": "first",
+      "hint": "4 planos prontos, montados pela própria frota"
+    },
+    {
+      "id": "saved",
+      "lane": "planos",
+      "label": "8 · Salvo",
+      "frame": "notebook-1",
+      "state": "saved",
+      "hint": "O plano novo na lista, com a agenda a um toque"
+    },
+    {
+      "id": "sBig",
+      "lane": "planos",
+      "label": "Frota grande · 30 planos",
+      "frame": "notebook-1",
+      "state": "sBig",
+      "hint": "Cada grupo mostra 6 e \"Ver mais\""
+    },
+    {
+      "id": "sLong",
+      "lane": "planos",
+      "label": "Nomes longos",
+      "frame": "notebook-1",
+      "state": "sLong",
+      "hint": "Reticências com dica; números grandes não quebram"
+    },
+    {
+      "id": "new",
+      "lane": "criar",
+      "label": "2 · Para quem",
+      "frame": "notebook-1",
+      "state": "new",
+      "hint": "Modelo de conjunto, tipo ou modelo de veículo"
+    },
+    {
+      "id": "newpick",
+      "lane": "criar",
+      "label": "3 · Começar de",
+      "frame": "notebook-1",
+      "state": "newpick",
+      "hint": "Sugerido, copiar ou em branco"
+    },
+    {
+      "id": "draft",
+      "lane": "criar",
+      "label": "4 · Rascunho sugerido",
+      "frame": "notebook-1",
+      "state": "draft",
+      "hint": "Os pacotes do cavalo e das carretas de uma vez"
+    },
+    {
+      "id": "review",
+      "lane": "criar",
+      "label": "7 · Conferir e salvar",
+      "frame": "notebook-1",
+      "state": "review",
+      "hint": "O que muda na frota antes de salvar"
+    },
+    {
+      "id": "edit",
+      "lane": "criar",
+      "label": "Mudar plano em uso",
+      "frame": "notebook-1",
+      "state": "edit",
+      "hint": "Rascunho da versão 4, com o que mudou à vista"
+    },
+    {
+      "id": "review4",
+      "lane": "criar",
+      "label": "Salvar versão 4",
+      "frame": "notebook-1",
+      "state": "review4",
+      "hint": "Quem seguiu a 3 mantém o histórico"
+    },
+    {
+      "id": "exc",
+      "lane": "criar",
+      "label": "Exceção por veículo",
+      "frame": "notebook-1",
+      "state": "exc",
+      "hint": "Outro intervalo ou sem o pacote, com motivo"
+    },
+    {
+      "id": "pkg",
+      "lane": "pacote",
+      "label": "5 · Pacote",
+      "frame": "notebook-1",
+      "state": "pkg",
+      "hint": "Quando fazer, aviso, serviços e peças"
+    },
+    {
+      "id": "svc",
+      "lane": "pacote",
+      "label": "6 · Serviço e posição",
+      "frame": "notebook-1",
+      "state": "svc",
+      "hint": "A posição na planta; as peças contam pelos lados"
+    },
+    {
+      "id": "trigdate",
+      "lane": "pacote",
+      "label": "Data no calendário",
+      "frame": "notebook-1",
+      "state": "trigdate",
+      "hint": "Todo ano em outubro"
+    },
+    {
+      "id": "mandatory",
+      "lane": "pacote",
+      "label": "Obrigatório",
+      "frame": "notebook-1",
+      "state": "mandatory",
+      "hint": "Vence com o certificado"
+    },
+    {
+      "id": "hours",
+      "lane": "pacote",
+      "label": "Horas de motor",
+      "frame": "notebook-1",
+      "state": "hours",
+      "hint": "Munck: 250 horas ou 6 meses"
+    },
+    {
+      "id": "alg1",
+      "lane": "alinhar",
+      "label": "Na gaveta da agenda",
+      "frame": "notebook-1",
+      "state": "alg1",
+      "hint": "2 preventivas da carreta cabem nesta parada"
+    },
+    {
+      "id": "alg2",
+      "lane": "alinhar",
+      "label": "Adiantar as 2",
+      "frame": "notebook-1",
+      "state": "alg2",
+      "hint": "Entram na mesma OS; dá para desfazer"
+    },
+    {
+      "id": "avulsa",
+      "lane": "avulsa",
+      "label": "Preventiva avulsa",
+      "frame": "notebook-1",
+      "state": "avulsa",
+      "hint": "Veículo, pacote e o dia com horas livres"
+    },
+    {
+      "id": "km",
+      "lane": "km",
+      "label": "Registrar km",
+      "frame": "notebook-1",
+      "state": "km",
+      "hint": "Carreta soma pelo engate, sem campo"
+    },
+    {
+      "id": "kmjump",
+      "lane": "km",
+      "label": "Km a conferir",
+      "frame": "notebook-1",
+      "state": "kmjump",
+      "hint": "Salto impossível não trava; fica a conferir"
+    },
+    {
+      "id": "veh",
+      "lane": "veiculo",
+      "label": "Plano no cavalo",
+      "frame": "notebook-1",
+      "state": "veh",
+      "hint": "Última, próxima e as leituras com a fonte"
+    },
+    {
+      "id": "vehcar",
+      "lane": "veiculo",
+      "label": "Plano na carreta",
+      "frame": "notebook-1",
+      "state": "vehcar",
+      "hint": "Km pelo engate, engate por engate"
+    },
+    {
+      "id": "sap",
+      "lane": "sap",
+      "label": "Plano do SAP",
+      "frame": "notebook-1",
+      "state": "sap",
+      "hint": "Só leitura, com onde mudar e a última troca"
+    },
+    {
+      "id": "sapsync",
+      "lane": "sap",
+      "label": "SAP com erro",
+      "frame": "notebook-1",
+      "state": "sapsync",
+      "hint": "Leitura que não chegou e o que fazer"
+    },
+    {
+      "id": "conflict",
+      "lane": "fallback",
+      "label": "Outra pessoa salvou",
+      "frame": "notebook-1",
+      "state": "conflict",
+      "hint": "Mostra as duas mudanças e junta"
+    },
+    {
+      "id": "leave",
+      "lane": "fallback",
+      "label": "Sair sem salvar",
+      "frame": "notebook-1",
+      "state": "leave",
+      "hint": "Confirma só o que se perde"
+    },
+    {
+      "id": "notrig",
+      "lane": "fallback",
+      "label": "Pacote sem quando",
+      "frame": "notebook-1",
+      "state": "notrig",
+      "hint": "Erro no campo; Pronto fica desligado"
+    },
+    {
+      "id": "odd",
+      "lane": "fallback",
+      "label": "Intervalo estranho",
+      "frame": "notebook-1",
+      "state": "odd",
+      "hint": "Avisa e sugere, sem travar"
+    },
+    {
+      "id": "noaxle",
+      "lane": "fallback",
+      "label": "Sem eixos cadastrados",
+      "frame": "notebook-1",
+      "state": "noaxle",
+      "hint": "Entra sem posição até cadastrar"
+    },
+    {
+      "id": "saveerr",
+      "lane": "fallback",
+      "label": "Não salvou",
+      "frame": "notebook-1",
+      "state": "saveerr",
+      "hint": "O rascunho fica; tentar de novo"
+    },
+    {
+      "id": "archive",
+      "lane": "fallback",
+      "label": "Arquivar",
+      "frame": "notebook-1",
+      "state": "archive",
+      "hint": "O histórico fica guardado"
+    },
+    {
+      "id": "archived",
+      "lane": "fallback",
+      "label": "Desfazer",
+      "frame": "notebook-1",
+      "state": "archived",
+      "hint": "Arquivado, com desfazer"
+    },
+    {
+      "id": "readonly",
+      "lane": "fallback",
+      "label": "Só ver",
+      "frame": "notebook-1",
+      "state": "readonly",
+      "hint": "Papel que vê e não muda"
+    },
+    {
+      "id": "loading",
+      "lane": "states",
+      "label": "Carregando",
+      "frame": "notebook-1",
+      "state": "loading",
+      "hint": "Skeleton com o desenho da lista"
+    },
+    {
+      "id": "nores",
+      "lane": "states",
+      "label": "Sem resultado",
+      "frame": "notebook-1",
+      "state": "nores",
+      "hint": "Busca por placa que não existe"
+    },
+    {
+      "id": "noperm",
+      "lane": "states",
+      "label": "Sem permissão",
+      "frame": "notebook-1",
+      "state": "noperm",
+      "hint": "Diz o papel e a saída"
+    },
+    {
+      "id": "error",
+      "lane": "states",
+      "label": "Erro",
+      "frame": "notebook-1",
+      "state": "error",
+      "hint": "Não carregou; tentar de novo"
+    },
+    {
+      "id": "p-list",
+      "lane": "phone",
+      "label": "Celular · Planos",
+      "frame": "celular-1",
+      "state": "list",
+      "hint": "Topo em primary com a base"
+    },
+    {
+      "id": "p-plan",
+      "lane": "phone",
+      "label": "Celular · Plano",
+      "frame": "celular-1",
+      "state": "plan",
+      "hint": "Para consultar; mudar é no computador"
+    },
+    {
+      "id": "p-pkg",
+      "lane": "phone",
+      "label": "Celular · Pacote",
+      "frame": "celular-1",
+      "state": "pkg",
+      "hint": "Serviços e peças na folha"
+    },
+    {
+      "id": "p-create",
+      "lane": "phone",
+      "label": "Celular · Novo",
+      "frame": "celular-1",
+      "state": "create",
+      "hint": "O + abre plano, avulsa e km"
+    },
+    {
+      "id": "p-km",
+      "lane": "phone",
+      "label": "Celular · Registrar km",
+      "frame": "celular-1",
+      "state": "km",
+      "hint": "Teclado grande na portaria"
+    },
+    {
+      "id": "p-kmjump",
+      "lane": "phone",
+      "label": "Celular · Km a conferir",
+      "frame": "celular-1",
+      "state": "kmjump",
+      "hint": "A fila da portaria segue"
+    },
+    {
+      "id": "p-kmdone",
+      "lane": "phone",
+      "label": "Celular · Registrado",
+      "frame": "celular-1",
+      "state": "kmdone",
+      "hint": "Próximo veículo e desfazer"
+    },
+    {
+      "id": "p-offline",
+      "lane": "phone",
+      "label": "Celular · Sem sinal",
+      "frame": "celular-1",
+      "state": "offline",
+      "hint": "Fica na fila do celular"
+    },
+    {
+      "id": "p-veh",
+      "lane": "phone",
+      "label": "Celular · Plano no veículo",
+      "frame": "celular-1",
+      "state": "veh",
+      "hint": "Km e próximas preventivas"
+    },
+    {
+      "id": "p-avulsa",
+      "lane": "phone",
+      "label": "Celular · Preventiva avulsa",
+      "frame": "celular-1",
+      "state": "avulsa",
+      "hint": "Na folha de baixo"
+    },
+    {
+      "id": "p-first",
+      "lane": "phone",
+      "label": "Celular · Primeira vez",
+      "frame": "celular-1",
+      "state": "first",
+      "hint": "Planos sugeridos"
+    },
+    {
+      "id": "p320",
+      "lane": "phone",
+      "label": "320 · Registrar km",
+      "frame": "celular-2",
+      "state": "km",
+      "hint": "Nada corta em 320"
+    },
+    {
+      "id": "p320l",
+      "lane": "phone",
+      "label": "320 · Planos",
+      "frame": "celular-2",
+      "state": "list",
+      "hint": "Nada corta em 320"
+    },
+    {
+      "id": "t-list",
+      "lane": "tablet",
+      "label": "Tablet deitado · planos",
+      "frame": "notebook-3",
+      "state": "list",
+      "hint": "Mesma tela, a largura decide"
+    },
+    {
+      "id": "t-draft",
+      "lane": "tablet",
+      "label": "Tablet deitado · rascunho",
+      "frame": "notebook-3",
+      "state": "draft",
+      "hint": "Mesma tela, a largura decide"
+    },
+    {
+      "id": "tp-draft",
+      "lane": "tablet",
+      "label": "Tablet em pé · rascunho",
+      "frame": "notebook-4",
+      "state": "draft",
+      "hint": "Mesma tela, a largura decide"
+    },
+    {
+      "id": "tp-svc",
+      "lane": "tablet",
+      "label": "Tablet em pé · serviço",
+      "frame": "notebook-4",
+      "state": "svc",
+      "hint": "Mesma tela, a largura decide"
+    },
+    {
+      "id": "tp-alg",
+      "lane": "tablet",
+      "label": "Tablet em pé · alinhar",
+      "frame": "notebook-4",
+      "state": "alg1",
+      "hint": "Mesma tela, a largura decide"
+    },
+    {
+      "id": "w1180",
+      "lane": "tablet",
+      "label": "Notebook 1180 · rascunho",
+      "frame": "notebook-2",
+      "state": "draft",
+      "hint": "Mesma tela, a largura decide"
+    },
+    {
+      "id": "w1180r",
+      "lane": "tablet",
+      "label": "Notebook 1180 · salvar",
+      "frame": "notebook-2",
+      "state": "review",
+      "hint": "Mesma tela, a largura decide"
+    },
+    {
+      "id": "d-list",
+      "lane": "dark",
+      "label": "Escuro · planos",
+      "frame": "notebook-1",
+      "state": "list",
+      "hint": "Só tokens do tema",
+      "theme": "dark"
+    },
+    {
+      "id": "d-pkg",
+      "lane": "dark",
+      "label": "Escuro · pacote",
+      "frame": "notebook-1",
+      "state": "pkg",
+      "hint": "Só tokens do tema",
+      "theme": "dark"
+    },
+    {
+      "id": "d-svc",
+      "lane": "dark",
+      "label": "Escuro · posição",
+      "frame": "notebook-1",
+      "state": "svc",
+      "hint": "Só tokens do tema",
+      "theme": "dark"
+    },
+    {
+      "id": "d-alg",
+      "lane": "dark",
+      "label": "Escuro · alinhar",
+      "frame": "notebook-1",
+      "state": "alg1",
+      "hint": "Só tokens do tema",
+      "theme": "dark"
+    },
+    {
+      "id": "d-phone",
+      "lane": "dark",
+      "label": "Escuro · celular",
+      "frame": "celular-1",
+      "state": "list",
+      "hint": "Só tokens do tema",
+      "theme": "dark"
+    },
+    {
+      "id": "d-km",
+      "lane": "dark",
+      "label": "Escuro · km",
+      "frame": "celular-1",
+      "state": "km",
+      "hint": "Só tokens do tema",
+      "theme": "dark"
+    }
+  ],
+  "arrows": [
+    {
+      "from": "list",
+      "to": "new",
+      "label": "Novo plano"
+    },
+    {
+      "from": "new",
+      "to": "newpick"
+    },
+    {
+      "from": "newpick",
+      "to": "draft",
+      "label": "Criar rascunho"
+    },
+    {
+      "from": "draft",
+      "to": "pkg",
+      "label": "Abrir pacote"
+    },
+    {
+      "from": "pkg",
+      "to": "svc",
+      "label": "Lonas de freio"
+    },
+    {
+      "from": "svc",
+      "to": "pkg",
+      "label": "Pronto"
+    },
+    {
+      "from": "pkg",
+      "to": "review",
+      "label": "Conferir e salvar"
+    },
+    {
+      "from": "review",
+      "to": "saved",
+      "label": "Salvar plano"
+    },
+    {
+      "from": "first",
+      "to": "draft",
+      "label": "Ver o plano"
+    },
+    {
+      "from": "review",
+      "to": "alg1",
+      "label": "Na agenda"
+    },
+    {
+      "from": "alg1",
+      "to": "alg2",
+      "label": "Adiantar as 2"
+    },
+    {
+      "from": "edit",
+      "to": "review4"
+    },
+    {
+      "from": "review4",
+      "to": "conflict",
+      "label": "Outra pessoa salvou"
+    },
+    {
+      "from": "pkg",
+      "to": "notrig",
+      "label": "Pacote novo"
+    },
+    {
+      "from": "pkg",
+      "to": "odd",
+      "label": "400 km"
+    },
+    {
+      "from": "svc",
+      "to": "noaxle",
+      "label": "Sem eixos"
+    },
+    {
+      "from": "review",
+      "to": "saveerr",
+      "label": "Sem sinal"
+    },
+    {
+      "from": "km",
+      "to": "kmjump",
+      "label": "Salto"
+    },
+    {
+      "from": "veh",
+      "to": "vehcar"
+    },
+    {
+      "from": "sap",
+      "to": "sapsync"
+    },
+    {
+      "from": "archive",
+      "to": "archived"
+    },
+    {
+      "from": "p-list",
+      "to": "p-plan"
+    },
+    {
+      "from": "p-plan",
+      "to": "p-pkg"
+    },
+    {
+      "from": "p-list",
+      "to": "p-create"
+    },
+    {
+      "from": "p-create",
+      "to": "p-km"
+    },
+    {
+      "from": "p-km",
+      "to": "p-kmdone"
+    },
+    {
+      "from": "p-km",
+      "to": "p-kmjump"
+    },
+    {
+      "from": "p-kmdone",
+      "to": "p-offline",
+      "label": "Sem sinal"
+    }
+  ],
+  "notes": [
+    {
+      "attach": "list",
+      "text": "Agrupado pelo que o plano vale: conjunto, tipo, modelo. Sem plano fica à vista."
+    },
+    {
+      "attach": "draft",
+      "text": "O modelo de conjunto traz o cavalo e as carretas juntos; cada veículo conta o próprio km."
+    },
+    {
+      "attach": "pkg",
+      "text": "Nome da empresa e a regra em português embaixo. \"O que vier primeiro\" aparece sozinho."
+    },
+    {
+      "attach": "svc",
+      "text": "A posição é a planta real. As peças contam pelos lados escolhidos."
+    },
+    {
+      "attach": "review",
+      "text": "Antes de salvar: quem passa a seguir, o que já venceu e o que cabe na mesma parada."
+    },
+    {
+      "attach": "alg1",
+      "text": "Adiantar mostra o custo: a vida da peça gasta antes contra a parada poupada."
+    },
+    {
+      "attach": "kmjump",
+      "text": "O salto estranho não trava ninguém e não mexe na preventiva até alguém conferir."
+    },
+    {
+      "attach": "sap",
+      "text": "Um dono por plano: o do SAP é só leitura aqui."
+    },
+    {
+      "attach": "first",
+      "text": "Valor no primeiro dia, sem configurar nada."
+    }
+  ]
+}
