@@ -23,6 +23,12 @@ Contexto `modules/preventive` (2.15 e 2.16, 29/11/2026; migrations `0070_mainten
 - **Situação** (`evaluateDue`): vencida, esta semana (até domingo, no fuso da empresa), a vencer (dentro da janela), em dia, sem km (gatilho de km sem leitura, ou a última a conferir). Data prevista pelo km por dia.
 - **Quando recalcula:** consumidor `preventive-due` no worker e job diário às 02h. A requisição só lê `preventive_due`.
 
+## Agenda (2.17)
+
+`agenda_cards` (migration 0073), reescrita pelo motor na mesma transação de `preventive_due`: um cartão por conjunto que viaja junto (o cavalo que puxa agora e as carretas, na ordem das posições) ou por veículo solto, com alguma linha dentro da janela. Pior situação na ordem do mockup (vencida, esta semana, a vencer, sem km), etapa (na oficina com a base da OS aberta; senão, a agendar), tempo, planos e busca sem acento. As contagens seguem as definições do `_data/preventiva.js`: "vencida" é só vencida; "a agendar" = vencidas + esta semana + a vencer − agendadas − na oficina; o quadro não mostra os sem km. A gaveta traz veículos, linhas e peças do kit contra o depósito padrão da base; sem data de chegada, porque o estoque não guarda previsão de compra.
+
+**Base do veículo (decisão aberta):** o veículo não tem base no cadastro. O cartão recebe a base da OS aberta (e, na 2.18, da visita marcada); sem nenhuma das duas, aparece em todas as bases.
+
 ## Débitos
 
 Sugeridos (2.22); impacto com vencidas e "começam do km de hoje"; junção de três vias; entitlement do módulo; `agenda_cards` (2.17); horas de motor; eventos de engate saindo de `assets` (hoje o job diário reatribui).
