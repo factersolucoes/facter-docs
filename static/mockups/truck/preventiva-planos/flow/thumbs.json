@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T14:08:12.762Z",
+  "generatedAt": "2026-11-29T14:32:50.716Z",
   "frames": {
     "list": {
       "width": 1440,
@@ -8,6 +8,18 @@
     "first": {
       "width": 1440,
       "height": 900
+    },
+    "firstB": {
+      "width": 1440,
+      "height": 900
+    },
+    "draftB": {
+      "width": 1440,
+      "height": 900
+    },
+    "p-firstB": {
+      "width": 414,
+      "height": 868
     },
     "saved": {
       "width": 1440,

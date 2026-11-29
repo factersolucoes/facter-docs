@@ -453,3 +453,54 @@
 .sheet .pp-sv .prn b,.pp-dr .pp-sv .prn b{white-space:normal;overflow:visible}
 .sheet .pp-sv{align-items:flex-start}
 .sheet .pp-sv .prx,.sheet .pp-sv .pp-svt{margin-top:2px}
+.pp-tag.draft{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.pp-sug .pp-sh{flex-wrap:wrap}
+.pp-sug .pp-sh>span:not(.lk):not(.ic){flex:1 1 200px;min-width:0}
+.pp-sug .pp-sh.book .ic{color:hsl(var(--muted-foreground))}
+.pp-sug .pp-sh.warn{background:hsl(var(--warning-soft)/.55)}
+.pp-sug .pp-sh.warn .ic{color:hsl(var(--warning-ink))}
+.pp-sug .pp-sh .lk{font-size:13.5px}
+.pp-learn{flex:none;background:hsl(var(--muted)/.6)}
+.pp-learn .ic{color:hsl(var(--muted-foreground))}
+/* config list: toolbar, quiet coverage line, table-like rows */
+.pp-tool{flex:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pp-tool .pp-fil{flex:1 1 auto;min-width:0}
+.pp-cov{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:0 4px;font-size:13.5px;color:hsl(var(--muted-foreground))}
+.pp-cov b{font-weight:600;color:hsl(var(--foreground))}
+.pp-bar{position:relative;width:180px;height:6px;border-radius:99px;background:hsl(var(--muted));overflow:hidden}
+.pp-bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:hsl(var(--muted-foreground)/.55)}
+.pp-none2{display:inline-flex;align-items:center;gap:5px}
+.pp-none2 .ic{color:hsl(var(--warning))}
+.pp-none2 b{font-weight:500;color:hsl(var(--foreground)/.85)}
+.pp-cov .lk{font-size:13.5px}
+.pp-tbl{display:flex;flex-direction:column;gap:2px;padding:6px 8px 10px;border-radius:16px;background:hsl(var(--card));box-shadow:var(--e1);container-type:inline-size;container-name:tbl}
+.pp-th,.pp-tbl .pp-pr{display:grid;grid-template-columns:minmax(0,1fr) 150px 76px 200px 190px 28px;align-items:center;gap:16px}
+.pp-th{padding:8px 12px 6px;font:500 12.5px Inter;color:hsl(var(--muted-foreground))}
+.pp-gh{display:flex;align-items:center;gap:8px;padding:14px 12px 4px;font:600 13px Inter;color:hsl(var(--foreground)/.7)}
+.pp-gh span{font-weight:500;color:hsl(var(--muted-foreground))}
+.pp-tbl .rows{gap:4px}
+.pp-tbl .pp-pr{min-height:58px;padding:9px 12px;background:hsl(var(--muted)/.35)}
+.pp-tbl .pp-pr:hover{background:hsl(var(--accent))}
+.pp-tbl .pp-pr.hl{background:hsl(var(--primary)/.07)}
+.pp-tbl .pp-pr.nop{background:hsl(var(--warning-soft)/.35)}
+.pp-tbl .pp-pn b{font-size:14.5px}
+.pp-tbl .pp-pc{font:500 14px Inter;color:hsl(var(--foreground)/.85)}
+.pp-tbl .pp-ps{gap:6px;flex-wrap:wrap}
+.pp-tbl .pp-ps .pp-tag{margin-left:0}
+.pp-pu{font-size:13px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-tbl .more{margin:4px 4px 0}
+@container tbl (max-width:1000px){.pp-th,.pp-tbl .pp-pr{grid-template-columns:minmax(0,1fr) 130px 60px 170px 28px}.pp-pu,.pp-th span:nth-child(5){display:none}}
+@container tbl (max-width:700px){.pp-th{display:none}.pp-tbl .pp-pr{grid-template-columns:minmax(0,1fr) 28px;row-gap:4px}.pp-tbl .pp-pt{grid-column:1;flex-direction:row;gap:6px}.pp-tbl .pp-pc{display:none}.pp-tbl .pp-ps{grid-column:1}.pp-tbl .pp-pm{grid-row:1;grid-column:2}.pp-tbl .pp-pt small::before{content:"· "}}
+/* Agenda | Planos sub-navigation in the top bar (one sidebar item: Preventiva) */
+.pp-ntabs{display:inline-flex;gap:2px;margin-top:2px;padding:3px;border-radius:10px;background:hsl(var(--secondary))}
+.pp-ntabs[hidden]{display:none}
+.pp-ntabs span{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:7px;font:600 14px Inter;color:hsl(var(--muted-foreground));white-space:nowrap;cursor:pointer}
+.pp-ntabs span.on{background:hsl(var(--card));color:hsl(var(--foreground));box-shadow:var(--e1)}
+.pp-ptabs{display:flex;gap:4px;padding:3px;border-radius:12px;background:hsl(var(--primary-foreground)/.15)}
+.pp-ptabs span{flex:1;display:grid;place-items:center;height:34px;border-radius:9px;font:600 14px Inter;color:hsl(var(--primary-foreground)/.9)}
+.pp-ptabs span.on{background:hsl(var(--card));color:hsl(var(--primary))}
+.pp-mcov{padding:12px 14px;border-radius:18px;background:hsl(var(--card));box-shadow:var(--e1)}
+.pp-mcov .pp-bar{flex:1 1 100%;width:auto}
+.pp-mgh{font:600 13px Inter!important;color:hsl(var(--foreground)/.7)}
+.pp-mc .l3 .pp-mut2{margin-left:auto}
+.dark .pp-ntabs span.on{background:hsl(var(--muted))}
