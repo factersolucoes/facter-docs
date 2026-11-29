@@ -1616,7 +1616,7 @@
 .v2col{position:relative;display:flex;flex-direction:column;padding:8px;border-radius:12px;border:1px solid hsl(var(--border));background:hsl(var(--muted)/.5);box-shadow:0 1px 2px hsl(var(--foreground)/.05)}
 .v2h{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:12px;border-radius:8px;background:hsl(var(--card)/.75)}
 .v2dot{width:8px;height:8px;border-radius:99px;background:hsl(var(--primary));flex:none}
-.v2h h3{font:500 12px Inter;text-transform:uppercase;letter-spacing:.04em;color:hsl(var(--muted-foreground))}
+.v2h h3{font:500 12px Inter;text-transform:none;letter-spacing:0;color:hsl(var(--muted-foreground))}
 .v2n{display:flex;align-items:center;justify-content:center;height:20px;min-width:20px;padding:0 6px;border-radius:99px;border:1px solid hsl(var(--border));background:hsl(var(--background));font:500 11px Inter;color:hsl(var(--muted-foreground));font-variant-numeric:tabular-nums}
 .v2plus{margin-left:auto;display:grid;place-items:center;width:28px;height:28px;border-radius:6px;color:hsl(var(--muted-foreground))}
 .v2b{display:flex;flex-direction:column;gap:10px}
@@ -1626,7 +1626,7 @@
 .v2slot{height:118px;border-radius:8px;border:1.5px dashed hsl(var(--border));background:hsl(var(--muted)/.4)}
 .v2top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .v2tl{display:flex;flex-direction:column;gap:4px;min-width:0}
-.v2key{display:inline-flex;align-items:center;gap:8px;font:500 12px Inter;text-transform:uppercase;letter-spacing:.04em;color:hsl(var(--muted-foreground))}
+.v2key{display:inline-flex;align-items:center;gap:8px;font:500 12px Inter;text-transform:none;letter-spacing:0;color:hsl(var(--muted-foreground))}
 .v2key .cm{flex:none}
 .v2tl h3{font:500 14px/1.35 Inter;color:hsl(var(--foreground));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .v2pri{flex:none;padding:0 8px;border-radius:99px;border:1px solid hsl(var(--border));font:500 10px/16px Inter;color:hsl(var(--muted-foreground));white-space:nowrap}
@@ -1647,7 +1647,7 @@
 .v2board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .v2col{position:relative;display:flex;flex-direction:column;min-height:0;padding:8px;border-radius:12px;border:0;background:hsl(var(--muted)/.5);box-shadow:none;transition:all .2s}
 .v2h{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:10px 12px;border-radius:8px;background:hsl(var(--card)/.7)}
-.v2h h3{font:500 12px Inter;text-transform:uppercase;letter-spacing:.04em;color:hsl(var(--muted-foreground))}
+.v2h h3{font:500 12px Inter;text-transform:none;letter-spacing:0;color:hsl(var(--muted-foreground))}
 .v2dot{width:8px;height:8px;border-radius:99px;flex:none;background:hsl(var(--muted-foreground)/.5)}
 .v2dot.st-todo{background:hsl(var(--primary))}
 .v2n{display:flex;align-items:center;justify-content:center;height:20px;min-width:20px;padding:0 6px;border-radius:99px;background:hsl(var(--background));font:500 11px Inter;color:hsl(var(--muted-foreground));font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px hsl(var(--border))}
@@ -2040,3 +2040,4 @@
 /* footer buttons at 320: stack instead of cutting the label */
 @container sheet (max-width:340px){.pf .bb{flex-direction:column-reverse;align-items:stretch}.pf .bb>*,.pf .bb .fx-btn{width:100%}}
 .fx-mc-day .ffd.r{left:auto;right:-2px;transform:none}
+.wcard .tlab{min-width:0}.wcard .wsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

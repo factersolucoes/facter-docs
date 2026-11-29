@@ -54,7 +54,7 @@ const foot=t=>`<p class="foot">${ic('clock-counter-clockwise','s14')}<span>${t}<
 const TILE_IC={'Feita':'check-circle','Faltou':'warning','Levou':'timer','Atraso':'clock-countdown','Peças':'package','Duração':'timer','Na OS':'wrench','Adiadas':'clock','Adiada':'clock','Vence':'calendar-blank','Leva':'timer','Veículos':'truck','Lonas':'disc','Molas':'columns'};
 function tiles(o){let where='';
   if(o.status){const m=o.status.match(/class="spill (\w)"[\s\S]*<\/span>([^<]+)<\/span>\s*$/);if(m){const txt=m[2].trim().replace(/ aberta$/,'');const road=o.status.includes('road-horizon');
-    where=`<div class="wcard"><span class="wci">${ic(road?'road-horizon':'garage','s16')}</span>${(()=>{const mm=txt.match(/^(.*?) desde (.*?) · (OS \d+)$/);const main=mm?`${mm[1]} · ${mm[3]}`:txt;const sub=mm?`desde ${mm[2]}${mm[2]==='ontem'?' às 14h':''}`:'';return `<span class="tlab"><small>Onde está</small><b>${main.replace(/OS (\d)/,'OS&nbsp;$1')}</b>${sub?`<small class="wsub">${sub}</small>`:''}</span>`;})()}${/OS \d/.test(txt)?'<span class="lk wca">Abrir OS ›</span>':''}</div>`;}}
+    where=`<div class="wcard"><span class="wci">${ic(road?'road-horizon':'garage','s16')}</span>${(()=>{const mm=txt.match(/^(.*?) desde (.*?) · (OS \d+)$/);const main=o.wmain||(mm?`${mm[1]} · ${mm[3]}`:txt);const sub=o.wsub||(mm?`desde ${mm[2]}${mm[2]==='ontem'?' às 14h':''}`:'');return `<span class="tlab"><small>Onde está</small><b>${main.replace(/OS (\d)/,'OS&nbsp;$1')}</b>${sub?`<small class="wsub">${sub}</small>`:''}</span>`;})()}${/OS \d/.test(txt)?'<span class="lk wca">Abrir OS ›</span>':''}</div>`;}}
   const out=(o.metrics||[]).map(([l,v,t])=>[l,v,t||(l==='Duração'?'p':''),TILE_IC[l]||'info']);
   return `<div class="tiles2">${where}<div class="tiles3">${out.map(([l,v,t,i])=>`<div class="tile"><span class="tic">${ic(i,'s16')}</span><span class="tlab"><small>${l}</small><b class="${t}">${String(v).replace(/(\d) (km|h|min)/g,'$1&nbsp;$2')}</b></span></div>`).join('')}</div></div>`;}
 function pHead(v,o={}){return `<div class="phd">${o.phone?'<div class="grab"></div>':''}<div class="ph">${o.back?`<span class="xb back" role="button" aria-label="Voltar">${ic('arrow-left','s16')}</span>`:''}<div class="t"><h2>${o.title||v.full}</h2><p>${mark(v.parts)}${o.sub||v.sub}</p></div>${o.back?'':`<span class="xb" role="button" aria-label="Fechar">${ic('x','s16')}</span>`}</div>${o.src?`<p class="src">${ic('arrows-left-right','s14')}${o.src}</p>`:''}${o.status||o.metrics?tiles(o):''}</div>`;}
@@ -810,23 +810,23 @@ const P3=()=>Object.fromEntries(PKGS.slice(0,3).map(p=>[p.id,p]));
 const lastm=h=>h.replace(/<\/div>\s*$/,'<span class="lk lastm">Últimas manutenções'+ic('caret-right','s14')+'</span></div>');
 function c320Static(kind,phone){const P=P3();
   let status=pill('s','garage','No pátio desde ontem · OS 1042 aberta'),metrics=[['Atraso','1.850 km','d'],['Peças','Falta 1','w'],['Duração','5 h 10','']],
-    notice='',title='Preventivas para fazer agora',sub='3 preventivas',list=[[P.b,'on'],[P.l,'on'],[P.a,'on']],after=`<p class="missl">${ic('warning','s14')}Falta 1 jogo de rebites, chega quinta</p>`,foot,src='';
+    W=null,notice='',title='Preventivas para fazer agora',sub='3 preventivas',list=[[P.b,'on'],[P.l,'on'],[P.a,'on']],after=`<p class="missl">${ic('warning','s14')}Falta 1 jogo de rebites, chega quinta</p>`,foot,src='';
   const incl=n=>btn(`<span>Incluir ${n}<span class="pvx"> ${n>1?'preventivas':'preventiva'}</span><span class="osx"> na OS 1042</span></span>`,{icon:'plus',action:1});
   const adiar=btn('<span>Adiar<span class="lgx"> todas</span></span>',{variant:'outline'});
   if(kind==='sConc'){notice=`<div class="notice-n">${ic('users-three','s16')}<span><b>Mariana incluiu 2 destas preventivas na OS 1042 há 1 minuto.</b> Sobrou 1 para você decidir.</span></div>`;
     sub='1 de 3 ainda fora da OS';list=[[P.b,'inos',{note:'Já na OS 1042, por Mariana'}],[P.l,'inos',{note:'Já na OS 1042, por Mariana'}],[P.a,'on']];
     metrics=[['Atraso','1.850 km','d'],['Peças','Em estoque','s'],['Duração','1 h 10','']];after='';foot=bar2(btn('Adiar',{variant:'outline'}),incl(1));}
-  else if(kind==='closed'){status=pill('n','garage','No pátio desde ontem · OS 1042 concluída');
+  else if(kind==='closed'){status=pill('n','garage','No pátio desde ontem · OS 1042 concluída');W=['No pátio · OS 1042','concluída às 14h52'];
     notice=`<div class="notice-w">${ic('warning','s16')}<span><b>Carlos concluiu a OS 1042 às 14h52.</b> Sua escolha continua aqui: abra uma OS nova ou marque um dia.</span></div>`;
     sub='2 de 3 marcadas';list=[[P.b,'on'],[P.l,'on'],[P.a,'off',{reason:'Sem tempo agora'}]];metrics[2]=['Duração','4 h',''];
     foot=bar2(btn('Marcar dia',{variant:'outline',icon:'calendar-check'}),btn('Abrir OS nova com as 2',{icon:'plus',action:1}));}
-  else if(kind==='left'){status=pill('n','road-horizon','Saiu do pátio às 15h10 · OS 1042 fechada como pronta');title='Preventivas para marcar';
+  else if(kind==='left'){status=pill('n','road-horizon','Saiu do pátio às 15h10 · OS 1042 fechada como pronta');W=['Saiu · OS 1042','às 15h10, pronta'];title='Preventivas para marcar';
     foot=bar2(adiar,btn('Marcar dia',{icon:'calendar-check',action:1}));}
   else if(kind==='sOff'){notice=`<div class="notice-n">${ic('cloud-arrow-up','s16')}<span><b>Sem sinal agora.</b> As 3 preventivas vão para a OS 1042 quando voltar o sinal. Pode fechar a tela.</span></div>`;
     sub='3 na fila para enviar';list=list.map(([p])=>[p,'queued']);after='';foot=bar2(btn('Desfazer',{variant:'outline'}),btn('Na fila para enviar',{icon:'clock',disabled:1}));}
   else if(kind==='sap'){src=`Plano do SAP · ordem ${D.SAP_ORDER}`;list=list.map(([p])=>[p,'on',{sap:1}]);
     foot=`<div class="pf"><p class="sapn">${ic('arrows-left-right','s14')}<span>Adiar e marcar dia ficam no SAP · <span class="lk">ver ordem ${D.SAP_ORDER}</span></span></p>${incl(3)}</div>`;}
-  const head=lastm(pHead(V.c320,{status,metrics,phone,...(src?{src}:{})}));
+  const head=lastm(pHead(V.c320,{status,metrics,phone,...(src?{src}:{}),...(W?{wmain:W[0],wsub:W[1]}:{})}));
   return sheetOr(phone,head,`${notice}${sSec(title,sub,list,after)}`,foot);}
 
 /* Juntar na mesma parada: what else on this set can come forward, its cost, the action, undo */
@@ -876,7 +876,7 @@ function bigDrawer(phone){
    Review round 3: an OS done in part, and the km queue
    ===================================================================== */
 function partialDrawer(phone){const d=D.card('d1'),pa=d.partial;
-  const head=lastm(pHead({full:'Conjunto C-512',sub:'Cavalo QRT6M30 e 1 carreta',parts:V.d1.parts},{status:pill('n','road-horizon','Saiu ter 24/11 · OS 1031 concluída'),metrics:[['Feita','3 de 4 serviços',''],['Faltou','1 serviço','w'],['Levou','2 h 50','']],phone}));
+  const head=lastm(pHead({full:'Conjunto C-512',sub:'Cavalo QRT6M30 e 1 carreta',parts:V.d1.parts},{status:pill('n','road-horizon','Saiu ter 24/11 · OS 1031 concluída'),wmain:'Saiu · OS 1031',wsub:'concluída ter 24/11',metrics:[['Feita','3 de 4 serviços',''],['Faltou','1 serviço','w'],['Levou','2 h 50','']],phone}));
   const done=pa.done.map(n=>`<div class="prow inos"><span class="okk">${ic('check','s12')}</span><div class="prt2"><b>${n}</b><small>Feito · recomeça a contar de ter 24/11</small></div><span class="prr"><span class="sit n">Feito</span></span></div>`).join('');
   const miss=`<div class="prow pmiss"><span class="pmi">${ic('warning','s14')}</span><div class="prt2"><b>${pa.missing}</b><small class="w">Faltou: ${pa.missing.toLowerCase()} · volta na agenda</small></div><span class="prr"><span class="sit w">Vence agora</span></span></div>`;
   const body=`<div class="sec plain"><div class="sh"><h3>${d.svc}</h3><span class="shs">2ª carreta RTN2B11 · OS ${d.os}</span></div><div class="prows">${done}${miss}</div></div>
