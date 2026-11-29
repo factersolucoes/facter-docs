@@ -9,33 +9,26 @@ function mark(parts){
   return `<span class="cm" title="${esc(tip)}" aria-label="${esc(tip)}">${parts.map(([,k,s])=>`<i class="${k==='cav'?'cav':k==='dolly'?'dly':''} ${s||''}"></i>`).join('')}</span>`;
 }
 
-/* ---------- data: Base Curitiba, hoje qui 26/11/2026 ---------- */
-const V={
-  c320:{name:'C-320',full:'Conjunto C-320',sub:'Cavalo QRT4B22 e 3 carretas',parts:[['QRT4B22','cav',''],['RTF6K38','car',''],['RTE1J77','car','d'],['SRK9H46','car','']],svc:'Preventiva carreta 40 mil',more:'+2 preventivas',when:'venceu há 1.850 km',t:'d'},
-  dly:{name:'DLY1J07',full:'Cavalo DLY1J07',sub:'Frota 812, transportadora JSL',parts:[['DLY1J07','cav','d']],svc:'Revisão 60 mil',more:'',when:'venceu há 4.300 km',t:'d'},
-  c207:{name:'C-207',full:'Conjunto C-207',sub:'Cavalo QRT9D14 e 2 carretas',parts:[['QRT9D14','cav',''],['RTC3B19','car','d'],['RTC3B20','car','']],svc:'Inspeção semanal do conjunto',more:'',when:'venceu há 3 dias',t:'d'},
-  c118:{name:'C-118',parts:[['QRT7C10','cav','w'],['RTB2A41','car',''],['RTB2A42','car','']],svc:'Inspeção semanal do conjunto',more:'',when:'sáb 28/11',t:'w'},
-  q1a:{name:'QRT1A09',parts:[['QRT1A09','cav','w']],svc:'Preventiva 20 mil',more:'',when:'dom 29/11',t:'w'},
-  rta:{name:'RTA4A44',parts:[['RTA4A44','car','w']],svc:'Lubrificação carreta 15 dias',more:'',when:'dom 29/11',t:'w'},
-  c072:{name:'C-072',parts:[['QRT5F80','cav',''],['RTG1H22','car','']],svc:'Munck 250 h',more:'',when:'seg 07/12',t:''},
-  q9b:{name:'QRT9B71',parts:[['QRT9B71','cav','']],svc:'Preventiva 20 mil',more:'',when:'qua 09/12',t:''},
-  c320d:{name:'C-320',parts:[['QRT4B22','cav','w'],['RTF6K38','car',''],['RTE1J77','car',''],['SRK9H46','car','']],svc:'Troca de óleo e filtros',more:'',when:'sáb 28/11',t:'w',tag:1},
-  c044:{name:'C-044',parts:[['QRT2E55','cav',''],['RTD8F12','car',''],['RTD8F13','car','']],svc:'Revisão 60 mil',more:'',when:'qui 10/12',t:''},
-  q6h:{name:'QRT6H33',parts:[['QRT6H33','cav','']],svc:'Verificação do cronotacógrafo',more:'',when:'ter 15/12',t:''},
-  rtf:{name:'RTF2D10',parts:[['RTF2D10','car','']],svc:'Lubrificação carreta 15 dias',more:'',when:'sex 18/12',t:''},
-  srt:{name:'SRT2C55',parts:[['SRT2C55','car','']],svc:'Sem leitura de km',more:'3 preventivas esperando',when:'desde 12/10',t:'m'},
-  rtc:{name:'RTC9K21',parts:[['RTC9K21','car','']],svc:'Km a conferir',more:'Salto de 9.800 km em um dia',when:'desde ontem',t:'m'},
-};
-const GROUPS_ALL=[
-  {k:'over',title:'Vencidas',count:'3 veículos',tone:'d',icon:'warning-octagon',ids:['c320','dly','c207']},
-  {k:'week',title:'Esta semana',count:'3 veículos',tone:'w',icon:'hourglass-medium',ids:['c118','q1a','rta']},
-  {k:'next',title:'Próximas semanas',count:'9 veículos',tone:'',icon:'calendar-blank',ids:['c072','q9b','c044','q6h','rtf'],more:'Ver as 9 até 24/12'},
-  {k:'nokm',title:'Sem km',count:'2 veículos',tone:'',icon:'gauge',ids:['srt','rtc']},
-];
+/* ---------- data: ../_data/preventiva.js (one source for the agenda and the plans) ---------- */
+const D=window.FX_DATA, C=D.counts();
+const TONE={over:'d',week:'w',next:'',nokm:'m'};
+const plateState=(c,pl)=>{const st=c.prev.filter(p=>p[0]===pl).map(p=>p[2]);return st.includes('over')?'d':st.includes('week')?'w':'';};
+const plural=(n,a,b)=>`${n} ${n===1?a:b}`;
+const V={};
+D.CARDS.forEach(c=>{const w=D.worst(c);const extra=c.prev.length-1;
+  V[c.id]={name:c.name,full:c.full||(c.parts.length>1?'Conjunto '+c.name:(c.parts[0][1]==='cav'?'Cavalo ':'Carreta ')+c.name),sub:c.sub||'',
+    parts:c.parts.map(([pl,k])=>[pl,k,c.nokm?'':plateState(c,pl)]),svc:w[1],
+    more:c.nokm?(c.nokm.kind==='jump'?'Salto de '+c.nokm.jump:plural(c.nokm.waiting,'preventiva esperando','preventivas esperando')):extra?'+'+plural(extra,'preventiva','preventivas'):'',
+    when:w[2]==='over'?'venceu há '+w[4]:w[3],t:TONE[w[2]]};});
+D.DONE.forEach(d=>{V[d.id]={name:d.name,parts:d.parts.map(([pl,k])=>[pl,k,'']),svc:d.svc,more:'',when:d.when,t:'s'};});
+/* C-320 after including 2 of its 3: the Preventiva 20 mil stays, this week */
+V.c320d={...V.c320,parts:V.c320.parts.map(([pl,k])=>[pl,k,k==='cav'?'w':'']),svc:'Preventiva 20 mil',more:'',when:'sáb 28/11',t:'w',tag:1};
+const GMETA={over:['Vencidas','d','warning-octagon'],week:['Esta semana','w','hourglass-medium'],next:['Próximas semanas','','calendar-blank'],nokm:['Sem km','','gauge']};
+const GROUPS_ALL=['over','week','next','nokm'].map(k=>{const ids=D.byGroup(k).map(c=>c.id);const [title,tone,icon]=GMETA[k];
+  return {k,title,count:plural(ids.length,'veículo','veículos'),tone,icon,ids:k==='next'?ids.slice(0,5):ids,more:k==='next'?`Ver as ${ids.length} até 24/12`:''};});
 
 /* ---------- pieces ---------- */
 const motif=()=>`<span class="motif" aria-hidden="true">${[[1,1,0,1],[1,0,1],[1,1,1,0],[1,0],[1,1,0]].map(r=>`<span>${r.map((x,i)=>`<i class="${i===0?'cav':''} ${x?'':'o'}"></i>`).join('')}</span>`).join('')}</span>`;
-const head=o=>`<div class="hl hero">${motif()}<div class="big">5</div><div class="tx"><h2>preventivas vencidas</h2><p>em <b>3 veículos</b>, <b>2</b> já no pátio</p></div><div class="stats"><span class="st w"><b>4</b>esta semana</span><span class="st"><b>9</b>próximas</span></div></div>`;
 const search=()=>`<span class="sf" role="search">${ic('magnifying-glass','s16')}<span>Buscar placa ou conjunto</span></span>`;
 function row(id,sel){const v=V[id];
   return `<div class="vr ${sel===id?'on':''}" role="button" tabindex="0"><div class="who"><b>${v.name}</b>${mark(v.parts)}</div><div class="what"><b>${v.svc}</b>${v.more?`<span>${v.more}</span>`:''}</div><div class="when ${v.t}">${v.when}</div>${ic('caret-right','s16 car')}</div>`;}
@@ -70,8 +63,10 @@ function pHead(v,o={}){return `<div class="phd">${o.phone?'<div class="grab"></d
 const VMODE={kitopen:'all',sap:'sap',visit:'all',pick:'none',defer1:'one',deferall:'allDefer',done:'done',left:'left',closed:'closed'};
 const isVisit=s=>s in VMODE;
 let DONE=false; /* after "Feito" the included items leave the agenda; the deferred one moves to its real group */
-const gs=()=>DONE?[{...GROUPS_ALL[0],count:'2 veículos',ids:['dly','c207']},{...GROUPS_ALL[1],count:'4 veículos',ids:['c320d','c118','q1a','rta']},GROUPS_ALL[2],GROUPS_ALL[3]]:GROUPS_ALL;
-const N=()=>DONE?{over:2,week:4,big:3,veh:2,yard:1}:{over:3,week:3,big:5,veh:3,yard:2};
+const gs=()=>{if(!DONE)return GROUPS_ALL;const [o,w,n,k]=GROUPS_ALL;const oi=o.ids.filter(i=>i!=='c320'),wi=['c320d',...w.ids];
+  return [{...o,count:plural(oi.length,'veículo','veículos'),ids:oi},{...w,count:plural(wi.length,'veículo','veículos'),ids:wi},n,k];};
+/* after including on C-320 its one overdue preventive leaves the count */
+const N=()=>DONE?{over:C.over-1,week:C.week+1,next:C.next,nokm:C.nokm,big:C.overPrev-1,veh:C.over-1,yard:C.overYard-1}:{over:C.over,week:C.week,next:C.next,nokm:C.nokm,big:C.overPrev,veh:C.over,yard:C.overYard};
 
 const DUR={all:'3 h 20',one:'2 h 10',none:'0 h',done:'2 h 10',closed:'2 h 10',left:'3 h 20'};
 const STATUS320={left:pill('n','road-horizon','Saiu do pátio às 15h10 · OS 1042 fechada como pronta'),closed:pill('n','garage','No pátio desde ontem · OS 1042 concluída')};
@@ -163,7 +158,7 @@ const PKGS=[
     {n:'Graxa nos balancins e mancal',min:30,parts:[['1 kg','de graxa']]},
     {n:'Quinta roda e pino-rei',min:20,parts:[['0,5 kg','de graxa']]}]},
   {id:'a',veh:'Cavalo QRT4B22',where:'cavalo',name:'Preventiva 20 mil',trigger:{km:20000,days:90},due:'Vence em 1.200 km',t:'',svcs:[
-    {n:'Óleo e filtros do motor',min:40,parts:[['38 l','de óleo 15W40'],['1','filtro de óleo']]},
+    {n:'Troca de óleo e filtros',min:40,parts:[['38 l','de óleo 15W40'],['1','filtro de óleo']]},
     {n:'Filtro separador de água',min:15,parts:[['1','filtro separador']]},
     {n:'Drenar reservatórios de ar',min:15,parts:[]}]},
 ];
@@ -312,11 +307,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&G.inside){G.inside=
 /* C-044: a package that includes another, a mandatory one, an annual one and one by engine hours */
 const PKG044=[
   {id:'r60',veh:'Cavalo QRT2E55',where:'cavalo',name:'Revisão 60 mil',incl:'Preventiva 20 mil',trigger:{km:60000},due:'Vence em 14 dias',t:'',svcs:[
-    {n:'Óleo e filtros do motor',min:40,inh:'Preventiva 20 mil',parts:[['38 l','de óleo 15W40'],['1','filtro de óleo']]},
+    {n:'Troca de óleo e filtros',min:40,inh:'Preventiva 20 mil',parts:[['38 l','de óleo 15W40'],['1','filtro de óleo']]},
     {n:'Filtro separador de água',min:15,inh:'Preventiva 20 mil',parts:[['1','filtro separador']]},
     {n:'Embreagem e freio motor',min:60,parts:[]},
     {n:'Alinhamento e cambagem',min:45,parts:[]}]},
-  {id:'cr',veh:'Cavalo QRT2E55',where:'cavalo',name:'Verificação do cronotacógrafo',reg:'12/03',trigger:{text:'a cada 2 anos (Inmetro)'},due:'Vence em 3 meses',t:'',svcs:[{n:'Ensaio no posto credenciado',min:60,parts:[]}]},
+  {id:'cr',veh:'Cavalo QRT2E55',where:'cavalo',name:'Cronotacógrafo',reg:'12/03',trigger:{text:'a cada 2 anos (Inmetro)'},due:'Vence em 3 meses',t:'',svcs:[{n:'Ensaio no posto credenciado',min:60,parts:[]}]},
   {id:'mk',veh:'Cavalo QRT2E55',where:'cavalo',name:'Munck 250 h',trigger:{hours:250},due:'Vence em 40 horas',t:'',svcs:[{n:'Lubrificação da lança',min:30,parts:[['0,5 kg','de graxa']]},{n:'Inspeção dos cabos',min:20,parts:[]}]},
   {id:'an',veh:'1ª carreta RTD8F12',where:'1ª carreta',name:'Revisão anual do conjunto',trigger:{text:'todo ano em março'},due:'Vence em 3 meses',t:'',svcs:[{n:'Inspeção estrutural',min:60,parts:[]},{n:'Laudo de freios',min:30,parts:[]}]},
 ];
@@ -334,7 +329,7 @@ const visitDrawer=(s,phone)=>{if(IXS[s]){setG(s);return ixDrawer(phone);}const m
 const WD=['seg','ter','qua','qui','sex','sáb'];
 const DAYS=[['23','',2],['24','',2],['25','',2],['26','cheia',1],['27','cheia',1],['28','6 h',0,1],['30','18 h'],['01','22 h'],['02','28 h'],['03','3 h',1],['04','32 h'],['05','8 h']];
 const HDLY={title:'Marcar dia na oficina',sub:'Cavalo DLY1J07, Revisão 60 mil',back:1,status:pill('n','road-horizon','Na estrada · roda 640 km por dia'),metrics:[['Atraso','4.300 km','d'],['Peças','Falta 1','w'],['Duração','4 h','']]};
-const SHOP_HOURS={'2026-11-26':{text:'cheio',off:1},'2026-11-27':{text:'cheio',off:1},'2026-11-28':{text:'6 h'},'2026-11-29':{text:'fechado',off:1},'2026-11-30':{text:'18 h'}};
+const SHOP_HOURS=D.shopDayInfo();
 const shopCal=(value,extra)=>F.monthCal({year:2026,month:11,value,today:'2026-11-26',min:'2026-11-26',dayInfo:{...SHOP_HOURS,...extra},legend:'<span>embaixo do dia: horas livres na oficina</span>'});
 function scheduleBody(){
   return `<div class="sec cal">${secHead('Escolha o dia',`<span class="hh">horas livres na oficina</span>`)}
@@ -342,7 +337,7 @@ function scheduleBody(){
   <div class="sec">${prevHead('Preventivas para fazer','1 preventiva',OVERCHIP)}${items([['Revisão 60 mil','No cavalo, inclui a Preventiva 20 mil','Venceu há 4.300 km','d','Fazer a cada 30 mil km. Última em 03/06.']])}</div>
   ${kitsDly()}
   <label class="chk"><i>${ic('check','s14')}</i>Avisar a transportadora JSL por e-mail</label>`;}
-const scheduleFoot=()=>`<div class="pf"><div class="bb">${btn('Voltar',{variant:'outline'})}${btn('<span>Agendar<span class="lgx"> para</span> sáb 28/11</span>',{icon:'calendar-check',action:1})}</div></div>`;
+const scheduleFoot=()=>`<div class="pf"><div class="bb">${btn('Voltar',{variant:'outline'})}${btn('<span>Marcar<span class="lgx"> dia</span> sáb 28/11</span>',{icon:'calendar-check',action:1})}</div></div>`;
 
 function skList(phone){
   const r=()=>`<div style="display:flex;align-items:center;gap:20px;min-height:64px;padding:10px 12px">${'<span class="sk" style="width:140px;height:16px"></span>'}<span style="flex:1;display:flex;flex-direction:column;gap:6px"><span class="sk" style="width:60%;height:15px"></span><span class="sk" style="width:30%;height:12px"></span></span>${phone?'':'<span class="sk" style="width:120px;height:15px"></span>'}</div>`;
@@ -400,9 +395,9 @@ const sapChip=()=>`<span class="nokm sapc">${ic('arrows-left-right','s16')}<b>Pl
 const searchOn=()=>`<span class="sf on" role="search">${ic('magnifying-glass','s16')}<b>RTX4</b><span class="x">${ic('x','s14')}</span></span>`;
 /* by service: the same week grouped by what has to be done, to buy parts */
 const SVC={
-  over:[['Lona de freio','2 veículos','8 lonas, 16 molas',1],['Óleo e filtros do motor','1 veículo','30 l de óleo, 3 filtros'],['Fueiros e barrotes','1 veículo','12 barrotes'],['Lubrificação geral','2 veículos','2 kg de graxa']],
+  over:[['Lona de freio','2 veículos','8 lonas, 16 molas',1],['Troca de óleo e filtros','1 veículo','30 l de óleo, 3 filtros'],['Fueiros e barrotes','1 veículo','12 barrotes'],['Lubrificação geral','2 veículos','2 kg de graxa']],
   week:[['Rolamentos de cubo','2 veículos','12 retentores'],['Troca de óleo e filtros','1 veículo','38 l de óleo, 3 filtros'],['Fueiros e barrotes','1 veículo','6 barrotes']],
-  next:[['Óleo e filtros do motor','2 veículos','60 l de óleo, 6 filtros'],['Lubrificação geral','3 veículos','3 kg de graxa'],['Lona de freio','1 veículo','8 lonas, 16 molas'],['Troca de óleo e filtros','2 veículos','76 l de óleo, 6 filtros']],
+  next:[['Troca de óleo e filtros','4 veículos','136 l de óleo, 12 filtros'],['Lubrificação geral','3 veículos','3 kg de graxa'],['Lona de freio','1 veículo','8 lonas, 16 molas']],
 };
 const svcCard=([n,c,p,on])=>`<div class="cd sv ${on?'on':''}"><div class="l1"><b>${n}</b><span class="when">${c}</span></div><div class="l2"><span>${p}</span></div></div>`;
 const svcColumn=(g,k)=>`<section class="cl">${colHead({...g,count:String(SVC[k].length)})}<div class="cards">${SVC[k].map(svcCard).join('')}</div></section>`;
@@ -421,7 +416,7 @@ function multiBody(){
   ${shopCal('2026-11-30',{'2026-11-28':{text:'6 h',off:1},'2026-11-30':{text:'18 h'}})}<p class="first">${ic('calendar-check','s16')}<span><b>Primeiro dia com espaço para as 9 h: seg 30/11</b></span></p></div>
   <div class="sec">${secHead('Veículos',count(3))}<div class="ilist">${[['DLY1J07','Revisão 60 mil','4 h'],['C-118','Preventiva 20 mil e mais 1','3 h'],['QRT1A09','Preventiva 20 mil','2 h']].map(([n,w,h])=>`<div class="ii dn"><span class="ib"><span class="it1"><b>${n}</b><span class="tp sm">${h}</span></span><span class="iw">${w}</span></span></div>`).join('')}</div></div>
   <label class="chk"><i>${ic('check','s14')}</i>Avisar as transportadoras por e-mail</label>`;}
-const multiFoot=()=>`<div class="pf"><div class="bb">${btn('Voltar',{variant:'outline'})}${btn('Agendar os 3 para seg 30/11',{icon:'calendar-check',action:1})}</div></div>`;
+const multiFoot=()=>`<div class="pf"><div class="bb">${btn('Voltar',{variant:'outline'})}${btn('Marcar seg 30/11 para os 3',{icon:'calendar-check',action:1})}</div></div>`;
 const multiDrawer=phone=>phone?`<div class="sheet-ov"><div class="sheet">${pHead(V.dly,{...HMULTI,phone:1})}<div class="sb">${multiBody()}</div>${multiFoot()}</div></div>`:drawer(`${pHead(V.dly,HMULTI)}<div class="pb">${multiBody()}</div>${multiFoot()}`);
 let PICK=null; /* ids with a visible checkbox; the ones in MULTI are checked */
 
@@ -433,14 +428,14 @@ const STRESS={sVol:1,sLong:1,sBig:1,sConc:1,sOff:1};
 SIT.n='Não informado'; TAG.n='sem acesso ao estoque';
 /* big fleet: generated rows; each column shows the first 8 and pages the rest */
 const SVCS=['Preventiva 60 mil','Lona de freio','Fueiros e barrotes','Lubrificação geral','Preventiva 20 mil','Troca de óleo e filtros','Lona de freio, eixos 2 e 3'];
-const genIds=(pre,n,mk)=>Array.from({length:n},(_,i)=>{const id=pre+i;if(!V[id])V[id]=mk(i);if(!LM[id])LM[id]={pos:i%2?'Cavalo':'2ª carreta',where:i%3?'Rodando, 600 km/dia':'No pátio, OS '+(1100+i),sub:i%3?'em '+(i+2)+' dias':'venceu '+(20-i%9)+'/11',act:i%3?'Agendar':'Incluir na OS'};return id;});
+const genIds=(pre,n,mk)=>Array.from({length:n},(_,i)=>{const id=pre+i;if(!V[id])V[id]=mk(i);if(!LM[id])LM[id]={pos:i%2?'Cavalo':'2ª carreta',where:i%3?'Rodando, 600 km/dia':'No pátio, OS '+(1100+i),sub:i%3?'em '+(i+2)+' dias':'venceu '+(20-i%9)+'/11',act:i%3?'Marcar dia':'Incluir na OS'};return id;});
 const setParts=(i,t)=>i%3===0?[['P'+i,'cav',t]]:[['P'+i,'cav',''],['C'+i,'car',t],['D'+i,'car','']];
-const VOL={over:{n:31,ids:()=>genIds('vo',8,i=>({name:i%3?'C-'+(400+i*7):'QRT'+(2+i)+'B'+(10+i),parts:setParts(i,'d'),svc:SVCS[i%7],more:i%4===1?'+2 nesta visita':'',when:'venceu há '+[(1850+i*913),(420+i*77),(12400+i*1700)][i%3].toLocaleString('pt-BR')+' km',t:'d'}))},
+const VOL={over:{n:31,ids:()=>genIds('vo',8,i=>({name:i%3?'C-'+(400+i*7):'QRT'+(2+i)+'B'+(10+i),parts:setParts(i,'d'),svc:SVCS[i%7],more:i%4===1?'+2 preventivas':'',when:'venceu há '+[(1850+i*913),(420+i*77),(12400+i*1700)][i%3].toLocaleString('pt-BR')+' km',t:'d'}))},
   week:{n:47,ids:()=>genIds('vw',8,i=>({name:'C-'+(500+i*5),parts:setParts(i,'w'),svc:SVCS[(i+2)%7],more:'',when:['sex 27/11','sáb 28/11','dom 29/11','seg 30/11','ter 01/12','qua 02/12'][i%6],t:'w'}))},
   next:{n:180,ids:()=>genIds('vn',8,i=>({name:'C-'+(600+i*3),parts:setParts(i,''),svc:SVCS[(i+4)%7],more:'',when:['qui 03/12','sex 04/12','seg 07/12','ter 08/12','qua 09/12','qui 10/12','sex 11/12','seg 14/12'][i],t:''}))}};
 /* long sets and text, partial data */
 Object.assign(V,{
-  rt9:{name:'RT-9',full:'Rodotrem RT-9',sub:'Cavalo QRT1Z99, 2 carretas e dolly sem placa',parts:[['QRT1Z99','cav','d'],['RTL4M01','car',''],['sem placa','dolly','d'],['RTL4M02','car','']],svc:'Revisão completa do sistema de freio pneumático com troca de válvulas',more:'+2 nesta visita',when:'venceu há 128.400 km',t:'d'},
+  rt9:{name:'RT-9',full:'Rodotrem RT-9',sub:'Cavalo QRT1Z99, 2 carretas e dolly sem placa',parts:[['QRT1Z99','cav','d'],['RTL4M01','car',''],['sem placa','dolly','d'],['RTL4M02','car','']],svc:'Revisão completa do sistema de freio pneumático com troca de válvulas',more:'+2 preventivas',when:'venceu há 128.400 km',t:'d'},
   e9:{name:'Bitrem 9 eixos B-77',parts:[['QRT8Y12','cav',''],['RTM2N10','car','d'],['RTM2N11','car',''],['sem placa','dolly',''],['RTM2N12','car','']],svc:'Inspeção do dolly e do pino-rei',more:'',when:'venceu há 1 ano e 2 meses',t:'d'},
   km7:{name:'QRT0A01',parts:[['QRT0A01','cav','d']],svc:'Preventiva 60 mil',more:'',when:'venceu há 3.210 km',t:'d'},
   wk3:{name:'C-318',parts:[['QRT4C77','cav','w'],['RTP1A20','car','']],svc:'Troca do filtro secador de ar',more:'',when:'vence em 3 dias',t:'w'},
@@ -504,7 +499,7 @@ function stressList(s){
   const gx=s==='sVol'?stressGroups('sVol'):s==='sLong'?stressGroups('sLong'):gs();
   const sel=SELS[s];
   const rows=gx.map(g=>lsub(g)+g.ids.slice(0,s==='sVol'?4:9).map(id=>lrow(id,sel)).join('')+(s==='sVol'?`<div class="lpg">${pageMore(g.count,4,'')}</div>`:'')).join('');
-  const lt=listTop({tab:'Todas'}).replace(/\[\['Todas',17\]/,'').replace('>17<','>'+(s==='sVol'?'260':'17')+'<');
+  const lt=listTop({tab:'Todas'}).replace('>'+C.all+'<','>'+(s==='sVol'?'260':C.all)+'<');
   return `<div class="lv">${lt}<div class="fx-wolist llist">${rows}</div></div></div></div>${s==='sVol'?'':stressDrawer(s,0)}</div>`;
 }
 function stressPhone(s,list){
@@ -512,7 +507,7 @@ function stressPhone(s,list){
   const sel=SELS[s];
   const over=gx[0];
   const cards=over.ids.slice(0,s==='sVol'?6:9).map(id=>list?lcard(id,sel):card(id,sel)).join('')+(s==='sVol'?`<div class="more pg">Ver mais 25${ic('caret-down','s14')}</div>`:'');
-  const tabsTxt=s==='sVol'?['31','47','180']:[N().over,N().week,9];
+  const tabsTxt=s==='sVol'?['31','47','180']:[N().over,N().week,N().next];
   const top=list?`<div class="fx-mlist"><div class="fx-msticky"><div class="fx-msearch"><span class="fx-searchf" style="flex:1;height:44px;font-size:14px">${ic('magnifying-glass','s16')}<span class="trunc2">Buscar placa, frota ou conjunto</span></span></div><div class="fx-mtabs">${[['Vencidas',tabsTxt[0],'d'],['Esta semana',tabsTxt[1],'w'],['Próximas',tabsTxt[2],'']].map(([t,n,c],i)=>`<span class="${i===0?'on':''}">${t}<b class="${c}">${n}</b></span>`).join('')}</div></div><div class="fx-mcards">${cards}</div><div style="height:72px"></div></div>`
     :`<div class="ph-wrap"><div class="hero slim"><span class="big">${s==='sVol'?38:5}</span><div class="tx"><h2>preventivas vencidas</h2><p>em <b>${s==='sVol'?31:3} veículos</b></p></div></div><div class="stick"><div class="seg3" role="tablist">${[['Vencidas',tabsTxt[0],'d'],['Semana',tabsTxt[1],'w'],['Próximas',tabsTxt[2],'']].map(([l,n,t],i)=>`<span class="${i===0?'on':''}" role="tab">${l}<b class="${t}">${n}</b></span>`).join('')}</div></div><div class="cards">${cards}</div></div>`;
   return top+(s==='sVol'?'':stressDrawer(s,1));
@@ -528,27 +523,22 @@ Object.assign(V,{
   d2:{name:'QRT3K18',parts:[['QRT3K18','cav','']],svc:'Lubrificação carreta 15 dias',more:'',when:'feita seg 23/11',t:'s'},
 });
 let KCOMPACT=false;
-const STAGES=[
-  {k:'todo',title:'A agendar',ids:['dly','q1a','rta','c072','q9b','c044','q6h']},
-  {k:'sched',title:'Agendada',ids:['c118','rtf']},
-  {k:'shop',title:'Na oficina',ids:['c320','c207']},
-  {k:'done',title:'Feita (7 dias)',ids:['d1','d2']}];
-const SCHED={c118:'sex 27/11',rtf:'seg 14/12'};
-const KWHERE={dly:['road-horizon','Na estrada'],q1a:['road-horizon','Na estrada'],rta:['garage','Parada na base'],c072:['road-horizon','Na estrada'],q9b:['road-horizon','Na estrada'],c044:['road-horizon','Na estrada'],q6h:['road-horizon','Na estrada'],
-  c118:['clock','às 8h'],rtf:['clock','às 7h'],c320:['garage','No pátio'],c207:['garage','No pátio'],d1:['wrench','OS 1031'],d2:['wrench','OS 1027']};
+const STAGES=[['todo','A agendar'],['sched','Agendada'],['shop','Na oficina'],['done','Feita (7 dias)']].map(([k,title])=>{const all=D.stageIds(k);return {k,title,all:all.length,ids:k==='todo'?all.slice(0,7):all};});
+const SCHED=Object.fromEntries(D.CARDS.filter(c=>c.sched).map(c=>[c.id,`${D.dayLabel(c.sched.day)} · ${c.sched.h}h`]));
+const KWHERE=Object.fromEntries([...D.CARDS.map(c=>[c.id,c.where==='yard'?['garage','No pátio']:c.where==='base'?['garage','Parada na base']:['road-horizon','Na estrada']]),...D.DONE.map(d=>[d.id,['wrench','OS '+d.os]])]);
 const KDUE_IC={d:'warning',w:'clock',c:'calendar-check',s:'check','':'calendar-blank'};
 function kcard(id,sel,o={}){const v0=V[id];const v1=SCHED[id]?{...v0,when:SCHED[id],t:'c'}:v0;const v={...v1,when:v1.when.replace(/^venceu há (.+)$/,'$1 de atraso')};const w=KWHERE[id]||['road-horizon','Na estrada'];
   const inner=`<div class="kg"><div class="ka"><b title="${esc(v.name)}">${v.name}</b>${mark(v.parts)}</div><span class="kd ${v.t}">${ic(KDUE_IC[v.t]||'calendar-blank','s14')}${v.when}</span><div class="kpk" title="${esc(v.svc)}">${v.svc}</div><span class="kw">${ic(w[0],'s14')}${w[1]}</span></div>`;
   return F.kbCard(inner,{state:['cmp',id==='d1'||id==='d2'?'disabled':'',sel===id?'on':'',o.dragging?'dragging':'',o.ghost?'ghostc':''].join(' '),attrs:`data-id="${id}"`});}
 /* the board: KanbanV2 of the DS (ColumnShell + CardShell from facter-tasks), proposed DS tweaks: no card border, flat header */
-const KDUR={dly:'leva 4 h',q1a:'leva 1 h 10',rta:'leva 50 min',c072:'leva 50 min',q9b:'leva 1 h 10',c044:'leva 2 h 40',q6h:'leva 1 h',c118:'leva 1 h 30',rtf:'leva 50 min',c320:'leva 5 h 10',c207:'leva 2 h',d1:'levou 1 h 20',d2:'levou 40 min'};
+const KDUR=Object.fromEntries([...D.CARDS,...D.DONE].filter(c=>c.dur).map(c=>[c.id,c.dur]));
 const kindOf=v=>v.parts.length>1?'Conjunto':v.parts[0][1]==='cav'?'Cavalo':'Carreta';
 function v2card(id,sel,o={}){const v0=V[id];const v1=SCHED[id]?{...v0,when:SCHED[id],t:'c'}:v0;const due=v1.when.replace(/^venceu há (.+)$/,'$1 de atraso');
   const w=KWHERE[id]||KWHERE_EXTRA[id]||['road-horizon','Na estrada'];const done=id==='d1'||id==='d2';
   const act=done?['arrow-square-out','Ver a OS']:SCHED[id]?['calendar-check','Remarcar']:w[1]==='No pátio'?['plus','Incluir na OS']:['calendar-check','Marcar dia'];
   const kind=kindOf(v0);
   return `<div class="v2card ${sel===id?'on':''} ${o.overlay?'ov':''} ${done?'fin':''}" data-id="${id}" role="button" tabindex="0"><div class="v2top"><div class="v2tl"><span class="v2key">${v0.name}${mark(v0.parts)}</span><h3>${v0.svc}</h3></div><span class="v2pri tone-${v1.t||'n'}">${due}</span></div>
-    <div class="v2chips"><span class="v2chip">${ic(w[0],'s12')}${w[1]}</span><span class="v2chip">${ic('timer','s12')}${KDUR[id]||'leva 1 h'}</span>${/^\+\d/.test(v0.more)?`<span class="v2chip">${ic('stack','s12')}${v0.more.replace('nesta visita','preventiva')}</span>`:''}${/cronotac/.test(v0.svc)?'<span class="v2chip">Obrigatório</span>':''}</div>
+    <div class="v2chips"><span class="v2chip">${ic(w[0],'s12')}${w[1]}</span><span class="v2chip">${ic('timer','s12')}${KDUR[id]||'leva 1 h'}</span>${/^\+\d/.test(v0.more)?`<span class="v2chip">${ic('stack','s12')}${v0.more}</span>`:''}${/cronotac/.test(v0.svc)?'<span class="v2chip">Obrigatório</span>':''}</div>
     <div class="v2foot"><span class="v2kind">${ic(kind==='Cavalo'?'truck':'truck-trailer','s14')}${kind}</span><span class="v2act">${ic(act[0],'s12')}${act[1]}</span></div></div>`;}
 const v2col=(title,count,body,o={})=>`<section class="v2col ${o.state?'kb-'+o.state:''}"><div class="v2h"><span class="v2dot st-${o.tone||'x'}"></span><h3>${title}</h3><span class="v2n">${count}</span></div>${o.top||''}<div class="v2b">${body||`<div class="v2empty">${o.empty||'Nada aqui'}</div>`}</div>${o.footer?`<div class="v2f">${o.footer}</div>`:''}${o.after||''}</section>`;
 function kanban(s,sel){
@@ -563,22 +553,22 @@ function kanban(s,sel){
     const top=no&&st.k==='shop'?`<div class="krefuse">${ic('road-horizon','s16')}<span><b>DLY1J07 está na estrada.</b> Marque um dia na oficina.</span></div>`:'';
     const n=ids.length+(toSched&&st.k==='sched'?1:0);
     const after=(drag&&st.k==='sched')||(no&&st.k==='shop')?v2card('dly',null,{overlay:1}):'';
-    return v2col(st.title,st.k==='todo'?(toSched?14:15):n,body,{state,top,after,tone:st.k,footer:st.k==='todo'?`<div class="more pg">Ver as 15 até 24/12${ic('caret-down','s14')}</div>`:st.k==='done'?'<p class="kdone">Feita vem da OS concluída</p>':''});});
-  const chips=`<div class="kfil">${F.fchip('Todas',{on:1})}${F.fchip('Vencidas',{count:3})}${F.fchip('Esta semana',{count:3})}${F.fchip('Próximas',{count:9})}<i class="kdiv"></i><span class="ksort" role="button" aria-haspopup="menu">${ic('sort-ascending','s14')}Mais urgente primeiro${ic('caret-down','s12')}</span><span class="vsp"></span>${viewSeg('Quadro')}</div>`;
+    return v2col(st.title,st.k==='todo'?(toSched?st.all-1:st.all):n,body,{state,top,after,tone:st.k,footer:st.k==='todo'?`<div class="more pg">Ver as ${st.all} até 24/12${ic('caret-down','s14')}</div>`:st.k==='done'?'<p class="kdone">Feita vem da OS concluída</p>':''});});
+  const chips=`<div class="kfil">${F.fchip('Todas',{on:1})}${F.fchip('Vencidas',{count:N().over})}${F.fchip('Esta semana',{count:N().week})}${F.fchip('Próximas',{count:N().next})}<i class="kdiv"></i><span class="ksort" role="button" aria-haspopup="menu">${ic('sort-ascending','s14')}Mais urgente primeiro${ic('caret-down','s12')}</span><span class="vsp"></span>${viewSeg('Quadro')}</div>`;
   return chips+`<div class="v2board">${cols.join('')}</div>`;}
 /* phone kanban: stage tabs and horizontal snap columns */
 function phoneKanban(s){const on=s==='kb2'?'sched':'todo';
-  const tabs=`<div class="fx-mtabs jump stg">${STAGES.map(st=>`<span class="${st.k===on?'on':''}">${st.title}<b>${st.k==='todo'?15:st.ids.length}</b></span>`).join('')}</div>`;
-  const cols=STAGES.map(st=>`<div class="kpc">${v2col(st.title,st.k==='todo'?15:st.ids.length,st.ids.slice(0,4).map(id=>v2card(id,null)).join(''),{tone:st.k})}</div>`).join('');
+  const tabs=`<div class="fx-mtabs jump stg">${STAGES.map(st=>`<span class="${st.k===on?'on':''}">${st.title}<b>${st.k==='todo'?st.all:st.ids.length}</b></span>`).join('')}</div>`;
+  const cols=STAGES.map(st=>`<div class="kpc">${v2col(st.title,st.k==='todo'?st.all:st.ids.length,st.ids.slice(0,4).map(id=>v2card(id,null)).join(''),{tone:st.k})}</div>`).join('');
   return `<div class="ph-wrap pm pkban">${`<div class="phead"><div class="phr"><span class="pbase">Base Curitiba${ic('caret-down','s14')}</span><span class="pdate">qui 26/11</span></div></div>`}<div class="stick srow">${tabs}${viewSeg('Quadro')}</div><div class="ksnap ${on==='sched'?'at2':''}">${cols}</div><div class="safe"></div></div>${fab()}`;}
 
 /* ---------- Calendário: month and week, ported from the v1 design ---------- */
-const FREE={'2026-11-26':0,'2026-11-27':0,'2026-11-28':6,'2026-11-29':-1,'2026-11-30':18,'2026-12-01':22,'2026-12-02':28,'2026-12-03':3,'2026-12-04':32,'2026-12-05':8};
+const FREE=D.SHOP;
 const EV=[
   {d:'2026-11-23',id:'d2',k:'done',t:'s',txt:'QRT3K18 · Lubrificação 15 dias'},
   {d:'2026-11-24',id:'d1',k:'done',t:'s',txt:'C-512 · Preventiva 20 mil'},
   {d:'2026-11-26',id:'c320',k:'sched',t:'d',txt:'C-320 · Preventiva carreta 40 mil',h:[7,12]},
-  {d:'2026-11-26',id:'c207',k:'sched',t:'d',txt:'C-207 · Inspeção semanal',h:[13,16]},
+  {d:'2026-11-26',id:'c207',k:'sched',t:'d',txt:'C-207 · Fueiros e barrotes',h:[13,16]},
   {d:'2026-11-27',id:'c118',k:'sched',t:'w',txt:'C-118 · Inspeção semanal',h:[8,11]},
   {d:'2026-11-28',id:'dly',k:'pred',t:'d',txt:'DLY1J07 · Revisão 60 mil'},
   {d:'2026-11-29',id:'q1a',k:'pred',t:'w',txt:'QRT1A09 · Preventiva 20 mil'},
@@ -586,9 +576,12 @@ const EV=[
   {d:'2026-12-03',id:'c072',k:'pred',t:'',txt:'C-072 · Munck 250 h'},
   {d:'2026-12-04',id:'q9b',k:'pred',t:'',txt:'QRT9B71 · Preventiva 20 mil'},
   {d:'2026-12-10',id:'c044',k:'pred',t:'',txt:'C-044 · Revisão 60 mil'},
+  {d:'2026-12-12',id:'q8c',k:'pred',t:'',txt:'QRT8C12 · Preventiva 20 mil'},
+  {d:'2026-12-16',id:'rtb',k:'pred',t:'',txt:'RTB5D30 · Fueiros e barrotes'},
+  {d:'2026-12-17',id:'c260',k:'pred',t:'',txt:'C-260 · Preventiva carreta 40 mil'},
+  {d:'2026-12-22',id:'q2f',k:'pred',t:'',txt:'QRT2F44 · Ar-condicionado'},
   {d:'2026-12-14',id:'rtf',k:'sched',t:'',txt:'RTF2D10 · Lubrificação 15 dias'},
   {d:'2026-12-15',id:'q6h',k:'pred',t:'',txt:'QRT6H33 · Cronotacógrafo'},
-  {d:'2026-12-18',id:'c118',k:'pred',t:'',txt:'C-118 · Preventiva 20 mil'},
 ];
 const evChip=(e,o={})=>`<span class="ev ${e.k} ${o.sel?'on':''} ${o.drag?'dragging':''}" data-id="${e.id}" title="${esc(e.txt)}${e.k==='pred'?' · prevista pelo km':''}"><i class="dot ${e.t}"></i><span>${e.txt}</span></span>`;
 const freeOf=d=>{if(FREE[d]!==undefined)return FREE[d];if(d<'2026-11-26')return undefined;const wd=new Date(d+'T12:00:00Z').getUTCDay();return wd===0?-1:wd===6?10:[24,20,30,16,28,22][+d.slice(8)%6];};
@@ -606,7 +599,7 @@ function weekView(s){const days=['2026-11-22','2026-11-23','2026-11-24','2026-11
   const allday=`<div class="wkad"><span class="wkl">dia todo</span>${days.map(d=>`<div>${EV.filter(e=>e.d===d&&!e.h).map(e=>evChip(e)).join('')}</div>`).join('')}</div>`;
   const grid=`<div class="wkg" style="--H:${H}px"><div class="wkt">${hrs.map(h=>`<span>${h}h</span>`).join('')}</div>${days.map(d=>`<div class="wkc ${d==='2026-11-26'?'today':''}">${hrs.map(()=>'<i></i>').join('')}${EV.filter(e=>e.d===d&&e.h).map(e=>`<div class="wev ${e.k} ${s==='visit'&&e.id==='c320'?'on':''}" style="top:${(e.h[0]-7)*H}px;height:${(e.h[1]-e.h[0])*H-4}px" data-id="${e.id}"><i class="dot ${e.t}"></i><b>${e.txt.split(' · ')[0]}</b><span>${e.txt.split(' · ')[1]}</span><small>${e.h[0]}h às ${e.h[1]}h</small></div>`).join('')}${d==='2026-11-26'?`<div class="now" style="top:${(10.33-7)*H}px"></div>`:''}</div>`).join('')}</div>`;
   return `<div class="wkv">${head}${allday}<div class="wks">${grid}</div></div>`;}
-function calHead(mode){return `<div class="calh"><div class="today"><small>nov</small><b>26</b></div><div class="cht"><h2>${mode==='week'?'22 a 28 de novembro de 2026':mode==='full'?'Novembro de 2026':'22 de novembro a 26 de dezembro'}</h2><p>${mode==='week'?'7 preventivas na semana':mode==='full'?'11 preventivas no mês':'15 preventivas nas próximas 5 semanas'}</p></div><span class="cnav">${ic('caret-left','s16')}</span><span class="cnav">${ic('caret-right','s16')}</span><span class="tbtn">Hoje</span><span style="flex:1"></span>${F.fchip('Todas as transportadoras',{menu:1})}<div class="vseg">${[['Próximas 5 semanas','month'],['Mês completo','full'],['Semana','week']].map(([l,m])=>`<span class="${m===mode?'on':''}">${l}</span>`).join('')}</div>${viewSeg('Calendário')}</div>
+function calHead(mode){return `<div class="calh"><div class="today"><small>nov</small><b>26</b></div><div class="cht"><h2>${mode==='week'?'22 a 28 de novembro de 2026':mode==='full'?'Novembro de 2026':'22 de novembro a 26 de dezembro'}</h2><p>${(n=>`${n} ${n===1?'preventiva':'preventivas'}`)(EV.filter(e=>e.k!=='done'&&(mode==='week'?e.d<='2026-11-28':mode==='full'?e.d<='2026-11-30':true)).length)}${mode==='week'?' na semana':mode==='full'?' no mês':' nas próximas 5 semanas'}</p></div><span class="cnav">${ic('caret-left','s16')}</span><span class="cnav">${ic('caret-right','s16')}</span><span class="tbtn">Hoje</span><span style="flex:1"></span>${F.fchip('Todas as transportadoras',{menu:1})}<div class="vseg">${[['Próximas 5 semanas','month'],['Mês completo','full'],['Semana','week']].map(([l,m])=>`<span class="${m===mode?'on':''}">${l}</span>`).join('')}</div>${viewSeg('Calendário')}</div>
   <div class="clegend"><span><i class="ev sched"></i>agendada</span><span><i class="ev pred"></i>prevista pelo km por dia</span><span><i class="ldk"></i>ocupação da oficina</span></div>`;}
 function calWeb(s,dev){if(dev==='tabp'){return calWeb(s==='visit'?'week':s==='month'?'week':s,'webs').replace('class="bd calv"','class="bd calv tpv"')+(s==='visit'?visitDrawer('visit',1):'');}
   if(s==='loading') return `<div class="bd calv">${vtop('Calendário')}<div class="calbox">${F.sk('40%',28)}<div style="height:14px"></div>${F.sk('100%',560,16)}</div></div>`;
@@ -655,15 +648,15 @@ function web(s,dev){if(s==='create'&&dev!=='phone'){}if(dev==='tabl'||dev==='tab
 }
 
 /* ---------- phone: sticky tabs, one list at a time; the overdue count stays in the first tab ---------- */
-const tabs=on=>`<div class="seg3" role="tablist">${[['over','Vencidas',N().over,'d'],['week','Semana',N().week,'w'],['next','Próximas','9','']].map(([k,l,n,t])=>`<span class="${k===on?'on':''}" role="tab">${l}<b class="${t}">${n}</b></span>`).join('')}</div>`;
+const tabs=on=>`<div class="seg3" role="tablist">${[['over','Vencidas',N().over,'d'],['week','Semana',N().week,'w'],['next','Próximas',N().next,'']].map(([k,l,n,t])=>`<span class="${k===on?'on':''}" role="tab">${l}<b class="${t}">${n}</b></span>`).join('')}</div>`;
 /* =====================================================================
    Phone: one continuous list with sticky section headers; the segmented
    control jumps between sections and follows the one in view
    ===================================================================== */
 const CTX={c320:['s','garage','No pátio · OS 1042','Incluir'],c207:['s','garage','No pátio · OS 1051','Incluir'],dly:['n','road-horizon','Na estrada · 640 km/dia','Marcar dia'],
-  c118:['p','calendar-check','Agendado sex 27/11',''],q1a:['n','road-horizon','Na estrada · 710 km/dia','Marcar dia'],rta:['n','garage','Parada na base','Marcar dia'],
+  c118:['p','calendar-check','Agendada sex 27/11 · 8h','Remarcar'],q1a:['n','road-horizon','Na estrada · 710 km/dia','Marcar dia'],rta:['n','garage','Parada na base','Marcar dia'],
   c072:['n','road-horizon','Na estrada · 580 km/dia','Marcar dia'],q9b:['n','road-horizon','Na estrada · 600 km/dia','Marcar dia'],c044:['n','road-horizon','Na estrada · 610 km/dia','Marcar dia'],
-  q6h:['n','road-horizon','Na estrada · 520 km/dia','Marcar dia'],rtf:['p','calendar-check','Agendado seg 14/12',''],c320d:['s','garage','No pátio · OS 1042','Incluir']};
+  q6h:['n','road-horizon','Na estrada · 520 km/dia','Marcar dia'],rtf:['p','calendar-check','Agendada seg 14/12 · 7h','Remarcar'],q8c:['n','road-horizon','Na estrada · 560 km/dia','Marcar dia'],rtb:['n','road-horizon','Na estrada','Marcar dia'],c260:['n','road-horizon','Na estrada · 630 km/dia','Marcar dia'],q2f:['n','road-horizon','Na estrada · 590 km/dia','Marcar dia'],c320d:['s','garage','No pátio · OS 1042','Incluir']};
 function mcard(id,o={}){const v=V[id];const c=CTX[id]||['n','road-horizon','Na estrada',''];
   const body=`<div class="l1"><b title="${esc(v.name)}">${v.name}</b>${mark(v.parts)}<span class="when ${v.t}">${v.when}</span></div><div class="l2"><span>${v.svc}</span>${/cronotac/.test(v.svc)?'<span class="tag">Obrigatório</span>':''}${pillMore(v)}${v.tag?'<span class="tag">adiada · falta peça</span>':''}</div>
     <div class="l3"><span class="cx ${c[0]}">${ic(c[1],'s14')}${c[2]}</span>${c[3]?`<span class="cact">${c[3]}</span>`:''}</div>`;
@@ -672,12 +665,12 @@ function mcard(id,o={}){const v=V[id];const c=CTX[id]||['n','road-horizon','Na e
 function mobileList(s,o={}){
   const g=gs(), on=s==='mid'?'week':'over';
   const sel=o.sel, total=N().over+N().week+9;
-  const bar=`<div class="wbar">${[['d',N().over],['w',N().week],['n',9]].map(([t,n])=>`<i class="${t}" style="flex:${n}"></i>`).join('')}</div><div class="wlab"><span class="d"><b>${N().over}</b> vencidos</span><span class="w"><b>${N().week}</b> nesta semana</span><span><b>9</b> depois</span></div>`;
+  const bar=`<div class="wbar">${[['d',N().over],['w',N().week],['n',N().next]].map(([t,n])=>`<i class="${t}" style="flex:${n}"></i>`).join('')}</div><div class="wlab"><span class="d"><b>${N().over}</b> vencidos</span><span class="w"><b>${N().week}</b> nesta semana</span><span><b>${N().next}</b> depois</span></div>`;
   const hero=o.list?'':`<div class="hero slim mh ov"><span class="big">${N().big}</span><div class="tx"><h2>preventivas vencidas</h2><p>em <b>${N().veh} veículos</b>, <b>${N().yard}</b> já no pátio</p></div>${bar}</div>`;
   const ctx=`<div class="phead ${o.list?'lst':''}"><div class="phr"><span class="pbase">Base Curitiba${ic('caret-down','s14')}</span><span class="pdate">qui 26/11</span></div><span class="psearch">${ic('magnifying-glass','s16')}<span>Buscar placa, frota ou conjunto</span></span></div>`;
   const ptr=s==='ptr'?`<div class="ptr">${ic('arrows-clockwise','s16')}<span>Atualizando a agenda</span></div>`:'';
-  const jump=o.list?`<div class="fx-mtabs jump">${[['over','Vencidas',N().over,'d'],['week','Esta semana',N().week,'w'],['next','Próximas',9,'']].map(([k,t,n,c])=>`<span class="${k===on?'on':''}">${t}<b class="${c}">${n}</b></span>`).join('')}</div>`
-    :`<div class="fx-mtabs jump" role="tablist">${[['over','Vencidas',N().over,'d'],['week','Esta semana',N().week,'w'],['next','Próximas',9,'']].map(([k,l,n,t])=>`<span class="${k===on?'on':''}" role="tab">${l}<b class="${t}">${n}</b></span>`).join('')}</div>`;
+  const jump=o.list?`<div class="fx-mtabs jump">${[['over','Vencidas',N().over,'d'],['week','Esta semana',N().week,'w'],['next','Próximas',N().next,'']].map(([k,t,n,c])=>`<span class="${k===on?'on':''}">${t}<b class="${c}">${n}</b></span>`).join('')}</div>`
+    :`<div class="fx-mtabs jump" role="tablist">${[['over','Vencidas',N().over,'d'],['week','Esta semana',N().week,'w'],['next','Próximas',N().next,'']].map(([k,l,n,t])=>`<span class="${k===on?'on':''}" role="tab">${l}<b class="${t}">${n}</b></span>`).join('')}</div>`;
   const secs=g.slice(0,3).map((gr,i)=>`<section class="msec" data-sec="${['over','week','next'][i]}"><h3 class="msh"><span class="gt ${gr.tone}">${ic(gr.icon,'s14')}</span>${gr.title}<span class="gc ${gr.tone}">${gr.count.split(' ')[0]}</span></h3><div class="mcards">${gr.ids.map((id,j)=>o.list?(s==='swipe'&&id==='dly'?`<div class="swp"><div class="swa"><span class="sw-d">${ic('clock-countdown','s16')}Adiar</span><span class="sw-p">${ic('calendar-check','s16')}Marcar dia</span></div>${lcard(id,sel).replace('fx-wocard lcard','fx-wocard lcard sw')}</div>`:lcard(id,sel).replace('fx-wocard lcard','fx-wocard lcard'+(s==='press'&&id==='c320'?' pressed':''))):mcard(id,{sel,press:s==='press'?'c320':null,swipe:s==='swipe'&&id==='dly'})).join('')}${gr.more?`<div class="more">${gr.more}${ic('caret-down','s14')}</div>`:''}</div></section>`).join('');
   return `<div class="ph-wrap pm ${o.list?'pml':''}">${ctx.replace('<div class="phr">',ptr+'<div class="phr">')}${hero}${s==='error'?errNoteM():''}<div class="stick srow">${jump}${viewSeg(o.list?'Lista':'Quadro')}</div>${secs}${nokm()}<div class="safe"></div></div>${fab()}`;
 }
@@ -705,19 +698,24 @@ function phone(s){if(s==='create')return phone('list')+createSheet();if(s==='pk0
    ===================================================================== */
 const LM={
   c320:{pos:'2ª carreta RTE1J77',where:'No pátio, OS 1042',sub:'venceu 23/11',act:'Incluir na OS'},
-  dly:{pos:'Cavalo, frota 812',where:'Rodando, 640 km/dia',sub:'venceu 19/11',act:'Agendar'},
+  dly:{pos:'Cavalo, frota 812',where:'Rodando, 640 km/dia',sub:'venceu 19/11',act:'Marcar dia'},
   c207:{pos:'1ª carreta RTC3B19',where:'No pátio, OS 1051',sub:'venceu 23/11',act:'Incluir na OS'},
-  c118:{pos:'Cavalo QRT7C10',where:'Rodando, 650 km/dia',sub:'em 2 dias',act:'Agendar'},
-  q1a:{pos:'Cavalo, frota 820',where:'Rodando, 710 km/dia',sub:'em 3 dias',act:'Agendar'},
-  rta:{pos:'Carreta solta',where:'Parada na Base Curitiba',sub:'em 3 dias',act:'Agendar'},
+  c118:{pos:'Cavalo QRT7C10',where:'Agendada sex 27/11 · 8h',sub:'em 2 dias',act:'Remarcar'},
+  q1a:{pos:'Cavalo, frota 820',where:'Rodando, 710 km/dia',sub:'em 3 dias',act:'Marcar dia'},
+  rta:{pos:'Carreta solta',where:'Parada na Base Curitiba',sub:'em 3 dias',act:'Marcar dia'},
   c320d:{pos:'Cavalo QRT4B22',where:'No pátio, OS 1042',sub:'em 2 dias',act:'Incluir na OS'},
-  c072:{pos:'Cavalo QRT5F80',where:'Rodando, 580 km/dia',sub:'em 11 dias',act:'Agendar'},
-  q9b:{pos:'Cavalo, frota 833',where:'Rodando, 600 km/dia',sub:'em 13 dias',act:'Agendar'},
-  c044:{pos:'Cavalo QRT2E55',where:'Rodando, 610 km/dia',sub:'em 14 dias',act:'Agendar'},
-  q6h:{pos:'Cavalo, frota 841',where:'Rodando, 520 km/dia',sub:'em 19 dias',act:'Agendar'},
-  rtf:{pos:'1ª carreta RTF2D10',where:'Rodando',sub:'em 22 dias',act:'Agendar'},
+  c072:{pos:'Cavalo QRT5F80',where:'Rodando, 580 km/dia',sub:'em 11 dias',act:'Marcar dia'},
+  q9b:{pos:'Cavalo, frota 833',where:'Rodando, 600 km/dia',sub:'em 13 dias',act:'Marcar dia'},
+  c044:{pos:'Cavalo QRT2E55',where:'Rodando, 610 km/dia',sub:'em 14 dias',act:'Marcar dia'},
+  q6h:{pos:'Cavalo, frota 841',where:'Rodando, 520 km/dia',sub:'em 19 dias',act:'Marcar dia'},
+  rtf:{pos:'Carreta solta',where:'Agendada seg 14/12 · 7h',sub:'em 22 dias',act:'Remarcar'},
+  q8c:{pos:'Cavalo, frota 836',where:'Rodando, 560 km/dia',sub:'em 16 dias',act:'Marcar dia'},
+  rtb:{pos:'Carreta solta',where:'Rodando',sub:'em 20 dias',act:'Marcar dia'},
+  c260:{pos:'1ª carreta RTH4C10',where:'Rodando, 630 km/dia',sub:'em 21 dias',act:'Marcar dia'},
+  q2f:{pos:'Cavalo, frota 850',where:'Rodando, 590 km/dia',sub:'em 26 dias',act:'Marcar dia'},
   srt:{pos:'Carreta',where:'Sem leitura desde 12/10',sub:'sem km',act:'Informar km'},
   rtc:{pos:'Carreta',where:'Salto de 9.800 km em um dia',sub:'a conferir',act:'Conferir km'},
+  c320d:{pos:'Cavalo QRT4B22',where:'No pátio, OS 1042',sub:'em 2 dias',act:'Incluir na OS'},
 };
 const dotSep='<span class="fx-dot"></span>';
 function lrow(id,sel){const v=V[id],m=LM[id];const pk=PICK&&MULTI.includes(id);const more=/^\+\d/.test(v.more)?`${dotSep}<span class="nw">${v.more}</span>`:'';
@@ -728,13 +726,12 @@ function lrow(id,sel){const v=V[id],m=LM[id];const pk=PICK&&MULTI.includes(id);c
     <div class="apss">${btn(m.act,{variant:'secondary',size:'sm'})}</div>
     ${ic('caret-right','s16 car')}</div>`;}
 const lsub=g=>`<div class="lsub"><span class="gt ${g.tone}">${ic(g.icon,'s14')}</span><b>${g.title}</b><span class="n">${g.count}</span></div>`;
-const LTABS=[['Todas',17],['Vencidas',3],['Esta semana',3],['Próximas',9],['Sem km',2]];
 let LCREATE=false;
 function listTop(o={}){
   const head=vtop('Lista')+F.pageHeader('Agenda','O que trazer para a oficina, e quando.',`${F.fchip('Base Curitiba',{menu:1})}${pageActs(LCREATE)}`);
   const kpi=`<div class="fx-kpi4">${[['Vencidas',o.zero?0:5,'d'],['Vencem esta semana',4,'w'],['Próximas semanas',14,''],['Sem km',2,'']].map(([l,v,t])=>`<div><p>${l}</p><b class="k${v?t:''}">${v}</b></div>`).join('')}</div>`;
   const tools=`<div class="ltools">${F.search('Buscar placa, frota ou conjunto',{width:340})}${F.fchip('Todas as transportadoras',{menu:1})}${F.fchip('Todos os planos',{menu:1})}<span class="vsp"></span>${viewSeg('Lista')}</div>`;
-  return head+`<div class="lstack"><div class="lstack s">${F.dtabs([['Todas',17-(DONE?0:0)],['Vencidas',N().over],['Esta semana',N().week],['Próximas',9],['Sem km',2]],o.tab||'Todas')}${tools}`;
+  return head+`<div class="lstack"><div class="lstack s">${F.dtabs([['Todas',C.all],['Vencidas',N().over],['Esta semana',N().week],['Próximas',N().next],['Sem km',N().nokm]],o.tab||'Todas')}${tools}`;
 }
 function listWeb(s,dev){LCREATE=s==='create';if(dev==='tabp'){const base=isVisit(s)||s==='schedule'?'list':s;return listWeb(base).replace('class="lv"','class="lv tpv"')+sheetFor(s);}if(s==='pk044')return withPk044(listWeb('list'),0);if(STRESS[s])return stressList(s);KITOPEN=s==='kitopen';DONE=s==='done';PICK=s==='multi'||s==='multisched';
   if(s==='first'||s==='noperm') return `<div class="lv">${vtop('Lista')}${F.pageHeader('Agenda','O que trazer para a oficina, e quando.','')}${emptyBlock(s)}</div>`;
@@ -756,7 +753,7 @@ function lcard(id,sel,o={}){const v=V[id],m=LM[id];
     <span class="ft">${(c=>`<span class="cx ${c[0]}">${ic(c[1],'s14')}${c[2]}</span><span style="flex:1"></span>${c[3]?`<span class="lact">${c[3]}</span>`:''}`)(CTX[id]||['n','road-horizon',m.where,m.act])}</span></button>`;}
 function listPhone(s){if(s==='create')return listPhone('list')+createSheet();if(s==='pk044')return listPhone('list')+pk044Drawer(1);if(STRESS[s])return stressPhone(s,1);KITOPEN=s==='kitopen';DONE=s==='done';PICK=null;
   if(s==='first'||s==='noperm') return `<div class="fx-mlist"><div class="fx-mcards">${emptyBlock(s,1)}</div></div>`;
-  const tabsM=on=>`<div class="fx-mtabs">${[['Vencidas',N().over,'d'],['Esta semana',N().week,'w'],['Próximas',9,''],['Sem km',2,'']].map(([t,n,c])=>`<span class="${t===on?'on':''}">${t}<b class="${c}">${n}</b></span>`).join('')}</div>`;
+  const tabsM=on=>`<div class="fx-mtabs">${[['Vencidas',N().over,'d'],['Esta semana',N().week,'w'],['Próximas',N().next,''],['Sem km',N().nokm,'']].map(([t,n,c])=>`<span class="${t===on?'on':''}">${t}<b class="${c}">${n}</b></span>`).join('')}</div>`;
   const search=`<div class="fx-msearch"><span class="fx-searchf" style="flex:1;height:44px;font-size:14px">${ic('magnifying-glass','s16')}<span class="trunc2">Buscar placa, frota ou conjunto</span></span><span class="fx-btn outline icon" style="height:44px;width:44px">${ic('sliders-horizontal','s20')}</span></div>`;
   let body;
   if(s==='loading') body=[1,2,3].map(()=>`<div class="fx-wocard sk">${F.sk('40%',16)}${F.sk('60%',22)}${F.sk('100%',36)}${F.sk('100%',28)}</div>`).join('');
@@ -808,11 +805,11 @@ function themes(){
 function clean(k){document.querySelectorAll(`[data-render="${k}"]`).forEach(el=>el.closest('.fx-screen')?.querySelectorAll(':scope>.sheet-ov').forEach(o=>o.remove()));}
 function views(){const bar=document.querySelector('.viewbar');if(!bar)return;const show=v=>{bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));document.querySelectorAll('section[data-view]').forEach(sec=>sec.hidden=sec.dataset.view!==v);fit();};bar.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.v));show('board');}
 Object.assign(LM,{
-  rt9:{pos:'Cavalo QRT1Z99',where:'Base Três Lagoas, Unidade Florestal Norte · Transportadora Rodoviária Irmãos Albuquerque de Mato Grosso do Sul',sub:'1.284.330 km no painel',act:'Agendar'},
-  e9:{pos:'Dolly sem placa',where:'Base Três Lagoas, Unidade Florestal Norte',sub:'nunca feita',act:'Agendar'},
-  km7:{pos:'Cavalo, frota 9001',where:'Rodando, 1.020 km/dia',sub:'1.004.880 km no painel',act:'Agendar'},
-  wk3:{pos:'Cavalo QRT4C77',where:'Rodando, 700 km/dia',sub:'dom 29/11',act:'Agendar'},
-  yr1:{pos:'Cavalo QRT9Z01',where:'Rodando, 300 km/dia',sub:'nov/2027',act:'Agendar'},
+  rt9:{pos:'Cavalo QRT1Z99',where:'Base Três Lagoas, Unidade Florestal Norte · Transportadora Rodoviária Irmãos Albuquerque de Mato Grosso do Sul',sub:'1.284.330 km no painel',act:'Marcar dia'},
+  e9:{pos:'Dolly sem placa',where:'Base Três Lagoas, Unidade Florestal Norte',sub:'nunca feita',act:'Marcar dia'},
+  km7:{pos:'Cavalo, frota 9001',where:'Rodando, 1.020 km/dia',sub:'1.004.880 km no painel',act:'Marcar dia'},
+  wk3:{pos:'Cavalo QRT4C77',where:'Rodando, 700 km/dia',sub:'dom 29/11',act:'Marcar dia'},
+  yr1:{pos:'Cavalo QRT9Z01',where:'Rodando, 300 km/dia',sub:'nov/2027',act:'Marcar dia'},
   nob:{pos:'Cavalo, sem base definida',where:'Sem base definida',sub:'em 14 dias',act:'Definir base'},
 });
 function midScroll(k,s){document.querySelectorAll(`[data-render="${k}"]`).forEach(el=>{const body=el.closest('.fx-body');if(!body)return;const st=el.querySelector('.stick');const h=st?st.offsetHeight+parseFloat(getComputedStyle(st).top||0):48;el.querySelectorAll('.msh').forEach(x=>x.style.top=h+'px');body.scrollTop=0;const t=el.querySelector('[data-sec="week"]');if(s==='mid'&&t){const z=parseFloat(getComputedStyle(body.closest('.fx-device')).zoom)||1;body.scrollTop=(t.getBoundingClientRect().top-body.getBoundingClientRect().top)/z-h-12;}});}

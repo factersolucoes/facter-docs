@@ -22,9 +22,10 @@ const tag=(t,cls='')=>`<span class="pp-tag ${cls}">${t}</span>`;
 const go=s=>`data-a="go:${s}"`;
 const xb=(a,label='Fechar',icon='x')=>`<span class="xb ${icon==='arrow-left'?'back':''}" role="button" tabindex="0" aria-label="${label}" ${a?`data-a="${a}"`:''}>${ic(icon,'s16')}</span>`;
 
-/* ---------- data: Base Curitiba, hoje dom 29/11/2026 ---------- */
+/* ---------- data: ../_data/preventiva.js (one source with the agenda), Base Curitiba, hoje qui 26/11/2026 ---------- */
+const D=window.FX_DATA, C=D.counts();
 const SV={
-  oleo:{n:'Óleo e filtros do motor',pos:'',min:40,parts:[['Óleo 15W40','38 l','',0],['Filtro de óleo','1','',0]]},
+  oleo:{n:'Troca de óleo e filtros',pos:'',min:40,parts:[['Óleo 15W40','38 l','',0],['Filtro de óleo','1','',0]]},
   sep:{n:'Filtro separador de água',pos:'',min:15,parts:[['Filtro separador','1','',0]]},
   dren:{n:'Drenar reservatórios de ar',pos:'',min:15,parts:[]},
   emb:{n:'Regulagem da embreagem',pos:'',min:40,parts:[]},
@@ -41,13 +42,13 @@ const SV={
   mk2:{n:'Mangueiras e cilindros',pos:'',min:40,parts:[]},
 };
 const PK={
-  p20:{name:'Preventiva 20 mil',veh:'cav',tr:{km:20000,days:90},warn:['2 mil km','7 dias'],svcs:['oleo','sep','dren'],st:['','Vence em 1.200 km']},
-  r60:{name:'Revisão 60 mil',veh:'cav',tr:{km:60000,days:270},warn:['3 mil km','10 dias'],incl:'Preventiva 20 mil',svcs:['oleo','sep','dren','emb','torq','buch'],st:['d','2 vencidas']},
+  p20:{name:'Preventiva 20 mil',veh:'cav',tr:{km:20000,days:90},warn:['2 mil km','7 dias'],svcs:['oleo','sep','dren'],st:['w','1 vence esta semana']},
+  r60:{name:'Revisão 60 mil',veh:'cav',tr:{km:60000,days:270},warn:['3 mil km','10 dias'],incl:'Preventiva 20 mil',svcs:['oleo','sep','dren','emb','torq','buch'],st:['','Em dia']},
   ac:{name:'Ar-condicionado',veh:'cav',tr:{text:'todo ano em outubro'},warn:['','30 dias'],svcs:['ac'],st:['','Em dia']},
-  tac:{name:'Cronotacógrafo',veh:'cav',tr:{text:'a cada 2 anos'},warn:['','30 dias'],reg:'14/03/2027',svcs:['tac'],st:['w','1 vence este mês']},
-  lub:{name:'Lubrificação carreta 15 dias',veh:'car',tr:{days:15,km:5000},warn:['1 mil km','3 dias'],svcs:['grx','qr'],st:['','Em dia']},
-  c40:{name:'Preventiva carreta 40 mil',veh:'car',tr:{km:40000,days:120},warn:['3 mil km','10 dias'],incl:'Lubrificação carreta 15 dias',svcs:['cubo','lona','torq','buch'],st:['d','1 vencida']},
-  fue:{name:'Fueiros e barrotes',veh:'car',tr:{days:30},warn:['','5 dias'],svcs:['fue'],st:['','Em dia']},
+  tac:{name:'Cronotacógrafo',veh:'cav',tr:{text:'a cada 2 anos'},warn:['','30 dias'],reg:'14/03/2027',svcs:['tac'],st:['','Em dia']},
+  lub:{name:'Lubrificação carreta 15 dias',veh:'car',tr:{days:15,km:5000},warn:['1 mil km','3 dias'],svcs:['grx','qr'],st:['w','1 vence hoje']},
+  c40:{name:'Preventiva carreta 40 mil',veh:'car',tr:{km:40000,days:120},warn:['3 mil km','10 dias'],incl:'Lubrificação carreta 15 dias',svcs:['cubo','lona','torq','buch'],st:['d','2 vencidas']},
+  fue:{name:'Fueiros e barrotes',veh:'car',tr:{days:30},warn:['','5 dias'],svcs:['fue'],st:['d','1 vencida']},
   mk:{name:'Munck 250 h',veh:'mk',tr:{hours:250,days:180},warn:['','15 dias'],svcs:['mk1','mk2'],st:['','Em dia']},
 };
 const pkMin=p=>p.svcs.reduce((a,k)=>a+SV[k].min,0);
@@ -60,25 +61,21 @@ const GROUPS_BITREM=[
   {id:'car',title:'Cada carreta',sub:'conta pelo engate',icon:'truck-trailer',pk:['lub','c40','fue']}];
 
 /* plans list: grouped by what they apply to */
-const PLANS=[
-  {g:'Modelos de conjunto',icon:'link-simple',rows:[
-    {id:'bit',type:'Modelo de conjunto · cavalo 6×4 e 2 carretas de 3 eixos',pic:'link-simple',ud:'hoje',kind:'Modelo de conjunto',upd:'hoje · Rafael Lima',name:'Bitrem florestal',sub:'Cavalo 6x4 e 2 carretas de 3 eixos',to:'14 conjuntos',toSub:'42 veículos',n:7,st:['d','2 vencidas'],isNew:1},
-    {id:'rod',type:'Modelo de conjunto · cavalo 6×4, 2 carretas e dolly',pic:'link-simple',ud:'02/11',kind:'Modelo de conjunto',upd:'02/11 · Marina Alves',name:'Rodotrem florestal',sub:'Cavalo 6x4, 2 carretas e dolly',to:'4 conjuntos',toSub:'16 veículos',n:8,st:['','Em dia']}]},
-  {g:'Tipos de veículo',icon:'truck',rows:[
-    {id:'c64',type:'Tipo de veículo · cavalos fora dos conjuntos florestais',pic:'truck',ud:'15/08',kind:'Tipo de veículo',upd:'15/08 · Marina Alves',name:'Cavalo 6x4 rodoviário',sub:'Cavalos fora dos conjuntos florestais',to:'21 cavalos',n:4,st:['d','3 vencidas']},
-    {id:'gra',type:'Tipo de veículo · graneleiras e basculantes',pic:'truck-trailer',ud:'20/10',kind:'Tipo de veículo',upd:'20/10 · Rafael Lima',name:'Carreta graneleira 3 eixos',sub:'Graneleiras e basculantes',to:'18 carretas',n:3,st:['w','1 vence esta semana']}]},
-  {g:'Modelos',icon:'wrench',rows:[
-    {id:'mk',type:'Modelo · caminhão com guindaste',pic:'gauge',ud:'03/09',kind:'Modelo',upd:'03/09 · Rafael Lima',name:'Volvo FMX 500 com munck',sub:'Caminhão com guindaste',to:'3 caminhões',n:2,st:['','Em dia']},
-    {id:'sca',type:'Modelo · cavalos da operação Suzano',pic:'truck',ud:'há 12 min',kind:'Modelo',upd:'há 12 min · SAP',name:'Scania R 450',sub:'Cavalos da operação Suzano',to:'14 cavalos',n:4,st:['','Em dia'],sap:1}]}];
+const PMETA={bit:['link-simple','Modelo de conjunto · cavalo 6×4 e 2 carretas de 3 eixos','hoje · Rafael Lima'],rod:['link-simple','Modelo de conjunto · cavalo 6×4, 2 carretas e dolly','02/11 · Marina Alves'],
+  c64:['truck','Tipo de veículo · cavalos fora dos conjuntos florestais','15/08 · Marina Alves'],gra:['truck-trailer','Tipo de veículo · graneleiras e basculantes','20/10 · Rafael Lima'],
+  mk:['gauge','Modelo · caminhão com guindaste','03/09 · Rafael Lima'],sca:['truck','Modelo · cavalos da operação Suzano','há 12 min · SAP']};
+const PLANS=[...new Set(D.PLANS.map(p=>p.g))].map(g=>({g,icon:g==='Modelos de conjunto'?'link-simple':g==='Tipos de veículo'?'truck':'wrench',rows:D.PLANS.filter(p=>p.g===g).map(p=>({id:p.id,type:PMETA[p.id][1],pic:PMETA[p.id][0],ud:p.upd,upd:PMETA[p.id][2],name:p.name,sub:p.sub,to:p.to,toSub:p.vehicles+' veículos',n:p.n,st:D.planState(p.id),isNew:p.isNew,sap:p.sap,nokm:D.noKmByPlan(p.id)}))}));
+const BIT=D.PLANS.find(p=>p.id==='bit');
+const noPlanCount=after=>D.FLEET-D.covered(after);
 
 /* ---------- plans list ---------- */
-const listHead=(o={})=>{const c=o.cov||(o.after?[115,118]:[73,118]);const none=o.none??(o.after?3:45);const n=o.counts||[o.after?6:5,2,1];const late=o.late??2;
+const listHead=(o={})=>{const c=o.cov||[D.covered(!!o.after),D.FLEET];const none=o.none??noPlanCount(!!o.after);const late=o.late??D.plansWithOverdue(!!o.after);const n=o.counts||[D.PLANS.length-(o.after?0:1),late,D.PLANS.filter(p=>p.sap).length];
   const fmt=x=>x.toLocaleString('pt-BR');
   const head=F.pageHeader('Planos de preventiva','A regra de cada veículo, para nenhuma preventiva passar do prazo',o.noNew?'':`<span ${go('first')}>${btn('Planos sugeridos',{variant:'ghost',icon:'sparkle'})}</span><span ${go('new')}>${btn('Novo plano',{icon:'plus',action:1})}</span>`);
   const tabs=`<div class="fx-dtabs pp-sectabs" role="tablist"><span role="tab">Agenda</span><span class="on" role="tab" aria-selected="true">Planos</span></div>`;
   const stats=`<div class="pp-stats"><div class="pp-stat"><p>Veículos cobertos</p><b>${fmt(c[0])} <small>de ${fmt(c[1])}</small></b><span class="pp-bar"><i style="width:${Math.round(c[0]/c[1]*100)}%"></i></span></div>
     <div class="pp-stat"><p>Sem plano</p><b>${fmt(none)}${none?` <small>veículos</small>`:''}</b>${none?lk('Ver quem ›','go:list'):'<span class="pp-mut">Toda a frota coberta</span>'}</div>
-    <div class="pp-stat"><p>Com preventiva vencida</p><b>${late} <small>planos</small></b>${lk('Ver na agenda ›')}</div></div>`;
+    <div class="pp-stat"><p>Com preventiva vencida</p><b>${late} <small>${late===1?"plano":"planos"}</small></b>${lk('Ver na agenda ›')}</div></div>`;
   return `${head}${tabs}${stats}${filters(o,n)}`;};
 const filters=(o={},n=[5,2,1])=>`<div class="pp-toolbar"><span class="fx-searchf pp-search ${o.q?'on':''}" role="search">${ic('magnifying-glass','s16')}<span class="${o.q?'q':''}">${o.q||'Buscar plano ou placa'}</span>${o.q?`<span class="pp-x" ${go('list')}>${ic('x','s14')}</span>`:''}</span>
   <span class="pp-chips">${F.fchip('Todos',{count:n[0]}).replace('fx-fchip','fx-fchip pp-all '+(o.f?'':'on'))}${F.fchip('Com vencidas',{count:n[1]})}${F.fchip('Do SAP',{count:n[2]})}</span>
@@ -91,12 +88,12 @@ function planCard(r,o={}){const st=r.st[0];
     <div class="pp-cb"><span class="pp-cst ${st||'ok'}">${ic(STI[st]||'check-circle','s16')}${r.st[1]}</span><span class="lk">Ver o plano ›</span><span class="pp-pm" role="button" aria-label="Mais ações de ${esc(r.name)}" ${r.id==='rod'?go('archive'):''}>${ic('dots-three-vertical-bold','s16')}</span></div></div></div>`;}
 const planRow=planCard;
 const thead=()=>'';
-function noPlanCard(after){const items=after?[['3 cavalos novos','QRT7A10, QRT7A11 e QRT7A12','truck','']]:[['14 bitrens florestais','42 veículos','link-simple','go:newpick'],['3 cavalos novos','QRT7A10, QRT7A11 e QRT7A12','truck','']];
+function noPlanCard(after){const rest=D.NO_PLAN.map(x=>[x.name,x.sub,'truck','']);const items=after?rest:[[`${BIT.to.replace(' conjuntos','')} bitrens florestais`,`${BIT.vehicles} veículos`,'link-simple','go:newpick'],...rest];
   return `<div class="pp-nocard">${items.map(([a,b,i,g])=>`<div class="pp-noi"><span class="pp-cic w">${ic(i,'s20')}</span><span class="pp-cn"><b>${a}</b><small>${b}</small></span><span ${g?`data-a="${g}"`:''}>${btn('Criar plano',{variant:'secondary',size:'sm',icon:'plus'})}</span></div>`).join('')}</div>`;}
 const section=(title,n,cards)=>`<section class="pp-sec"><h3 class="pp-sect">${title}<span>${n}</span></h3><div class="pp-cards">${cards}</div></section>`;
 function planGroups(o={}){
   const groups=PLANS.map(g=>({...g,rows:g.rows.filter(r=>(o.after||r.id!=='bit')&&r.id!==o.hide)})).filter(g=>g.rows.length);
-  return groups.map(g=>section(g.g,g.rows.length,g.rows.map(r=>planCard(r,o)).join(''))).join('')+`<section class="pp-sec"><h3 class="pp-sect">Sem plano<span>${o.after?3:45}</span></h3>${noPlanCard(o.after)}</section>`;}
+  return groups.map(g=>section(g.g,g.rows.length,g.rows.map(r=>planCard(r,o)).join(''))).join('')+`<section class="pp-sec"><h3 class="pp-sect">Sem plano<span>${noPlanCount(!!o.after)}</span></h3>${noPlanCard(o.after)}</section>`;}
 function listPage(o={}){
   return `<div class="bd pp pp-list ${o.cls||''}">${listHead(o)}<div class="pp-scroll">${planGroups(o)}</div>${o.toast||''}${o.over||''}</div>`;}
 const toast=(icon,text,action,undo)=>`<div class="pp-toast" role="status">${ic(icon,'s16')}<span>${text}</span>${action?`<span class="pp-ta">${action}</span>`:''}${undo?`<span class="pp-cd">${undo}</span>`:''}</div>`;
@@ -237,14 +234,16 @@ function newDialog(step,kind='set',mode=''){
     foot:`<span ${go('new')}>${btn('Voltar',{variant:'ghost',icon:'arrow-left'})}</span><span ${go(mode==='done'?'draftcopy':mode?'':'draft')}>${btn('Criar rascunho',{action:1,disabled:mode==='pick'})}</span>`});}
 function reviewBody(o={}){
   const err=o.err?`<div class="notice-w err" role="alert">${ic('wifi-slash','s16')}<span class="etx"><b>Não conseguimos salvar agora.</b> O rascunho continua aqui</span>${btn('Tentar de novo',{size:'sm',icon:'arrow-clockwise'})}</div>`:'';
-  const marks=Array.from({length:14},()=>mark([['a','cav',''],['b','car',''],['c','car','']])).join('');
-  const hero=o.v4?`<div class="pp-rhero"><span class="pp-big2">28</span><span class="pp-rht">carretas passam a contar pela regra nova</span></div>`
-    :`<div class="pp-rhero"><span class="pp-big2">42</span><span class="pp-rht">veículos passam a seguir este plano<small>14 conjuntos: cavalo e 2 carretas</small></span><span class="pp-marks" aria-hidden="true">${marks}</span></div>`;
+  const marks=Array.from({length:parseInt(BIT.to,10)},()=>mark([['a','cav',''],['b','car',''],['c','car','']])).join('');
+  const sets=parseInt(BIT.to,10);
+  const hero=o.v4?`<div class="pp-rhero"><span class="pp-big2">${sets*2}</span><span class="pp-rht">carretas passam a contar pela regra nova</span></div>`
+    :`<div class="pp-rhero"><span class="pp-big2">${BIT.vehicles}</span><span class="pp-rht">veículos passam a seguir este plano<small>${BIT.to}: cavalo e 2 carretas</small></span><span class="pp-marks" aria-hidden="true">${marks}</span></div>`;
+  const bitCards=D.CARDS.filter(c=>c.plan==='bit'), bitOver=bitCards.reduce((a,c)=>a+c.prev.filter(p=>p[2]==='over').length,0), bitWeek=bitCards.filter(c=>c.prev.some(p=>p[2]==='over'||p[2]==='week')).length;
   const tiles=o.v4?`<div class="tiles3 pp-t2">${tile('calendar-blank','Vencem mais tarde','9 preventivas')}${tile('check-circle','Deixam de vencer','2 preventivas')}</div>`
-    :`<div class="tiles3 pp-t2">${tile('warning','Já vencidas','6 preventivas','d')}${tile('calendar-check','Próximos 7 dias','9 conjuntos na oficina','p')}</div>`;
+    :`<div class="tiles3 pp-t2">${tile('warning','Já vencidas',`${bitOver} preventivas`,'d')}${tile('calendar-check','Na agenda esta semana',`${bitWeek} conjuntos`,'p')}</div>`;
   const ch=(i,t,l)=>`<div class="pp-chg"><span class="pp-chi">${ic(i,'s16')}</span><span>${t}</span>${lk(l)}</div>`;
   const changes=o.v4?[ch('pencil-simple','Preventiva carreta 40 mil passa a ser a cada <b>50 mil km ou 5 meses</b>','Ver'),ch('clock-counter-clockwise','Quem fez preventiva na versão 3 <b>mantém o histórico</b>','Histórico')]
-    :[ch('arrows-left-right','<b>3 cavalos</b> saem do plano Cavalo 6×4 rodoviário','Ver'),ch('clock-counter-clockwise','A contagem começa do último serviço de cada veículo. <b>5 sem histórico</b> começam do km de hoje','Mudar'),ch('stack','<b>4 conjuntos</b> vão juntar preventivas na mesma parada','Ver na agenda depois')];
+    :[ch('clock-counter-clockwise','A contagem começa do último serviço de cada veículo. <b>5 sem histórico</b> começam do km de hoje','Mudar'),ch('stack','<b>4 conjuntos</b> podem juntar preventivas na mesma parada','Ver na agenda')];
   return `${err}${hero}${tiles}<div class="pp-chgs"><h4>O que muda</h4><div class="pp-chgp">${changes.join('')}</div></div>`;}
 const reviewTitle=o=>`<span class="pp-rtt"><span class="pp-cic">${ic(o.v4?'pencil-simple':'link-simple','s20')}</span><span>${o.v4?'Salvar a versão 4 do Bitrem florestal':'Salvar o plano Bitrem florestal'}<span class="pp-rver">${tag(o.v4?'Rascunho da versão 4':'Rascunho','draft')}${ic('arrow-right','s12')}${tag(o.v4?'Versão 4':'Versão 1','plain')}</span></span></span>`;
 function reviewDialog(o={}){
@@ -270,32 +269,33 @@ function excDialog(){
     cons:'Vale só para RTE1J77',foot:`<span ${go('draft')}>${btn('Cancelar',{variant:'outline'})}</span><span ${go('draft')}>${btn('Salvar exceção',{action:1})}</span>`});}
 
 /* ---------- agenda behind (create actions and the set drawer) ---------- */
-const AGC=[
-  ['A agendar','todo',[['DLY1J07',[['DLY1J07','cav','d']],'Revisão 60 mil','4.300 km de atraso','d','Na estrada'],['QRT1A09',[['QRT1A09','cav','w']],'Preventiva 20 mil','dom 29/11','w','Na estrada'],['RTA4A44',[['RTA4A44','car','w']],'Lubrificação carreta 15 dias','dom 29/11','w','Parada na base']]],
-  ['Agendada','sched',[['C-118',[['QRT2C10','cav',''],['RTB1A20','car',''],['RTB1A21','car','']],'Inspeção semanal do conjunto','sex 04/12','','Na estrada']]],
-  ['Na oficina','shop',[['C-320',[['QRT4B22','cav',''],['RTE1J76','car',''],['RTE1J77','car','d']],'Preventiva carreta 40 mil','1.850 km de atraso','d','No pátio']]],
-  ['Feita (7 dias)','done',[['QRT3K18',[['QRT3K18','cav','']],'Lubrificação carreta 15 dias','feita seg 23/11','','OS 1027']]]];
+/* the same board as the agenda, from the shared data */
+const AG_TONE={over:'d',week:'w',next:'',nokm:''};
+const agRow=c=>{const w=D.worst(c);const st=pl=>{const x=c.prev.filter(p=>p[0]===pl).map(p=>p[2]);return x.includes('over')?'d':x.includes('week')?'w':'';};
+  const sched=c.sched?`${D.dayLabel(c.sched.day)} · ${c.sched.h}h`:'';
+  return [c.name,c.parts.map(([pl,k])=>[pl,k,st(pl)]),w[1],sched||(w[2]==='over'?w[4]+' de atraso':w[3]),sched?'':AG_TONE[w[2]],c.where==='yard'?'No pátio':c.where==='base'?'Parada na base':'Na estrada'];};
+const AGC=[['A agendar','todo'],['Agendada','sched'],['Na oficina','shop'],['Feita (7 dias)','done']].map(([t,k])=>[t,k,D.stageIds(k).slice(0,3).map(id=>{const c=D.card(id);return c.prev?agRow(c):[c.name,c.parts.map(([pl,kk])=>[pl,kk,'']),c.svc,c.when,'','OS '+c.os];})]);
 function agCard([name,parts,svc,due,t,where],sel){
   return `<div class="v2card ${sel===name?'on':''}"><div class="v2top"><div class="v2tl"><span class="v2key">${name}${mark(parts)}</span><h3>${svc}</h3></div><span class="v2pri tone-${t||'n'}">${due}</span></div><div class="v2chips"><span class="v2chip">${ic(where==='No pátio'?'garage':'road-horizon','s12')}${where}</span></div></div>`;}
-const v2col=(title,tone,body)=>`<section class="v2col"><div class="v2h"><span class="v2dot st-${tone}"></span><h3>${title}</h3><span class="v2n">${body.length}</span></div><div class="v2b">${body.join('')}</div></section>`;
+const v2col=(title,tone,body)=>`<section class="v2col"><div class="v2h"><span class="v2dot st-${tone}"></span><h3>${title}</h3><span class="v2n">${D.stageIds(tone).length}</span></div><div class="v2b">${body.join('')}</div></section>`;
 function agendaBg(sel){
-  return `<div class="hero slim"><span class="big">5</span><div class="tx"><h2>preventivas vencidas</h2><p>em <b>3 veículos</b>, <b>2</b> já no pátio</p></div><span class="pacts">${btn('Planos',{variant:'outline',icon:'list-checks'})}${btn('<span>Novo</span>',{icon:'plus'}).replace('</button>',`${ic('caret-down','s14')}</button>`)}</span></div>
+  return `<div class="hero slim"><span class="big">${C.overPrev}</span><div class="tx"><h2>preventivas vencidas</h2><p>em <b>${C.over} veículos</b>, <b>${C.overYard}</b> já no pátio</p></div><span class="pacts">${btn('Planos',{variant:'outline',icon:'list-checks'})}${btn('<span>Novo</span>',{icon:'plus'}).replace('</button>',`${ic('caret-down','s14')}</button>`)}</span></div>
   <div class="v2board">${AGC.map(([t,tone,cards])=>v2col(t,tone,cards.map(c=>agCard(c,sel)))).join('')}</div>`;}
 /* set drawer in the agenda: what to do now + what fits in this stop */
-const ALN=[{id:'l1',veh:'1ª carreta RTE1J76',name:'Lubrificação carreta 15 dias',tr:'leva 50 min · a cada 15 dias ou 5 mil km',due:'Vence em 6 dias',parts:'2 serviços e 2 peças'},
-  {id:'c1',veh:'1ª carreta RTE1J76',name:'Preventiva carreta 40 mil',tr:'leva 3 h 10 · a cada 40 mil km ou 4 meses',due:'Vence em 2.300 km',parts:'4 serviços e 5 peças'}];
+const ALN=[{id:'l1',veh:'1ª carreta RTF6K38',name:'Lubrificação carreta 15 dias',tr:'leva 50 min · a cada 15 dias ou 5 mil km',due:'Vence em 6 dias',parts:'2 serviços e 2 peças'},
+  {id:'c1',veh:'1ª carreta RTF6K38',name:'Preventiva carreta 40 mil',tr:'leva 3 h 10 · a cada 40 mil km ou 4 meses',due:'Vence em 2.300 km',parts:'4 serviços e 5 peças'}];
 const pcx=t=>t.replace(/ e (\d+ peças?)/,'<span class="pcx"> e $1</span>');
 function prow(name,tr,due,t,on,parts,extra=''){parts=pcx(parts);return `<div class="prow ${on?'':'off'}"><span class="cbw" role="checkbox" aria-checked="${on}">${cbx(on)}</span><div class="prt2"><b>${name}</b><small>${nb(tr)} <span class="lk vin">${parts} ›</span></small></div><span class="prr"><span class="sit ${t||'n'}">${due}</span><span class="lk vin2">${parts} ›</span></span>${extra}</div>`;}
 function setDrawer(o={}){const adv=!!o.adv;
-  const head=`<div class="phd"><div class="ph"><div class="t"><h2>Conjunto C-320</h2><p>${mark([['QRT4B22','cav',''],['RTE1J76','car',''],['RTE1J77','car','d']])}Cavalo QRT4B22 e 2 carretas</p></div>${xb()}</div>
+  const head=`<div class="phd"><div class="ph"><div class="t"><h2>Conjunto C-320</h2><p>${mark([['QRT4B22','cav','w'],['RTF6K38','car',''],['RTE1J77','car','d'],['SRK9H46','car','']])}Cavalo QRT4B22 e 3 carretas</p></div>${xb()}</div>
    <div class="tiles2"><div class="wcard"><span class="wci">${ic('garage','s16')}</span><span class="tlab"><small>Onde está</small><b>No pátio · OS&nbsp;1042</b><small class="wsub">desde ontem às 14h</small></span><span class="lk wca">Abrir OS ›</span></div>
    <div class="tiles3">${tile('clock-countdown','Atraso','1.850 km','d')}${tile('package','Peças','Em estoque','s')}${tile('timer','Duração',adv?'7 h 10':'4 h','p')}</div></div><span class="lk lastm">Últimas manutenções${ic('caret-right','s14')}</span></div>`;
   const now=`<div class="sec pp-now"><div class="sh"><h3>Preventivas para fazer agora</h3><span class="pp-r pp-mut">${adv?'4':'2'} preventivas</span></div>
     <div class="vgrp"><p class="vh">2ª carreta RTE1J77</p><div class="prows">${prow('Preventiva carreta 40 mil','leva 3 h 10 · a cada 40 mil km ou 4 meses','Venceu há 1.850 km','d',1,'4 serviços e 5 peças')}</div></div>
     <div class="vgrp"><p class="vh">Cavalo QRT4B22</p><div class="prows">${prow('Preventiva 20 mil','leva 1 h 10 · a cada 20 mil km ou 3 meses','Vence em 1.200 km','',1,'3 serviços e 3 peças')}</div></div>
-    ${adv?`<div class="vgrp pp-advg"><p class="vh">1ª carreta RTE1J76 ${tag('Adiantadas','new')}</p><div class="prows">${ALN.map(a=>prow(a.name,a.tr,a.due,'',1,a.parts)).join('')}</div></div>`:''}</div>`;
+    ${adv?`<div class="vgrp pp-advg"><p class="vh">1ª carreta RTF6K38 ${tag('Adiantadas','new')}</p><div class="prows">${ALN.map(a=>prow(a.name,a.tr,a.due,'',1,a.parts)).join('')}</div></div>`:''}</div>`;
   const fit=adv?`<div class="pp-advok">${ic('check-circle','s16')}<span><b>2 preventivas adiantadas.</b> A 1ª carreta não volta daqui a 6 dias</span><span class="undo" ${go('alg1')}>Desfazer</span></div>`
-    :`<div class="sec pp-fit"><div class="sh"><span class="pp-ai">${ic('link-simple','s16')}</span><h3>Cabem nesta parada</h3><span class="pp-r pp-mut">1ª carreta RTE1J76</span></div>
+    :`<div class="sec pp-fit"><div class="sh"><span class="pp-ai">${ic('link-simple','s16')}</span><h3>Cabem nesta parada</h3><span class="pp-r pp-mut">1ª carreta RTF6K38</span></div>
     <div class="prows">${ALN.map(a=>`<div class="prow pp-fr"><span class="pp-fi">${ic('calendar-plus','s16')}</span><div class="prt2"><b>${a.name}</b><small>${nb(a.tr)} <span class="lk vin">${a.parts} ›</span></small></div><span class="prr"><span class="sit n">${a.due}</span><span class="lk vin2">${a.parts} ›</span></span></div>`).join('')}</div>
     <p class="pp-cost">${ic('scales','s16')}<span>Adiantar gasta 2.300 km da lona (6%) e poupa uma parada de 4 h daqui a 6 dias</span></p>
     <div class="pp-fa"><span ${go('alg2')}>${btn('Adiantar as 2',{variant:'secondary',icon:'calendar-plus'})}</span>${btn('Deixar para depois',{variant:'ghost'})}</div></div>`;
@@ -305,24 +305,24 @@ let DEV='web';
 function agendaPage(over,sel){return `<div class="bd kbv pp pp-ag ${DEV==='tabp'?'tpv':DEV==='tabl'?'tlv':DEV==='webs'?'s':''}">${agendaBg(sel)}${over||''}</div>`;}
 
 /* one-off preventive */
-const SHOP={'2026-11-29':{text:'fechado',off:1},'2026-11-30':{text:'18 h'},'2026-12-01':{text:'cheio',off:1},'2026-12-02':{text:'6 h'},'2026-12-03':{text:'3 h'},'2026-12-04':{text:'22 h'},'2026-12-05':{text:'8 h'}};
+const SHOP=D.shopDayInfo();
 function avulsaBody(phone){
   const seg=`<div class="pp-seg"><span class="on">Preventiva do plano</span><span>Serviços soltos</span></div>`;
   const pk=`<div class="vgrp"><p class="vh">Cavalo QRT4B22</p><div class="prows">${prow('Preventiva 20 mil','leva 1 h 10 · a cada 20 mil km ou 3 meses','Vence em 1.200 km','',0,'3 serviços e 3 peças')}</div></div>
-    <div class="vgrp"><p class="vh">1ª carreta RTE1J76</p><div class="prows">${prow('Preventiva carreta 40 mil','leva 3 h 10 · a cada 40 mil km ou 4 meses','Vence em 2.300 km','',1,'4 serviços e 5 peças')}</div></div>`;
-  const left=`<div class="pp-col"><div class="pp-field"><label>Veículo ou conjunto</label><div class="fx-input pp-in"><span>C-320 · QRT4B22 e 2 carretas</span>${ic('caret-down','s16 chev')}</div></div><div class="pp-field"><label>O que fazer</label>${seg}</div>${pk}</div>`;
-  const right=`<div class="pp-col"><div class="pp-field"><label>Quando</label>${F.monthCal({year:2026,month:12,value:'2026-12-02',today:'2026-11-29',min:'2026-11-29',dayInfo:SHOP,legend:'<span>embaixo do dia: horas livres na oficina</span>'})}</div><p class="first pp-firstday">${ic('calendar-check','s16')}<span><b>Primeiro dia com espaço: qua 02/12</b>, com 6&nbsp;h livres</span></p></div>`;
+    <div class="vgrp"><p class="vh">1ª carreta RTF6K38</p><div class="prows">${prow('Preventiva carreta 40 mil','leva 3 h 10 · a cada 40 mil km ou 4 meses','Vence em 2.300 km','',1,'4 serviços e 5 peças')}</div></div>`;
+  const left=`<div class="pp-col"><div class="pp-field"><label>Veículo ou conjunto</label><div class="fx-input pp-in"><span>C-320 · QRT4B22 e 3 carretas</span>${ic('caret-down','s16 chev')}</div></div><div class="pp-field"><label>O que fazer</label>${seg}</div>${pk}</div>`;
+  const right=`<div class="pp-col"><div class="pp-field"><label>Quando</label>${F.monthCal({year:2026,month:11,value:'2026-11-28',today:D.TODAY.iso,min:D.TODAY.iso,dayInfo:SHOP,legend:'<span>embaixo do dia: horas livres na oficina</span>'})}</div><p class="first pp-firstday">${ic('calendar-check','s16')}<span><b>Primeiro dia com espaço: sáb 28/11</b>, com 6&nbsp;h livres</span></p></div>`;
   return `<div class="pp-g2 av">${left}${right}</div>`;}
 function avulsaDialog(){
   return dlg({title:'Preventiva avulsa',size:'lg',body:avulsaBody(),cons:'Feita, a contagem da preventiva recomeça',consIcon:'clock-counter-clockwise',
-    foot:`${btn('Cancelar',{variant:'outline'})}${btn('Agendar para qua 02/12',{action:1,icon:'calendar-check'})}`});}
+    foot:`${btn('Cancelar',{variant:'outline'})}${btn('Marcar sáb 28/11',{action:1,icon:'calendar-check'})}`});}
 /* register km */
 function kmBody(o={}){
   const v=o.jump?'421.900':'412.380';
   return `<div class="pp-field"><label>Veículo</label><div class="fx-input pp-in"><span>QRT4B22 · cavalo do C-320</span>${ic('caret-down','s16 chev')}</div></div>
    <div class="pp-field"><label>Km no painel</label><div class="pp-kmin ${o.jump?'warn':''}"><b>${v}</b><span>km</span></div>
-   ${o.jump?`<div class="pp-odd">${ic('warning','s16')}<span><b>Salto de 10 mil km em 2 dias.</b> Fica a conferir e não muda a preventiva até alguém confirmar</span></div>`:`<p class="pp-mut">Último: 411.900 km em 27/11, pela OS 1031</p>`}</div>
-   <div class="wcard pp-cpl"><span class="wci">${ic('link-simple','s16')}</span><span class="tlab"><small>As 2 carretas do C-320</small><b>${o.jump?'Esperam a conferência':'Somam 480 km pelo engate'}</b></span></div>`;}
+   ${o.jump?`<div class="pp-odd">${ic('warning','s16')}<span><b>Salto de 10 mil km em 2 dias.</b> Fica a conferir e não muda a preventiva até alguém confirmar</span></div>`:`<p class="pp-mut">Último: 411.900 km em ter 24/11, na portaria</p>`}</div>
+   <div class="wcard pp-cpl"><span class="wci">${ic('link-simple','s16')}</span><span class="tlab"><small>As 3 carretas do C-320</small><b>${o.jump?'Esperam a conferência':'Ganham 480 km pelo engate'}</b></span></div>`;}
 function kmDialog(o={}){return dlg({title:'Registrar km',size:'sm',body:kmBody(o),foot:`${btn('Cancelar',{variant:'outline'})}${btn(o.jump?'Registrar a conferir':'Registrar',{action:1})}`});}
 
 /* ---------- vehicle detail, Preventiva tab ---------- */
@@ -337,7 +337,7 @@ function vehPage(car){
   const km=car?`<div class="pp-sc"><div class="pp-sch"><h3>Km pelo engate</h3></div><div class="pp-big"><b>401.580 km</b><span>roda 610 km por dia</span></div>
     <div class="pp-rds">${[['+2.140 km','18/11 até hoje','com QRT4B22','link-simple'],['+3.800 km','02/11 a 18/11','com QRT9B30','link-simple'],['395.640 km','02/11','Hubodômetro na OS 1019','wrench']].map(([a,b,c,i])=>`<div class="pp-rd"><span class="pp-rdi">${ic(i,'s14')}</span><span><b>${a}</b><small>${b} · ${c}</small></span></div>`).join('')}</div><p class="pp-mut">Sem campo para digitar: vem do km do cavalo enquanto engatada</p></div>`
     :`<div class="pp-sc"><div class="pp-sch"><h3>Km</h3><span class="pp-r">${lk('Registrar','','plus')}</span></div><div class="pp-big"><b>412.380 km</b><span>hoje às 07h10 · roda 640 km por dia</span></div>
-    <div class="pp-rds">${[['412.380 km','hoje 07h10','Portaria','door-open',''],['421.900 km','sex 27/11','Motorista','note-pencil','w'],['411.900 km','sex 27/11','OS 1031','wrench','']].map(([a,b,c,i,t])=>`<div class="pp-rd ${t}"><span class="pp-rdi">${ic(i,'s14')}</span><span><b>${a}</b><small>${b} · ${c}</small></span>${t?`<span class="pp-rdw">${sit('w','A conferir')}${lk('Conferir')}</span>`:''}</div>`).join('')}</div></div>`;
+    <div class="pp-rds">${[['412.380 km','hoje 07h10','Portaria','door-open',''],['421.900 km','qua 25/11','Motorista','note-pencil','w'],['411.900 km','ter 24/11','Portaria','door-open','']].map(([a,b,c,i,t])=>`<div class="pp-rd ${t}"><span class="pp-rdi">${ic(i,'s14')}</span><span><b>${a}</b><small>${b} · ${c}</small></span>${t?`<span class="pp-rdw">${sit('w','A conferir')}${lk('Conferir')}</span>`:''}</div>`).join('')}</div></div>`;
   const exc=`<div class="pp-sc"><div class="pp-sch"><h3>Exceções</h3><span class="cnt">${car?2:0}</span><span class="pp-r">${lk('Adicionar','go:exc','plus')}</span></div>${car?'<p class="pp-txt">Lona a cada 30 mil km, rota de serra. Sem fueiros, carreta de cavaco</p>':'<p class="pp-mut">Nenhuma</p>'}</div>`;
   return `<div class="bd pp pp-veh">${head}<div class="pp-ed2"><div class="pp-main">${plan}</div><aside class="pp-side">${km}${exc}</aside></div></div>`;}
 
@@ -367,7 +367,7 @@ function web(s,dev){DEV=dev;
     case 'pkg': return E({draft:1,on:'c40',over:pkgDrawer('c40')});
     case 'svc': return E({draft:1,on:'c40',over:svcDrawer()});
     case 'review': return E({draft:1,over:reviewDialog()});
-    case 'saved': return L({after:1,hl:'bit',toast:toast('check-circle','Bitrem florestal salvo · 42 veículos na agenda',lk('Ver a agenda'))});
+    case 'saved': return L({after:1,hl:'bit',toast:toast('check-circle',`Bitrem florestal salvo · ${BIT.vehicles} veículos na agenda`,lk('Ver a agenda'))});
     case 'alg1': return agendaPage(setDrawer(),'C-320');
     case 'alg2': return agendaPage(setDrawer({adv:1}),'C-320');
     case 'trigdate': return E({vdraft:1,vnum:4,status:1,on:'ac',over:pkgDrawer('ac')});
@@ -381,9 +381,9 @@ function web(s,dev){DEV=dev;
     case 'kmjump': return agendaPage(kmDialog({jump:1}));
     case 'veh': return vehPage(0);
     case 'vehcar': return vehPage(1);
-    case 'sap': case 'sapsync': return E({sap:1,ro:1,status:1,sapErr:s==='sapsync',title:'Scania R 450',sub:'Cavalos da operação Suzano · plano 4000131',icon:'truck',vale:'14 cavalos',valeSub:'Scania R 450 da operação Suzano',valeNote:'Quem entra e sai do plano é o SAP',noJoin:1,groups:[{id:'cav',title:'Cavalo',sub:'conta pelo painel',icon:'truck',pk:['p20','r60','tac']}],
-      top:s==='sapsync'?`<div class="notice-w err pp-top" role="alert">${ic('cloud-x','s16')}<span class="etx"><b>2 leituras de km não chegaram ao SAP.</b> O QRT9Z01 está sem ponto de medição no SAP; peça à TI para ligar</span>${btn('Tentar de novo',{size:'sm',icon:'arrow-clockwise'})}</div>`
-        :`<div class="notice-n pp-top">${ic('arrows-left-right','s16')}<span><b>Este plano é do SAP.</b> Muda no SAP, no plano 4000131; aqui atualiza sozinho</span><span class="pp-r pp-mut">atualizado há 12 min</span></div>`,note:''});
+    case 'sap': case 'sapsync': return E({sap:1,ro:1,status:1,sapErr:s==='sapsync',title:'Scania R 450',sub:`Cavalos da operação Suzano · plano ${D.PLANS.find(p=>p.sap).sapPlan} no SAP`,icon:'truck',vale:'14 cavalos',valeSub:'Scania R 450 da operação Suzano',valeNote:'Quem entra e sai do plano é o SAP',noJoin:1,groups:[{id:'cav',title:'Cavalo',sub:'conta pelo painel',icon:'truck',pk:['p20','r60','tac']}],
+      top:s==='sapsync'?`<div class="notice-w err pp-top" role="alert">${ic('cloud-x','s16')}<span class="etx"><b>2 leituras de km não chegaram ao SAP.</b> O QRT9Z01 não tem a leitura do painel ligada no SAP; peça à TI para ligar</span>${btn('Tentar de novo',{size:'sm',icon:'arrow-clockwise'})}</div>`
+        :`<div class="notice-n pp-top">${ic('arrows-left-right','s16')}<span><b>Este plano é do SAP.</b> Muda no SAP, no plano ${D.PLANS.find(p=>p.sap).sapPlan}; aqui atualiza sozinho</span><span class="pp-r pp-mut">atualizado há 12 min</span></div>`,note:''});
     case 'conflict': return E({vdraft:1,vnum:4,changed:'c40',status:1,over:conflictDialog()});
     case 'leave': return E({draft:1,over:leaveDialog()});
     case 'notrig': return E({draft:1,over:pkgDrawer('c40',{empty:1,p:{...PK.c40,svcs:[],veh:'car'}})});
@@ -414,7 +414,7 @@ const CREATE=[['list-checks','Plano de preventiva','Regras de quando fazer cada 
 const createSheet=()=>`<div class="sheet-ov"><div class="sheet"><div class="grab"></div><div class="crsh"><b>Novo</b>${CREATE.map(([i,t,d],k)=>`<div class="cropt" ${k===2?go('km'):k===1?go('avulsa'):go('pnew')}><span class="crx">${ic(i,'s16')}</span><span class="crt"><b>${t}</b><small>${d}</small></span></div>`).join('')}</div></div></div>`;
 function phoneList(){
   const groups=PLANS.map(g=>section(g.g,g.rows.length,g.rows.map(r=>planCard(r,{})).join(''))).join('');
-  return `<div class="ph-wrap pm pml pp-pw">${phead()}<div class="pp-cov pp-mcov"><span class="pp-covt">Cobrem <b>115 de 118</b> veículos</span><span class="pp-bar"><i style="width:97%"></i></span><span class="pp-none2">${ic('warning','s14')}<b>3 sem plano</b></span>${lk('ver')}</div>${groups.replace(/data-a="go:draft"/,'data-a="go:plan"')}<div class="safe"></div></div>${pfab()}`;}
+  return `<div class="ph-wrap pm pml pp-pw">${phead()}<div class="pp-cov pp-mcov"><span class="pp-covt">Cobrem <b>${D.covered()} de ${D.FLEET}</b> veículos</span><span class="pp-bar"><i style="width:${Math.round(D.covered()/D.FLEET*100)}%"></i></span><span class="pp-none2">${ic('warning','s14')}<b>${noPlanCount(true)} sem plano</b></span>${lk('ver')}</div>${groups.replace(/data-a="go:draft"/,'data-a="go:plan"')}<div class="safe"></div></div>${pfab()}`;}
 function phonePlan(){
   const g=GROUPS_BITREM.map(gr=>`<section class="pp-msec"><h3 class="msh"><span class="gt">${ic(gr.icon,'s14')}</span>${gr.title}<span class="pp-gs">${gr.sub}</span></h3><div class="pp-mcards">${gr.pk.map(id=>{const p=PK[id];return `<div class="pp-mc" role="button" tabindex="0" ${id==='c40'?go('pkg'):''}><div class="l1"><b>${p.name}</b>${p.reg?tag('Obrigatório'):''}</div><div class="l2">${rule(p)}</div><div class="l3">${sit(p.st[0],p.st[1])}<span class="lk">${contents(p)} ›</span></div></div>`;}).join('')}</div></section>`).join('');
   return `<div class="ph-wrap pm pml pp-pw">${phead('Buscar preventiva ou serviço','')}<div class="hero slim mh ov pp-mh pp-mplan"><div class="tx"><h2>Bitrem florestal</h2><p>Cavalo 6×4 e 2 carretas de 3 eixos</p></div></div><div class="pp-psum">${summary({ro:1})}</div>${g}<p class="pp-mnote">${ic('desktop','s16')}Mudar o plano é no computador</p><div class="safe"></div></div>`;}
@@ -429,12 +429,12 @@ function phoneKm(o={}){
   return `<div class="pp-kmph"><div class="pp-kmt"><span class="xb back" ${go('list')} role="button" aria-label="Voltar">${ic('arrow-left','s16')}</span><span class="pp-plt">${ic('truck','s16')}<b>QRT4B22</b><small>cavalo do C-320</small>${ic('caret-down','s14')}</span></div>
     <div class="pp-kmv">
     <div class="pp-kmd ${o.jump?'warn':''}"><b>${v}</b><span>km</span></div>
-    ${o.jump?`<div class="pp-odd">${ic('warning','s16')}<span><b>Salto de 10 mil km em 2 dias.</b> Fica a conferir; a portaria segue</span></div>`:`<p class="pp-mut">Último: 411.900 km em 27/11</p>`}
-    <div class="wcard pp-cpl"><span class="wci">${ic('link-simple','s16')}</span><span class="tlab"><small>2 carretas engatadas</small><b>${o.jump?'Esperam a conferência':'Somam 480 km pelo engate'}</b></span></div></div>
+    ${o.jump?`<div class="pp-odd">${ic('warning','s16')}<span><b>Salto de 10 mil km em 2 dias.</b> Fica a conferir; a portaria segue</span></div>`:`<p class="pp-mut">Último: 411.900 km em ter 24/11</p>`}
+    <div class="wcard pp-cpl"><span class="wci">${ic('link-simple','s16')}</span><span class="tlab"><small>3 carretas engatadas</small><b>${o.jump?'Esperam a conferência':'Ganham 480 km pelo engate'}</b></span></div></div>
     <div class="pp-keys">${keys}</div><div class="pp-kmf">${btn(o.jump?'Registrar a conferir':'Registrar',{action:1,size:'lg'})}</div></div>`;}
 function phoneKmDone(offline){
   return `<div class="pp-kmph"><div class="pp-kmt"><span class="xb back" ${go('km')} role="button" aria-label="Voltar">${ic('arrow-left','s16')}</span></div>
-   <div class="pp-done ${offline?'off':''}"><span class="halo md">${ic(offline?'cloud-arrow-up':'check','s24')}</span><b>${offline?'Na fila para enviar':'QRT4B22 com 412.380 km'}</b><p>${offline?'412.380 km do QRT4B22. Envia sozinho quando voltar o sinal':'As 2 carretas do C-320 ganharam 480 km pelo engate'}</p></div>
+   <div class="pp-done ${offline?'off':''}"><span class="halo md">${ic(offline?'cloud-arrow-up':'check','s24')}</span><b>${offline?'Na fila para enviar':'QRT4B22 com 412.380 km'}</b><p>${offline?'412.380 km do QRT4B22. Envia sozinho quando voltar o sinal':'As 3 carretas do C-320 ganharam 480 km pelo engate'}</p></div>
    ${offline?`<div class="pp-q">${ic('wifi-slash','s16')}<span><b>1 leitura na fila</b><small>Guardada neste celular</small></span></div>`:''}
    <div class="pp-kmf">${btn('Próximo veículo',{action:1,size:'lg',icon:'arrow-right'})}<span class="undo">Desfazer</span></div></div>`;}
 function phoneVeh(){
@@ -443,7 +443,7 @@ function phoneVeh(){
    <div class="pp-kmcard"><span class="tic">${ic('gauge','s16')}</span><span class="tlab"><small>Km</small><b>412.380 km</b><small>hoje às 07h10 · portaria</small></span>${lk('Registrar','go:km')}</div>
    <section class="pp-msec"><h3 class="msh">Segue o Bitrem florestal<span class="gc">versão 3</span></h3><div class="pp-mcards">${[['p20','','Vence em 1.200 km','02/09'],['r60','w','Vence em 8 dias','14/03'],['ac','','Out/2027','12/10'],['tac','w','Vence em 14/03/2027','14/03/2025']].map(([id,t,d,l])=>{const p=PK[id];return `<div class="pp-mc"><div class="l1"><b>${p.name}</b>${p.reg?tag('Obrigatório'):''}</div><div class="l2">Última em ${l}</div><div class="l3">${sit(t,d)}</div></div>`;}).join('')}</div></section><div class="safe"></div></div>`;}
 function phoneAvulsa(){
-  return phoneList()+`<div class="sheet-ov"><div class="sheet"><div class="phd"><div class="grab"></div><div class="ph"><div class="t"><h2>Preventiva avulsa</h2><p>C-320 · QRT4B22 e 2 carretas</p></div>${xb('go:list')}</div></div><div class="sb">${avulsaBody(1)}</div><div class="pf"><div class="bb">${btn('Cancelar',{variant:'outline'})}${btn('Agendar qua 02/12',{action:1})}</div></div></div></div>`;}
+  return phoneList()+`<div class="sheet-ov"><div class="sheet"><div class="phd"><div class="grab"></div><div class="ph"><div class="t"><h2>Preventiva avulsa</h2><p>C-320 · QRT4B22 e 3 carretas</p></div>${xb('go:list')}</div></div><div class="sb">${avulsaBody(1)}</div><div class="pf"><div class="bb">${btn('Cancelar',{variant:'outline'})}${btn('Marcar sáb 28/11',{action:1})}</div></div></div></div>`;}
 function phone(s){
   switch(s){
     case 'plan': return phonePlan();
