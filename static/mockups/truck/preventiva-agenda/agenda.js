@@ -979,10 +979,87 @@ function cardCompare(){
   const col=(opt,w)=>opt==='v2'?`<div class="ccol" style="width:${w}px"><div class="v2col"><div class="v2h"><span class="v2dot"></span><h3>A agendar</h3><span class="v2n">15</span><span class="v2plus">${ic('plus','s16')}</span></div><div class="v2b">${CC.map((c,i)=>i===1?`<div class="v2slot"></div>`:cardOpt('v2',c)).join('')}</div>${cardOpt('v2',{...CC[1],overlay:1})}</div></div>`:`<div class="ccol ${opt==='ds'?'dsstory':''}" style="width:${w}px"><div class="fx-kb-col"><div class="fx-kb-h"><h3>A agendar</h3><span class="n">15</span></div><div class="fx-kb-b">${CC.map((c,i)=>cardOpt(opt,{...c,hover:i===0})).join('')}</div></div></div>`;
   return `<div class="cmpgrid">${OPTS.map(([k,t,d])=>`<div class="copt"><h3>${t}</h3><p>${d}</p>${col(k,300)}</div>`).join('')}</div>
   <h3 class="cmph">No celular</h3><div class="cmpgrid ph">${OPTS.map(([k,t])=>`<div class="copt"><h3>${t}</h3>${col(k,358)}</div>`).join('')}</div>`;}
-const R={cards:()=>cardCompare(),cw:(s,dev)=>{clean('cw');setTimeout(lift);return withTabs(calWeb(s,dev));},cpl:()=>withPTabs(calPhone('month')),cps:(s)=>{clean('cps');setTimeout(lift);return withPTabs(calPhone(s));},a320:()=>phone('sBig'),a720:()=>phone('sLong'),ag:(s,dev)=>{clean('ag');setTimeout(()=>{lift();reveal(s);});const h=web(s,dev);return s==='noperm'?h:withTabs(h);},phl:()=>withPTabs(phone('list')),phs:(s)=>{clean('phs');setTimeout(()=>{lift();midScroll('phs',s);reveal(s);});return withPTabs(phone(s));},lg:(s,dev)=>{clean('lg');setTimeout(()=>{lift();reveal(s);});const h=listWeb(s,dev);return s==='noperm'?h:withTabs(h);},lpl:()=>withPTabs(listPhone('list')),lps:(s)=>{clean('lps');setTimeout(()=>{lift();midScroll('lps',s);reveal(s);});return withPTabs(listPhone(s));}};
+const R={cards:()=>cardCompare(),cw:(s,dev)=>{clean('cw');setTimeout(lift);return withTabs(calWeb(s,dev));},cpl:()=>withPTabs(calPhone('month')),cps:(s)=>{clean('cps');setTimeout(lift);return withPTabs(calPhone(s));},a320:()=>phone('sBig'),a720:()=>phone('sLong'),ag:(s,dev)=>{clean('ag');gClose();if(GSTATE[s]){setTimeout(()=>{lift();setTimeout(()=>gApply('ag',s),60);});return withTabs(web(s==='gdrawer'?'visit':'board',dev));}setTimeout(()=>{lift();reveal(s);});const h=web(s,dev);return s==='noperm'?h:withTabs(h);},phl:()=>withPTabs(phone('list')),phs:(s)=>{clean('phs');gClose();if(GSTATE[s]){setTimeout(()=>{lift();setTimeout(()=>gApply('phs',s),60);});return withPTabs(phone(s==='gdrawer'?'visit':'list'));}setTimeout(()=>{lift();midScroll('phs',s);reveal(s);});return withPTabs(phone(s));},lg:(s,dev)=>{clean('lg');setTimeout(()=>{lift();reveal(s);});const h=listWeb(s,dev);return s==='noperm'?h:withTabs(h);},lpl:()=>withPTabs(listPhone('list')),lps:(s)=>{clean('lps');setTimeout(()=>{lift();midScroll('lps',s);reveal(s);});return withPTabs(listPhone(s));}};
 function reveal(s){if(s!=='join'&&s!=='joined')return;document.querySelectorAll('[data-ix] .pb,[data-ix] .sb').forEach(pb=>{const t=pb.querySelector('.jn,.jok,.jt');if(!t)return;const z=parseFloat(getComputedStyle(pb.closest('.fx-device')).zoom)||1;pb.scrollTop+=(t.getBoundingClientRect().top-pb.getBoundingClientRect().top)/z-(s==='joined'?140:12);});}
-function boot(){patchNav();F.bind(R);lift();views();themes();
+/* =====================================================================
+   Guia da tela (proposed DS component ScreenGuide): "?" in the top bar,
+   a first-visit nudge, a spotlight tour on the real elements of the
+   current view, a glossary and a one-tap "Isso ajudou?". Never opens
+   by itself twice: dismissal is kept per user and screen.
+   ===================================================================== */
+const GKEY='fx-guide:rafael-lima:preventiva-agenda';
+const gSeen=()=>{try{return localStorage.getItem(GKEY)==='1';}catch(e){return false;}};
+const gMark=()=>{try{localStorage.setItem(GKEY,'1');}catch(e){}};
+const gReset=()=>{try{localStorage.removeItem(GKEY);}catch(e){}};
+const GSTEPS={
+  board:[['.hero.slim','Quanto está vencido, e onde'],['.v2board','Cada preventiva anda da esquerda para a direita'],['.v2board .v2col:first-child .v2card','Toque para ver o conjunto e incluir na OS'],['.v2board .v2col:nth-child(2)','Arraste para Agendada para marcar o dia','drag'],['.vseg.vi','Veja também em lista ou calendário']],
+  list:[['.hero.slim','Quanto está vencido, e onde'],['.kfil','Filtre pelo prazo'],['.lrow','Escolha a linha para abrir o conjunto'],['.lrow .apss','A ação mais comum já está na linha'],['.vseg.vi','Veja também em quadro ou calendário']],
+  cal:[['.calh','Ande pelas semanas ou veja o mês'],['.mgrid,.wkv','Cada dia mostra o que está marcado e as horas livres da oficina'],['.ev,.wev','Toque para abrir o conjunto'],['.vseg.vi','Veja também em quadro ou lista']],
+  drawer:[['.tiles2','Onde está, quanto atrasou e quanto leva'],['.prow','Marque o que fazer agora. Desmarcada, pede o motivo'],['.sec.jn','O que vence perto pode entrar nesta parada'],['.pf','Inclua tudo na OS com um toque']],
+  phone:[['.pp-ptabs','Agenda e Planos ficam aqui'],['.fx-mtabs','Cada etapa numa aba, com a contagem'],['.v2card,.lcard,.agc','Toque no cartão para abrir o conjunto'],['.pfab','Novo: plano, preventiva avulsa ou km'],['.vseg.vi','Veja também em lista ou calendário']],
+  news:[['.v2board .v2col:nth-child(3) .v2card','Novo: juntar na mesma parada. Abra um conjunto no pátio para ver o que cabe','new'],['.v2board .v2col:nth-child(2)','Novo: ao marcar o dia, o cartão espera até você confirmar, com desfazer','new']]};
+const GLOSS=()=>[
+  ['Traços do conjunto',`<span class="sg-vis">${mark([['QRT4B22','cav','w'],['RTF6K38','car',''],['RTE1J77','car','d'],['SRK9H46','car','']])}</span>`,'Um traço por veículo. Vermelho no que venceu, âmbar no que vence esta semana'],
+  ['Prazo',`<span class="sg-vis"><span class="v2pri tone-d">4.300 km de atraso</span><span class="v2pri tone-w">dom 29/11</span><span class="v2pri tone-n">seg 07/12</span></span>`,'Vencida, vence esta semana, mais para frente'],
+  ['Juntar na mesma parada',`<span class="sg-vis"><span class="jai">${ic('link-simple','s16')}</span></span>`,'O que vence perto entra na parada de agora, para o veículo não voltar daqui a poucos dias'],
+  ['Adiada',`<span class="sg-vis"><span class="spl warn">${ic('package','s14')}Adiada · falta peça</span></span>`,'Ficou para depois, com o motivo e quando lembrar'],
+  ['Quando fazer',`<span class="sg-vis"><span class="sg-tg">${ic('road-horizon','s14')}km</span><span class="sg-tg">${ic('calendar-blank','s14')}dias</span><span class="sg-tg">${ic('gauge','s14')}horas</span><span class="sg-tg">${ic('calendar-check','s14')}data</span></span>`,'A preventiva vence pelo que chegar primeiro']];
+const G2={app:null,steps:[],i:0,lastApp:null};
+const gScreen=app=>app.querySelector('.fx-screen');
+const gZoom=app=>parseFloat(getComputedStyle(app.querySelector('.fx-device')).zoom)||1;
+function gLayer(app){const sc=gScreen(app);let l=sc.querySelector(':scope>.sg-layer');if(!l){l=document.createElement('div');l.className='sg-layer';sc.appendChild(l);}return l;}
+function gClose(app){(app?[app]:[...document.querySelectorAll('fx-app')]).forEach(a=>{const sc=gScreen(a);sc&&sc.querySelectorAll(':scope>.sg-layer,:scope>.sg-nudge,:scope>.sg-gloss').forEach(x=>x.remove());});if(!app||G2.app===app)G2.app=null;}
+function gKind(app){if(app.querySelector('[data-ix]:not([hidden]) .pnl,.drawer,.sheet-ov .sheet'))return 'drawer';if(app.querySelector('.fx-device.phone'))return 'phone';if(app.querySelector('.calv'))return 'cal';if(app.querySelector('.lv'))return 'list';return 'board';}
+function gRect(app,el){const sc=gScreen(app),z=gZoom(app),a=el.getBoundingClientRect(),b=sc.getBoundingClientRect();return {x:(a.left-b.left)/z,y:(a.top-b.top)/z,w:a.width/z,h:a.height/z,W:b.width/z,H:b.height/z};}
+function gStart(app,set,at=0){gClose();gMark();G2.app=app;G2.lastApp=app;
+  const kind=set||gKind(app);G2.steps=(GSTEPS[kind]||GSTEPS.board).filter(([sel])=>app.querySelector(sel));if(!G2.steps.length){G2.app=null;return;}G2.i=Math.max(0,Math.min(at,G2.steps.length-1));G2.news=kind==='news';gShow();}
+function gShow(){const app=G2.app;if(!app||!G2.steps[G2.i])return;const [sel,txt,fx]=G2.steps[G2.i];const el=app.querySelector(sel);if(!el){gClose(app);return;}
+  try{el.scrollIntoView({block:'nearest',inline:'nearest'});}catch(e){}
+  const r=gRect(app,el),pad=6,l=gLayer(app);const last=G2.i===G2.steps.length-1;const n=G2.steps.length;
+  const hole={x:Math.max(4,r.x-pad),y:Math.max(4,r.y-pad),w:Math.min(r.w+pad*2,r.W-8),h:Math.min(r.h+pad*2,r.H-8)};
+  const cw=Math.min(300,r.W-24);const below=hole.y+hole.h+12+150<r.H;const cy=below?hole.y+hole.h+12:Math.max(12,hole.y-12-160);
+  const cx=Math.max(12,Math.min(hole.x,r.W-cw-12));const side=hole.h>r.H*.55;
+  const sx=hole.x+hole.w+12+cw<r.W-8?hole.x+hole.w+12:hole.x-12-cw>8?hole.x-12-cw:Math.max(12,Math.min(hole.x+hole.w-cw-12,r.W-cw-12));
+  const pos=side?{left:sx,top:Math.max(12,Math.min(hole.y+16,r.H-200))}:{left:cx,top:cy};
+  l.innerHTML=`<div class="sg-hole" style="left:${hole.x}px;top:${hole.y}px;width:${hole.w}px;height:${hole.h}px"></div>
+    ${fx==='drag'?gGhost(app,r):''}
+    <div class="sg-card" role="dialog" aria-label="Guia da tela" style="left:${pos.left}px;top:${pos.top}px;width:${cw}px">
+      <div class="sg-ch"><span class="sg-st">${fx==='new'?'<b class="sg-new">Novo</b>':''}${G2.i+1} de ${n}</span><span class="sg-x" role="button" tabindex="0" data-sg="close" aria-label="Fechar">${ic('x','s14')}</span></div>
+      <p class="sg-tx">${txt}</p>
+      ${last?`<span class="lk sg-gl" data-sg="gloss" role="button" tabindex="0">${ic('info','s14')}O que é cada coisa</span><div class="sg-fb"><span>Isso ajudou?</span><span class="sg-yn" data-sg="yes" role="button" tabindex="0">Sim</span><span class="sg-yn" data-sg="no" role="button" tabindex="0">Não</span></div>`:''}
+      <div class="sg-ac">${G2.i?`<span data-sg="prev">${btn('Voltar',{variant:'ghost',size:'sm'})}</span>`:'<span></span>'}<span data-sg="${last?'close':'next'}">${btn(last?'Entendi':'Próximo',{action:1,size:'sm'})}</span></div></div>`;}
+function gGhost(app,r){const card=app.querySelector('.v2board .v2col:first-child .v2card');if(!card)return '';const c=gRect(app,card);
+  return `<div class="sg-ghost" style="left:${c.x}px;top:${c.y}px;width:${c.w}px;--dx:${r.x+16-c.x}px;--dy:${r.y+60-c.y}px">${card.outerHTML.replace(/data-id="[^"]*"/,'')}</div>`;}
+function gNudge(app){if(!app)return;gClose(app);const btnEl=app.querySelector('.sg-q');if(!btnEl)return;const r=gRect(app,btnEl);const sc=gScreen(app);
+  const w=260,left=Math.max(12,Math.min(r.x+r.w-w,r.W-w-12));const n=document.createElement('div');n.className='sg-nudge';n.setAttribute('role','status');n.style.cssText=`left:${left}px;top:${r.y+r.h+10}px;width:${w}px;--ax:${r.x+r.w/2-left}px`;
+  n.innerHTML=`<b>Novo por aqui?</b><p>Veja a agenda em 30 segundos</p><div class="sg-ac"><span data-sg="later">${btn('Agora não',{variant:'ghost',size:'sm'})}</span><span data-sg="go">${btn('Ver',{variant:'secondary',size:'sm'})}</span></div>`;
+  sc.appendChild(n);clearTimeout(G2.nt);if(!document.documentElement.classList.contains('fx-frame-mode'))G2.nt=setTimeout(()=>{if(n.isConnected){n.remove();gMark();}},8000);}
+function gGloss(app){const sc=gScreen(app);const l=sc.querySelector(':scope>.sg-layer');if(l)l.remove();
+  const g=document.createElement('div');g.className='sg-gloss';g.setAttribute('role','dialog');g.setAttribute('aria-label','O que é cada coisa');
+  g.innerHTML=`<div class="sg-gp"><div class="sg-gh"><b>O que é cada coisa</b><span class="sg-x" role="button" tabindex="0" data-sg="close" aria-label="Fechar">${ic('x','s14')}</span></div>${GLOSS().map(([t,v,d])=>`<div class="sg-gi">${v}<b>${t}</b><p>${d}</p></div>`).join('')}</div>`;sc.appendChild(g);G2.app=app;}
+function gInject(){document.querySelectorAll('fx-app').forEach(app=>{const k=app.querySelector('[data-render]');if(!k||!/^(ag|phs|phl|lg|lps|lpl|cw|cps|cpl)$/.test(k.dataset.render))return;const right=app.querySelector('.fx-right');if(!right||right.querySelector('.sg-q'))return;
+  right.insertAdjacentHTML('afterbegin',`<span class="sg-q" role="button" tabindex="0" aria-label="Guia da tela" data-tip="Guia da tela" data-sg="open">${ic('question','s16')}<i class="sg-dot" hidden></i></span>`);});}
+function gDot(app,on){const d=app&&app.querySelector('.sg-q .sg-dot');if(d)d.hidden=!on;}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-sg]');const app=e.target.closest('fx-app');if(app)G2.lastApp=app;if(t&&t.dataset.sg==='reset'){e.preventDefault();gReset();const ap=document.querySelector('fx-app [data-render="ag"]')?.closest('fx-app');if(ap){ap.scrollIntoView({block:'center'});setTimeout(()=>gNudge(ap),500);}return;}if(!t||!app)return;e.preventDefault();e.stopPropagation();const a=t.dataset.sg;
+  if(a==='open'){gDot(app,false);gStart(app,app.dataset.sgNews?'news':null);delete app.dataset.sgNews;}
+  else if(a==='next'){G2.i++;gShow();}else if(a==='prev'){G2.i--;gShow();}
+  else if(a==='close'){gClose(app);}else if(a==='gloss'){gGloss(app);}
+  else if(a==='later'){gMark();gClose(app);}else if(a==='go'){gStart(app);}
+  else if(a==='yes'||a==='no'){const fb=t.closest('.sg-fb');if(fb)fb.innerHTML=`<span>${a==='yes'?'Obrigado':'Obrigado. Vamos melhorar este guia'}</span>`;}
+  else if(a==='reset'){gReset();const first=document.querySelector('fx-app [data-render="ag"]');if(first){const ap=first.closest('fx-app');ap.scrollIntoView({block:'center'});setTimeout(()=>gNudge(ap),400);}}},true);
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName))return;
+  if(e.key==='?'){const app=G2.lastApp||document.querySelector('fx-app [data-render="ag"]')?.closest('fx-app');if(app){e.preventDefault();gStart(app);}return;}
+  if(!G2.app)return;if(e.key==='Escape'){gClose(G2.app);e.stopImmediatePropagation();}else if(e.key==='ArrowRight'&&G2.steps.length&&G2.i<G2.steps.length-1){G2.i++;gShow();}else if(e.key==='ArrowLeft'&&G2.i>0){G2.i--;gShow();}},true);
+/* states of the bar: each one opens the guide on the apps of that bar */
+const GSTATE={gfirst:1,gtour:1,gdrag:1,gend:1,ggloss:1,gnew:1,gdrawer:1};
+function gApply(k,s){const els=[...document.querySelectorAll(`[data-render="${k}"]`)];const tgt=els.find(el=>el.closest('.fx-fm-target'))||els[0];[tgt].filter(Boolean).forEach(el=>{const app=el.closest('fx-app');if(!app)return;gClose(app);
+  if(s==='gfirst')gNudge(app);else if(s==='gtour')gStart(app,null,0);else if(s==='gdrag')gStart(app,null,3);else if(s==='gend')gStart(app,null,99);
+  else if(s==='ggloss')gGloss(app);else if(s==='gnew'){gDot(app,true);app.dataset.sgNews='1';if(k==='ag')gStart(app,'news',0);}else if(s==='gdrawer')gStart(app,'drawer',0);});}
+function gBoot(){gInject();if(!gSeen()&&!document.documentElement.classList.contains('fx-frame-mode')){const ap=document.querySelector('fx-app [data-render="ag"]')?.closest('fx-app');if(ap)setTimeout(()=>gNudge(ap),900);}}
+
+function boot(){patchNav();gInject();F.bind(R);lift();views();themes();
   document.querySelectorAll('.states button').forEach(b=>b.addEventListener('click',()=>setTimeout(lift)));
+  gBoot();
   let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120);});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(boot));else setTimeout(boot);
 })();

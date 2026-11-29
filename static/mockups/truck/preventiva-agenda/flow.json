@@ -3,6 +3,10 @@
   "mockup": "index.html",
   "lanes": [
     {
+      "id": "guide",
+      "title": "Guia da tela"
+    },
+    {
       "id": "views",
       "title": "Visões"
     },
@@ -48,6 +52,87 @@
     }
   ],
   "frames": [
+    {
+      "id": "sg-first",
+      "lane": "guide",
+      "label": "Primeira vez nesta tela",
+      "frame": "notebook-1",
+      "state": "gfirst",
+      "hint": "Convite pequeno no ?, some em 8 s e não volta"
+    },
+    {
+      "id": "sg-1",
+      "lane": "guide",
+      "label": "Guia · passo 1",
+      "frame": "notebook-1",
+      "state": "gtour",
+      "hint": "Destaque no elemento real, 1 de 5"
+    },
+    {
+      "id": "sg-drag",
+      "lane": "guide",
+      "label": "Guia · arrastar",
+      "frame": "notebook-1",
+      "state": "gdrag",
+      "hint": "O cartão se move até Agendada"
+    },
+    {
+      "id": "sg-end",
+      "lane": "guide",
+      "label": "Guia · fim",
+      "frame": "notebook-1",
+      "state": "gend",
+      "hint": "O que é cada coisa e Isso ajudou"
+    },
+    {
+      "id": "sg-gloss",
+      "lane": "guide",
+      "label": "O que é cada coisa",
+      "frame": "notebook-1",
+      "state": "ggloss",
+      "hint": "Os desenhos explicados"
+    },
+    {
+      "id": "sg-new",
+      "lane": "guide",
+      "label": "Mudou desde a última vez",
+      "frame": "notebook-1",
+      "state": "gnew",
+      "hint": "Ponto no ? e só o que mudou"
+    },
+    {
+      "id": "sg-drawer",
+      "lane": "guide",
+      "label": "Guia · gaveta",
+      "frame": "notebook-1",
+      "state": "gdrawer",
+      "hint": "Passos da gaveta aberta"
+    },
+    {
+      "id": "sg-ph",
+      "lane": "guide",
+      "label": "Celular · guia",
+      "frame": "celular-2",
+      "state": "gtour",
+      "hint": "Passos do celular"
+    },
+    {
+      "id": "sg-phgloss",
+      "lane": "guide",
+      "label": "Celular · o que é cada coisa",
+      "frame": "celular-2",
+      "state": "ggloss",
+      "hint": "Folha de baixo"
+    },
+    {
+      "id": "sg-dark",
+      "lane": "guide",
+      "label": "Escuro · guia",
+      "frame": "notebook-1",
+      "state": "gtour",
+      "hint": "Só tokens do tema",
+      "theme": "dark"
+    },
     {
       "id": "v-board",
       "lane": "views",
@@ -1057,6 +1142,26 @@
       "from": "board",
       "to": "partial",
       "label": "Cartão da Feita"
+    },
+    {
+      "from": "sg-first",
+      "to": "sg-1",
+      "label": "Ver"
+    },
+    {
+      "from": "sg-1",
+      "to": "sg-drag",
+      "label": "Próximo"
+    },
+    {
+      "from": "sg-drag",
+      "to": "sg-end",
+      "label": "Próximo"
+    },
+    {
+      "from": "sg-end",
+      "to": "sg-gloss",
+      "label": "O que é cada coisa"
     }
   ],
   "notes": [

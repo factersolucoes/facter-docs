@@ -1,6 +1,46 @@
 {
-  "generatedAt": "2026-11-29T19:59:04.760Z",
+  "generatedAt": "2026-11-29T20:17:47.751Z",
   "frames": {
+    "sg-first": {
+      "width": 1440,
+      "height": 900
+    },
+    "sg-1": {
+      "width": 1440,
+      "height": 900
+    },
+    "sg-drag": {
+      "width": 1440,
+      "height": 900
+    },
+    "sg-end": {
+      "width": 1440,
+      "height": 900
+    },
+    "sg-gloss": {
+      "width": 1440,
+      "height": 900
+    },
+    "sg-new": {
+      "width": 1440,
+      "height": 900
+    },
+    "sg-drawer": {
+      "width": 1440,
+      "height": 900
+    },
+    "sg-ph": {
+      "width": 414,
+      "height": 868
+    },
+    "sg-phgloss": {
+      "width": 414,
+      "height": 868
+    },
+    "sg-dark": {
+      "width": 1440,
+      "height": 900
+    },
     "v-board": {
       "width": 1440,
       "height": 900
