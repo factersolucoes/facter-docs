@@ -1019,3 +1019,6 @@
 .pp-ein.err{background:hsl(var(--danger-soft)/.35);box-shadow:inset 0 0 0 1.5px hsl(var(--danger)/.45)}
 .pp-ein .pp-ferr{margin:0}
 .pp-sug2.focus{box-shadow:0 0 0 2px hsl(var(--card)),0 0 0 4px hsl(var(--ring)/.6)}
+.fx-btn.action[disabled],.fx-btn.default[disabled]{background:hsl(var(--primary))!important;color:hsl(var(--primary-foreground))!important;opacity:.45}
+.pf .bb>span{display:flex;flex:1}.pf .bb>span:first-child:not(:last-child){flex:none}.pf .bb>span>.fx-btn{flex:1}
+.pf .bb>span:last-child:not(:first-child){display:flex!important;flex:1 1 auto!important;min-width:0}.pf .bb>span:last-child:not(:first-child)>.fx-btn{flex:1;width:100%}

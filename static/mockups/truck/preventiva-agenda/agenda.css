@@ -2042,3 +2042,6 @@
 .fx-mc-day .ffd.r{left:auto;right:-2px;transform:none}
 .wcard .tlab{min-width:0}.wcard .wsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vplk{text-decoration:underline;text-decoration-color:hsl(var(--primary)/.35);text-underline-offset:3px;cursor:pointer}
+.fx-btn.action[disabled],.fx-btn.default[disabled]{background:hsl(var(--primary))!important;color:hsl(var(--primary-foreground))!important;opacity:.45}
+.pf .bb>span{display:flex;flex:1}.pf .bb>span:first-child:not(:last-child){flex:none}.pf .bb>span>.fx-btn{flex:1}
+.pf .bb>span:last-child:not(:first-child){display:flex!important;flex:1 1 auto!important;min-width:0}.pf .bb>span:last-child:not(:first-child)>.fx-btn{flex:1;width:100%}
