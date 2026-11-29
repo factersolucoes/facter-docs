@@ -306,7 +306,7 @@
       "label": "Plano no cavalo",
       "frame": "notebook-1",
       "state": "veh",
-      "hint": "Última, próxima e as leituras com a fonte"
+      "hint": "Próxima parada primeiro, 90 dias numa linha com datas, o plano e o km ao lado"
     },
     {
       "id": "vehcar",
@@ -315,6 +315,31 @@
       "frame": "notebook-1",
       "state": "vehcar",
       "hint": "Km pelo engate, engate por engate"
+    },
+    {
+      "id": "vehcar-ph",
+      "lane": "veiculo",
+      "label": "Celular · carreta",
+      "frame": "celular-1",
+      "state": "vehcar",
+      "hint": "Km pelo engate"
+    },
+    {
+      "id": "veh-1180",
+      "lane": "veiculo",
+      "label": "1180 · escuro",
+      "frame": "notebook-2",
+      "state": "veh",
+      "hint": "Só tokens do tema",
+      "theme": "dark"
+    },
+    {
+      "id": "veh-tp",
+      "lane": "veiculo",
+      "label": "Tablet em pé",
+      "frame": "notebook-4",
+      "state": "veh",
+      "hint": "Uma coluna; o km embaixo"
     },
     {
       "id": "sap",
