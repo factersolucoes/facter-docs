@@ -85,10 +85,10 @@ const filters=(o={},n=[5,2,1])=>`<div class="pp-toolbar"><span class="fx-searchf
   <span class="pp-sortg" role="button">${ic('sort-ascending','s16')}Mais vencidas primeiro${ic('caret-down','s14')}</span></div>`;
 const STI={d:'warning',w:'clock','':'check-circle'};
 function planCard(r,o={}){const st=r.st[0];
-  return `<div class="pp-card ${o.on===r.id||o.hl===r.id?'pp-on':''}" role="button" tabindex="0" ${r.id==='bit'?go('draft'):r.id==='sca'?go('sap'):r.id==='mk'?go('hours'):''}>
+  return `<div class="pp-card ${o.on===r.id||o.hl===r.id?'pp-on':''}" role="button" tabindex="0" ${r.id==='bit'?go('draft'):r.id==='sca'?go('sap'):r.id==='mk'?go('hours'):''}><div class="pp-ci">
     <div class="pp-ct"><span class="pp-cic">${ic(r.pic||'link-simple','s20')}</span><span class="pp-cn"><b title="${esc(r.name)}">${r.name}</b><small title="${esc(r.type||'')}">${r.type||'Modelo de conjunto'}</small></span>${r.sap?tag('SAP','sap'):''}${o.hl===r.id?tag('Novo','new'):''}</div>
     <div class="pp-cs"><span><small>Vale para</small><b class="p">${r.to}</b></span><span><small>Pacotes</small><b>${r.n}</b></span><span><small>Atualizado</small><b>${r.ud||'02/11'}</b></span></div>
-    <div class="pp-cb"><span class="pp-cst ${st||'ok'}">${ic(STI[st]||'check-circle','s16')}${r.st[1]}</span><span class="lk">Ver o plano ›</span><span class="pp-pm" role="button" aria-label="Mais ações de ${esc(r.name)}" ${r.id==='rod'?go('archive'):''}>${ic('dots-three-vertical-bold','s16')}</span></div></div>`;}
+    <div class="pp-cb"><span class="pp-cst ${st||'ok'}">${ic(STI[st]||'check-circle','s16')}${r.st[1]}</span><span class="lk">Ver o plano ›</span><span class="pp-pm" role="button" aria-label="Mais ações de ${esc(r.name)}" ${r.id==='rod'?go('archive'):''}>${ic('dots-three-vertical-bold','s16')}</span></div></div></div>`;}
 const planRow=planCard;
 const thead=()=>'';
 function noPlanCard(after){const items=after?[['3 cavalos novos','QRT7A10, QRT7A11 e QRT7A12','truck','']]:[['14 bitrens florestais','42 veículos','link-simple','go:newpick'],['3 cavalos novos','QRT7A10, QRT7A11 e QRT7A12','truck','']];
@@ -472,7 +472,7 @@ web=function(s,dev){if(s==='pkgdate'){const cls=dev==='tabp'?'pp-tp':dev!=='web'
 function titles(k,s){document.querySelectorAll(`[data-render="${k}"]`).forEach(el=>{const app=el.closest('fx-app');if(!app)return;const [eb,tt]=k==='ph'?phTitle(s):titleOf(s);const e1=app.querySelector('.fx-eb'),e2=app.querySelector('.fx-tt');if(e1)e1.textContent=eb;if(e2){e2.textContent=tt;e2.title=tt;}
   if(k!=='pl')return;const LIST=['list','new','newpick','saved','archive','archived','loading','first','firstB','nores','noperm','error','sBig','sLong'];const isList=LIST.includes(s);
   app.querySelector('.fx-device')?.classList.toggle('pp-plain',isList);app.querySelector('.fx-body')?.classList.toggle('pp-p6',isList);
-  let cr=app.querySelector('.pp-crumb');const cons=app.querySelector('.fx-cons');if(cons&&!cr){cr=document.createElement('div');cr.className='fx-crumb pp-crumb';cr.textContent='Planos de preventiva';cons.before(cr);}
+  let cr=app.querySelector('.pp-crumb');const cons=app.querySelector('.fx-cons');if(cons&&!cr){cr=document.createElement('div');cr.className='fx-crumb pp-crumb';cr.textContent='Preventiva';cons.before(cr);}
   const ct=app.querySelector('.fx-ct');if(!ct)return;let nt=app.querySelector('.pp-ntabs');if(!nt){nt=document.createElement('div');nt.className='pp-ntabs';nt.setAttribute('role','tablist');ct.appendChild(nt);}
   const sec=eb==='Veículos'?'':(eb==='Preventiva'&&tt==='Agenda')?'Agenda':'Planos';const on=!!sec&&eb==='Preventiva'&&!isList;nt.hidden=!on;if(e2)e2.hidden=on;nt.innerHTML=['Agenda','Planos'].map(t=>`<span class="${t===sec?'on':''}" role="tab" aria-selected="${t===sec}">${t}</span>`).join('');});}
 const phTitle=s=>({plan:['Planos','Bitrem florestal'],pkg:['Planos','Bitrem florestal'],veh:['Veículos','QRT4B22'],km:['Portaria','Km'],kmjump:['Portaria','Km'],kmdone:['Portaria','Km'],offline:['Portaria','Km']})[s]||['Preventiva','Planos'];

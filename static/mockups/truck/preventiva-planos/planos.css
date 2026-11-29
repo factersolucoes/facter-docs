@@ -591,3 +591,12 @@
 .pp-sectabs{align-self:stretch;box-shadow:inset 0 -1px 0 hsl(var(--border)/.7);border-bottom:0}
 @container pp (max-width:760px){.pp-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.pp-stat{padding:12px 14px}.pp-stat b{font-size:20px}}
 @container pp (max-width:520px){.pp-stats{grid-template-columns:minmax(0,1fr)}}
+.pp-chips .fx-fchip.pp-all.on{background:hsl(var(--primary)/.11)!important;color:hsl(var(--primary-ink))!important}
+.pp-chips .fx-fchip.pp-all.on b{color:hsl(var(--primary-ink))}
+.dark .pp-chips .fx-fchip.pp-all.on{background:hsl(var(--primary)/.22)!important;color:hsl(var(--info-ink))!important}
+.pp-list .pp-cards{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.pp-pw .pp-cards,.pp-list .pp-pw .pp-cards{grid-template-columns:minmax(0,1fr)}
+.pp-cards>.pp-card{container-type:inline-size;container-name:card}
+.pp-ci{display:flex;flex-direction:column;gap:14px;width:100%}
+@container card (min-width:900px){.pp-ci{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);grid-template-areas:"t s" "b s";column-gap:24px;row-gap:10px;align-items:center}.pp-ct{grid-area:t}.pp-cs{grid-area:s}.pp-cb{grid-area:b}}
+
