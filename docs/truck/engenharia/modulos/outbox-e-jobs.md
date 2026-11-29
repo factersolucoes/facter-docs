@@ -25,7 +25,7 @@ O relay precisa ler o outbox de todas as empresas. Em vez de `BYPASSRLS`, ele te
 
 Cada job (`ScheduledJob { name, pattern, run(periodKey) }`) vira um agendador do BullMQ no fuso `America/Sao_Paulo`. A chave do período é o minuto do disparo (`2026-11-29T03:00`). O `ScheduledJobRunner` pega um advisory lock em (job, período), roda só se `platform.scheduled_job_runs` não tiver a linha e grava a linha quando o job termina: o segundo worker espera, acha a linha e pula; job que falhou não deixa linha e roda de novo.
 
-**Falta (entra com a 2.16):** o job diário que passa empresa por empresa. Listar as empresas fora de um contexto exige a mesma solução do relay (papel próprio com política só de leitura em `organizations`); fica para quando o primeiro job real existir.
+**Job diário empresa por empresa (2.16):** o `preventive-due-daily` lista as empresas pelo papel do relay, que pode ler só a coluna `id` de `organizations` (política `organizations_relay_list`, migration 0071; para o Postgres planejar a política de membros, o papel também lê três colunas de `identity.memberships`), e processa cada empresa na transação dela, com falha isolada.
 
 ## Processo e configuração
 
@@ -36,7 +36,7 @@ Cada job (`ScheduledJob { name, pattern, run(periodKey) }`) vira um agendador do
 
 ## Consumidores e eventos
 
-Nenhum consumidor real ainda: a lista `EVENT_CONSUMERS` do `WorkerModule` nasce vazia e a 2.16 (motor de vencimento) põe os primeiros. Os eventos de km (`meter_reading.accepted`, com `via` = `recorded`, `confirmed`, `correction` ou `install`; `meter_reading.needs_review`; `meter_install.recorded`) já são gravados pela 2.12, e o `trailer_km.recorded` (o km que cada carreta ganhou ou perdeu por estorno) pela 2.13.
+Primeiro consumidor (2.16): `preventive-due`, que recalcula o vencimento do veículo em `meter_reading.accepted`, `trailer_km.recorded`, `work_order_service.position_completed` e `.completed`, `maintenance_plan.version_published`, `vehicle_plan.assigned` e `plan_exception.*`. Os eventos de km (`meter_reading.accepted`, com `via` = `recorded`, `confirmed`, `correction` ou `install`; `meter_reading.needs_review`; `meter_install.recorded`) já são gravados pela 2.12, e o `trailer_km.recorded` (o km que cada carreta ganhou ou perdeu por estorno) pela 2.13.
 
 ## Débitos conscientes
 

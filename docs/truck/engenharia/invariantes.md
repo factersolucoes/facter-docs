@@ -151,6 +151,22 @@ Pneus entram no lançamento (decidido em 26/09/2026). Os invariantes do ciclo de
 | CHK-6 | Resultado só para veículo que estava no alvo (veículo ou conjunto) quando o checklist começou | Domínio + banco (alvo congelado em checklist_vehicles, FK da resposta) | ✅ 3.2.2 |
 | CHK-7 | Só se executa versão publicada de modelo ativo | Domínio | ✅ 3.2.2 |
 
+## Preventiva (`PRV`)
+
+| Id | Invariante | Garantia | Situação |
+| --- | --- | --- | --- |
+| PRV-1 | Versão publicada do plano não muda; versão nova só sobre a última | Banco (gatilho, unique do número, check `based_on = number - 1`) + domínio (409 com o que mudou) | ✅ 2.15, `plans.constraints.spec.ts`, duas pessoas salvando: uma 409 |
+| PRV-2 | Um alvo tem no máximo um plano ativo | Banco (unique parcial) | ✅ 2.15 |
+| PRV-3 | Um veículo segue no máximo um plano por vez, histórico sem sobreposição | Banco (exclude) + domínio (`resolvePlan`, precedência conjunto > modelo > tipo) | ✅ 2.15 |
+| PRV-4 | Toda preventiva tem ao menos um gatilho e um serviço, gatilhos de tipos distintos | Domínio (`validatePlanVersion`) + banco (unique, check por tipo) | ✅ 2.15 |
+| PRV-5 | "Inclui outra" fica na mesma versão e no mesmo papel de veículo, sem ciclo | Domínio | ✅ 2.15 |
+| PRV-6 | Um ciclo por (veículo, linha, número) e no máximo um aberto por linha | Banco (unique + unique parcial) + domínio (trava por veículo) | ✅ 2.16, três atualizações ao mesmo tempo criam um ciclo |
+| PRV-8 | O ciclo fecha só pela conclusão real do serviço, com data e km da conclusão; o próximo parte dali | Domínio (único caminho, `completionOf`) + banco (ciclo só fecha) | ✅ 2.16 |
+| PRV-9 | Com gatilho de km e sem leitura válida (ou com a última a conferir), a situação é "Sem km" | Banco (check em `preventive_due`) + domínio (`evaluateDue`) | ✅ 2.16 |
+| PRV-14 | Exceção vale para um veículo e uma preventiva, com motivo; no máximo uma ativa por par | Banco (check, unique parcial) | ✅ 2.15 |
+| PRV-15 | Concluir uma preventiva que inclui outra fecha os ciclos das incluídas na mesma transação | Domínio | ✅ 2.16 |
+| PRV-16 | Concluir em parte reinicia só as linhas feitas; posição listada não feita mantém a linha vencida | Domínio (`completionOf`) | ✅ 2.16 |
+
 ## Indicadores (`KPI`)
 
 | Id | Invariante | Garantia | Situação |

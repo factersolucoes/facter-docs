@@ -1,0 +1,28 @@
+---
+title: "Preventiva"
+sidebar_position: 12
+tags: [engenharia, preventiva, planos, vencimento]
+---
+
+# Preventiva (planos e vencimento)
+
+Contexto `modules/preventive` (2.15 e 2.16, 29/11/2026; migrations `0070_maintenance_plans` e `0071_preventive_due`). Desenho e decisões no [plano da preventiva](../../projeto/preventiva-implementacao.md), seções 3.5 e 3.6. Conversa com `assets` e `maintenance` só pelas portas `VehicleProfiles`, `KmForPlanning` e `ServiceHistoryPort`, e pelos eventos.
+
+## Planos
+
+- **Alvo:** modelo de conjunto (tipo de conjunto e carroceria das carretas), modelo (marca e modelo normalizados, `vehicles.model_key`) ou tipo de veículo (tipo, eixos, tração calculada dos eixos cadastrados, carroceria). Um plano ativo por alvo (PRV-2).
+- **Versão:** salvar publica a versão inteira sobre `basedOnNumber`; outra pessoa antes, 409 `PLAN_VERSION_CONFLICT` com `planConflict` (por preventiva, o que mudou de cada lado). O rascunho fica no aparelho.
+- **Preventiva:** papel do veículo, gatilhos (o que vier primeiro), janela única de aviso (aparece e pode juntar), "inclui outra", obrigatório, serviços com escopo de posição (`none`, `all`, `listed`, nos níveis da 2.14) e tempo.
+- **Atribuição:** resolvida pelo sistema (`resolvePlan`): conjunto > modelo > tipo, o mais específico ganha; a carreta segue o conjunto em que está; o cavalo segue o conjunto que puxa ou puxou por último. Reescrita ao salvar, arquivar, restaurar e no job diário.
+
+## Vencimento
+
+- **Linha:** veículo + preventiva (`lineage_key`) + serviço. Um ciclo aberto por linha; a chave natural impede duplicar.
+- **Início:** pelo último serviço feito (`service_last_done`) quando o plano conta pelo histórico; senão, hoje e o km de agora.
+- **Fecha:** só pela conclusão real depois do início; com posições listadas, todas feitas. O próximo ciclo começa na conclusão. Preventiva que inclui outra, feita por inteiro, fecha a incluída.
+- **Situação** (`evaluateDue`): vencida, esta semana (até domingo, no fuso da empresa), a vencer (dentro da janela), em dia, sem km (gatilho de km sem leitura, ou a última a conferir). Data prevista pelo km por dia.
+- **Quando recalcula:** consumidor `preventive-due` no worker e job diário às 02h. A requisição só lê `preventive_due`.
+
+## Débitos
+
+Sugeridos (2.22); impacto com vencidas e "começam do km de hoje"; junção de três vias; entitlement do módulo; `agenda_cards` (2.17); horas de motor; eventos de engate saindo de `assets` (hoje o job diário reatribui).

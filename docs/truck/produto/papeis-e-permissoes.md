@@ -84,6 +84,14 @@ A proposta [Detalhe da OS, repensado por papel](./propostas/detalhe-da-os-por-pa
 | `meter.correct` | Corrigir uma leitura (leitura nova no mesmo medidor) e registrar troca de painel ou de medidor | E | E | E | — | — | — | — | — | — | — | — | — |
 | `meter.review` | Confirmar ou corrigir o km a conferir (leitura com salto estranho) | E | E | B | — | — | — | — | — | — | — | — | — |
 
+## Preventiva: planos e vencimento
+
+| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Lei |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `maintenance_plan.view` | Ver planos, versões, veículos do plano e exceções | E | E | B | B | — | — | — | — | — | — | — | E |
+| `maintenance_plan.manage` | Criar, salvar versão, arquivar e restaurar plano; exceções | E | E | — | — | — | — | — | — | — | — | — | — |
+| `preventive.view` | Ver o vencimento das preventivas (agenda e veículo) | E | E | B | B | — | — | — | — | — | — | — | E |
+
 ## Oficina: ordens de serviço
 
 | Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Lei |
