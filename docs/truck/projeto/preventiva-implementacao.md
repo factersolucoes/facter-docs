@@ -51,9 +51,9 @@ Os dois mockups leem o mesmo dado (`static/mockups/truck/_data/preventiva.js`: B
 
 Telemetria (Sascar, Autotrac, Cobli) e conformidade (atrasou, adiantou, vida útil gasta) ficam no Analytics, pilar Prevenção. Ver seção 8.
 
-## 2. Decisões abertas que travam código
+## 2. Decisões que travavam código
 
-São as cinco da seção "Para decidir" do mockup de planos. Cada uma tem um padrão recomendado: se a dona do produto não decidir até a fatia indicada, o código segue o padrão e a decisão fica registrada no plano de execução.
+**Aprovadas em 29/11/2026 pela dona do produto, todas no padrão recomendado abaixo.** São as cinco da seção "Para decidir" do mockup de planos.
 
 | # | Decisão | Padrão recomendado | Trava |
 | --- | --- | --- | --- |
