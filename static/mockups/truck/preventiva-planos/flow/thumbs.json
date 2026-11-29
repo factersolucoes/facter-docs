@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T18:58:56.681Z",
+  "generatedAt": "2026-11-29T19:05:10.669Z",
   "frames": {
     "list": {
       "width": 1440,
@@ -121,18 +121,6 @@
       "width": 1440,
       "height": 900
     },
-    "kmpick": {
-      "width": 414,
-      "height": 868
-    },
-    "kmnf": {
-      "width": 414,
-      "height": 868
-    },
-    "kmcpl": {
-      "width": 414,
-      "height": 868
-    },
     "veh": {
       "width": 1440,
       "height": 900
@@ -241,22 +229,6 @@
       "width": 414,
       "height": 868
     },
-    "p-km": {
-      "width": 414,
-      "height": 868
-    },
-    "p-kmjump": {
-      "width": 414,
-      "height": 868
-    },
-    "p-kmdone": {
-      "width": 414,
-      "height": 868
-    },
-    "p-offline": {
-      "width": 414,
-      "height": 868
-    },
     "p-veh": {
       "width": 414,
       "height": 868
@@ -267,10 +239,6 @@
     },
     "p-first": {
       "width": 414,
-      "height": 868
-    },
-    "p320": {
-      "width": 344,
       "height": 868
     },
     "p320l": {
@@ -317,7 +285,67 @@
       "width": 414,
       "height": 868
     },
-    "d-km": {
+    "g-start": {
+      "width": 414,
+      "height": 868
+    },
+    "g-search": {
+      "width": 414,
+      "height": 868
+    },
+    "g-km": {
+      "width": 414,
+      "height": 868
+    },
+    "g-cpl": {
+      "width": 414,
+      "height": 868
+    },
+    "g-cplx": {
+      "width": 414,
+      "height": 868
+    },
+    "g-done": {
+      "width": 414,
+      "height": 868
+    },
+    "g-nf": {
+      "width": 414,
+      "height": 868
+    },
+    "g-ext": {
+      "width": 414,
+      "height": 868
+    },
+    "g-jump": {
+      "width": 414,
+      "height": 868
+    },
+    "g-jumpdone": {
+      "width": 414,
+      "height": 868
+    },
+    "g-off": {
+      "width": 414,
+      "height": 868
+    },
+    "g-320": {
+      "width": 344,
+      "height": 868
+    },
+    "g-320km": {
+      "width": 344,
+      "height": 868
+    },
+    "g-tab": {
+      "width": 848,
+      "height": 1208
+    },
+    "g-tabkm": {
+      "width": 848,
+      "height": 1208
+    },
+    "g-dark": {
       "width": 414,
       "height": 868
     }

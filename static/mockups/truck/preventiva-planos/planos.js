@@ -509,6 +509,56 @@ function phone(s){
   }
   return phoneList();}
 
+/* ---------- Portaria: the gate flow on phone and tablet ----------
+   start with who is arriving, search with highlight, a real way out when the plate is not found,
+   km first (compact keypad), then the coupling as a short step, then what it triggered */
+const C320=D.card('c320');
+const setMark=(c,warn)=>mark(c.parts.map(([pl,k])=>[pl,k,warn&&pl===warn?'w':'']));
+const ARRIVING=[
+  {pl:'QRT4B22',kind:'cav',set:C320,why:'C-320 · voltou da viagem',last:'411.900 km'},
+  {pl:'QRT1A09',kind:'cav',set:D.card('q1a'),why:'Cavalo solto · voltou da viagem',last:'398.700 km'},
+  {pl:'QRT5F80',kind:'cav',set:D.card('c072'),why:'C-072 · fim da viagem hoje',last:'287.300 km'}];
+const gHead=(inner,o={})=>`<div class="phead pp-gh ${o.slim?'slim':''}">${inner}</div>`;
+const gSearch=(q,o={})=>`<div class="pp-gs ${q?'on':''}" role="search">${ic('magnifying-glass','s20')}<span class="pp-gsq">${q?`<b>${q}</b>`:'Placa ou número de frota'}</span>${q?`<span class="pp-gx" ${go('gate')} role="button" aria-label="Limpar">${ic('x','s16')}</span>`:''}<span class="pp-cam" role="button">${ic('scan','s16')}Ler placa</span></div>`;
+const hl=(pl,q)=>q?pl.replace(q,`<mark>${q}</mark>`):pl;
+function gCard(a,q,o={}){const car=a.kind==='car';
+  return `<div class="pp-gc ${car?'car':''}" role="button" tabindex="0" ${go(o.to||'gkm')}><span class="pp-gci">${ic(car?'truck-trailer':'truck','s20')}</span><span class="pp-gct"><b><span>${hl(a.pl,q)}</span>${a.set?setMark(a.set):''}</b><small>${a.why}</small></span>${car?`<span class="pp-gck m"><small>km vem do cavalo</small><b>${a.cav}</b></span>`:`<span class="pp-gck"><small>último</small><b>${a.last}</b></span>`}${ic('caret-right','s16 pp-car')}</div>`;}
+const gWrap=(inner,cls='')=>`<div class="ph-wrap pm pml pp-pw pp-g ${cls}">${inner}<div class="safe"></div></div>`;
+function gateStart(){
+  return gWrap(`${gHead(gSearch(''))}<div class="pp-gl"><div class="pp-gsh"><h3>Chegando agora · ${ARRIVING.length}</h3></div>${ARRIVING.map(a=>gCard(a)).join('')}
+    <div class="pp-gdone" role="button" aria-expanded="false"><span>Registrados hoje</span><span class="cnt">2</span>${ic('caret-down','s16')}</div></div>`);}
+function gateSearch(){const q='B2';
+  const rows=[{pl:'QRT4B22',kind:'cav',set:C320,why:'Cavalo do C-320',last:'411.900 km'},{pl:'RTB2A41',kind:'car',set:D.card('c118'),why:'1ª carreta do C-118',cav:'QRT7C10'},{pl:'RTB2A42',kind:'car',set:D.card('c118'),why:'2ª carreta do C-118',cav:'QRT7C10'}];
+  return gWrap(`${gHead(gSearch(q))}<div class="pp-gl"><div class="pp-gsh"><h3>3 veículos com “${q}”</h3></div>${rows.map(a=>gCard(a,q,{to:a.kind==='car'?'gkm':'gkm'})).join('')}</div>`);}
+function gateNotFound(){const q='QRX9A11';
+  return gWrap(`${gHead(gSearch(q))}<div class="pp-gl"><div class="pp-gnf">${F.empty({icon:'magnifying-glass',title:`Nenhum veículo com ${q}`,hint:'Confira as letras ou busque pelo número de frota',
+    action:`<span class="pp-didu" role="button">${ic('magnifying-glass','s14')}<span>Você quis dizer <b>QRX9A17</b>?</span></span><div class="pp-gnfa"><span ${go('gext')}>${btn('Registrar veículo de fora',{icon:'plus',action:1})}</span>${btn('Buscar pela frota',{variant:'ghost'})}</div>`})}</div></div>`);}
+function gateExt(){return gateNotFound()+`<div class="sheet-ov"><div class="sheet"><div class="phd"><div class="grab"></div><div class="ph"><div class="t"><h2>Veículo de fora</h2><p>Não é da frota: fica registrado só na entrada</p></div>${xb('go:gnf')}</div></div>
+  <div class="sb"><div class="pp-field"><label>Placa</label><div class="fx-input pp-in"><span>QRX9A11</span></div></div><div class="pp-field"><label>Transportadora</label><div class="fx-input pp-in"><span class="ph">Escolher</span>${ic('caret-down','s16 chev')}</div></div><div class="pp-field"><label>Km no painel <span class="pp-mut2">opcional</span></label><div class="fx-input pp-in"><span class="ph">Digite o km</span></div></div></div>
+  <div class="pf"><div class="bb">${btn('Cancelar',{variant:'outline'})}${btn('Registrar entrada',{action:1})}</div></div></div></div>`;}
+const gVeh=(o={})=>`<div class="pp-gv"><span class="pp-gci">${ic('truck','s20')}</span><span class="pp-gct"><b>QRT4B22${setMark(C320,o.warn)}</b><small>C-320 · cavalo e 3 carretas</small></span><span class="lk" ${go('gate')} role="button">Trocar</span></div>`;
+function gateKm(jump){const v=jump?'421.900':'412.380';
+  const keys=['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>`<span class="pp-key ${k?'':'e'}">${k==='⌫'?ic('backspace','s20'):k}</span>`).join('');
+  return `<div class="pp-kmph pm pp-g pp-gk">${gHead(`<div class="pp-ghr"><span class="xb back" ${go('gate')} role="button" aria-label="Voltar">${ic('arrow-left','s16')}</span><b>Km no painel</b><span class="pp-step">1 de 2</span></div>`,{slim:1})}
+    <div class="pp-gkb">${gVeh()}<div class="pp-kmd ${jump?'warn':''}"><b>${v}</b><span>km</span></div>
+    ${jump?`<p class="pp-gwarn">${ic('warning','s14')}<span><b>Salto de 10 mil km em 2 dias.</b> Fica a conferir; a portaria segue</span></p>`:`<p class="pp-gexp">Último 411.900 km em ter 24/11 · esperado perto de 412.400</p>`}</div>
+    <div class="pp-keys sm">${keys}</div><div class="pp-kmf"><span ${go(jump?'gjumpdone':'gcpl')}>${btn('Continuar',{action:1,size:'lg',icon:'arrow-right'})}</span></div></div>`;}
+function gateCpl(open){const ch=(pl,w)=>`<span class="pp-tchip ${w?'w':''}" role="button" ${w?go('gcplx'):''}>${ic(w?'warning':'check','s14')}${pl}</span>`;
+  const base=`<div class="pp-kmph pm pp-g pp-gk">${gHead(`<div class="pp-ghr"><span class="xb back" ${go('gkm')} role="button" aria-label="Voltar">${ic('arrow-left','s16')}</span><b>Carretas engatadas</b><span class="pp-step">2 de 2</span></div>`,{slim:1})}
+    <div class="pp-gkb">${gVeh({warn:'SRK9H46'})}<div class="pp-gsum"><span>Km no painel</span><b>412.380 km</b><span class="lk" ${go('gkm')} role="button">Mudar</span></div>
+    <div class="pp-gcpl"><p class="pp-gcplh">Confira as carretas que chegaram com ele</p><div class="pp-tchips">${ch('RTF6K38')}${ch('RTE1J77')}${ch('SRK9H46',1)}</div><p class="pp-mut">Toque na carreta com aviso se ela não veio</p></div></div>
+    <div class="pp-kmf"><span ${go('gdone')}>${btn('Registrar 412.380 km',{action:1,size:'lg'})}</span></div></div>`;
+  if(!open) return base;
+  return base+`<div class="sheet-ov"><div class="sheet"><div class="phd"><div class="grab"></div><div class="ph"><div class="t"><h2>SRK9H46 está com outro cavalo?</h2><p>No sistema está no C-320 desde 02/11</p></div>${xb('go:gcpl')}</div></div>
+    <div class="pf"><div class="bb">${btn('Está certo',{variant:'secondary'})}${btn('Trocar engate',{icon:'link-simple',action:1})}</div></div></div></div>`;}
+function gateDone(o={}){const n=C320.prev.length,over=C320.prev.filter(p=>p[2]==='over').length;
+  return gateStart()+`<div class="sheet-ov"><div class="sheet pp-gds"><div class="grab"></div>
+    <div class="pp-done ${o.off?'off':''}"><span class="halo md">${ic(o.off?'cloud-arrow-up':'check','s24')}</span><b>${o.jump?'421.900':'412.380'} km registrados · C-320</b>${o.jump?`<span class="pp-gtag">${ic('warning','s14')}A conferir · salto de 10 mil km</span>`:''}${o.off?`<span class="pp-gtag n">${ic('wifi-slash','s14')}Na fila para enviar · sem sinal</span>`:''}</div>
+    <div class="pp-gtrig">${o.jump?`<div class="pp-gtr">${ic('clock','s16')}<span>A previsão do C-320 espera a conferência da gestão</span></div>`:`<div class="pp-gtr">${ic('calendar-check','s16')}<span><b>${n} preventivas vencem neste conjunto</b>, ${over} já vencida</span>${lk('Ver na agenda')}</div><div class="pp-gtr">${ic('link-simple','s16')}<span>As 3 carretas ganharam 480 km pelo engate</span></div>`}</div>
+    <div class="pp-kmf">${btn('Próximo veículo',{action:1,size:'lg',icon:'arrow-right'})}<span class="undo">Desfazer</span></div></div></div>`;}
+function gate(s){switch(s){case 'gsearch':return gateSearch();case 'gnf':return gateNotFound();case 'gext':return gateExt();case 'gkm':return gateKm();case 'gjump':return gateKm(1);
+  case 'gcpl':return gateCpl();case 'gcplx':return gateCpl(1);case 'gdone':return gateDone();case 'gjumpdone':return gateDone({jump:1});case 'goff':return gateDone({off:1});}return gateStart();}
+
 /* ---------- interactions ---------- */
 const CUR={};
 function redraw(k){KEEP=true;document.querySelectorAll(`[data-render="${k}"]`).forEach(el=>{el.innerHTML=R[k](CUR[k],el.dataset.device||'web',el);});KEEP=false;setTimeout(after);}
@@ -523,7 +573,8 @@ const _pkg=pkgDrawer;
 const R={
   pl:(s,dev)=>{CUR.pl=s;if(!KEEP){resetSides();ADD_DATE=false;}setTimeout(()=>titles('pl',s));
     if(s==='pkg'&&ADD_DATE) return web('pkgdate',dev)||'';return web(s,dev);},
-  ph:(s)=>{CUR.ph=s;clean('ph');setTimeout(()=>{titles('ph',s);after();});return phone(s);}};
+  ph:(s)=>{CUR.ph=s;clean('ph');setTimeout(()=>{titles('ph',s);after();});return phone(s);},
+  gt:(s)=>{CUR.gt=s;clean('gt');setTimeout(after);return gate(s);}};
 /* pkg with a second trigger added (interactive) */
 const _web=web;
 web=function(s,dev){if(s==='pkgdate'){const cls=dev==='tabp'?'pp-tp':dev!=='web'?'pp-sm':'';return editor({draft:1,on:'c40',cls,over:_pkg('c40',{addDate:1})});}return _web(s,dev);};
@@ -557,7 +608,7 @@ function texture(){document.querySelectorAll('.fx-device.phone .fx-screen').forE
   if(!has&&t)t.remove();
   if(has&&t){const z=parseFloat(getComputedStyle(sc.closest('.fx-device')).zoom)||1;const ph=sc.querySelector('.phead');const nb2=sc.querySelector('.fx-navbar');const ref=ph&&ph.offsetHeight>20?ph:nb2;if(ref)t.style.height=Math.round((ref.getBoundingClientRect().bottom-sc.getBoundingClientRect().top)/z)+'px';}});}
 function reveal(){document.querySelectorAll('.drawer .pb').forEach(pb=>{const t=pb.querySelector('.pp-fit,.pp-advg');if(!t)return;const z=parseFloat(getComputedStyle(pb.closest('.fx-device')).zoom)||1;pb.scrollTop+=(t.getBoundingClientRect().top-pb.getBoundingClientRect().top)/z-12;});}
-function after(){texture();reveal();document.querySelectorAll('.fx-device.phone .fx-screen').forEach(sc=>{const f=sc.querySelector('.fx-body .pfab');sc.querySelectorAll(':scope>.pfab').forEach(x=>{if(f)x.remove();});if(f)sc.appendChild(f);const ov=sc.querySelector('.fx-body .sheet-ov');if(ov)sc.appendChild(ov);});
+function after(){texture();reveal();document.querySelectorAll('.fx-device.phone .fx-screen,.fx-device.tablet-p .fx-screen').forEach(sc=>{const f=sc.querySelector('.fx-body .pfab');sc.querySelectorAll(':scope>.pfab').forEach(x=>{if(f)x.remove();});if(f)sc.appendChild(f);const ov=sc.querySelector('.fx-body .sheet-ov');if(ov)sc.appendChild(ov);});
   document.querySelectorAll('.fx-device.phone,.fx-device.tablet-p,.fx-device.tablet-l').forEach(d=>{d.classList.toggle('pp-kmmode',!!d.querySelector('.pp-kmph'));});}
 function fit(){document.querySelectorAll('.devices .fx-device').forEach(d=>{d.style.zoom='';const box=d.closest('.devices');if(!box)return;const avail=box.clientWidth,w=d.offsetWidth;if(w>avail&&avail>0)d.style.zoom=(avail/w).toFixed(4);});}
 function themes(){document.querySelectorAll('.themebar').forEach(t=>t.querySelectorAll('button').forEach(b=>b.onclick=()=>{t.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));t.closest('section').querySelectorAll('.fx-device').forEach(d=>d.classList.toggle('dark',b.dataset.t==='dark'));}));}

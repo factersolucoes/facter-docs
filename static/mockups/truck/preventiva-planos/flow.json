@@ -24,7 +24,11 @@
     },
     {
       "id": "km",
-      "title": "Registrar km"
+      "title": "Registrar km no notebook"
+    },
+    {
+      "id": "portaria",
+      "title": "Portaria"
     },
     {
       "id": "veiculo",
@@ -297,30 +301,6 @@
       "hint": "Salto impossível não trava; fica a conferir"
     },
     {
-      "id": "kmpick",
-      "lane": "km",
-      "label": "Escolher a placa",
-      "frame": "celular-1",
-      "state": "kmpick",
-      "hint": "Tocar na placa abre a busca"
-    },
-    {
-      "id": "kmnf",
-      "lane": "km",
-      "label": "Placa não encontrada",
-      "frame": "celular-1",
-      "state": "kmnf",
-      "hint": "Confira as letras ou busque pela frota"
-    },
-    {
-      "id": "kmcpl",
-      "lane": "km",
-      "label": "Engate mudou",
-      "frame": "celular-1",
-      "state": "kmcpl",
-      "hint": "Esta carreta está com outro cavalo? Trocar engate"
-    },
-    {
       "id": "veh",
       "lane": "veiculo",
       "label": "Plano no cavalo",
@@ -537,38 +517,6 @@
       "hint": "A mesma confirmação, em folha inteira"
     },
     {
-      "id": "p-km",
-      "lane": "phone",
-      "label": "Celular · Registrar km",
-      "frame": "celular-1",
-      "state": "km",
-      "hint": "Teclado grande na portaria"
-    },
-    {
-      "id": "p-kmjump",
-      "lane": "phone",
-      "label": "Celular · Km a conferir",
-      "frame": "celular-1",
-      "state": "kmjump",
-      "hint": "A fila da portaria segue"
-    },
-    {
-      "id": "p-kmdone",
-      "lane": "phone",
-      "label": "Celular · Registrado",
-      "frame": "celular-1",
-      "state": "kmdone",
-      "hint": "Próximo veículo e desfazer"
-    },
-    {
-      "id": "p-offline",
-      "lane": "phone",
-      "label": "Celular · Sem sinal",
-      "frame": "celular-1",
-      "state": "offline",
-      "hint": "Fica na fila do celular"
-    },
-    {
       "id": "p-veh",
       "lane": "phone",
       "label": "Celular · Plano no veículo",
@@ -591,14 +539,6 @@
       "frame": "celular-1",
       "state": "first",
       "hint": "Planos sugeridos"
-    },
-    {
-      "id": "p320",
-      "lane": "phone",
-      "label": "320 · Registrar km",
-      "frame": "celular-2",
-      "state": "km",
-      "hint": "Nada corta em 320"
     },
     {
       "id": "p320l",
@@ -693,11 +633,131 @@
       "theme": "dark"
     },
     {
-      "id": "d-km",
-      "lane": "dark",
+      "id": "g-start",
+      "lane": "portaria",
+      "label": "1 · Chegando agora",
+      "frame": "portaria-1",
+      "state": "gate",
+      "hint": "Busca grande, Ler placa e quem chega hoje"
+    },
+    {
+      "id": "g-search",
+      "lane": "portaria",
+      "label": "2 · Busca",
+      "frame": "portaria-1",
+      "state": "gsearch",
+      "hint": "Caracteres marcados; carreta leva ao cavalo"
+    },
+    {
+      "id": "g-km",
+      "lane": "portaria",
+      "label": "3 · Km",
+      "frame": "portaria-1",
+      "state": "gkm",
+      "hint": "Último e esperado; teclado compacto"
+    },
+    {
+      "id": "g-cpl",
+      "lane": "portaria",
+      "label": "4 · Carretas engatadas",
+      "frame": "portaria-1",
+      "state": "gcpl",
+      "hint": "Chips; a com aviso abre a troca"
+    },
+    {
+      "id": "g-cplx",
+      "lane": "portaria",
+      "label": "Engate mudou",
+      "frame": "portaria-1",
+      "state": "gcplx",
+      "hint": "Trocar engate ou Está certo"
+    },
+    {
+      "id": "g-done",
+      "lane": "portaria",
+      "label": "5 · Registrado",
+      "frame": "portaria-1",
+      "state": "gdone",
+      "hint": "O que disparou e Próximo veículo"
+    },
+    {
+      "id": "g-nf",
+      "lane": "portaria",
+      "label": "Placa não encontrada",
+      "frame": "portaria-1",
+      "state": "gnf",
+      "hint": "Você quis dizer, veículo de fora, buscar pela frota"
+    },
+    {
+      "id": "g-ext",
+      "lane": "portaria",
+      "label": "Veículo de fora",
+      "frame": "portaria-1",
+      "state": "gext",
+      "hint": "Placa, transportadora e km opcional"
+    },
+    {
+      "id": "g-jump",
+      "lane": "portaria",
+      "label": "Km a conferir",
+      "frame": "portaria-1",
+      "state": "gjump",
+      "hint": "Salto impossível, sem travar"
+    },
+    {
+      "id": "g-jumpdone",
+      "lane": "portaria",
+      "label": "Registrado a conferir",
+      "frame": "portaria-1",
+      "state": "gjumpdone",
+      "hint": "Aviso no registrado"
+    },
+    {
+      "id": "g-off",
+      "lane": "portaria",
+      "label": "Sem sinal",
+      "frame": "portaria-1",
+      "state": "goff",
+      "hint": "Na fila para enviar"
+    },
+    {
+      "id": "g-320",
+      "lane": "portaria",
+      "label": "320 · chegando agora",
+      "frame": "portaria-2",
+      "state": "gate",
+      "hint": "Nada corta em 320"
+    },
+    {
+      "id": "g-320km",
+      "lane": "portaria",
+      "label": "320 · km",
+      "frame": "portaria-2",
+      "state": "gkm",
+      "hint": "Teclado de 52 px"
+    },
+    {
+      "id": "g-tab",
+      "lane": "portaria",
+      "label": "Tablet em pé · chegando agora",
+      "frame": "portaria-3",
+      "state": "gate",
+      "hint": "A portaria usa tablet"
+    },
+    {
+      "id": "g-tabkm",
+      "lane": "portaria",
+      "label": "Tablet em pé · km",
+      "frame": "portaria-3",
+      "state": "gkm",
+      "hint": "Mesmo fluxo, centrado"
+    },
+    {
+      "id": "g-dark",
+      "lane": "portaria",
       "label": "Escuro · km",
-      "frame": "celular-1",
-      "state": "km",
+      "frame": "portaria-1",
+      "state": "gkm",
       "hint": "Só tokens do tema",
       "theme": "dark"
     }
@@ -806,23 +866,6 @@
       "to": "p-create"
     },
     {
-      "from": "p-create",
-      "to": "p-km"
-    },
-    {
-      "from": "p-km",
-      "to": "p-kmdone"
-    },
-    {
-      "from": "p-km",
-      "to": "p-kmjump"
-    },
-    {
-      "from": "p-kmdone",
-      "to": "p-offline",
-      "label": "Sem sinal"
-    },
-    {
       "from": "firstB",
       "to": "draftB",
       "label": "Ver o plano"
@@ -880,19 +923,59 @@
       "label": "Plano em uso"
     },
     {
-      "from": "p-km",
-      "to": "kmpick",
-      "label": "Tocar na placa"
+      "from": "g-start",
+      "to": "g-search",
+      "label": "Buscar"
     },
     {
-      "from": "kmpick",
-      "to": "kmnf",
+      "from": "g-start",
+      "to": "g-km",
+      "label": "Tocar no veículo"
+    },
+    {
+      "from": "g-search",
+      "to": "g-km",
+      "label": "Escolher"
+    },
+    {
+      "from": "g-km",
+      "to": "g-cpl",
+      "label": "Continuar"
+    },
+    {
+      "from": "g-cpl",
+      "to": "g-done",
+      "label": "Registrar"
+    },
+    {
+      "from": "g-cpl",
+      "to": "g-cplx",
+      "label": "Carreta com aviso"
+    },
+    {
+      "from": "g-search",
+      "to": "g-nf",
       "label": "Não achou"
     },
     {
-      "from": "p-km",
-      "to": "kmcpl",
-      "label": "Engate"
+      "from": "g-nf",
+      "to": "g-ext",
+      "label": "Veículo de fora"
+    },
+    {
+      "from": "g-km",
+      "to": "g-jump",
+      "label": "Salto"
+    },
+    {
+      "from": "g-jump",
+      "to": "g-jumpdone",
+      "label": "Continuar"
+    },
+    {
+      "from": "g-done",
+      "to": "g-start",
+      "label": "Próximo veículo"
     }
   ],
   "notes": [
