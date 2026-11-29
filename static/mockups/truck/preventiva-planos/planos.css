@@ -768,3 +768,37 @@
 .pp-ag .v2b{display:flex;flex-direction:column;justify-content:flex-start;gap:8px}
 .pp-ag .v2card{flex:none;position:relative}
 .pp-ag .v2card.pp-hl .v2chips{padding-right:52px}
+
+/* ===== review round 4: 320 px and quick wins ===== */
+/* no shadow on the primary button */
+.fx-btn.action,.fx-btn.default{box-shadow:none!important}
+/* no textures or gradients outside the approved phone square grid */
+.fx-body.calm{background-image:none!important}
+.hero::before,.phd::before,.allgood::before{content:none!important}
+.motif{-webkit-mask-image:none;mask-image:none}
+.v2h{background:hsl(var(--card)/.75)!important}
+.dark .v2h{background:hsl(var(--card)/.6)!important}
+/* column headers and keys in sentence case */
+.v2h h3{text-transform:none!important;letter-spacing:0!important;font:600 13.5px Inter!important;color:hsl(var(--foreground)/.8)!important}
+.v2key{text-transform:none!important;letter-spacing:0!important;font:500 13px Inter!important}
+/* section headers: the title never breaks word by word; the count moves to its own line */
+.sh{flex-wrap:wrap;row-gap:2px}
+.sh>h3{white-space:nowrap;min-width:0}
+.sh>.shs,.sh>.pp-r{white-space:nowrap}
+.ph .t p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the FAB never sits on a card action: room at the end of every phone list */
+.safe{height:96px!important}
+.pkban .v2b,.ksnap .v2b{padding-bottom:88px}
+.fx-body{scroll-padding-bottom:88px}
+/* the day picked by default: the first day with room, said on the day itself */
+.sec.cal .fx-mc-l,.pp-col .fx-mc-l{display:none}
+.fx-mc-day{position:relative;overflow:visible}
+.fx-mc-day .ffd{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;padding:2px 7px;border-radius:99px;background:hsl(var(--primary)/.1);color:hsl(var(--primary-ink));font:600 11px Inter;pointer-events:none}
+.dark .fx-mc-day .ffd{color:hsl(var(--info-ink))}
+.fx-mc-g{padding-bottom:18px}
+/* footer buttons at 320: stack instead of cutting the label */
+@container sheet (max-width:340px){.pf .bb{flex-direction:column-reverse;align-items:stretch}.pf .bb>*,.pf .bb .fx-btn{width:100%}}
+.pp-ok2{white-space:normal!important;align-items:flex-start}
+.pp-ok2 .ic{margin-top:2px}
+.fx-mc-day .ffd.r{left:auto;right:-2px;transform:none}
+.pp-dlg .cbx,.pp-col .cbx{width:16px;height:16px;border-radius:4px}.pp-dlg .cbx .ic,.pp-col .cbx .ic{width:12px;height:12px}

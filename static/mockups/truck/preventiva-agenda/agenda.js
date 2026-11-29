@@ -111,7 +111,7 @@ const chips=(list,on)=>`<div class="chips">${list.map(c=>F.fchip(c,{on:c===on,ic
 const REASONS=['Falta peça','Sem tempo agora','Conjunto vai sair','Sem mecânico','Outro'];
 const WHENS=['Quando o conjunto vier de novo','Em 7 dias','Em 1.000 km','Escolher dia'];
 const opts=(list,on)=>`<div class="opts" role="radiogroup">${list.map(c=>`<span class="op ${c===on?'on':''}" role="radio" aria-checked="${c===on}"><i></i>${c==='Escolher dia'?ic('calendar-blank','s14'):''}${c}</span>`).join('')}</div>`;
-const deferAsk=(what)=>`<div class="defer"><div class="dh">${ic('clock-countdown','s16')}<div><b>${what||'As 3 ficam para depois'}</b><span>Conta como atraso</span></div></div>
+const deferAsk=(what)=>`<div class="defer"><div class="dh">${ic('clock-countdown','s16')}<div><b>${what||'As 3 ficam para depois'}</b></div></div>
   <div class="q"><span>Motivo</span>${opts(REASONS,'Falta peça')}</div>
   <div class="q"><span>Lembrar de novo</span>${opts(WHENS,'Quando o conjunto vier de novo')}</div></div>`;
 function visitBodyM(m){
@@ -333,10 +333,12 @@ const WD=['seg','ter','qua','qui','sex','sáb'];
 const DAYS=[['23','',2],['24','',2],['25','',2],['26','cheia',1],['27','cheia',1],['28','6 h',0,1],['30','18 h'],['01','22 h'],['02','28 h'],['03','3 h',1],['04','32 h'],['05','8 h']];
 const HDLY={title:'Marcar dia na oficina',sub:'Cavalo DLY1J07, Revisão 60 mil',back:1,status:pill('n','road-horizon','Na estrada · roda 640 km por dia'),metrics:[['Atraso','4.300 km','d'],['Peças','Falta 1','w'],['Duração','4 h','']]};
 const SHOP_HOURS=D.shopDayInfo();
-const shopCal=(value,extra)=>F.monthCal({year:2026,month:11,value,today:'2026-11-26',min:'2026-11-26',dayInfo:{...SHOP_HOURS,...extra},legend:'<span>embaixo do dia: horas livres na oficina</span>'});
+const shopCal=(value,extra)=>F.monthCal({year:2026,month:11,value,today:D.TODAY.iso,min:D.TODAY.iso,dayInfo:{...SHOP_HOURS,...extra}});
+/* the default day is the first one with room: said on the day, no banner repeating it */
+const ffd=(html,end)=>html.replace(/(class="fx-mc-day is-sel[^>]*>[\s\S]*?)(<\/button>)/,`$1<em class="ffd ${end?'r':''}">primeiro dia com espaço</em>$2`);
 function scheduleBody(){
   return `<div class="sec cal">${secHead('Escolha o dia',`<span class="hh">horas livres na oficina</span>`)}
-  ${shopCal('2026-11-28',{'2026-11-28':{text:'6 h'},'2026-12-03':{text:'3 h',off:1}})}<p class="first">${ic('calendar-check','s16')}<span><b>Primeiro dia com espaço: sáb 28/11</b>, com 6&nbsp;h livres</span></p></div>
+  ${ffd(shopCal('2026-11-28',{'2026-11-28':{text:'6 h'},'2026-12-03':{text:'3 h',off:1}}),1)}</div>
   <div class="sec">${prevHead('Preventivas para fazer','1 preventiva',OVERCHIP)}${items([['Revisão 60 mil','No cavalo, inclui a Preventiva 20 mil','Venceu há 4.300 km','d','Fazer a cada 30 mil km. Última em 03/06.']])}</div>
   ${kitsDly()}
   <label class="chk"><i>${ic('check','s14')}</i>Avisar a transportadora JSL por e-mail</label>`;}
@@ -389,7 +391,7 @@ function searchBlock(s,phone){
 const EMPTY={
   first:{icon:'calendar-plus',title:'A agenda começa com um plano',text:'Com um plano, a agenda mostra o que vence e quando trazer cada veículo.',action:()=>btn('Começar pelos planos sugeridos',{icon:'sparkle',action:1}),link:'Criar um plano do zero'},
   noperm:{icon:'lock-simple',title:'Você ainda não vê a agenda',text:'A agenda fica com quem planeja a manutenção. Peça acesso a Marina Souza, gestora da Base Curitiba.',action:()=>btn('Pedir acesso à Marina',{icon:'envelope'})},
-  nores:{icon:'magnifying-glass',title:'Nenhum veículo com “RTX4” na agenda',text:'Confira a placa ou procure em outra base.',link:'Limpar busca',hint:'<b>RTX4A10</b> está na Base Ponta Grossa · <span class="lk">ver</span>'},
+  nores:{icon:'magnifying-glass',title:'Nenhum veículo com “RTX4” na agenda',text:'Confira a placa ou procure em outra base.',link:'Limpar busca',hint:'<b>RTX4A10</b> está na Base Ponta Grossa · <span class="lk">Ver</span>'},
 };
 const emptyBlock=(k,phone)=>{const e=EMPTY[k];return `<div class="eb ${phone?'ph':''}">${F.empty({canvas:1,icon:e.icon,title:e.title,hint:e.text,action:`${e.hint?`<p class="ehint">${ic('map-pin','s16')}<span>${e.hint}</span></p>`:''}<div class="ea">${e.action?e.action():''}${e.link?`<span class="lk">${e.link}</span>`:''}</div>`})}</div>`;};
 const errNoteM=()=>`<div class="notice-w err ph" role="alert">${ic('wifi-slash','s16')}<span class="etx"><b>Não deu para atualizar</b><small>Mostrando o de 9h10</small></span><span class="lk etry">${ic('arrow-clockwise','s14')}Tentar de novo</span></div>`;
@@ -416,7 +418,7 @@ const HMULTI={title:'Marcar dia na oficina',sub:'3 veículos juntos',back:1,stat
 const DAYS_M=[['23','',2],['24','',2],['25','',2],['26','cheia',1],['27','cheia',1],['28','6 h',1],['30','18 h',0,1],['01','22 h'],['02','28 h'],['03','3 h',1],['04','32 h'],['05','8 h',1]];
 function multiBody(){
   return `<div class="sec cal">${secHead('Escolha o dia',`<span class="hh">horas livres na oficina</span>`)}
-  ${shopCal('2026-11-30',{'2026-11-28':{text:'6 h',off:1},'2026-11-30':{text:'18 h'}})}<p class="first">${ic('calendar-check','s16')}<span><b>Primeiro dia com espaço para as 9 h: seg 30/11</b></span></p></div>
+  ${ffd(shopCal('2026-11-30',{'2026-11-28':{text:'6 h',off:1},'2026-11-30':{text:'18 h'}}))}</div>
   <div class="sec">${secHead('Veículos',count(3))}<div class="ilist">${[['DLY1J07','Revisão 60 mil','4 h'],['C-118','Preventiva 20 mil e mais 1','3 h'],['QRT1A09','Preventiva 20 mil','2 h']].map(([n,w,h])=>`<div class="ii dn"><span class="ib"><span class="it1"><b>${n}</b><span class="tp sm">${h}</span></span><span class="iw">${w}</span></span></div>`).join('')}</div></div>
   <label class="chk"><i>${ic('check','s14')}</i>Avisar as transportadoras por e-mail</label>`;}
 const multiFoot=()=>`<div class="pf"><div class="bb">${btn('Voltar',{variant:'outline'})}${btn('Marcar seg 30/11 para os 3',{icon:'calendar-check',action:1})}</div></div>`;
@@ -608,8 +610,7 @@ function weekView(s){const days=['2026-11-22','2026-11-23','2026-11-24','2026-11
   const allday=`<div class="wkad"><span class="wkl">dia todo</span>${days.map(d=>`<div>${EV.filter(e=>e.d===d&&!e.h).map(e=>evChip(e)).join('')}</div>`).join('')}</div>`;
   const grid=`<div class="wkg" style="--H:${H}px"><div class="wkt">${hrs.map(h=>`<span>${h}h</span>`).join('')}</div>${days.map(d=>`<div class="wkc ${d==='2026-11-26'?'today':''}">${hrs.map(()=>'<i></i>').join('')}${EV.filter(e=>e.d===d&&e.h).map(e=>`<div class="wev ${e.k} ${s==='visit'&&e.id==='c320'?'on':''}" style="top:${(e.h[0]-7)*H}px;height:${(e.h[1]-e.h[0])*H-4}px" data-id="${e.id}"><i class="dot ${e.t}"></i><b>${e.txt.split(' · ')[0]}</b><span>${e.txt.split(' · ')[1]}</span><small>${e.h[0]}h às ${e.h[1]}h</small></div>`).join('')}${d==='2026-11-26'?`<div class="now" style="top:${(10.33-7)*H}px"></div>`:''}</div>`).join('')}</div>`;
   return `<div class="wkv">${head}${allday}<div class="wks">${grid}</div></div>`;}
-function calHead(mode){return `<div class="calh"><div class="today"><small>nov</small><b>26</b></div><div class="cht"><h2>${mode==='week'?'22 a 28 de novembro de 2026':mode==='full'?'Novembro de 2026':'22 de novembro a 26 de dezembro'}</h2><p>${(n=>`${n} ${n===1?'preventiva':'preventivas'}`)(EV.filter(e=>e.k!=='done'&&(mode==='week'?e.d<='2026-11-28':mode==='full'?e.d<='2026-11-30':true)).length)}${mode==='week'?' na semana':mode==='full'?' no mês':' nas próximas 5 semanas'}</p></div><span class="cnav">${ic('caret-left','s16')}</span><span class="cnav">${ic('caret-right','s16')}</span><span class="tbtn">Hoje</span><span style="flex:1"></span>${F.fchip('Todas as transportadoras',{menu:1})}<div class="vseg">${[['Próximas 5 semanas','month'],['Mês completo','full'],['Semana','week']].map(([l,m])=>`<span class="${m===mode?'on':''}">${l}</span>`).join('')}</div>${viewSeg('Calendário')}</div>
-  <div class="clegend"><span><i class="ev sched"></i>agendada</span><span><i class="ev pred"></i>prevista pelo km por dia</span><span><i class="ldk"></i>ocupação da oficina</span></div>`;}
+function calHead(mode){return `<div class="calh"><div class="today"><small>nov</small><b>26</b></div><div class="cht"><h2>${mode==='week'?'22 a 28 de novembro de 2026':mode==='full'?'Novembro de 2026':'22 de novembro a 26 de dezembro'}</h2><p>${(n=>`${n} ${n===1?'preventiva':'preventivas'}`)(EV.filter(e=>e.k!=='done'&&(mode==='week'?e.d<='2026-11-28':mode==='full'?e.d<='2026-11-30':true)).length)}${mode==='week'?' na semana':mode==='full'?' no mês':' nas próximas 5 semanas'}</p></div><span class="cnav">${ic('caret-left','s16')}</span><span class="cnav">${ic('caret-right','s16')}</span><span class="tbtn">Hoje</span><span style="flex:1"></span>${F.fchip('Todas as transportadoras',{menu:1})}<div class="vseg">${[['Próximas 5 semanas','month'],['Mês completo','full'],['Semana','week']].map(([l,m])=>`<span class="${m===mode?'on':''}">${l}</span>`).join('')}</div>${viewSeg('Calendário')}</div>`;}
 function calWeb(s,dev){if(dev==='tabp'){return calWeb(s==='visit'?'week':s==='month'?'week':s,'webs').replace('class="bd calv"','class="bd calv tpv"')+(s==='visit'?visitDrawer('visit',1):'');}
   if(s==='loading') return `<div class="bd calv">${vtop('Calendário')}<div class="calbox">${F.sk('40%',28)}<div style="height:14px"></div>${F.sk('100%',560,16)}</div></div>`;
   if(s==='empty') return `<div class="bd calv">${vtop('Calendário')}<div class="calbox">${calHead('month')}${emptyBlock('first').replace('A agenda começa com um plano','Nada marcado nem previsto neste mês').replace(/<p>Um plano[^<]*<\/p>/,'<p>As preventivas aparecem aqui quando um plano prevê a próxima pelo km por dia ou quando alguém marca um dia.</p>')}</div></div>`;

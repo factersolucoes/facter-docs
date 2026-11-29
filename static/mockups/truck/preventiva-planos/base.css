@@ -191,13 +191,13 @@
   --pat:hsl(var(--primary)/.30);
 }
 /* canvas: barely-there dot grid behind the cards */
-.fx-body.calm{background-color:hsl(var(--background));background-image:radial-gradient(var(--dots) 1px,transparent 1.2px);background-size:22px 22px}
+.fx-body.calm{background-color:hsl(var(--background))}
 .ag{gap:28px;padding:16px 16px 48px}
 .col{gap:24px}
 
 /* hero summary: display numeral, the sentence, two stat chips, the composition motif as texture */
 .hero{position:relative;overflow:hidden;isolation:isolate;align-items:center;gap:20px;padding:26px 28px;border-radius:20px;background-color:hsl(var(--primary-soft));box-shadow:var(--e1)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(var(--pat) 1.1px,transparent 1.4px);background-size:14px 14px;-webkit-mask-image:radial-gradient(120% 140% at 100% 0%,#000 0%,transparent 62%);mask-image:radial-gradient(120% 140% at 100% 0%,#000 0%,transparent 62%)}
+
 .hero .big{font:700 64px/0.9 Sora;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:hsl(var(--danger-ink));padding-right:4px}
 .hero .tx h2{font:600 22px/1.2 Sora;letter-spacing:-.01em;white-space:normal;color:hsl(var(--foreground))}
 .hero .tx p{margin-top:6px;font-size:14.5px;color:hsl(var(--foreground)/.72)}
@@ -237,7 +237,7 @@
 /* fourth step: the panel floats */
 .pnl{top:16px;border-radius:20px;box-shadow:var(--e3)}
 .phd{position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid var(--hair)}
-.phd::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(var(--pat) 1px,transparent 1.3px);background-size:12px 12px;-webkit-mask-image:radial-gradient(90% 120% at 100% 0%,#000,transparent 70%);mask-image:radial-gradient(90% 120% at 100% 0%,#000,transparent 70%)}
+
 .pnl h2,.sheet h2{letter-spacing:-.01em}
 .pb{gap:26px}
 .ps h4{font:600 12.5px Inter;letter-spacing:.01em;margin-bottom:8px}
@@ -256,7 +256,7 @@
 .day{border-radius:12px}
 .day.pick{box-shadow:0 0 0 2px hsl(var(--ring))}
 .allgood{box-shadow:var(--e1);position:relative;overflow:hidden;isolation:isolate}
-.allgood::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(var(--pat) 1px,transparent 1.3px);background-size:14px 14px;-webkit-mask-image:radial-gradient(70% 140% at 100% 50%,#000,transparent 70%);mask-image:radial-gradient(70% 140% at 100% 50%,#000,transparent 70%)}
+
 
 /* phone: same steps; the sheet floats over a blurred list */
 .ph-wrap{gap:18px}
@@ -277,7 +277,7 @@
 .dark .sheet-ov{background:hsl(var(--background)/.6)}
 .dark .hero .big{color:hsl(var(--danger-ink))}
 
-.motif{right:-24px;bottom:auto;top:50%;transform:translateY(-50%) rotate(-10deg);gap:9px;opacity:1;-webkit-mask-image:linear-gradient(to left,#000 30%,transparent 95%);mask-image:linear-gradient(to left,#000 30%,transparent 95%)}
+.motif{right:-24px;bottom:auto;top:50%;transform:translateY(-50%) rotate(-10deg);gap:9px;opacity:1;-webkit-mask-image:none;mask-image:none}
 .motif i{background:hsl(var(--primary)/.16)}.motif i.o{background:hsl(var(--primary)/.07)}
 .dark .motif i{background:hsl(var(--primary)/.28)}.dark .motif i.o{background:hsl(var(--primary)/.12)}
 .ph-wrap .hero{flex-direction:row;align-items:center}
@@ -287,9 +287,9 @@
 
 /* neutral surfaces: summary and panel header sit on the card, stats are inline text, not boxes */
 .hero{background-color:hsl(var(--card));box-shadow:var(--e1)}
-.hero::before{background-image:radial-gradient(hsl(var(--foreground)/.10) 1.1px,transparent 1.4px)}
+
 .phd{background:hsl(var(--card));border-bottom:1px solid hsl(var(--border)/.7)}
-.phd::before{background-image:radial-gradient(hsl(var(--foreground)/.08) 1px,transparent 1.3px)}
+
 .pnl .ph p{color:hsl(var(--muted-foreground))}
 .stats{gap:0;align-items:center}
 .st{min-width:0;padding:0 20px;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -1615,7 +1615,7 @@
 .dsact:hover{background:hsl(var(--muted))}
 /* KanbanV2 (facter-tasks): ColumnShell + CardShell, faithful */
 .v2col{position:relative;display:flex;flex-direction:column;padding:8px;border-radius:12px;border:1px solid hsl(var(--border));background:hsl(var(--muted)/.5);box-shadow:0 1px 2px hsl(var(--foreground)/.05)}
-.v2h{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:12px;border-radius:8px;background:linear-gradient(to right,hsl(var(--primary)/.2),hsl(var(--primary)/.05),transparent)}
+.v2h{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:12px;border-radius:8px;background:hsl(var(--card)/.75)}
 .v2dot{width:8px;height:8px;border-radius:99px;background:hsl(var(--primary));flex:none}
 .v2h h3{font:500 12px Inter;text-transform:uppercase;letter-spacing:.04em;color:hsl(var(--muted-foreground))}
 .v2n{display:flex;align-items:center;justify-content:center;height:20px;min-width:20px;padding:0 6px;border-radius:99px;border:1px solid hsl(var(--border));background:hsl(var(--background));font:500 11px Inter;color:hsl(var(--muted-foreground));font-variant-numeric:tabular-nums}
@@ -1698,12 +1698,10 @@
 /* texture on the phone's blue top: fine dots and the composition strokes, fading from the top-right */
 .fx-device.phone .fx-screen{position:relative}
 .ptex{position:absolute;top:0;right:0;width:78%;height:230px;z-index:2;pointer-events:none;overflow:hidden;
-  background-image:radial-gradient(hsl(var(--primary-foreground)/.11) 1px,transparent 1.4px);background-size:12px 12px;
-  -webkit-mask-image:radial-gradient(120% 100% at 100% 0%,#000 0%,transparent 70%);mask-image:radial-gradient(120% 100% at 100% 0%,#000 0%,transparent 70%)}
+}
 .ptex .motif{position:absolute;top:44px;right:-18px;bottom:auto;transform:rotate(-10deg);gap:9px;opacity:1;-webkit-mask-image:none;mask-image:none}
 .ptex .motif i{background:hsl(var(--primary-foreground)/.12)}
 .ptex .motif i.o{background:hsl(var(--primary-foreground)/.06)}
-.dark .ptex{background-image:radial-gradient(hsl(var(--primary-foreground)/.07) 1px,transparent 1.4px)}
 .dark .ptex .motif i{background:hsl(var(--primary-foreground)/.08)}
 /* graph-paper grid on the phone's blue top (proposed DS GridPattern variant="lines") */
 .ptex{background-image:linear-gradient(to right,hsl(var(--primary-foreground)/.11) 1px,transparent 1px),linear-gradient(to bottom,hsl(var(--primary-foreground)/.11) 1px,transparent 1px);background-size:22px 22px;background-position:-1px -1px;
