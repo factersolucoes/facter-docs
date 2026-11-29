@@ -67,6 +67,27 @@ Saída: **fatia 2 em homologação**. Uma OS real feita do começo ao fim no tab
 | 2.9 | PWA: instalável, fila local de ações, uso com sinal ruim | Ação offline sincroniza sem duplicar; conflito volta como 409 e aparece | ⬜ |
 | 2.10 | Metas de uso medidas num tablet Android intermediário | Metas de [métricas](../engenharia/padroes/metricas-e-definicao-de-pronto.md) atingidas | ⬜ |
 
+## Preventiva (2.11 a 2.23 e 3.9)
+
+Planejada em 29/11/2026 a partir dos mockups aprovados ([agenda](/telas/truck/preventiva-agenda) e [planos](/telas/truck/preventiva-planos)); detalhe, modelo de dados, API, telas e testes no [plano de implementação da preventiva](./preventiva-implementacao.md). Os IDs seguem a fase 2 porque dependem dela; pelo [roadmap](./roadmap.md) a preventiva entra logo depois do lançamento, e **2.12 (km) e 2.14 (posição) cabem antes**, para ela nascer com histórico. Depende também da 1.6 (outbox, fila e jobs).
+
+| ID | Task | Pronto quando | Status |
+| --- | --- | --- | --- |
+| 2.11 | Design system para a preventiva | DS 1.45.0 publicado e o Truck nele; `MonthCalendar` com horas livres e dia desabilitado com motivo, `GridPattern` de linhas, `KanbanV2` sem borda e sem degradê, calendário grande, planta de eixos selecionável, teclado numérico ([plano](./preventiva-implementacao.md), seção 5.4) | ⬜ |
+| 2.12 | Km confiável (P0) | Leituras e medidores, km de entrada da OS como leitura, km a conferir que não trava, fila de conferência ([plano](./preventiva-implementacao.md)) | ⬜ |
+| 2.13 | Km da carreta pelo engate (P1) | Trechos por engate, km e km por dia de cada carreta, sem campo de digitar ([plano](./preventiva-implementacao.md)) | ⬜ |
+| 2.14 | Posição no serviço (P2) | Nível de posição no tipo de serviço, posição na OS pela planta, kit por posição, último serviço por posição ([plano](./preventiva-implementacao.md)) | ⬜ |
+| 2.15 | Planos de preventiva (P3) | Lista, criar, editor, preventiva, posição, conferir e salvar, versões com conflito, exceção, arquivar, igual ao mockup ([plano](./preventiva-implementacao.md)) | ⬜ |
+| 2.16 | Motor de vencimento (P3) | Atribuição, ciclos pela chave natural, vencimento por evento e job diário, recorrência pela conclusão real, aninhadas e conclusão em parte ([plano](./preventiva-implementacao.md)) | ⬜ |
+| 2.17 | Agenda da preventiva (P5) | Quadro, lista, calendário, por serviço, estados, celular, tablet e escuro, igual ao mockup ([plano](./preventiva-implementacao.md)) | ⬜ |
+| 2.18 | Marcar dia e preventiva avulsa (P5) | Horas livres por dia, marcar dia para um ou vários, arrastar, não veio no dia, avulsa ([plano](./preventiva-implementacao.md)) | ⬜ |
+| 2.19 | Gaveta do conjunto e OS (P4) | Incluir na OS com posição, adiar, juntar na mesma parada, desfazer, concorrência, OS feita em parte ([plano](./preventiva-implementacao.md)) | ⬜ |
+| 2.20 | Portaria (P4) | Km, carretas engatadas, veículo de fora, km a conferir, sem sinal; estudo do "Ler placa" ([plano](./preventiva-implementacao.md)) | ⬜ |
+| 2.21 | Aba Preventiva do veículo | Próxima parada, 90 dias, plano, km, exceções; entra com a 1.15 ([plano](./preventiva-implementacao.md)) | ⬜ |
+| 2.22 | Planos sugeridos | Primeira vez com e sem histórico, usar os planos sugeridos ([plano](./preventiva-implementacao.md)) | ⬜ |
+| 2.23 | Preventiva obrigatória com certificado | Selo na agenda e na OS, número do certificado ao concluir ([plano](./preventiva-implementacao.md)) | ⬜ |
+| 3.9 | SAP modo A e modo B (P6) | Plano do SAP só leitura, leituras como documento de medição, ordens viram OS ([plano](./preventiva-implementacao.md)); depende do contrato com a TI do cliente | ⬜ |
+
 ## Fase 3 · Pneus, checklists e ecossistema (semanas 12–17)
 
 Saída: **fatia 3 em homologação**. A Suzano e um parceiro (ex.: Vale das Carretas) operam juntos, cada um com seus dados, com compartilhamento concedido.
@@ -113,6 +134,11 @@ Saída: metas de performance atingidas e nenhum achado crítico aberto.
 | Doc de pneus (resposta aos comentários) | 3.1 | Semana 11 |
 | Preço por módulo | 3.4 | Semana 12 |
 | Unidade em que o custo da peça é guardado ([proposta](../produto/propostas/part-cost-convention.mdx)) | 2.5 | Semana 6 |
+| Preventiva: um plano por veículo, precedência e troca de conjunto ([plano](./preventiva-implementacao.md), decisão 1) | 2.15, 2.16 | Antes da 2.15 |
+| Preventiva: janela única ou duas (avisar e juntar) (decisão 2) | 2.15, 2.19 | Antes da 2.15 |
+| Preventiva: de onde começa a contar num plano novo (decisão 3) | 2.15, 2.16 | Antes da 2.15 |
+| Preventiva: avulsa reinicia a contagem (decisão 4) | 2.18 | Antes da 2.18 |
+| Preventiva: obrigatório no plano ou em cadastro de documentos (decisão 5) | 2.23 | Antes da 2.15 |
 
 ## Backlog desenhado (aprovado, aguardando janela)
 
