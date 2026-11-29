@@ -127,18 +127,50 @@
     {
       "id": "new",
       "lane": "criar",
-      "label": "2 · Para quem",
+      "label": "2 · O que cobre",
       "frame": "notebook-1",
       "state": "new",
-      "hint": "Modelo de conjunto, tipo ou modelo de veículo"
+      "hint": "Conjunto inteiro, tipo ou modelo; quem muda de plano aparece antes de seguir"
     },
     {
       "id": "newpick",
       "lane": "criar",
-      "label": "3 · Começar de",
+      "label": "3 · Como começar",
       "frame": "notebook-1",
       "state": "newpick",
       "hint": "Sugerido, copiar ou em branco"
+    },
+    {
+      "id": "newcopy",
+      "lane": "criar",
+      "label": "Copiar · escolher plano",
+      "frame": "notebook-1",
+      "state": "newcopy",
+      "hint": "Os planos existentes, os do SAP marcados"
+    },
+    {
+      "id": "newcopy2",
+      "lane": "criar",
+      "label": "Copiar · o que muda",
+      "frame": "notebook-1",
+      "state": "newcopy2",
+      "hint": "Quantos pacotes vêm e o que fica de fora"
+    },
+    {
+      "id": "draftcopy",
+      "lane": "criar",
+      "label": "Rascunho copiado",
+      "frame": "notebook-1",
+      "state": "draftcopy",
+      "hint": "Avisa o que ficou de fora"
+    },
+    {
+      "id": "newtype",
+      "lane": "criar",
+      "label": "Cobre um tipo",
+      "frame": "notebook-1",
+      "state": "newtype",
+      "hint": "Quem já segue outro plano continua nele"
     },
     {
       "id": "draft",
@@ -154,7 +186,7 @@
       "label": "7 · Conferir e salvar",
       "frame": "notebook-1",
       "state": "review",
-      "hint": "O que muda na frota antes de salvar"
+      "hint": "O resultado: quem passa a seguir, o que já venceu e o que muda"
     },
     {
       "id": "edit",
@@ -427,6 +459,30 @@
       "frame": "celular-1",
       "state": "create",
       "hint": "O + abre plano, avulsa e km"
+    },
+    {
+      "id": "p-new",
+      "lane": "phone",
+      "label": "Celular · o que cobre",
+      "frame": "celular-1",
+      "state": "pnew",
+      "hint": "Folha inteira, passo 1"
+    },
+    {
+      "id": "p-new2",
+      "lane": "phone",
+      "label": "Celular · como começar",
+      "frame": "celular-1",
+      "state": "pnew2",
+      "hint": "Folha inteira, passo 2"
+    },
+    {
+      "id": "p-review",
+      "lane": "phone",
+      "label": "Celular · salvar plano",
+      "frame": "celular-1",
+      "state": "preview",
+      "hint": "A mesma confirmação, em folha inteira"
     },
     {
       "id": "p-km",
@@ -745,6 +801,33 @@
       "from": "firstB",
       "to": "draftB",
       "label": "Ver o plano"
+    },
+    {
+      "from": "newpick",
+      "to": "newcopy",
+      "label": "Copiar"
+    },
+    {
+      "from": "newcopy",
+      "to": "newcopy2"
+    },
+    {
+      "from": "newcopy2",
+      "to": "draftcopy",
+      "label": "Criar rascunho"
+    },
+    {
+      "from": "new",
+      "to": "newtype",
+      "label": "Um tipo"
+    },
+    {
+      "from": "p-create",
+      "to": "p-new"
+    },
+    {
+      "from": "p-new",
+      "to": "p-new2"
     }
   ],
   "notes": [
@@ -766,7 +849,7 @@
     },
     {
       "attach": "review",
-      "text": "Antes de salvar: quem passa a seguir, o que já venceu e o que cabe na mesma parada."
+      "text": "Confirmação calma: o resultado e o que muda. Decidir paradas fica na agenda."
     },
     {
       "attach": "alg1",
@@ -783,6 +866,10 @@
     {
       "attach": "first",
       "text": "Com histórico, o plano usa a vida real das peças; sem histórico, o manual, e se ajusta com o uso."
+    },
+    {
+      "attach": "newcopy2",
+      "text": "A cópia vira um plano novo; mudar um não muda o outro."
     }
   ]
 }

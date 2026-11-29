@@ -147,7 +147,7 @@ function planHead(o={}){
   return `<div class="fx-ph pp-eph"><div class="fx-pht"><h1 class="${o.ro?'':'pp-ed'}" title="${esc(t)}">${t}</h1><p>${status}<span>${o.sub||'Cavalo 6x4 e 2 carretas de 3 eixos'}</span></p></div><div class="fx-pha">${acts}</div></div>`;}
 function editor(o={}){
   const groups=o.groups||GROUPS_BITREM;
-  const note=o.note!==undefined?o.note:o.draft?`<div class="pp-note">${ic('sparkle','s16')}<span>${o.src==='B'?'<b>Sugerido pelos manuais.</b> Intervalos da Volvo e da Randon; com o uso, o Truck ajusta pelo que acontece na sua frota':'<b>Sugerido pela frota.</b> Intervalos do manual, ajustados pelo histórico de OS desde mar/2025'}</span></div>`:'';
+  const note=o.note!==undefined?o.note:o.draft?`<div class="pp-note">${ic('sparkle','s16')}<span>${o.src==='C'?'<b>Copiado do Rodotrem florestal.</b> 1 pacote ficou de fora <span class="lk">Ver</span>':o.src==='B'?'<b>Sugerido pelos manuais.</b> Intervalos da Volvo e da Randon; com o uso, o Truck ajusta pelo que acontece na sua frota':'<b>Sugerido pela frota.</b> Intervalos do manual, ajustados pelo histórico de OS desde mar/2025'}</span></div>`:'';
   return `<div class="bd pp pp-edw ${o.cls||''}">${planHead(o)}${o.top||''}<div class="pp-ed2"><div class="pp-main">${note}${groups.map(g=>pkGroup(g,o)).join('')}</div>${sideCards(o)}</div>${o.over||''}</div>`;}
 
 /* ---------- package drawer ---------- */
@@ -216,34 +216,38 @@ function svcDrawer(o={}){
 
 /* ---------- dialogs ---------- */
 const dlg=o=>`<div class="fx-overlay pp-ov"><div class="fx-dialog pp-dlg ${o.size||''}" role="dialog" aria-label="${esc(o.title)}"><div class="fx-dh"><h3>${o.title}</h3>${o.desc?`<p>${o.desc}</p>`:''}<span class="fx-x" role="button" aria-label="Fechar" ${o.close?go(o.close):''}>${ic('x','s16')}</span></div><div class="fx-db">${o.body}</div><div class="fx-df">${o.cons?`<span class="fx-cons2">${ic(o.consIcon||'info','s16')}<span>${o.cons}</span></span>`:''}<div class="fx-dfb">${o.foot}</div></div></div></div>`;
-const selMenu=()=>`<div class="pp-menu" role="listbox">
-  <div class="lbl">Modelos de conjunto</div>
-  <div class="it on" ${go('newpick')}><span class="pp-mi">${ic('link-simple','s16')}</span><span><b>Bitrem florestal</b><small>14 conjuntos · sem plano</small></span></div>
-  <div class="it dis"><span class="pp-mi">${ic('link-simple','s16')}</span><span><b>Rodotrem florestal</b><small>4 conjuntos · já tem plano</small></span></div>
-  <div class="lbl">Tipos de veículo</div>
-  <div class="it"><span class="pp-mi">${ic('truck','s16')}</span><span><b>Cavalo 6x4</b><small>38 cavalos</small></span></div>
-  <div class="it"><span class="pp-mi">${ic('truck-trailer','s16')}</span><span><b>Carreta florestal 3 eixos</b><small>32 carretas</small></span></div>
-  <div class="lbl">Modelos</div>
-  <div class="it"><span class="pp-mi">${ic('truck','s16')}</span><span><b>Volvo FH 540</b><small>16 cavalos</small></span></div></div>`;
-function newDialog(pick){
-  const field=`<div class="pp-field"><label>Para quem</label><div class="fx-input pp-in ${pick?'':'focus'}"><span class="${pick?'':'ph'}">${pick?'Bitrem florestal · 14 conjuntos':'Modelo de conjunto, tipo ou modelo de veículo'}</span>${ic('caret-down','s16 chev')}</div>${pick?'':selMenu()}</div>`;
-  const opt=(on,icon,t,s)=>`<div class="pp-opt ${on?'on':''}" role="radio" aria-checked="${on}"><i class="pp-rad"></i><span class="pp-oi">${ic(icon,'s16')}</span><span><b>${t}</b><small>${s}</small></span></div>`;
-  const start=pick?`<div class="pp-field"><label>Começar de</label><div class="pp-opts">${opt(1,'sparkle','Plano sugerido para bitrem florestal','7 pacotes, com a vida real das peças nesta frota')}${opt(0,'copy','Copiar um plano','Rodotrem florestal, Cavalo 6x4 rodoviário e mais 3')}${opt(0,'note-pencil','Em branco','Só o cavalo e as carretas, sem pacotes')}</div></div>
-    <div class="pp-fact">${ic('link-simple','s16')}<span>Traz os pacotes do cavalo e das carretas juntos; cada veículo conta o próprio km</span></div>`:'';
-  return dlg({title:'Novo plano de preventiva',close:'list',body:field+start,foot:`<span ${go('list')}>${btn('Cancelar',{variant:'outline'})}</span><span ${pick?go('draft'):''}>${btn('Criar rascunho',{action:1,disabled:!pick})}</span>`});}
-function reviewDialog(o={}){
+const COVER=[['set','link-simple','Um conjunto inteiro','Cavalo e carretas juntos, cada um com o próprio km'],['type','truck','Um tipo de veículo','Todos os cavalos 6×4, por exemplo'],['model','wrench','Um modelo específico','Só os Volvo FH 540']];
+const PICKS={set:[['link-simple','Bitrem florestal','14 conjuntos · 42 veículos','',1],['link-simple','Bitrem graneleiro','6 conjuntos · 18 veículos','',0],['link-simple','Rodotrem florestal','4 conjuntos','Já segue o plano Rodotrem florestal',0]],
+  type:[['truck','Cavalo 6×4','38 cavalos','',1],['truck-trailer','Carreta florestal 3 eixos','32 carretas','',0],['link-simple','Dolly','8 dollies','',0],['truck-trailer','Carreta graneleira 3 eixos','18 carretas','Já segue o plano Carreta graneleira 3 eixos',0]]};
+const OUTCOME={set:'<b>42 veículos</b> passam a seguir este plano; <b>3 cavalos</b> saem do Cavalo 6×4 rodoviário',type:'<b>38 cavalos</b>: 14 já seguem o plano do Bitrem florestal e continuam nele; <b>24 passam a seguir este</b>'};
+function coverBody(kind){
+  const tiles=`<div class="pp-cover" role="radiogroup">${COVER.map(([k,i,t,d])=>`<div class="pp-ctile ${k===kind?'on':''}" role="radio" aria-checked="${k===kind}" ${k==='type'?go('newtype'):k==='set'?go('new'):''}><span class="pp-cic">${ic(i,'s20')}</span><b>${t}</b><small>${d}</small></div>`).join('')}</div>`;
+  const list=`<div class="pp-pick" role="radiogroup">${PICKS[kind].map(([i,n,c,why,on])=>`<div class="pp-prow2 ${on?'on':''} ${why?'dis':''}" role="radio" aria-checked="${!!on}" aria-disabled="${!!why}"><i class="pp-rad"></i><span class="pp-mi">${ic(i,'s16')}</span><span class="pp-pn2"><b>${n}</b><small>${c}</small></span><span class="pp-pst">${why?`<span class="pp-mut2">${why}</span>`:tag('Sem plano','plain')}</span></div>`).join('')}</div>`;
+  return `${tiles}<div class="pp-pickh">${kind==='set'?'Qual conjunto':'Qual tipo'}</div>${list}<div class="pp-outc">${ic('info','s16')}<span>${OUTCOME[kind]}</span></div>`;}
+const COPYFROM=[['link-simple','Rodotrem florestal','Vale para 4 conjuntos · 8 pacotes','',1],['truck','Cavalo 6×4 rodoviário','Vale para 21 cavalos · 4 pacotes','',0],['truck-trailer','Carreta graneleira 3 eixos','Vale para 18 carretas · 3 pacotes','',0],['truck','Scania R 450','Vale para 14 cavalos · 4 pacotes','SAP',0]];
+function startBody(mode=''){
+  const opt=(on,icon,t,s,rec,inner='')=>`<div class="pp-optw ${on?'on':''}"><div class="pp-opt ${on?'on':''}" role="radio" aria-checked="${on}" ${t.startsWith('Copiar')?go('newcopy'):t.startsWith('Plano')?go('newpick'):''}><i class="pp-rad"></i><span class="pp-oi">${ic(icon,'s16')}</span><span><b>${t}${rec?' '+tag('Recomendado','new'):''}</b><small>${s}</small></span></div>${inner}</div>`;
+  const copy=mode?`<div class="pp-copy"><div class="pp-pick" role="radiogroup">${COPYFROM.map(([i,n,c,sap,on])=>`<div class="pp-prow2 ${on&&mode==='done'?'on':''}" role="radio" aria-checked="${!!(on&&mode==='done')}" ${on?go('newcopy2'):''}><i class="pp-rad"></i><span class="pp-mi">${ic(i,'s16')}</span><span class="pp-pn2"><b>${n}${sap?' '+tag('SAP','sap'):''}</b><small>${c}</small></span></div>`).join('')}</div>
+    ${mode==='done'?`<div class="pp-compat"><p>${ic('check','s14')}Leva 7 de 8 pacotes</p><p class="w">${ic('warning','s14')}Dolly fica de fora: o Bitrem florestal não tem dolly</p><p>${ic('check','s14')}Posições ajustadas: eixos 1 a 3 da carreta continuam iguais</p></div>`:''}</div>`:'';
+  return `<div class="pp-opts">${opt(!mode,'sparkle','Plano sugerido','7 pacotes, pelo histórico de OS desde mar/2025',1)}${opt(!!mode,'copy','Copiar de outro plano','Vira um plano novo. Mudar um não muda o outro',0,copy)}${opt(0,'note-pencil','Em branco','Só o cavalo e as carretas, sem pacotes')}</div>`;}
+function newDialog(step,kind='set',mode=''){
+  if(step===1) return dlg({title:'O que este plano cobre?',desc:'Novo plano de preventiva · passo 1 de 2',size:'lg',close:'list',body:coverBody(kind),
+    foot:`<span ${go('list')}>${btn('Cancelar',{variant:'ghost'})}</span><span ${go('newpick')}>${btn('Continuar',{action:1,icon:'arrow-right'})}</span>`});
+  return dlg({title:'Como começar?',desc:'Bitrem florestal · passo 2 de 2',close:'list',body:startBody(mode),
+    foot:`<span ${go('new')}>${btn('Voltar',{variant:'ghost',icon:'arrow-left'})}</span><span ${go(mode==='done'?'draftcopy':mode?'':'draft')}>${btn('Criar rascunho',{action:1,disabled:mode==='pick'})}</span>`});}
+function reviewBody(o={}){
   const err=o.err?`<div class="notice-w err" role="alert">${ic('wifi-slash','s16')}<span class="etx"><b>Não conseguimos salvar agora.</b> O rascunho continua aqui</span>${btn('Tentar de novo',{size:'sm',icon:'arrow-clockwise'})}</div>`:'';
-  const tiles=o.v4?`<div class="tiles3">${tile('truck-trailer','Muda o prazo de','28 carretas')}${tile('calendar-blank','Vencem mais tarde','9 preventivas')}${tile('warning','Deixam de vencer','2 vencidas','s')}</div>`
-    :`<div class="tiles3">${tile('truck','Passam a seguir','42 veículos')}${tile('warning','Já vencidas','6 preventivas','d')}${tile('calendar-check','Primeira semana','9 visitas')}</div>`;
-  const facts=o.v4?`<div class="pp-facts"><div class="pp-fact">${ic('clock-counter-clockwise','s16')}<span>Quem fez preventiva na versão 3 <b>mantém o histórico</b>; a próxima conta pela regra nova</span></div><div class="pp-fact">${ic('pencil-simple','s16')}<span>Preventiva carreta 40 mil: <b>a cada 50 mil km ou 5 meses</b></span>${lk('Ver na lista')}</div></div>`
-    :`<div class="pp-facts"><div class="pp-fact">${ic('arrows-left-right','s16')}<span><b>3 cavalos</b> saem do Cavalo 6x4 rodoviário</span>${lk('Ver')}</div><div class="pp-fact">${ic('clock-counter-clockwise','s16')}<span>Conta do último serviço feito em cada veículo; <b>5 sem histórico</b> contam do km de hoje</span>${lk('Mudar')}</div></div>`;
-  const al=o.v4?'':`<div class="sec pp-align"><div class="sh"><span class="pp-ai">${ic('link-simple','s16')}</span><h3>Cabem na mesma parada</h3><span class="cnt">4 conjuntos</span></div>
-    <div class="prows">${[['C-320','2 preventivas da 1ª carreta na parada do cavalo, qui 03/12','adianta 2.300 km'],['C-118','Lubrificação das 2 carretas na Revisão 60 mil, sex 04/12','adianta 4 dias']].map(([a,b,c])=>`<div class="prow"><span class="cbw">${cbx(1)}</span><div class="prt2"><b>${a}</b><small>${b}</small></div><span class="prr"><span class="pp-mut">${nb(c)}</span></span></div>`).join('')}</div>
-    <p class="pp-cost">${ic('scales','s16')}<span>Adiantar gasta em média 4% da vida das peças e poupa 4 paradas de 3 h</span>${lk('Ver os 4')}</p></div>`;
-  return dlg({title:o.v4?'Salvar a versão 4 do Bitrem florestal':'Salvar o plano Bitrem florestal',size:'lg',close:o.v4?'edit':'draft',
-    body:`${err}${tiles}${facts}${al}<p class="pp-verl">${ic('git-fork','s14')}${o.v4?'Versão 4 começa a valer agora':'Versão 1. Mudar depois cria a versão 2, sem apagar o que foi feito'}</p>`,
-    cons:o.v4?'':'6 vencidas entram na agenda hoje',consIcon:'calendar-check',
-    foot:`<span ${go(o.v4?'edit':'draft')}>${btn('Voltar',{variant:'outline'})}</span><span ${go('saved')}>${btn(o.v4?'Salvar versão 4':'Salvar plano',{action:1})}</span>`});}
+  const headline=o.v4?`<p class="pp-hl1"><b>28 carretas</b> passam a contar pela regra nova</p>`:`<p class="pp-hl1"><b>42 veículos</b> passam a seguir este plano</p>`;
+  const st=(l,v,cls='')=>`<div class="pp-rst"><small>${l}</small><b class="${cls}">${nb(v)}</b></div>`;
+  const stats=o.v4?`<div class="pp-rsts">${st('Vencem mais tarde','9 preventivas')}${st('Deixam de vencer','2 preventivas')}</div>`
+    :`<div class="pp-rsts">${st('Já vencidas','6 preventivas','d')}${st('Próximos 7 dias','9 conjuntos na oficina')}</div>`;
+  const ch=(t,l)=>`<div class="pp-chg"><span>${t}</span>${lk(l)}</div>`;
+  const changes=o.v4?[ch('Preventiva carreta 40 mil passa a ser a cada 50 mil km ou 5 meses','Ver'),ch('Quem fez preventiva na versão 3 mantém o histórico','Histórico')]
+    :[ch('3 cavalos saem do plano Cavalo 6×4 rodoviário','Ver'),ch('A contagem começa do último serviço de cada veículo. 5 sem histórico começam do km de hoje','Mudar'),ch('4 conjuntos vão juntar preventivas na mesma parada','Ver na agenda depois')];
+  return `${err}${headline}${stats}<div class="pp-chgs"><h4>O que muda</h4>${changes.join('')}</div>`;}
+function reviewDialog(o={}){
+  return dlg({title:o.v4?'Salvar a versão 4 do Bitrem florestal':'Salvar o plano Bitrem florestal',close:o.v4?'edit':'draft',body:reviewBody(o),
+    foot:`<span ${go(o.v4?'edit':'draft')}>${btn('Voltar',{variant:'ghost'})}</span><span ${go('saved')}>${btn(o.v4?'Salvar versão 4':'Salvar e ver na agenda',{action:1})}</span>`});}
 function conflictDialog(){
   return dlg({title:'Marina salvou este plano enquanto você editava',close:'edit',
     body:`<div class="pp-facts"><div class="pp-fact">${F.initials('Marina Alves')}<span>Ela mudou a <b>Lubrificação carreta 15 dias</b> para a cada 20 dias</span></div><div class="pp-fact">${F.initials('Rafael Lima')}<span>Você mudou a <b>Preventiva carreta 40 mil</b> para a cada 50 mil km</span></div></div><p class="pp-ok">${ic('check-circle','s16')}As duas mudanças não mexem no mesmo pacote</p>`,
@@ -341,7 +345,7 @@ const emptyArea=(icon,title,hint,action)=>`<div class="pp-emp">${F.empty({icon,t
 
 /* ---------- notebook renderer ---------- */
 const TITLES={list:['Preventiva','Planos'],veh:['Veículos','QRT4B22'],vehcar:['Veículos','RTE1J77'],alg1:['Preventiva','Agenda'],alg2:['Preventiva','Agenda'],avulsa:['Preventiva','Agenda'],km:['Preventiva','Agenda'],kmjump:['Preventiva','Agenda'],sap:['Planos','Scania R 450'],sapsync:['Planos','Scania R 450'],hours:['Planos','Volvo FMX 500 com munck'],sRodo:['Planos','Rodotrem florestal'],sLong:['Preventiva','Planos']};
-const EDIT_STATES=['review4','draftB','draft','pkg','svc','review','conflict','leave','notrig','odd','noaxle','saveerr','readonly','trigdate','mandatory','exc','edit'];
+const EDIT_STATES=['review4','draftB','draftcopy','draft','pkg','svc','review','conflict','leave','notrig','odd','noaxle','saveerr','readonly','trigdate','mandatory','exc','edit'];
 const titleOf=s=>TITLES[s]||(EDIT_STATES.includes(s)?['Planos','Bitrem florestal']:['Preventiva','Planos']);
 const LONG_PLANS=[{g:'Modelos de conjunto',icon:'link-simple',rows:[{id:'x1',name:'Bitrem florestal Suzano Três Lagoas, Unidade Florestal Norte, contrato 2027',sub:'Cavalo 6x4 Volvo FH 540 e 2 carretas Randon de 3 eixos com fueiro alto',to:'1.240 conjuntos',toSub:'3.720 veículos',n:14,st:['d','128 vencidas']},{id:'x2',name:'Rodotrem florestal',sub:'Cavalo 6x4, 2 carretas e dolly',to:'4 conjuntos',toSub:'16 veículos',n:8,st:['','Em dia']}]}];
 function web(s,dev){DEV=dev;
@@ -350,10 +354,14 @@ function web(s,dev){DEV=dev;
   const E=o=>editor({...o,cls});
   switch(s){
     case 'list': return L({});
-    case 'new': return L({over:newDialog(0)});
-    case 'newpick': return L({over:newDialog(1)});
+    case 'new': return L({over:newDialog(1,'set')});
+    case 'newtype': return L({over:newDialog(1,'type')});
+    case 'newpick': return L({over:newDialog(2)});
+    case 'newcopy': return L({over:newDialog(2,'set','pick')});
+    case 'newcopy2': return L({over:newDialog(2,'set','done')});
     case 'draft': return E({draft:1});
     case 'draftB': return E({draft:1,src:'B'});
+    case 'draftcopy': return E({draft:1,src:'C'});
     case 'pkg': return E({draft:1,on:'c40',over:pkgDrawer('c40')});
     case 'svc': return E({draft:1,on:'c40',over:svcDrawer()});
     case 'review': return E({draft:1,over:reviewDialog()});
@@ -401,7 +409,7 @@ const ptabs=on=>`<div class="pp-ptabs" role="tablist">${['Agenda','Planos'].map(
 const phead=(search='Buscar plano ou placa',tabs='Planos')=>`<div class="phead lst">${tabs?ptabs(tabs):''}<div class="phr"></div><span class="psearch">${ic('magnifying-glass','s16')}<span>${search}</span></span></div>`;
 const pfab=()=>`<span class="pfab" role="button" aria-label="Novo" ${go('create')}>${ic('plus','s24')}</span>`;
 const CREATE=[['list-checks','Plano de preventiva','Regras de quando fazer cada preventiva'],['calendar-plus','Preventiva avulsa','Uma vez, para um veículo ou conjunto'],['gauge','Registrar km','A leitura do painel de um veículo']];
-const createSheet=()=>`<div class="sheet-ov"><div class="sheet"><div class="grab"></div><div class="crsh"><b>Novo</b>${CREATE.map(([i,t,d],k)=>`<div class="cropt" ${k===2?go('km'):k===1?go('avulsa'):''}><span class="crx">${ic(i,'s16')}</span><span class="crt"><b>${t}</b><small>${d}</small></span></div>`).join('')}</div></div></div>`;
+const createSheet=()=>`<div class="sheet-ov"><div class="sheet"><div class="grab"></div><div class="crsh"><b>Novo</b>${CREATE.map(([i,t,d],k)=>`<div class="cropt" ${k===2?go('km'):k===1?go('avulsa'):go('pnew')}><span class="crx">${ic(i,'s16')}</span><span class="crt"><b>${t}</b><small>${d}</small></span></div>`).join('')}</div></div></div>`;
 function phoneList(){
   const groups=PLANS.map(g=>section(g.g,g.rows.length,g.rows.map(r=>planCard(r,{})).join(''))).join('');
   return `<div class="ph-wrap pm pml pp-pw">${phead()}<div class="pp-cov pp-mcov"><span class="pp-covt">Cobrem <b>115 de 118</b> veículos</span><span class="pp-bar"><i style="width:97%"></i></span><span class="pp-none2">${ic('warning','s14')}<b>3 sem plano</b></span>${lk('ver')}</div>${groups.replace(/data-a="go:draft"/,'data-a="go:plan"')}<div class="safe"></div></div>${pfab()}`;}
@@ -439,6 +447,9 @@ function phone(s){
     case 'plan': return phonePlan();
     case 'pkg': return phonePkg();
     case 'create': return phoneList()+createSheet();
+    case 'pnew': return phoneList()+`<div class="sheet-ov"><div class="sheet pp-full"><div class="phd"><div class="grab"></div><div class="ph"><div class="t"><h2>O que este plano cobre?</h2><p>Passo 1 de 2</p></div>${xb('go:list')}</div></div><div class="sb">${coverBody('set')}</div><div class="pf"><div class="bb">${btn('Cancelar',{variant:'ghost'})}<span ${go('pnew2')}>${btn('Continuar',{action:1})}</span></div></div></div></div>`;
+    case 'preview': return phonePlan()+`<div class="sheet-ov"><div class="sheet pp-full"><div class="phd"><div class="grab"></div><div class="ph"><div class="t"><h2>Salvar o plano Bitrem florestal</h2></div>${xb('go:plan')}</div></div><div class="sb pp-rsb">${reviewBody()}</div><div class="pf"><div class="bb">${btn('Voltar',{variant:'ghost'})}${btn('Salvar e ver na agenda',{action:1})}</div></div></div></div>`;
+    case 'pnew2': return phoneList()+`<div class="sheet-ov"><div class="sheet pp-full"><div class="phd"><div class="grab"></div><div class="ph"><div class="t"><h2>Como começar?</h2><p>Bitrem florestal · passo 2 de 2</p></div>${xb('go:list')}</div></div><div class="sb">${startBody()}</div><div class="pf"><div class="bb"><span ${go('pnew')}>${btn('Voltar',{variant:'ghost'})}</span>${btn('Criar rascunho',{action:1})}</div></div></div></div>`;
     case 'km': return phoneKm();
     case 'kmjump': return phoneKm({jump:1});
     case 'kmdone': return phoneKmDone();
@@ -471,7 +482,7 @@ const R={
 const _web=web;
 web=function(s,dev){if(s==='pkgdate'){const cls=dev==='tabp'?'pp-tp':dev!=='web'?'pp-sm':'';return editor({draft:1,on:'c40',cls,over:_pkg('c40',{addDate:1})});}return _web(s,dev);};
 function titles(k,s){document.querySelectorAll(`[data-render="${k}"]`).forEach(el=>{const app=el.closest('fx-app');if(!app)return;const [eb,tt]=k==='ph'?phTitle(s):titleOf(s);const e1=app.querySelector('.fx-eb'),e2=app.querySelector('.fx-tt');if(e1)e1.textContent=eb;if(e2){e2.textContent=tt;e2.title=tt;}
-  if(k!=='pl')return;const LIST=['list','new','newpick','saved','archive','archived','loading','first','firstB','nores','noperm','error','sBig','sLong'];const EDS=[...EDIT_STATES,'sap','sapsync','hours','sRodo'];const isList=LIST.includes(s)||EDS.includes(s);
+  if(k!=='pl')return;const LIST=['list','new','newtype','newpick','newcopy','newcopy2','saved','archive','archived','loading','first','firstB','nores','noperm','error','sBig','sLong'];const EDS=[...EDIT_STATES,'sap','sapsync','hours','sRodo'];const isList=LIST.includes(s)||EDS.includes(s);
   app.querySelector('.fx-device')?.classList.toggle('pp-plain',isList);app.querySelector('.fx-body')?.classList.toggle('pp-p6',isList);
   let cr=app.querySelector('.pp-crumb');const cons=app.querySelector('.fx-cons');if(cons&&!cr){cr=document.createElement('div');cr.className='fx-crumb pp-crumb';cons.before(cr);}if(cr)cr.innerHTML=EDS.includes(s)?'<span class="pp-bc">Preventiva</span><span class="pp-bcs">/</span>Planos':'Preventiva';
   const ct=app.querySelector('.fx-ct');if(!ct)return;let nt=app.querySelector('.pp-ntabs');if(!nt){nt=document.createElement('div');nt.className='pp-ntabs';nt.setAttribute('role','tablist');ct.appendChild(nt);}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T16:48:10.368Z",
+  "generatedAt": "2026-11-29T16:51:33.454Z",
   "frames": {
     "list": {
       "width": 1440,
@@ -38,6 +38,22 @@
       "height": 900
     },
     "newpick": {
+      "width": 1440,
+      "height": 900
+    },
+    "newcopy": {
+      "width": 1440,
+      "height": 900
+    },
+    "newcopy2": {
+      "width": 1440,
+      "height": 900
+    },
+    "draftcopy": {
+      "width": 1440,
+      "height": 900
+    },
+    "newtype": {
       "width": 1440,
       "height": 900
     },
@@ -182,6 +198,18 @@
       "height": 868
     },
     "p-create": {
+      "width": 414,
+      "height": 868
+    },
+    "p-new": {
+      "width": 414,
+      "height": 868
+    },
+    "p-new2": {
+      "width": 414,
+      "height": 868
+    },
+    "p-review": {
       "width": 414,
       "height": 868
     },
