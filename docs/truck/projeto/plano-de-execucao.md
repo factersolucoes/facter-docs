@@ -73,7 +73,7 @@ Planejada em 29/11/2026 a partir dos mockups aprovados ([agenda](/telas/truck/pr
 
 | ID | Task | Pronto quando | Status |
 | --- | --- | --- | --- |
-| 2.11 | Design system para a preventiva | DS 1.45.0 publicado e o Truck nele; `MonthCalendar` com horas livres e dia desabilitado com motivo, `GridPattern` de linhas, `KanbanV2` sem borda e sem degradê, calendário grande, planta de eixos selecionável, teclado numérico ([plano](./preventiva-implementacao.md), seção 5.4) | ⬜ |
+| 2.11 | Design system para a preventiva | DS 1.45.0 publicado e o Truck nele; `MonthCalendar` com horas livres e dia desabilitado com motivo, `GridPattern` de linhas, `KanbanV2` sem borda e sem degradê, calendário grande, planta de eixos selecionável, teclado numérico, **`ScreenGuide` (Guia da tela, aprovado em 29/11/2026: ? na barra do topo, convite uma vez, passeio com destaque, "O que é cada coisa", dica da decisão, sem valores da tela)** ([plano](./preventiva-implementacao.md), seção 5.4) | ⬜ |
 | 2.12 | Km confiável (P0) | Leituras e medidores, km de entrada da OS como leitura, km a conferir que não trava, fila de conferência ([plano](./preventiva-implementacao.md)) | ⬜ |
 | 2.13 | Km da carreta pelo engate (P1) | Trechos por engate, km e km por dia de cada carreta, sem campo de digitar ([plano](./preventiva-implementacao.md)) | ⬜ |
 | 2.14 | Posição no serviço (P2) | Nível de posição no tipo de serviço, posição na OS pela planta, kit por posição, último serviço por posição ([plano](./preventiva-implementacao.md)) | ⬜ |

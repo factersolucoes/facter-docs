@@ -963,3 +963,14 @@ Em todas: teste gerado de isolamento e permissão para cada rota nova (PLT-2, PL
 - **Conformidade** (atrasou quanto, adiantou quanto, vida útil gasta, corretiva × preventiva no tempo): Analytics, pilar Prevenção. A preventiva grava os fatos que ele precisa (`counts_as_late`, km e data de cada conclusão, origem do serviço).
 - Notificação ativa do vencido fora do pátio (push, e-mail): depois da 1.8.
 - Cadastro de documentos do veículo (decisão 5).
+
+
+## Guia da tela (aprovado em 29/11/2026)
+
+Componente novo do DS (`ScreenGuide`), usado primeiro na Agenda e em Planos e depois em qualquer tela nova ou complexa do ecossistema.
+
+- **Onde abre:** ícone **?** na barra do topo, ao lado do avatar (celular: no topo azul); tecla `?`. Não é botão flutuante.
+- **Não incomoda:** convite pequeno só na primeira visita àquela tela, dispensável e que não volta; quem já viu só recebe o ponto de "mudou" quando a tela muda de verdade. Memória por pessoa e por tela (servidor, não `localStorage`, no app real).
+- **Passeio:** no máximo 6 passos; cada passo ilumina um elemento só; título diz o que significa, corpo diz por que importa; **nunca repete valores da tela** (o texto é fixo, nos arquivos de tradução); ação como botão; **Dica** opcional dizendo qual decisão aquilo ajuda.
+- **Fim:** "O que é cada coisa" (glossário com a amostra visual real) e "Isso ajudou?" (liga com a proposta Aprender com o cliente).
+- **Fonte do desenho:** os dois mockups aprovados (grupo "Guia da tela" na barra de estados) e `static/mockups/truck/_kit/guide.js`.
