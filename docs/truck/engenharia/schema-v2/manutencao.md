@@ -38,7 +38,7 @@ create table service_types (
   category_id     uuid references service_categories(id),
   name            text not null,
   applies_to      text[] not null,             -- tipos de veículo: power_unit, semi_trailer…
-  location_kinds  text[] not null default '{none}',   -- none, vehicle, side, directional, axle, wheel, structural
+  location_kinds  text[] not null default '{none}',   -- none, vehicle, side, directional, axle, wheel, structural (é o nível de posição; a 2.14 manteve)
   default_component_id uuid references components(id),  -- pré-sugere o componente (sem atrito)
   active          boolean not null default true,
   unique (org_id, name)
@@ -292,3 +292,13 @@ WO-1 a WO-10, SVC-1 a SVC-10, ECO-6.
 - **Motivos de pausa fixos** em `pause_reasons`, iguais para todas as organizações, para comparar oficinas no ecossistema.
 - **`work_order_cost_lines` gravado,** com custo/hora e preço congelados: o custo de uma OS fechada nunca muda.
 - **WO-3:** a OS aberta num conjunto trava os implementos dele, e a OS aberta num implemento trava o conjunto, dentro da mesma organização executora.
+
+
+## Posição no serviço (2.14)
+
+No código desde 29/11/2026 (migration `0069_service_positions`). O lugar saiu de `work_order_services` e foi para `work_order_service_positions`: uma linha por posição (eixo, lado, roda, sentido, posição estrutural), ligada ao eixo real (`vehicle_axles`, FK composta com o veículo) quando o veículo tem eixos cadastrados, com a função do eixo congelada. Todo serviço tem pelo menos uma posição; o tipo que não pede lugar tem uma posição sem lugar (o veículo todo).
+
+- **Andamento por posição:** `work_session_positions` diz quais posições cada sessão cobre (um mecânico em todas é uma sessão só; dois mecânicos em dois lados são duas). A posição conclui pelo próprio comando (`completed_at`, `completed_by`); o tempo dela soma as sessões que a cobriram, dividindo igualmente a sessão que cobriu várias. O serviço conclui quando a última posição conclui; "Concluir serviço" conclui as que faltavam.
+- **Último serviço por posição:** `service_last_done` (veículo, tipo de serviço e lugar), reescrita na transação que conclui a posição, com o km de entrada da OS.
+- **Gancho da preventiva:** os eventos `work_order_service.position_completed`, `work_order_service.completed` e `work_order_service.canceled` (com as posições feitas e as que faltaram) vão para o outbox; a 2.16 e a 2.19 os consomem para devolver à agenda o que não foi feito.
+- **Telas:** a resposta mantém `location` (a primeira posição) para as telas de hoje e ganha `positions`; a escolha de várias posições na planta espera o `AxlePlan` do DS 1.47.
