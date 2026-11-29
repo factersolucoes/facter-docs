@@ -25,7 +25,7 @@ O relay precisa ler o outbox de todas as empresas. Em vez de `BYPASSRLS`, ele te
 
 Cada job (`ScheduledJob { name, pattern, run(periodKey) }`) vira um agendador do BullMQ no fuso `America/Sao_Paulo`. A chave do período é o minuto do disparo (`2026-11-29T03:00`). O `ScheduledJobRunner` pega um advisory lock em (job, período), roda só se `platform.scheduled_job_runs` não tiver a linha e grava a linha quando o job termina: o segundo worker espera, acha a linha e pula; job que falhou não deixa linha e roda de novo.
 
-**Job diário empresa por empresa (2.16):** o `preventive-due-daily` lista as empresas pelo papel do relay, que pode ler só a coluna `id` de `organizations` (política `organizations_relay_list`, migration 0071; para o Postgres planejar a política de membros, o papel também lê três colunas de `identity.memberships`), e processa cada empresa na transação dela, com falha isolada.
+**Job diário empresa por empresa (2.16):** o `preventive-due-daily` lista as empresas pela função `relay.active_organization_ids` (migration 0072: `SECURITY DEFINER`, `search_path` fixo, esquema próprio que o papel do app não alcança, só ids de empresas com membro ativo, execução só para o papel do relay, que não lê nenhuma tabela além do outbox) e processa cada empresa na transação dela, com falha isolada. Migration aplicada não se edita, nem no banco local: correção é migration nova.
 
 ## Processo e configuração
 
