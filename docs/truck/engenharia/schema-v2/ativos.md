@@ -231,7 +231,12 @@ create table vehicle_km_current (              -- km atual e km por dia (30 dias
 
 O km rodado num período soma os trechos de cada medidor instalado; a troca não gera km negativo nem km fantasma (AST-5 vale dentro de cada medidor).
 
-**Km de um implemento num período:** soma, para cada engate que se sobrepõe ao período, da diferença de hodômetro da unidade tratora dentro do trecho sobreposto. Calculado na camada de leitura e materializado por dia.
+**Km de um implemento num período:** soma dos trechos dele em `trailer_km_segments` (2.13, migration `0068_trailer_km`), fatos gravados na transação em que a leitura da tratora passa a valer, nunca view.
+
+- Cada par de leituras seguidas que valem do hodômetro da tratora gera um trecho por carreta que estava numa posição do conjunto engatado nela (`couplings` × `trailer_set_slots`). Se o engate ou a posição mudou no meio do par, a carreta leva a parte do km proporcional ao tempo em que esteve atrás da tratora.
+- Leitura a conferir não gera trecho; confirmada, gera. Confirmar uma leitura entre outras duas, ou corrigir uma, estorna os trechos que mudam (`reversal_of`, km negativo, um estorno por trecho) e grava os certos.
+- `vehicle_km_current` ganhou `source`: `meter` (o próprio medidor; na carreta com hodômetro de cubo, a leitura dele mais os trechos depois dela) ou `couplings` (carreta sem medidor: só os trechos). O km por dia da carreta sai dos trechos dos últimos 30 dias.
+- Tratora de fora (placa e km no engate e no desengate) ainda não existe no código do engate; entra com a portaria (2.20).
 
 ## Bases, boxes e vínculos
 

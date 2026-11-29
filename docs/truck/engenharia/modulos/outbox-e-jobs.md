@@ -36,7 +36,7 @@ Cada job (`ScheduledJob { name, pattern, run(periodKey) }`) vira um agendador do
 
 ## Consumidores e eventos
 
-Nenhum consumidor real ainda: a lista `EVENT_CONSUMERS` do `WorkerModule` nasce vazia e a 2.16 (motor de vencimento) põe os primeiros. Os eventos de km (`meter_reading.accepted`, com `via` = `recorded`, `confirmed`, `correction` ou `install`; `meter_reading.needs_review`; `meter_install.recorded`) já são gravados pela 2.12.
+Nenhum consumidor real ainda: a lista `EVENT_CONSUMERS` do `WorkerModule` nasce vazia e a 2.16 (motor de vencimento) põe os primeiros. Os eventos de km (`meter_reading.accepted`, com `via` = `recorded`, `confirmed`, `correction` ou `install`; `meter_reading.needs_review`; `meter_install.recorded`) já são gravados pela 2.12, e o `trailer_km.recorded` (o km que cada carreta ganhou ou perdeu por estorno) pela 2.13.
 
 ## Débitos conscientes
 

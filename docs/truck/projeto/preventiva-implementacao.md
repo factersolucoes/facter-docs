@@ -165,6 +165,8 @@ create table meter_reading_reviews (
 
 ### 3.3 Km da carreta pelo engate (P1, contexto `assets`)
 
+**Entregue em 29/11/2026 (API, migration `0068_trailer_km`).** Ajustes ao desenho abaixo: o trecho sai de cada par de leituras seguidas que valem (não só da leitura nova), dividido pelo tempo quando o engate ou a posição mudou no meio do par; `from_reading_id` e `to_reading_id` são obrigatórios e entram na chave única (AST-20), para a confirmação de uma leitura no meio estornar o trecho longo e gravar os dois curtos; a tratora de fora fica para a 2.20, porque o engate ainda não grava placa nem km de fora. Detalhe no [schema de ativos](../engenharia/schema-v2/ativos.md).
+
 **Decisão deste plano: fatos materializados, nunca view.** Uma view recalcularia o km de cada carreta varrendo engates e leituras a cada requisição (proibido pelo CLAUDE.md, indicadores e listas) e não daria ao SAP um valor estável para mandar como documento de medição.
 
 ```sql
@@ -198,6 +200,22 @@ create index trailer_km_segments_trailer_idx on trailer_km_segments (org_id, tra
 - A aba do veículo mostra os trechos ("+2.140 km · 18/11 até hoje · com QRT4B22") e nenhum campo de digitar para a carreta.
 
 ### 3.4 Posição no serviço (P2, contexto `maintenance`)
+
+**Decisão aberta (29/11/2026), trava a 2.14.** Este desenho foi escrito sobre o código até a migration 0053. Depois dele, a 3.2.3 (não conformidade vira serviço, migrations 0059 e 0060) entregou outro modelo, já em uso nas telas de tipo de serviço, de serviços da OS e de falhas do checklist:
+
+- `service_types.location_kinds` com sete tipos (`none`, `vehicle`, `side`, `directional`, `axle`, `wheel`, `structural`), e o serviço grava **um lugar** em colunas próprias (`axle_no`, `side`, `wheel`, `direction`, `structural_position`);
+- CHK-4 revisado: "Soldar ciclista" do lado esquerdo e do direito são **dois serviços**;
+- a peça já diz como o mecânico pede, por roda ou por eixo (`parts.request_by`, migration 0064).
+
+O desenho abaixo e a [proposta aprovada](../produto/propostas/posicao-no-servico.md) (decisão 3) pedem o contrário: **um serviço cobre várias posições** ("eixo 2, os dois lados"), uma linha por posição, com vínculo ao eixo e à roda reais e fotografia; e a conversão abaixo junta `directional` e `structural` em `side`, perdendo sentido e posição estrutural já gravados.
+
+Para decidir:
+
+1. Um serviço com várias posições (proposta, decisão 3), ou um serviço por lugar (3.2.3 e CHK-4 como estão)?
+2. `directional` e `structural` continuam como níveis próprios, ou viram `side` como está abaixo?
+3. A quantidade de peça por posição fica na peça (`request_by`, como está) ou no kit (`service_type_parts.per_position`, como está abaixo)?
+
+**Padrão recomendado:** um serviço com várias posições, como na proposta aprovada (é o que dá tempo e custo de "eixo 2, os dois lados" como um serviço só), mantendo `directional` e `structural` como níveis próprios para não perder o que já foi gravado, e a quantidade por posição na peça, que já existe. Com isso, CHK-4 passa a valer por posição (a mesma posição não entra duas vezes para o mesmo tipo na mesma falha). A troca mexe nas três telas que já usam o lugar e espera o `AxlePlan` do DS 1.47 publicado.
 
 ```sql
 -- O tipo de serviço diz quanto de posição pede (posição no serviço, decisão 2). Substitui location_kinds.
