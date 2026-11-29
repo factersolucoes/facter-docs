@@ -201,7 +201,9 @@ create index trailer_km_segments_trailer_idx on trailer_km_segments (org_id, tra
 
 ### 3.4 Posição no serviço (P2, contexto `maintenance`)
 
-**Decisão aberta (29/11/2026), trava a 2.14.** Este desenho foi escrito sobre o código até a migration 0053. Depois dele, a 3.2.3 (não conformidade vira serviço, migrations 0059 e 0060) entregou outro modelo, já em uso nas telas de tipo de serviço, de serviços da OS e de falhas do checklist:
+**Decidido em 29/11/2026 pela dona do produto:** (1) um serviço cobre várias posições e **cada posição tem andamento próprio** (quem fez, quando, tempo pelas sessões marcadas com a posição); o serviço só conclui quando todas as posições concluem; posição não feita volta para a agenda como preventiva feita em parte; (2) `directional` e `structural` continuam como níveis próprios; (3) a quantidade por posição fica na peça (`request_by`). Histórico de decisão abaixo.
+
+~~Decisão aberta (29/11/2026), trava a 2.14.~~ Este desenho foi escrito sobre o código até a migration 0053. Depois dele, a 3.2.3 (não conformidade vira serviço, migrations 0059 e 0060) entregou outro modelo, já em uso nas telas de tipo de serviço, de serviços da OS e de falhas do checklist:
 
 - `service_types.location_kinds` com sete tipos (`none`, `vehicle`, `side`, `directional`, `axle`, `wheel`, `structural`), e o serviço grava **um lugar** em colunas próprias (`axle_no`, `side`, `wheel`, `direction`, `structural_position`);
 - CHK-4 revisado: "Soldar ciclista" do lado esquerdo e do direito são **dois serviços**;

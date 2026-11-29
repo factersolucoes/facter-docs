@@ -26,6 +26,10 @@ Aprovada em 09/11/2026. Base da tela 5 do [mockup da OS por conjunto](/telas/tru
 5. **No checklist, quem inspeciona marca a posição** na faixa do não conforme; na OS aberta à mão, é pedida só quando o tipo exige. Veículo sem eixos cadastrados: aviso e segue sem posição (fica registrado como "sem posição", não inventado).
 6. **Pronta para integrar.** Formato compatível com a chave de pneu do VMRS; a tradução para a parte do objeto do SAP vai para `external_refs` quando a integração chegar.
 
+## Ajuste de 29/11/2026
+
+Dois mecânicos podem dividir um serviço de várias posições: cada posição tem andamento próprio (mecânico, hora e tempo, pelas sessões de trabalho marcadas com a posição). O serviço continua um só na OS e só conclui quando todas as posições concluem; uma posição não feita volta para a agenda. Os níveis "sentido" e "posição estrutural", que já existem no código, continuam; a quantidade por posição fica na peça.
+
 ## O que destrava
 
 Falha recorrente por posição, retrabalho na mesma posição, km por posição e a quantidade de peça pela posição (3.2.3).
