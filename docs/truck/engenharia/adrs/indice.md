@@ -30,6 +30,7 @@ Toda decisão de arquitetura do Truck tem um ADR com número sequencial. Um ADR 
 | 018 | [Módulo Pessoas (grupo, responsável, permissões, movimentação)](./adr-018-modulo-pessoas.md) | Proposto (17/10/2026); implementado na 2.2 | Aqui |
 | 019 | [Sessões de trabalho e executores](./adr-019-sessoes-de-trabalho.md) | Aceito (17/10/2026); fatia 2.4 (notebook primeiro, tablet/PIN depois) | Aqui |
 | 020 | [Aprovar o próprio pedido de peça com permissão](./adr-020-aprovar-o-proprio-pedido.md) | Aceito (30/11/2026); implementado | Aqui |
+| 021 | [Aprovar mais peça do que foi pedido, com permissão](./adr-021-aprovar-acima-do-pedido.md) | Aceito (30/11/2026); implementado | Aqui |
 
 Os ADRs 001–008 são decisões do v1. Os que o código cita como justificativa (003, 006, 007) importam para quem for portar comportamento. A lista acima veio de uma tabela no arquivo antigo da documentação; os arquivos 005, 007 e 008 não foram encontrados em nenhum repositório.
 

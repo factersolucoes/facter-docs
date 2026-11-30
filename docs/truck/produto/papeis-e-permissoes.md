@@ -132,6 +132,7 @@ A proposta [Detalhe da OS, repensado por papel](./propostas/detalhe-da-os-por-pa
 | `part_request.create` | Pedir peça para uma OS | E | E | B | B | P | B | — | P | — | — | — | — |
 | `part_request.approve` | Aprovar ou recusar pedido de outra pessoa | E | E | B | — | — | B | — | — | — | — | — | — |
 | `part_request.approve_own` | Aprovar o próprio pedido ([ADR-020](../engenharia/adrs/adr-020-aprovar-o-proprio-pedido.md)) | E | E | — | — | — | B | — | — | — | — | — | — |
+| `part_request.approve_above` | Aprovar mais do que foi pedido, até o estoque livre ([ADR-021](../engenharia/adrs/adr-021-aprovar-acima-do-pedido.md)) | E | E | — | — | — | B | — | — | — | — | — | — |
 | `part_request.deliver` | Entregar peça (gera saída) | E | — | — | — | — | B | — | — | — | — | — | — |
 | `part_request.return` | Registrar devolução | E | — | — | — | — | B | — | — | — | — | — | — |
 | `stock.receive` | Entrada de compra | E | — | — | — | — | E | — | — | — | — | — | — |

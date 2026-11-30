@@ -118,7 +118,7 @@ Todo invariante tem teste de integração. Onde duas pessoas podem agir ao mesmo
 | STK-1 | O saldo de uma peça é a soma das suas movimentações | Modelo (livro só com insert) | ⬜ 2.5 |
 | STK-2 | O saldo nunca fica negativo | Banco (update condicional + CHECK) | ⬜ 2.5 |
 | STK-3 | Uma requisição muda de status uma vez por transição: aprovar duas vezes é impossível | Banco (`where status = ...`) | ⬜ 2.6 |
-| STK-4 | Em cada item da requisição: solicitada > 0; aprovada ≤ solicitada; entregue ≤ aprovada; devolvida ≤ entregue | Banco (CHECK) + DTO | ⬜ 2.6 |
+| STK-4 | Em cada item da requisição: solicitada > 0; aprovada ≤ solicitada, salvo com `part_request.approve_above` ([ADR-021](./adrs/adr-021-aprovar-acima-do-pedido.md)); entregue ≤ aprovada; devolvida ≤ entregue | Banco (CHECK) + domínio (aprovada ≤ solicitada) | ✅ 2.6 |
 | STK-5 | Uma requisição nasce `pending` | Domínio (sem status no DTO) | ⬜ 2.6 |
 | STK-6 | O custo de uma requisição usa o preço congelado no momento da entrega, não o preço atual | Modelo | ⬜ 2.6 |
 | STK-7 | Dinheiro e quantidade são `numeric`, nunca ponto flutuante | Banco (tipo) | ⬜ 2.5 |
