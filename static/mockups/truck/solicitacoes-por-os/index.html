@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitações por OS · 3 modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.sp{display:flex;flex-direction:column;height:100%;min-height:0}
+.shell{flex:1;min-height:0;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.tools{display:flex;align-items:center;gap:8px;padding:12px 14px;flex-wrap:wrap;border-bottom:1px solid hsl(var(--border))}
+.cnt{display:inline-flex;align-items:center;border:1px solid hsl(var(--border));border-radius:99px;padding:5px 13px;font-size:13.5px;font-weight:500;color:hsl(var(--muted-foreground));white-space:nowrap}
+.cnt.on{background:hsl(var(--foreground));color:hsl(var(--card));border-color:hsl(var(--foreground));font-weight:700}
+.sub{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.scroll{flex:1;min-height:0;overflow:auto}
+.pill{display:inline-flex;align-items:center;height:21px;border-radius:99px;padding:0 9px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.p-pend{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.p-appr{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.p-del{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.p-rej{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))}
+.p-mut{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.osn{font:700 14px Sora;color:hsl(var(--primary))}
+.chev{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:hsl(var(--muted-foreground));flex:none;transition:transform .2s}
+.chev.open{transform:rotate(180deg)}
+/* A */
+.orow{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid hsl(var(--border)/.7);cursor:pointer}
+.orow:hover{background:hsl(var(--muted)/.4)}
+.orow.open{background:hsl(var(--muted)/.55);border-bottom-color:transparent}
+.orow .who{display:flex;flex-direction:column;min-width:0;flex:1}
+.orow .who .l1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.orow .right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.age{font-size:12px;color:hsl(var(--muted-foreground));white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.age.late{color:hsl(var(--warning-ink));font-weight:600}
+.body{padding:4px 16px 16px 56px;background:hsl(var(--muted)/.55);border-bottom:1px solid hsl(var(--border)/.7);display:flex;flex-direction:column;gap:10px}
+.sgrp{border:1px solid hsl(var(--border));border-radius:12px;overflow:hidden;background:hsl(var(--card))}
+.sgrp-h{display:flex;align-items:center;gap:10px;padding:9px 12px;background:hsl(var(--muted)/.5);border-bottom:1px solid hsl(var(--border))}
+.sgrp-h .w{width:26px;height:26px;border-radius:7px;background:hsl(var(--card));border:1px solid hsl(var(--border));color:hsl(var(--muted-foreground));display:grid;place-items:center;flex:none}
+.sgrp-h b{font:700 13.5px Sora}
+.prt{display:grid;grid-template-columns:minmax(0,1fr) 70px 100px auto;gap:12px;align-items:center;padding:9px 12px;border-top:1px solid hsl(var(--border)/.6);font-size:13.5px}
+.prt:first-of-type{border-top:0}
+.prt .nm b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ni{display:inline-flex;align-items:center;height:18px;border-radius:6px;background:hsl(var(--muted));padding:0 6px;font:700 10.5px Sora;margin-right:6px}
+.qty{font:700 13.5px Sora;text-align:right}.qty small{font:500 11px Inter;color:hsl(var(--muted-foreground))}
+.acts{display:flex;gap:6px;justify-content:flex-end}
+.ib{width:32px;height:32px;border-radius:9px;border:1px solid hsl(var(--border));display:grid;place-items:center;background:hsl(var(--card))}
+.ib.g{color:hsl(var(--success))}.ib.r{color:hsl(var(--danger))}
+.tb{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:9px;border:1px solid hsl(var(--border));font-size:12.5px;font-weight:600;background:hsl(var(--card))}
+.bfoot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* B */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font:700 10.5px Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground));text-align:left;padding:9px 12px;background:hsl(var(--muted)/.6);position:sticky;top:0}
+.tbl td{padding:10px 12px;border-top:1px solid hsl(var(--border)/.6);vertical-align:middle}
+.tbl tr.open td{background:hsl(var(--muted)/.5)}
+.tbl tr.nest td{padding:0;background:hsl(var(--muted)/.5)}
+.nested{margin:0 12px 12px 48px;border:1px solid hsl(var(--border));border-radius:12px;overflow:hidden;background:hsl(var(--card))}
+.nested table{width:100%;border-collapse:collapse;font-size:13px}
+.nested th{font:700 10px Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground));text-align:left;padding:8px 12px;background:hsl(var(--muted)/.4)}
+.nested td{padding:8px 12px;border-top:1px solid hsl(var(--border)/.6)}
+.nested .svcrow td{background:hsl(var(--muted)/.35);font-size:12.5px;color:hsl(var(--muted-foreground))}
+.nested .svcrow b{color:hsl(var(--foreground))}
+/* C */
+.cards{display:flex;flex-direction:column;gap:10px;padding:12px}
+.ocard{border:1px solid hsl(var(--border));border-radius:14px;background:hsl(var(--card));overflow:hidden}
+.ocard.open{border-color:hsl(var(--border));box-shadow:0 8px 24px -16px hsl(232 48% 15%/.35)}
+.ocard-h{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;cursor:pointer}
+.ocard-h .who{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.svchips{display:flex;gap:6px;flex-wrap:wrap}
+.svchip{display:inline-flex;align-items:center;gap:6px;border:1px solid hsl(var(--border));border-radius:8px;padding:3px 9px;font-size:12px;font-weight:500;background:hsl(var(--card))}
+.svchip i{font-style:normal;font-weight:700;color:hsl(var(--warning-ink))}
+.ocard .body{padding:12px 14px 14px;background:hsl(var(--muted)/.35);border-top:1px solid hsl(var(--border));border-bottom:0}
+.tab .orow{padding:15px 16px}.tab .ib{width:40px;height:40px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Solicitações de peças por OS · 3 modelos</h1>
+    <p>Hoje a tela abre tudo de uma vez: cada OS com todos os serviços e peças, e a lista fica comprida. Como no v1, a tela passa a mostrar <b>uma linha por OS, fechada</b>: o número, a situação, o veículo, há quanto tempo espera e quantas peças em cada estado. <b>Tocar na linha abre para baixo</b> os serviços e as peças, com aprovar, recusar, entregar e devolver como hoje.</p>
+    <div class="meta"><span>Em escolha · 30/11/2026</span><span>Notebook e tablet deitado</span><span>Tela: <a href="/telas/truck/solicitacoes-pecas" style="color:inherit">Solicitações de peças</a></span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Linhas que abrem</a><a href="#b"><b>B</b> Tabela com detalhe</a><a href="#c"><b>C</b> Cartões com os serviços</a></nav>
+
+  <section class="sc" id="a"><h2><span class="tag">A</span>Linhas que abrem, como no v1 · recomendado</h2>
+    <p class="why">Uma linha por OS: seta, número, situação, veículo e base, há quanto tempo a peça mais antiga espera (em laranja depois de um dia) e as contagens por estado. Aberta, mostra os serviços em blocos, como na fila de revisão, com as ações de cada peça e, embaixo, "Revisar esta OS" para aprovar tudo de uma vez. Várias podem ficar abertas.</p>
+    <div class="states" data-for="a"><button data-s="closed" aria-pressed="true">Todas fechadas</button><button data-s="open" aria-pressed="false">Uma aberta</button><button data-s="filter" aria-pressed="false">Filtro Para separar</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" width="1360" height="760"><div data-render="a" data-device="web"></div></fx-app></div>
+      <div class="dv full"><div class="devlabel">Tablet deitado</div><fx-app device="tablet-l" section="movement" console eyebrow="Estoque" title="Solicitações de peças"><div data-render="a" data-device="tablet"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Tabela com detalhe embaixo</h2>
+    <p class="why">As OS numa tabela com colunas (OS, veículo, serviços, peças, pendentes, espera, situação) para comparar e ordenar. Abrir uma linha mostra uma tabela menor dentro dela, peça por peça, agrupada por serviço. Mais densa; no tablet aperta.</p>
+    <div class="states" data-for="b"><button data-s="open" aria-pressed="true">Uma aberta</button><button data-s="closed" aria-pressed="false">Todas fechadas</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" width="1360" height="760"><div data-render="b" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="c"><h2><span class="tag">C</span>Cartões com os serviços à vista</h2>
+    <p class="why">Cada OS é um cartão que já mostra, fechado, os serviços com quantas peças pendentes cada um. Dá para saber o que a OS pede sem abrir; ocupa mais altura por OS.</p>
+    <div class="states" data-for="c"><button data-s="open" aria-pressed="true">Um aberto</button><button data-s="closed" aria-pressed="false">Todos fechados</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" width="1360" height="760"><div data-render="c" data-device="web"></div></fx-app></div></div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16') => F.ic(n, c);
+const ORDERS = [
+  { os: 'OS-000003', st: 'Em manutenção', veh: 'Conjunto 22200', base: 'Base Curitiba', age: 'há 4 dias', late: true, counts: { pend: 5, appr: 0, del: 0 }, svcs: [
+    { svc: 'Substituir cinta de freio', where: '2º eixo · LE · PTJ0559 (1º reboque)', lines: [['Barra estabilizadora dianteira Scania R450', 'SP-00273', 2, 'pend'], ['Barra de ligação Volvo FH', 'SP-00059', 2, 'pend'], ['Barra estabilizadora dianteira Volvo FH', 'SP-00103', 4, 'pend']] },
+    { svc: 'Soldar ciclista', where: 'Esquerdo · PTJ0458 (2º reboque)', lines: [['Aditivo de radiador galão 5 L Lubrax', null, 1, 'pend']] },
+    { svc: 'Soldar ciclista', where: 'Direito · PTJ0559 (1º reboque)', lines: [['Alternador 24V 110A Scania R450', 'SP-00225', 1, 'pend']] },
+  ] },
+  { os: 'OS-000007', st: 'Em manutenção', veh: 'RTF6K38 · Cavalo', base: 'Base Curitiba', age: 'há 3 h', counts: { pend: 1, appr: 2, del: 0 }, svcs: [
+    { svc: 'Troca de óleo do motor', where: 'Veículo todo', lines: [['Óleo 15W40', 'SP-00701', 38, 'appr'], ['Filtro de óleo Scania', 'SP-00702', 2, 'appr'], ['Filtro de diesel', 'SP-00703', 1, 'pend']] },
+  ] },
+  { os: 'OS-000011', st: 'Na fila', veh: 'QRT4B22 · Carreta', base: 'Base Ponta Grossa', age: 'há 40 min', counts: { pend: 0, appr: 0, del: 3 }, svcs: [] },
+  { os: 'OS-000002', st: 'Em manutenção', veh: 'Conjunto 18450', base: 'Base Curitiba', age: 'há 2 dias', late: true, counts: { pend: 2, appr: 1, del: 4 }, svcs: [] },
+  { os: 'OS-000014', st: 'Esperando peça', veh: 'RTE1J77 · Cavalo', base: 'Base Curitiba', age: 'há 1 dia', late: true, counts: { pend: 0, appr: 2, del: 0 }, svcs: [] },
+];
+const STATUS = { pend: ['Pendente', 'p-pend'], appr: ['Aprovada', 'p-appr'], del: ['Entregue', 'p-del'] };
+const countPills = (c) => [c.pend && `<span class="pill p-pend">${c.pend} pendente${c.pend > 1 ? 's' : ''}</span>`, c.appr && `<span class="pill p-appr">${c.appr} para separar</span>`, c.del && `<span class="pill p-del">${c.del} entregue${c.del > 1 ? 's' : ''}</span>`].filter(Boolean).join('');
+const total = (c) => c.pend + c.appr + c.del;
+const tools = (on = 'Todas') => `<div class="tools">${F.input({ icon: 'magnifying-glass', placeholder: 'Peça, NI, OS ou placa' })}${[['Todas'], ['Para aprovar · 8'], ['Para separar · 5'], ['Entregues · 7'], ['Recusadas · 0']].map(([l]) => `<span class="cnt ${l.startsWith(on) ? 'on' : ''}">${l}</span>`).join('')}<span style="margin-left:auto" class="sub">Hoje: 0 entregue · 0 devolvida</span>${F.btn('Revisar pendentes', { icon: 'checks', size: 'sm' })}</div>`;
+const acts = (s) => s === 'pend' ? `<span class="ib g">${I('check')}</span><span class="ib r">${I('x')}</span>` : s === 'appr' ? `<span class="tb">${I('hand-arrow-down', 's14')}Entregar</span>` : `<span class="tb">${I('arrow-u-down-left', 's14')}Devolver</span>`;
+const services = (o) => o.svcs.map((s) => `<div class="sgrp"><div class="sgrp-h"><span class="w">${I('wrench', 's14')}</span><div style="flex:1;min-width:0"><b>${s.svc}</b><div class="sub">${s.where}</div></div><span class="pill p-mut">${s.lines.length} peça${s.lines.length > 1 ? 's' : ''}</span></div>${s.lines.map((l) => `<div class="prt"><div class="nm"><b>${l[0]}</b><span class="sub">${l[1] ? `<span class="ni">NI ${l[1]}</span>` : ''}Gestor Demo</span></div><span class="qty">${l[2]} <small>un</small></span><span><span class="pill ${STATUS[l[3]][1]}">${STATUS[l[3]][0]}</span></span><span class="acts">${acts(l[3])}</span></div>`).join('')}</div>`).join('');
+
+function orow(o, open) {
+  return `<div class="orow ${open ? 'open' : ''}"><span class="chev ${open ? 'open' : ''}">${I('caret-down')}</span><div class="who"><div class="l1"><span class="osn">${o.os}</span><span class="pill p-mut">${o.st}</span><span class="sub">${o.veh} · ${o.base}</span></div></div><span class="age ${o.late ? 'late' : ''}">${I('clock', 's14')}${o.age}</span><div class="right">${countPills(o.counts)}<span class="sub" style="margin-left:4px">${total(o.counts)} peças</span></div></div>` +
+    (open ? `<div class="body">${services(o)}<div class="bfoot"><span class="sub">${o.counts.pend} pendentes nesta OS</span><span style="flex:1"></span>${F.btn('Abrir a OS', { variant: 'ghost', size: 'sm', icon: 'arrow-square-out' })}${F.btn('Revisar esta OS', { variant: 'outline', size: 'sm', icon: 'checks' })}</div></div>` : '');
+}
+
+F.bind({
+  a: (s, d) => {
+    let list = ORDERS;
+    if (s === 'filter') list = ORDERS.filter((o) => o.counts.appr > 0);
+    const rows = list.map((o, i) => orow(o, s !== 'closed' && i === 0 && o.svcs.length > 0 && s !== 'filter' ? true : s === 'filter' && i === 0)).join('');
+    return `<div class="sp ${d === 'tablet' ? 'tab' : ''}"><div class="shell">${tools(s === 'filter' ? 'Para separar' : 'Todas')}<div class="scroll">${rows}</div></div></div>`;
+  },
+  b: (s) => {
+    const nested = (o) => `<tr class="nest"><td colspan="8"><div class="nested"><table><thead><tr><th>Peça</th><th>NI</th><th style="text-align:right">Qtd</th><th>Situação</th><th style="text-align:right">Ação</th></tr></thead><tbody>${o.svcs.map((sv) => `<tr class="svcrow"><td colspan="5">${I('wrench', 's14')} <b>${sv.svc}</b> · ${sv.where}</td></tr>` + sv.lines.map((l) => `<tr><td>${l[0]}</td><td>${l[1] ? `<span class="ni">${l[1]}</span>` : '—'}</td><td style="text-align:right"><b>${l[2]}</b> un</td><td><span class="pill ${STATUS[l[3]][1]}">${STATUS[l[3]][0]}</span></td><td><div class="acts">${acts(l[3])}</div></td></tr>`).join('')).join('')}</tbody></table></div></td></tr>`;
+    const rows = ORDERS.map((o, i) => { const open = s === 'open' && i === 0; return `<tr class="${open ? 'open' : ''}"><td style="width:40px"><span class="chev ${open ? 'open' : ''}">${I('caret-down')}</span></td><td><span class="osn">${o.os}</span></td><td>${o.veh}<div class="sub">${o.base}</div></td><td>${o.svcs.length || 2}</td><td>${total(o.counts)}</td><td>${o.counts.pend ? `<span class="pill p-pend">${o.counts.pend}</span>` : '—'}</td><td><span class="age ${o.late ? 'late' : ''}">${o.age}</span></td><td><span class="pill p-mut">${o.st}</span></td></tr>${open ? nested(o) : ''}`; }).join('');
+    return `<div class="sp"><div class="shell">${tools()}<div class="scroll"><table class="tbl"><thead><tr><th></th><th>OS</th><th>Veículo</th><th>Serviços</th><th>Peças</th><th>Pendentes</th><th>Espera</th><th>Situação</th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
+  },
+  c: (s) => {
+    const chips = (o) => (o.svcs.length ? o.svcs : [{ svc: 'Troca de lona', lines: [1, 2] }, { svc: 'Regulagem de freio', lines: [1] }]).map((sv) => `<span class="svchip">${I('wrench', 's14')}${sv.svc} <i>${sv.lines.length}</i></span>`).join('');
+    const cards = ORDERS.map((o, i) => { const open = s === 'open' && i === 0; return `<div class="ocard ${open ? 'open' : ''}"><div class="ocard-h"><span class="chev ${open ? 'open' : ''}">${I('caret-down')}</span><div class="who"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="osn">${o.os}</span><span class="pill p-mut">${o.st}</span><span class="sub">${o.veh} · ${o.base}</span><span class="age ${o.late ? 'late' : ''}" style="margin-left:auto">${I('clock', 's14')}${o.age}</span></div>${open ? '' : `<div class="svchips">${chips(o)}</div>`}</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:300px">${countPills(o.counts)}</div></div>${open ? `<div class="body">${services(o)}<div class="bfoot"><span style="flex:1"></span>${F.btn('Revisar esta OS', { variant: 'outline', size: 'sm', icon: 'checks' })}</div></div>` : ''}</div>`; }).join('');
+    return `<div class="sp"><div class="shell">${tools()}<div class="scroll"><div class="cards">${cards}</div></div></div></div>`;
+  },
+});
+</script>
+</body>
+</html>
