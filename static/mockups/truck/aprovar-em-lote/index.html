@@ -49,6 +49,17 @@
 .qitem b{font:700 13.5px Sora}
 .qh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid hsl(var(--border)/.7)}
 .qh h3{font:700 16px Sora;flex:1}
+.sgrp{border:1px solid hsl(var(--border));border-radius:14px;overflow:hidden;margin:12px 16px 0}
+.sgrp-h{display:flex;align-items:center;gap:10px;padding:11px 14px;background:hsl(var(--muted)/.6);border-bottom:1px solid hsl(var(--border))}
+.sgrp-h .t{display:flex;flex-direction:column;min-width:0;flex:1}
+.sgrp-h .t b{font:700 14.5px Sora}
+.sgrp-h .t span{font-size:12px;color:hsl(var(--muted-foreground))}
+.sgrp-h .w{width:30px;height:30px;border-radius:8px;background:hsl(var(--primary));color:#fff;display:grid;place-items:center;flex:none}
+.prt{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 54px;border-top:1px solid hsl(var(--border)/.6)}
+.prt:first-of-type{border-top:0}
+.prt .nm{flex:1;min-width:0}
+.prt .nm b{display:block;font-size:13.5px;font-weight:500}
+.prt.off .nm b{color:hsl(var(--muted-foreground));text-decoration:line-through}
 .qf{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid hsl(var(--border))}
 </style>
 </head>
@@ -61,7 +72,7 @@
   </div>
   <nav class="tabs"><a href="#a"><b>A</b> Marcar e barra de ação</a><a href="#b"><b>B</b> Aprovar a OS inteira</a><a href="#c"><b>C</b> Fila de revisão</a></nav>
 
-  <section class="sc" id="a"><h2><span class="tag">A</span>Marcar as linhas e aprovar pela barra · recomendado</h2>
+  <section class="sc" id="a"><h2><span class="tag">A</span>Marcar as linhas e aprovar pela barra</h2>
     <p class="why">Cada linha ganha uma caixa de marcar; a OS e o serviço também, para marcar tudo deles num toque. Ao marcar, sobe a barra escura do DS com quantas linhas e "Aprovar" ou "Recusar". O filtro "Para aprovar" com "Marcar todas" aprova a tela inteira em dois toques. Os botões de cada linha continuam para o caso de uma só.</p>
     <div class="states" data-for="a"><button data-s="none" aria-pressed="false">Nada marcado</button><button data-s="some" aria-pressed="true">Algumas marcadas</button><button data-s="all" aria-pressed="false">Todas marcadas</button><button data-s="partial" aria-pressed="false">Resultado com recusa</button></div>
     <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" width="1360" height="700"><div data-render="a" data-device="web"></div></fx-app></div></div>
@@ -73,7 +84,7 @@
     <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" width="1360" height="700"><div data-render="b" data-device="web"></div></fx-app></div></div>
   </section>
 
-  <section class="sc" id="c"><h2><span class="tag">C</span>Fila de revisão, uma OS por vez</h2>
+  <section class="sc" id="c"><h2><span class="tag">C</span>Fila de revisão, uma OS por vez · aprovado</h2>
     <p class="why">"Revisar pendentes" abre uma fila: à esquerda as OS com pedido pendente, à direita a OS da vez com todas as linhas já marcadas. Desmarca o que não quer, "Aprovar e ir para a próxima". Bom para quem aprova dezenas de OS no começo do turno; é uma tela a mais.</p>
     <div class="states" data-for="c"><button data-s="ok" aria-pressed="true">OS da vez</button></div>
     <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Solicitações de peças" title="Revisar pendentes" width="1360" height="700"><div data-render="c" data-device="web"></div></fx-app></div></div>
@@ -131,7 +142,12 @@ F.bind({
     const q = [['OS-000003', 'Conjunto 22200 · 5 peças', 'on'], ['OS-000007', 'RTF6K38 · 2 peças', ''], ['OS-000011', 'QRT4B22 · 1 peça', ''], ['OS-000002', 'Aprovada agora', 'done']].map(([n, d, c]) => `<div class="qitem ${c}"><b>${n}</b><span class="sub">${d}</span></div>`).join('');
     const o = DATA[0];
     let rows = '';
-    o.svcs.forEach((s) => { rows += `<div class="svc" style="padding-left:16px">${cb(s.svc === 'Substituir cinta de freio' ? 'mid' : 'on')}${I('wrench', 's14')}<b>${s.svc}</b>${s.where}</div>`; s.lines.forEach((l, i) => { const on = !(s.svc === 'Substituir cinta de freio' && i === 0); rows += `<div class="row ${on ? 'sel' : ''}">${cb(on ? 'on' : '')}<div class="nm"><b>${l[0]}</b><span class="sub">${l[1] ? `<span class="ni">NI ${l[1]}</span>` : ''}Gestor Demo</span></div><span class="qty">${l[2]} <small>${l[3]}</small></span></div>`; }); });
+    o.svcs.forEach((s) => {
+      const cinta = s.svc === 'Substituir cinta de freio';
+      const parts = s.lines.map((l, i) => { const on = !(cinta && i === 0); return `<div class="prt ${on ? '' : 'off'}">${cb(on ? 'on' : '')}<div class="nm"><b>${l[0]}</b>${l[1] ? `<span class="ni">NI ${l[1]}</span>` : ''}</div><span class="qty">${l[2]} <small>${l[3]}</small></span></div>`; }).join('');
+      rows += `<div class="sgrp"><div class="sgrp-h">${cb(cinta ? 'mid' : 'on')}<span class="w">${I('wrench', 's14')}</span><div class="t"><b>${s.svc}</b><span>${s.where}</span></div>${F.badge(s.lines.length + (s.lines.length > 1 ? ' peças' : ' peça'), { variant: 'secondary', size: 'sm' })}</div>${parts}</div>`;
+    });
+    rows += '<div style="height:12px"></div>';
     return `<div class="sp"><div class="queue"><div class="qcol"><div class="qh"><h3>Pendentes</h3>${F.badge('1 de 4', { variant: 'secondary', size: 'sm' })}</div><div style="overflow:auto">${q}</div></div>
       <div class="qcol"><div class="qh"><h3>OS-000003 · Conjunto 22200</h3><span class="sub">pedido por Gestor Demo há 4 dias</span></div><div style="flex:1;overflow:auto">${rows}</div>
       <div class="qf"><span class="sub" style="flex:1"><b style="color:hsl(var(--foreground))">4 de 5</b> marcadas · a desmarcada fica pendente</span>${F.btn('Recusar marcadas', { variant: 'outline' })}${F.btn('Aprovar e ir para a próxima', { icon: 'arrow-right' })}</div></div></div></div>`;
