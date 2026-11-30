@@ -29,7 +29,7 @@ Todo invariante tem teste de integração. Onde duas pessoas podem agir ao mesmo
 | PLT-2 | Nenhuma consulta lê ou escreve linha de outra organização; sem contexto de organização, nada é devolvido | Banco (RLS forçado) | ✅ `tenancy.isolation.spec.ts`, `vehicles.http.spec.ts` |
 | PLT-3 | Um usuário é membro de uma organização no máximo uma vez | Banco (unique) | ⬜ 1.2 |
 | PLT-4 | Toda rota declara a permissão exigida ou é pública por decisão explícita; sem isso a API não sobe | Auditoria no bootstrap + teste | ✅ `route-access.spec.ts` |
-| PLT-5 | Segregação de função: quem pede não aprova (requisição de peça e de pneu, ajuste de estoque, baixa de pneu) | Banco (CHECK) + domínio | ⬜ 2.6, 3.1 |
+| PLT-5 | Segregação de função: quem pede não aprova (requisição de peça e de pneu, ajuste de estoque, baixa de pneu). Pedido de peça: salvo com `part_request.approve_own` ([ADR-020](./adrs/adr-020-aprovar-o-proprio-pedido.md)) | Domínio (peça); banco (CHECK) + domínio nos demais | ✅ peça · ⬜ 3.1 |
 | PLT-6 | Todo registro de fato (transição, movimentação, sessão) guarda quem agiu de verdade, com FK | Banco | ⬜ 1.1 |
 | PLT-7 | Senha, hash e segredo nunca saem numa resposta | DTO de saída explícito + teste | ✅ `identity.http.spec.ts` |
 | PLT-8 | Um comando executa no máximo uma vez por `Idempotency-Key`; a mesma chave com outro conteúdo é recusada; chave, comando e resposta são gravados na mesma transação | Banco (PK) + transação única | ✅ `vehicles.http.spec.ts` |

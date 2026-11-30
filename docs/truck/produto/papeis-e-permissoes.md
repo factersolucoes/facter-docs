@@ -130,7 +130,8 @@ A proposta [Detalhe da OS, repensado por papel](./propostas/detalhe-da-os-por-pa
 | `part.view` | Ver catálogo e saldo | E | E | B | B | B | E | E | B | — | E | — | E |
 | `part.manage` | Cadastrar peças, categorias, unidades | E | E | — | — | — | E | — | — | — | — | — | — |
 | `part_request.create` | Pedir peça para uma OS | E | E | B | B | P | B | — | P | — | — | — | — |
-| `part_request.approve` | Aprovar ou recusar pedido (nunca o próprio) | E | E | B | — | — | B | — | — | — | — | — | — |
+| `part_request.approve` | Aprovar ou recusar pedido de outra pessoa | E | E | B | — | — | B | — | — | — | — | — | — |
+| `part_request.approve_own` | Aprovar o próprio pedido ([ADR-020](../engenharia/adrs/adr-020-aprovar-o-proprio-pedido.md)) | E | E | — | — | — | B | — | — | — | — | — | — |
 | `part_request.deliver` | Entregar peça (gera saída) | E | — | — | — | — | B | — | — | — | — | — | — |
 | `part_request.return` | Registrar devolução | E | — | — | — | — | B | — | — | — | — | — | — |
 | `stock.receive` | Entrada de compra | E | — | — | — | — | E | — | — | — | — | — | — |
@@ -205,7 +206,7 @@ Na tela: permissões agrupadas por módulo, escolha de escopo (E, B, P) em cada 
 
 Garantidas no domínio e, quando possível, no banco:
 
-- Quem **pede** peça não **aprova** o próprio pedido (`check` em `part_requests`).
+- Quem **pede** peça não **aprova** o próprio pedido, salvo quem tem `part_request.approve_own` (Administrador, Gestor e Almoxarife por padrão; [ADR-020](../engenharia/adrs/adr-020-aprovar-o-proprio-pedido.md)).
 - Quem **lança** ajuste de estoque acima do limite não o **aprova**.
 - Quem **registra** descarte de pneu não o **aprova**.
 - Quem **ajusta** horário além do limite fica registrado como autor do ajuste, com motivo obrigatório.
