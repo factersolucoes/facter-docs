@@ -238,6 +238,10 @@ O km rodado num período soma os trechos de cada medidor instalado; a troca não
 - `vehicle_km_current` ganhou `source`: `meter` (o próprio medidor; na carreta com hodômetro de cubo, a leitura dele mais os trechos depois dela) ou `couplings` (carreta sem medidor: só os trechos). O km por dia da carreta sai dos trechos dos últimos 30 dias.
 - Tratora de fora (placa e km no engate e no desengate) ainda não existe no código do engate; entra com a portaria (2.20).
 
+## Base de casa do veículo
+
+Decidida em 30/11/2026 (migration `0074_vehicle_home_base`). `vehicle_bases` guarda a base de casa em períodos, como a transportadora (`vehicle_operators`): `during`, `is_current`, `reason` (`assigned` ou `backfill`), quem registrou. Um período por vez (exclude, AST-21), e o período só fecha. Sem período atual, o veículo está "Sem base". A OS em outra base usa a base da OS naquela passagem; a base de casa não muda.
+
 ## Bases, boxes e vínculos
 
 ```sql

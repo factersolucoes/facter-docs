@@ -27,7 +27,7 @@ Contexto `modules/preventive` (2.15 e 2.16, 29/11/2026; migrations `0070_mainten
 
 `agenda_cards` (migration 0073), reescrita pelo motor na mesma transação de `preventive_due`: um cartão por conjunto que viaja junto (o cavalo que puxa agora e as carretas, na ordem das posições) ou por veículo solto, com alguma linha dentro da janela. Pior situação na ordem do mockup (vencida, esta semana, a vencer, sem km), etapa (na oficina com a base da OS aberta; senão, a agendar), tempo, planos e busca sem acento. As contagens seguem as definições do `_data/preventiva.js`: "vencida" é só vencida; "a agendar" = vencidas + esta semana + a vencer − agendadas − na oficina; o quadro não mostra os sem km. A gaveta traz veículos, linhas e peças do kit contra o depósito padrão da base; sem data de chegada, porque o estoque não guarda previsão de compra.
 
-**Base do veículo (decisão aberta):** o veículo não tem base no cadastro. O cartão recebe a base da OS aberta (e, na 2.18, da visita marcada); sem nenhuma das duas, aparece em todas as bases.
+**Base do cartão (decidida em 30/11/2026):** a base da OS aberta; sem OS, a base de casa do veículo (o cavalo primeiro, num conjunto); sem as duas, o cartão aparece só sem filtro de base. Ver [Veículos](./veiculos.md).
 
 ## Débitos
 

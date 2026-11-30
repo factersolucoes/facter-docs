@@ -74,6 +74,7 @@ Todo invariante tem teste de integração. Onde duas pessoas podem agir ao mesmo
 | AST-16 | Toda mudança de status do veículo (inativo, vendido, sucateado, reativado) fica registrada com quando e quem | Domínio (único caminho de escrita) | ⬜ 1.11 |
 | AST-17 | Leitura nunca muda nem some; correção é leitura nova no mesmo medidor, uma por leitura; leitura a conferir não move o km até ser confirmada | Banco (gatilho sem update/delete, FK composta da correção, unique parcial) + domínio (`effectiveReading`, view `meter_readings_effective`) | ✅ 2.12, `meter-readings.constraints.spec.ts`, `meter-readings.http.spec.ts` |
 | AST-18 | Uma leitura a conferir recebe no máximo uma revisão | Banco (unique + gatilho: só leitura a conferir) + domínio (trava do medidor) | ✅ 2.12, dois gestores ao mesmo tempo: um 200, outro 409 |
+| AST-21 | Um veículo tem no máximo uma base de casa por vez; a troca fecha o período e abre outro, nada é reescrito | Banco (exclude, gatilho que só fecha o período) + domínio | ✅ `vehicle-bases.http.spec.ts` |
 | AST-20 | Cada par de leituras que valem da tratora gera no máximo um trecho por carreta e engate; trecho só sai de leitura que vale; estorno espelha o trecho, uma vez | Banco (unique parcial, gatilho do estorno, sem update/delete) + domínio (trava do medidor) | ✅ 2.13, `trailer-km.constraints.spec.ts`, duas leituras juntas contam uma vez |
 
 ## Ordem de serviço (`WO`)
