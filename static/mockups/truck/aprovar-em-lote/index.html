@@ -55,7 +55,7 @@
 .sgrp-h .t b{font:700 14.5px Sora}
 .sgrp-h .t span{font-size:12px;color:hsl(var(--muted-foreground))}
 .sgrp-h .w{width:30px;height:30px;border-radius:8px;background:hsl(var(--card));border:1px solid hsl(var(--border));color:hsl(var(--muted-foreground));display:grid;place-items:center;flex:none}
-.prt{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 54px;border-top:1px solid hsl(var(--border)/.6)}
+.prt{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 24px;border-top:1px solid hsl(var(--border)/.6)}
 .prt:first-of-type{border-top:0}
 .prt .nm{flex:1;min-width:0}
 .prt .nm b{display:block;font-size:13.5px;font-weight:500}
@@ -145,7 +145,7 @@ F.bind({
     o.svcs.forEach((s) => {
       const cinta = s.svc === 'Substituir cinta de freio';
       const parts = s.lines.map((l, i) => { const on = !(cinta && i === 0); return `<div class="prt ${on ? '' : 'off'}">${cb(on ? 'on' : '')}<div class="nm"><b>${l[0]}</b>${l[1] ? `<span class="ni">NI ${l[1]}</span>` : ''}</div><span class="qty">${l[2]} <small>${l[3]}</small></span></div>`; }).join('');
-      rows += `<div class="sgrp"><div class="sgrp-h">${cb(cinta ? 'mid' : 'on')}<span class="w">${I('wrench', 's14')}</span><div class="t"><b>${s.svc}</b><span>${s.where}</span></div>${F.badge(s.lines.length + (s.lines.length > 1 ? ' peças' : ' peça'), { variant: 'secondary', size: 'sm' })}</div>${parts}</div>`;
+      rows += `<div class="sgrp"><div class="sgrp-h"><span class="w">${I('wrench', 's14')}</span><div class="t"><b>${s.svc}</b><span>${s.where}</span></div>${F.badge(s.lines.length + (s.lines.length > 1 ? ' peças' : ' peça'), { variant: 'secondary', size: 'sm' })}</div>${parts}</div>`;
     });
     rows += '<div style="height:12px"></div>';
     return `<div class="sp"><div class="queue"><div class="qcol"><div class="qh"><h3>Pendentes</h3>${F.badge('1 de 4', { variant: 'secondary', size: 'sm' })}</div><div style="overflow:auto">${q}</div></div>
