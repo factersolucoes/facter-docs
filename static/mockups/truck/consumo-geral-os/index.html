@@ -91,7 +91,7 @@
     <p>Hoje toda peça do pedido vai para um serviço. Insumos (graxa, estopa, eletrodo, abraçadeira) não têm lugar no veículo: vão para a <b>OS</b>, sem serviço, e mesmo assim ficam registrados (quem pediu, quem aprovou, a saída, o custo na OS e a devolução). O banco já aceita o pedido sem serviço e a tela já mostra o grupo <b>"Consumo geral da OS"</b>; falta escolher para onde a peça vai quando a OS tem serviços. Nos três modelos, peça da categoria <b>Insumos</b> vem marcada e sugerida para a OS.</p>
     <div class="meta"><span>Em escolha · 01/12/2026</span><span>Notebook e tablet</span><span>Sobre o painel <a href="/telas/truck/montar-pedido-pecas" style="color:inherit">Solicitar peças</a></span></div>
   </div>
-  <nav class="tabs"><a href="#a"><b>A</b> Opção no "Adicionar a"</a><a href="#b"><b>B</b> Serviço ou OS</a><a href="#c"><b>C</b> Bloco de insumos</a></nav>
+  <nav class="tabs"><a href="#a"><b>A</b> Opção no "Adicionar a"</a><a href="#b"><b>B</b> + Insumos na OS</a><a href="#c"><b>C</b> Bloco de insumos</a></nav>
 
   <section class="sc" id="a"><h2><span class="tag">A</span>"Consumo geral da OS" no "Adicionar a" · recomendado</h2>
     <p class="why">O seletor que já escolhe o serviço ganha, no topo, "Consumo geral da OS", sem localização. Uma peça da categoria Insumos adicionada com um serviço escolhido vai sozinha para o consumo geral, com a etiqueta "Insumo"; dá para mover para o serviço se for o caso. O pedido mostra o grupo da OS por último, com a barra cinza.</p>
@@ -100,10 +100,11 @@
       <div class="dv full"><div class="devlabel">Tablet deitado</div><fx-app device="tablet-l" section="os" console eyebrow="OS-000013" title="Solicitar peças"><div data-render="a" data-device="tablet"></div></fx-app></div></div>
   </section>
 
-  <section class="sc" id="b"><h2><span class="tag">B</span>Escolher primeiro: serviço ou OS</h2>
-    <p class="why">Acima da busca, duas opções: "Para um serviço" e "Para a OS". Para a OS, o seletor de serviço some e a busca mostra os insumos primeiro. Fica explícito, mas é um toque a mais para quem só pede peça de serviço.</p>
-    <div class="states" data-for="b"><button data-s="os" aria-pressed="true">Para a OS</button><button data-s="svc" aria-pressed="false">Para um serviço</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000013" title="Solicitar peças" width="1360" height="740"><div data-render="b" data-device="web"></div></fx-app></div></div>
+  <section class="sc" id="b"><h2><span class="tag">B</span>"+ Insumos na OS" ao lado do serviço</h2>
+    <p class="why">O pedido já vem de uma OS, então não se pergunta "serviço ou OS": o padrão é o serviço escolhido no "Adicionar a". Ao lado dele, o botão <b>"+ Insumos na OS"</b> troca o destino para a OS (sem serviço, sem localização) e a busca passa a mostrar os insumos primeiro. Tocar de novo, ou escolher um serviço, volta para o serviço. O pedido mostra cada coisa no seu grupo.</p>
+    <div class="states" data-for="b"><button data-s="svc" aria-pressed="true">Para o serviço (padrão)</button><button data-s="os" aria-pressed="false">Insumos na OS ligado</button><button data-s="locked" aria-pressed="false">Aberto de um serviço</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000013" title="Solicitar peças" width="1360" height="740"><div data-render="b" data-device="web"></div></fx-app></div>
+      <div class="dv full"><div class="devlabel">Tablet deitado</div><fx-app device="tablet-l" section="os" console eyebrow="OS-000013" title="Solicitar peças"><div data-render="b" data-device="tablet"></div></fx-app></div></div>
   </section>
 
   <section class="sc" id="c"><h2><span class="tag">C</span>Bloco de insumos no pedido</h2>
@@ -146,11 +147,20 @@ F.bind({
     const left = col(`${picker(s === 'menu' ? 'Consumo geral da OS' : 'Substituir eixo', s === 'menu')}${search()}<span class="lbl">${I('package', 's14')}Peças</span>${PARTS.map((p, i) => prow(p, s === 'cart' && (i < 4))).join('')}`, tablet);
     return screen(header(null), left, order(groupSvc() + groupOs(s === 'cart')));
   },
-  b: (s) => {
-    const seg = F.seg(['Para um serviço', 'Para a OS'], s === 'os' ? 'Para a OS' : 'Para um serviço', { full: false });
-    const parts = s === 'os' ? [...PARTS.filter((p) => p.ins), ...PARTS.filter((p) => !p.ins)] : PARTS;
-    const left = col(`${seg}${s === 'svc' ? picker('Substituir eixo', false) : `<div class="hintline">${I('clipboard-text', 's14')}<span>Vai para a OS, sem serviço e sem localização. Os insumos aparecem primeiro.</span></div>`}${search()}<span class="lbl">${I('package', 's14')}Peças</span>${parts.map((p, i) => prow(p, i < 3)).join('')}`);
-    return screen(header(null), left, order(groupSvc() + groupOs(false)));
+  b: (s, d) => {
+    const os = s === 'os';
+    const locked = s === 'locked';
+    const parts = os ? [...PARTS.filter((p) => p.ins), ...PARTS.filter((p) => !p.ins)] : PARTS;
+    const button = os
+      ? `<button class="fx-btn" type="button" style="background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));border:1px solid hsl(var(--primary)/.35);white-space:nowrap">${I('check')}Insumos na OS</button>`
+      : F.btn('Insumos na OS', { variant: 'outline', icon: 'plus' });
+    const target = locked
+      ? `<span class="svc-lock" style="flex:1">${I('wrench', 's14')}Substituir eixo · 2º reboque · 1º eixo</span>`
+      : `<div style="flex:1;${os ? 'opacity:.5' : ''}">${F.input({ value: 'Substituir eixo', select: 1 })}</div>`;
+    const top = `<div style="display:flex;align-items:center;gap:10px"><span class="lbl" style="margin:0">Adicionar a</span>${target}${button}</div>`;
+    const note = os ? `<div class="hintline">${I('clipboard-text', 's14')}<span>Vai para a <b style="color:hsl(var(--foreground))">OS</b>, sem serviço e sem localização. Os insumos aparecem primeiro.</span></div>` : '';
+    const left = col(`${top}${note}${search()}<span class="lbl">${I('package', 's14')}Peças</span>${parts.map((p, i) => prow(p, i < 3)).join('')}`, d === 'tablet');
+    return screen(header(locked ? 'Substituir eixo' : null), left, order(groupSvc() + groupOs(false)));
   },
   c: (s) => {
     const left = col(`${picker('Substituir eixo', false)}${search()}<span class="lbl">${I('package', 's14')}Peças</span>${PARTS.filter((p) => !p.ins).concat(PARTS.filter((p) => !p.ins)).slice(0, 1).map((p) => prow(p, true)).join('')}${prow({ name: 'Rolamento de cubo 6310', ni: 'SP-00312', brand: 'SKF', on: 8 }, false)}`);
