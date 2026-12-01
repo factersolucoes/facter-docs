@@ -77,6 +77,18 @@
 .ins{display:inline-flex;align-items:center;gap:4px;height:18px;border-radius:6px;padding:0 6px;font:700 10.5px Inter;background:hsl(var(--warning-soft));color:hsl(var(--warning-ink));margin-left:6px}
 .grp.os .grp-h:before{background:hsl(var(--muted-foreground))}
 .grp-sub{font-size:11.5px;color:hsl(var(--muted-foreground));font-weight:500;margin-left:6px}
+.grp .grp-h{background:hsl(var(--primary-soft));border-bottom-color:hsl(var(--primary)/.15)}
+.grp.os .grp-h{background:hsl(var(--muted)/.7);border-bottom-color:hsl(var(--border))}
+.grp-t{display:flex;flex-direction:column;min-width:0}
+.grp-t small{font:700 9.5px Inter;letter-spacing:.07em;text-transform:uppercase;color:hsl(var(--primary-ink)/.7)}
+.grp.os .grp-t small{color:hsl(var(--muted-foreground))}
+.grp-t b{font:700 13.5px Sora;color:hsl(var(--primary-ink))}
+.grp.os .grp-t b{color:hsl(var(--foreground))}
+.grp-t span{font-size:11.5px;color:hsl(var(--primary-ink)/.75);font-weight:500}
+.grp.os .grp-t span{color:hsl(var(--muted-foreground))}
+.line .nm{display:flex;align-items:center;gap:10px}
+.line .pic{width:30px;height:30px;border-radius:8px;background:hsl(var(--muted));color:hsl(var(--muted-foreground));display:grid;place-items:center;flex:none}
+.line .nm b{font-weight:600;font-size:13.5px}
 .segbar{display:flex;gap:6px}
 .quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .qcard{border:1px solid hsl(var(--border));border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
@@ -125,10 +137,10 @@ const PARTS = [
   { name: 'Cardã Scania R450', ni: 'SP-00237', brand: 'Scania', on: 3 },
   { name: 'Abraçadeira nylon 300 mm (pct)', ni: 'SP-00845', brand: 'Hellermann', on: 18, ins: true },
 ];
-const prow = (p, added) => `<div class="prow">${F.tile(p.ins ? 'warning' : 'primary', p.ins ? 'drop' : 'package')}<div class="nm"><b>${p.name}${p.ins ? '<span class="ins">Insumo</span>' : ''}</b><span class="ni">NI ${p.ni}</span> <span class="sub" style="font-size:12px;color:hsl(var(--muted-foreground))">· ${p.brand}</span></div>${av(p.on)}<span class="add ${added ? 'on' : ''}">${I(added ? 'check' : 'plus')}</span></div>`;
-const line = (n, ni, q, u, c, ins) => `<div class="line"><div class="nm"><b>${n}${ins ? '<span class="ins">Insumo</span>' : ''}</b><span class="ni">NI ${ni}</span></div><div class="qty">${I('minus', 's14')}${q} ${u}${I('plus', 's14')}</div><div class="cost">${c}</div><span style="color:hsl(var(--muted-foreground))">${I('x', 's14')}</span></div>`;
-const groupSvc = () => `<div class="grp"><div class="grp-h">Substituir eixo<span class="grp-sub">2º reboque · 1º eixo</span><span class="n">${F.badge('1 peça', { variant: 'secondary', size: 'sm' })}</span></div>${line('Cardã Scania R450', 'SP-00237', 1, 'un', 'R$ 812,00')}</div>`;
-const groupOs = (moved) => `<div class="grp os"><div class="grp-h">Consumo geral da OS<span class="grp-sub">sem localização</span><span class="n">${F.badge('3 peças', { variant: 'secondary', size: 'sm' })}</span></div>${line('Graxa de chassi 1 kg', 'SP-00090', 1, 'kg', 'R$ 41,00', true)}${line('Estopa branca 1 kg', 'SP-00811', 2, 'kg', 'R$ 18,40', true)}${line('Eletrodo E7018 3,25 mm', 'SP-00134', 1, 'kg', 'R$ 52,00', true)}${moved ? `<div style="padding:8px 12px"><div class="hintline">${I('info', 's14')}<span>Insumo vai para a OS mesmo com um serviço escolhido. <b style="color:hsl(var(--foreground))">Mover para Substituir eixo</b></span></div></div>` : ''}</div>`;
+const prow = (p, added) => `<div class="prow">${F.tile(p.ins ? 'warning' : 'primary', p.ins ? 'drop' : 'package')}<div class="nm"><b>${p.name}${p.ins ? '<span class="ins">Insumo</span>' : ''}</b><span class="ni">NI ${p.ni}</span> <span class="sub" style="font-size:12px;color:hsl(var(--muted-foreground))">· ${p.brand}</span></div><span class="add ${added ? 'on' : ''}">${I(added ? 'check' : 'plus')}</span></div>`;
+const line = (n, ni, q, u, c, ins) => `<div class="line"><div class="nm"><span class="pic">${I(ins ? 'drop' : 'package', 's14')}</span><div style="min-width:0"><b style="display:block">${n}${ins ? '<span class="ins">Insumo</span>' : ''}</b><span class="ni">NI ${ni}</span></div></div><div class="qty">${I('minus', 's14')}${q} ${u}${I('plus', 's14')}</div><div class="cost">${c}</div><span style="color:hsl(var(--muted-foreground))">${I('x', 's14')}</span></div>`;
+const groupSvc = () => `<div class="grp"><div class="grp-h"><div class="grp-t"><small>Serviço</small><b>Substituir eixo</b><span>2º reboque · 1º eixo</span></div><span class="n">${F.badge('1 peça', { variant: 'secondary', size: 'sm' })}</span></div>${line('Cardã Scania R450', 'SP-00237', 1, 'un', 'R$ 812,00')}</div>`;
+const groupOs = (moved) => `<div class="grp os"><div class="grp-h"><div class="grp-t"><small>OS</small><b>Consumo geral da OS</b><span>sem localização</span></div><span class="n">${F.badge('3 peças', { variant: 'secondary', size: 'sm' })}</span></div>${line('Graxa de chassi 1 kg', 'SP-00090', 1, 'kg', 'R$ 41,00', true)}${line('Estopa branca 1 kg', 'SP-00811', 2, 'kg', 'R$ 18,40', true)}${line('Eletrodo E7018 3,25 mm', 'SP-00134', 1, 'kg', 'R$ 52,00', true)}${moved ? `<div style="padding:8px 12px"><div class="hintline">${I('info', 's14')}<span>Insumo vai para a OS mesmo com um serviço escolhido. <b style="color:hsl(var(--foreground))">Mover para Substituir eixo</b></span></div></div>` : ''}</div>`;
 const foot = () => `<div class="foot"><span class="big">4</span><span class="mut">linhas · 2 grupos</span><span class="mut" style="border-left:1px solid hsl(var(--border));padding-left:12px">estimado <b style="color:hsl(var(--foreground))">R$ 923,40</b></span><span class="grow"></span>${F.btn('Solicitar peças', { icon: 'paper-plane-right' })}</div>`;
 const header = (lock) => `<div class="sp-top"><span class="sp-back">${I('arrow-left')}Voltar para a OS</span><span class="sp-os"><b style="color:hsl(var(--foreground))">22209</b> · Na fila</span>${lock ? `<span class="svc-lock">${I('wrench', 's14')}${lock}</span>` : ''}<span class="sp-depot">${I('warehouse')}<span><small>Sai do depósito</small><b>Depósito Mucuri</b></span>${I('caret-down', 's14')}</span></div>`;
 const picker = (value, open) => `<div class="picker"><div style="display:flex;align-items:center;gap:10px"><span class="lbl" style="margin:0">Adicionar a</span><div style="flex:1">${F.input({ value, select: 1 })}</div></div>${open ? `<div class="menu"><div class="opt on">${F.tile('muted', 'clipboard-text')}<span>Consumo geral da OS<small>Insumos e material sem lugar no veículo</small></span></div><div class="sep"></div><div class="lbl2">Serviços da OS</div><div class="opt">${F.tile('primary', 'wrench')}<span>Substituir eixo<small>2º reboque · 1º eixo</small></span></div><div class="opt">${F.tile('primary', 'wrench')}<span>Reposicionar fueiro<small>2º reboque · Posição 2 · Esquerdo</small></span></div><div class="opt">${F.tile('primary', 'wrench')}<span>Desempenar ciclista<small>3º reboque · Direito</small></span></div></div>` : ''}</div>`;
@@ -164,7 +176,7 @@ F.bind({
   },
   c: (s) => {
     const left = col(`${picker('Substituir eixo', false)}${search()}<span class="lbl">${I('package', 's14')}Peças</span>${PARTS.filter((p) => !p.ins).concat(PARTS.filter((p) => !p.ins)).slice(0, 1).map((p) => prow(p, true)).join('')}${prow({ name: 'Rolamento de cubo 6310', ni: 'SP-00312', brand: 'SKF', on: 8 }, false)}`);
-    const quick = `<div class="quick">${PARTS.filter((p) => p.ins).map((p, i) => `<div class="qcard"><b>${p.name}</b><span class="ni" style="margin:0">NI ${p.ni}</span><div class="row">${av(p.on)}<div class="qty" style="width:92px">${I('minus', 's14')}${i < 3 ? [1, 2, 1][i] : 0}${I('plus', 's14')}</div></div></div>`).join('')}</div>`;
+    const quick = `<div class="quick">${PARTS.filter((p) => p.ins).map((p, i) => `<div class="qcard"><b>${p.name}</b><span class="ni" style="margin:0">NI ${p.ni}</span><div class="row"><div class="qty" style="width:92px">${I('minus', 's14')}${i < 3 ? [1, 2, 1][i] : 0}${I('plus', 's14')}</div></div></div>`).join('')}</div>`;
     const right = order(groupSvc() + (s === 'open' ? `<div class="grp os"><div class="grp-h">Insumos da OS<span class="grp-sub">os mais pedidos</span><span class="n">${I('caret-up', 's14')}</span></div><div style="padding:10px">${quick}</div></div>` : `<div class="addos">${I('plus')}Insumos da OS<span class="grp-sub">graxa, estopa, eletrodo…</span></div>`));
     return screen(header(null), left, right);
   },
