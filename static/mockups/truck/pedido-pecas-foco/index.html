@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitar peças, o pedido no centro · 3 modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.sp{display:flex;flex-direction:column;height:100%;min-height:0;gap:12px}
+.sp-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sp-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:hsl(var(--muted-foreground))}
+.sp-os{display:flex;align-items:center;gap:8px;font-size:13px;color:hsl(var(--muted-foreground))}
+.sp-depot{margin-left:auto;display:flex;align-items:center;gap:10px;background:hsl(var(--muted)/.7);border-radius:12px;padding:6px 12px}
+.sp-depot small{display:block;font:600 9.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.sp-depot b{font:700 13.5px Sora}
+.sp-body{flex:1;min-height:0;display:grid;gap:12px}
+.col{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.col-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid hsl(var(--border)/.7)}
+.col-h h3{font:700 14.5px Sora;flex:1}
+.col-b{flex:1;min-height:0;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.lbl{font:700 10.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground));display:flex;align-items:center;gap:6px;margin-top:4px}
+.svc-lock{display:inline-flex;align-items:center;gap:6px;border-radius:9px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));padding:4px 10px;font-size:13px;font-weight:600}
+.prow{display:flex;align-items:center;gap:10px;border:1px solid hsl(var(--border));border-radius:12px;padding:9px 10px}
+.prow .nm{flex:1;min-width:0}
+.prow .nm b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ni{display:inline-flex;align-items:center;height:19px;border-radius:6px;background:hsl(var(--muted));padding:0 6px;font:700 11px Sora;margin-top:3px}
+.av{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.av i{width:6px;height:6px;border-radius:99px;display:inline-block}
+.av.ok{color:hsl(var(--success))}.av.ok i{background:hsl(var(--success))}
+.av.no{color:hsl(var(--danger))}.av.no i{background:hsl(var(--danger))}
+.add{width:32px;height:32px;border-radius:9px;border:1px solid hsl(var(--border));display:grid;place-items:center;color:hsl(var(--primary));flex:none}
+.add.on{background:hsl(var(--primary));color:#fff;border-color:hsl(var(--primary))}
+.kit{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px;background:hsl(var(--primary)/.05);border:1px solid hsl(var(--primary)/.18)}
+.kit .nm{flex:1;min-width:0}.kit b{font-size:13.5px}.kit small{display:block;color:hsl(var(--muted-foreground));font-size:12px}
+.grp{border:1px solid hsl(var(--border));border-radius:14px;overflow:hidden}
+.grp-h{position:relative;display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;border-bottom:1px solid hsl(var(--border)/.6);font-weight:600;font-size:14px}
+.grp-h:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:hsl(var(--primary))}
+.grp-h .n{margin-left:auto}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 92px 82px 24px;gap:8px;align-items:center;padding:9px 12px;border-top:1px solid hsl(var(--border)/.5);font-size:13px}
+.line:first-of-type{border-top:0}
+.line .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.qty{display:flex;align-items:center;justify-content:space-between;border-radius:8px;background:hsl(var(--muted)/.8);height:30px;padding:0 6px;font-weight:700}
+.qty .ic{color:hsl(var(--muted-foreground))}
+.cost{text-align:right;font-weight:700}
+.foot{display:flex;align-items:center;gap:12px;border:1px solid hsl(var(--border));background:hsl(var(--card));border-radius:14px;padding:10px 12px}
+.foot .big{font:800 20px Sora}.foot .mut{color:hsl(var(--muted-foreground));font-size:13px}
+.foot .grow{flex:1}
+.svc{border:1px solid hsl(var(--border));border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;cursor:default}
+.svc b{font-size:13.5px}
+.svc small{color:hsl(var(--muted-foreground));font-size:12px}
+.svc.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft));box-shadow:0 0 0 1px hsl(var(--primary))}
+.svc .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font:700 10.5px Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground));text-align:left;padding:9px 12px;background:hsl(var(--muted)/.6)}
+.tbl td{padding:9px 12px;border-top:1px solid hsl(var(--border)/.6);vertical-align:middle}
+.tbl tr.in td{background:hsl(var(--primary)/.04)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.cart{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:14px;background:hsl(var(--foreground));color:hsl(var(--card));border-radius:16px;padding:10px 12px 10px 18px;box-shadow:0 20px 40px -18px hsl(232 48% 15%/.6)}
+.cart .big{font:800 20px Sora}
+.cart .mut{color:hsl(0 0% 100%/.7);font-size:13px}
+.drawer{position:absolute;left:12px;right:12px;bottom:76px;max-height:58%;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;box-shadow:0 30px 60px -24px hsl(232 48% 15%/.5);display:flex;flex-direction:column;overflow:hidden}
+.empty-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;border:1.5px dashed hsl(var(--border));border-radius:14px;margin:4px;padding:20px;color:hsl(var(--muted-foreground));font-size:13px}
+.empty-c b{color:hsl(var(--foreground));font:700 15px Sora}
+.tab .prow{padding:13px 12px}.tab .add{width:42px;height:42px}
+</style>
+</head>
+<body>
+<style>
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;padding:12px 14px;position:relative}
+.bar .fld{position:relative}
+.ddown{position:absolute;left:0;right:0;top:46px;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:12px;box-shadow:0 18px 40px -20px hsl(232 48% 15%/.45);padding:6px;z-index:5;display:flex;flex-direction:column;gap:2px}
+.ddown .it{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;font-size:13.5px}
+.ddown .it.hl{background:hsl(var(--primary-soft))}
+.ddown .it small{display:block;color:hsl(var(--muted-foreground));font-size:11.5px}
+.iconbtn{position:relative;width:44px;height:40px;border-radius:10px;border:1px solid hsl(var(--border));display:grid;place-items:center;color:hsl(var(--primary));background:hsl(var(--card))}
+.iconbtn i{position:absolute;right:-6px;top:-6px;min-width:18px;height:18px;border-radius:99px;background:hsl(var(--primary));color:#fff;font:700 10.5px Inter;font-style:normal;display:grid;place-items:center;padding:0 4px}
+.qtyb{display:flex;align-items:center;gap:8px;border:1px solid hsl(var(--border));border-radius:10px;height:40px;padding:0 10px;font-weight:700}
+.qtyb .ic{color:hsl(var(--muted-foreground))}
+.ord{flex:1;min-height:0;overflow:auto;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.ord-h{display:flex;align-items:center;justify-content:space-between}
+.ord-h b{font:700 15px Sora}
+.g{border-radius:12px;overflow:hidden;flex-shrink:0}
+.ord>*{flex-shrink:0}
+.g-h{display:flex;align-items:center;gap:10px;padding:9px 12px;background:hsl(var(--primary-soft));border-bottom:1px solid hsl(var(--primary)/.15)}
+.g.os .g-h{background:hsl(var(--muted)/.7);border-bottom-color:hsl(var(--border))}
+.g-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.g-t small{font:700 9.5px Inter;letter-spacing:.07em;text-transform:uppercase;color:hsl(var(--primary-ink)/.7)}
+.g.os .g-t small{color:hsl(var(--muted-foreground))}
+.g-t b{font:700 13.5px Sora;color:hsl(var(--primary-ink))}
+.g.os .g-t b{color:hsl(var(--foreground))}
+.g-t span{font-size:11.5px;color:hsl(var(--primary-ink)/.75)}
+.g.os .g-t span{color:hsl(var(--muted-foreground))}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 110px 100px 24px;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid hsl(var(--border)/.6);font-size:13px}
+.ln:first-of-type{border-top:0}
+.ln .nm{display:flex;align-items:center;gap:10px;min-width:0}
+.ln .pic{width:30px;height:30px;border-radius:8px;background:hsl(var(--muted));color:hsl(var(--muted-foreground));display:grid;place-items:center;flex:none}
+.ln .nm b{display:block;font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qty{display:flex;align-items:center;justify-content:space-between;border-radius:8px;background:hsl(var(--muted)/.8);height:30px;padding:0 6px;font-weight:700}
+.qty .ic{color:hsl(var(--muted-foreground))}
+.cost{text-align:right;font-weight:700}
+.addrow{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px dashed hsl(var(--border));color:hsl(var(--primary-ink));font-size:13px;font-weight:600}
+.addrow.open{border-top-style:solid;background:hsl(var(--primary)/.03)}
+.empty-g{padding:10px 12px;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.svcpick{display:flex;flex-direction:column;gap:6px}
+.svcopt{display:flex;align-items:center;gap:10px;border:1px solid hsl(var(--border));border-radius:12px;padding:10px 12px}
+.svcopt.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft));box-shadow:0 0 0 1px hsl(var(--primary))}
+.svcopt small{display:block;font-size:12px;color:hsl(var(--muted-foreground))}
+.veil{position:absolute;inset:0;background:hsl(235 25% 12%/.42);display:flex;align-items:center;justify-content:center;border-radius:16px;z-index:9}
+.lab{font:700 10.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+</style>
+<div class="page">
+  <div class="lead">
+    <h1>Solicitar peças · o pedido no centro · 3 modelos</h1>
+    <p>Hoje a tela mostra duas listas ao mesmo tempo: o catálogo do estoque à esquerda e o pedido à direita. Como no v1, os três modelos deixam <b>uma lista só na tela, o pedido</b>; a peça é escolhida num campo que abre a busca quando se clica, e o espaço de cima passa a ser usado para adicionar. Continua tudo o que já foi aprovado: serviço travado quando vem de um serviço, kit como ícone, "+ Insumos na OS", sem estoque, preço só com permissão.</p>
+    <div class="meta"><span>Em escolha · 01/12/2026</span><span>Notebook e tablet</span><span>Tela Solicitar peças</span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Barra de adicionar</a><a href="#b"><b>B</b> Serviços com "+ Adicionar"</a><a href="#c"><b>C</b> Formulário como o v1</a></nav>
+
+  <section class="sc" id="a"><h2><span class="tag">A</span>Barra de adicionar no topo · recomendado</h2>
+    <p class="why">No espaço de cima, uma linha: Serviço · Peça (a busca abre ao clicar ou digitar) · Quantidade · Adicionar, com o kit e o "+ Insumos na OS" ao lado. Embaixo, só o pedido, na largura toda. Escolhe, adiciona, a barra limpa para a próxima.</p>
+    <div class="states" data-for="a"><button data-s="search" aria-pressed="true">Buscando peça</button><button data-s="ok" aria-pressed="false">Pedido montado</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014" title="Solicitar peças" width="1360" height="720"><div data-render="a" data-device="web"></div></fx-app></div>
+      <div class="dv full"><div class="devlabel">Tablet deitado</div><fx-app device="tablet-l" section="os" console eyebrow="OS-000014" title="Solicitar peças"><div data-render="a" data-device="tablet"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Os serviços da OS, cada um com "+ Adicionar peça"</h2>
+    <p class="why">A tela já abre com os serviços da OS como grupos, mesmo vazios, e o "Consumo geral da OS" no fim. Clicar em "+ Adicionar peça" num serviço abre a busca ali mesmo; a peça entra naquele serviço. Não há seletor de serviço: o lugar do clique diz para qual serviço é.</p>
+    <div class="states" data-for="b"><button data-s="open" aria-pressed="true">Adicionando num serviço</button><button data-s="ok" aria-pressed="false">Pedido montado</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014" title="Solicitar peças" width="1360" height="720"><div data-render="b" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="c"><h2><span class="tag">C</span>"+ Adicionar peça" abre o formulário, como no v1</h2>
+    <p class="why">A tela é o pedido. "+ Adicionar peça" abre um diálogo com Peça, Quantidade e Serviço (os serviços da OS em cartões, com o lugar no veículo); insumo não pede serviço. Igual ao v1, mais passos por peça.</p>
+    <div class="states" data-for="c"><button data-s="dlg" aria-pressed="true">Diálogo aberto</button><button data-s="ok" aria-pressed="false">Pedido montado</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014" title="Solicitar peças" width="1360" height="720"><div data-render="c" data-device="web"></div></fx-app></div></div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16') => F.ic(n, c);
+const ln = (n, ni, q, u, c, ins) => `<div class="ln"><div class="nm"><span class="pic">${I(ins ? 'drop' : 'package', 's14')}</span><div style="min-width:0"><b>${n}</b><span class="ni">NI ${ni}</span></div></div><div class="qty">${I('minus', 's14')}${q} ${u}${I('plus', 's14')}</div><div class="cost">${c}</div><span style="color:hsl(var(--muted-foreground))">${I('x', 's14')}</span></div>`;
+const gSvc = (name, where, lines, extra = '') => `<div class="g"><div class="g-h"><div class="g-t"><small>Serviço</small><b>${name}</b><span>${where}</span></div>${F.badge(lines.length + (lines.length === 1 ? ' peça' : ' peças'), { variant: 'secondary', size: 'sm' })}</div>${lines.join('')}${extra}</div>`;
+const gOs = (lines, extra = '') => `<div class="g os"><div class="g-h"><div class="g-t"><small>OS</small><b>Consumo geral da OS</b><span>sem localização</span></div>${F.badge(lines.length + (lines.length === 1 ? ' peça' : ' peças'), { variant: 'secondary', size: 'sm' })}</div>${lines.join('')}${extra}</div>`;
+const pedido = () => [gSvc('Calibrar pneu', '3º reboque · 1º eixo · Esquerdo', [ln('Válvula de pneu TR-413', 'SP-00502', 2, 'un', 'R$ 18,00')]), gSvc('Substituir eixo', '2º reboque · 1º eixo', [ln('Cardã Scania R450', 'SP-00237', 1, 'un', 'R$ 812,00'), ln('Rolamento de cubo 6310', 'SP-00312', 2, 'un', 'R$ 246,00')]), gOs([ln('Graxa de chassi 1 kg', 'SP-00090', 1, 'kg', 'R$ 41,00', true)])];
+const foot = () => `<div class="foot"><span class="big">4</span><span class="mut">linhas</span><span class="mut" style="border-left:1px solid hsl(var(--border));padding-left:12px">estimado <b style="color:hsl(var(--foreground))">R$ 1.117,00</b></span><span class="grow"></span>${F.btn('Solicitar peças', { icon: 'paper-plane-right' })}</div>`;
+const pageTop = (extra = '') => `<div class="sp-top"><span class="sp-back">${I('arrow-left')}Voltar</span><span class="sp-os"><b style="color:hsl(var(--foreground))">22210</b> · Base Curitiba</span>${extra}<span class="sp-depot">${I('warehouse')}<span><small>Sai do depósito</small><b>Depósito Mucuri</b></span>${I('caret-down', 's14')}</span></div>`;
+const results = () => `<div class="ddown"><div class="it hl">${F.tile('primary', 'package')}<span>Cardã Scania R450<small>NI SP-00237 · Scania</small></span></div><div class="it">${F.tile('primary', 'package')}<span>Cardã Volvo FH<small>NI SP-00057 · Volvo</small></span></div><div class="it">${F.tile('warning', 'drop')}<span>Graxa de chassi 1 kg<small>NI SP-00090 · Insumo</small></span></div></div>`;
+const order = (groups) => `<div class="ord"><div class="ord-h"><b>O pedido</b>${F.badge('4 linhas', { variant: 'secondary', size: 'sm' })}</div>${groups.join('')}</div>`;
+
+F.bind({
+  a: (s) => {
+    const searching = s === 'search';
+    const bar = `<div class="bar"><span class="lab">Serviço</span><div style="width:260px">${F.input({ value: 'Substituir eixo', select: 1 })}</div><span class="lab">Peça</span><div class="fld" style="flex:1;min-width:240px">${F.input({ icon: 'magnifying-glass', value: searching ? 'carda' : '', placeholder: 'Buscar peça por nome ou NI', state: searching ? 'focus' : '' })}${searching ? results() : ''}</div><div class="qtyb">${I('minus', 's14')}1 un${I('plus', 's14')}</div>${F.btn('Adicionar', { icon: 'plus' })}<span class="iconbtn" title="Kit do plano">${I('stack')}<i>4</i></span>${F.btn('Insumos na OS', { variant: 'outline', icon: 'plus' })}</div>`;
+    return `<div class="sp" style="gap:10px">${pageTop()}${bar}${order(pedido())}${foot()}</div>`;
+  },
+  b: (s) => {
+    const open = s === 'open';
+    const addOpen = `<div class="addrow open"><div class="fld" style="flex:1;position:relative">${F.input({ icon: 'magnifying-glass', value: 'carda', state: 'focus' })}${results()}</div>${F.btn('Cancelar', { variant: 'ghost', size: 'sm' })}</div>`;
+    const add = `<div class="addrow">${I('plus', 's14')}Adicionar peça<span style="flex:1"></span><span class="iconbtn" style="width:34px;height:30px" title="Kit do plano">${I('stack', 's14')}<i>4</i></span></div>`;
+    const groups = [
+      gSvc('Calibrar pneu', '3º reboque · 1º eixo · Esquerdo', [ln('Válvula de pneu TR-413', 'SP-00502', 2, 'un', 'R$ 18,00')], add),
+      gSvc('Substituir eixo', '2º reboque · 1º eixo', open ? [ln('Rolamento de cubo 6310', 'SP-00312', 2, 'un', 'R$ 246,00')] : [ln('Cardã Scania R450', 'SP-00237', 1, 'un', 'R$ 812,00'), ln('Rolamento de cubo 6310', 'SP-00312', 2, 'un', 'R$ 246,00')], open ? addOpen : add),
+      gSvc('Desempenar ciclista', '1º reboque · Direito', [], `<div class="empty-g">Nenhuma peça ainda</div>${add}`),
+      gOs([ln('Graxa de chassi 1 kg', 'SP-00090', 1, 'kg', 'R$ 41,00', true)], `<div class="addrow">${I('plus', 's14')}Adicionar insumo</div>`),
+    ];
+    return `<div class="sp" style="gap:10px">${pageTop()}${order(groups)}${foot()}</div>`;
+  },
+  c: (s) => {
+    const dlg = s === 'dlg' ? `<div class="veil">${F.dialog({ eyebrow: 'OS-000014 · 22210', title: 'Adicionar peça', body: `${F.input({ label: 'Peça', value: 'Cardã Scania R450', select: 1 })}<div style="display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:start;margin-top:12px">${F.input({ label: 'Quantidade', value: '1 un' })}<div class="svcpick"><span class="lab">Serviço</span><div class="svcopt">${F.tile('primary', 'wrench')}<span>Calibrar pneu<small>3º reboque · 1º eixo · Esquerdo</small></span></div><div class="svcopt on">${F.tile('primary', 'wrench')}<span>Substituir eixo<small>2º reboque · 1º eixo</small></span></div><div class="svcopt">${F.tile('primary', 'wrench')}<span>Desempenar ciclista<small>1º reboque · Direito</small></span></div></div></div>`, action: 'Adicionar ao pedido', actionIcon: 'plus' })}</div>` : '';
+    return `<div class="sp" style="gap:10px;position:relative">${pageTop(`<span style="margin-left:auto"></span>${F.btn('Adicionar peça', { icon: 'plus' })}<span class="iconbtn" title="Kit do plano">${I('stack')}<i>4</i></span>${F.btn('Insumos na OS', { variant: 'outline', icon: 'plus' })}`)}${order(pedido())}${foot()}${dlg}</div>`;
+  },
+});
+</script>
+
+</body>
+</html>
