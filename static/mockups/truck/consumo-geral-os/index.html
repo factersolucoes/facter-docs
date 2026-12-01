@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insumos e consumo geral da OS · 3 modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.sp{display:flex;flex-direction:column;height:100%;min-height:0;gap:12px}
+.sp-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sp-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:hsl(var(--muted-foreground))}
+.sp-os{display:flex;align-items:center;gap:8px;font-size:13px;color:hsl(var(--muted-foreground))}
+.sp-depot{margin-left:auto;display:flex;align-items:center;gap:10px;background:hsl(var(--muted)/.7);border-radius:12px;padding:6px 12px}
+.sp-depot small{display:block;font:600 9.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.sp-depot b{font:700 13.5px Sora}
+.sp-body{flex:1;min-height:0;display:grid;gap:12px}
+.col{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.col-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid hsl(var(--border)/.7)}
+.col-h h3{font:700 14.5px Sora;flex:1}
+.col-b{flex:1;min-height:0;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.lbl{font:700 10.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground));display:flex;align-items:center;gap:6px;margin-top:4px}
+.svc-lock{display:inline-flex;align-items:center;gap:6px;border-radius:9px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));padding:4px 10px;font-size:13px;font-weight:600}
+.prow{display:flex;align-items:center;gap:10px;border:1px solid hsl(var(--border));border-radius:12px;padding:9px 10px}
+.prow .nm{flex:1;min-width:0}
+.prow .nm b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ni{display:inline-flex;align-items:center;height:19px;border-radius:6px;background:hsl(var(--muted));padding:0 6px;font:700 11px Sora;margin-top:3px}
+.av{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;white-space:nowrap}
+.av i{width:6px;height:6px;border-radius:99px;display:inline-block}
+.av.ok{color:hsl(var(--success))}.av.ok i{background:hsl(var(--success))}
+.av.no{color:hsl(var(--danger))}.av.no i{background:hsl(var(--danger))}
+.add{width:32px;height:32px;border-radius:9px;border:1px solid hsl(var(--border));display:grid;place-items:center;color:hsl(var(--primary));flex:none}
+.add.on{background:hsl(var(--primary));color:#fff;border-color:hsl(var(--primary))}
+.kit{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px;background:hsl(var(--primary)/.05);border:1px solid hsl(var(--primary)/.18)}
+.kit .nm{flex:1;min-width:0}.kit b{font-size:13.5px}.kit small{display:block;color:hsl(var(--muted-foreground));font-size:12px}
+.grp{border:1px solid hsl(var(--border));border-radius:14px;overflow:hidden}
+.grp-h{position:relative;display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;border-bottom:1px solid hsl(var(--border)/.6);font-weight:600;font-size:14px}
+.grp-h:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:hsl(var(--primary))}
+.grp-h .n{margin-left:auto}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 92px 82px 24px;gap:8px;align-items:center;padding:9px 12px;border-top:1px solid hsl(var(--border)/.5);font-size:13px}
+.line:first-of-type{border-top:0}
+.line .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.qty{display:flex;align-items:center;justify-content:space-between;border-radius:8px;background:hsl(var(--muted)/.8);height:30px;padding:0 6px;font-weight:700}
+.qty .ic{color:hsl(var(--muted-foreground))}
+.cost{text-align:right;font-weight:700}
+.foot{display:flex;align-items:center;gap:12px;border:1px solid hsl(var(--border));background:hsl(var(--card));border-radius:14px;padding:10px 12px}
+.foot .big{font:800 20px Sora}.foot .mut{color:hsl(var(--muted-foreground));font-size:13px}
+.foot .grow{flex:1}
+.svc{border:1px solid hsl(var(--border));border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;cursor:default}
+.svc b{font-size:13.5px}
+.svc small{color:hsl(var(--muted-foreground));font-size:12px}
+.svc.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft));box-shadow:0 0 0 1px hsl(var(--primary))}
+.svc .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font:700 10.5px Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground));text-align:left;padding:9px 12px;background:hsl(var(--muted)/.6)}
+.tbl td{padding:9px 12px;border-top:1px solid hsl(var(--border)/.6);vertical-align:middle}
+.tbl tr.in td{background:hsl(var(--primary)/.04)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.cart{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:14px;background:hsl(var(--foreground));color:hsl(var(--card));border-radius:16px;padding:10px 12px 10px 18px;box-shadow:0 20px 40px -18px hsl(232 48% 15%/.6)}
+.cart .big{font:800 20px Sora}
+.cart .mut{color:hsl(0 0% 100%/.7);font-size:13px}
+.drawer{position:absolute;left:12px;right:12px;bottom:76px;max-height:58%;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;box-shadow:0 30px 60px -24px hsl(232 48% 15%/.5);display:flex;flex-direction:column;overflow:hidden}
+.empty-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;border:1.5px dashed hsl(var(--border));border-radius:14px;margin:4px;padding:20px;color:hsl(var(--muted-foreground));font-size:13px}
+.empty-c b{color:hsl(var(--foreground));font:700 15px Sora}
+.tab .prow{padding:13px 12px}.tab .add{width:42px;height:42px}
+</style>
+</head>
+<body>
+<style>
+.opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:13.5px}
+.opt.on{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font-weight:600}
+.opt small{display:block;font-size:11.5px;color:hsl(var(--muted-foreground));font-weight:500}
+.menu{position:absolute;left:0;right:0;top:46px;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:12px;box-shadow:0 18px 40px -20px hsl(232 48% 15%/.45);padding:6px;z-index:5;display:flex;flex-direction:column;gap:2px}
+.menu .sep{height:1px;background:hsl(var(--border));margin:4px 6px}
+.menu .lbl2{font:700 10px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground));padding:6px 12px 2px}
+.picker{position:relative}
+.ins{display:inline-flex;align-items:center;gap:4px;height:18px;border-radius:6px;padding:0 6px;font:700 10.5px Inter;background:hsl(var(--warning-soft));color:hsl(var(--warning-ink));margin-left:6px}
+.grp.os .grp-h:before{background:hsl(var(--muted-foreground))}
+.grp-sub{font-size:11.5px;color:hsl(var(--muted-foreground));font-weight:500;margin-left:6px}
+.segbar{display:flex;gap:6px}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qcard{border:1px solid hsl(var(--border));border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.qcard b{font-size:13px}
+.qcard .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.addos{display:flex;align-items:center;gap:8px;border:1.5px dashed hsl(var(--border));border-radius:12px;padding:10px 12px;color:hsl(var(--primary-ink));font-weight:600;font-size:13.5px}
+.hintline{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:hsl(var(--muted-foreground));background:hsl(var(--muted)/.6);border-radius:10px;padding:8px 10px}
+</style>
+<div class="page">
+  <div class="lead">
+    <h1>Insumos e consumo geral da OS · 3 modelos</h1>
+    <p>Hoje toda peça do pedido vai para um serviço. Insumos (graxa, estopa, eletrodo, abraçadeira) não têm lugar no veículo: vão para a <b>OS</b>, sem serviço, e mesmo assim ficam registrados (quem pediu, quem aprovou, a saída, o custo na OS e a devolução). O banco já aceita o pedido sem serviço e a tela já mostra o grupo <b>"Consumo geral da OS"</b>; falta escolher para onde a peça vai quando a OS tem serviços. Nos três modelos, peça da categoria <b>Insumos</b> vem marcada e sugerida para a OS.</p>
+    <div class="meta"><span>Em escolha · 01/12/2026</span><span>Notebook e tablet</span><span>Sobre o painel <a href="/telas/truck/montar-pedido-pecas" style="color:inherit">Solicitar peças</a></span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Opção no "Adicionar a"</a><a href="#b"><b>B</b> Serviço ou OS</a><a href="#c"><b>C</b> Bloco de insumos</a></nav>
+
+  <section class="sc" id="a"><h2><span class="tag">A</span>"Consumo geral da OS" no "Adicionar a" · recomendado</h2>
+    <p class="why">O seletor que já escolhe o serviço ganha, no topo, "Consumo geral da OS", sem localização. Uma peça da categoria Insumos adicionada com um serviço escolhido vai sozinha para o consumo geral, com a etiqueta "Insumo"; dá para mover para o serviço se for o caso. O pedido mostra o grupo da OS por último, com a barra cinza.</p>
+    <div class="states" data-for="a"><button data-s="menu" aria-pressed="true">Seletor aberto</button><button data-s="cart" aria-pressed="false">Pedido com OS e serviço</button><button data-s="locked" aria-pressed="false">Aberto de um serviço</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000013" title="Solicitar peças" width="1360" height="740"><div data-render="a" data-device="web"></div></fx-app></div>
+      <div class="dv full"><div class="devlabel">Tablet deitado</div><fx-app device="tablet-l" section="os" console eyebrow="OS-000013" title="Solicitar peças"><div data-render="a" data-device="tablet"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Escolher primeiro: serviço ou OS</h2>
+    <p class="why">Acima da busca, duas opções: "Para um serviço" e "Para a OS". Para a OS, o seletor de serviço some e a busca mostra os insumos primeiro. Fica explícito, mas é um toque a mais para quem só pede peça de serviço.</p>
+    <div class="states" data-for="b"><button data-s="os" aria-pressed="true">Para a OS</button><button data-s="svc" aria-pressed="false">Para um serviço</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000013" title="Solicitar peças" width="1360" height="740"><div data-render="b" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="c"><h2><span class="tag">C</span>Bloco de insumos no pedido</h2>
+    <p class="why">O pedido ganha embaixo "+ Insumos da OS", que abre os insumos mais pedidos em cartões com quantidade. O pedido de peça de serviço não muda; insumo tem seu próprio lugar. Mais rápido para insumo do dia a dia, mas é um segundo caminho para a mesma coisa.</p>
+    <div class="states" data-for="c"><button data-s="open" aria-pressed="true">Insumos abertos</button><button data-s="closed" aria-pressed="false">Fechado</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000013" title="Solicitar peças" width="1360" height="740"><div data-render="c" data-device="web"></div></fx-app></div></div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16') => F.ic(n, c);
+const av = (on) => (on > 0 ? `<span class="av ok"><i></i>${on} em estoque</span>` : `<span class="av no"><i></i>Em falta</span>`);
+const PARTS = [
+  { name: 'Graxa de chassi 1 kg', ni: 'SP-00090', brand: 'Lubrax', on: 24, ins: true },
+  { name: 'Estopa branca 1 kg', ni: 'SP-00811', brand: 'Algodoeira', on: 60, ins: true },
+  { name: 'Eletrodo E7018 3,25 mm', ni: 'SP-00134', brand: 'ESAB', on: 40, ins: true },
+  { name: 'Cardã Scania R450', ni: 'SP-00237', brand: 'Scania', on: 3 },
+  { name: 'Abraçadeira nylon 300 mm (pct)', ni: 'SP-00845', brand: 'Hellermann', on: 18, ins: true },
+];
+const prow = (p, added) => `<div class="prow">${F.tile(p.ins ? 'warning' : 'primary', p.ins ? 'drop' : 'package')}<div class="nm"><b>${p.name}${p.ins ? '<span class="ins">Insumo</span>' : ''}</b><span class="ni">NI ${p.ni}</span> <span class="sub" style="font-size:12px;color:hsl(var(--muted-foreground))">· ${p.brand}</span></div>${av(p.on)}<span class="add ${added ? 'on' : ''}">${I(added ? 'check' : 'plus')}</span></div>`;
+const line = (n, ni, q, u, c, ins) => `<div class="line"><div class="nm"><b>${n}${ins ? '<span class="ins">Insumo</span>' : ''}</b><span class="ni">NI ${ni}</span></div><div class="qty">${I('minus', 's14')}${q} ${u}${I('plus', 's14')}</div><div class="cost">${c}</div><span style="color:hsl(var(--muted-foreground))">${I('x', 's14')}</span></div>`;
+const groupSvc = () => `<div class="grp"><div class="grp-h">Substituir eixo<span class="grp-sub">2º reboque · 1º eixo</span><span class="n">${F.badge('1 peça', { variant: 'secondary', size: 'sm' })}</span></div>${line('Cardã Scania R450', 'SP-00237', 1, 'un', 'R$ 812,00')}</div>`;
+const groupOs = (moved) => `<div class="grp os"><div class="grp-h">Consumo geral da OS<span class="grp-sub">sem localização</span><span class="n">${F.badge('3 peças', { variant: 'secondary', size: 'sm' })}</span></div>${line('Graxa de chassi 1 kg', 'SP-00090', 1, 'kg', 'R$ 41,00', true)}${line('Estopa branca 1 kg', 'SP-00811', 2, 'kg', 'R$ 18,40', true)}${line('Eletrodo E7018 3,25 mm', 'SP-00134', 1, 'kg', 'R$ 52,00', true)}${moved ? `<div style="padding:8px 12px"><div class="hintline">${I('info', 's14')}<span>Insumo vai para a OS mesmo com um serviço escolhido. <b style="color:hsl(var(--foreground))">Mover para Substituir eixo</b></span></div></div>` : ''}</div>`;
+const foot = () => `<div class="foot"><span class="big">4</span><span class="mut">linhas · 2 grupos</span><span class="mut" style="border-left:1px solid hsl(var(--border));padding-left:12px">estimado <b style="color:hsl(var(--foreground))">R$ 923,40</b></span><span class="grow"></span>${F.btn('Solicitar peças', { icon: 'paper-plane-right' })}</div>`;
+const header = (lock) => `<div class="sp-top"><span class="sp-back">${I('arrow-left')}Voltar para a OS</span><span class="sp-os"><b style="color:hsl(var(--foreground))">22209</b> · Na fila</span>${lock ? `<span class="svc-lock">${I('wrench', 's14')}${lock}</span>` : ''}<span class="sp-depot">${I('warehouse')}<span><small>Sai do depósito</small><b>Depósito Mucuri</b></span>${I('caret-down', 's14')}</span></div>`;
+const picker = (value, open) => `<div class="picker"><div style="display:flex;align-items:center;gap:10px"><span class="lbl" style="margin:0">Adicionar a</span><div style="flex:1">${F.input({ value, select: 1 })}</div></div>${open ? `<div class="menu"><div class="opt on">${F.tile('muted', 'clipboard-text')}<span>Consumo geral da OS<small>Insumos e material sem lugar no veículo</small></span></div><div class="sep"></div><div class="lbl2">Serviços da OS</div><div class="opt">${F.tile('primary', 'wrench')}<span>Substituir eixo<small>2º reboque · 1º eixo</small></span></div><div class="opt">${F.tile('primary', 'wrench')}<span>Reposicionar fueiro<small>2º reboque · Posição 2 · Esquerdo</small></span></div><div class="opt">${F.tile('primary', 'wrench')}<span>Desempenar ciclista<small>3º reboque · Direito</small></span></div></div>` : ''}</div>`;
+const search = () => F.input({ icon: 'magnifying-glass', placeholder: 'Buscar peça por nome ou NI' });
+const col = (inner, tablet) => `<div class="col"><div class="col-b ${tablet ? 'tab' : ''}">${inner}</div></div>`;
+const order = (inner) => `<div class="col"><div class="col-h"><h3>O pedido</h3>${F.badge('4 linhas', { variant: 'secondary', size: 'sm' })}</div><div class="col-b">${inner}</div></div>`;
+const screen = (head, left, right) => `<div class="sp">${head}<div class="sp-body" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)">${left}${right}</div>${foot()}</div>`;
+
+F.bind({
+  a: (s, d) => {
+    const tablet = d === 'tablet';
+    if (s === 'locked') {
+      const left = col(`${search()}<div class="hintline">${I('info', 's14')}<span>Aberto pelo serviço <b style="color:hsl(var(--foreground))">Substituir eixo</b>. Insumos vão para a OS: <b style="color:hsl(var(--primary-ink))">Consumo geral da OS</b>.</span></div><span class="lbl">${I('package', 's14')}Peças</span>${PARTS.map((p, i) => prow(p, i < 3)).join('')}`, tablet);
+      return screen(header('Substituir eixo · 2º reboque · 1º eixo'), left, order(groupSvc() + groupOs(true)));
+    }
+    const left = col(`${picker(s === 'menu' ? 'Consumo geral da OS' : 'Substituir eixo', s === 'menu')}${search()}<span class="lbl">${I('package', 's14')}Peças</span>${PARTS.map((p, i) => prow(p, s === 'cart' && (i < 4))).join('')}`, tablet);
+    return screen(header(null), left, order(groupSvc() + groupOs(s === 'cart')));
+  },
+  b: (s) => {
+    const seg = F.seg(['Para um serviço', 'Para a OS'], s === 'os' ? 'Para a OS' : 'Para um serviço', { full: false });
+    const parts = s === 'os' ? [...PARTS.filter((p) => p.ins), ...PARTS.filter((p) => !p.ins)] : PARTS;
+    const left = col(`${seg}${s === 'svc' ? picker('Substituir eixo', false) : `<div class="hintline">${I('clipboard-text', 's14')}<span>Vai para a OS, sem serviço e sem localização. Os insumos aparecem primeiro.</span></div>`}${search()}<span class="lbl">${I('package', 's14')}Peças</span>${parts.map((p, i) => prow(p, i < 3)).join('')}`);
+    return screen(header(null), left, order(groupSvc() + groupOs(false)));
+  },
+  c: (s) => {
+    const left = col(`${picker('Substituir eixo', false)}${search()}<span class="lbl">${I('package', 's14')}Peças</span>${PARTS.filter((p) => !p.ins).concat(PARTS.filter((p) => !p.ins)).slice(0, 1).map((p) => prow(p, true)).join('')}${prow({ name: 'Rolamento de cubo 6310', ni: 'SP-00312', brand: 'SKF', on: 8 }, false)}`);
+    const quick = `<div class="quick">${PARTS.filter((p) => p.ins).map((p, i) => `<div class="qcard"><b>${p.name}</b><span class="ni" style="margin:0">NI ${p.ni}</span><div class="row">${av(p.on)}<div class="qty" style="width:92px">${I('minus', 's14')}${i < 3 ? [1, 2, 1][i] : 0}${I('plus', 's14')}</div></div></div>`).join('')}</div>`;
+    const right = order(groupSvc() + (s === 'open' ? `<div class="grp os"><div class="grp-h">Insumos da OS<span class="grp-sub">os mais pedidos</span><span class="n">${I('caret-up', 's14')}</span></div><div style="padding:10px">${quick}</div></div>` : `<div class="addos">${I('plus')}Insumos da OS<span class="grp-sub">graxa, estopa, eletrodo…</span></div>`));
+    return screen(header(null), left, right);
+  },
+});
+</script>
+
+</body>
+</html>
