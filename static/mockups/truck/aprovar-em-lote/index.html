@@ -5,6 +5,8 @@
 <title>Aprovar peças em lote · 3 modelos · mockups</title>
 <link rel="stylesheet" href="../_kit/kit.css">
 <style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
 [data-render]{height:100%}
 .lead .meta{display:flex;gap:14px;flex-wrap:wrap}
 .sp{display:flex;flex-direction:column;height:100%;min-height:0;position:relative}
@@ -75,19 +77,19 @@
   <section class="sc" id="a"><h2><span class="tag">A</span>Marcar as linhas e aprovar pela barra</h2>
     <p class="why">Cada linha ganha uma caixa de marcar; a OS e o serviço também, para marcar tudo deles num toque. Ao marcar, sobe a barra escura do DS com quantas linhas e "Aprovar" ou "Recusar". O filtro "Para aprovar" com "Marcar todas" aprova a tela inteira em dois toques. Os botões de cada linha continuam para o caso de uma só.</p>
     <div class="states" data-for="a"><button data-s="none" aria-pressed="false">Nada marcado</button><button data-s="some" aria-pressed="true">Algumas marcadas</button><button data-s="all" aria-pressed="false">Todas marcadas</button><button data-s="partial" aria-pressed="false">Resultado com recusa</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" width="1360" height="700"><div data-render="a" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" height="700"><div data-render="a" data-device="web"></div></fx-app></div></div>
   </section>
 
   <section class="sc" id="b"><h2><span class="tag">B</span>Aprovar a OS ou o serviço inteiro</h2>
     <p class="why">Sem caixas de marcar: cada OS e cada serviço ganham "Aprovar tudo". Antes de aprovar, uma confirmação mostra as linhas e o que está sem estoque. Mais simples, mas não dá para aprovar linhas soltas de OS diferentes de uma vez.</p>
     <div class="states" data-for="b"><button data-s="ok" aria-pressed="true">Lista</button><button data-s="confirm" aria-pressed="false">Confirmação</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" width="1360" height="700"><div data-render="b" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" height="700"><div data-render="b" data-device="web"></div></fx-app></div></div>
   </section>
 
   <section class="sc" id="c"><h2><span class="tag">C</span>Fila de revisão, uma OS por vez · aprovado</h2>
     <p class="why">"Revisar pendentes" abre uma fila: à esquerda as OS com pedido pendente, à direita a OS da vez com todas as linhas já marcadas. Desmarca o que não quer, "Aprovar e ir para a próxima". Bom para quem aprova dezenas de OS no começo do turno; é uma tela a mais.</p>
     <div class="states" data-for="c"><button data-s="ok" aria-pressed="true">OS da vez</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Solicitações de peças" title="Revisar pendentes" width="1360" height="700"><div data-render="c" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Solicitações de peças" title="Revisar pendentes" height="700"><div data-render="c" data-device="web"></div></fx-app></div></div>
   </section>
 </div>
 <script src="../_kit/kit.js"></script>

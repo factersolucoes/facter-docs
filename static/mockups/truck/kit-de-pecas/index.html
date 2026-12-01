@@ -5,6 +5,8 @@
 <title>Kit de peças do serviço · 3 modelos · mockups</title>
 <link rel="stylesheet" href="../_kit/kit.css">
 <style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
 [data-render]{height:100%}
 .lead .meta{display:flex;gap:14px;flex-wrap:wrap}
 .sp{display:flex;flex-direction:column;height:100%;min-height:0;gap:12px;position:relative}
@@ -72,19 +74,19 @@
   <section class="sc" id="a"><h2><span class="tag">A</span>Tela do kit, igual ao Solicitar peças · recomendado</h2>
     <p class="why">Em Configurações → Catálogos → Tipos de serviço, cada linha mostra se o serviço tem kit. "Montar kit" abre uma tela com o mesmo desenho do Solicitar peças: busca por nome ou NI à esquerda, o kit à direita com a quantidade de cada peça e o custo estimado. Quem pede peça já sabe usar; não há tela nova para aprender.</p>
     <div class="states" data-for="a"><button data-s="list" aria-pressed="true">Lista de tipos</button><button data-s="ok" aria-pressed="false">Montando o kit</button><button data-s="empty" aria-pressed="false">Kit vazio</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Catálogos" title="Tipos de serviço" width="1360" height="740"><div data-render="a" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Catálogos" title="Tipos de serviço" height="740"><div data-render="a" data-device="web"></div></fx-app></div></div>
   </section>
 
   <section class="sc" id="b"><h2><span class="tag">B</span>Aba Kits no Estoque</h2>
     <p class="why">Os kits moram no Estoque, ao lado de Peças e Depósitos, porque quem cuida deles é o almoxarife. Um cartão por kit, com as peças e o custo; tocar num cartão abre o editor numa folha lateral. Um kit pode servir a mais de um tipo de serviço.</p>
     <div class="states" data-for="b"><button data-s="ok" aria-pressed="true">Kits</button><button data-s="edit" aria-pressed="false">Editando um kit</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="stock" console eyebrow="Estoque" title="Kits" width="1360" height="740"><div data-render="b" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="stock" console eyebrow="Estoque" title="Kits" height="740"><div data-render="b" data-device="web"></div></fx-app></div></div>
   </section>
 
   <section class="sc" id="c"><h2><span class="tag">C</span>Kit a partir do uso</h2>
     <p class="why">O sistema olha as OS já feitas e sugere o kit: as peças pedidas para esse serviço, em quantas OS cada uma apareceu e a quantidade mais comum. A pessoa marca o que entra e ajusta. Rápido para quem já tem histórico; quem está começando cai na busca, como no A.</p>
     <div class="states" data-for="c"><button data-s="ok" aria-pressed="true">Sugestões do histórico</button><button data-s="new" aria-pressed="false">Sem histórico</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Tipos de serviço" title="Kit · Troca de lona de freio" width="1360" height="740"><div data-render="c" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Tipos de serviço" title="Kit · Troca de lona de freio" height="740"><div data-render="c" data-device="web"></div></fx-app></div></div>
   </section>
 </div>
 <script src="../_kit/kit.js"></script>
