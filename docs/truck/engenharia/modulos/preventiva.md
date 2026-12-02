@@ -41,6 +41,12 @@ Contexto `modules/preventive` (2.15 e 2.16, 29/11/2026; migrations `0070_mainten
 
 Comando e consultas em `assets/gate-entries` (dona das leituras, engates e bases): `POST /gate-entries`, `GET /gate/search?q`, `GET /gate/entries?baseId`, todas com `meter.record`. "Chegando agora" (`GET /gate/arriving?baseId`) mora na preventiva: visitas marcadas para hoje na base, com o nome do cartão. O consumidor da preventiva recebe `gate_entry.recorded` e marca "chegou" a visita do conjunto ou veículo marcada para hoje ou antes.
 
+## Telas da agenda (02/12/2026)
+
+`apps/web/src/features/preventive-agenda`: rota `/preventive/agenda` (menu Preventiva, cada item pela sua permissão), modo console com a base na barra. Quadro por etapa no KanbanV2 `soft`, lista agrupada por prazo, `BigCalendar` com marcado e previsto, filtros de prazo em chip ("Todas" em muted), todos os estados. A gaveta (`Sheet`) agrupa as preventivas por veículo com checkbox tri-estado, pílulas de adiar (motivo e quando lembrar, cada preventiva com o seu), conteúdo (serviços e peças), juntar na mesma parada, incluir na OS aberta ou numa nova quando a OS fechou no meio, e desfazer pelo `toast.undo`. O cartão guarda os traços por veículo e a contagem de preventivas (migration 0081). Adiar aceita grupos, cada um com motivo e lembrete, num lote só.
+
+Ainda fora: "Por serviço", menu Novo, marcar dia (arrastar e calendário com horas livres), folha de baixo no celular (hoje a gaveta é lateral em todo tamanho), abas Agenda e Planos (entram com Planos), número da OS no botão "Incluir na OS 1042", guia da tela.
+
 ## Débitos
 
 Sugeridos (2.22); impacto com vencidas e "começam do km de hoje"; junção de três vias; entitlement do módulo; `agenda_cards` (2.17); horas de motor; eventos de engate saindo de `assets` (hoje o job diário reatribui).
