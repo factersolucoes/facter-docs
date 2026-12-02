@@ -29,6 +29,10 @@ Contexto `modules/preventive` (2.15 e 2.16, 29/11/2026; migrations `0070_mainten
 
 **Base do cartão (decidida em 30/11/2026):** a base da OS aberta; sem OS, a base de casa do veículo (o cavalo primeiro, num conjunto); sem as duas, o cartão aparece só sem filtro de base. Ver [Veículos](./veiculos.md).
 
+## Marcar dia (2.18)
+
+`shop_day_capacity` (base e dia): capacidade = boxes ativos × minutos de trabalho dos turnos ativos naquele dia da semana (o turno não tem base; toda base usa os turnos da empresa). A linha do dia nasce na primeira marcação com a capacidade daquele momento. Marcar faz `update ... where booked + minutos <= capacidade`; sem linha afetada, 409 `VISIT_DAY_FULL` (ou `VISIT_DAY_CLOSED` sem turno). `preventive_visits` guarda o dia, a hora, o tempo, o tipo (`plan` ou `one_off`) e a situação (`planned`, `arrived`, `no_show`, `canceled`); itens e eventos só recebem insert. O job diário marca "não veio"; abrir OS do conjunto marca "chegou". Rotas `POST /preventive-visits` (e `/batch`, `/one-off`, `/:id/reschedule`, `/:id/cancel`, permissão `preventive.schedule`) e `GET /bases/:id/shop-capacity`.
+
 ## Débitos
 
 Sugeridos (2.22); impacto com vencidas e "começam do km de hoje"; junção de três vias; entitlement do módulo; `agenda_cards` (2.17); horas de motor; eventos de engate saindo de `assets` (hoje o job diário reatribui).
