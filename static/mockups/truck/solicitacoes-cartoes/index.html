@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitações em cartões · 3 modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.sp{display:flex;flex-direction:column;height:100%;min-height:0}
+.shell{flex:1;min-height:0;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.tools{display:flex;align-items:center;gap:8px;padding:12px 14px;flex-wrap:wrap;border-bottom:1px solid hsl(var(--border))}
+.cnt{display:inline-flex;align-items:center;border:1px solid hsl(var(--border));border-radius:99px;padding:5px 13px;font-size:13.5px;font-weight:500;color:hsl(var(--muted-foreground));white-space:nowrap}
+.cnt.on{background:hsl(var(--foreground));color:hsl(var(--card));border-color:hsl(var(--foreground));font-weight:700}
+.sub{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.scroll{flex:1;min-height:0;overflow:auto;background:hsl(var(--muted)/.35)}
+.pill{display:inline-flex;align-items:center;gap:4px;height:21px;border-radius:99px;padding:0 9px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.p-pend{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.p-appr{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.p-del{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.p-rej{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))}
+.p-mut{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.osn{font:700 14.5px Sora;color:hsl(var(--primary))}
+.set{font:700 13px Sora}
+.age{font-size:12px;color:hsl(var(--muted-foreground));white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.age.late{color:hsl(var(--warning-ink));font-weight:600}
+.chev{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:hsl(var(--muted-foreground));flex:none;transition:transform .2s}
+.chev.open{transform:rotate(180deg)}
+/* the bar of parts by state */
+.bar{display:flex;height:6px;border-radius:99px;overflow:hidden;background:hsl(var(--muted))}
+.bar i{display:block;height:100%}
+.bar .b-pend{background:hsl(var(--warning))}.bar .b-appr{background:hsl(var(--primary))}.bar .b-del{background:hsl(var(--success))}.bar .b-rej{background:hsl(var(--danger))}
+/* service block, same as the screen today */
+.sgrp{border:1px solid hsl(var(--primary)/.2);border-radius:12px;overflow:hidden;background:hsl(var(--card))}
+.sgrp-h{display:flex;align-items:center;gap:10px;padding:8px 12px;background:hsl(var(--primary-soft));border-bottom:1px solid hsl(var(--primary)/.15)}
+.sgrp-h .w{width:26px;height:26px;border-radius:7px;background:hsl(var(--card));border:1px solid hsl(var(--primary)/.2);color:hsl(var(--primary));display:grid;place-items:center;flex:none}
+.sgrp-h b{font:700 13.5px Sora;color:hsl(var(--primary-ink))}
+.sgrp-h .wh{font-size:12px;color:hsl(var(--primary-ink)/.75)}
+.hb{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:9px;border:1px solid hsl(var(--primary)/.25);background:hsl(var(--card));font-size:12.5px;font-weight:600;color:hsl(var(--success-ink));white-space:nowrap}
+.prt{display:grid;grid-template-columns:minmax(0,1fr) 64px 96px auto;gap:12px;align-items:center;padding:9px 12px;border-top:1px solid hsl(var(--border)/.6);font-size:13.5px}
+.prt:first-of-type{border-top:0}
+.prt .nm b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ni{display:inline-flex;align-items:center;height:18px;border-radius:6px;background:hsl(var(--muted));padding:0 6px;font:700 10.5px Sora;margin-right:6px;color:hsl(var(--foreground))}
+.qty{font:700 13.5px Sora;text-align:right}.qty small{font:500 11px Inter;color:hsl(var(--muted-foreground))}
+.acts{display:flex;gap:6px;justify-content:flex-end}
+.ib{width:32px;height:32px;border-radius:9px;border:1px solid hsl(var(--border));display:grid;place-items:center;background:hsl(var(--card))}
+.ib.g{color:hsl(var(--success))}.ib.r{color:hsl(var(--danger))}
+.tb{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:9px;border:1px solid hsl(var(--border));font-size:12.5px;font-weight:600;background:hsl(var(--card))}
+.svcs{display:flex;flex-direction:column;gap:10px}
+.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* A: grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:14px;align-content:start}
+.gcard{border:1px solid hsl(var(--border));border-radius:14px;background:hsl(var(--card));padding:14px;display:flex;flex-direction:column;gap:11px;cursor:pointer}
+.gcard:hover{border-color:hsl(var(--border-strong))}
+.gcard.open{grid-column:1/-1;box-shadow:0 10px 28px -18px hsl(232 48% 15%/.45)}
+.gcard .top{display:flex;align-items:center;gap:8px}
+.gcard .counts{display:flex;gap:6px;flex-wrap:wrap}
+.slist{display:flex;flex-direction:column;border-top:1px solid hsl(var(--border)/.7);padding-top:8px;gap:6px}
+.srow{display:flex;align-items:center;gap:8px;font-size:13px}
+.srow b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .wh{font-size:12px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more{font-size:12.5px;color:hsl(var(--primary));font-weight:600}
+/* B: wide cards */
+.wlist{display:flex;flex-direction:column;gap:10px;padding:14px}
+.wcard{border:1px solid hsl(var(--border));border-left-width:4px;border-radius:14px;background:hsl(var(--card));overflow:hidden}
+.wcard.t-pend{border-left-color:hsl(var(--warning))}.wcard.t-appr{border-left-color:hsl(var(--primary))}.wcard.t-del{border-left-color:hsl(var(--success))}
+.wcard-h{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;cursor:pointer}
+.wcard-h .who{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.schip{display:inline-flex;align-items:center;gap:7px;border:1px solid hsl(var(--primary)/.2);background:hsl(var(--primary-soft)/.6);border-radius:9px;padding:4px 10px;font-size:12.5px;color:hsl(var(--primary-ink))}
+.schip b{font-weight:600}.schip span{opacity:.75}
+.schip i{font-style:normal;font-weight:700;color:hsl(var(--warning-ink));background:hsl(var(--card));border-radius:99px;padding:0 6px;font-size:11px}
+.wcard .body{padding:12px 14px 14px;background:hsl(var(--muted)/.4);border-top:1px solid hsl(var(--border))}
+/* C: cards + panel */
+.split{display:grid;grid-template-columns:340px minmax(0,1fr);flex:1;min-height:0}
+.mlist{border-right:1px solid hsl(var(--border));overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:hsl(var(--muted)/.35)}
+.mcard{border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));padding:11px 12px;display:flex;flex-direction:column;gap:8px;cursor:pointer}
+.mcard.on{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.12)}
+.mcard .top{display:flex;align-items:center;gap:8px}
+.panel{overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ph .osn{font-size:17px}
+.tab .gcard{padding:16px}.tab .ib{width:40px;height:40px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Solicitações de peças em cartões · 3 modelos</h1>
+    <p>Hoje cada OS é uma linha que abre para baixo. Aqui a OS vira <b>cartão</b>: dá para ver de longe o que cada OS pede e em que pé está, sem abrir. Dentro do cartão aberto tudo continua como hoje: o serviço na faixa azul, cada peça com ✓ e ✗, "Aprovar todas" no serviço e "Entregar" quando há peça aprovada.</p>
+    <div class="meta"><span>Em escolha · 02/12/2026</span><span>Notebook e tablet deitado</span><span>Hoje: <a href="/telas/truck/solicitacoes-por-os" style="color:inherit">Solicitações por OS (modelo A)</a></span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Grade de cartões</a><a href="#b"><b>B</b> Cartões largos com os serviços</a><a href="#c"><b>C</b> Cartões e painel ao lado</a></nav>
+
+  <section class="sc" id="a"><h2><span class="tag">A</span>Grade de cartões</h2>
+    <p class="why">As OS em grade, duas ou três por linha. Cada cartão mostra o conjunto, a situação, há quanto tempo a peça espera, uma barra com as peças por estado e os serviços com quantas pendentes. Tocar abre o cartão na largura toda, com as peças e as ações. Cabe mais OS na tela; é o mais visual.</p>
+    <div class="states" data-for="a"><button data-s="closed" aria-pressed="true">Todos fechados</button><button data-s="open" aria-pressed="false">Um aberto</button></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" height="760"><div data-render="a" data-device="web"></div></fx-app></div>
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Tablet deitado</div><fx-app device="tablet-l" section="movement" console eyebrow="Estoque" title="Solicitações de peças"><div data-render="a" data-device="tablet"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Cartões largos com os serviços à vista</h2>
+    <p class="why">Uma OS por cartão, na largura toda, com a borda da esquerda na cor do que pede atenção (laranja: tem pendente; azul: tem para separar; verde: tudo entregue). Fechado, já lista os serviços com onde e quantas pendentes. Aberto, mostra as peças. Mais perto do que temos hoje, só que mais fácil de ler.</p>
+    <div class="states" data-for="b"><button data-s="closed" aria-pressed="true">Todos fechados</button><button data-s="open" aria-pressed="false">Um aberto</button></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" height="760"><div data-render="b" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="c"><h2><span class="tag">C</span>Cartões à esquerda, OS aberta ao lado</h2>
+    <p class="why">Os cartões ficam numa coluna à esquerda; a OS escolhida abre no painel da direita, com todos os serviços e peças. Nada empurra a lista para baixo e dá para passar de uma OS para outra sem perder o lugar. Só no notebook; no tablet o painel vira a tela inteira.</p>
+    <div class="states" data-for="c"><button data-s="first" aria-pressed="true">OS-000014 aberta</button><button data-s="second" aria-pressed="false">OS-000012 aberta</button></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" height="760"><div data-render="c" data-device="web"></div></fx-app></div></div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16') => F.ic(n, c);
+// [part, NI, qty, unit, state]
+const ORDERS = [
+  { os: 'OS-000014', set: '22210', st: 'Na fila', age: 'peça solicitada há 1 h', late: false, svcs: [
+    { svc: 'Calibrar pneus', where: '1º reboque · 1º eixo · LE', lines: [['Válvula de pneu TR-618', 'SP-00412', 4, 'un', 'pend'], ['Tampa de válvula metálica', 'SP-00413', 4, 'un', 'pend']] },
+    { svc: 'Reposicionar fueiro', where: '2º reboque · Esquerdo', lines: [['Fueiro 2,0 m aço', 'SP-00510', 1, 'un', 'pend'], ['Parafuso M16 x 60', 'SP-00511', 6, 'un', 'pend']] },
+    { svc: 'Consumo geral da OS', where: '', lines: [['Óleo de motor 10W40 balde 20 L Lubrax', 'SP-00044', 3, 'un', 'pend'], ['ARLA 32 galão 20 L Lubrax', 'SP-00144', 4, 'un', 'pend'], ['Estopa', '27016066', 1, 'kg', 'pend']] },
+  ] },
+  { os: 'OS-000012', set: '22208', st: 'Em manutenção', age: 'peça solicitada há 5 h', late: false, svcs: [
+    { svc: 'Soldar ciclista', where: '1º reboque · Direito', lines: [['Eletrodo E7018 3,25 mm', 'SP-00620', 2, 'kg', 'appr'], ['Disco de corte 7"', 'SP-00621', 2, 'un', 'pend']] },
+    { svc: 'Substituir cinta de freio', where: '2º reboque · 2º eixo · LD', lines: [['Cinta de freio 16,5"', 'SP-00273', 2, 'un', 'appr'], ['Rebite de lona', 'SP-00274', 32, 'un', 'del']] },
+  ] },
+  { os: 'OS-000013', set: '22209', st: 'Na fila', age: 'peça solicitada há 1 dia', late: true, svcs: [
+    { svc: 'Trocar lâmpada da lanterna', where: '2º reboque · Traseira', lines: [['Lâmpada 24 V 21 W', 'SP-00801', 4, 'un', 'del'], ['Lanterna traseira LED', 'SP-00802', 2, 'un', 'del']] },
+    { svc: 'Consumo geral da OS', where: '', lines: [['Graxa de chassi 1 kg', 'SP-00090', 2, 'kg', 'del']] },
+  ] },
+  { os: 'OS-000010', set: '22206', st: 'Em manutenção', age: 'peça solicitada há 2 dias', late: true, svcs: [
+    { svc: 'Trocar catraca de freio', where: '1º reboque · 2º eixo · LE', lines: [['Catraca de freio automática', 'SP-00330', 1, 'un', 'appr']] },
+    { svc: 'Calibrar pneus', where: '2º reboque · 1º eixo', lines: [['Válvula de pneu TR-618', 'SP-00412', 2, 'un', 'rej']] },
+  ] },
+  { os: 'OS-000003', set: '22200', st: 'Em manutenção', age: 'peça solicitada há 6 dias', late: true, svcs: [
+    { svc: 'Soldar ciclista', where: '1º reboque · Esquerdo', lines: [['Eletrodo E6013 2,5 mm', 'SP-00622', 3, 'kg', 'del'], ['Disco de desbaste 7"', 'SP-00623', 3, 'un', 'del']] },
+  ] },
+];
+const STATUS = { pend: ['Pendente', 'p-pend'], appr: ['Aprovada', 'p-appr'], del: ['Entregue', 'p-del'], rej: ['Recusada', 'p-rej'] };
+const countOf = (o) => { const c = { pend: 0, appr: 0, del: 0, rej: 0 }; o.svcs.forEach((s) => s.lines.forEach((l) => { c[l[4]] += 1; })); return c; };
+const totalOf = (c) => c.pend + c.appr + c.del + c.rej;
+const pills = (c) => [c.pend && `<span class="pill p-pend">${c.pend} pendente${c.pend > 1 ? 's' : ''}</span>`, c.appr && `<span class="pill p-appr">${c.appr} para separar</span>`, c.del && `<span class="pill p-del">${c.del} entregue${c.del > 1 ? 's' : ''}</span>`, c.rej && `<span class="pill p-rej">${c.rej} recusada${c.rej > 1 ? 's' : ''}</span>`].filter(Boolean).join('');
+const bar = (c) => { const t = totalOf(c) || 1; return `<div class="bar">${['pend', 'appr', 'del', 'rej'].map((k) => c[k] ? `<i class="b-${k}" style="width:${(c[k] / t) * 100}%"></i>` : '').join('')}</div>`; };
+const tone = (c) => (c.pend ? 't-pend' : c.appr ? 't-appr' : 't-del');
+const pendIn = (s) => s.lines.filter((l) => l[4] === 'pend').length;
+const tools = () => `<div class="tools">${F.input({ icon: 'magnifying-glass', placeholder: 'Peça, NI, OS ou placa' })}${['Todas', 'Para aprovar · 3', 'Para separar · 2', 'Entregues · 7', 'Recusadas · 1'].map((l, i) => `<span class="cnt ${i === 0 ? 'on' : ''}">${l}</span>`).join('')}<span style="margin-left:auto" class="sub">Hoje: 0 entregue · 0 devolvida</span>${F.btn('Revisar pendentes', { icon: 'checks', size: 'sm' })}</div>`;
+const acts = (s) => s === 'pend' ? `<span class="ib g">${I('check')}</span><span class="ib r">${I('x')}</span>` : s === 'del' ? `<span class="tb">${I('arrow-u-down-left', 's14')}Devolver</span>` : '';
+const services = (o) => `<div class="svcs">${o.svcs.map((s) => { const p = pendIn(s); const toPick = s.lines.some((l) => l[4] === 'appr'); return `<div class="sgrp"><div class="sgrp-h"><span class="w">${I(s.where ? 'wrench' : 'drop', 's14')}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column"><b>${s.svc}</b>${s.where ? `<span class="wh">${s.where}</span>` : ''}</div><span class="pill" style="background:hsl(var(--card));color:hsl(var(--primary-ink))">${s.lines.length} peça${s.lines.length > 1 ? 's' : ''}</span>${p > 1 ? `<span class="hb">${I('checks', 's14')}Aprovar todas (${p})</span>` : ''}${toPick ? `<span class="hb" style="color:hsl(var(--foreground))">${I('hand-arrow-down', 's14')}Entregar</span>` : ''}</div>${s.lines.map((l) => `<div class="prt"><div class="nm"><b>${l[0]}</b><span class="sub"><span class="ni">NI ${l[1]}</span>Gestor Demo</span></div><span class="qty">${l[2]} <small>${l[3]}</small></span><span><span class="pill ${STATUS[l[4]][1]}">${STATUS[l[4]][0]}</span></span><span class="acts">${acts(l[4])}</span></div>`).join('')}</div>`; }).join('')}</div>`;
+const openFoot = () => `<div class="foot"><span style="flex:1"></span>${F.btn('Abrir a OS', { variant: 'ghost', size: 'sm', icon: 'arrow-square-out' })}${F.btn('Revisar esta OS', { variant: 'outline', size: 'sm', icon: 'checks' })}</div>`;
+const head = (o) => `<span class="osn">${o.os}</span><span class="set">${o.set}</span><span class="pill p-mut">${o.st}</span>`;
+const ageLine = (o) => `<span class="age ${o.late ? 'late' : ''}">${I('clock', 's14')}${o.age}</span>`;
+
+F.bind({
+  a: (s, d) => {
+    const cards = ORDERS.map((o, i) => {
+      const c = countOf(o);
+      const open = s === 'open' && i === 0;
+      const list = o.svcs.slice(0, 3).map((sv) => { const p = pendIn(sv); return `<div class="srow"><span style="min-width:0;flex:1;display:flex;flex-direction:column"><b>${sv.svc}</b>${sv.where ? `<span class="wh">${sv.where}</span>` : ''}</span>${p ? `<span class="pill p-pend">${p}</span>` : `<span class="sub">${sv.lines.length} peça${sv.lines.length > 1 ? 's' : ''}</span>`}</div>`; }).join('');
+      return `<div class="gcard ${open ? 'open' : ''}"><div class="top">${head(o)}<span style="flex:1"></span><span class="chev ${open ? 'open' : ''}">${I('caret-down')}</span></div>${ageLine(o)}${bar(c)}<div class="counts">${pills(c)}<span class="sub" style="margin-left:auto">${totalOf(c)} peças</span></div>${open ? services(o) + openFoot() : `<div class="slist">${list}</div>`}</div>`;
+    }).join('');
+    return `<div class="sp ${d === 'tablet' ? 'tab' : ''}"><div class="shell">${tools()}<div class="scroll"><div class="grid">${cards}</div></div></div></div>`;
+  },
+  b: (s) => {
+    const cards = ORDERS.map((o, i) => {
+      const c = countOf(o);
+      const open = s === 'open' && i === 0;
+      const chips = o.svcs.map((sv) => { const p = pendIn(sv); return `<span class="schip">${I(sv.where ? 'wrench' : 'drop', 's14')}<b>${sv.svc}</b>${sv.where ? `<span>${sv.where}</span>` : ''}${p ? `<i>${p} pend.</i>` : ''}</span>`; }).join('');
+      return `<div class="wcard ${tone(c)}"><div class="wcard-h"><span class="chev ${open ? 'open' : ''}">${I('caret-down')}</span><div class="who"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${head(o)}${ageLine(o)}</div>${open ? '' : `<div class="chips">${chips}</div>`}</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center;max-width:320px">${pills(c)}<span class="sub" style="margin-left:4px">${totalOf(c)} peças</span></div></div>${open ? `<div class="body"><div style="display:flex;flex-direction:column;gap:10px">${services(o)}${openFoot()}</div></div>` : ''}</div>`;
+    }).join('');
+    return `<div class="sp"><div class="shell">${tools()}<div class="scroll"><div class="wlist">${cards}</div></div></div></div>`;
+  },
+  c: (s) => {
+    const chosen = s === 'second' ? 1 : 0;
+    const list = ORDERS.map((o, i) => { const c = countOf(o); return `<div class="mcard ${i === chosen ? 'on' : ''}"><div class="top">${head(o)}</div>${ageLine(o)}${bar(c)}<div style="display:flex;gap:6px;flex-wrap:wrap">${pills(c)}</div></div>`; }).join('');
+    const o = ORDERS[chosen];
+    const c = countOf(o);
+    const panel = `<div class="ph">${head(o)}${ageLine(o)}<span style="flex:1"></span>${F.btn('Abrir a OS', { variant: 'ghost', size: 'sm', icon: 'arrow-square-out' })}${c.pend ? F.btn('Revisar esta OS', { variant: 'outline', size: 'sm', icon: 'checks' }) : ''}</div><div style="display:flex;gap:6px;flex-wrap:wrap">${pills(c)}<span class="sub" style="margin-left:4px">${totalOf(c)} peças</span></div>${services(o)}`;
+    return `<div class="sp"><div class="shell">${tools()}<div class="split"><div class="mlist">${list}</div><div class="panel">${panel}</div></div></div></div>`;
+  },
+});
+</script>
+</body>
+</html>
