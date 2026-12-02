@@ -41,6 +41,7 @@ Matriz escrita em 26/09/2026 para revisão. Depois de aprovada, vira o catálogo
 | **Ins** | Inspetor | Faz checklists de inspeção (entrada, pátio, saída) | Tablet |
 | **Fin** | Financeiro / controladoria | Custos, rateio, exportações para o ERP; não opera a oficina | Notebook |
 | **Mot** | Motorista | Relata problema do veículo que dirige e acompanha o status | Celular |
+| **Por** | Portaria | Registra a chegada dos veículos na base, com o km e as carretas engatadas (papel criado em 02/12/2026) | Celular ou tablet |
 | **Lei** | Leitura | Consulta relatórios e indicadores, sem nenhuma ação | Notebook |
 
 Fora das empresas existe o **Suporte Facter** (ver [acesso de suporte](#acesso-de-suporte)), que não é um papel da empresa.
@@ -57,138 +58,138 @@ A proposta [Detalhe da OS, repensado por papel](./propostas/detalhe-da-os-por-pa
 
 ## Plataforma e administração
 
-| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Lei |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `member.manage` | Convidar, suspender, trocar papel de pessoas | E | — | — | — | — | — | — | — | — | — | — | — |
-| `member.view` | Ver quem está na empresa e com qual papel; contato só com `personal_data.view` | E | E | B | — | — | — | — | — | — | — | — | — |
-| `role.manage` | Criar e ajustar papéis da empresa | E | — | — | — | — | — | — | — | — | — | — | — |
-| `settings.manage` | Configurações da empresa (fuso, prefixos, limites, motivos) | E | — | — | — | — | — | — | — | — | — | — | — |
-| `base.manage` | Bases, boxes, depósitos | E | — | — | — | — | — | — | — | — | — | — | — |
-| `employee.manage` | Funcionários, cargos, turnos | E | E | B | — | — | — | — | — | — | — | — | — |
-| `sharing.manage` | Conceder e revogar compartilhamento com outras empresas | E | — | — | — | — | — | — | — | — | — | — | — |
-| `sharing.view_received` | Ver os dados que outras empresas compartilharam conosco | E | E | E | E | — | — | E | — | — | E | — | E |
-| `access_review.view` | Relatório de quem tem acesso a quê (auditoria) | E | E | — | — | — | — | — | — | — | E | — | — |
-| `audit_log.view` | Trilha de alterações administrativas | E | E | — | — | — | — | — | — | — | E | — | — |
-| `feature.request` | Botão "Quero isso" | E | E | E | E | E | E | E | E | E | E | E | E |
+| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Por | Lei |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `member.manage` | Convidar, suspender, trocar papel de pessoas | E | — | — | — | — | — | — | — | — | — | — | — | — |
+| `member.view` | Ver quem está na empresa e com qual papel; contato só com `personal_data.view` | E | E | B | — | — | — | — | — | — | — | — | — | — |
+| `role.manage` | Criar e ajustar papéis da empresa | E | — | — | — | — | — | — | — | — | — | — | — | — |
+| `settings.manage` | Configurações da empresa (fuso, prefixos, limites, motivos) | E | — | — | — | — | — | — | — | — | — | — | — | — |
+| `base.manage` | Bases, boxes, depósitos | E | — | — | — | — | — | — | — | — | — | — | — | — |
+| `employee.manage` | Funcionários, cargos, turnos | E | E | B | — | — | — | — | — | — | — | — | — | — |
+| `sharing.manage` | Conceder e revogar compartilhamento com outras empresas | E | — | — | — | — | — | — | — | — | — | — | — | — |
+| `sharing.view_received` | Ver os dados que outras empresas compartilharam conosco | E | E | E | E | — | — | E | — | — | E | — | — | E |
+| `access_review.view` | Relatório de quem tem acesso a quê (auditoria) | E | E | — | — | — | — | — | — | — | E | — | — | — |
+| `audit_log.view` | Trilha de alterações administrativas | E | E | — | — | — | — | — | — | — | E | — | — | — |
+| `feature.request` | Botão "Quero isso" | E | E | E | E | E | E | E | E | E | E | E | E | E |
 
 ## Ativos
 
-| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Lei |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `vehicle.view` | Ver veículos, conjuntos, engates, posições e transportadoras | E | E | E | E | E | E | E | E | E | E | P | E |
-| `vehicle.manage` | Cadastrar e editar veículos, tipos de conjunto e transportadoras; definir a transportadora de um veículo | E | E | — | E | — | — | — | — | — | — | — | — |
-| `carrier_history.correct` | Corrigir um período passado da transportadora de um veículo (com motivo) | E | E | — | — | — | — | — | — | — | — | — | — |
-| `trailer_set.recompose` | Montar ou alterar conjunto de implementos | E | E | E | E | — | — | — | — | — | — | — | — |
-| `coupling.record` | Registrar engate e desengate | E | E | E | E | E | — | — | — | E | — | — | — |
-| `meter.record` | Registrar leitura de km ou horas | E | E | E | E | E | — | — | E | E | — | P | — |
-| `meter.correct` | Corrigir uma leitura (leitura nova no mesmo medidor) e registrar troca de painel ou de medidor | E | E | E | — | — | — | — | — | — | — | — | — |
-| `meter.review` | Confirmar ou corrigir o km a conferir (leitura com salto estranho) | E | E | B | — | — | — | — | — | — | — | — | — |
+| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Por | Lei |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `vehicle.view` | Ver veículos, conjuntos, engates, posições e transportadoras | E | E | E | E | E | E | E | E | E | E | P | E | E |
+| `vehicle.manage` | Cadastrar e editar veículos, tipos de conjunto e transportadoras; definir a transportadora de um veículo | E | E | — | E | — | — | — | — | — | — | — | — | — |
+| `carrier_history.correct` | Corrigir um período passado da transportadora de um veículo (com motivo) | E | E | — | — | — | — | — | — | — | — | — | — | — |
+| `trailer_set.recompose` | Montar ou alterar conjunto de implementos | E | E | E | E | — | — | — | — | — | — | — | — | — |
+| `coupling.record` | Registrar engate e desengate | E | E | E | E | E | — | — | — | E | — | — | — | — |
+| `meter.record` | Registrar leitura de km ou horas | E | E | E | E | E | — | — | E | E | — | P | B | — |
+| `meter.correct` | Corrigir uma leitura (leitura nova no mesmo medidor) e registrar troca de painel ou de medidor | E | E | E | — | — | — | — | — | — | — | — | — | — |
+| `meter.review` | Confirmar ou corrigir o km a conferir (leitura com salto estranho) | E | E | B | — | — | — | — | — | — | — | — | — | — |
 
 ## Preventiva: planos e vencimento
 
-| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Lei |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `maintenance_plan.view` | Ver planos, versões, veículos do plano e exceções | E | E | B | B | — | — | — | — | — | — | — | E |
-| `maintenance_plan.manage` | Criar, salvar versão, arquivar e restaurar plano; exceções | E | E | — | — | — | — | — | — | — | — | — | — |
-| `preventive.view` | Ver o vencimento das preventivas (agenda e veículo) | E | E | B | B | — | — | — | — | — | — | — | E |
-| `preventive.schedule` | Marcar, remarcar e desmarcar dia; preventiva avulsa | E | E | B | B | — | — | — | — | — | — | — | — |
-| `preventive.defer` | Adiar preventiva com motivo e desfazer | E | E | B | B | — | — | — | — | — | — | — | — |
+| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Por | Lei |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `maintenance_plan.view` | Ver planos, versões, veículos do plano e exceções | E | E | B | B | — | — | — | — | — | — | — | — | E |
+| `maintenance_plan.manage` | Criar, salvar versão, arquivar e restaurar plano; exceções | E | E | — | — | — | — | — | — | — | — | — | — | — |
+| `preventive.view` | Ver o vencimento das preventivas (agenda e veículo) | E | E | B | B | — | — | — | — | — | — | — | — | E |
+| `preventive.schedule` | Marcar, remarcar e desmarcar dia; preventiva avulsa | E | E | B | B | — | — | — | — | — | — | — | — | — |
+| `preventive.defer` | Adiar preventiva com motivo e desfazer | E | E | B | B | — | — | — | — | — | — | — | — | — |
 
 ## Oficina: ordens de serviço
 
-| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Lei |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `work_order.view` | Ver OS | E | E | B | B | P | B | B | P | B | E | P | E |
-| `work_order.open` | Abrir OS | E | E | B | B | — | — | — | — | B | — | — | — |
-| `work_order.start` | Colocar em manutenção (box) | E | E | B | B | — | — | — | — | — | — | — | — |
-| `work_order.pause` | Pausar e retomar a OS | E | E | B | B | — | — | — | — | — | — | — | — |
-| `work_order.finish` | Finalizar a OS e liberar o veículo | E | E | B | B | — | — | — | — | — | — | — | — |
-| `work_order.cancel` | Cancelar OS | E | E | B | — | — | — | — | — | — | — | — | — |
-| `work_order.reopen` | Reabrir OS finalizada (com motivo) | E | E | — | — | — | — | — | — | — | — | — | — |
-| `work_order.note` | Escrever notas | E | E | B | B | P | B | B | P | B | — | — | — |
-| `work_order.attach` | Anexar fotos | E | E | B | B | P | — | B | P | B | — | P | — |
-| `work_order.print` | Gerar a OS em PDF | E | E | B | B | P | — | — | — | — | E | — | E |
-| `maintenance_request.create` | Pedir manutenção (ao próprio time ou a oficina parceira) | E | E | B | B | — | — | — | — | — | — | P | — |
-| `maintenance_request.respond` | Aceitar ou recusar pedido de manutenção recebido | E | E | B | B | — | — | — | — | — | — | — | — |
+| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Por | Lei |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `work_order.view` | Ver OS | E | E | B | B | P | B | B | P | B | E | P | — | E |
+| `work_order.open` | Abrir OS | E | E | B | B | — | — | — | — | B | — | — | — | — |
+| `work_order.start` | Colocar em manutenção (box) | E | E | B | B | — | — | — | — | — | — | — | — | — |
+| `work_order.pause` | Pausar e retomar a OS | E | E | B | B | — | — | — | — | — | — | — | — | — |
+| `work_order.finish` | Finalizar a OS e liberar o veículo | E | E | B | B | — | — | — | — | — | — | — | — | — |
+| `work_order.cancel` | Cancelar OS | E | E | B | — | — | — | — | — | — | — | — | — | — |
+| `work_order.reopen` | Reabrir OS finalizada (com motivo) | E | E | — | — | — | — | — | — | — | — | — | — | — |
+| `work_order.note` | Escrever notas | E | E | B | B | P | B | B | P | B | — | — | — | — |
+| `work_order.attach` | Anexar fotos | E | E | B | B | P | — | B | P | B | — | P | — | — |
+| `work_order.print` | Gerar a OS em PDF | E | E | B | B | P | — | — | — | — | E | — | — | E |
+| `maintenance_request.create` | Pedir manutenção (ao próprio time ou a oficina parceira) | E | E | B | B | — | — | — | — | — | — | P | — | — |
+| `maintenance_request.respond` | Aceitar ou recusar pedido de manutenção recebido | E | E | B | B | — | — | — | — | — | — | — | — | — |
 
 ## Oficina: serviços e tempo
 
-| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Lei |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `service.add` | Adicionar serviço à OS (com componente) | E | E | B | B | P | — | — | — | B | — | — | — |
-| `service.assign` | Designar e remover mecânicos | E | E | B | B | — | — | — | — | — | — | — | — |
-| `service.work` | Iniciar, pausar e concluir o próprio trabalho | — | — | B | — | P | — | — | P | — | — | — | — |
-| `service.control` | Pausar, retomar ou concluir o serviço de todos os executores | E | E | B | B | — | — | — | — | — | — | — | — |
-| `service.cancel` | Cancelar serviço | E | E | B | B | — | — | — | — | — | — | — | — |
-| `service.mark_rework` | Marcar ou desmarcar retrabalho | E | E | B | B | P | — | — | — | — | — | — | — |
-| `service.adjust_time` | Ajustar horário de sessão dentro do limite configurado | E | E | B | — | P | — | — | P | — | — | — | — |
-| `service.adjust_time_beyond_limit` | Ajustar horário além do limite (fica registrado) | E | E | B | — | — | — | — | — | — | — | — | — |
-| `external_service.record` | Registrar serviço externo e o valor | E | E | B | B | — | — | — | — | — | E | — | — |
+| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Por | Lei |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `service.add` | Adicionar serviço à OS (com componente) | E | E | B | B | P | — | — | — | B | — | — | — | — |
+| `service.assign` | Designar e remover mecânicos | E | E | B | B | — | — | — | — | — | — | — | — | — |
+| `service.work` | Iniciar, pausar e concluir o próprio trabalho | — | — | B | — | P | — | — | P | — | — | — | — | — |
+| `service.control` | Pausar, retomar ou concluir o serviço de todos os executores | E | E | B | B | — | — | — | — | — | — | — | — | — |
+| `service.cancel` | Cancelar serviço | E | E | B | B | — | — | — | — | — | — | — | — | — |
+| `service.mark_rework` | Marcar ou desmarcar retrabalho | E | E | B | B | P | — | — | — | — | — | — | — | — |
+| `service.adjust_time` | Ajustar horário de sessão dentro do limite configurado | E | E | B | — | P | — | — | P | — | — | — | — | — |
+| `service.adjust_time_beyond_limit` | Ajustar horário além do limite (fica registrado) | E | E | B | — | — | — | — | — | — | — | — | — | — |
+| `external_service.record` | Registrar serviço externo e o valor | E | E | B | B | — | — | — | — | — | E | — | — | — |
 
 ## Estoque e peças
 
-| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Lei |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `part.view` | Ver catálogo e saldo | E | E | B | B | B | E | E | B | — | E | — | E |
-| `part.manage` | Cadastrar peças, categorias, unidades | E | E | — | — | — | E | — | — | — | — | — | — |
-| `part_request.create` | Pedir peça para uma OS | E | E | B | B | P | B | — | P | — | — | — | — |
-| `part_request.approve` | Aprovar ou recusar pedido de outra pessoa | E | E | B | — | — | B | — | — | — | — | — | — |
-| `part_request.approve_own` | Aprovar o próprio pedido ([ADR-020](../engenharia/adrs/adr-020-aprovar-o-proprio-pedido.md)) | E | E | — | — | — | B | — | — | — | — | — | — |
-| `part_request.approve_above` | Aprovar mais do que foi pedido, até o estoque livre ([ADR-021](../engenharia/adrs/adr-021-aprovar-acima-do-pedido.md)) | E | E | — | — | — | B | — | — | — | — | — | — |
-| `part_request.deliver` | Entregar peça (gera saída) | E | — | — | — | — | B | — | — | — | — | — | — |
-| `part_request.return` | Registrar devolução | E | — | — | — | — | B | — | — | — | — | — | — |
-| `stock.receive` | Entrada de compra | E | — | — | — | — | E | — | — | — | — | — | — |
-| `stock.transfer` | Transferir entre depósitos | E | E | — | — | — | E | — | — | — | — | — | — |
-| `stock.adjust` | Ajuste de inventário (com motivo) | E | E | — | — | — | E | — | — | — | — | — | — |
-| `stock.adjust_approve` | Aprovar ajuste acima do limite configurado | E | E | — | — | — | — | — | — | — | E | — | — |
-| `depot.authorize_operator` | Autorizar oficina parceira a operar depósito (consignado) | E | E | — | — | — | — | — | — | — | — | — | — |
+| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Por | Lei |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `part.view` | Ver catálogo e saldo | E | E | B | B | B | E | E | B | — | E | — | — | E |
+| `part.manage` | Cadastrar peças, categorias, unidades | E | E | — | — | — | E | — | — | — | — | — | — | — |
+| `part_request.create` | Pedir peça para uma OS | E | E | B | B | P | B | — | P | — | — | — | — | — |
+| `part_request.approve` | Aprovar ou recusar pedido de outra pessoa | E | E | B | — | — | B | — | — | — | — | — | — | — |
+| `part_request.approve_own` | Aprovar o próprio pedido ([ADR-020](../engenharia/adrs/adr-020-aprovar-o-proprio-pedido.md)) | E | E | — | — | — | B | — | — | — | — | — | — | — |
+| `part_request.approve_above` | Aprovar mais do que foi pedido, até o estoque livre ([ADR-021](../engenharia/adrs/adr-021-aprovar-acima-do-pedido.md)) | E | E | — | — | — | B | — | — | — | — | — | — | — |
+| `part_request.deliver` | Entregar peça (gera saída) | E | — | — | — | — | B | — | — | — | — | — | — | — |
+| `part_request.return` | Registrar devolução | E | — | — | — | — | B | — | — | — | — | — | — | — |
+| `stock.receive` | Entrada de compra | E | — | — | — | — | E | — | — | — | — | — | — | — |
+| `stock.transfer` | Transferir entre depósitos | E | E | — | — | — | E | — | — | — | — | — | — | — |
+| `stock.adjust` | Ajuste de inventário (com motivo) | E | E | — | — | — | E | — | — | — | — | — | — | — |
+| `stock.adjust_approve` | Aprovar ajuste acima do limite configurado | E | E | — | — | — | — | — | — | — | E | — | — | — |
+| `depot.authorize_operator` | Autorizar oficina parceira a operar depósito (consignado) | E | E | — | — | — | — | — | — | — | — | — | — | — |
 
 ## Pneus
 
-| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Lei |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `tire.view` | Ver pneus, ficha e linha do tempo | E | E | E | E | B | E | E | B | — | E | — | E |
-| `tire.receive` | Entrada de carga (gera número de fogo) | E | — | — | — | — | E | E | — | — | — | — | — |
-| `tire.reserve` | Liberar e reservar pneus | E | — | — | — | — | — | E | — | — | — | — | — |
-| `tire.operate` | Registrar troca, rodízio e inspeção | E | — | — | — | — | — | E | B | — | — | — | — |
-| `tire.confirm_operation` | Confirmar operação lançada pelo borracheiro | E | — | — | — | — | — | E | — | — | — | — | — |
-| `tire.retread` | Envio e retorno de recapagem | E | — | — | — | — | — | E | — | — | — | — | — |
-| `tire.scrap` | Descartar pneu (com motivo) | E | — | — | — | — | — | E | — | — | — | — | — |
-| `tire.scrap_approve` | Aprovar descarte | E | E | E | — | — | — | — | — | — | — | — | — |
-| `tire.reverse` | Estornar lançamento errado (novo evento, nunca edição) | E | — | — | — | — | — | E | — | — | — | — | — |
-| `tire.settings` | Parâmetros de alerta (sulco, pressão, dias parado) | E | E | — | — | — | — | E | — | — | — | — | — |
+| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Por | Lei |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `tire.view` | Ver pneus, ficha e linha do tempo | E | E | E | E | B | E | E | B | — | E | — | — | E |
+| `tire.receive` | Entrada de carga (gera número de fogo) | E | — | — | — | — | E | E | — | — | — | — | — | — |
+| `tire.reserve` | Liberar e reservar pneus | E | — | — | — | — | — | E | — | — | — | — | — | — |
+| `tire.operate` | Registrar troca, rodízio e inspeção | E | — | — | — | — | — | E | B | — | — | — | — | — |
+| `tire.confirm_operation` | Confirmar operação lançada pelo borracheiro | E | — | — | — | — | — | E | — | — | — | — | — | — |
+| `tire.retread` | Envio e retorno de recapagem | E | — | — | — | — | — | E | — | — | — | — | — | — |
+| `tire.scrap` | Descartar pneu (com motivo) | E | — | — | — | — | — | E | — | — | — | — | — | — |
+| `tire.scrap_approve` | Aprovar descarte | E | E | E | — | — | — | — | — | — | — | — | — | — |
+| `tire.reverse` | Estornar lançamento errado (novo evento, nunca edição) | E | — | — | — | — | — | E | — | — | — | — | — | — |
+| `tire.settings` | Parâmetros de alerta (sulco, pressão, dias parado) | E | E | — | — | — | — | E | — | — | — | — | — | — |
 
 ## Checklists
 
-| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Lei |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `checklist.view` | Ver checklists | E | E | B | B | P | — | — | — | B | — | P | E |
-| `checklist.execute` | Executar checklist | E | E | B | B | P | — | — | P | B | — | P | — |
-| `checklist.create_service` | Transformar não conformidade em serviço | E | E | B | B | — | — | — | — | B | — | — | — |
-| `checklist_template.manage` | Criar e editar modelos | E | E | E | — | — | — | — | — | — | — | — | — |
+| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Por | Lei |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `checklist.view` | Ver checklists | E | E | B | B | P | — | — | — | B | — | P | — | E |
+| `checklist.execute` | Executar checklist | E | E | B | B | P | — | — | P | B | — | P | — | — |
+| `checklist.create_service` | Transformar não conformidade em serviço | E | E | B | B | — | — | — | — | B | — | — | — | — |
+| `checklist_template.manage` | Criar e editar modelos | E | E | E | — | — | — | — | — | — | — | — | — | — |
 
 ## Custos, rateio e indicadores
 
-| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Lei |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `indicator.view` | Ver indicadores de decisão | E | E | B | B | — | — | B | — | — | E | — | E |
-| `allocation.view` | Ver rateio | E | E | — | — | — | — | — | — | — | E | — | E |
-| `allocation.close` | Fechar e reabrir mês de rateio | E | — | — | — | — | — | — | — | — | E | — | — |
-| `data.export` | Exportar CSV de fatos e indicadores | E | E | — | — | — | — | — | — | — | E | — | E |
-| `weekly_digest.receive` | Receber o resumo semanal por e-mail | E | E | E | — | — | — | — | — | — | E | — | E |
+| Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Por | Lei |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `indicator.view` | Ver indicadores de decisão | E | E | B | B | — | — | B | — | — | E | — | — | E |
+| `allocation.view` | Ver rateio | E | E | — | — | — | — | — | — | — | E | — | — | E |
+| `allocation.close` | Fechar e reabrir mês de rateio | E | — | — | — | — | — | — | — | — | E | — | — | — |
+| `data.export` | Exportar CSV de fatos e indicadores | E | E | — | — | — | — | — | — | — | E | — | — | E |
+| `weekly_digest.receive` | Receber o resumo semanal por e-mail | E | E | E | — | — | — | — | — | — | E | — | — | E |
 
 ## Leitura sensível
 
 Sem a permissão, o campo **não sai da API**; a tela mostra só o que chegou.
 
-| Permissão | Campos protegidos | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Lei |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `cost.view` | Custo de OS, serviço, peça, veículo; CPK; composição do custo | E | E | B | B | — | E | E | — | — | E | — | E |
-| `labor_rate.view` | Custo/hora dos cargos e custo de mão de obra por pessoa | E | E | — | — | — | — | — | — | — | E | — | — |
-| `billing.view` | Valor cobrado do cliente (oficina terceira) | E | E | — | — | — | — | — | — | — | E | — | — |
-| `productivity.view_individual` | Horas trabalhadas e produtividade por pessoa | E | E | B | — | P | — | — | P | — | — | — | — |
-| `stock.value_view` | Valor do estoque e preço de peça | E | E | — | — | — | E | E | — | — | E | — | E |
-| `personal_data.view` | Telefone, e-mail e documentos de funcionários | E | E | B | — | — | — | — | — | — | — | — | — |
+| Permissão | Campos protegidos | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Por | Lei |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `cost.view` | Custo de OS, serviço, peça, veículo; CPK; composição do custo | E | E | B | B | — | E | E | — | — | E | — | — | E |
+| `labor_rate.view` | Custo/hora dos cargos e custo de mão de obra por pessoa | E | E | — | — | — | — | — | — | — | E | — | — | — |
+| `billing.view` | Valor cobrado do cliente (oficina terceira) | E | E | — | — | — | — | — | — | — | E | — | — | — |
+| `productivity.view_individual` | Horas trabalhadas e produtividade por pessoa | E | E | B | — | P | — | — | P | — | — | — | — | — |
+| `stock.value_view` | Valor do estoque e preço de peça | E | E | — | — | — | E | E | — | — | E | — | — | E |
+| `personal_data.view` | Telefone, e-mail e documentos de funcionários | E | E | B | — | — | — | — | — | — | — | — | — | — |
 
 Mecânico e borracheiro veem **as próprias horas** (escopo P), nunca as dos colegas: não existe ranking na oficina.
 

@@ -45,3 +45,13 @@ A lista de inspeções foi refeita em cartões ([mockup](/telas/truck/checklists
 | Contagem nas abas "Em andamento" e "Concluídos" | O mockup mostra os totais; contar a cada busca varre a tabela | Contadores por evento (tabela de agregação) |
 | Anel com a parte não conforme no `ProgressDonut` do DS | O anel de dois tons está desenhado na tela | Variante no `facter-design-system` |
 
+## Preventiva — capacidade da oficina (02/12/2026)
+
+Decisão da dona do produto: por ora a capacidade do dia de cada base vem dos turnos da empresa e dos boxes ativos da base, e fica fixa na primeira marcação daquele dia (`shop_day_capacity`).
+
+| O que | Por quê importa | Destrava com |
+| --- | --- | --- |
+| Turno por base | Bases com horários diferentes mostram horas livres erradas | Turno ganhar base (pessoas/turnos) e a conta usar o turno da base |
+| Capacidade de dia já marcado não acompanha mudança de turno, box ou feriado | Fechar um box ou dar folga não tira horas de dias já marcados | Ajuste manual da capacidade do dia e recálculo quando turno ou box mudar |
+| Horas marcadas contam só visitas, não o tempo de OS abertas | Dia com muitas OS de corretiva parece livre | Somar a previsão das OS abertas da base no dia |
+
