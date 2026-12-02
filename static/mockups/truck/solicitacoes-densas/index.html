@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitações mais densas · 3 modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.sp{display:flex;flex-direction:column;height:100%;min-height:0}
+.shell{flex:1;min-height:0;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.tools{display:flex;align-items:center;gap:8px;padding:10px 14px;flex-wrap:wrap;border-bottom:1px solid hsl(var(--border))}
+.cnt{display:inline-flex;align-items:center;border:1px solid hsl(var(--border));border-radius:99px;padding:4px 12px;font-size:13px;font-weight:500;color:hsl(var(--muted-foreground));white-space:nowrap}
+.cnt.on{background:hsl(var(--foreground));color:hsl(var(--card));border-color:hsl(var(--foreground));font-weight:700}
+.sub{font-size:12px;color:hsl(var(--muted-foreground))}
+.scroll{flex:1;min-height:0;overflow:auto}
+.pill{display:inline-flex;align-items:center;height:20px;border-radius:99px;padding:0 8px;font-size:11px;font-weight:600;white-space:nowrap}
+.p-pend{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.p-appr{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.p-del{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.p-mut{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.osn{font:700 14px Sora;color:hsl(var(--primary))}
+.age{font-size:12px;color:hsl(var(--muted-foreground));white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.orow{display:flex;align-items:center;gap:10px;padding:9px 16px;background:hsl(var(--muted)/.55);border-bottom:1px solid hsl(var(--border));position:sticky;top:0;z-index:2}
+.orow .chev{transform:rotate(180deg);color:hsl(var(--muted-foreground));display:grid}
+.ni{display:inline-flex;align-items:center;height:18px;border-radius:6px;background:hsl(var(--muted));padding:0 6px;font:700 10.5px Sora;color:hsl(var(--foreground));white-space:nowrap}
+.qty{font:700 13px Sora;text-align:right;white-space:nowrap}.qty small{font:500 11px Inter;color:hsl(var(--muted-foreground))}
+.ib{width:28px;height:28px;border-radius:8px;border:1px solid hsl(var(--border));display:grid;place-items:center;background:hsl(var(--card));flex:none}
+.ib.g{color:hsl(var(--success))}.ib.r{color:hsl(var(--danger))}
+.hb{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border-radius:8px;border:1px solid hsl(var(--primary)/.25);background:hsl(var(--card));font-size:12px;font-weight:600;color:hsl(var(--success-ink));white-space:nowrap}
+.count{position:absolute;right:10px;bottom:8px;font:600 11px Inter;background:hsl(var(--foreground));color:hsl(var(--card));border-radius:99px;padding:3px 9px;z-index:3}
+.wrap{position:relative;height:100%}
+/* A: one line per part */
+.a-body{padding:6px 16px 12px 44px;display:flex;flex-direction:column;gap:8px}
+.a-grp{border:1px solid hsl(var(--primary)/.2);border-radius:10px;overflow:hidden}
+.a-h{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 12px;background:hsl(var(--primary-soft));border-bottom:1px solid hsl(var(--primary)/.15);min-height:34px}
+.a-h b{font:700 13px Sora;color:hsl(var(--primary-ink))}
+.a-h .wh{font-size:12px;color:hsl(var(--primary-ink)/.75)}
+.a-r{display:grid;grid-template-columns:minmax(0,1fr) 96px 120px 56px 84px 64px;align-items:center;gap:10px;height:36px;padding:0 6px 0 12px;border-top:1px solid hsl(var(--border)/.6);font-size:13px}
+.a-r:first-of-type{border-top:0}
+.a-r .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a-r .who{font-size:12px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a-r .acts{display:flex;gap:5px;justify-content:flex-end}
+/* B: table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font:700 10.5px Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground));text-align:left;padding:7px 10px;background:hsl(var(--card));position:sticky;top:38px;z-index:1;border-bottom:1px solid hsl(var(--border))}
+.tbl td{padding:0 10px;height:34px;border-top:1px solid hsl(var(--border)/.6);vertical-align:middle;white-space:nowrap}
+.tbl td.nm{font-weight:600;max-width:340px;overflow:hidden;text-overflow:ellipsis}
+.tbl tr.svc td{background:hsl(var(--primary-soft));height:32px;border-top:1px solid hsl(var(--primary)/.2)}
+.tbl tr.svc b{font:700 12.5px Sora;color:hsl(var(--primary-ink))}
+.tbl tr.svc .wh{font-size:12px;color:hsl(var(--primary-ink)/.75);margin-left:8px}
+.dot{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.dot i{width:8px;height:8px;border-radius:99px;background:hsl(var(--warning))}
+.ck{width:16px;height:16px;border-radius:4px;border:1.5px solid hsl(var(--border-strong));display:inline-block;vertical-align:middle;background:hsl(var(--card))}
+.ck.on{background:hsl(var(--primary));border-color:hsl(var(--primary));box-shadow:inset 0 0 0 2px hsl(var(--card))}
+.selbar{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;display:flex;align-items:center;gap:10px;background:hsl(var(--foreground));color:hsl(var(--card));border-radius:12px;padding:8px 10px 8px 16px;font-size:13px;z-index:4;box-shadow:0 12px 30px -12px hsl(232 48% 15%/.6)}
+.selbar .sa{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:8px;background:hsl(var(--card)/.12);font-weight:600}
+.selbar .sa.p{background:hsl(var(--success));color:#fff}
+/* C: two columns */
+.c-body{padding:6px 16px 12px 44px;display:flex;flex-direction:column;gap:8px}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1px;background:hsl(var(--border)/.6)}
+.c-r{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 12px;background:hsl(var(--card));min-height:46px}
+.c-r .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.c-r .t b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-r .t span{display:flex;gap:6px;align-items:center;font-size:11.5px;color:hsl(var(--muted-foreground))}
+.c-grid .c-r{border-top:1px solid hsl(var(--border)/.6)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Solicitações de peças mais densas · 3 modelos</h1>
+    <p>Hoje, numa tela de notebook (1365 × 768), a OS aberta mostra <b>5 peças</b>: cada peça ocupa duas linhas de texto e botões grandes. A meta é ver <b>pelo menos 10 peças</b> sem rolar, sem perder o que importa: nome, NI, quantidade, situação e ✓/✗. O quadro de cada modelo tem a altura real da sua tela; o contador no canto mostra quantas peças cabem.</p>
+    <div class="meta"><span>Em escolha · 02/12/2026</span><span>Notebook 1365 × 768</span><span>Hoje: <a href="/telas/truck/solicitacoes-por-os" style="color:inherit">Solicitações por OS</a></span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Uma linha por peça</a><a href="#b"><b>B</b> Tabela com marcar várias</a><a href="#c"><b>C</b> Peças em duas colunas</a></nav>
+
+  <section class="sc" id="a"><h2><span class="tag">A</span>Uma linha por peça</h2>
+    <p class="why">Tudo da peça numa linha só, de 36 px: nome, NI, quem pediu e há quanto tempo, quantidade, situação e ✓/✗ menores. A faixa do serviço também vira uma linha, com o local ao lado do nome. A linha da OS fica presa no topo enquanto você rola. Muda pouco o que já existe. <b>Cabem 10 peças.</b></p>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook · altura real</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" height="640"><div data-render="a" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Tabela com marcar várias</h2>
+    <p class="why">As peças numa tabela de linhas baixas (34 px), com o cabeçalho das colunas preso no topo e o serviço como uma linha azul no meio. Cada peça tem uma caixa de marcar; marcando várias, aparece embaixo a barra "Aprovar" / "Recusar" para todas de uma vez. A caixa no serviço marca todas dele. A situação vira um ponto colorido. <b>Cabem 12 peças.</b></p>
+    <div class="states" data-for="b"><button data-s="none" aria-pressed="true">Nada marcado</button><button data-s="some" aria-pressed="false">4 marcadas</button></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook · altura real</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" height="640"><div data-render="b" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="c"><h2><span class="tag">C</span>Peças em duas colunas</h2>
+    <p class="why">Cada peça mantém as duas linhas de hoje (nome em cima, NI e quem pediu embaixo), mas as peças do serviço se dividem em duas colunas, aproveitando a largura da tela. Fica mais parecido com hoje; a leitura de uma coluna para outra é menos natural. <b>Cabem 11 peças.</b></p>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook · altura real</div><fx-app device="web" section="movement" console eyebrow="Estoque" title="Solicitações de peças" height="640"><div data-render="c" data-device="web"></div></fx-app></div></div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16') => F.ic(n, c);
+const SVCS = [
+  { svc: 'Consumo geral da OS', where: '', lines: [['Óleo de motor 10W40 balde 20 L Lubrax', 'SP-00044', 3, 'un'], ['ARLA 32 galão 20 L Lubrax', 'SP-00144', 4, 'un'], ['Óleo de direção ATF frasco 1 L Lubrax', 'SP-00164', 2, 'un'], ['Estopa', '27016066', 1, 'un'], ['Fluido de freio DOT 4 frasco 500 ml Shell', 'SP-00294', 2, 'un']] },
+  { svc: 'Soldar suporte da caixa de lanterna', where: '1º reboque · Direito', lines: [['Eletrodo E7018 3,25 mm', 'SP-00620', 2, 'kg'], ['Disco de corte 7"', 'SP-00621', 2, 'un'], ['Disco de desbaste 7"', 'SP-00623', 1, 'un'], ['Suporte da caixa de lanterna', 'SP-00810', 1, 'un'], ['Parafuso M10 x 30', 'SP-00811', 4, 'un'], ['Arruela lisa M10', 'SP-00812', 4, 'un']] },
+  { svc: 'Calibrar pneus', where: '1º reboque · 1º eixo · LE', lines: [['Válvula de pneu TR-618', 'SP-00412', 4, 'un']] },
+];
+const tools = `<div class="tools">${F.input({ icon: 'magnifying-glass', placeholder: 'Peça, NI, OS ou placa' })}${['Todas', 'Para aprovar · 3', 'Para separar · 0', 'Entregues · 7', 'Recusadas · 0'].map((l, i) => `<span class="cnt ${i === 0 ? 'on' : ''}">${l}</span>`).join('')}<span style="margin-left:auto" class="sub">Hoje: 0 entregue · 0 devolvida</span>${F.btn('Revisar pendentes', { icon: 'checks', size: 'sm' })}</div>`;
+const orow = `<div class="orow"><span class="chev">${I('caret-down')}</span><span class="osn">OS-000014</span><b style="font:700 13px Sora">22210</b><span class="pill p-mut">Na fila</span><span class="age">${I('clock', 's14')}peça solicitada há 1 h</span><span style="flex:1"></span><span class="pill p-pend">12 pendentes</span><span class="sub">12 peças</span></div>`;
+const frame = (inner, n, extra = '') => `<div class="sp"><div class="shell">${tools}<div class="wrap" style="flex:1;min-height:0"><div class="scroll" style="height:100%">${orow}${inner}</div><span class="count">${n} peças à vista</span>${extra}</div></div></div>`;
+const head = (s, cls) => `<div class="${cls}"><span style="color:hsl(var(--primary));display:grid">${I(s.where ? 'wrench' : 'drop', 's14')}</span><b>${s.svc}</b>${s.where ? `<span class="wh">· ${s.where}</span>` : ''}<span style="flex:1"></span><span class="pill" style="background:hsl(var(--card));color:hsl(var(--primary-ink))">${s.lines.length} peça${s.lines.length > 1 ? 's' : ''}</span>${s.lines.length > 1 ? `<span class="hb">${I('checks', 's14')}Aprovar todas (${s.lines.length})</span>` : ''}</div>`;
+
+F.bind({
+  a: () => frame(`<div class="a-body">${SVCS.map((s) => `<div class="a-grp">${head(s, 'a-h')}${s.lines.map((l) => `<div class="a-r"><span class="nm">${l[0]}</span><span><span class="ni">NI ${l[1]}</span></span><span class="who">Gestor Demo · 1 h</span><span class="qty">${l[2]} <small>${l[3]}</small></span><span><span class="pill p-pend">Pendente</span></span><span class="acts"><span class="ib g">${I('check', 's14')}</span><span class="ib r">${I('x', 's14')}</span></span></div>`).join('')}</div>`).join('')}</div>`, 10),
+  b: (st) => {
+    const marked = st === 'some' ? new Set(['SP-00620', 'SP-00621', 'SP-00623', 'SP-00810']) : new Set();
+    const rows = SVCS.map((s) => {
+      const all = s.lines.every((l) => marked.has(l[1]));
+      return `<tr class="svc"><td><span class="ck ${all && marked.size ? 'on' : ''}"></span></td><td colspan="4"><b>${s.svc}</b>${s.where ? `<span class="wh">${s.where}</span>` : ''}</td><td colspan="2" style="text-align:right">${s.lines.length > 1 ? `<span class="hb">${I('checks', 's14')}Aprovar todas (${s.lines.length})</span>` : ''}</td></tr>` +
+        s.lines.map((l) => `<tr><td style="width:34px"><span class="ck ${marked.has(l[1]) ? 'on' : ''}"></span></td><td class="nm">${l[0]}</td><td><span class="ni">${l[1]}</span></td><td class="sub">Gestor Demo · 1 h</td><td class="qty">${l[2]} <small>${l[3]}</small></td><td><span class="dot"><i></i>Pendente</span></td><td style="width:70px"><span style="display:flex;gap:5px;justify-content:flex-end"><span class="ib g">${I('check', 's14')}</span><span class="ib r">${I('x', 's14')}</span></span></td></tr>`).join('');
+    }).join('');
+    const bar = marked.size ? `<div class="selbar"><b>${marked.size} marcadas</b><span class="sa p">${I('check', 's14')}Aprovar</span><span class="sa">${I('x', 's14')}Recusar</span><span class="sa">Limpar</span></div>` : '';
+    return frame(`<div style="padding:0 16px 60px 44px"><table class="tbl"><thead><tr><th></th><th>Peça</th><th>NI</th><th>Pedido por</th><th style="text-align:right">Qtd</th><th>Situação</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`, 12, bar);
+  },
+  c: () => frame(`<div class="c-body">${SVCS.map((s) => `<div class="a-grp">${head(s, 'a-h')}<div class="c-grid">${s.lines.map((l) => `<div class="c-r"><span class="t"><b>${l[0]}</b><span><span class="ni">NI ${l[1]}</span>Gestor Demo · 1 h</span></span><span class="qty">${l[2]} <small>${l[3]}</small></span><span class="pill p-pend">Pendente</span><span class="ib g">${I('check', 's14')}</span><span class="ib r">${I('x', 's14')}</span></div>`).join('')}</div></div>`).join('')}</div>`, 11),
+});
+</script>
+</body>
+</html>
