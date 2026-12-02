@@ -37,6 +37,10 @@ Contexto `modules/preventive` (2.15 e 2.16, 29/11/2026; migrations `0070_mainten
 
 `work_order_services` ganhou `origin` (`manual`, `checklist`, `preventive`, `sap_order`), `preventive_cycle_id` e `preventive_inclusion_id` (o lote, para desfazer). O comando mora em `preventive` (`DrawerActions`) e escreve na OS pela porta pública `PreventiveWorkPort` da manutenção, na mesma transação (ADR-020); a direção inversa do plano criaria dependência circular entre os módulos. As linhas são travadas (`for update`, ordem fixa) antes de conferir quem já incluiu. "Em todas as posições" vira as posições reais do veículo pelos eixos cadastrados; sem eixos, o serviço entra sem posição. `preventive_deferrals` guarda motivo, lembrete e se contou como atraso; desfazer é linha de estorno (`reversal_of`). A linha adiada sai da agenda até o lembrete (`preventive_due.deferred_kind`); "próxima parada" volta quando o conjunto está numa OS. `GET /preventive/agenda/cards/:id/join-candidates` lista as linhas em dia de plano com "juntar" ligado e a fração do intervalo perdida ao adiantar.
 
+## Portaria (2.20)
+
+Comando e consultas em `assets/gate-entries` (dona das leituras, engates e bases): `POST /gate-entries`, `GET /gate/search?q`, `GET /gate/entries?baseId`, todas com `meter.record`. "Chegando agora" (`GET /gate/arriving?baseId`) mora na preventiva: visitas marcadas para hoje na base, com o nome do cartão. O consumidor da preventiva recebe `gate_entry.recorded` e marca "chegou" a visita do conjunto ou veículo marcada para hoje ou antes.
+
 ## Débitos
 
 Sugeridos (2.22); impacto com vencidas e "começam do km de hoje"; junção de três vias; entitlement do módulo; `agenda_cards` (2.17); horas de motor; eventos de engate saindo de `assets` (hoje o job diário reatribui).

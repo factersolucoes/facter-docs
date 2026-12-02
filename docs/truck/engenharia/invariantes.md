@@ -76,6 +76,7 @@ Todo invariante tem teste de integração. Onde duas pessoas podem agir ao mesmo
 | AST-18 | Uma leitura a conferir recebe no máximo uma revisão | Banco (unique + gatilho: só leitura a conferir) + domínio (trava do medidor) | ✅ 2.12, dois gestores ao mesmo tempo: um 200, outro 409 |
 | AST-21 | Um veículo tem no máximo uma base de casa por vez; a troca fecha o período e abre outro, nada é reescrito | Banco (exclude, gatilho que só fecha o período) + domínio | ✅ `vehicle-bases.http.spec.ts` |
 | AST-20 | Cada par de leituras que valem da tratora gera no máximo um trecho por carreta e engate; trecho só sai de leitura que vale; estorno espelha o trecho, uma vez | Banco (unique parcial, gatilho do estorno, sem update/delete) + domínio (trava do medidor) | ✅ 2.13, `trailer-km.constraints.spec.ts`, duas leituras juntas contam uma vez |
+| AST-22 | Entrada na portaria é fato: veículo da frota ou placa de fora, nunca os dois; leitura da portaria aponta para a entrada | Banco (check, gatilho de imutabilidade, FK composta) | ✅ 2.20 |
 
 ## Ordem de serviço (`WO`)
 

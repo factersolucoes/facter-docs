@@ -202,7 +202,7 @@ create table meter_readings (                  -- fato: só insert; correção �
   id, org_id, vehicle_id, meter_install_id,    -- FK composta (medidor, veículo, org)
   value          numeric(12,1),
   read_at        timestamptz,                  -- relógio do servidor; a correção herda o read_at da corrigida
-  source         text,                         -- work_order, manual, import, sap, telematics ('gate' entra com a portaria, 2.20)
+  source         text,                         -- gate, work_order, manual, import, sap, telematics; gate_entry_id quando gate (0079)
   review_state   text,                         -- valid, needs_review (classificado na gravação, nunca recusado)
   review_reason  text,                         -- jump_ahead, below_previous
   expected_value numeric(12,1),                -- "esperado perto de 412.400", para a fila mostrar
@@ -241,6 +241,10 @@ O km rodado num período soma os trechos de cada medidor instalado; a troca não
 ## Base de casa do veículo
 
 Decidida em 30/11/2026 (migration `0074_vehicle_home_base`). `vehicle_bases` guarda a base de casa em períodos, como a transportadora (`vehicle_operators`): `during`, `is_current`, `reason` (`assigned` ou `backfill`), quem registrou. Um período por vez (exclude, AST-21), e o período só fecha. Sem período atual, o veículo está "Sem base". A OS em outra base usa a base da OS naquela passagem; a base de casa não muda.
+
+## Portaria
+
+`gate_entries` (0079): base, veículo da frota **ou** placa de fora (com transportadora e km opcionais), conjunto visto atrás do cavalo e o que se viu do engate (`confirmed`, `changed`, `not_checked`), autor e hora do servidor. Só insert. O km de veículo da frota é uma leitura em `meter_readings` com `source = 'gate'` e `gate_entry_id`; o de veículo de fora fica na entrada (não há medidor). Engate visto diferente refaz o engate antes da leitura, pelos comandos do conjunto. A entrada dá base de casa (`reason = 'backfill'`) a quem não tinha.
 
 ## Bases, boxes e vínculos
 
