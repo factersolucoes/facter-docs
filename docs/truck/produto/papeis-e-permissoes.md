@@ -92,6 +92,7 @@ A proposta [Detalhe da OS, repensado por papel](./propostas/detalhe-da-os-por-pa
 | `maintenance_plan.manage` | Criar, salvar versão, arquivar e restaurar plano; exceções | E | E | — | — | — | — | — | — | — | — | — | — |
 | `preventive.view` | Ver o vencimento das preventivas (agenda e veículo) | E | E | B | B | — | — | — | — | — | — | — | E |
 | `preventive.schedule` | Marcar, remarcar e desmarcar dia; preventiva avulsa | E | E | B | B | — | — | — | — | — | — | — | — |
+| `preventive.defer` | Adiar preventiva com motivo e desfazer | E | E | B | B | — | — | — | — | — | — | — | — |
 
 ## Oficina: ordens de serviço
 

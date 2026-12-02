@@ -162,8 +162,10 @@ Pneus entram no lançamento (decidido em 26/09/2026). Os invariantes do ciclo de
 | PRV-4 | Toda preventiva tem ao menos um gatilho e um serviço, gatilhos de tipos distintos | Domínio (`validatePlanVersion`) + banco (unique, check por tipo) | ✅ 2.15 |
 | PRV-5 | "Inclui outra" fica na mesma versão e no mesmo papel de veículo, sem ciclo | Domínio | ✅ 2.15 |
 | PRV-6 | Um ciclo por (veículo, linha, número) e no máximo um aberto por linha | Banco (unique + unique parcial) + domínio (trava por veículo) | ✅ 2.16, três atualizações ao mesmo tempo criam um ciclo |
+| PRV-7 | Uma linha de preventiva está em no máximo um serviço ativo de OS | Banco (unique parcial) + trava das linhas | ✅ 2.19, duas pessoas incluindo o mesmo conjunto: uma 409 com a OS e quem incluiu |
 | PRV-8 | O ciclo fecha só pela conclusão real do serviço, com data e km da conclusão; o próximo parte dali | Domínio (único caminho, `completionOf`) + banco (ciclo só fecha) | ✅ 2.16 |
 | PRV-9 | Com gatilho de km e sem leitura válida (ou com a última a conferir), a situação é "Sem km" | Banco (check em `preventive_due`) + domínio (`evaluateDue`) | ✅ 2.16 |
+| PRV-10 | Adiar tem motivo e quando lembrar; adiar vencida conta como atraso; desfazer é estorno | Banco (check, gatilho de imutabilidade) + domínio | ✅ 2.19 |
 | PRV-11 | O tempo marcado num dia da base nunca passa da capacidade | Banco (check) + update condicional | ✅ 2.18, dois planejadores no último horário: um 409 |
 | PRV-12 | Um conjunto ou veículo tem no máximo uma visita marcada em aberto | Banco (unique parcial) | ✅ 2.18 |
 | PRV-14 | Exceção vale para um veículo e uma preventiva, com motivo; no máximo uma ativa por par | Banco (check, unique parcial) | ✅ 2.15 |
