@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viviny · Jornada da ideia</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Medidas de src/theme/tokens.ts e cores de src/theme/palettes.ts (tom blush). Nenhum valor fora deles. */
+:root{
+  --cream:#FDFAF7;--lilac:#EFE3F1;--peach:#FBE4D5;--glow:#FAE8DC;
+  --surface:#FFFFFF;--muted:#F3EEF1;--ink:#1F1A22;--soft:#6E626B;--faint:#A99CA4;
+  --action:#1F1A22;--onAction:#FFFFFF;--selFrom:#F9D8CC;--selTo:#F1D2E2;--onSel:#5C4A56;
+  --pickFrom:#EFE4F3;--pickTo:#FADFD7;--accent:#7E5DC6;--deep:#3E2C35;--onDeep:#F6EFF2;--line:#EFE8EC;
+  --r-card:22px;--r-inner:16px;--r-small:12px;
+  --xs:4px;--sm:8px;--md:12px;--lg:17px;--xl:22px;--xxl:32px;
+  --shadow:0 6px 18px rgba(63,44,53,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#E9E3E7;color:var(--ink);padding:40px 28px 80px}
+.page{max-width:1960px;margin:0 auto}
+h1{font-size:32px;font-weight:600;letter-spacing:-1px}
+.lead{color:var(--soft);font-size:15px;line-height:1.5;max-width:820px;margin:8px 0 32px}
+
+/* Jornada */
+.journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:56px}
+.step{background:#fff;border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px}
+.step .k{font-size:12px;font-weight:600;color:var(--faint)}
+.step h3{font-size:15px;font-weight:600}
+.step .was{font-size:13px;color:var(--soft);line-height:1.45}
+.step .now{font-size:13px;line-height:1.45;color:var(--ink)}
+.step .cost{margin-top:auto;align-self:flex-start;font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--muted);color:var(--soft)}
+.step .cost.decide{background:var(--pickFrom);color:var(--accent)}
+.step .shot{font-size:12px;color:var(--accent);font-weight:600}
+
+/* Telas */
+.screens{display:flex;flex-wrap:wrap;gap:40px 36px;align-items:flex-start}
+.state{width:440px}
+.state h2{font-size:15px;font-weight:600;margin-bottom:4px}
+.state .cap{font-size:13px;color:var(--soft);line-height:1.45;margin-bottom:14px;min-height:38px}
+.phone{position:relative;width:440px;height:956px;border-radius:56px;overflow:hidden;background:var(--cream);
+  box-shadow:0 0 0 11px #1F1A22,0 32px 64px rgba(31,26,34,.22)}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(110% 45% at 0% 0%,var(--lilac),rgba(239,227,241,0) 62%),
+  radial-gradient(80% 38% at 100% 8%,var(--glow),rgba(250,232,220,0) 62%)}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;border-radius:20px;background:#000;z-index:5}
+.sb{position:relative;z-index:4;height:62px;display:flex;justify-content:space-between;align-items:center;padding:16px 34px 0 44px;font-size:17px;font-weight:600}
+.sb svg{height:13px}
+.scroll{position:absolute;top:62px;left:0;right:0;bottom:0;overflow-y:auto;padding:4px 20px 140px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:140px;height:5px;border-radius:9px;background:var(--ink);z-index:6}
+
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--md)}
+.circle{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.86);display:grid;place-items:center}
+.circle svg{width:17px;height:17px}
+.top .tt{font-size:15px;font-weight:600}
+.title{font-size:32px;font-weight:600;letter-spacing:-1px;line-height:1.08;margin:6px 2px 0}
+.where{font-size:14px;color:var(--soft);margin:8px 2px 0;line-height:1.4}
+.where b{color:var(--accent);font-weight:600}
+
+.stages{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--muted);margin:var(--lg) 0 0}
+.stage{flex:1;text-align:center;height:36px;line-height:36px;border-radius:99px;font-size:13px;font-weight:500;color:var(--soft)}
+.stage.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+
+.sec{margin:var(--xxl) 2px var(--sm);display:flex;justify-content:space-between;align-items:baseline}
+.sec h4{font-size:15px;font-weight:600}
+.sec span{font-size:13px;color:var(--soft)}
+
+/* Storyboard: a forma própria do roteiro */
+.board{background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow);padding:6px 0}
+.scene{display:flex;gap:14px;align-items:center;padding:10px 16px;min-height:64px}
+.frame{width:34px;height:60px;border-radius:9px;flex:none;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,var(--pickFrom),var(--pickTo))}
+.frame i{position:absolute;left:4px;right:4px;top:14px;height:7px;border-radius:3px;background:var(--surface)}
+.frame b{position:absolute;left:5px;bottom:5px;font-size:10px;font-weight:700;color:var(--onSel);font-style:normal}
+.scene .x{flex:1;min-width:0;font-size:15px;line-height:1.35}
+.scene .x small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.onvid{display:inline-block;background:var(--surface);color:var(--ink);font-weight:600;font-size:13px;padding:3px 9px;border-radius:7px;box-shadow:0 0 0 1px var(--line)}
+.addline{display:flex;gap:14px;align-items:center;padding:10px 16px;min-height:52px;color:var(--accent);font-size:15px;font-weight:600}
+.addline .slot{width:34px;height:44px;border-radius:9px;border:1.5px solid var(--pickFrom);display:grid;place-items:center;flex:none}
+.addline svg{width:15px;height:15px}
+
+/* Checklist de tomadas */
+.take{display:flex;gap:14px;align-items:center;padding:8px 16px;min-height:64px}
+.check{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.check.on{background:var(--action);border-color:var(--action)}
+.check svg{width:15px;height:15px}
+.take.done .x{color:var(--faint)}
+.take .x{flex:1;font-size:15px;line-height:1.35}
+.take .x small{display:block;font-size:13px;color:var(--soft)}
+.take.done .x small{color:var(--faint)}
+.progress{display:flex;gap:4px;margin:var(--md) 2px 0}
+.progress i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.progress i.on{background:var(--accent)}
+
+.flat{background:rgba(255,255,255,.6);border-radius:var(--r-inner);padding:14px 16px;font-size:14px;line-height:1.5;color:var(--ink)}
+.flat.soft{color:var(--soft)}
+.refs a{display:flex;justify-content:space-between;gap:12px;padding:12px 2px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;min-height:44px;align-items:center}
+.refs a:first-child{border-top:0}
+.refs a span{color:var(--faint);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.refs .origin{font-size:12px;color:var(--soft);margin-left:6px;font-weight:500}
+.textlink{display:block;color:var(--accent);font-weight:600;font-size:14px;padding:12px 2px;min-height:44px}
+
+.caption{background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow);padding:20px 20px 16px;font-size:17px;line-height:1.5}
+.caption .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;color:var(--soft)}
+.caption .copy{color:var(--accent);font-weight:600;font-size:14px;display:flex;gap:6px;align-items:center;min-height:44px}
+.caption .copy svg{width:15px;height:15px}
+
+.dock{position:absolute;left:0;right:0;bottom:0;padding:16px 20px 30px;z-index:3;
+  background:linear-gradient(180deg,rgba(253,250,247,0),var(--cream) 34%)}
+.pill{display:flex;justify-content:center;align-items:center;gap:8px;height:54px;border-radius:99px;background:var(--action);color:var(--onAction);font-size:16px;font-weight:600}
+.pill svg{width:17px;height:17px}
+.dock .under{text-align:center;font-size:14px;color:var(--soft);padding-top:12px;min-height:44px}
+
+.ask{background:linear-gradient(135deg,var(--selFrom),var(--selTo));border-radius:var(--r-card);padding:18px 18px 16px;margin-top:var(--lg)}
+.ask p{font-size:17px;font-weight:600;color:var(--ink);line-height:1.3}
+.ask small{display:block;font-size:13px;color:var(--onSel);margin-top:4px}
+.ask .row{display:flex;gap:8px;margin-top:14px}
+.ask .b{flex:1;height:44px;border-radius:99px;display:grid;place-items:center;font-size:14px;font-weight:600;background:rgba(255,255,255,.7)}
+.ask .b.main{background:var(--action);color:var(--onAction)}
+.field{background:var(--surface);border-radius:var(--r-inner);padding:10px 14px;min-height:54px;margin-top:14px}
+.field small{display:block;font-size:12px;color:var(--faint)}
+.field div{font-size:20px;font-weight:600;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.caret{display:inline-block;width:2px;height:20px;background:var(--accent);vertical-align:-3px;margin-left:2px}
+.compare{font-size:14px;color:var(--soft);line-height:1.5;margin:10px 2px 0}
+.compare b{color:var(--ink);font-weight:600}
+.bars{display:flex;gap:6px;align-items:flex-end;height:64px;margin:14px 2px 0}
+.bars div{flex:1;border-radius:6px 6px 3px 3px;background:var(--pickFrom)}
+.bars div.on{background:var(--accent)}
+.bars-l{display:flex;gap:6px;margin:6px 2px 0}
+.bars-l span{flex:1;text-align:center;font-size:11.5px;color:var(--faint)}
+
+/* Folha de compartilhar */
+.ig{position:absolute;inset:0;background:#0b0b0c}
+.ig .reel{position:absolute;inset:0;background:linear-gradient(180deg,#3a3133,#1d191a 70%)}
+.ig .cap{position:absolute;left:24px;right:90px;bottom:330px;color:#fff;font-size:14px;line-height:1.4;opacity:.85}
+.share{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:32px 32px 0 0;padding:10px 20px 34px;z-index:4}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 16px}
+.share h3{font-size:21px;font-weight:600;letter-spacing:-.4px}
+.share .src{font-size:13px;color:var(--faint);margin-top:4px}
+.choose{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.opt{display:flex;justify-content:space-between;align-items:center;min-height:54px;padding:0 16px;border-radius:var(--r-inner);background:var(--surface);font-size:15px}
+.opt.on{background:linear-gradient(135deg,var(--pickFrom),var(--pickTo));font-weight:600}
+.opt small{font-size:13px;color:var(--soft);font-weight:400}
+.opt svg{width:17px;height:17px}
+.share .pill{margin-top:18px}
+
+/* Pauta */
+.group{margin-top:var(--xxl)}
+.group h4{font-size:15px;font-weight:600;margin:0 2px 8px;display:flex;justify-content:space-between}
+.group h4 span{font-weight:400;color:var(--soft);font-size:13px}
+.list{background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow)}
+.item{display:flex;gap:12px;align-items:center;padding:12px 16px;min-height:64px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .x{flex:1;min-width:0}
+.item .x b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .x span{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.item .x span.next{color:var(--accent);font-weight:600}
+.item .t{font-size:13px;color:var(--soft);white-space:nowrap}
+.flatlist .item{background:none}
+.tabbar{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:99px;background:var(--surface);box-shadow:0 10px 30px rgba(63,44,53,.14);z-index:4}
+.tabbar span{padding:11px 16px;border-radius:99px;font-size:13px;font-weight:600;color:var(--soft)}
+.tabbar span.on{background:var(--action);color:var(--onAction)}
+
+/* Planejamento */
+.plan{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.plan section{background:#fff;border-radius:18px;padding:20px 22px}
+.plan h3{font-size:16px;font-weight:600;margin-bottom:10px}
+.plan ul,.plan ol{padding-left:20px;font-size:14px;line-height:1.55;color:#3a3138}
+.plan li{margin-bottom:5px}
+.plan code{font-size:12.5px;background:var(--muted);padding:1px 5px;border-radius:5px}
+
+/* peças do cartão do dia (mockup cartao-do-dia, a régua) */
+.dc{position:relative;margin-top:10px;border-radius:22px;padding:18px 18px 16px;background:linear-gradient(135deg,var(--lilac),var(--glow) 55%,var(--selFrom));overflow:hidden}
+.dch{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--soft);min-height:28px}
+.streak{height:26px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.7);font-size:11.5px;font-weight:600;color:var(--onSel);display:inline-flex;align-items:center}
+.dct{font-size:32px;font-weight:600;letter-spacing:-1px;margin-top:2px;line-height:1.08}
+.dct.sm{font-size:24px;letter-spacing:-.6px;line-height:1.15}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.rg{display:flex;flex-direction:column;align-items:center;text-align:center}
+.rw{position:relative;flex:none}
+.rs{transform:rotate(-90deg);display:block}
+.rs .tr{fill:rgba(255,255,255,.55);stroke:rgba(255,255,255,.9);stroke-width:8}
+.rs .pg{fill:none;stroke-linecap:round}
+.ri{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.rtxt{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:600;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.rg b{font-size:14px;font-weight:600;margin-top:8px;font-variant-numeric:tabular-nums}
+.rg span{font-size:11.5px;color:var(--soft);margin-top:1px}
+.dcf2{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.75);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
+.dcf2 b{color:var(--ink);font-weight:600}
+.dcf2 .go{font-weight:600;color:var(--ink)}
+.sharebtn{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;flex:none}
+.sharebtn svg{width:14px;height:14px}
+.hrow{display:flex;align-items:center;gap:16px;margin-top:14px}
+.hrow .hx{flex:1;min-width:0}
+.hrow .hx b{display:block;font-size:21px;font-weight:600;letter-spacing:-.4px}
+.hrow .hx span{display:block;font-size:13px;color:var(--soft);margin-top:2px;line-height:1.35}
+/* trilha de etapas com ícone (substitui o segmentado de texto) */
+.track{display:flex;align-items:flex-start;margin-top:16px}
+.track .st{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;font-size:11.5px;font-weight:600;color:var(--faint)}
+.track .st:before{content:"";position:absolute;top:15px;left:-50%;right:50%;height:3px;border-radius:2px;background:rgba(255,255,255,.8);z-index:0}
+.track .st:first-child:before{display:none}
+.track .st.done:before,.track .st.on:before{background:var(--accent)}
+.track .dot{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.8);display:grid;place-items:center}
+.track .dot svg{width:15px;height:15px}
+.track .st.done .dot{background:var(--accent)}
+.track .st.on .dot{background:var(--action);box-shadow:0 0 0 4px rgba(255,255,255,.9)}
+.track .st.on{color:var(--ink)}
+.track .st.done{color:var(--onSel)}
+/* barras dentro do cartão */
+.cbars{display:flex;gap:6px;align-items:flex-end;height:70px;margin-top:14px}
+.cbars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.cbars i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:rgba(255,255,255,.8)}
+.cbars div.on i{background:var(--accent)}
+.cbars small{font-size:10.5px;color:var(--soft);font-weight:500;white-space:nowrap}
+.cbars div.on small{color:var(--ink);font-weight:600}
+/* semana em sete pontos com ícone */
+.wk7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}
+.wk7 div{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--soft)}
+.wk7 .d{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.6);display:grid;place-items:center}
+.wk7 .d svg{width:24px;height:24px}
+.wk7 .d.mv{background:var(--surface)}
+.wk7 .d.ok{background:var(--accent)}
+.wk7 .d.q{background:transparent;border:1.5px dashed rgba(92,74,86,.35)}
+.wk7 .d.two{position:relative}
+.wk7 .d.two:after{content:"2";position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--action);color:#fff;font-size:9.5px;display:grid;place-items:center}
+.qa{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.75)}
+.qa p{font-size:14px;font-weight:600}
+.qa .row2{display:flex;gap:8px;margin-top:10px}
+.qa .b{flex:1;height:40px;border-radius:99px;display:grid;place-items:center;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.75)}
+.qa .b.main{background:var(--action);color:var(--onAction)}
+
+.dc .dct.sm{margin-top:4px}
+.itile{position:relative;width:36px;height:36px;flex:none}
+.itile .rw .tr{fill:var(--muted);stroke:var(--muted)}
+.itile > svg{position:absolute;left:50%;top:50%;width:15px;height:15px;transform:translate(-50%,-50%)}
+.tabbar2{position:absolute;left:14px;right:14px;bottom:26px;z-index:5;display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(255,255,255,.92);box-shadow:var(--shadow)}
+.tabbar2 span{flex:1;height:46px;border-radius:99px;display:grid;place-items:center}
+.tabbar2 span.on{background:var(--action)}
+.tabbar2 svg{width:22px;height:22px}
+
+.igside{position:absolute;right:16px;bottom:360px;display:flex;flex-direction:column;gap:16px;color:#fff;font-size:22px;text-align:center}
+.igside small{display:block;font-size:11px;margin-top:2px}
+.igside .hl{color:#fff}
+.igsheet{position:absolute;left:0;right:0;bottom:0;background:#1c1c1e;border-radius:28px 28px 0 0;padding:10px 18px 40px;z-index:4;color:#fff}
+.iggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 18px}
+.iggrid span,.igapps span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#d0d0d4}
+.iggrid i{width:62px;height:62px;border-radius:50%;background:#3a3a3c}
+.igapps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid #2c2c2e;padding-top:16px}
+.igapps i{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:20px}
+.igapps i.g{background:#2c2c2e}
+.igapps i.v{background:linear-gradient(135deg,#EFE3F1,#F9D8CC);color:#5C4A56;font-weight:700;font-size:24px;box-shadow:0 0 0 3px #7E5DC6}
+.igapps .vv{color:#fff;font-weight:600}
+.tapdot{position:absolute;z-index:6;left:249px;bottom:66px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 0 0 8px rgba(255,255,255,.15)}
+.cap2{display:flex;gap:12px;align-items:center;background:var(--surface);border-radius:18px;padding:10px;box-shadow:var(--shadow)}
+.thumb{position:relative;width:52px;height:92px;border-radius:12px;background:linear-gradient(160deg,#cdb8ac,#8f776c);flex:none;display:grid;place-items:center;color:#fff;font-size:14px}
+.thumb i{position:absolute;left:6px;right:6px;top:12px;height:6px;border-radius:3px;background:rgba(255,255,255,.8)}
+.cx small{font-size:12px;font-weight:600;color:var(--accent)}
+.cx p{font-size:13.5px;line-height:1.35;margin-top:3px;color:var(--ink)}
+.slab{font-size:13px;font-weight:600;color:var(--soft);margin:16px 2px 8px}
+.newidea{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,var(--selFrom),var(--selTo))}
+.nb{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.75);display:grid;place-items:center;flex:none}.nb svg{width:18px;height:18px}
+.nx{flex:1;min-width:0}.nx b{font-size:12px;color:var(--onSel)}
+.ttl{font-size:15px;font-weight:600;margin-top:2px}
+.ck{width:26px;height:26px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}.ck svg{width:14px;height:14px}
+.exist{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);margin-bottom:6px}
+.mini{position:relative;width:36px;height:36px;flex:none}.mini .rw .tr{fill:var(--muted);stroke:var(--muted)}
+.mini > svg{position:absolute;left:50%;top:50%;width:15px;height:15px;transform:translate(-50%,-50%)}
+.ex{flex:1;min-width:0}.ex b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ex small{font-size:12px;color:var(--soft)}
+.plus{width:30px;height:30px;border-radius:50%;background:var(--muted);display:grid;place-items:center;font-size:18px;color:var(--accent);font-weight:600;flex:none}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Jornada da ideia</h1>
+<p class="lead">Da referência salva no Instagram até saber quantas pessoas viram. Cada etapa da ideia mostra uma tarefa só, com um botão escuro só. Dados reais das ideias do @tamicairesfit. Medidas e cores saem dos tokens do Viviny, em 440 pt (o iPhone dela).</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+ <symbol id="i-more" viewBox="0 0 24 24" fill="#1F1A22"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="#7E5DC6" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="#7E5DC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+ <symbol id="i-sel" viewBox="0 0 24 24" fill="none" stroke="#5C4A56" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+
+ <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7A98F"/><stop offset="1" stop-color="#C98BB0"/></linearGradient>
+ <symbol id="drop" viewBox="0 0 24 24" fill="none" stroke="#7E5DC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6 6.3 6 11.3a6 6 0 0 1-12 0c0-5 6-11.3 6-11.3z"/></symbol>
+ <symbol id="check2" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="checkW" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="share" viewBox="0 0 24 24" fill="none" stroke="#5C4A56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+ <symbol id="s-bulb" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+ <symbol id="s-bulbW" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+ <symbol id="s-cam" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></symbol>
+ <symbol id="s-camW" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></symbol>
+ <symbol id="s-film" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
+ <symbol id="s-filmW" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
+ <symbol id="s-send" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+ <symbol id="s-sendW" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+ <symbol id="s-eye" viewBox="0 0 24 24" fill="none" stroke="#7E5DC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="s-scene" viewBox="0 0 24 24" fill="none" stroke="#7E5DC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M9 7h6"/></symbol>
+ <symbol id="s-flower" viewBox="0 0 48 48" fill="none" stroke="#5C4A56" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="40" width="38" height="3.5" rx="1.75" fill="#5C4A56" stroke="none" opacity=".35"/><circle cx="11" cy="19" r="3.6" fill="#5C4A56" stroke="none"/><path d="M22 36L14 24M22 36L39 22M14.5 24.5L30 20"/></symbol>
+ <symbol id="s-flowerW" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="40" width="38" height="3.5" rx="1.75" fill="#fff" stroke="none" opacity=".35"/><circle cx="11" cy="19" r="3.6" fill="#fff" stroke="none"/><path d="M22 36L14 24M22 36L39 22M14.5 24.5L30 20"/></symbol>
+ <symbol id="s-dumb" viewBox="0 0 48 48" fill="none" stroke="#5C4A56" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h36"/><rect x="5" y="8" width="4" height="12" rx="1.5" fill="#5C4A56" stroke="none"/><rect x="39" y="8" width="4" height="12" rx="1.5" fill="#5C4A56" stroke="none"/><circle cx="24" cy="8.5" r="3.4" fill="#5C4A56" stroke="none"/><path d="M18 14l6 2 6-2M24 16l-4 13M20 29l9 4-4 10M20 29l-2 6 5 8"/></symbol>
+ <symbol id="s-heart" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
+ <symbol id="t-home" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="t-cal" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+ <symbol id="t-bulb" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+ <symbol id="t-user" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="t-user-on" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="t-cal-off" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+ <symbol id="t-bulb-on" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+ <symbol id="sb" viewBox="0 0 78 13"><g fill="#1F1A22"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 3.2a9.5 9.5 0 0 1 12.6 0l-1.5 1.6a7.3 7.3 0 0 0-9.6 0zM33.6 6a5.8 5.8 0 0 1 7.4 0l-1.5 1.6a3.6 3.6 0 0 0-4.4 0zM37.3 11.6l-2-2.1a2.6 2.6 0 0 1 4 0z"/><rect x="51" y="0.5" width="24" height="12" rx="3.5" fill="none" stroke="#1F1A22" stroke-opacity=".4"/><rect x="53" y="2.5" width="16" height="8" rx="2"/><rect x="76" y="4.5" width="1.6" height="4" rx=".8" fill-opacity=".4"/></g></symbol>
+ <symbol id="sbw" viewBox="0 0 78 13"><g fill="#fff"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 3.2a9.5 9.5 0 0 1 12.6 0l-1.5 1.6a7.3 7.3 0 0 0-9.6 0zM33.6 6a5.8 5.8 0 0 1 7.4 0l-1.5 1.6a3.6 3.6 0 0 0-4.4 0zM37.3 11.6l-2-2.1a2.6 2.6 0 0 1 4 0z"/><rect x="51" y="0.5" width="24" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="53" y="2.5" width="16" height="8" rx="2"/></g></symbol>
+</svg>
+
+<div class="journey">
+ <div class="step"><span class="k">1 · achar</span><h3>Guardar do Instagram</h3><p class="was">Hoje: copiar link, abrir o app, colar.</p><p class="now">Compartilhar → Viviny, um toque. Vira ideia nova ou entra numa que já existe.</p><span class="shot">telas A1 e A2</span><span class="cost">Share Extension · Xcode, sem custo</span></div>
+ <div class="step"><span class="k">2 · um lugar só</span><h3>Pauta sincronizada</h3><p class="was">Hoje: ideias no aparelho e numa página à parte.</p><p class="now">O Viviny guarda no servidor. O que a gente combina aqui entra direto na Pauta dela.</p><span class="cost decide">a decidir · servidor</span></div>
+ <div class="step"><span class="k">3 · planejar</span><h3>Roteiro em quadros</h3><p class="was">Hoje: nenhum lugar para o roteiro.</p><p class="now">Cada cena é um quadro, com o texto que aparece no vídeo do jeito que vai aparecer.</p><span class="shot">telas B e C</span><span class="cost">só tela</span></div>
+ <div class="step"><span class="k">4 · marcar o dia</span><h3>Lembrete na hora</h3><p class="was">Hoje: marca o dia e nada avisa.</p><p class="now">Notificação na hora marcada, com o nome da ideia.</p><span class="cost">notificação local · recompilar</span></div>
+ <div class="step"><span class="k">5 · gravar</span><h3>Checklist de tomadas</h3><p class="was">Hoje: o celular é a câmera e o roteiro some.</p><p class="now">Abre, olha a próxima cena, grava, volta e marca. Sabe o que falta.</p><span class="shot">tela D</span><span class="cost">só tela</span></div>
+ <div class="step"><span class="k">6 · postar</span><h3>Legenda na mão</h3><p class="was">Hoje: procurar a legenda, colar, voltar e marcar.</p><p class="now">Copiar e abrir o Instagram num toque. Ao voltar, o app pergunta se postou.</p><span class="shot">telas E e F</span><span class="cost">só tela</span></div>
+ <div class="step"><span class="k">7 · aprender</span><h3>Quantas pessoas viram</h3><p class="was">Hoje: nada.</p><p class="now">Dois dias depois, o app pede o número das visualizações e compara com os anteriores.</p><span class="shot">tela G</span><span class="cost">só tela + lembrete</span></div>
+ <div class="step"><span class="k">base</span><h3>App que não some</h3><p class="was">Hoje: para de abrir a cada 7 dias.</p><p class="now">Instalado pelo TestFlight, vale 90 dias e atualiza sem cabo.</p><span class="cost decide">a decidir · conta Apple paga</span></div>
+</div>
+
+<div class="screens">
+
+<!-- A0. No Instagram -->
+<div class="state">
+<h2>A1. De onde vem: o Reel no Instagram</h2>
+<p class="cap">Ela gosta de um Reel e toca em enviar, onde o Viviny aparece entre os apps.</p>
+<div class="phone">
+ <div class="ig"><div class="reel"></div>
+  <div class="igside"><span>♡<small>48 mil</small></span><span>💬<small>312</small></span><span class="hl">➤<small>enviar</small></span></div>
+  <div class="cap"><b>@pilatesbytee</b><br>I'm back at my desk job after 1 year away and my body has opinions!</div></div>
+ <div class="island"></div>
+ <div class="sb" style="color:#fff"><span>15:42</span><svg viewBox="0 0 78 13" width="78"><use href="#sbw"/></svg></div>
+ <div class="igsheet"><div class="grab" style="background:#3a3a3c"></div>
+  <div class="iggrid"><span><i></i>amiga 1</span><span><i></i>amiga 2</span><span><i></i>amiga 3</span><span><i></i>amiga 4</span></div>
+  <div class="igapps"><span><i class="g">🔗</i>Copiar link</span><span><i class="g">💬</i>Mensagens</span><span class="vv"><i class="v">V</i>Viviny</span><span><i class="g">⋯</i>Mais</span></div>
+ </div>
+ <div class="tapdot"></div>
+ <div class="home" style="background:#fff"></div>
+</div>
+</div>
+
+<!-- A. Capturar -->
+<div class="state">
+<h2>A2. Guardar no Viviny</h2>
+<p class="cap">O Viviny abre por cima do Instagram pra guardar o Reel como ideia nova ou referência.</p>
+<div class="phone">
+ <div class="ig"><div class="reel"></div>
+  <div class="igside"><span>♡<small>48 mil</small></span><span>💬<small>312</small></span><span class="hl">➤<small>enviar</small></span></div>
+  <div class="cap"><b>@pilatesbytee</b><br>I'm back at my desk job after 1 year away and my body has opinions!</div></div>
+ <div class="island"></div>
+ <div class="sb" style="color:#fff"><span>15:42</span><svg viewBox="0 0 78 13" width="78"><use href="#sbw"/></svg></div>
+ <div class="share">
+  <div class="grab"></div>
+  <div class="cap2"><div class="thumb"><i></i><b>▶</b></div><div class="cx"><small>Reel de @pilatesbytee</small><p>I'm back at my desk job after 1 year away and my body has opinions!</p></div></div>
+  <div class="slab">Onde guardar</div>
+  <div class="newidea on"><span class="nb"><svg><use href="#s-bulb"/></svg></span><div class="nx"><b>Ideia nova</b><div class="ttl">pausa na cadeira depois de 1 ano<span class="caret"></span></div></div><span class="ck"><svg><use href="#checkW"/></svg></span></div>
+  <div class="slab">Ou juntar a uma ideia</div>
+  <div class="exist"><span class="mini"><div class="rw" style="width:36px;height:36px"><svg viewBox="0 0 84 84" class="rs" style="width:36px;height:36px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="#7E5DC6" stroke-width="10" stroke-dasharray="213.6" stroke-dashoffset="106.8"/></svg><svg class="ri" style="width:10px;height:10px"><use href="#None"/></svg></div><svg><use href="#s-cam"/></svg></span><div class="ex"><b>minha pausa sem sair da cadeira</b><small>vou gravar · 2 referências</small></div><span class="plus">+</span></div>
+  <div class="exist"><span class="mini"><div class="rw" style="width:36px;height:36px"><svg viewBox="0 0 84 84" class="rs" style="width:36px;height:36px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="#7E5DC6" stroke-width="10" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg><svg class="ri" style="width:10px;height:10px"><use href="#None"/></svg></div><svg><use href="#s-bulb"/></svg></span><div class="ex"><b>3 exercícios depois de 8h no computador</b><small>ideia · sem referência</small></div><span class="plus">+</span></div>
+  <div class="pill">Guardar e voltar pro Reel</div>
+ </div>
+ <div class="home" style="background:#1F1A22"></div>
+</div>
+</div>
+
+<!-- B. Ideia vazia -->
+<div class="state">
+<h2>B. Ideia recém-guardada</h2>
+<p class="cap">A ideia acabou de chegar e o próximo passo é escrever o roteiro.</p>
+<div class="phone"><div class="bg"></div><div class="island"></div>
+ <div class="sb"><span>15:43</span><svg viewBox="0 0 78 13" width="78"><use href="#sb"/></svg></div>
+ <div class="scroll">
+  <div class="top"><div class="circle"><svg><use href="#i-back"/></svg></div><span class="tt">Ideia</span><div class="circle"><svg><use href="#i-more"/></svg></div></div>
+  <div class="dc"><div class="dch"><span>Ideia · guardada hoje</span><span style="display:flex;gap:6px;align-items:center"></span></div><div class="dct sm">usei o roller todo dia por uma semana</div><div class="track"><div class="st on"><span class="dot"><svg><use href="#s-bulbW"/></svg></span>Ideia</div><div class="st "><span class="dot"><svg><use href="#s-cam"/></svg></span>Vou gravar</div><div class="st "><span class="dot"><svg><use href="#s-film"/></svg></span>Gravei</div><div class="st "><span class="dot"><svg><use href="#s-send"/></svg></span>Postei</div></div><div class="dcf2"><span><b>0</b> cenas · <b>1</b> referência</span><span class="go">sem dia marcado</span></div></div>
+
+  <div class="sec"><h4>Roteiro</h4></div>
+  <div class="board">
+   <div class="addline"><span class="slot"><svg><use href="#i-plus"/></svg></span>Primeira cena</div>
+  </div>
+
+  <div class="sec"><h4>Referências</h4></div>
+  <div class="refs">
+   <a><span style="color:var(--ink);max-width:none">@alexisemilythompson<em class="origin">de onde veio</em></span><span>instagram.com/reel/DOTk…</span></a>
+  </div>
+  <span class="textlink">Juntar outra referência</span>
+ </div>
+ <div class="dock"><div class="pill">Escrever o roteiro</div></div>
+ <div class="home"></div>
+</div>
+</div>
+
+<!-- C. Roteiro pronto -->
+<div class="state">
+<h2>C. Roteiro escrito</h2>
+<p class="cap">O roteiro em quadros, com o texto do jeito que vai aparecer no vídeo.</p>
+<div class="phone"><div class="bg"></div><div class="island"></div>
+ <div class="sb"><span>15:50</span><svg viewBox="0 0 78 13" width="78"><use href="#sb"/></svg></div>
+ <div class="scroll">
+  <div class="top"><div class="circle"><svg><use href="#i-back"/></svg></div><span class="tt">Ideia</span><div class="circle"><svg><use href="#i-more"/></svg></div></div>
+  <div class="dc"><div class="dch"><span>Ideia</span><span style="display:flex;gap:6px;align-items:center"></span></div><div class="dct sm">minha pausa sem sair da cadeira</div><div class="track"><div class="st on"><span class="dot"><svg><use href="#s-bulbW"/></svg></span>Ideia</div><div class="st "><span class="dot"><svg><use href="#s-cam"/></svg></span>Vou gravar</div><div class="st "><span class="dot"><svg><use href="#s-film"/></svg></span>Gravei</div><div class="st "><span class="dot"><svg><use href="#s-send"/></svg></span>Postei</div></div><div class="dcf2"><span><b>5</b> cenas · <b>2</b> referências</span><span class="go">sem dia marcado</span></div></div>
+
+  <div class="sec"><h4>Roteiro</h4><span>5 cenas</span></div>
+  <div class="board">
+   <div class="scene"><div class="frame"><b>1</b></div><div class="x">Na mesa trabalhando, de costas</div></div>
+   <div class="scene"><div class="frame"><i></i><b>2</b></div><div class="x"><span class="onvid">inclinação lateral</span></div></div>
+   <div class="scene"><div class="frame"><i></i><b>3</b></div><div class="x"><span class="onvid">gato-vaca sentada</span></div></div>
+   <div class="scene"><div class="frame"><i></i><b>4</b></div><div class="x"><span class="onvid">torção</span></div></div>
+   <div class="scene"><div class="frame"><b>5</b></div><div class="x">Volta pro teclado</div></div>
+   <div class="addline"><span class="slot"><svg><use href="#i-plus"/></svg></span>Cena</div>
+  </div>
+
+  <div class="sec"><h4>Como gravar</h4></div>
+  <div class="flat">Celular apoiado atrás, de lado, pegando mesa e janela, cada exercício 3 vezes</div>
+
+  <div class="sec"><h4>Legenda</h4></div>
+  <div class="flat soft">dia inteiro programando e meu corpo tem opiniões. essa é a pausa que faço sem sair da cadeira</div>
+
+  <div class="sec"><h4>Referências</h4></div>
+  <div class="refs">
+   <a><span style="color:var(--ink);max-width:none">@pilatesbytee<em class="origin">de onde veio</em></span><span>instagram.com/reel/DfkY…</span></a>
+   <a><span style="color:var(--ink);max-width:none">@pilates.withregina</span><span>instagram.com/reel/DgY0…</span></a>
+  </div>
+ </div>
+ <div class="dock"><div class="pill">Marcar pra gravar</div></div>
+ <div class="home"></div>
+</div>
+</div>
+
+<!-- D. Gravando -->
+<div class="state">
+<h2>D. Hora de gravar</h2>
+<p class="cap">Na hora de gravar, as tomadas viram uma lista pra ir marcando.</p>
+<div class="phone"><div class="bg"></div><div class="island"></div>
+ <div class="sb"><span>15:06</span><svg viewBox="0 0 78 13" width="78"><use href="#sb"/></svg></div>
+ <div class="scroll">
+  <div class="top"><div class="circle"><svg><use href="#i-back"/></svg></div><span class="tt">Ideia</span><div class="circle"><svg><use href="#i-more"/></svg></div></div>
+  <div class="dc"><div class="dch"><span>Hoje, 15h</span><span style="display:flex;gap:6px;align-items:center"><span class="streak">gravando agora</span></span></div><div class="dct sm">minha pausa sem sair da cadeira</div><div class="hrow"><div class="rw" style="width:72px;height:72px"><svg viewBox="0 0 84 84" class="rs" style="width:72px;height:72px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="#7E5DC6" stroke-width="9" stroke-dasharray="213.6" stroke-dashoffset="128.2"/></svg><span class="rtxt">2/5</span></div><div class="hx"><b>2 de 5 tomadas</b><span>Próxima: gato-vaca sentada</span></div></div><div class="track"><div class="st done"><span class="dot"><svg><use href="#checkW"/></svg></span>Ideia</div><div class="st on"><span class="dot"><svg><use href="#s-camW"/></svg></span>Vou gravar</div><div class="st "><span class="dot"><svg><use href="#s-film"/></svg></span>Gravei</div><div class="st "><span class="dot"><svg><use href="#s-send"/></svg></span>Postei</div></div></div>
+
+  <div class="sec"><h4>Tomadas</h4></div>
+  <div class="board">
+   <div class="take done"><span class="check on"><svg><use href="#i-check"/></svg></span><div class="x">Na mesa trabalhando, de costas</div></div>
+   <div class="take done"><span class="check on"><svg><use href="#i-check"/></svg></span><div class="x">inclinação lateral<small>aparece escrito</small></div></div>
+   <div class="take"><span class="check"></span><div class="x">gato-vaca sentada<small>aparece escrito</small></div></div>
+   <div class="take"><span class="check"></span><div class="x">torção<small>aparece escrito</small></div></div>
+   <div class="take"><span class="check"></span><div class="x">Volta pro teclado</div></div>
+  </div>
+ </div>
+ <div class="dock"><div class="pill">Gravei tudo</div></div>
+ <div class="home"></div>
+</div>
+</div>
+
+<!-- E. Gravei -->
+<div class="state">
+<h2>E. Gravado, hora de postar</h2>
+<p class="cap">Tudo gravado, com a legenda pronta pra copiar e postar.</p>
+<div class="phone"><div class="bg"></div><div class="island"></div>
+ <div class="sb"><span>18:30</span><svg viewBox="0 0 78 13" width="78"><use href="#sb"/></svg></div>
+ <div class="scroll">
+  <div class="top"><div class="circle"><svg><use href="#i-back"/></svg></div><span class="tt">Ideia</span><div class="circle"><svg><use href="#i-more"/></svg></div></div>
+  <div class="dc"><div class="dch"><span>Gravado hoje</span><span style="display:flex;gap:6px;align-items:center"></span></div><div class="dct sm">minha pausa sem sair da cadeira</div><div class="track"><div class="st done"><span class="dot"><svg><use href="#checkW"/></svg></span>Ideia</div><div class="st done"><span class="dot"><svg><use href="#checkW"/></svg></span>Vou gravar</div><div class="st on"><span class="dot"><svg><use href="#s-filmW"/></svg></span>Gravei</div><div class="st "><span class="dot"><svg><use href="#s-send"/></svg></span>Postei</div></div><div class="dcf2"><span><b>5 de 5</b> tomadas</span><span class="go">legenda pronta</span></div></div>
+
+  <div class="sec"><h4>Legenda</h4></div>
+  <div class="caption">dia inteiro programando e meu corpo tem opiniões. essa é a pausa que faço sem sair da cadeira
+   <div class="foot"><span>118 caracteres</span><span class="copy"><svg><use href="#i-copy"/></svg>Copiar</span></div>
+  </div>
+
+  <div class="sec"><h4>Roteiro</h4><span>5 cenas</span></div>
+  <div class="flat soft">Na mesa · inclinação lateral · gato-vaca sentada · torção · volta pro teclado</div>
+ </div>
+ <div class="dock"><div class="pill">Copiar e abrir o Instagram</div></div>
+ <div class="home"></div>
+</div>
+</div>
+
+<!-- F. Voltou do Instagram -->
+<div class="state">
+<h2>F. Voltou do Instagram</h2>
+<p class="cap">De volta do Instagram, o app pergunta se ela postou.</p>
+<div class="phone"><div class="bg"></div><div class="island"></div>
+ <div class="sb"><span>18:41</span><svg viewBox="0 0 78 13" width="78"><use href="#sb"/></svg></div>
+ <div class="scroll">
+  <div class="top"><div class="circle"><svg><use href="#i-back"/></svg></div><span class="tt">Ideia</span><div class="circle"><svg><use href="#i-more"/></svg></div></div>
+  <div class="dc"><div class="dch"><span>Gravado hoje</span><span style="display:flex;gap:6px;align-items:center"></span></div><div class="dct sm">minha pausa sem sair da cadeira</div><div class="track"><div class="st done"><span class="dot"><svg><use href="#checkW"/></svg></span>Ideia</div><div class="st done"><span class="dot"><svg><use href="#checkW"/></svg></span>Vou gravar</div><div class="st on"><span class="dot"><svg><use href="#s-filmW"/></svg></span>Gravei</div><div class="st "><span class="dot"><svg><use href="#s-send"/></svg></span>Postei</div></div></div>
+  <div class="ask">
+   <p>Postou?</p>
+   <small>Cole o link do post, se quiser</small>
+   <div class="field"><small>Link do post</small><div style="font-size:15px;font-weight:500;letter-spacing:0">instagram.com/reel/Dh2…<span class="caret"></span></div></div>
+   <div class="row"><span class="b">Ainda não</span><span class="b main">Postei</span></div>
+  </div>
+  <div class="sec"><h4>Legenda</h4></div>
+  <div class="flat soft">dia inteiro programando e meu corpo tem opiniões. essa é a pausa que faço sem sair da cadeira</div>
+ </div>
+ <div class="home"></div>
+</div>
+</div>
+
+<!-- G. Aprender -->
+<div class="state">
+<h2>G. Dois dias depois</h2>
+<p class="cap">Dois dias depois, quantas pessoas viram, comparado com os últimos posts.</p>
+<div class="phone"><div class="bg"></div><div class="island"></div>
+ <div class="sb"><span>10:12</span><svg viewBox="0 0 78 13" width="78"><use href="#sb"/></svg></div>
+ <div class="scroll">
+  <div class="top"><div class="circle"><svg><use href="#i-back"/></svg></div><span class="tt">Ideia</span><div class="circle"><svg><use href="#i-more"/></svg></div></div>
+  <div class="dc"><div class="dch"><span>Postado sábado, 18h41</span><span style="display:flex;gap:6px;align-items:center"><span class="sharebtn" aria-label="Levar pro story"><svg><use href="#share"/></svg></span></span></div><div class="dct sm">minha pausa sem sair da cadeira</div><div class="track"><div class="st done"><span class="dot"><svg><use href="#checkW"/></svg></span>Ideia</div><div class="st done"><span class="dot"><svg><use href="#checkW"/></svg></span>Vou gravar</div><div class="st done"><span class="dot"><svg><use href="#checkW"/></svg></span>Gravei</div><div class="st on"><span class="dot"><svg><use href="#s-sendW"/></svg></span>Postei</div></div><div class="hrow"><div class="hx"><b>1.240 pessoas viram</b><span>Seu mais visto entre os últimos quatro</span></div></div><div class="cbars"><div><i style="height:30%"></i><small>kit</small></div><div><i style="height:42%"></i><small>8h sentada</small></div><div><i style="height:37%"></i><small>lombar</small></div><div class="on"><i style="height:100%"></i><small>cadeira</small></div></div></div>
+
+  <div class="sec"><h4>Atualizar o número</h4></div>
+  <div class="field" style="margin-top:0"><small>Visualizações</small><div>1.240<span class="caret"></span></div></div>
+
+  <div class="sec"><h4>Post</h4></div>
+  <div class="refs"><a><span style="color:var(--ink);max-width:none">Abrir no Instagram</span><span>instagram.com/reel/Dh2…</span></a></div>
+ </div>
+ <div class="home"></div>
+</div>
+</div>
+
+<!-- H. Pauta -->
+<div class="state">
+<h2>H. Pauta com tudo isso</h2>
+<p class="cap">A Pauta começa pela próxima gravação e agrupa as ideias por etapa.</p>
+<div class="phone"><div class="bg"></div><div class="island"></div>
+ <div class="sb"><span>09:30</span><svg viewBox="0 0 78 13" width="78"><use href="#sb"/></svg></div>
+ <div class="scroll" style="padding-bottom:120px">
+  <div class="title" style="margin-top:14px">Pauta</div>
+  <div class="dc"><div class="dch"><span>Próxima gravação</span><span style="display:flex;gap:6px;align-items:center"><span class="streak">hoje, 15h</span></span></div><div class="dct sm">minha pausa sem sair da cadeira</div><div class="hrow"><div class="rw" style="width:64px;height:64px"><svg viewBox="0 0 84 84" class="rs" style="width:64px;height:64px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="#7E5DC6" stroke-width="9" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg><span class="rtxt">0/5</span></div><div class="hx"><b>5 tomadas</b><span>Celular atrás, de lado, uns 20 minutos</span></div></div><div class="dcf2"><span><b>2</b> pra gravar · <b>6</b> ideias · <b>1</b> postada</span><span class="go">Abrir</span></div></div>
+  <div class="group"><h4>Vou gravar <span>1 sem dia</span></h4>
+   <div class="list">
+        <div class="item"><span class="itile"><div class="rw" style="width:36px;height:36px"><svg viewBox="0 0 84 84" class="rs" style="width:36px;height:36px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="#7E5DC6" stroke-width="10" stroke-dasharray="213.6" stroke-dashoffset="106.8"/></svg><svg class="ri" style="width:10px;height:10px"><use href="#None"/></svg></div><svg><use href="#s-cam"/></svg></span><div class="x"><b>3 exercícios que faço depois de 8h no computador</b><span>falta marcar o dia</span></div></div>
+   </div>
+  </div>
+  <div class="group"><h4>Ideia <span>6</span></h4>
+   <div class="list">
+    <div class="item"><span class="itile"><div class="rw" style="width:36px;height:36px"><svg viewBox="0 0 84 84" class="rs" style="width:36px;height:36px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="#7E5DC6" stroke-width="10" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg><svg class="ri" style="width:10px;height:10px"><use href="#None"/></svg></div><svg><use href="#s-bulb"/></svg></span><div class="x"><b>o que faço quando a lombar reclama no meio do expediente</b><span>sem roteiro</span></div></div>
+    <div class="item"><span class="itile"><div class="rw" style="width:36px;height:36px"><svg viewBox="0 0 84 84" class="rs" style="width:36px;height:36px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="#7E5DC6" stroke-width="10" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg><svg class="ri" style="width:10px;height:10px"><use href="#None"/></svg></div><svg><use href="#s-bulb"/></svg></span><div class="x"><b>minha pausa de 5 minutos entre reuniões</b><span>sem roteiro</span></div></div>
+    <div class="item"><span class="itile"><div class="rw" style="width:36px;height:36px"><svg viewBox="0 0 84 84" class="rs" style="width:36px;height:36px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="#7E5DC6" stroke-width="10" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg><svg class="ri" style="width:10px;height:10px"><use href="#None"/></svg></div><svg><use href="#s-bulb"/></svg></span><div class="x"><b>o exercício que a professora passou pro meu pescoço</b><span>sem roteiro</span></div></div>
+    <div class="item"><span class="itile"><div class="rw" style="width:36px;height:36px"><svg viewBox="0 0 84 84" class="rs" style="width:36px;height:36px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="#7E5DC6" stroke-width="10" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg><svg class="ri" style="width:10px;height:10px"><use href="#None"/></svg></div><svg><use href="#s-bulb"/></svg></span><div class="x"><b>usei o roller todo dia por uma semana</b><span>sem roteiro</span></div></div>
+    <div class="item"><span class="itile"><div class="rw" style="width:36px;height:36px"><svg viewBox="0 0 84 84" class="rs" style="width:36px;height:36px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="#7E5DC6" stroke-width="10" stroke-dasharray="213.6" stroke-dashoffset="213.6"/></svg><svg class="ri" style="width:10px;height:10px"><use href="#None"/></svg></div><svg><use href="#s-bulb"/></svg></span><div class="x"><b>3 exercícios que faço antes de abrir o notebook</b><span>sem roteiro</span></div></div>
+    <div class="item"><span class="itile"><div class="rw" style="width:36px;height:36px"><svg viewBox="0 0 84 84" class="rs" style="width:36px;height:36px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="#7E5DC6" stroke-width="10" stroke-dasharray="213.6" stroke-dashoffset="160.2"/></svg><svg class="ri" style="width:10px;height:10px"><use href="#None"/></svg></div><svg><use href="#s-scene"/></svg></span><div class="x"><b>comprei o básico pra fazer pilates em casa</b><span>roteiro de 7 cenas</span></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="tabbar2"><span><svg><use href="#t-home"/></svg></span><span><svg><use href="#t-cal-off"/></svg></span><span class="on"><svg><use href="#t-bulb-on"/></svg></span><span><svg><use href="#t-user"/></svg></span></div>
+ <div class="home"></div>
+</div>
+</div>
+
+</div>
+
+<div class="plan">
+<section><h3>A tarefa de cada etapa</h3><ol><li><b>Ideia:</b> escrever o roteiro, depois marcar o dia</li><li><b>Vou gravar:</b> saber a próxima tomada e marcar a feita</li><li><b>Gravei:</b> postar com a legenda pronta</li><li><b>Postei:</b> anotar quantas pessoas viram</li></ol></section>
+<section><h3>O que mudou da v1</h3><ul><li>A tela muda com a etapa; uma pílula escura por tela, fixa embaixo</li><li>Roteiro como quadros, com o texto do vídeo do jeito que sai</li><li>Checklist de tomadas no lugar da duração por cena</li><li>"Editar" virou "Gravei", que é o que ela faz</li><li>Referência é linha de texto, sem ícone repetido</li><li>Sem cor fora da paleta; rótulo do vídeo em branco com contorno</li><li>Espaço entre seções (32) bem maior que dentro (8 a 12)</li><li>Moldura em 440 pt, com barra de status de verdade</li></ul></section>
+<section><h3>Estados</h3><ul><li><b>Vazio:</b> B (só o convite da primeira cena)</li><li><b>Pouco:</b> roteiro com 1 cena: o quadro único e o "+ Cena"</li><li><b>Real:</b> C, D, E e H com as ideias dela</li><li><b>Cheio:</b> título de duas linhas (H), 7 cenas (kit)</li><li><b>Quebrado:</b> Instagram não abre: toast "Não consegui abrir o Instagram", a legenda já foi copiada</li><li><b>Dia 1:</b> Pauta vazia vira "Guarde um Reel pelo Compartilhar"</li><li><b>Dia 30:</b> a comparação de G passa a usar os últimos quatro</li></ul></section>
+<section><h3>Saídas</h3><ul><li>Tudo aplica ao vivo: voltar, arrastar ou fechar nunca perde o que foi escrito</li><li>Mudar de etapa é reversível, com Desfazer no toast</li><li>Apagar a ideia fica no menu "…" e pergunta antes</li><li>"Ainda não" em F não pergunta de novo até ela abrir o Instagram pelo app outra vez</li></ul></section>
+<section><h3>Modelo (proposta)</h3><ul><li><code>Inspiration.url</code> opcional; o atual vira a primeira de <code>refs</code></li><li><code>scenes: { text, onVideo }[]</code> e <code>takesDone: number[]</code></li><li><code>shootingNotes</code>, <code>caption</code>, <code>views</code>, <code>viewsAt</code></li><li>Etapa <code>gravei</code> entre <code>gravar</code> e <code>postado</code></li><li>Tudo com <code>normalize*</code>: ideia antiga abre igual</li></ul></section>
+<section><h3>Peças novas (perguntar antes, regra do repo)</h3><ul><li>Cartão da ideia no padrão do cartão do dia: degradê, título, trilha de etapas com ícone, resumo embaixo</li><li>Anel de tomadas (D) e anel por ideia na Pauta (H), mesma peça dos anéis do Hoje</li><li>Resultado com barras dentro do cartão e botão de levar pro story (G)</li><li>Linha de quadro (cena com miniatura 9:16)</li><li>Linha de tomada com check de 44 pt</li><li>Barra fixa de ação embaixo (dock)</li><li>Cartão de pergunta (F)</li><li>Share Extension</li></ul></section>
+</div>
+</div>
+</body>
+</html>

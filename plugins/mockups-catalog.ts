@@ -41,6 +41,7 @@ const PRODUCTS: ProductSource[] = [
   {id: 'shop', label: 'Shop', galleryFile: 'docs/shop/produto/mockups.mdx', galleryDoc: '/docs/shop/produto/mockups'},
   {id: 'chef', label: 'Chef', galleryFile: 'docs/confeitaria/produto/mockups.mdx', galleryDoc: '/docs/confeitaria/produto/mockups'},
   {id: 'techcare', label: 'TechCare', galleryFile: 'docs/techcare/produto/mockups.mdx', galleryDoc: '/docs/techcare/produto/mockups'},
+  {id: 'viviny', label: 'Viviny', galleryFile: 'docs/viviny/produto/mockups.mdx', galleryDoc: '/docs/viviny/produto/mockups'},
 ];
 
 const UNLISTED_SECTION = 'Fora da galeria';

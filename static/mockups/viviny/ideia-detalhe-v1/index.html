@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viviny · Detalhe da ideia</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FDFAF7;--lilac:#EFE3F1;--peach:#FBE4D5;--glow:#FAE8DC;--sel:#F9D8CC;--surface:#fff;--muted:#F3EEF1;--ink:#1F1A22;--soft:#6E626B;--faint:#A99CA4;--accent:#7E5DC6;--picked:#EFE4F3;--line:#EFE8EC;--shadow:0 6px 18px rgba(63,44,53,.07)}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:#ECE6EA;color:var(--ink);padding:32px 24px 64px}
+.page{max-width:1640px;margin:0 auto}
+h1{font-size:28px;font-weight:600;letter-spacing:-.6px}
+.lead{color:var(--soft);margin:6px 0 28px;font-size:15px;max-width:760px;line-height:1.5}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.state{width:390px}
+.state h2{font-size:15px;font-weight:600;margin-bottom:4px}
+.state p.cap{font-size:13px;color:var(--soft);margin-bottom:12px;line-height:1.45;min-height:38px}
+.phone{width:390px;height:844px;border-radius:48px;background:var(--cream);overflow:hidden;position:relative;box-shadow:0 0 0 10px #1F1A22,0 30px 60px rgba(31,26,34,.25);background-image:radial-gradient(120% 50% at 0% 0%,var(--lilac),transparent 60%),radial-gradient(90% 40% at 100% 10%,var(--glow),transparent 60%)}
+.sb{height:54px;display:flex;justify-content:space-between;align-items:center;padding:14px 32px 0;font-size:15px;font-weight:600}
+.scroll{position:absolute;top:54px;bottom:0;left:0;right:0;overflow-y:auto;padding:6px 18px 40px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.circle{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.86);display:grid;place-items:center;box-shadow:var(--shadow)}
+.circle svg{width:16px;height:16px}
+.top b{font-size:15px;font-weight:600}
+.head{border-radius:22px;padding:18px 17px 15px;background:linear-gradient(135deg,var(--lilac),var(--glow) 55%,var(--sel))}
+.head .t{font-size:21px;font-weight:600;letter-spacing:-.4px;line-height:1.22}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.chip{padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.62);font-size:12px;font-weight:600;color:var(--soft)}
+.stages{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--muted);margin:12px 0 10px}
+.stage{flex:1;text-align:center;padding:9px 0;border-radius:99px;font-size:13px;font-weight:500;color:var(--soft)}
+.stage.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+.booked{padding:10px 13px;border-radius:15px;background:var(--picked);font-size:13px;font-weight:600;color:var(--accent);margin-bottom:9px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:17px 2px 8px;font-size:13px;font-weight:600;color:var(--soft)}
+.sec span{font-weight:500;color:var(--faint)}
+.card{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.scene{display:flex;gap:12px;align-items:baseline;padding:12px 15px;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.scene:first-child{border-top:0}
+.scene .n{width:18px;flex:none;color:var(--faint);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.scene .x{flex:1}
+.scene .d{color:var(--soft);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scene.lbl .x b{display:inline-block;padding:1px 8px;border-radius:7px;background:#E5F2DF;font-weight:600;font-size:13px;margin-right:6px}
+.add{display:flex;gap:10px;align-items:center;padding:12px 15px;border-top:1px solid var(--line);color:var(--accent);font-size:14px;font-weight:600}
+.add svg{width:16px;height:16px}
+.text{padding:14px 15px;font-size:14px;line-height:1.5}
+.text .foot{display:flex;justify-content:flex-end;margin-top:8px}
+.copy{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--accent)}
+.copy svg{width:14px;height:14px}
+.ref{display:flex;gap:12px;align-items:center;padding:12px 15px;border-top:1px solid var(--line)}
+.ref:first-child{border-top:0}
+.ref .ic{width:34px;height:34px;border-radius:11px;background:var(--muted);display:grid;place-items:center;flex:none}
+.ref .ic svg{width:15px;height:15px}
+.ref .w{flex:1;min-width:0}
+.ref .w b{display:block;font-size:14px;font-weight:600}
+.ref .w span{display:block;font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ref .tag{font-size:11.5px;color:var(--soft);background:var(--muted);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.info{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.6);font-size:13px;color:var(--soft);line-height:1.4}
+.action{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);margin-top:8px}
+.action .ai{width:34px;height:34px;border-radius:50%;background:var(--muted);display:grid;place-items:center;flex:none}
+.action .ai svg{width:15px;height:15px}
+.action.strong .ai{background:var(--ink)}
+.action.strong .ai svg{stroke:#fff}
+.action b{display:block;font-size:15px;font-weight:600}
+.action span{display:block;font-size:12px;color:var(--soft);margin-top:1px}
+.empty{display:flex;gap:12px;align-items:center;padding:13px 15px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.empty:first-child{border-top:0}
+.empty .plus{width:28px;height:28px;border-radius:50%;border:1.5px dashed var(--faint);display:grid;place-items:center;flex:none;color:var(--faint);font-weight:600}
+.empty b{color:var(--ink);font-weight:600;display:block}
+.empty span{font-size:12px;color:var(--faint)}
+.dim{position:absolute;inset:0;background:rgba(31,26,34,.32)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:28px 28px 0 0;padding:10px 18px 30px}
+.grab{width:38px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.sheet h3{font-size:21px;font-weight:600;letter-spacing:-.4px;margin-bottom:14px}
+.field{background:var(--surface);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);margin-bottom:12px}
+.field small{display:block;font-size:12px;color:var(--faint);margin-bottom:2px}
+.field div{font-size:15px}
+.caret{display:inline-block;width:2px;height:17px;background:var(--accent);vertical-align:-3px;margin-left:1px}
+.lab{font-size:13px;font-weight:600;color:var(--soft);margin:4px 2px 8px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pill{padding:9px 14px;border-radius:99px;background:var(--surface);box-shadow:var(--shadow);font-size:14px;font-weight:500}
+.pill.on{background:linear-gradient(135deg,var(--sel),#F1D2E2);font-weight:600;color:#5C4A56}
+.btn{display:block;text-align:center;padding:15px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;margin-top:6px}
+.kb{position:absolute;left:0;right:0;bottom:0;height:0}
+.posted{padding:12px 14px;border-radius:16px;background:var(--picked);font-size:13px;color:var(--accent);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.plan{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+.plan section{background:#fff;border-radius:18px;padding:20px 22px}
+.plan h3{font-size:16px;font-weight:600;margin-bottom:10px}
+.plan ol,.plan ul{padding-left:20px;font-size:14px;line-height:1.55;color:#3a3138}
+.plan li{margin-bottom:4px}
+.plan p{font-size:14px;line-height:1.55;color:#3a3138}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Detalhe da ideia</h1>
+<p class="lead">A ideia vira um roteiro que dá pra gravar: cenas com duração, legenda pronta pra copiar, como gravar e várias referências. Dados reais da ideia "minha pausa sem sair da cadeira".</p>
+
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="back" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+ <symbol id="trash" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="#7E5DC6" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24" fill="none" stroke="#7E5DC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+ <symbol id="link" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+ <symbol id="cal" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 14v4M10 16h4"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></symbol>
+</svg>
+
+<div class="row">
+
+<!-- 1. Completa -->
+<div class="state">
+<h2>1. Com roteiro, em Vou gravar</h2>
+<p class="cap">O caso principal. O roteiro vem logo depois da etapa: é o que ela precisa ter na mão na hora de gravar.</p>
+<div class="phone"><div class="sb"><span>19:20</span><span>●●● ▮</span></div>
+<div class="scroll">
+ <div class="top"><div class="circle"><svg><use href="#back"/></svg></div><b>Ideia</b><div class="circle"><svg><use href="#trash"/></svg></div></div>
+ <div class="head"><div class="t">minha pausa sem sair da cadeira</div><div class="chips"><span class="chip">Instagram</span><span class="chip">home office</span><span class="chip">pilates</span></div></div>
+ <div class="stages"><div class="stage">Ideia</div><div class="stage on">Vou gravar</div><div class="stage">Editar</div><div class="stage">Postei</div></div>
+ <div class="booked">No seu dia, quinta às 15h.</div>
+
+ <div class="sec">Roteiro <span>17s</span></div>
+ <div class="card">
+  <div class="scene"><span class="n">1</span><span class="x">Na mesa trabalhando, de costas</span><span class="d">2s</span></div>
+  <div class="scene lbl"><span class="n">2</span><span class="x"><b>inclinação lateral</b></span><span class="d">4s</span></div>
+  <div class="scene lbl"><span class="n">3</span><span class="x"><b>gato-vaca sentada</b></span><span class="d">4s</span></div>
+  <div class="scene lbl"><span class="n">4</span><span class="x"><b>torção</b></span><span class="d">4s</span></div>
+  <div class="scene"><span class="n">5</span><span class="x">Volta pro teclado</span><span class="d">3s</span></div>
+  <div class="add"><svg><use href="#plus"/></svg>Cena</div>
+ </div>
+
+ <div class="sec">Como gravar</div>
+ <div class="card"><div class="text">Celular apoiado atrás, de lado, pegando mesa e janela. Cada exercício 3 vezes.</div></div>
+
+ <div class="sec">Legenda</div>
+ <div class="card"><div class="text">dia inteiro programando e meu corpo tem opiniões. essa é a pausa que faço sem sair da cadeira<div class="foot"><span class="copy"><svg><use href="#copy"/></svg>Copiar</span></div></div></div>
+
+ <div class="sec">Referências <span>2</span></div>
+ <div class="card">
+  <div class="ref"><div class="ic"><svg><use href="#link"/></svg></div><div class="w"><b>@pilatesbytee</b><span>instagram.com/reel/DfkYRVmumaT</span></div><span class="tag">de onde veio</span></div>
+  <div class="ref"><div class="ic"><svg><use href="#link"/></svg></div><div class="w"><b>@pilates.withregina</b><span>instagram.com/reel/DgY0S7gzpDz</span></div></div>
+  <div class="add"><svg><use href="#plus"/></svg>Referência</div>
+ </div>
+
+ <div class="action strong"><div class="ai"><svg><use href="#cal"/></svg></div><div><b>Gravar em outro dia</b><span>escolhe outro dia</span></div></div>
+ <div class="action"><div class="ai"><svg><use href="#up"/></svg></div><div><b>Já postei</b><span>sai da fila e fica no histórico</span></div></div>
+</div></div>
+</div>
+
+<!-- 2. Recem salva -->
+<div class="state">
+<h2>2. Recém-salva, só com o link</h2>
+<p class="cap">Vazio. Nada de cartão em branco: três convites quietos, na ordem em que ela vai precisar.</p>
+<div class="phone"><div class="sb"><span>19:20</span><span>●●● ▮</span></div>
+<div class="scroll">
+ <div class="top"><div class="circle"><svg><use href="#back"/></svg></div><b>Ideia</b><div class="circle"><svg><use href="#trash"/></svg></div></div>
+ <div class="head"><div class="t">usei o roller todo dia por uma semana</div><div class="chips"><span class="chip">Instagram</span><span class="chip">roller</span></div></div>
+ <div class="stages"><div class="stage on">Ideia</div><div class="stage">Vou gravar</div><div class="stage">Editar</div><div class="stage">Postei</div></div>
+
+ <div class="sec">Pra gravar</div>
+ <div class="card">
+  <div class="empty"><div class="plus">+</div><div><b>Roteiro</b><span>as cenas, na ordem</span></div></div>
+  <div class="empty"><div class="plus">+</div><div><b>Como gravar</b><span>câmera, luz, quantas vezes</span></div></div>
+  <div class="empty"><div class="plus">+</div><div><b>Legenda</b><span>o texto do post</span></div></div>
+ </div>
+
+ <div class="sec">Referências <span>1</span></div>
+ <div class="card">
+  <div class="ref"><div class="ic"><svg><use href="#link"/></svg></div><div class="w"><b>@alexisemilythompson</b><span>instagram.com/reel/DOTkEK8jtNX</span></div><span class="tag">de onde veio</span></div>
+  <div class="add"><svg><use href="#plus"/></svg>Referência</div>
+ </div>
+
+ <div class="sec">De onde ela veio</div>
+ <div class="info">Guardada ontem, num dia de pilates.</div>
+
+ <div class="action strong"><div class="ai"><svg><use href="#cal"/></svg></div><div><b>Marcar pra gravar</b><span>escolhe o dia e entra no seu dia</span></div></div>
+ <div class="action"><div class="ai"><svg><use href="#up"/></svg></div><div><b>Já postei</b><span>sai da fila e fica no histórico</span></div></div>
+</div></div>
+</div>
+
+<!-- 3. Editando cena -->
+<div class="state">
+<h2>3. Escrevendo uma cena</h2>
+<p class="cap">Folha curta. O texto se escreve; a duração e o rótulo se escolhem num toque. Grava ao fechar, como o resto do app.</p>
+<div class="phone"><div class="sb"><span>19:21</span><span>●●● ▮</span></div>
+<div class="scroll">
+ <div class="top"><div class="circle"><svg><use href="#back"/></svg></div><b>Ideia</b><div class="circle"><svg><use href="#trash"/></svg></div></div>
+ <div class="head"><div class="t">minha pausa sem sair da cadeira</div></div>
+ <div class="stages"><div class="stage">Ideia</div><div class="stage on">Vou gravar</div><div class="stage">Editar</div><div class="stage">Postei</div></div>
+ <div class="sec">Roteiro</div>
+ <div class="card"><div class="scene"><span class="n">1</span><span class="x">Na mesa trabalhando, de costas</span><span class="d">2s</span></div><div class="scene lbl"><span class="n">2</span><span class="x"><b>inclinação lateral</b></span><span class="d">4s</span></div></div>
+</div>
+<div class="dim"></div>
+<div class="sheet">
+ <div class="grab"></div>
+ <h3>Cena 3</h3>
+ <div class="field"><small>O que aparece</small><div>gato-vaca sentada<span class="caret"></span></div></div>
+ <div class="lab">Aparece escrito no vídeo</div>
+ <div class="pills"><span class="pill on">Como rótulo</span><span class="pill">Não</span></div>
+ <div class="lab">Duração</div>
+ <div class="pills"><span class="pill">2s</span><span class="pill">3s</span><span class="pill on">4s</span><span class="pill">5s</span><span class="pill">mais</span></div>
+ <div class="btn">Pronto</div>
+</div>
+</div>
+</div>
+
+<!-- 4. Postado -->
+<div class="state">
+<h2>4. Postada</h2>
+<p class="cap">Vira histórico. Some o que é de gravar; fica o que foi ao ar e o link do post, pra fechar o ciclo.</p>
+<div class="phone"><div class="sb"><span>19:22</span><span>●●● ▮</span></div>
+<div class="scroll">
+ <div class="top"><div class="circle"><svg><use href="#back"/></svg></div><b>Ideia</b><div class="circle"><svg><use href="#trash"/></svg></div></div>
+ <div class="head"><div class="t">3 exercícios que faço depois de 8h no computador</div><div class="chips"><span class="chip">Instagram</span><span class="chip">roller</span><span class="chip">bloco</span></div></div>
+ <div class="stages"><div class="stage">Ideia</div><div class="stage">Vou gravar</div><div class="stage">Editar</div><div class="stage on">Postei</div></div>
+ <div class="posted"><span>Postada sexta, 12 de dezembro</span><span>Abrir post</span></div>
+
+ <div class="sec">Legenda</div>
+ <div class="card"><div class="text">trabalho o dia todo sentada programando e minhas costas sentiam. esses três viraram rotina depois do expediente<div class="foot"><span class="copy"><svg><use href="#copy"/></svg>Copiar</span></div></div></div>
+
+ <div class="sec">Roteiro <span>19s</span></div>
+ <div class="card">
+  <div class="scene"><span class="n">1</span><span class="x">Fechando o notebook</span><span class="d">2s</span></div>
+  <div class="scene lbl"><span class="n">2</span><span class="x"><b>costas</b> swan no roller</span><span class="d">5s</span></div>
+  <div class="scene lbl"><span class="n">3</span><span class="x"><b>lombar</b> ponte com bloco</span><span class="d">5s</span></div>
+  <div class="scene lbl"><span class="n">4</span><span class="x"><b>coluna</b> gato-vaca</span><span class="d">5s</span></div>
+  <div class="scene"><span class="n">5</span><span class="x">Respirando no colchonete</span><span class="d">2s</span></div>
+ </div>
+
+ <div class="sec">Referências <span>3</span></div>
+ <div class="card">
+  <div class="ref"><div class="ic"><svg><use href="#link"/></svg></div><div class="w"><b>@pilates.withregina</b><span>instagram.com/reel/DgY0S7gzpDz</span></div><span class="tag">de onde veio</span></div>
+  <div class="ref"><div class="ic"><svg><use href="#link"/></svg></div><div class="w"><b>3 stretches after sitting</b><span>instagram.com/reel/DVQl6wzDCsx</span></div></div>
+  <div class="ref"><div class="ic"><svg><use href="#link"/></svg></div><div class="w"><b>@pilatesbytee</b><span>instagram.com/reel/DfkYRVmumaT</span></div></div>
+ </div>
+</div></div>
+</div>
+
+</div>
+
+<div class="plan">
+<section><h3>Tarefa única</h3><p>Saber exatamente o que gravar, e ter a legenda pronta quando for postar.</p></section>
+<section><h3>Hierarquia</h3><ol><li>Título e etapa</li><li>Roteiro (cenas e duração total)</li><li>Como gravar</li><li>Legenda, com Copiar</li><li>Referências</li><li>Marcar pra gravar e Já postei</li><li>De onde ela veio</li></ol></section>
+<section><h3>Estados</h3><ul><li><b>Vazio:</b> só link, três convites (tela 2)</li><li><b>Parcial:</b> roteiro sem legenda: some o cartão da legenda, fica o convite dela</li><li><b>Completo:</b> tela 1</li><li><b>Histórico:</b> postada (tela 4)</li><li><b>Erro:</b> ideia apagada, a tela "Essa ideia não está mais aqui" que já existe</li></ul></section>
+<section><h3>O que muda no modelo</h3><ul><li>Inspiração ganha <code>scenes</code> (texto, rótulo, segundos), <code>shootingNotes</code>, <code>caption</code>, <code>refs</code> (lista de links)</li><li>Etapa nova <code>editar</code> entre gravar e postado</li><li>O link deixa de ser obrigatório; o atual vira a primeira referência ("de onde veio")</li><li>Tudo com <code>normalize*</code>: ideia antiga abre igual</li></ul></section>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viviny · Planejar a semana</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens do Viviny (tom blush) e anatomia dos componentes existentes:
+   day-row (linha 18, ícone 36/12), set-row (caixa 25/8), sheet (título 18, fechar 32),
+   pill-button (lg 52, sm 34), segmentado das etapas (38), tab bar só de ícones. */
+:root{
+  --cream:#FDFAF7;--lilac:#EFE3F1;--glow:#FAE8DC;--surface:#FFFFFF;--muted:#F3EEF1;
+  --ink:#1F1A22;--soft:#6E626B;--faint:#A99CA4;--action:#1F1A22;--onAction:#FFFFFF;
+  --selFrom:#F9D8CC;--selTo:#F1D2E2;--onSel:#5C4A56;--pickFrom:#EFE4F3;--pickTo:#FADFD7;
+  --accent:#7E5DC6;--line:#EFE8EC;--shadow:0 6px 18px rgba(63,44,53,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#E9E3E7;color:var(--ink);padding:40px 28px 80px}
+.page{max-width:1960px;margin:0 auto}
+h1{font-size:32px;font-weight:600;letter-spacing:-1px}
+.lead{color:var(--soft);font-size:15px;line-height:1.5;max-width:860px;margin:8px 0 28px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.flow span{background:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--soft)}
+.flow span b{color:var(--accent)}
+
+.screens{display:flex;flex-wrap:wrap;gap:40px 36px;align-items:flex-start}
+.state{width:440px}
+.state h2{font-size:15px;font-weight:600;margin-bottom:4px}
+.state .cap{font-size:13px;color:var(--soft);line-height:1.45;margin-bottom:14px;min-height:38px}
+.phone{position:relative;width:440px;height:956px;border-radius:56px;overflow:hidden;background:var(--cream);box-shadow:0 0 0 11px #1F1A22,0 32px 64px rgba(31,26,34,.22)}
+.bg{position:absolute;inset:0;background:radial-gradient(110% 45% at 0% 0%,var(--lilac),rgba(239,227,241,0) 62%),radial-gradient(80% 38% at 100% 8%,var(--glow),rgba(250,232,220,0) 62%)}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;border-radius:20px;background:#000;z-index:9}
+.sb{position:relative;z-index:8;height:62px;display:flex;justify-content:space-between;align-items:center;padding:16px 34px 0 44px;font-size:17px;font-weight:600}
+.scroll{position:absolute;top:62px;left:0;right:0;bottom:0;overflow-y:auto;padding:4px 20px 150px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:140px;height:5px;border-radius:9px;background:var(--ink);z-index:9}
+
+.top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 6px}
+.circle{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.86);display:grid;place-items:center}
+.circle svg{width:16px;height:16px}
+.top .tt{font-size:15px;font-weight:600}
+.big{font-size:32px;font-weight:600;letter-spacing:-1px;line-height:1.08;margin:10px 2px 0}
+.lede{font-size:14px;color:var(--soft);margin:6px 2px 0;line-height:1.45}
+
+.sec{margin:26px 2px 8px;font-size:13px;font-weight:600;color:var(--soft);display:flex;justify-content:space-between;align-items:baseline}
+.sec em{font-style:normal;font-weight:500;color:var(--faint)}
+.rows{display:flex;flex-direction:column;gap:6px}
+
+/* day-row */
+.row{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);min-height:60px}
+.ico{width:36px;height:36px;border-radius:12px;background:var(--muted);display:grid;place-items:center;flex:none}
+.ico.sel{background:linear-gradient(135deg,var(--selFrom),var(--selTo))}
+.ico svg{width:22px;height:22px}
+.row .x{flex:1;min-width:0}
+.row .t{font-size:13.5px;font-weight:600;line-height:17px;display:flex;gap:6px;align-items:center}
+.row .s{font-size:11.5px;color:var(--soft);margin-top:2px;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.row .h{font-size:13px;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.done .t{color:var(--faint);font-weight:500}
+.row.done{background:linear-gradient(135deg,var(--pickFrom),var(--pickTo));box-shadow:none}
+.tag{padding:2px 7px;border-radius:99px;background:var(--pickFrom);color:var(--accent);font-size:10.5px;font-weight:600}
+.tag.q{background:var(--muted);color:var(--soft)}
+.box{width:25px;height:25px;border-radius:8px;background:var(--muted);flex:none;display:grid;place-items:center}
+.box.on{background:var(--accent)}
+.box svg{width:13px;height:13px}
+
+/* dias da semana dentro da linha do movimento */
+.wk{display:flex;gap:4px;margin-top:8px}
+.wk i{width:26px;height:26px;border-radius:9px;background:var(--muted);font-style:normal;font-size:11px;font-weight:600;color:var(--faint);display:grid;place-items:center}
+.wk i.on{background:linear-gradient(135deg,var(--selFrom),var(--selTo));color:var(--onSel)}
+
+.add{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:18px;border:1.5px dashed var(--line);color:var(--accent);font-size:13.5px;font-weight:600;min-height:56px}
+.add .ico{background:transparent}
+.add svg{width:17px;height:17px}
+
+/* dia no planejador */
+.day{margin-top:20px}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 8px}
+.dayhead b{font-size:15px;font-weight:600}
+.dayhead span{font-size:13px;color:var(--faint)}
+.dayhead .plus{font-size:13px;font-weight:600;color:var(--accent)}
+.quiet{font-size:13px;color:var(--faint);padding:2px 2px 0}
+
+/* bandeja de ideias */
+.tray{position:absolute;left:0;right:0;bottom:0;z-index:6;background:rgba(253,250,247,.96);border-top:1px solid var(--line);padding:12px 20px 30px;backdrop-filter:blur(12px)}
+.tray .lbl{font-size:13px;font-weight:600;color:var(--soft);margin-bottom:8px;display:flex;justify-content:space-between}
+.tray .lbl em{font-style:normal;color:var(--faint);font-weight:500}
+.chips{display:flex;gap:6px;overflow:hidden}
+.chip{flex:none;display:flex;gap:7px;align-items:center;padding:0 14px;height:40px;border-radius:99px;background:var(--surface);box-shadow:var(--shadow);font-size:13px;font-weight:600;white-space:nowrap}
+.chip svg{width:14px;height:14px}
+
+/* tira da agenda */
+.strip{display:flex;justify-content:space-between;margin:14px 2px 0}
+.strip div{width:46px;text-align:center}
+.strip small{display:block;font-size:11px;color:var(--faint);font-weight:600}
+.strip b{display:block;font-size:15.5px;font-weight:600;margin-top:2px}
+.strip i{display:block;height:4px;border-radius:9px;background:var(--muted);margin:6px 8px 0}
+.strip i.on{background:var(--ink)}
+.strip .today b{color:var(--accent)}
+.mark{margin-top:26px;padding:16px;border-radius:18px;background:rgba(255,255,255,.6)}
+.mark .l{display:flex;justify-content:space-between;align-items:baseline}
+.mark .l b{font-size:15px;font-weight:600}
+.mark .l span{font-size:13px;color:var(--soft)}
+.mark p{font-size:13px;color:var(--soft);margin-top:4px;line-height:1.4}
+.link{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:14px;font-weight:600}
+
+/* folha */
+.dim{position:absolute;inset:0;background:rgba(31,26,34,.32);z-index:6}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:7;background:var(--cream);border-radius:28px 28px 0 0;padding:9px 17px 34px}
+.grab{width:38px;height:4px;border-radius:9px;background:var(--faint);margin:0 auto 12px}
+.shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.shead b{font-size:18px;font-weight:600}
+.shead .circle{width:32px;height:32px}
+.slabel{font-size:13px;font-weight:600;color:var(--soft);margin:16px 2px 8px}
+.days7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days7 span{height:48px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--soft)}
+.days7 span.on{background:linear-gradient(135deg,var(--selFrom),var(--selTo));color:var(--onSel);box-shadow:none}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{height:40px;padding:0 15px;border-radius:99px;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;font-size:14px;font-weight:500}
+.opt.on{background:linear-gradient(135deg,var(--selFrom),var(--selTo));color:var(--onSel);font-weight:600;box-shadow:none}
+.hint{font-size:12.5px;color:var(--faint);margin:10px 2px 0;line-height:1.4}
+.pill{display:flex;justify-content:center;align-items:center;height:52px;border-radius:99px;background:var(--action);color:var(--onAction);font-size:16px;font-weight:600}
+.pill.quiet{background:var(--muted);color:var(--ink)}
+.dock{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:16px 20px 30px;background:linear-gradient(180deg,rgba(253,250,247,0),var(--cream) 34%)}
+
+/* modalidades (vazio) */
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.mod{height:112px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.mod svg{width:40px;height:40px}
+.mod.on{background:linear-gradient(135deg,var(--selFrom),var(--selTo));box-shadow:none;color:var(--onSel)}
+
+.tabbar{position:absolute;left:14px;right:14px;bottom:26px;z-index:5;display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(255,255,255,.92);box-shadow:var(--shadow)}
+.tabbar span{flex:1;height:46px;border-radius:99px;display:grid;place-items:center}
+.tabbar span.on{background:var(--action)}
+.tabbar svg{width:22px;height:22px}
+
+.plan{margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.plan section{background:#fff;border-radius:18px;padding:20px 22px}
+.plan h3{font-size:16px;font-weight:600;margin-bottom:10px}
+.plan ul,.plan ol{padding-left:20px;font-size:14px;line-height:1.55;color:#3a3138}
+.plan li{margin-bottom:5px}
+.plan code{font-size:12.5px;background:var(--muted);padding:1px 5px;border-radius:5px}
+/* mapa da semana: 7 colunas x 3 períodos */
+.map{margin-top:16px;background:rgba(255,255,255,.6);border-radius:22px;padding:12px 10px 10px}
+.mapgrid{display:grid;grid-template-columns:30px repeat(7,1fr);gap:4px}
+.mapgrid .dh{text-align:center;font-size:11px;font-weight:600;color:var(--faint);padding-bottom:2px}
+.mapgrid .dh b{display:block;font-size:15px;color:var(--ink);font-weight:600;margin-top:1px}
+.mapgrid .dh.now b{color:var(--accent)}
+.mapgrid .ph{font-size:10.5px;font-weight:600;color:var(--faint);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;align-self:center}
+.cell{min-height:92px;border-radius:12px;background:rgba(243,238,241,.55);display:flex;flex-direction:column;gap:3px;padding:3px}
+.cell.empty{border:1.5px dashed transparent}
+.cell.tap{border:1.5px dashed #D9CCD6;background:transparent;align-items:center;justify-content:center;color:var(--accent);font-size:16px;font-weight:600}
+.blk{border-radius:9px;padding:6px 4px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;font-weight:600;line-height:1.1;text-align:center}
+.blk svg{width:15px;height:15px}
+.blk.move{background:linear-gradient(160deg,var(--selFrom),var(--selTo));color:var(--onSel)}
+.blk.cont{background:var(--accent);color:#fff}
+.blk.cont svg{stroke:#fff}
+.blk.pers{background:var(--surface);color:var(--soft);box-shadow:0 2px 6px rgba(63,44,53,.06)}
+.blk.done{opacity:.45}
+.legend{display:flex;gap:12px;margin:10px 4px 0;font-size:11.5px;color:var(--soft)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.balance{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.balance div{background:var(--surface);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+.balance b{display:block;font-size:21px;font-weight:600;letter-spacing:-.5px}
+.balance span{font-size:11.5px;color:var(--soft)}
+
+/* story 9:16 */
+.story{position:relative;width:440px;height:782px;border-radius:28px;overflow:hidden;background:var(--cream);box-shadow:0 32px 64px rgba(31,26,34,.18)}
+.photo{position:relative;height:300px;background:linear-gradient(160deg,#D9C9BC 0%,#C9B4A8 40%,#B89F95 100%);display:flex;align-items:flex-end;padding:18px}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(253,250,247,1) 100%)}
+.photo .ph-note{position:absolute;top:16px;left:16px;right:16px;font-size:11.5px;color:rgba(255,255,255,.85);font-weight:500;border:1.5px dashed rgba(255,255,255,.6);border-radius:12px;padding:8px 10px;text-align:center}
+.st-body{position:relative;padding:0 26px;margin-top:-56px;z-index:2}
+.st-kick{font-size:12px;font-weight:600;letter-spacing:.4px;color:var(--accent);text-transform:lowercase}
+.st-title{font-size:34px;font-weight:600;letter-spacing:-1.2px;line-height:1.02;margin-top:4px}
+.st-days{margin-top:18px;display:flex;flex-direction:column;gap:7px}
+.st-day{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:8px}
+.st-day > span{font-size:12px;font-weight:600;color:var(--faint);text-transform:lowercase}
+.st-day .bits{display:flex;gap:5px;flex-wrap:wrap}
+.bit{height:28px;padding:0 11px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600}
+.bit.move{background:linear-gradient(135deg,var(--selFrom),var(--selTo));color:var(--onSel)}
+.bit.cont{background:var(--accent);color:#fff}
+.bit.free{background:transparent;color:var(--faint);font-weight:500;padding:0}
+.bit.ok:before{content:"";width:14px;height:14px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237E5DC6' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/9px no-repeat}
+.bit.miss{background:transparent;border:1.5px dashed #D9CCD6;color:var(--faint);text-decoration:line-through}
+.st-foot{position:absolute;left:26px;right:26px;bottom:22px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--soft)}
+.st-foot b{color:var(--ink);font-weight:600}
+.energy{margin-top:16px;background:var(--surface);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+.energy .dots{display:flex;align-items:center;gap:6px;font-size:21px;font-weight:600}
+.energy .dots i{font-style:normal;color:var(--faint);font-size:15px}
+.energy p{font-size:12px;color:var(--soft);line-height:1.35}
+
+.ritual{margin:56px 0 8px;display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.ritual div{flex:1;min-width:200px;background:#fff;border-radius:18px;padding:16px 18px}
+.ritual small{font-size:12px;font-weight:600;color:var(--accent)}
+.ritual b{display:block;font-size:15px;margin-top:4px}
+.ritual p{font-size:13px;color:var(--soft);margin-top:4px;line-height:1.45}
+.bridge{font-size:15px;color:var(--soft);max-width:860px;line-height:1.55;margin-top:8px}
+.bridge b{color:var(--ink)}
+/* calendário da semana: sete faixas iguais, cor só de leve */
+.cal{margin-top:18px;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.col{display:flex;flex-direction:column;gap:5px;padding:8px 4px 10px;border-radius:18px;background:rgba(243,238,241,.7);min-height:150px}
+.col.on{background:var(--surface);box-shadow:var(--shadow)}
+.cd{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:600;color:var(--faint);margin-bottom:6px}
+.cd b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:15px;color:var(--ink);margin-top:3px}
+.col.on .cd b{background:var(--action);color:var(--onAction)}
+.ev{border-radius:12px;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.ev svg{width:20px;height:20px}
+.ev em{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:-.1px;line-height:1}
+.ev small{font-size:9.5px;font-weight:500;color:var(--soft);line-height:1}
+.ev.move{background:var(--pickTo)}
+.ev.move em{color:var(--onSel)}
+.ev.cont{background:var(--pickFrom)}
+.ev.cont em{color:var(--accent)}
+.ev.pers{background:var(--muted)}
+.ev.pers em{color:var(--soft)}
+.free{margin-top:2px;font-size:10.5px;color:var(--faint);text-align:center}
+
+/* peças do cartão do dia (mockup cartao-do-dia, a régua) */
+.dc{position:relative;margin-top:10px;border-radius:22px;padding:18px 18px 16px;background:linear-gradient(135deg,var(--lilac),var(--glow) 55%,var(--selFrom));overflow:hidden}
+.dch{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--soft);min-height:28px}
+.streak{height:26px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.7);font-size:11.5px;font-weight:600;color:var(--onSel);display:inline-flex;align-items:center}
+.dct{font-size:32px;font-weight:600;letter-spacing:-1px;margin-top:2px;line-height:1.08}
+.dct.sm{font-size:24px;letter-spacing:-.6px;line-height:1.15}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.rg{display:flex;flex-direction:column;align-items:center;text-align:center}
+.rw{position:relative;flex:none}
+.rs{transform:rotate(-90deg);display:block}
+.rs .tr{fill:rgba(255,255,255,.55);stroke:rgba(255,255,255,.9);stroke-width:8}
+.rs .pg{fill:none;stroke-linecap:round}
+.ri{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.rtxt{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:600;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.rg b{font-size:14px;font-weight:600;margin-top:8px;font-variant-numeric:tabular-nums}
+.rg span{font-size:11.5px;color:var(--soft);margin-top:1px}
+.dcf2{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.75);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
+.dcf2 b{color:var(--ink);font-weight:600}
+.dcf2 .go{font-weight:600;color:var(--ink)}
+.sharebtn{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;flex:none}
+.sharebtn svg{width:14px;height:14px}
+.hrow{display:flex;align-items:center;gap:16px;margin-top:14px}
+.hrow .hx{flex:1;min-width:0}
+.hrow .hx b{display:block;font-size:21px;font-weight:600;letter-spacing:-.4px}
+.hrow .hx span{display:block;font-size:13px;color:var(--soft);margin-top:2px;line-height:1.35}
+/* trilha de etapas com ícone (substitui o segmentado de texto) */
+.track{display:flex;align-items:flex-start;margin-top:16px}
+.track .st{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;font-size:11.5px;font-weight:600;color:var(--faint)}
+.track .st:before{content:"";position:absolute;top:15px;left:-50%;right:50%;height:3px;border-radius:2px;background:rgba(255,255,255,.8);z-index:0}
+.track .st:first-child:before{display:none}
+.track .st.done:before,.track .st.on:before{background:var(--accent)}
+.track .dot{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.8);display:grid;place-items:center}
+.track .dot svg{width:15px;height:15px}
+.track .st.done .dot{background:var(--accent)}
+.track .st.on .dot{background:var(--action);box-shadow:0 0 0 4px rgba(255,255,255,.9)}
+.track .st.on{color:var(--ink)}
+.track .st.done{color:var(--onSel)}
+/* barras dentro do cartão */
+.cbars{display:flex;gap:6px;align-items:flex-end;height:70px;margin-top:14px}
+.cbars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.cbars i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:rgba(255,255,255,.8)}
+.cbars div.on i{background:var(--accent)}
+.cbars small{font-size:10.5px;color:var(--soft);font-weight:500;white-space:nowrap}
+.cbars div.on small{color:var(--ink);font-weight:600}
+/* semana em sete pontos com ícone */
+.wk7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}
+.wk7 div{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--soft)}
+.wk7 .d{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.6);display:grid;place-items:center}
+.wk7 .d svg{width:24px;height:24px}
+.wk7 .d.mv{background:var(--surface)}
+.wk7 .d.ok{background:var(--accent)}
+.wk7 .d.q{background:transparent;border:1.5px dashed rgba(92,74,86,.35)}
+.wk7 .d.two{position:relative}
+.wk7 .d.two:after{content:"2";position:absolute;right:-4px;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--action);color:#fff;font-size:9.5px;display:grid;place-items:center}
+.qa{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.75)}
+.qa p{font-size:14px;font-weight:600}
+.qa .row2{display:flex;gap:8px;margin-top:10px}
+.qa .b{flex:1;height:40px;border-radius:99px;display:grid;place-items:center;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.75)}
+.qa .b.main{background:var(--action);color:var(--onAction)}
+.dsub{font-size:14px;color:var(--soft);margin-top:4px}
+.enf{display:inline-flex;align-items:center;gap:5px;color:var(--soft)}.enf svg{width:17px;height:17px}
+
+/* folhas vivas */
+.shero{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sfig{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--selFrom),var(--selTo));display:grid;place-items:center;flex:none}
+.sfig svg{width:36px;height:36px}
+.sx{flex:1;min-width:0}.sx b{display:block;font-size:18px;font-weight:600}.sx span{font-size:13px;color:var(--soft)}
+.dayball{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dayball span{height:62px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7px;gap:3px;position:relative}
+.dayball span em{font-style:normal;font-size:12px;font-weight:600;color:var(--soft)}
+.dayball span svg{width:24px;height:24px}
+.dayball span.on{background:var(--accent);box-shadow:0 6px 14px rgba(126,93,198,.28)}
+.dayball span.on em{color:#fff}
+.dayball span.busy:before{content:"";position:absolute;top:8px;width:6px;height:6px;border-radius:50%;background:var(--faint)}
+.dial{display:flex;gap:6px;overflow:hidden;padding:4px 2px 6px;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.dial span{flex:none;width:52px;height:52px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--soft)}
+.dial span.on{width:64px;background:var(--action);color:#fff;font-size:18px}
+.toggle{display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--surface);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.toggle div{flex:1}.toggle b{display:block;font-size:14px;font-weight:600}.toggle span{font-size:12px;color:var(--soft)}
+.sw{width:50px;height:30px;border-radius:99px;background:var(--muted);position:relative;flex:none}
+.sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.sw.on{background:var(--accent)}.sw.on i{left:23px}
+.scope{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--muted);margin:12px 0 14px}
+.scope span{flex:1;height:36px;border-radius:99px;display:grid;place-items:center;font-size:13px;font-weight:500;color:var(--soft)}
+.scope span.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch{background:var(--surface);border-radius:18px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
+.ch .ci{width:34px;height:34px;border-radius:11px;background:var(--muted);display:grid;place-items:center;margin-bottom:6px}
+.ch .ci svg{width:17px;height:17px}
+.ch b{font-size:14px;font-weight:600}.ch small{font-size:12px;color:var(--soft)}
+.ch.on{background:linear-gradient(135deg,var(--selFrom),var(--selTo));box-shadow:none}
+.ch.on .ci{background:rgba(255,255,255,.75)}
+.minimods{display:flex;gap:6px}
+.minimods span{flex:1;height:78px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600}
+.minimods span svg{width:32px;height:32px}
+.minimods span.on{box-shadow:0 0 0 2px var(--accent);background:var(--pickFrom)}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Planejar a semana</h1>
+<p class="lead">Um dia pode ter quantos movimentos ela quiser. O que é fixo se diz uma vez ("pilates seg e qua"); a semana nasce pronta e ela só ajusta o que muda. Dados dela: pilates seg e qua 7h, treino seg e qui 19h, gravação de conteúdo vinda da Pauta.</p>
+
+<div class="flow">
+ <span><b>1</b> Minha semana fixa</span><span><b>2</b> Movimento em vários dias</span><span><b>3</b> Planejar a próxima semana</span><span><b>4</b> Ideias da Pauta pros dias</span><span><b>5</b> Só nesta segunda</span><span><b>6</b> O dia com dois treinos</span><span><b>8</b> Story do plano</span><span><b>9</b> Story de como foi</span>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+
+ <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7A98F"/><stop offset="1" stop-color="#C98BB0"/></linearGradient>
+ <symbol id="drop" viewBox="0 0 24 24" fill="none" stroke="#7E5DC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6 6.3 6 11.3a6 6 0 0 1-12 0c0-5 6-11.3 6-11.3z"/></symbol>
+ <symbol id="check2" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="checkW" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="share" viewBox="0 0 24 24" fill="none" stroke="#5C4A56" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+ <symbol id="s-bulb" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+ <symbol id="s-bulbW" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+ <symbol id="s-cam" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></symbol>
+ <symbol id="s-camW" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></symbol>
+ <symbol id="s-film" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
+ <symbol id="s-filmW" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
+ <symbol id="s-send" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+ <symbol id="s-sendW" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+ <symbol id="s-eye" viewBox="0 0 24 24" fill="none" stroke="#7E5DC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="s-scene" viewBox="0 0 24 24" fill="none" stroke="#7E5DC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M9 7h6"/></symbol>
+ <symbol id="s-flower" viewBox="0 0 48 48" fill="none" stroke="#5C4A56" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="40" width="38" height="3.5" rx="1.75" fill="#5C4A56" stroke="none" opacity=".35"/><circle cx="11" cy="19" r="3.6" fill="#5C4A56" stroke="none"/><path d="M22 36L14 24M22 36L39 22M14.5 24.5L30 20"/></symbol>
+ <symbol id="s-flowerW" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="40" width="38" height="3.5" rx="1.75" fill="#fff" stroke="none" opacity=".35"/><circle cx="11" cy="19" r="3.6" fill="#fff" stroke="none"/><path d="M22 36L14 24M22 36L39 22M14.5 24.5L30 20"/></symbol>
+ <symbol id="s-dumb" viewBox="0 0 48 48" fill="none" stroke="#5C4A56" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h36"/><rect x="5" y="8" width="4" height="12" rx="1.5" fill="#5C4A56" stroke="none"/><rect x="39" y="8" width="4" height="12" rx="1.5" fill="#5C4A56" stroke="none"/><circle cx="24" cy="8.5" r="3.4" fill="#5C4A56" stroke="none"/><path d="M18 14l6 2 6-2M24 16l-4 13M20 29l9 4-4 10M20 29l-2 6 5 8"/></symbol>
+ <symbol id="s-heart" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
+ <symbol id="face2" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2M9 9h.01M15 9h.01"/></symbol>
+ <symbol id="face4" viewBox="0 0 24 24" fill="none" stroke="#7E5DC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="#5C4A56" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="swap" viewBox="0 0 24 24" fill="none" stroke="#5C4A56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24" fill="none" stroke="#5C4A56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="#7E5DC6" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="flower" viewBox="0 0 48 48" fill="none" stroke="#5C4A56" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="40" width="38" height="3.5" rx="1.75" fill="#5C4A56" stroke="none" opacity=".35"/><circle cx="11" cy="19" r="3.6" fill="#5C4A56" stroke="none"/><path d="M22 36L14 24M22 36L39 22M14.5 24.5L30 20"/></symbol>
+ <symbol id="dumb" viewBox="0 0 48 48" fill="none" stroke="#5C4A56" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h36"/><rect x="5" y="8" width="4" height="12" rx="1.5" fill="#5C4A56" stroke="none"/><rect x="39" y="8" width="4" height="12" rx="1.5" fill="#5C4A56" stroke="none"/><circle cx="24" cy="8.5" r="3.4" fill="#5C4A56" stroke="none"/><path d="M18 14l6 2 6-2M24 16l-4 13M20 29l9 4-4 10M20 29l-2 6 5 8"/></symbol>
+ <symbol id="bulb" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+ <symbol id="bulbA" viewBox="0 0 24 24" fill="none" stroke="#7E5DC6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+ <symbol id="bulbW" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+ <symbol id="heart" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
+ <symbol id="waves" viewBox="0 0 48 48" fill="none" stroke="#5C4A56" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="22" r="3.6" fill="#5C4A56" stroke="none"/><path d="M16 25l22 2 6-3M17 24l-3-10-9 3"/><path d="M4 35c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2" stroke-width="2.4" opacity=".55"/></symbol>
+ <symbol id="foot" viewBox="0 0 48 48" fill="none" stroke="#5C4A56" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="7.5" r="3.6" fill="#5C4A56" stroke="none"/><path d="M27 14l-5 12M27 14l6 5 4-5M27 14l-7 5-4 5M22 26l8 4-2 11M22 26l-6 6-7-2"/></symbol>
+ <symbol id="shirt" viewBox="0 0 48 48" fill="none" stroke="#5C4A56" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="7.5" r="3.6" fill="#5C4A56" stroke="none"/><path d="M24 13v15M24 15l-8 5-3-5M24 15l8 5 3-5M24 28l-7 8-2 8M24 28l7 8 2 8M21 13l3 6 3-6"/><path d="M18.5 25h11" stroke-width="3.6"/><path d="M24 25l-3 6M24 25l3 6" stroke-width="2.2"/></symbol>
+ <symbol id="wind" viewBox="0 0 48 48" fill="none" stroke="#5C4A56" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="8.5" r="3.4" fill="#5C4A56" stroke="none"/><path d="M24 14v14M24 14l-6-5 5-7M24 14l6-5-5-7M24 28v16M24 28l9 5-8 3"/></symbol>
+ <symbol id="t-home" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="t-cal" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+ <symbol id="t-bulb" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+ <symbol id="t-user" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="t-user-on" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+ <symbol id="t-cal-off" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+ <symbol id="sbar" viewBox="0 0 78 13"><g fill="#1F1A22"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 3.2a9.5 9.5 0 0 1 12.6 0l-1.5 1.6a7.3 7.3 0 0 0-9.6 0zM33.6 6a5.8 5.8 0 0 1 7.4 0l-1.5 1.6a3.6 3.6 0 0 0-4.4 0zM37.3 11.6l-2-2.1a2.6 2.6 0 0 1 4 0z"/><rect x="51" y="0.5" width="24" height="12" rx="3.5" fill="none" stroke="#1F1A22" stroke-opacity=".4"/><rect x="53" y="2.5" width="16" height="8" rx="2"/></g></symbol>
+</svg>
+
+<div class="screens">
+
+<!-- 0. Vazio -->
+<div class="state">
+<h2>0. Primeira vez (vazio)</h2>
+<p class="cap">Na primeira vez, ela escolhe o que faz toda semana tocando nas modalidades.</p>
+<div class="phone"><div class="bg"></div><div class="island"></div>
+ <div class="sb"><span>20:10</span><svg viewBox="0 0 78 13" width="78" height="13"><use href="#sbar"/></svg></div>
+ <div class="scroll">
+  <div class="top"><div class="circle"><svg><use href="#back"/></svg></div><span class="tt">Minha semana</span><span style="width:38px"></span></div>
+  <div class="big">O que você faz toda semana?</div>
+  <p class="lede">Pode marcar mais de um</p>
+  <div class="mods">
+   <div class="mod on"><svg><use href="#flower"/></svg>Pilates</div>
+   <div class="mod"><svg><use href="#dumb"/></svg>Musculação</div>
+   <div class="mod"><svg><use href="#shirt"/></svg>Jiu-Jitsu</div>
+   <div class="mod"><svg><use href="#waves"/></svg>Natação</div>
+   <div class="mod"><svg><use href="#foot"/></svg>Corrida</div>
+   <div class="mod"><svg><use href="#wind"/></svg>Yoga</div>
+  </div>
+  <div class="add" style="margin-top:8px"><span class="ico"><svg><use href="#plus"/></svg></span>Outro</div>
+ </div>
+ <div class="home"></div>
+</div>
+</div>
+
+<!-- 1. Minha semana -->
+<div class="state">
+<h2>1. Minha semana fixa</h2>
+<p class="cap">A semana fixa de relance, com o botão de levar pro story no canto.</p>
+<div class="phone"><div class="bg"></div><div class="island"></div>
+ <div class="sb"><span>20:12</span><svg viewBox="0 0 78 13" width="78" height="13"><use href="#sbar"/></svg></div>
+ <div class="scroll">
+  <div class="top"><div class="circle"><svg><use href="#back"/></svg></div><span class="tt">Minha semana</span><span style="width:38px"></span></div>
+  <div class="dc"><div class="dch"><span>Toda semana</span><span style="display:flex;gap:6px;align-items:center"><span class="sharebtn" aria-label="Levar pro story"><svg><use href="#share"/></svg></span></span></div><div class="dct">3 dias de treino</div><p class="dsub">Bate a sua meta da semana</p><div class="wk7"><div><span class="d mv two"><svg><use href="#s-flower"/></svg></span>S</div><div><span class="d "></span>T</div><div><span class="d mv"><svg><use href="#s-flower"/></svg></span>Q</div><div><span class="d mv"><svg><use href="#s-dumb"/></svg></span>Q</div><div><span class="d "></span>S</div><div><span class="d "></span>S</div><div><span class="d "></span>D</div></div><div class="dcf2" style="flex-direction:column;align-items:flex-start;gap:4px"><span><b>Pilates</b> segunda e quarta, 7h</span><span><b>Treino A</b> segunda e quinta, 19h</span></div></div>
+
+  <div class="sec">Movimento</div>
+  <div class="rows">
+   <div class="row" style="align-items:flex-start"><span class="ico sel"><svg><use href="#flower"/></svg></span><div class="x"><div class="t">Pilates</div><div class="s">7h</div><div class="wk"><i class="on">S</i><i>T</i><i class="on">Q</i><i>Q</i><i>S</i><i>S</i><i>D</i></div></div></div>
+   <div class="row" style="align-items:flex-start"><span class="ico sel"><svg><use href="#dumb"/></svg></span><div class="x"><div class="t">Treino A</div><div class="s">19h</div><div class="wk"><i class="on">S</i><i>T</i><i>Q</i><i class="on">Q</i><i>S</i><i>S</i><i>D</i></div></div></div>
+   <div class="add"><span class="ico"><svg><use href="#plus"/></svg></span>Movimento</div>
+  </div>
+
+  <div class="sec">Também toda semana</div>
+  <div class="rows">
+   <div class="row"><span class="ico"><svg><use href="#bulb"/></svg></span><div class="x"><div class="t">Gravar um Reels</div><div class="s"><span class="tag">conteúdo</span>toda quinta</div></div><span class="h">15:00</span></div>
+   <div class="row"><span class="ico"><svg><use href="#heart"/></svg></span><div class="x"><div class="t">Terapia</div><div class="s"><span class="tag q">pessoal</span>toda terça</div></div><span class="h">18:00</span></div>
+  </div>
+  <p class="quiet" style="margin-top:10px">As linhas que repetem toda semana aparecem aqui também.</p>
+ </div>
+ <div class="dock"><div class="pill">Planejar a próxima semana</div></div>
+ <div class="home"></div>
+</div>
+</div>
+
+<!-- 2. Folha do movimento -->
+<div class="state">
+<h2>2. Pilates em vários dias</h2>
+<p class="cap">Ela liga os dias do pilates e escolhe a hora, e tudo se aplica na hora.</p>
+<div class="phone"><div class="bg"></div><div class="island"></div>
+ <div class="sb"><span>20:13</span><svg viewBox="0 0 78 13" width="78" height="13"><use href="#sbar"/></svg></div>
+ <div class="scroll">
+  <div class="top"><div class="circle"><svg><use href="#back"/></svg></div><span class="tt">Minha semana</span><span style="width:38px"></span></div>
+  <div class="big">Toda semana</div>
+ </div>
+ <div class="dim"></div>
+ <div class="sheet">
+  <div class="grab"></div>
+  <div class="shero"><span class="sfig"><svg><use href="#flower"/></svg></span><div class="sx"><b>Pilates</b><span>2 vezes por semana, às 7h</span></div><span class="circle"><svg><use href="#x"/></svg></span></div>
+  <div class="slabel">Em que dias</div>
+  <div class="dayball">
+   <span class="on"><svg><use href="#s-flowerW"/></svg><em>S</em></span><span class="busy"><em>T</em></span><span class="on"><svg><use href="#s-flowerW"/></svg><em>Q</em></span><span class="busy"><i></i><em>Q</em></span><span><em>S</em></span><span><em>S</em></span><span><em>D</em></span>
+  </div>
+  <p class="hint">Segunda também tem Treino A às 19h</p>
+  <div class="slabel">Que horas</div>
+  <div class="dial"><span>5h</span><span>6h</span><span class="on">7h</span><span>8h</span><span>9h</span><span>12h</span><span>18h</span></div>
+  <div class="toggle"><div><b>Conta como treino</b><span>Entra no anel de treinos e na sequência</span></div><span class="sw on"><i></i></span></div>
+  <span class="link" style="margin-top:10px;color:var(--soft);font-weight:500">Tirar da semana</span>
+ </div>
+ <div class="home"></div>
+</div>
+</div>
+
+<!-- 4. Só nesta segunda -->
+<div class="state">
+<h2>4. Só nesta segunda</h2>
+<p class="cap">Mudar só esta segunda sem mexer nas outras.</p>
+<div class="phone"><div class="bg"></div><div class="island"></div>
+ <div class="sb"><span>20:16</span><svg viewBox="0 0 78 13" width="78" height="13"><use href="#sbar"/></svg></div>
+ <div class="scroll">
+  <div class="top"><div class="circle"><svg><use href="#back"/></svg></div><span class="tt">8 a 14 de dezembro</span><span style="width:38px"></span></div>
+  <div class="day"><div class="dayhead"><b>Segunda, 8</b><span class="plus">+ adicionar</span></div>
+   <div class="rows">
+    <div class="row"><span class="ico sel"><svg><use href="#flower"/></svg></span><div class="x"><div class="t">Pilates</div></div><span class="h">07:00</span></div>
+    <div class="row"><span class="ico sel"><svg><use href="#dumb"/></svg></span><div class="x"><div class="t">Treino A</div></div><span class="h">19:00</span></div>
+   </div></div>
+ </div>
+ <div class="dim"></div>
+ <div class="sheet">
+  <div class="grab"></div>
+  <div class="shero"><span class="sfig"><svg><use href="#flower"/></svg></span><div class="sx"><b>Pilates</b><span>segunda, 8 de dezembro · 7h</span></div><span class="circle"><svg><use href="#x"/></svg></span></div>
+  <div class="scope"><span class="on">Só nesta segunda</span><span>Toda segunda</span></div>
+  <div class="choice">
+   <div class="ch"><span class="ci"><svg><use href="#check2"/></svg></span><b>Como sempre</b><small>7h</small></div>
+   <div class="ch"><span class="ci"><svg><use href="#clock"/></svg></span><b>Outro horário</b><small>muda a hora</small></div>
+   <div class="ch on"><span class="ci"><svg><use href="#swap"/></svg></span><b>Trocar</b><small>outro movimento</small></div>
+   <div class="ch"><span class="ci"><svg><use href="#moon"/></svg></span><b>Folga</b><small>sem treino</small></div>
+  </div>
+  <div class="slabel">Trocar por</div>
+  <div class="minimods"><span><svg><use href="#foot"/></svg>Corrida</span><span class="on"><svg><use href="#wind"/></svg>Yoga</span><span><svg><use href="#waves"/></svg>Natação</span><span><svg><use href="#dumb"/></svg>Treino</span></div>
+ </div>
+ <div class="home"></div>
+</div>
+</div>
+
+<!-- 5. Hoje com dois -->
+<div class="state">
+<h2>5. Segunda, no Hoje</h2>
+<p class="cap">Segunda com pilates e treino, cada um marcado na sua linha.</p>
+<div class="phone"><div class="bg"></div><div class="island"></div>
+ <div class="sb"><span>12:40</span><svg viewBox="0 0 78 13" width="78" height="13"><use href="#sbar"/></svg></div>
+ <div class="scroll">
+  <div class="dc"><div class="dch"><span>Segunda, 8 de dezembro</span><span style="display:flex;gap:6px;align-items:center"><span class="streak">3 dias seguidos</span><span class="sharebtn" aria-label="Levar pro story"><svg><use href="#share"/></svg></span></span></div><div class="dct">Hoje</div><div class="rings"><div class="rg"><div class="rw" style="width:84px;height:84px"><svg viewBox="0 0 84 84" class="rs" style="width:84px;height:84px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="#7E5DC6" stroke-width="8" stroke-dasharray="213.6" stroke-dashoffset="145.3"/></svg><svg class="ri" style="width:24px;height:24px"><use href="#drop"/></svg></div><b>0,8 de 2,5 L</b><span>água</span></div><div class="rg"><div class="rw" style="width:84px;height:84px"><svg viewBox="0 0 84 84" class="rs" style="width:84px;height:84px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="url(#gm)" stroke-width="8" stroke-dasharray="213.6" stroke-dashoffset="106.8"/></svg><svg class="ri" style="width:24px;height:24px"><use href="#s-flower"/></svg></div><b>1 de 2</b><span>treinos</span></div><div class="rg"><div class="rw" style="width:84px;height:84px"><svg viewBox="0 0 84 84" class="rs" style="width:84px;height:84px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="#1F1A22" stroke-width="8" stroke-dasharray="213.6" stroke-dashoffset="160.2"/></svg><svg class="ri" style="width:24px;height:24px"><use href="#check2"/></svg></div><b>0 de 1</b><span>do seu dia</span></div></div><div class="dcf2"><span><span class="enf">energia no pilates <svg><use href="#face2"/></svg> → <svg><use href="#face4"/></svg></span></span><span class="go">Próximo: Treino A às 19h</span></div></div>
+  <div class="sec">Seu dia <em>3 coisas</em></div>
+  <div class="rows">
+   <div class="row done"><span class="box on"><svg><use href="#check"/></svg></span><div class="x"><div class="t">Pilates</div><div class="s"><span class="enf">antes <svg><use href="#face2"/></svg> depois <svg><use href="#face4"/></svg></span></div></div><span class="h">07:00</span></div>
+   <div class="row"><span class="ico"><svg><use href="#bulb"/></svg></span><div class="x"><div class="t">Revisar roteiro da pausa</div><div class="s"><span class="tag">conteúdo</span></div></div><span class="h">12:00</span></div>
+   <div class="row"><span class="box"></span><div class="x"><div class="t">Treino A</div><div class="s">peito e costas</div></div><span class="h">19:00</span></div>
+  </div>
+ </div>
+ <div class="tabbar"><span><svg><use href="#t-home"/></svg></span><span class="on"><svg><use href="#t-cal"/></svg></span><span><svg><use href="#t-bulb"/></svg></span><span><svg><use href="#t-user"/></svg></span></div>
+ <div class="home"></div>
+</div>
+</div>
+
+<!-- 6. Agenda: a porta -->
+<div class="state">
+<h2>6. A semana na Agenda</h2>
+<p class="cap">Como vai a semana e a pergunta sobre o dia que ficou sem resposta.</p>
+<div class="phone"><div class="bg"></div><div class="island"></div>
+ <div class="sb"><span>20:05</span><svg viewBox="0 0 78 13" width="78" height="13"><use href="#sbar"/></svg></div>
+ <div class="scroll">
+  <div class="top"><span class="big" style="margin:0">Dezembro</span><div class="circle"><svg><use href="#right"/></svg></div></div>
+  <div class="strip">
+   <div><small>S</small><b>1</b><i class="on"></i></div><div><small>T</small><b>2</b><i></i></div><div class="today"><small>Q</small><b>3</b><i class="on"></i></div><div><small>Q</small><b>4</b><i></i></div><div><small>S</small><b>5</b><i></i></div><div><small>S</small><b>6</b><i></i></div><div><small>D</small><b>7</b><i></i></div>
+  </div>
+  <div class="dc"><div class="dch"><span>1 a 7 de dezembro</span><span style="display:flex;gap:6px;align-items:center"><span class="sharebtn" aria-label="Levar pro story"><svg><use href="#share"/></svg></span></span></div><div class="dct sm">Esta semana</div><div class="hrow"><div class="rw" style="width:72px;height:72px"><svg viewBox="0 0 84 84" class="rs" style="width:72px;height:72px"><circle cx="42" cy="42" r="34" class="tr"/><circle cx="42" cy="42" r="34" class="pg" stroke="#7E5DC6" stroke-width="9" stroke-dasharray="213.6" stroke-dashoffset="142.4"/></svg><span class="rtxt">1/3</span></div><div class="hx"><b>1 de 3 dias com movimento</b><span>Quinta ainda tem treino marcado</span></div></div><div class="wk7"><div><span class="d q"></span>S</div><div><span class="d "></span>T</div><div><span class="d ok"><svg><use href="#s-flowerW"/></svg></span>Q</div><div><span class="d mv"><svg><use href="#s-dumb"/></svg></span>Q</div><div><span class="d "></span>S</div><div><span class="d "></span>S</div><div><span class="d "></span>D</div></div><div class="qa"><p>Fez o pilates de segunda?</p><div class="row2"><span class="b">Não rolou</span><span class="b main">Fiz</span></div></div></div>
+  <div class="sec">Quarta, 3 <em>hoje</em></div>
+  <div class="rows">
+   <div class="row done"><span class="box on"><svg><use href="#check"/></svg></span><div class="x"><div class="t">Pilates</div></div><span class="h">07:00</span></div>
+  </div>
+  <div class="mark">
+   <div class="l"><b>Semana que vem</b><span>8 a 14</span></div>
+   <p>4 treinos fixos já estão lá.</p>
+   <span class="link">Planejar a semana</span>
+  </div>
+ </div>
+ <div class="tabbar"><span><svg><use href="#t-home"/></svg></span><span class="on"><svg><use href="#t-cal"/></svg></span><span><svg><use href="#t-bulb"/></svg></span><span><svg><use href="#t-user"/></svg></span></div>
+ <div class="home"></div>
+</div>
+</div>
+
+
+<!-- 7. A semana num olhar -->
+<div class="state">
+<h2>3. Planejar a próxima semana</h2>
+<p class="cap">A próxima semana já vem com o fixo, e tocar num dia mostra o que tem nele.</p>
+<div class="phone"><div class="bg"></div><div class="island"></div>
+ <div class="sb"><span>20:15</span><svg viewBox="0 0 78 13" width="78" height="13"><use href="#sbar"/></svg></div>
+ <div class="scroll" style="padding-bottom:150px">
+  <div class="top"><div class="circle"><svg><use href="#back"/></svg></div><span class="tt">Próxima semana</span><span class="circle"><svg style="width:15px;height:15px"><use href="#share"/></svg></span></div>
+  <div class="big">8 a 14 de dezembro</div>
+  <p class="lede">4 treinos e 1 gravação, com sexta e fim de semana livres</p>
+
+  <div class="cal">
+   <div class="col"><div class="cd">S<b>8</b></div>
+    <div class="ev move"><svg><use href="#flower"/></svg><em>Pilates</em><small>7h</small></div>
+    <div class="ev move"><svg><use href="#dumb"/></svg><em>Treino</em><small>19h</small></div></div>
+   <div class="col"><div class="cd">T<b>9</b></div>
+    <div class="ev pers"><svg><use href="#heart"/></svg><em>Terapia</em><small>18h</small></div></div>
+   <div class="col"><div class="cd">Q<b>10</b></div>
+    <div class="ev move"><svg><use href="#flower"/></svg><em>Pilates</em><small>7h</small></div></div>
+   <div class="col on"><div class="cd">Q<b>11</b></div>
+    <div class="ev cont"><svg><use href="#bulbA"/></svg><em>Gravar</em><small>15h</small></div>
+    <div class="ev move"><svg><use href="#dumb"/></svg><em>Treino</em><small>19h</small></div></div>
+   <div class="col"><div class="cd">S<b>12</b></div><span class="free">livre</span></div>
+   <div class="col"><div class="cd">S<b>13</b></div><span class="free">livre</span></div>
+   <div class="col"><div class="cd">D<b>14</b></div><span class="free">livre</span></div>
+  </div>
+
+  <div class="sec" style="margin-top:22px">Quinta, 11 <em>2 coisas</em></div>
+  <div class="rows">
+   <div class="row"><span class="ico"><svg><use href="#bulbA"/></svg></span><div class="x"><div class="t">Gravar: minha pausa sem sair da cadeira</div><div class="s"><span class="tag">da Pauta</span>5 tomadas</div></div><span class="h">15:00</span></div>
+   <div class="row"><span class="ico sel"><svg><use href="#dumb"/></svg></span><div class="x"><div class="t">Treino A</div><div class="s">peito e costas · toda quinta</div></div><span class="h">19:00</span></div>
+   <div class="add"><span class="ico"><svg><use href="#plus"/></svg></span>Adicionar na quinta</div>
+   <span class="link" style="justify-content:center">Mudar a semana fixa</span>
+  </div>
+ </div>
+ <div class="tray">
+  <div class="lbl">Pra gravar <em>toque e escolha o dia</em></div>
+  <div class="chips"><span class="chip"><svg><use href="#bulbA"/></svg>3 exercícios depois de 8h…</span><span class="chip"><svg><use href="#bulbA"/></svg>comprei o básico…</span></div>
+ </div>
+ <div class="home"></div>
+</div>
+</div>
+
+<!-- 8. Story: minha semana -->
+<div class="state">
+<h2>8. Domingo: o story "minha semana"</h2>
+<p class="cap">No domingo, o plano da semana vira story com a foto dela.</p>
+<div class="story">
+ <div class="photo"><span class="ph-note">sua foto aqui: o tapete de manhã, a mesa, o café</span></div>
+ <div class="st-body">
+  <div class="st-kick">semana 49 · plano</div>
+  <div class="st-title">8h no computador e ainda assim</div>
+  <div class="st-days">
+   <div class="st-day"><span>seg</span><div class="bits"><span class="bit move">pilates 7h</span><span class="bit move">treino 19h</span></div></div>
+   <div class="st-day"><span>ter</span><div class="bits"><span class="bit free">descanso</span></div></div>
+   <div class="st-day"><span>qua</span><div class="bits"><span class="bit move">pilates 7h</span></div></div>
+   <div class="st-day"><span>qui</span><div class="bits"><span class="bit cont">gravo um reels</span><span class="bit move">treino 19h</span></div></div>
+   <div class="st-day"><span>sex</span><div class="bits"><span class="bit free">livre</span></div></div>
+   <div class="st-day"><span>fds</span><div class="bits"><span class="bit free">livre</span></div></div>
+  </div>
+ </div>
+ <div class="st-foot"><span><b>@tamicairesfit</b> · diário de uma engenheira</span><span>domingo que vem eu conto</span></div>
+</div>
+</div>
+
+<!-- 9. Story: como foi -->
+<div class="state">
+<h2>9. Domingo seguinte: "como foi"</h2>
+<p class="cap">No domingo seguinte, o mesmo story com o que ela fez.</p>
+<div class="story">
+ <div class="photo" style="background:linear-gradient(160deg,#CDBFCF 0%,#BCA9B7 45%,#A8929F 100%)"><span class="ph-note">sua foto aqui: suada depois do treino, sem filtro</span></div>
+ <div class="st-body">
+  <div class="st-kick">semana 49 · como foi</div>
+  <div class="st-title">4 de 5 treinos feitos</div>
+  <div class="st-days">
+   <div class="st-day"><span>seg</span><div class="bits"><span class="bit move ok">pilates</span><span class="bit move ok">treino</span></div></div>
+   <div class="st-day"><span>qua</span><div class="bits"><span class="bit move ok">pilates</span></div></div>
+   <div class="st-day"><span>qui</span><div class="bits"><span class="bit cont ok">gravei</span><span class="bit miss">treino</span></div></div>
+  </div>
+  <div class="energy"><div class="dots">2<i>→</i>4</div><p>minha energia antes e depois do pilates, de 1 a 5</p></div>
+ </div>
+ <div class="st-foot"><span><b>@tamicairesfit</b> · diário de uma engenheira</span><span>semana 50 amanhã</span></div>
+</div>
+</div>
+</div>
+
+<div class="ritual">
+ <div><small>domingo à noite</small><b>Planeja no calendário</b><p>Com o fixo já no lugar, ela encaixa a gravação e o que for da semana.</p></div>
+ <div><small>domingo à noite</small><b>Posta "minha semana"</b><p>Um toque gera o story com a foto dela.</p></div>
+ <div><small>durante a semana</small><b>Marca no Hoje</b><p>Ela marca cada treino com a energia de antes e depois.</p></div>
+ <div><small>domingo seguinte</small><b>Posta "como foi"</b><p>O mesmo desenho, com o que aconteceu na semana.</p></div>
+</div>
+<p class="bridge"><b>Por que ajuda o perfil:</b> o Reels de 3 exercícios mostra o que ela faz, e os dois stories mostram a rotina acontecendo toda semana, em primeira pessoa e sempre no mesmo formato.</p>
+
+<div class="plan">
+<section><h3>Tarefa única de cada tela</h3><ol><li><b>Minha semana:</b> dizer o que é fixo, uma vez</li><li><b>Folha do movimento:</b> escolher os dias e a hora</li><li><b>Planejar a semana:</b> acrescentar o que é só dessa semana</li><li><b>Só nesta:</b> mudar um dia sem mexer no fixo</li><li><b>Hoje:</b> marcar o que fez</li></ol></section>
+<section><h3>O que deixa de existir</h3><ul><li>"Um dia, um movimento": o dia passa a ter uma lista</li><li>Descanso como tipo de dia: dia sem movimento já é descanso</li><li>Ter que abrir dia por dia pra montar a semana</li><li>A chave "Muda todas as terças" escondida no cartão do dia</li></ul></section>
+<section><h3>Estados</h3><ul><li><b>Vazio:</b> tela 0, a pergunta com as modalidades</li><li><b>Pouco:</b> um movimento num dia só: a semana mostra os outros dias como "Livre."</li><li><b>Real:</b> telas 1, 3, 5 e 6 com a semana dela</li><li><b>Cheio:</b> dia com 4 coisas (tela 5); fim de semana junto quando vazio</li><li><b>Choque de horário:</b> dois no mesmo horário ficam os dois, um embaixo do outro, sem aviso</li><li><b>Quebrado:</b> local, sem rede; nada a falhar</li></ul></section>
+<section><h3>Modelo</h3><ul><li><code>movements: {"id, title, kind, weekdays[], time?, timeByWeekday?, counts"}</code> no lugar das 7 vagas de <code>ScheduledDay</code></li><li>Exceção por data: <code>dayPlans[date].movements</code> com <code>same | time | swap | skip</code></li><li>Registro por movimento: <code>dayLogs[date].moves[movementId]</code></li><li>Ofensiva: o dia conta se algum movimento que conta foi feito</li><li>Migração no load: as 7 vagas viram movimentos agrupados por título; nada se perde</li></ul></section>
+<section><h3>Peças</h3><ul><li>Reusa do cartão do dia: degradê, anéis, pílula, botão de levar pro story</li><li>Reusa: linha do dia, caixa da série, folha, opções em pílula, tira da semana, barra de abas</li><li>Nova: os sete dias dentro da linha do movimento (só leitura)</li><li>Nova: grade de sete dias na folha (escolha múltipla)</li><li>Nova: bandeja "Pra gravar"</li><li>Nova: calendário da semana (coluna por dia, na ordem da hora, dia escolhido abre embaixo)</li><li>Nova: story da semana em dois modos, plano e como foi, gerado em imagem 1080×1920 com foto da galeria</li></ul></section>
+<section><h3>Impacto no código</h3><ul><li>11 arquivos leem o plano hoje: <code>week.ts</code>, <code>agenda.ts</code>, <code>commitments.ts</code>, <code>summary.ts</code>, <code>stickers.ts</code>, <code>ia.ts</code>, <code>schedule-idea.ts</code>, <code>use-progress</code>, movement-sheet, dia, design</li><li>Feature de peso: por fatias, começando pelo modelo e a migração com o dado dela</li></ul></section>
+</div>
+</div>
+</body>
+</html>
