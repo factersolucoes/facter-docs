@@ -89,7 +89,7 @@ A proposta [Detalhe da OS, repensado por papel](./propostas/detalhe-da-os-por-pa
 
 | Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Por | Lei |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `maintenance_plan.view` | Ver planos, versões, veículos do plano e exceções | E | E | B | B | — | — | — | — | — | — | — | — | E |
+| `maintenance_plan.view` | Ver planos, versões, veículos do plano, exceções e a aba Preventiva do veículo | E | E | B | B | — | — | — | — | — | — | — | — | E |
 | `maintenance_plan.manage` | Criar, salvar versão, arquivar e restaurar plano; exceções | E | E | — | — | — | — | — | — | — | — | — | — | — |
 | `preventive.view` | Ver o vencimento das preventivas (agenda e veículo) | E | E | B | B | — | — | — | — | — | — | — | — | E |
 | `preventive.schedule` | Marcar, remarcar e desmarcar dia; preventiva avulsa | E | E | B | B | — | — | — | — | — | — | — | — | — |
