@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabeçalho da solicitação · 3 modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.row3{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.col{flex:1 1 380px;min-width:0;max-width:480px;display:flex;flex-direction:column;gap:8px}
+.lbl{font:700 11px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.panel{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;box-shadow:0 18px 40px -24px hsl(230 30% 10%/.45);display:flex;flex-direction:column;overflow:hidden}
+.ph{padding:18px 20px 14px;position:relative;border-bottom:1px solid hsl(var(--border))}
+.x{position:absolute;right:14px;top:14px;width:32px;height:32px;border:1px solid hsl(var(--border));border-radius:9px;display:grid;place-items:center;color:hsl(var(--muted-foreground))}
+.tt{display:flex;align-items:center;gap:12px;padding-right:44px}
+.tile{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:hsl(var(--primary-soft));color:hsl(var(--primary))}
+.tile.g{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.tile.o{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+h3.t{font:700 17px Sora;margin:0;color:hsl(var(--foreground))}
+.sub{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.osn{font:700 13px Sora;color:hsl(var(--primary))}
+.set{font:700 13px Sora;color:hsl(var(--foreground))}
+.pill{display:inline-flex;align-items:center;height:20px;border-radius:99px;padding:0 8px;font-size:11px;font-weight:600;white-space:nowrap;background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.ini{width:26px;height:26px;border-radius:99px;display:grid;place-items:center;font:700 10.5px Inter;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));flex:none}
+.pb{padding:14px 20px;display:flex;flex-direction:column;gap:8px}
+.cap{font:700 11px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.it{border:1px solid hsl(var(--border));border-radius:12px;padding:9px 12px;display:flex;flex-direction:column;gap:5px}
+.it .r{display:flex;align-items:center;gap:8px}
+.it b{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step{display:inline-flex;align-items:center;gap:8px;height:28px;border-radius:8px;background:hsl(var(--muted));padding:0 6px;font:700 13px Sora}
+.step i{font-style:normal;color:hsl(var(--muted-foreground));width:16px;text-align:center}
+.step small{font:500 11px Inter;color:hsl(var(--muted-foreground))}
+.ni{display:inline-flex;align-items:center;height:18px;border-radius:6px;background:hsl(var(--muted));padding:0 6px;font:700 10.5px Sora;color:hsl(var(--foreground))}
+.meta{display:flex;gap:10px;align-items:center;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.pf{padding:12px 20px;border-top:1px solid hsl(var(--border));display:flex;justify-content:flex-end;gap:8px}
+/* A */
+.a-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px}
+.a-band{margin-top:14px;position:relative;border-radius:12px;background:hsl(var(--primary-soft));padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px}
+.a-band:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:hsl(var(--primary))}
+.a-band .s{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.a-band .s b{font:700 14px Sora;color:hsl(var(--primary-ink));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a-band .s span{font-size:12.5px;color:hsl(var(--primary-ink)/.75);display:flex;align-items:center;gap:5px}
+.who{display:flex;align-items:center;gap:8px;font-size:12.5px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.who b{color:hsl(var(--foreground));font-weight:600}
+.a-who{display:flex;align-items:center;gap:8px;margin-top:10px}
+/* B */
+.b-eb{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.b-grid{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:hsl(var(--border));border:1px solid hsl(var(--border));border-radius:12px;overflow:hidden}
+.b-c{background:hsl(var(--card));padding:9px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.b-c.w{grid-column:1/-1}
+.b-c .k{display:flex;align-items:center;gap:5px;font:700 10.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.b-c .v{font-size:13.5px;font-weight:600;color:hsl(var(--foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}
+.b-c .v.svc{font:700 14px Sora}
+/* C */
+.c-top{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.c-svc{display:flex;gap:12px;align-items:flex-start}
+.c-svc .s{flex:1;min-width:0}
+.c-svc .s b{display:block;font:700 18px Sora;line-height:1.25;color:hsl(var(--foreground))}
+.c-svc .s span{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:13px;color:hsl(var(--muted-foreground))}
+.c-act{margin-top:12px;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:hsl(var(--muted)/.6);font-size:13px}
+.c-act .verb{font-weight:700;color:hsl(var(--foreground))}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Cabeçalho da solicitação · 3 modelos</h1>
+    <p>O painel que abre para aprovar, recusar, entregar ou devolver peças tem hoje um título solto ("Aprovar 3 peças") e um quadro cinza com quatro rótulos em maiúsculas (OS, Serviço, Onde, Pedido por). Tudo pesa igual e o olho não sabe por onde começar. Os três modelos abaixo mostram o mesmo pedido: a ação, de onde veio (OS e conjunto), para qual serviço e quem pediu.</p>
+    <div class="meta"><span>Em escolha · 03/12/2026</span><span>Painel lateral, notebook</span><span>Hoje: <a href="/telas/truck/solicitacoes-densas" style="color:inherit">Solicitações mais densas (B)</a></span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Serviço em faixa azul</a><a href="#b"><b>B</b> Quadro em blocos</a><a href="#c"><b>C</b> Serviço como título</a></nav>
+  <div class="states" data-for="all" style="margin:8px 0 16px"><button data-s="approve" aria-pressed="true">Aprovar</button><button data-s="deliver" aria-pressed="false">Entregar</button><button data-s="return" aria-pressed="false">Devolver</button></div>
+
+  <div class="row3">
+    <section class="col" id="a"><span class="lbl"><span class="tag">A</span> Serviço em faixa azul</span>
+      <p class="why">A ação fica no título e, logo abaixo, a OS com o conjunto e a situação numa linha só. O serviço aparece na mesma faixa azul da tabela, com o lugar embaixo, e quem pediu fica ao lado, com as iniciais. Sem rótulos em maiúsculas: a forma já diz o que é cada coisa.</p>
+      <div data-render="a"></div>
+    </section>
+    <section class="col" id="b"><span class="lbl"><span class="tag">B</span> Quadro em blocos</span>
+      <p class="why">A OS vai para cima do título, pequena, como origem. O resto vira um quadro em blocos com ícone e rótulo curto: o serviço ocupa a largura toda e, embaixo, onde e quem pediu lado a lado. Parecido com hoje, mas cada informação tem seu espaço.</p>
+      <div data-render="b"></div>
+    </section>
+    <section class="col" id="c"><span class="lbl"><span class="tag">C</span> Serviço como título</span>
+      <p class="why">O nome do serviço vira o título grande, porque é o que o almoxarife reconhece. A OS e o conjunto ficam numa linha acima, e a ação ("Aprovar 3 peças, pedido por Gestor Demo há 1 h") numa faixa cinza logo abaixo. Mais limpo; a ação fica menos destacada.</p>
+      <div data-render="c"></div>
+    </section>
+  </div>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16') => F.ic(n, c);
+const MODES = {
+  approve: { verb: 'Aprovar', title: 'Aprovar 3 peças', icon: 'package', tone: '', who: 'Pedido por', cap: 'Quanto sai de cada uma', action: 'Aprovar 3 peças', edit: true },
+  deliver: { verb: 'Entregar', title: 'Entregar 3 peças', icon: 'package', tone: 'g', who: 'Pedido por', cap: 'Separe e entregue', action: 'Entregar 3 peças', edit: false },
+  return: { verb: 'Devolver', title: 'Devolver 1 peça', icon: 'arrow-counter-clockwise', tone: 'o', who: 'Trouxe', cap: 'Quanto volta', action: 'Devolver', edit: true },
+};
+const ITEMS = [['Lâmpada 24V 21W', '27014420', 2], ['Soquete da lanterna traseira', 'SP-00731', 1], ['Parafuso M6 x 20', 'SP-00809', 4]];
+const items = (m) => {
+  const list = m === MODES.return ? ITEMS.slice(0, 1) : ITEMS;
+  return `<div class="pb"><span class="cap">${m.cap}</span>${list.map(([n, ni, q]) => `<div class="it"><div class="r"><b>${n}</b>${m.edit ? `<span class="step"><i>−</i>${q} <small>un</small><i>+</i></span>` : `<span class="set">${q} <small class="sub">un</small></span>`}</div><div class="meta"><span class="ni">NI ${ni}</span>${m === MODES.approve ? `<span>Pediu ${q} un · ${q + 6} no estoque</span>` : ''}</div></div>`).join('')}</div>`;
+};
+const foot = (m) => `<div class="pf">${F.btn('Cancelar', { variant: 'outline' })}${F.btn(m.action, { icon: 'check' })}</div>`;
+const close = `<span class="x">${I('x')}</span>`;
+const st = () => document.querySelector('[data-for="all"] [aria-pressed="true"]')?.dataset.s || 'approve';
+
+const render = {
+  a: () => {
+    const m = MODES[st()];
+    return `<div class="panel"><div class="ph">${close}<div class="tt"><span class="tile ${m.tone}">${I(m.icon, 's20')}</span><div><h3 class="t">${m.title}</h3><div class="a-line"><span class="osn">OS-000013</span><span class="sub">·</span><span class="set">22206</span><span class="pill">Na fila</span></div></div></div>
+      <div class="a-band"><div class="s"><b>Desempenar caixa da lanterna</b><span>${I('map-pin', 's14')}2º reboque · Direito</span></div></div>
+      <div class="a-who"><span class="ini">GD</span><span class="who">${m.who} <b>Gestor Demo</b> · há 1 h</span></div></div>${items(m)}${foot(m)}</div>`;
+  },
+  b: () => {
+    const m = MODES[st()];
+    return `<div class="panel"><div class="ph">${close}<div class="b-eb"><span class="osn">OS-000013</span><span class="set">22206</span><span class="pill">Na fila</span></div><div class="tt"><span class="tile ${m.tone}">${I(m.icon, 's20')}</span><h3 class="t">${m.title}</h3></div>
+      <div class="b-grid"><div class="b-c w"><span class="k">${I('wrench', 's14')}Serviço</span><span class="v svc">Desempenar caixa da lanterna</span></div><div class="b-c"><span class="k">${I('map-pin', 's14')}Onde</span><span class="v">2º reboque · Direito</span></div><div class="b-c"><span class="k">${I('clock', 's14')}${m.who}</span><span class="v"><span class="ini" style="width:22px;height:22px;font-size:9.5px">GD</span>Gestor Demo</span></div></div></div>${items(m)}${foot(m)}</div>`;
+  },
+  c: () => {
+    const m = MODES[st()];
+    const n = m === MODES.return ? '1 peça' : '3 peças';
+    return `<div class="panel"><div class="ph">${close}<div class="c-top"><span class="osn">OS-000013</span><span class="set">22206</span><span class="pill">Na fila</span></div>
+      <div class="c-svc"><span class="tile">${I('wrench', 's20')}</span><div class="s"><b>Desempenar caixa da lanterna</b><span>${I('map-pin', 's14')}2º reboque · Direito</span></div></div>
+      <div class="c-act"><span class="tile ${m.tone}" style="width:26px;height:26px;border-radius:8px">${I(m.icon, 's14')}</span><span><span class="verb">${m.verb} ${n}</span> <span class="sub">· ${m.who.toLowerCase()} Gestor Demo há 1 h</span></span></div></div>${items(m)}${foot(m)}</div>`;
+  },
+};
+const paint = () => document.querySelectorAll('[data-render]').forEach((el) => { el.innerHTML = render[el.dataset.render](); });
+document.querySelectorAll('[data-for="all"] button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-for="all"] button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  paint();
+}));
+paint();
+</script>
+</body>
+</html>
