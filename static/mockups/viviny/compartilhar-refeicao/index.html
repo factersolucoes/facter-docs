@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viviny · Compartilhar a refeição</title><style>
+:root{--cream:#FDFAF7;--surface:#fff;--muted:#F3EEF1;--ink:#1F1A22;--soft:#6E626B;--faint:#A99CA4;--accent:#7E5DC6;--line:#EFE8EC;--pickFrom:#EFE4F3;--pickTo:#FADFD7;--selFrom:#F9D8CC;--selTo:#F1D2E2;--shadow:0 6px 18px rgba(63,44,53,.07)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#E9E3E7;color:var(--ink);padding:40px 28px 80px}
+.page{max-width:1960px;margin:0 auto}
+h1{font-size:32px;font-weight:600;letter-spacing:-1px}
+.lead{color:var(--soft);font-size:15px;line-height:1.5;max-width:880px;margin:8px 0 28px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.flow span{background:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--soft)}
+.flow span b{color:var(--accent)}
+.screens{display:flex;flex-wrap:wrap;gap:40px 32px;align-items:flex-start}
+.state{width:380px}
+.state h2{font-size:15px;font-weight:600;margin-bottom:4px}
+.state .cap{font-size:13px;color:var(--soft);line-height:1.45;margin-bottom:14px;min-height:38px}
+.opt-head{width:100%;margin:48px 0 18px;padding-top:26px;border-top:1px solid #D9D0D6}
+.opt-head h2{font-size:22px;font-weight:600;letter-spacing:-.4px}
+.opt-head p{font-size:14px;color:var(--soft);line-height:1.5;max-width:900px;margin-top:6px}
+/* story frame */
+.story{position:relative;width:380px;height:676px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #1F1A22,0 30px 60px rgba(31,26,34,.22);background:#3a2f2a}
+.photo{position:absolute;inset:0;background:radial-gradient(120% 80% at 30% 20%,#7a6455,#3b2f29 70%)}
+.photo:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.03) 0 14px,rgba(0,0,0,.04) 14px 30px)}
+.plate{position:absolute;left:50%;top:52%;width:330px;height:330px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fbfaf7 58%,#ecebe6 60%,#f7f6f2 70%,#e2e0da 72%);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.food{position:absolute;border-radius:48% 52% 45% 55%}
+.f1{left:70px;top:78px;width:120px;height:90px;background:radial-gradient(circle at 40% 35%,#e9c79a,#c9955f 70%);transform:rotate(-12deg)}
+.f2{left:170px;top:130px;width:100px;height:96px;background:radial-gradient(circle at 50% 40%,#fff,#efe9dc 75%)}
+.f3{left:88px;top:180px;width:100px;height:80px;background:radial-gradient(circle at 45% 40%,#8fbf63,#4f8a35 70%)}
+.f4{left:190px;top:88px;width:50px;height:44px;background:radial-gradient(circle,#d9503f,#a8322a 70%)}
+.phnote{position:absolute;left:14px;bottom:62px;font-size:11px;color:rgba(255,255,255,.55);font-weight:500}
+.igtop{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;color:#fff;font-size:20px;font-weight:600;z-index:3}
+.igbot{position:absolute;left:14px;right:14px;bottom:16px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.igbot span{color:#fff;font-size:13px;font-weight:600;background:rgba(0,0,0,.35);padding:9px 14px;border-radius:99px}
+/* A side card */
+.sA{position:absolute;right:16px;top:70px;width:150px;padding:14px 14px 12px;border-radius:22px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);z-index:2}
+.sA .m{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--soft)}
+.sA .k{font-size:34px;font-weight:600;letter-spacing:-1.2px;line-height:1.05;margin-top:2px}
+.sA .k small{font-size:14px;letter-spacing:0;color:var(--soft);margin-left:3px}
+.sA ul{list-style:none;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.sA li{font-size:12px;line-height:1.35;margin-top:4px}
+.sA li b{color:var(--accent);font-weight:600}
+.sA .mac{display:flex;gap:8px;margin-top:10px;font-size:11px;color:var(--soft)}
+.sA .mac b{display:block;color:var(--ink);font-size:13px}
+.hand{margin-top:8px;font-size:10.5px;color:var(--faint);font-weight:600}
+/* B nutrition label */
+.sB{position:absolute;left:18px;top:96px;width:168px;padding:10px 11px;background:#fff;border:2.5px solid #111;z-index:2;font-family:Helvetica,Arial,sans-serif;color:#111}
+.sB h4{font-size:19px;font-weight:900;letter-spacing:-.3px;line-height:1}
+.sB .p{font-size:10.5px;margin-top:3px;padding-bottom:4px;border-bottom:7px solid #111}
+.sB .cal{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;font-size:13px;padding:3px 0;border-bottom:3.5px solid #111}
+.sB .cal b{font-size:26px}
+.sB .r{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid #111}
+.sB .r:last-of-type{border-bottom:0}
+.sB .it{font-size:9.5px;margin-top:5px;padding-top:4px;border-top:3.5px solid #111;line-height:1.35}
+/* C pill */
+.sC{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);white-space:nowrap;padding:11px 16px;border-radius:99px;background:rgba(255,255,255,.9);font-size:14px;font-weight:600;z-index:2}
+.sC b{color:var(--accent)}
+.sC2{position:absolute;left:50%;top:92px;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#fff;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+/* D tags on plate */
+.tag{position:absolute;z-index:2;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.92);font-size:11.5px;font-weight:600;line-height:1.25;white-space:nowrap}
+.tag b{display:block;color:var(--accent);font-weight:700}
+.tag:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.4)}
+.t1{left:18px;top:178px}.t1:after{right:-26px;top:16px}
+.t2{right:16px;top:238px}.t2:after{left:-24px;top:16px}
+.t3{left:24px;top:470px}.t3:after{right:-22px;top:-12px}
+.tot{position:absolute;right:18px;top:96px;z-index:2;padding:9px 14px;border-radius:16px;background:#1F1A22;color:#fff;font-size:13px;font-weight:600}
+.tot b{font-size:20px;margin-right:3px}
+/* E ring */
+.sE{position:absolute;left:50%;top:86px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:26px;background:rgba(255,255,255,.88);z-index:2}
+.ring{position:relative;width:70px;height:70px}
+.ring svg{width:70px;height:70px;transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:700}
+.sE .x .m{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--soft)}
+.sE .x .k{font-size:20px;font-weight:600;letter-spacing:-.4px}
+.sE .x .s{white-space:nowrap;font-size:12px;color:var(--soft);margin-top:2px}
+/* app phone */
+.phone{position:relative;width:380px;height:676px;border-radius:44px;overflow:hidden;background:var(--cream);box-shadow:0 0 0 10px #1F1A22,0 30px 60px rgba(31,26,34,.22)}
+.dim{position:absolute;inset:0;background:rgba(31,26,34,.3)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:26px 26px 0 0;padding:9px 17px 28px}
+.grab{width:38px;height:4px;border-radius:9px;background:var(--faint);opacity:.5;margin:0 auto 12px}
+.shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.shead b{font-size:18px;font-weight:600}
+.circle{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px}
+.preview{height:230px;border-radius:20px;background:repeating-conic-gradient(#efeaee 0 25%,#f8f5f7 0 50%) 0 0/18px 18px;position:relative;overflow:hidden}
+.preview .sA{position:absolute;left:50%;top:50%;right:auto;transform:translate(-50%,-50%) scale(1.15)}
+.dots{display:flex;justify-content:center;gap:6px;margin:12px 0}
+.dots i{width:7px;height:7px;border-radius:9px;background:var(--line)}
+.dots i.on{width:20px;background:var(--ink)}
+.styles{display:flex;justify-content:center;gap:18px;font-size:14px;font-weight:600;color:var(--faint);margin-bottom:14px}
+.styles span.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent);padding-bottom:3px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--muted);margin:14px 0 8px}.seg span{flex:1;text-align:center;padding:8px 0;border-radius:99px;font-size:13px;font-weight:600;color:var(--soft)}.seg span.on{background:#fff;color:var(--ink)}.hint{text-align:center;font-size:12.5px;color:var(--soft);margin-bottom:10px}
+.pill{display:flex;justify-content:center;align-items:center;height:52px;border-radius:99px;background:var(--ink);color:#fff;font-size:16px;font-weight:600}
+.qlink{text-align:center;margin-top:10px;font-size:14px;font-weight:600;color:var(--accent);min-height:36px;line-height:36px}
+.card{margin:0 0 0;padding:14px;border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+.ctop{display:flex;align-items:center;gap:11px}
+.ico{width:36px;height:36px;border-radius:12px;background:var(--muted)}
+.ctop .t{flex:1;font-size:13.5px;font-weight:600}
+.ctop .t small{display:block;font-size:11.5px;color:var(--soft);font-weight:400;margin-top:2px}
+.items{margin-top:10px;border-top:1px solid var(--line);padding-top:8px;font-size:12.5px}
+.items div{display:flex;justify-content:space-between;margin-top:5px}
+.items em{font-style:normal;color:var(--accent);font-weight:600}
+.cfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:12px;color:var(--soft)}
+.cfoot .acts{display:flex;gap:16px;font-weight:600;color:var(--accent);font-size:13px}
+.cfoot .acts .z-btn{color:#fff;background:var(--ink);padding:7px 12px;border-radius:99px}
+.pagebg{position:absolute;inset:0;padding:70px 18px 0;background:radial-gradient(110% 45% at 0% 0%,#EFE3F1,rgba(239,227,241,0) 62%)}
+.pagebg h3{font-size:30px;font-weight:600;letter-spacing:-1px;margin-bottom:16px}
+.plan{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.plan section{background:#fff;border-radius:18px;padding:20px 22px}
+.plan h3{font-size:16px;font-weight:600;margin-bottom:10px}
+.plan ul{padding-left:20px;font-size:14px;line-height:1.55;color:#3a3138}
+.plan li{margin-bottom:5px}
+.rec{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:99px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;vertical-align:middle}
+</style></head><body><div class="page">
+<h1>Compartilhar a refeição</h1>
+<p class="lead">Ela posta a foto do prato e queria pôr as calorias e as medidas do lado, hoje tirando print da tela. O app gera um adesivo com fundo transparente, a partir da refeição anotada, para colar em cima da foto no story. Cinco estilos de adesivo, e de onde ele sai no app.</p>
+<div class="flow"><span>Tarefa: <b>levar a refeição anotada para o story</b></span><span>1. calorias da refeição</span><span>2. o que tinha e quanto</span><span>3. proteína</span></div>
+
+<div class="opt-head"><h2>Os adesivos, em cima da foto</h2><p>A foto é dela; o prato desenhado aqui é só exemplo. Cada adesivo dá para mover e aumentar no Instagram como qualquer adesivo.</p></div>
+<div class="screens">
+<div class="state"><h2>A · Etiqueta ao lado<span class="rec">Recomendada</span></h2><p class="cap">Calorias grandes, cada item com a medida e os três números embaixo. Cabe na lateral sem cobrir o prato.</p>
+<div class="story"><div class="photo"></div><div class="plate"><div class="food f1"></div><div class="food f2"></div><div class="food f3"></div><div class="food f4"></div></div><span class="phnote">a sua foto do prato</span><div class="igtop"><span>✕</span><span>Aa</span></div>
+<div class="sA"><div class="m">almoço</div><div class="k">466<small>kcal</small></div><ul><li><b>300 g</b> frango cru</li><li><b>2 colheres</b> arroz</li><li><b>1 prato</b> salada</li></ul><div class="mac"><span><b>67 g</b>proteína</span><span><b>32 g</b>carbo</span><span><b>10 g</b>gordura</span></div></div>
+<div class="igbot"><span>Seu story</span><span>›</span></div></div></div>
+
+<div class="state"><h2>B · Tabela nutricional</h2><p class="cap">O rótulo de embalagem, em preto e branco. Reconhecível de longe e combina com qualquer foto.</p>
+<div class="story"><div class="photo"></div><div class="plate"><div class="food f1"></div><div class="food f2"></div><div class="food f3"></div><div class="food f4"></div></div><div class="igtop"><span>✕</span><span>Aa</span></div>
+<div class="sB"><h4>Almoço</h4><div class="p">Porção de 420 g</div><div class="cal"><span>Calorias</span><b>466</b></div><div class="r"><span><b>Proteína</b></span><span>67 g</span></div><div class="r"><span><b>Carboidrato</b></span><span>32 g</span></div><div class="r"><span><b>Gordura</b></span><span>10 g</span></div><div class="it">300 g frango cru · 90 g arroz · 30 g alface</div></div>
+<div class="igbot"><span>Seu story</span><span>›</span></div></div></div>
+
+<div class="state"><h2>C · Uma linha</h2><p class="cap">Só o essencial numa pílula, com o nome da refeição em cima. O prato aparece inteiro.</p>
+<div class="story"><div class="photo"></div><div class="plate"><div class="food f1"></div><div class="food f2"></div><div class="food f3"></div><div class="food f4"></div></div><div class="igtop"><span>✕</span><span>Aa</span></div>
+<div class="sC2">almoço de sexta</div><div class="sC"><b>466 kcal</b> · 67 g de proteína</div>
+<div class="igbot"><span>Seu story</span><span>›</span></div></div></div>
+
+<div class="state"><h2>D · Etiquetas no prato</h2><p class="cap">Cada alimento vira uma etiqueta para apontar no próprio prato, mais o total. São adesivos separados, ela posiciona cada um.</p>
+<div class="story"><div class="photo"></div><div class="plate"><div class="food f1"></div><div class="food f2"></div><div class="food f3"></div><div class="food f4"></div></div><div class="igtop"><span>✕</span><span>Aa</span></div>
+<div class="tot"><b>466</b>kcal</div><div class="tag t1">frango cru<b>300 g · 357 kcal</b></div><div class="tag t2">arroz<b>90 g · 105 kcal</b></div><div class="tag t3">salada<b>30 g · 4 kcal</b></div>
+<div class="igbot"><span>Seu story</span><span>›</span></div></div></div>
+
+<div class="state"><h2>E · Anel do dia</h2><p class="cap">O anel do cartão do dia, cheio até onde a refeição levou a meta. Liga o prato ao dia inteiro.</p>
+<div class="story"><div class="photo"></div><div class="plate"><div class="food f1"></div><div class="food f2"></div><div class="food f3"></div><div class="food f4"></div></div><div class="igtop"><span>✕</span><span>Aa</span></div>
+<div class="sE"><div class="ring"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="29" fill="none" stroke="#EFE8EC" stroke-width="8"/><circle cx="35" cy="35" r="29" fill="none" stroke="#7E5DC6" stroke-width="8" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="139.7"/></svg><span>23%</span></div><div class="x"><div class="m">almoço</div><div class="k">466 kcal</div><div class="s">67 g de proteína</div></div></div>
+<div class="igbot"><span>Seu story</span><span>›</span></div></div></div>
+</div>
+
+<div class="opt-head"><h2>De onde sai no app</h2><p>A refeição anotada, aberta na Alimentação, ganha "Story" ao lado de "Editar". Abre a mesma janela do adesivo do dia, com a refeição no lugar.</p></div>
+<div class="screens">
+<div class="state"><h2>1 · Na refeição anotada</h2><p class="cap">O botão escuro "Story" fica no rodapé da refeição aberta, junto de Editar.</p>
+<div class="phone"><div class="pagebg"><h3>Alimentação</h3><div class="card"><div class="ctop"><div class="ico"></div><div class="t">Almoço<small>frango, arroz e salada</small></div><span style="font-size:13px;font-weight:600;color:var(--soft)">466 kcal</span></div><div class="items"><div><span>Peito de frango, cru</span><span><em>300 g</em> · 357 kcal</span></div><div><span>Arroz branco</span><span><em>2 colheres</em> · 105 kcal</span></div><div><span>Alface</span><span><em>1 prato</em> · 4 kcal</span></div></div><div class="cfoot"><span>67 g proteína</span><span class="acts"><span>Editar</span><span class="z-btn">Story</span></span></div></div></div></div></div>
+<div class="state"><h2>2 · O adesivo pronto</h2><p class="cap">Fundo xadrez mostra que é transparente. Mesma janela do adesivo do dia: troca o estilo, compartilha direto no story ou salva na galeria.</p>
+<div class="phone"><div class="pagebg"><h3>Alimentação</h3></div><div class="dim"></div><div class="sheet"><div class="grab"></div><div class="shead"><b>Almoço no story</b><span class="circle">✕</span></div><div class="preview"><div class="sA" style="background:#fff"><div class="m">almoço</div><div class="k">466<small>kcal</small></div><ul><li><b>300 g</b> frango cru</li><li><b>2 colheres</b> arroz</li><li><b>1 prato</b> salada</li></ul><div class="mac"><span><b>67 g</b>proteína</span><span><b>32 g</b>carbo</span><span><b>10 g</b>gordura</span></div></div></div><div class="seg"><span class="on">Etiqueta</span><span>Tabela</span><span>Linha</span><span>Anel</span></div><div class="hint">Fica por cima da sua foto ou vídeo</div><div class="pill">Compartilhar</div><div class="qlink">Salvar na galeria</div></div></div></div>
+</div>
+
+<div class="plan">
+<section><h3>Por que A</h3><ul><li>Mostra o que ela queria do print: calorias, cada item com a medida e a proteína.</li><li>Fica na lateral e não cobre o prato, que é o motivo da foto.</li><li>Mesma família visual do adesivo do cartão do dia.</li></ul></section>
+<section><h3>Peças e custo</h3><ul><li>Reusa a janela do adesivo do dia (sticker-sheet): imagem com fundo transparente, Compartilhar e Salvar na galeria.</li><li>Um componente por estilo, alimentado pela refeição anotada.</li><li>D é o mais caro: gera vários adesivos separados, por isso fica fora da janela por enquanto.</li></ul></section>
+<section><h3>Estados</h3><ul><li>Refeição só com registro, sem meta: os números aparecem do mesmo jeito.</li><li>Muitos itens: mostra os 4 maiores e "e mais 2".</li><li>Nome longo do alimento: usa o nome curto ("frango cru", "arroz").</li></ul></section>
+</div>
+</div></body></html>
