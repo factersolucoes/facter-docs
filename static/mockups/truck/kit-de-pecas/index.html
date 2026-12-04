@@ -13,160 +13,193 @@
 .sp-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .sp-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:hsl(var(--muted-foreground))}
 .sp-body{flex:1;min-height:0;display:grid;gap:12px}
+.grow{flex:1}
+.sub{font-size:12px;color:hsl(var(--muted-foreground))}
 .col{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .col-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid hsl(var(--border)/.7)}
-.col-h h3{font:700 14.5px Sora;flex:1}
+.col-h h3{font:700 15px Sora}
 .col-b{flex:1;min-height:0;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
-.lbl{font:700 10.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground));display:flex;align-items:center;gap:6px;margin-top:4px}
-.prow{display:flex;align-items:center;gap:10px;border:1px solid hsl(var(--border));border-radius:12px;padding:9px 10px}
-.prow .nm{flex:1;min-width:0}
-.prow .nm b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ni{display:inline-flex;align-items:center;height:19px;border-radius:6px;background:hsl(var(--muted));padding:0 6px;font:700 11px Sora;margin-top:3px}
-.sub{font-size:12px;color:hsl(var(--muted-foreground))}
-.add{width:32px;height:32px;border-radius:9px;border:1px solid hsl(var(--border));display:grid;place-items:center;color:hsl(var(--primary));flex:none}
-.add.on{background:hsl(var(--primary));color:#fff;border-color:hsl(var(--primary))}
-.line{display:grid;grid-template-columns:minmax(0,1fr) 112px 86px 24px;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid hsl(var(--border)/.5);font-size:13px}
-.line:first-child{border-top:0}
-.line .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
-.qty{display:flex;align-items:center;justify-content:space-between;border-radius:8px;background:hsl(var(--muted)/.8);height:30px;padding:0 6px;font-weight:700;gap:4px}
+.lbl{font:700 10.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground));display:flex;align-items:center;gap:6px;margin:6px 2px 0}
+.ni{display:inline-flex;align-items:center;height:19px;border-radius:6px;background:hsl(var(--muted));padding:0 6px;font:700 11px Sora;flex:none}
+.ptile{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex:none}
+.ptile.part{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.ptile.supply{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+/* kit lines */
+.box{border:1px solid hsl(var(--border));border-radius:14px;overflow:hidden}
+.khead,.line{display:grid;grid-template-columns:minmax(0,1fr) 120px 96px 28px;gap:10px;align-items:center;padding:7px 12px}
+.khead{background:hsl(var(--muted)/.6);font:700 10.5px Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground));padding-top:6px;padding-bottom:6px}
+.khead span:nth-child(3){text-align:right}
+.line{border-top:1px solid hsl(var(--border)/.5);font-size:13px}
+.line .nm{display:flex;align-items:center;gap:8px;min-width:0}
+.line .nm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.qty{display:flex;align-items:center;justify-content:space-between;border-radius:8px;background:hsl(var(--muted)/.8);height:28px;padding:0 6px;font-weight:700;gap:4px}
 .qty small{font-weight:500;color:hsl(var(--muted-foreground))}
 .qty .ic{color:hsl(var(--muted-foreground))}
-.cost{text-align:right;font-weight:700}
-.box{border:1px solid hsl(var(--border));border-radius:14px;overflow:hidden}
-.foot{display:flex;align-items:center;gap:12px;border:1px solid hsl(var(--border));background:hsl(var(--card));border-radius:14px;padding:10px 12px}
-.foot .big{font:800 20px Sora}.foot .mut{color:hsl(var(--muted-foreground));font-size:13px}
-.grow{flex:1}
-.empty-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;border:1.5px dashed hsl(var(--border));border-radius:14px;margin:4px;padding:20px;color:hsl(var(--muted-foreground));font-size:13px}
-.empty-c b{color:hsl(var(--foreground));font:700 15px Sora}
+.cost{text-align:right;font-weight:600}
+.rm{color:hsl(var(--muted-foreground));display:grid;place-items:center}
+.foot{display:flex;align-items:center;gap:12px;border-top:1px solid hsl(var(--border)/.7);padding:10px 14px}
+.foot .mut{color:hsl(var(--muted-foreground));font-size:13px}
+.foot .mut b{color:hsl(var(--foreground))}
+/* service list (A) */
+.svc{display:flex;align-items:center;gap:10px;border-radius:10px;padding:8px 10px;font-size:13.5px}
+.svc .nm{flex:1;min-width:0}
+.svc .nm b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc.on{background:hsl(var(--primary-soft));box-shadow:inset 3px 0 0 hsl(var(--primary))}
+.svc.on b{font-weight:600;color:hsl(var(--primary-ink))}
+.kitpill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;background:hsl(var(--success-soft));color:hsl(var(--success-ink));white-space:nowrap}
+.kitpill.none{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+/* search dropdown */
+.addf{position:relative}
+.drop{position:absolute;left:0;right:0;top:44px;z-index:5;background:hsl(var(--popover,var(--card)));border:1px solid hsl(var(--border));border-radius:12px;box-shadow:0 16px 40px -12px hsl(232 48% 15%/.28);padding:6px;display:flex;flex-direction:column;gap:2px}
+.drop .it{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13px}
+.drop .it.hl{background:hsl(var(--accent,var(--muted)))}
+.drop .it b{flex:1;font-weight:500;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drop .it .in{font-size:12px;color:hsl(var(--success-ink));font-weight:600}
+/* table (B) */
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
 .tbl th{font:700 10.5px Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground));text-align:left;padding:9px 12px;background:hsl(var(--muted)/.6)}
-.tbl td{padding:10px 12px;border-top:1px solid hsl(var(--border)/.6);vertical-align:middle}
-.tbl tr.sel td{background:hsl(var(--primary)/.05)}
-.kitpill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
-.kitpill.none{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.tbl td{padding:9px 12px;border-top:1px solid hsl(var(--border)/.6);vertical-align:middle}
+.tbl .parts{color:hsl(var(--muted-foreground));max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow{display:flex;align-items:center;gap:10px;border:1px solid hsl(var(--border));border-radius:12px;padding:8px 10px}
+.prow .nm{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.prow .nm b{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.add{width:30px;height:30px;border-radius:9px;border:1px solid hsl(var(--border));display:grid;place-items:center;color:hsl(var(--primary));flex:none}
+.add.on{background:hsl(var(--primary));color:#fff;border-color:hsl(var(--primary))}
+.svcpick{display:flex;align-items:center;gap:10px;border:1px solid hsl(var(--border));border-radius:12px;padding:6px 12px;background:hsl(var(--card));min-width:300px}
+.svcpick .nm{flex:1;min-width:0}
+.svcpick small{display:block;font:600 9.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.svcpick b{font:700 13.5px Sora}
+.svcpick.empty b{color:hsl(var(--muted-foreground));font-weight:600}
+/* cards (C) */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;align-content:start}
 .kcard{border:1px solid hsl(var(--border));border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:hsl(var(--card))}
 .kcard.on{border-color:hsl(var(--primary));box-shadow:0 0 0 1px hsl(var(--primary))}
-.kcard b{font-size:14px}
+.kcard.none{border-style:dashed;background:transparent}
+.kcard .t{display:flex;gap:10px;align-items:center}
+.kcard .t b{flex:1;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kcard .parts{font-size:12.5px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kcard .row{display:flex;gap:8px;align-items:center;font-size:12px;color:hsl(var(--muted-foreground))}
-.side{position:absolute;top:0;right:0;bottom:0;width:520px;background:hsl(var(--card));border-left:1px solid hsl(var(--border));box-shadow:-30px 0 60px -30px hsl(232 48% 15%/.4);display:flex;flex-direction:column}
+.side{position:absolute;top:0;right:0;bottom:0;width:560px;max-width:100%;background:hsl(var(--card));border-left:1px solid hsl(var(--border));box-shadow:-30px 0 60px -30px hsl(232 48% 15%/.4);display:flex;flex-direction:column;border-radius:16px 0 0 16px}
 .side .col-b{padding:14px}
-.bar{height:8px;border-radius:99px;background:hsl(var(--muted));overflow:hidden;width:110px}
-.bar i{display:block;height:100%;background:hsl(var(--primary))}
-.sug{display:grid;grid-template-columns:minmax(0,1fr) 130px 120px 112px 40px;gap:12px;align-items:center;padding:10px 12px;border-top:1px solid hsl(var(--border)/.5);font-size:13px}
-.sug:first-child{border-top:0}
-.sug.in{background:hsl(var(--primary)/.04)}
-.check{width:22px;height:22px;border-radius:6px;border:1.5px solid hsl(var(--border));display:grid;place-items:center}
-.check.on{background:hsl(var(--primary));border-color:hsl(var(--primary));color:#fff}
 .hint{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:hsl(var(--muted-foreground));background:hsl(var(--primary)/.05);border:1px solid hsl(var(--primary)/.18);border-radius:10px;padding:9px 11px}
 .hint .ic{color:hsl(var(--primary));margin-top:1px}
+.empty-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;border:1.5px dashed hsl(var(--border));border-radius:14px;padding:24px;color:hsl(var(--muted-foreground));font-size:13px}
+.empty-c b{color:hsl(var(--foreground));font:700 15px Sora}
 </style>
 </head>
 <body>
 <div class="page">
   <div class="lead">
     <h1>Kit de peças do serviço · 3 modelos</h1>
-    <p>O kit é a lista de peças que um tipo de serviço costuma usar, com a quantidade de cada uma. No <b>Solicitar peças</b>, "Adicionar kit" põe todas de uma vez e o mecânico só ajusta. Hoje o sistema já usa o kit, mas <b>não há onde montá-lo</b>. Os três modelos mostram onde e como a empresa monta e mantém os kits.</p>
-    <div class="meta"><span>Em escolha · 27/11/2026</span><span>Notebook (é tela de gestão)</span><span>Substitui o kit do mockup Catálogos</span></div>
+    <p>O kit é a lista de peças que um tipo de serviço costuma usar, com a quantidade de cada uma. No <b>Solicitar peças</b>, "Adicionar kit" põe todas de uma vez e quem pede só ajusta. Os kits ganham <b>uma aba própria em Catálogos</b>, ao lado de Tipos de serviço: é ali que a empresa cria e mantém todos. Cada tipo de serviço tem no máximo um kit, e o kit leva o nome do serviço.</p>
+    <div class="meta"><span>Em escolha · 04/12/2026</span><span>Notebook (é tela de gestão)</span><span>Configurações → Catálogos → Kits</span></div>
   </div>
-  <nav class="tabs"><a href="#a"><b>A</b> Tela do kit</a><a href="#b"><b>B</b> Kits no Estoque</a><a href="#c"><b>C</b> Kit a partir do uso</a></nav>
+  <nav class="tabs"><a href="#a"><b>A</b> Lista e kit lado a lado</a><a href="#b"><b>B</b> Tabela e kit em tela</a><a href="#c"><b>C</b> Cartões e folha lateral</a></nav>
 
-  <section class="sc" id="a"><h2><span class="tag">A</span>Tela do kit, igual ao Solicitar peças · recomendado</h2>
-    <p class="why">Em Configurações → Catálogos → Tipos de serviço, cada linha mostra se o serviço tem kit. "Montar kit" abre uma tela com o mesmo desenho do Solicitar peças: busca por nome ou NI à esquerda, o kit à direita com a quantidade de cada peça e o custo estimado. Quem pede peça já sabe usar; não há tela nova para aprender.</p>
-    <div class="states" data-for="a"><button data-s="list" aria-pressed="true">Lista de tipos</button><button data-s="ok" aria-pressed="false">Montando o kit</button><button data-s="empty" aria-pressed="false">Kit vazio</button></div>
-    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Catálogos" title="Tipos de serviço" height="740"><div data-render="a" data-device="web"></div></fx-app></div></div>
+  <section class="sc" id="a"><h2><span class="tag">A</span>Lista e kit lado a lado · recomendado</h2>
+    <p class="why">A aba mostra os tipos de serviço à esquerda, agrupados por categoria, cada um com quantas peças tem no kit (ou "Sem kit"). O da direita é o kit do serviço escolhido: um campo "Adicionar peça" que abre a busca, e as peças com a quantidade. Passar de um kit para o outro é um clique, sem abrir e fechar telas, o que ajuda na primeira vez, quando a empresa monta vários kits seguidos.</p>
+    <div class="states" data-for="a"><button data-s="ok" aria-pressed="true">Kit montado</button><button data-s="add" aria-pressed="false">Adicionando peça</button><button data-s="none" aria-pressed="false">Serviço sem kit</button><button data-s="load" aria-pressed="false">Carregando</button><button data-s="zero" aria-pressed="false">Nenhum tipo de serviço</button></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Catálogos" height="740"><div data-render="a" data-device="web"></div></fx-app></div></div>
   </section>
 
-  <section class="sc" id="b"><h2><span class="tag">B</span>Aba Kits no Estoque</h2>
-    <p class="why">Os kits moram no Estoque, ao lado de Peças e Depósitos, porque quem cuida deles é o almoxarife. Um cartão por kit, com as peças e o custo; tocar num cartão abre o editor numa folha lateral. Um kit pode servir a mais de um tipo de serviço.</p>
-    <div class="states" data-for="b"><button data-s="ok" aria-pressed="true">Kits</button><button data-s="edit" aria-pressed="false">Editando um kit</button></div>
-    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="stock" console eyebrow="Estoque" title="Kits" height="740"><div data-render="b" data-device="web"></div></fx-app></div></div>
+  <section class="sc" id="b"><h2><span class="tag">B</span>Tabela de kits e o kit em tela</h2>
+    <p class="why">A aba é uma tabela: um kit por linha, com o serviço, a categoria, as peças e o custo estimado. "Novo kit" e "Editar" abrem o kit numa tela própria, com o mesmo desenho do Solicitar peças em tela: o serviço no topo, a busca à esquerda e o kit à direita. Mais espaço para kits grandes; cada kit é uma ida e volta.</p>
+    <div class="states" data-for="b"><button data-s="list" aria-pressed="true">Kits</button><button data-s="new" aria-pressed="false">Novo kit: escolher o serviço</button><button data-s="edit" aria-pressed="false">Montando o kit</button></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Catálogos" height="740"><div data-render="b" data-device="web"></div></fx-app></div></div>
   </section>
 
-  <section class="sc" id="c"><h2><span class="tag">C</span>Kit a partir do uso</h2>
-    <p class="why">O sistema olha as OS já feitas e sugere o kit: as peças pedidas para esse serviço, em quantas OS cada uma apareceu e a quantidade mais comum. A pessoa marca o que entra e ajusta. Rápido para quem já tem histórico; quem está começando cai na busca, como no A.</p>
-    <div class="states" data-for="c"><button data-s="ok" aria-pressed="true">Sugestões do histórico</button><button data-s="new" aria-pressed="false">Sem histórico</button></div>
-    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Tipos de serviço" title="Kit · Troca de lona de freio" height="740"><div data-render="c" data-device="web"></div></fx-app></div></div>
+  <section class="sc" id="c"><h2><span class="tag">C</span>Cartões por categoria e folha lateral</h2>
+    <p class="why">Um cartão por tipo de serviço, agrupados por categoria, com as peças do kit escritas por extenso. O serviço sem kit aparece tracejado, com "Montar kit". Clicar abre o kit numa folha lateral, sem sair da aba. Bom para bater o olho em tudo; a folha fica apertada para kits com muitas peças.</p>
+    <div class="states" data-for="c"><button data-s="ok" aria-pressed="true">Kits</button><button data-s="edit" aria-pressed="false">Editando um kit</button></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Catálogos" height="740"><div data-render="c" data-device="web"></div></fx-app></div></div>
   </section>
 </div>
 <script src="../_kit/kit.js"></script>
 <script>
 const F = FX;
 const I = (n, c = 's16') => F.ic(n, c);
+const TABS = ['Tipos de serviço', 'Kits', 'Componentes', 'Categorias', 'Motivos de parada'];
 const KIT = [
   { name: 'Lona de freio 4516 Fras-le', ni: 'SP-00412', q: 4, u: 'un', cost: 'R$ 360,00' },
   { name: 'Rebite de lona 8x12', ni: 'SP-00418', q: 32, u: 'un', cost: 'R$ 11,20' },
   { name: 'Mola de retorno da sapata', ni: 'SP-00133', q: 4, u: 'un', cost: 'R$ 75,60' },
-  { name: 'Graxa de rolamento 1 kg', ni: 'SP-00090', q: 1, u: 'kg', cost: 'R$ 41,00' },
+  { name: 'Graxa de rolamento 1 kg', ni: 'SP-00090', q: 1, u: 'kg', cost: 'R$ 41,00', supply: true },
 ];
 const SEARCH = [
-  { name: 'Lona de freio 4516 Fras-le', ni: 'SP-00412', brand: 'Fras-le', in: true },
-  { name: 'Lona de freio 204', ni: '45192233', brand: 'Master' },
-  { name: 'Rebite de lona 8x12', ni: 'SP-00418', brand: 'Fras-le', in: true },
-  { name: 'Mola de retorno da sapata', ni: 'SP-00133', brand: 'Randon', in: true },
-  { name: 'Cinta de freio 16,5" eixo trativo', ni: 'SP-00241', brand: 'Master' },
-  { name: 'Graxa de rolamento 1 kg', ni: 'SP-00090', brand: 'Lubrax', in: true },
+  { name: 'Lona de freio 4516 Fras-le', ni: 'SP-00412', in: true },
+  { name: 'Lona de freio 204', ni: '45192233' },
+  { name: 'Lona de freio 4707 reforçada', ni: 'SP-00415' },
+  { name: 'Rebite de lona 8x12', ni: 'SP-00418', in: true },
+  { name: 'Estopa branca 1 kg', ni: 'SP-00031', supply: true },
 ];
-const line = (p) => `<div class="line"><div class="nm"><b title="${p.name}">${p.name}</b><span class="ni">NI ${p.ni}</span></div><div class="qty">${I('minus', 's14')}<span>${p.q} <small>${p.u}</small></span>${I('plus', 's14')}</div><div class="cost">${p.cost}</div><span style="color:hsl(var(--muted-foreground))">${I('x', 's14')}</span></div>`;
-const prow = (p, empty) => `<div class="prow">${F.tile('primary', 'package')}<div class="nm"><b title="${p.name}">${p.name}</b><span class="ni">NI ${p.ni}</span> <span class="sub">· ${p.brand}</span></div><span class="add ${p.in && !empty ? 'on' : ''}">${I(p.in && !empty ? 'check' : 'plus')}</span></div>`;
-const emptyKit = (text) => `<div class="empty-c">${F.tile('primary', 'stack', 'lg')}<b>Kit sem peças</b>${text}</div>`;
-const total = (empty) => `<div class="foot"><span class="big">${empty ? 0 : 4}</span><span class="mut">${empty ? 'peça' : 'peças'}</span><span class="mut" style="border-left:1px solid hsl(var(--border));padding-left:12px">custo estimado <b style="color:hsl(var(--foreground))">${empty ? 'R$ 0,00' : 'R$ 487,80'}</b></span><span class="grow"></span>${F.btn('Cancelar', { variant: 'outline' })}${F.btn('Salvar kit', { icon: 'check', disabled: empty })}</div>`;
-
-const types = [
-  ['Troca de lona de freio', 'Freios', 'Eixo e lado', '4 peças', 42],
-  ['Regulagem de freio', 'Freios', 'Eixo', null, 11],
-  ['Substituir cinta de freio', 'Freios', 'Eixo e lado', '3 peças', 9],
-  ['Soldar ciclista', 'Estrutura', 'Veículo todo', null, 6],
-  ['Troca de óleo do motor', 'Motor', 'Veículo todo', '3 peças', 31],
-  ['Trocar lâmpada de lanterna', 'Elétrica', 'Lado', '1 peça', 14],
+const GROUPS = [
+  ['Freios', [['Troca de lona de freio', 4], ['Regulagem de freio', 0], ['Substituir cinta de freio', 3], ['Trocar tambor de freio', 5]]],
+  ['Motor', [['Troca de óleo do motor', 3], ['Trocar filtro de ar', 1]]],
+  ['Elétrica', [['Trocar lâmpada de lanterna', 1], ['Revisar chicote', 0]]],
+  ['Estrutura', [['Soldar ciclista', 0], ['Trocar fueiro', 2]]],
 ];
+const ptile = (supply) => `<span class="ptile ${supply ? 'supply' : 'part'}" title="${supply ? 'Insumo' : 'Peça'}">${I(supply ? 'drop' : 'package', 's14')}</span>`;
+const line = (p) => `<div class="line"><div class="nm">${ptile(p.supply)}<span class="ni">${p.ni}</span><b title="${p.name}">${p.name}</b></div><div class="qty">${I('minus-bold', 's14')}<span>${p.q} <small>${p.u}</small></span>${I('plus', 's14')}</div><div class="cost">${p.cost}</div><span class="rm">${I('x', 's14')}</span></div>`;
+const kitTable = () => `<div class="box"><div class="khead"><span>Peça</span><span>Quantidade</span><span>Custo</span><span></span></div>${KIT.map(line).join('')}</div>`;
+const kitFoot = (empty, o = {}) => `<div class="foot"><span class="mut"><b>${empty ? 0 : 4}</b> ${empty ? 'peças' : 'peças'}</span><span class="mut" style="border-left:1px solid hsl(var(--border));padding-left:12px">custo estimado <b>${empty ? 'R$ 0,00' : 'R$ 487,80'}</b></span><span class="grow"></span>${o.remove ? F.btn('Remover kit', { variant: 'ghost' }) : ''}${F.btn('Descartar', { variant: 'outline', disabled: !o.dirty })}${F.btn('Salvar kit', { icon: 'check', disabled: !o.dirty })}</div>`;
+const emptyKit = (text) => `<div class="empty-c">${F.tile('primary', 'stack', 'lg')}<b>Este serviço ainda não tem kit</b>${text}</div>`;
+const addField = (open) => `<div class="addf">${F.input({ icon: 'magnifying-glass', placeholder: 'Adicionar peça por nome ou NI', value: open ? 'lona' : '' })}${open ? `<div class="drop">${SEARCH.map((p, i) => `<div class="it ${i === 1 ? 'hl' : ''}">${ptile(p.supply)}<span class="ni">${p.ni}</span><b>${p.name}</b>${p.in ? '<span class="in">no kit</span>' : ''}</div>`).join('')}</div>` : ''}</div>`;
+const pageTop = (action) => `<div class="sp-top">${F.tabs(TABS, 'Kits')}<span class="grow"></span>${action || ''}</div>`;
 
 F.bind({
   a: (s) => {
-    if (s === 'list') {
-      const rows = types.map((r, i) => `<tr class="${i === 0 ? 'sel' : ''}"><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3] ? `<span class="kitpill">${I('stack', 's14')}${r[3]}</span>` : '<span class="kitpill none">Sem kit</span>'}</td><td>${r[4]} OS</td><td style="text-align:right">${F.btn(r[3] ? 'Editar kit' : 'Montar kit', { variant: r[3] ? 'outline' : 'outline-primary', size: 'sm', icon: 'stack' })}</td></tr>`).join('');
-      return `<div class="sp"><div class="sp-top">${F.tabs(['Tipos de serviço', 'Componentes', 'Categorias', 'Motivos de parada'], 'Tipos de serviço')}<span class="grow"></span>${F.btn('Novo tipo de serviço', { icon: 'plus' })}</div>
-        <div class="col" style="flex:1"><div class="col-h">${F.input({ icon: 'magnifying-glass', placeholder: 'Buscar tipo de serviço' })}<div style="display:flex;gap:6px">${F.fchip('Todos', { on: 1 })}${F.fchip('Sem kit')}</div></div>
-        <div class="col-b" style="padding:0"><table class="tbl"><thead><tr><th>Serviço</th><th>Categoria</th><th>Onde marca</th><th>Kit</th><th>Uso em 90 dias</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
+    const sel = s === 'none' ? 'Regulagem de freio' : 'Troca de lona de freio';
+    if (s === 'zero') {
+      return `<div class="sp">${pageTop()}<div class="col" style="flex:1"><div class="col-b" style="align-items:center;justify-content:center">${F.empty({ icon: 'stack', title: 'Nenhum tipo de serviço ainda', hint: 'O kit é de um tipo de serviço. Cadastre os tipos de serviço primeiro e volte aqui para montar os kits.', action: F.btn('Ir para Tipos de serviço', { variant: 'secondary', icon: 'arrow-right' }) })}</div></div></div>`;
     }
-    const empty = s === 'empty';
-    return `<div class="sp"><div class="sp-top"><span class="sp-back">${I('arrow-left')}Tipos de serviço</span><b style="font:700 15px Sora">Kit · Troca de lona de freio</b>${F.badge('Freios', { variant: 'secondary', size: 'sm' })}<span class="sub">Eixo e lado · 42 OS em 90 dias</span></div>
-      <div class="sp-body" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)">
-        <div class="col"><div class="col-b">${F.input({ icon: 'magnifying-glass', placeholder: 'Buscar peça por nome ou NI' })}<span class="lbl">${I('package', 's14')}Peças</span>${SEARCH.map((p) => prow(p, empty)).join('')}</div></div>
-        <div class="col"><div class="col-h"><h3>O kit</h3>${empty ? '' : F.badge('4 peças', { variant: 'secondary', size: 'sm' })}</div><div class="col-b">${empty ? emptyKit('Busque as peças que este serviço costuma usar e ajuste a quantidade.') : `<div class="box">${KIT.map(line).join('')}</div><div class="hint">${I('info', 's14')}<span>A quantidade é por serviço: um eixo, os dois lados. No pedido, o mecânico ajusta se o caso for diferente.</span></div>`}</div></div>
-      </div>${total(empty)}</div>`;
+    const list = s === 'load'
+      ? Array.from({ length: 9 }, () => `<div class="svc">${F.sk('70%', 14)}<span class="grow"></span>${F.sk(58, 18, 99)}</div>`).join('')
+      : GROUPS.map(([cat, items]) => `<span class="lbl">${cat}</span>${items.map(([n, c]) => `<div class="svc ${n === sel ? 'on' : ''}"><div class="nm"><b title="${n}">${n}</b></div>${c ? `<span class="kitpill">${I('stack', 's12')}${c} ${c === 1 ? 'peça' : 'peças'}</span>` : '<span class="kitpill none">Sem kit</span>'}</div>`).join('')}`).join('');
+    const right = s === 'load'
+      ? `<div class="col"><div class="col-h">${F.sk(240, 18)}</div><div class="col-b">${F.sk('100%', 40, 10)}${Array.from({ length: 4 }, () => F.sk('100%', 36, 8)).join('')}</div></div>`
+      : s === 'none'
+        ? `<div class="col"><div class="col-h"><div class="grow"><h3>Regulagem de freio</h3><span class="sub">Freios · marca no eixo · 11 OS em 90 dias</span></div></div><div class="col-b">${addField(false)}${emptyKit('Busque acima as peças que este serviço costuma usar e ajuste a quantidade. Serviço sem kit continua funcionando: as peças são pedidas uma a uma.')}</div>${kitFoot(true)}</div>`
+        : `<div class="col"><div class="col-h"><div class="grow"><h3>Troca de lona de freio</h3><span class="sub">Freios · marca no eixo e no lado · 42 OS em 90 dias</span></div></div><div class="col-b">${addField(s === 'add')}${kitTable()}<div class="hint">${I('info', 's14')}<span>A quantidade é para um serviço feito uma vez. No pedido, quem pede ajusta se o caso for diferente.</span></div></div>${kitFoot(false, { dirty: s === 'add', remove: true })}</div>`;
+    return `<div class="sp">${pageTop()}
+      <div class="sp-body" style="grid-template-columns:minmax(260px,.75fr) minmax(0,1.6fr)">
+        <div class="col"><div class="col-h" style="flex-direction:column;align-items:stretch;gap:8px">${F.input({ icon: 'magnifying-glass', placeholder: 'Buscar tipo de serviço' })}<div style="display:flex;gap:6px">${F.fchip('Todos', { on: 1, size: 'sm' })}${F.fchip('Com kit', { size: 'sm', count: 7 })}${F.fchip('Sem kit', { size: 'sm', count: 3 })}</div></div><div class="col-b" style="gap:2px">${list}</div></div>
+        ${right}
+      </div></div>`;
   },
   b: (s) => {
-    const kits = [
-      ['Troca de lona · eixo', 'Lona 4516 ×4 · Rebite ×32 · Mola ×4 · Graxa ×1', 'R$ 487,80', 'Troca de lona de freio'],
-      ['Cinta de freio · eixo', 'Cinta 16,5" ×2 · Rebite ×24 · Mola ×4', 'R$ 734,30', 'Substituir cinta de freio'],
-      ['Troca de óleo · Scania', 'Óleo 15W40 ×38 L · Filtro de óleo ×2 · Filtro de diesel ×1', 'R$ 1.180,00', 'Troca de óleo do motor'],
-      ['Lâmpada de lanterna', 'Lâmpada 24V 21W ×1', 'R$ 8,90', 'Trocar lâmpada de lanterna'],
-    ];
-    const cards = kits.map((k, i) => `<div class="kcard ${s === 'edit' && i === 0 ? 'on' : ''}"><div style="display:flex;gap:10px;align-items:center">${F.tile('primary', 'stack')}<b style="flex:1">${k[0]}</b><b style="font:700 13px Sora">${k[2]}</b></div><div class="parts">${k[1]}</div><div class="row">${I('wrench', 's14')}${k[3]}</div></div>`).join('');
-    const side = s === 'edit' ? `<div class="side"><div class="col-h"><h3>Troca de lona · eixo</h3>${I('x')}</div><div class="col-b">
-      ${F.input({ label: 'Nome do kit', value: 'Troca de lona · eixo' })}${F.input({ label: 'Usado em', value: 'Troca de lona de freio', select: 1 })}
-      <span class="lbl">Peças</span><div class="box">${KIT.map(line).join('')}</div>${F.input({ icon: 'magnifying-glass', placeholder: 'Adicionar peça por nome ou NI' })}</div>
-      <div class="col-h" style="border-top:1px solid hsl(var(--border));border-bottom:0"><span class="sub" style="flex:1">custo estimado <b style="color:hsl(var(--foreground))">R$ 487,80</b></span>${F.btn('Cancelar', { variant: 'outline' })}${F.btn('Salvar kit', { icon: 'check' })}</div></div>` : '';
-    return `<div class="sp"><div class="sp-top">${F.tabs(['Peças', 'Requisições', 'Depósitos', 'Movimentações', 'Kits', 'Categorias', 'Fornecedores'], 'Kits')}<span class="grow"></span>${F.btn('Novo kit', { icon: 'plus' })}</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-content:start;flex:1">${cards}</div>${side}</div>`;
+    if (s === 'list') {
+      const kits = [
+        ['Troca de lona de freio', 'Freios', 'Lona 4516 × 4 · Rebite × 32 · Mola × 4 · Graxa × 1 kg', 4, 'R$ 487,80', 'há 2 dias'],
+        ['Substituir cinta de freio', 'Freios', 'Cinta 16,5" × 2 · Rebite × 24 · Mola × 4', 3, 'R$ 734,30', 'há 3 semanas'],
+        ['Trocar tambor de freio', 'Freios', 'Tambor 16,5" × 2 · Lona 4516 × 4 · Rebite × 32 · Mola × 4 · Graxa × 1 kg', 5, 'R$ 2.141,00', 'há 1 mês'],
+        ['Troca de óleo do motor', 'Motor', 'Óleo 15W40 × 38 L · Filtro de óleo × 2 · Filtro de diesel × 1', 3, 'R$ 1.180,00', 'há 1 mês'],
+        ['Trocar filtro de ar', 'Motor', 'Filtro de ar × 1', 1, 'R$ 212,00', 'há 2 meses'],
+        ['Trocar lâmpada de lanterna', 'Elétrica', 'Lâmpada 24V 21W × 1', 1, 'R$ 8,90', 'há 2 meses'],
+        ['Trocar fueiro', 'Estrutura', 'Fueiro 2,4 m × 1 · Pino trava × 2', 2, 'R$ 640,00', 'há 3 meses'],
+      ];
+      const rows = kits.map((k) => `<tr><td><b>${k[0]}</b></td><td>${k[1]}</td><td><div class="parts" title="${k[2]}">${k[2]}</div></td><td>${k[3]}</td><td style="font-weight:600">${k[4]}</td><td class="sub">${k[5]}</td><td style="text-align:right">${I('dots-three')}</td></tr>`).join('');
+      return `<div class="sp">${pageTop(F.btn('Novo kit', { icon: 'plus' }))}
+        <div class="col" style="flex:1"><div class="col-h">${F.input({ icon: 'magnifying-glass', placeholder: 'Buscar kit por serviço ou peça' })}<div style="display:flex;gap:6px">${F.fchip('Todas as categorias', { on: 1, menu: 1 })}</div><span class="grow"></span><span class="sub">3 tipos de serviço sem kit · <b style="color:hsl(var(--primary))">Ver</b></span></div>
+        <div class="col-b" style="padding:0"><table class="tbl"><thead><tr><th>Serviço</th><th>Categoria</th><th>Peças</th><th>Qtd.</th><th>Custo estimado</th><th>Atualizado</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
+    }
+    const isNew = s === 'new';
+    const pick = isNew
+      ? `<div style="position:relative"><span class="svcpick empty">${F.tile('primary', 'wrench')}<span class="nm"><small>Kit do serviço</small><b>Escolha o tipo de serviço</b></span>${I('caret-down')}</span>
+        <div class="drop" style="top:54px;width:340px">${[['Freios', ['Regulagem de freio']], ['Elétrica', ['Revisar chicote']], ['Estrutura', ['Soldar ciclista']]].map(([c, items]) => `<span class="lbl" style="padding:4px 10px 0">${c}</span>${items.map((n, i) => `<div class="it ${c === 'Freios' ? 'hl' : ''}"><b>${n}</b></div>`).join('')}`).join('')}<div class="sub" style="padding:6px 10px">Só aparecem os serviços que ainda não têm kit.</div></div></div>`
+      : `<span class="svcpick">${F.tile('primary', 'wrench')}<span class="nm"><small>Kit do serviço</small><b>Troca de lona de freio</b></span><span class="sub">Freios</span></span>`;
+    const search = SEARCH.map((p) => `<div class="prow"><div class="nm">${ptile(p.supply)}<span class="ni">${p.ni}</span><b title="${p.name}">${p.name}</b></div><span class="add ${p.in && !isNew ? 'on' : ''}">${I(p.in && !isNew ? 'check' : 'plus')}</span></div>`).join('');
+    return `<div class="sp"><div class="sp-top"><span class="sp-back">${I('arrow-left')}Kits</span>${pick}</div>
+      <div class="sp-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)">
+        <div class="col"><div class="col-b">${F.input({ icon: 'magnifying-glass', placeholder: 'Buscar peça por nome ou NI', value: 'lona' })}<span class="lbl">${I('package', 's14')}Resultados</span>${search}</div></div>
+        <div class="col"><div class="col-h"><h3 class="grow">O kit</h3>${isNew ? '' : F.badge('4 peças', { variant: 'secondary', size: 'sm' })}</div><div class="col-b">${isNew ? emptyKit('Escolha o serviço no topo e adicione as peças pela busca.') : kitTable()}</div>${kitFoot(isNew, { dirty: !isNew })}</div>
+      </div></div>`;
   },
   c: (s) => {
-    if (s === 'new') {
-      return `<div class="sp"><div class="sp-top"><span class="sp-back">${I('arrow-left')}Tipos de serviço</span><span class="sub">Freios · Eixo e lado</span></div>
-        <div class="col" style="flex:1"><div class="col-b" style="align-items:center;justify-content:center">${F.empty({ icon: 'clock-counter-clockwise', title: 'Ainda sem histórico', hint: 'Quando este serviço tiver pedidos de peça nas OS, as mais usadas aparecem aqui. Por enquanto, monte pela busca.', action: F.btn('Buscar peças', { variant: 'secondary', icon: 'magnifying-glass' }) })}</div></div></div>`;
-    }
-    const sug = [
-      [true, 'Lona de freio 4516 Fras-le', 'SP-00412', 38, '4 un'],
-      [true, 'Rebite de lona 8x12', 'SP-00418', 36, '32 un'],
-      [true, 'Mola de retorno da sapata', 'SP-00133', 29, '4 un'],
-      [true, 'Graxa de rolamento 1 kg', 'SP-00090', 22, '1 kg'],
-      [false, 'Tambor de freio 16,5"', 'SP-00510', 6, '2 un'],
-      [false, 'Lona de freio 204', '45192233', 4, '4 un'],
-    ].map(([on, n, ni, os, q]) => `<div class="sug ${on ? 'in' : ''}"><div class="nm" style="display:flex;gap:10px;align-items:center"><span class="check ${on ? 'on' : ''}">${on ? I('check', 's14') : ''}</span><div style="min-width:0"><b style="display:block;font-weight:500">${n}</b><span class="ni">NI ${ni}</span></div></div><div style="display:flex;align-items:center;gap:8px"><span class="bar"><i style="width:${Math.round((os / 42) * 100)}%"></i></span></div><span class="sub">em <b style="color:hsl(var(--foreground))">${os} de 42</b> OS</span><div class="qty">${I('minus', 's14')}<span>${q}</span>${I('plus', 's14')}</div><span style="color:hsl(var(--muted-foreground))">${on ? '' : ''}</span></div>`).join('');
-    return `<div class="sp"><div class="sp-top"><span class="sp-back">${I('arrow-left')}Tipos de serviço</span><span class="sub">Freios · Eixo e lado · 42 OS em 90 dias</span><span class="grow"></span>${F.btn('Buscar outra peça', { variant: 'outline', icon: 'magnifying-glass' })}</div>
-      <div class="hint">${I('sparkle', 's14')}<span><b style="color:hsl(var(--foreground))">Sugerido pelas últimas 42 OS.</b> Já marcamos as peças que aparecem em mais da metade delas, com a quantidade mais pedida. Marque, desmarque e ajuste.</span></div>
-      <div class="col" style="flex:1"><div class="col-h"><h3>Peças pedidas para este serviço</h3><span class="sub">quantidade mais comum</span></div><div class="col-b" style="padding:0"><div>${sug}</div></div></div>${total(false)}</div>`;
+    const parts = { 'Troca de lona de freio': 'Lona 4516 × 4 · Rebite × 32 · Mola × 4 · Graxa × 1 kg', 'Substituir cinta de freio': 'Cinta 16,5" × 2 · Rebite × 24 · Mola × 4', 'Trocar tambor de freio': 'Tambor 16,5" × 2 · Lona 4516 × 4 · Rebite × 32 · +2', 'Troca de óleo do motor': 'Óleo 15W40 × 38 L · Filtro de óleo × 2 · Filtro de diesel × 1', 'Trocar filtro de ar': 'Filtro de ar × 1', 'Trocar lâmpada de lanterna': 'Lâmpada 24V 21W × 1', 'Trocar fueiro': 'Fueiro 2,4 m × 1 · Pino trava × 2' };
+    const groups = GROUPS.map(([cat, items]) => `<span class="lbl">${cat}</span><div class="cgrid">${items.map(([n, c]) => c
+      ? `<div class="kcard ${s === 'edit' && n === 'Troca de lona de freio' ? 'on' : ''}"><div class="t">${F.tile('primary', 'stack')}<b title="${n}">${n}</b><span class="kitpill">${c} ${c === 1 ? 'peça' : 'peças'}</span></div><div class="parts" title="${parts[n]}">${parts[n]}</div></div>`
+      : `<div class="kcard none"><div class="t">${F.tile('muted', 'stack')}<b style="color:hsl(var(--muted-foreground))">${n}</b>${F.btn('Montar kit', { variant: 'ghost', size: 'sm', icon: 'plus' })}</div><div class="parts">Sem kit</div></div>`).join('')}</div>`).join('');
+    const side = s === 'edit' ? `<div class="side"><div class="col-h"><div class="grow"><h3>Troca de lona de freio</h3><span class="sub">Freios · 42 OS em 90 dias</span></div>${I('x')}</div><div class="col-b">${addField(false)}${kitTable()}</div>${kitFoot(false, { dirty: true, remove: true })}</div>` : '';
+    return `<div class="sp">${pageTop()}<div style="display:flex;gap:10px;align-items:center">${F.input({ icon: 'magnifying-glass', placeholder: 'Buscar kit por serviço ou peça' })}${F.fchip('Todos', { on: 1 })}${F.fchip('Sem kit', { count: 3 })}</div><div style="flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px">${groups}</div>${side}</div>`;
   },
 });
 </script>
