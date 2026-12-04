@@ -84,6 +84,21 @@
 .hint .ic{color:hsl(var(--primary));margin-top:1px}
 .empty-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;border:1.5px dashed hsl(var(--border));border-radius:14px;padding:24px;color:hsl(var(--muted-foreground));font-size:13px}
 .empty-c b{color:hsl(var(--foreground));font:700 15px Sora}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-content:start}
+.kc{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:14px;display:flex;flex-direction:column;height:218px;min-width:0}
+.kc-h{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px}
+.kc-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.kc-t b{font:700 14px Sora;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc-t span{font-size:12px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc-menu{color:hsl(var(--muted-foreground));flex:none}
+.kc-parts{flex:1;min-height:0;display:flex;flex-direction:column;gap:2px;padding:0 14px}
+.kc-p{display:flex;align-items:center;gap:8px;height:26px;font-size:13px;min-width:0}
+.kc-p .ptile{width:20px;height:20px;border-radius:6px}
+.kc-p .pn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc-p .q{flex:none;font-weight:600;font-variant-numeric:tabular-nums;color:hsl(var(--foreground))}
+.kc-more{font-size:12px;color:hsl(var(--muted-foreground));padding-left:28px;height:22px;display:flex;align-items:center}
+.kc-f{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid hsl(var(--border)/.7);padding:9px 14px;font-size:12px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.kc-f b{color:hsl(var(--foreground));font-size:13px}
 </style>
 </head>
 <body>
@@ -93,7 +108,7 @@
     <p>O kit é a lista de peças que um tipo de serviço costuma usar, com a quantidade de cada uma. No <b>Solicitar peças</b>, "Adicionar kit" põe todas de uma vez e quem pede só ajusta. Os kits ganham <b>uma aba própria em Catálogos</b>, ao lado de Tipos de serviço: é ali que a empresa cria e mantém todos. Cada tipo de serviço tem no máximo um kit, e o kit leva o nome do serviço.</p>
     <div class="meta"><span>Em escolha · 04/12/2026</span><span>Notebook (é tela de gestão)</span><span>Configurações → Catálogos → Kits</span></div>
   </div>
-  <nav class="tabs"><a href="#a"><b>A</b> Lista e kit lado a lado</a><a href="#b"><b>B</b> Tabela e kit em tela</a><a href="#c"><b>C</b> Cartões e folha lateral</a></nav>
+  <nav class="tabs"><a href="#a"><b>A</b> Lista e kit lado a lado</a><a href="#b"><b>B</b> Cartões e kit em tela</a><a href="#c"><b>C</b> Cartões e folha lateral</a></nav>
 
   <section class="sc" id="a"><h2><span class="tag">A</span>Lista e kit lado a lado · recomendado</h2>
     <p class="why">A aba mostra os tipos de serviço à esquerda, agrupados por categoria, cada um com quantas peças tem no kit (ou "Sem kit"). O da direita é o kit do serviço escolhido: um campo "Adicionar peça" que abre a busca, e as peças com a quantidade. Passar de um kit para o outro é um clique, sem abrir e fechar telas, o que ajuda na primeira vez, quando a empresa monta vários kits seguidos.</p>
@@ -101,8 +116,8 @@
     <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Catálogos" height="740"><div data-render="a" data-device="web"></div></fx-app></div></div>
   </section>
 
-  <section class="sc" id="b"><h2><span class="tag">B</span>Tabela de kits e o kit em tela</h2>
-    <p class="why">A aba é uma tabela: um kit por linha, com o serviço, a categoria, as peças e o custo estimado. "Novo kit" e "Editar" abrem o kit numa tela própria, com o mesmo desenho do Solicitar peças em tela: o serviço no topo, a busca à esquerda e o kit à direita. Mais espaço para kits grandes; cada kit é uma ida e volta.</p>
+  <section class="sc" id="b"><h2><span class="tag">B</span>Cartões de kits e o kit em tela</h2>
+    <p class="why">A aba mostra um cartão por kit, todos do mesmo tamanho: o serviço e a categoria no topo, até três peças com a quantidade (o resto vira "+ 2 peças"), e o custo estimado embaixo. Nada quebra linha; texto longo termina em reticências com dica. "Novo kit" e "Editar" abrem o kit numa tela própria, com o mesmo desenho do Solicitar peças em tela: o serviço no topo, a busca à esquerda e o kit à direita. Mais espaço para kits grandes; cada kit é uma ida e volta.</p>
     <div class="states" data-for="b"><button data-s="list" aria-pressed="true">Kits</button><button data-s="new" aria-pressed="false">Novo kit: escolher o serviço</button><button data-s="edit" aria-pressed="false">Montando o kit</button></div>
     <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Catálogos" height="740"><div data-render="b" data-device="web"></div></fx-app></div></div>
   </section>
@@ -168,18 +183,21 @@ F.bind({
   b: (s) => {
     if (s === 'list') {
       const kits = [
-        ['Troca de lona de freio', 'Freios', 'Lona 4516 × 4 · Rebite × 32 · Mola × 4 · Graxa × 1 kg', 4, 'R$ 487,80', 'há 2 dias'],
-        ['Substituir cinta de freio', 'Freios', 'Cinta 16,5" × 2 · Rebite × 24 · Mola × 4', 3, 'R$ 734,30', 'há 3 semanas'],
-        ['Trocar tambor de freio', 'Freios', 'Tambor 16,5" × 2 · Lona 4516 × 4 · Rebite × 32 · Mola × 4 · Graxa × 1 kg', 5, 'R$ 2.141,00', 'há 1 mês'],
-        ['Troca de óleo do motor', 'Motor', 'Óleo 15W40 × 38 L · Filtro de óleo × 2 · Filtro de diesel × 1', 3, 'R$ 1.180,00', 'há 1 mês'],
-        ['Trocar filtro de ar', 'Motor', 'Filtro de ar × 1', 1, 'R$ 212,00', 'há 2 meses'],
-        ['Trocar lâmpada de lanterna', 'Elétrica', 'Lâmpada 24V 21W × 1', 1, 'R$ 8,90', 'há 2 meses'],
-        ['Trocar fueiro', 'Estrutura', 'Fueiro 2,4 m × 1 · Pino trava × 2', 2, 'R$ 640,00', 'há 3 meses'],
+        ['Troca de lona de freio', 'Freios', [['Lona de freio 4516 Fras-le', '4 un'], ['Rebite de lona 8x12', '32 un'], ['Mola de retorno da sapata', '4 un'], ['Graxa de rolamento 1 kg', '1 kg', 1]], 'R$ 487,80', 'há 2 dias'],
+        ['Substituir cinta de freio', 'Freios', [['Cinta de freio 16,5" eixo trativo', '2 un'], ['Rebite de lona 8x12', '24 un'], ['Mola de retorno da sapata', '4 un']], 'R$ 734,30', 'há 3 semanas'],
+        ['Trocar tambor de freio', 'Freios', [['Tambor de freio 16,5"', '2 un'], ['Lona de freio 4516 Fras-le', '4 un'], ['Rebite de lona 8x12', '32 un'], ['Mola de retorno da sapata', '4 un'], ['Graxa de rolamento 1 kg', '1 kg', 1]], 'R$ 2.141,00', 'há 1 mês'],
+        ['Troca de óleo do motor', 'Motor', [['Óleo 15W40 semissintético', '38 L', 1], ['Filtro de óleo lubrificante', '2 un'], ['Filtro de diesel separador', '1 un']], 'R$ 1.180,00', 'há 1 mês'],
+        ['Trocar filtro de ar', 'Motor', [['Filtro de ar primário Scania', '1 un']], 'R$ 212,00', 'há 2 meses'],
+        ['Trocar lâmpada de lanterna', 'Elétrica', [['Lâmpada 24V 21W', '1 un']], 'R$ 8,90', 'há 2 meses'],
+        ['Trocar fueiro', 'Estrutura', [['Fueiro 2,4 m', '1 un'], ['Pino trava do fueiro', '2 un']], 'R$ 640,00', 'há 3 meses'],
       ];
-      const rows = kits.map((k) => `<tr><td><b>${k[0]}</b></td><td>${k[1]}</td><td><div class="parts" title="${k[2]}">${k[2]}</div></td><td>${k[3]}</td><td style="font-weight:600">${k[4]}</td><td class="sub">${k[5]}</td><td style="text-align:right">${I('dots-three')}</td></tr>`).join('');
+      const SHOW = 3;
+      const card = ([n, cat, parts, cost, when]) => `<div class="kc"><div class="kc-h">${F.tile('primary', 'stack')}<div class="kc-t"><b title="${n}">${n}</b><span>${cat} · ${parts.length} ${parts.length === 1 ? 'peça' : 'peças'}</span></div><span class="kc-menu">${I('dots-three')}</span></div>
+        <div class="kc-parts">${parts.slice(0, SHOW).map(([pn, q, sup]) => `<div class="kc-p">${ptile(sup)}<span class="pn" title="${pn}">${pn}</span><span class="q">${q}</span></div>`).join('')}${parts.length > SHOW ? `<div class="kc-more">+ ${parts.length - SHOW} ${parts.length - SHOW === 1 ? 'peça' : 'peças'}</div>` : ''}</div>
+        <div class="kc-f"><span>custo estimado <b>${cost}</b></span><span>${when}</span></div></div>`;
       return `<div class="sp">${pageTop(F.btn('Novo kit', { icon: 'plus' }))}
-        <div class="col" style="flex:1"><div class="col-h">${F.input({ icon: 'magnifying-glass', placeholder: 'Buscar kit por serviço ou peça' })}<div style="display:flex;gap:6px">${F.fchip('Todas as categorias', { on: 1, menu: 1 })}</div><span class="grow"></span><span class="sub">3 tipos de serviço sem kit · <b style="color:hsl(var(--primary))">Ver</b></span></div>
-        <div class="col-b" style="padding:0"><table class="tbl"><thead><tr><th>Serviço</th><th>Categoria</th><th>Peças</th><th>Qtd.</th><th>Custo estimado</th><th>Atualizado</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
+        <div style="display:flex;gap:10px;align-items:center">${F.input({ icon: 'magnifying-glass', placeholder: 'Buscar kit por serviço ou peça' })}${F.fchip('Todas as categorias', { on: 1, menu: 1 })}<span class="grow"></span>${F.notice('warning', 'warning', '3 tipos de serviço sem kit', '<b style="margin-left:6px;color:hsl(var(--primary))">Ver</b>')}</div>
+        <div style="flex:1;min-height:0;overflow:auto"><div class="kgrid">${kits.map(card).join('')}</div></div></div>`;
     }
     const isNew = s === 'new';
     const pick = isNew
