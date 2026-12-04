@@ -374,6 +374,9 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 .td b{font-size:11.5px;font-weight:600;color:var(--soft)}
 .btns{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:16px}
 /* abas novas */
+.sunk{display:flex;align-items:center;gap:10px;margin:22px 2px 8px}
+.sunk span{font-size:13px;font-weight:600;color:var(--faint)}
+.sunk i{flex:1;height:1px;background:var(--line)}
 .row.done{background:var(--surface);box-shadow:var(--shadow)}
 .row.done .ico,.row.done .ico.sel{background:var(--muted)}
 .row.done .ico svg{opacity:.45}
@@ -511,13 +514,13 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 <div class="dcf2"><span class="enf">energia hoje ›</span><span class="next">Próximo: Treino A às 19h</span></div></div>
 <div class="cap-box"><span>O que você fez agora?</span><i></i></div>
 <div class="pauta" style="background:var(--surface);box-shadow:var(--shadow);margin-top:10px"><span class="ico sel"><svg style="color:var(--onSel)"><use href="#i-bulb"/></svg></span><div><b>Uma ideia</b><span>3 pra gravar, 12 na pauta</span></div><span style="margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--action);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:600">+</span></div><div class="sec">Seu dia</div><div class="rows">
-<div class="row meal done"><span class="ico sel"><svg class=""><use href="#coffee"/></svg></span><div class="x"><div class="t">Café da manhã</div><div class="s">pão, ovo e café</div></div><span class="kc">410<small>kcal</small></span></div>
-<div class="row done"><span class="ico"><svg class=""><use href="#flower"/></svg></span><div class="x"><div class="t">Pilates</div></div><span class="h">07:00</span></div>
+
+
 <div class="row meal "><span class="ico sel"><svg class=""><use href="#fork"/></svg></span><div class="x"><div class="t">Almoço</div><div class="s">você costuma às 12h30</div></div><span class="act">Anotar</span></div>
-<div class="row"><span class="ico sel"><svg class=""><use href="#dumbs"/></svg></span><div class="x"><div class="t">Treino A</div><div class="s">peito e costas</div></div><span class="h">19:00</span></div>
 <div class="row meal "><span class="ico sel"><svg class=""><use href="#apple"/></svg></span><div class="x"><div class="t">Lanche</div><div class="s">antes do treino</div></div><span class="h">16:00</span></div>
+<div class="row"><span class="ico sel"><svg class=""><use href="#dumbs"/></svg></span><div class="x"><div class="t">Treino A</div><div class="s">peito e costas</div></div><span class="h">19:00</span></div>
 <div class="row meal "><span class="ico sel"><svg class=""><use href="#moon"/></svg></span><div class="x"><div class="t">Jantar</div><div class="s"></div></div><span class="h">20:00</span></div>
-</div>
+</div><div class="sunk"><span>Já rolou</span><i></i></div><div class="rows"><div class="row meal done"><span class="ico sel"><svg class=""><use href="#coffee"/></svg></span><div class="x"><div class="t">Café da manhã</div><div class="s">pão, ovo e café</div></div><span class="kc">410<small>kcal</small></span></div><div class="row done"><span class="ico"><svg class=""><use href="#flower"/></svg></span><div class="x"><div class="t">Pilates</div></div><span class="h">07:00</span></div></div>
 </div><div class="tabbar"><span class="on"><svg><use href="#i-home"/></svg></span><span class=""><svg><use href="#i-dumb"/></svg></span><span class=""><svg><use href="#i-fork"/></svg></span><span class=""><svg><use href="#i-cal"/></svg></span><span class=""><svg><use href="#i-user"/></svg></span></div><div class="home"></div></div></div>
 <div class="state"><h2>2. Movimento</h2><p class="cap">O treino de hoje em cima, a semana de movimento e os seus treinos. Começar abre o treino direto.</p><div class="phone"><div class="bg"></div><div class="island"></div><div class="sb"><span>12:10</span><svg viewBox="0 0 78 13" width="78" height="13"><use href="#sbar"/></svg></div><div class="scroll">
 <div class="big" style="margin-top:14px">Movimento</div><p class="lede">2 de 4 nesta semana</p>
@@ -558,13 +561,13 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 <div class="dcf2"><span class="enf">energia hoje ›</span><span class="next">Próximo: Treino A às 19h</span></div></div>
 <div class="cap-box"><span>O que você fez agora?</span><i></i></div>
 <div class="pauta" style="background:var(--surface);box-shadow:var(--shadow);margin-top:10px"><span class="ico sel"><svg style="color:var(--onSel)"><use href="#i-bulb"/></svg></span><div><b>Uma ideia</b><span>3 pra gravar, 12 na pauta</span></div><span style="margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--action);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:600">+</span></div><div class="sec">Seu dia</div><div class="rows">
-<div class="row meal done"><span class="ico sel"><svg class=""><use href="#coffee"/></svg></span><div class="x"><div class="t">Café da manhã</div><div class="s">pão, ovo e café</div></div><span class="kc">410<small>kcal</small></span></div>
-<div class="row done"><span class="ico"><svg class=""><use href="#flower"/></svg></span><div class="x"><div class="t">Pilates</div></div><span class="h">07:00</span></div>
+
+
 <div class="row meal "><span class="ico sel"><svg class=""><use href="#fork"/></svg></span><div class="x"><div class="t">Almoço</div><div class="s">você costuma às 12h30</div></div><span class="act">Anotar</span></div>
-<div class="row"><span class="ico sel"><svg class=""><use href="#dumbs"/></svg></span><div class="x"><div class="t">Treino A</div><div class="s">peito e costas</div></div><span class="h">19:00</span></div>
 <div class="row meal "><span class="ico sel"><svg class=""><use href="#apple"/></svg></span><div class="x"><div class="t">Lanche</div><div class="s">antes do treino</div></div><span class="h">16:00</span></div>
+<div class="row"><span class="ico sel"><svg class=""><use href="#dumbs"/></svg></span><div class="x"><div class="t">Treino A</div><div class="s">peito e costas</div></div><span class="h">19:00</span></div>
 <div class="row meal "><span class="ico sel"><svg class=""><use href="#moon"/></svg></span><div class="x"><div class="t">Jantar</div><div class="s"></div></div><span class="h">20:00</span></div>
-</div>
+</div><div class="sunk"><span>Já rolou</span><i></i></div><div class="rows"><div class="row meal done"><span class="ico sel"><svg class=""><use href="#coffee"/></svg></span><div class="x"><div class="t">Café da manhã</div><div class="s">pão, ovo e café</div></div><span class="kc">410<small>kcal</small></span></div><div class="row done"><span class="ico"><svg class=""><use href="#flower"/></svg></span><div class="x"><div class="t">Pilates</div></div><span class="h">07:00</span></div></div>
 </div><div class="dim"></div><div class="sheet"><div class="grab"></div>
 <div class="shead"><b>Uma ideia</b><span class="circle"><svg><use href="#x"/></svg></span></div>
 <div class="ta">Escreva a ideia ou cole um link</div>
