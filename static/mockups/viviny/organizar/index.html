@@ -359,6 +359,20 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
 .duo span{height:46px;border-radius:99px;background:rgba(255,255,255,.6);display:flex;gap:7px;justify-content:center;align-items:center;font-size:13px;font-weight:600;color:var(--soft)}
 .duo svg{width:15px;height:15px}
+
+.pick{padding:14px 14px 12px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow);margin-top:8px;border:2px solid transparent}
+.pick.on{border-color:var(--ink);box-shadow:none}
+.pick .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.pick .ph b{font-size:15px;font-weight:600}
+.rd{width:20px;height:20px;border-radius:50%;border:2px solid #D9CCD6}
+.pick.on .rd{border:6px solid var(--ink)}
+.tds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.td{display:flex;flex-direction:column;align-items:center;gap:4px}
+.td span{width:100%;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--selFrom),var(--selTo));display:grid;place-items:center}
+.td span svg{width:18px;height:18px;color:var(--onSel)}
+.td.gone span{background:transparent;border:1.5px dashed #D9CCD6}
+.td b{font-size:11.5px;font-weight:600;color:var(--soft)}
+.btns{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:16px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  
@@ -483,7 +497,7 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 </div><div class="home"></div></div></div>
 
 <!-- 3 -->
-<div class="state"><h2>3. Tirar de quando</h2><p class="cap">A pergunta de "só nesta ou toda" vem depois da ação, quando já se sabe o que está mudando. Igual ao apagar de uma linha que se repete.</p>
+<div class="state"><h2>3. Tirar de quando</h2><p class="cap">Cada escolha mostra as próximas terças como vão ficar. O botão diz o que acontece.</p>
 <div class="phone"><div class="bg"></div><div class="island"></div><div class="sb"><span>21:30</span><svg viewBox="0 0 78 13" width="78" height="13"><use href="#sbar"/></svg></div><div class="scroll">
 <div class="top"><div class="circle"><svg><use href="#back"/></svg></div><span class="tt">Semana</span><span style="width:38px"></span></div>
 <div class="tabs"><span>Esta</span><span class="on">Próxima</span><span>Toda semana</span></div>
@@ -509,10 +523,10 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 
 </div><div class="dim"></div>
 <div class="sheet"><div class="grab"></div>
-<div class="shead"><b>Tirar Treino B de quando?</b><span class="circle"><svg><use href="#x"/></svg></span></div>
-<div class="choice"><div class="x"><b>Só nesta terça</b><span>dia 8 fica livre, as outras terças continuam</span></div></div>
-<div class="choice"><div class="x"><b>Toda terça</b><span>sai da sua semana a partir de agora</span></div></div>
-<div class="pill quiet" style="margin-top:14px">Deixa</div>
+<div class="shead"><b>Tirar Treino B</b><span class="circle"><svg><use href="#x"/></svg></span></div>
+<div class="pick on"><div class="ph"><b>Só dia 8</b><span class="rd"></span></div><div class="tds"><div class="td gone"><span></span><b>8</b></div><div class="td"><span><svg><use href="#dumbs"/></svg></span><b>15</b></div><div class="td"><span><svg><use href="#dumbs"/></svg></span><b>22</b></div><div class="td"><span><svg><use href="#dumbs"/></svg></span><b>29</b></div></div></div>
+<div class="pick"><div class="ph"><b>Toda terça</b><span class="rd"></span></div><div class="tds"><div class="td gone"><span></span><b>8</b></div><div class="td gone"><span></span><b>15</b></div><div class="td gone"><span></span><b>22</b></div><div class="td gone"><span></span><b>29</b></div></div></div>
+<div class="btns"><span class="pill quiet">Deixa</span><span class="pill">Tirar do dia 8</span></div>
 </div><div class="home"></div></div></div>
 
 <!-- 4 -->
