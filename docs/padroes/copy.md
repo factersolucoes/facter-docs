@@ -16,6 +16,7 @@ A voz do Facter em qualquer texto de tela, e-mail, PDF ou landing. O detalhe com
 - **A palavra que carrega o sentido vem primeiro.** "Placa já cadastrada", não "Já existe um cadastro com essa placa". As pessoas leem as duas primeiras palavras.
 - **Na língua de quem lê.** A palavra do balcão/pátio, nunca a do código. Veja o vocabulário de cada produto antes de inventar.
 - **Caixa só no início** (e nomes próprios), em tudo: títulos, botões, abas.
+- **Sem gíria na tela.** Rótulo e seção usam a palavra comum ("Feito", "Não fiz"), nunca "Já rolou" ou "Não rolou". Gíria pode entrar no que a pessoa publica (compartilháveis), nunca na interface. Já está no Viviny (Hoje e a pergunta da semana).
 - **Ponto final** só em frase completa de corpo. Rótulo, botão e título **sem ponto**.
 
 ## Cara de IA — proibido
