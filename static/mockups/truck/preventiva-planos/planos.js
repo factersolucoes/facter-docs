@@ -374,14 +374,15 @@ function vHead(v){
     <div class="pv-stop">${ic('garage','s16')}<span><b>No pátio desde ontem às 14h</b> · OS 1042, com o C-320</span>${lk('Ver OS 1042 ›')}</div>
     <div class="fx-dtabs pv-tabs">${[['Resumo'],['OS',12],['Conjunto e engates'],['Eixos e pneus'],['Leituras de km',38],['Preventiva'],['Custos'],['Histórico']].map(([t,n])=>`<span class="${t==='Preventiva'?'on':''}">${t}${n?`<span class="n">${n}</span>`:''}</span>`).join('')}</div></div>`;}
 function vHero(v){const h=v.hero;
-  return `<section class="pv-hero"><div class="pv-ht"><p class="pv-eb">Próxima parada</p><h2 class="${h.t}">${h.lead}</h2><p class="pv-when">${h.when}</p><p class="pv-join">${ic('link-simple','s16')}<span>${h.join}</span></p>
+  return `<section class="pv-hero"><div class="pv-ht"><p class="pv-eb">Próxima parada</p><h2 class="${h.t}">${h.lead}</h2><p class="pv-join">${ic('link-simple','s16')}<span>${h.join}</span></p>
     <div class="pv-ha">${btn('Incluir na OS 1042',{variant:'secondary',icon:'plus'})}${btn('Ver na agenda',{variant:'ghost',icon:'calendar-check'})}</div></div>
     <div class="pv-day ${h.t}"><b>${h.day[0]}</b><small>${h.day[1]}</small></div></section>`;}
-/* compact next stop for phone and tablet portrait: date block, label and the whole name, status tag, one muted line, join, one row of actions */
+/* compact next stop for phone and tablet portrait: date block, label and the whole name, status tag, join, one row of actions.
+   The date shows once, in the date block (04/12/2026: nothing repeats); the km per day lives in the Km card */
 function vHeroC(v){const h=v.hero;
   return `<section class="pv-hc"><div class="pv-hc1"><div class="pv-dc ${h.t}"><b>${h.day[0]}</b><small>${h.day[1].split(' · ')[1]}</small></div><div class="pv-hcn"><p class="pv-eb">Próxima parada</p><h2 title="${h.name}">${h.name}</h2></div></div>
-    <div>${sit(h.st||h.t,h.status)}</div><p class="pv-when">${h.rate}</p><p class="pv-join">${ic('link-simple','s16')}<span>${h.join}</span></p>
-    <div class="pv-hca">${btn('Incluir na OS 1042',{variant:'secondary',icon:'plus'})}${btn('<span class="pv-agl">Agenda</span>',{variant:'ghost',icon:'calendar-check',title:'Ver na agenda'})}</div></section>`;}
+    <div>${sit(h.st||h.t,h.status)}</div><p class="pv-join">${ic('link-simple','s16')}<span>${h.join}</span></p>
+    <div class="pv-hca">${btn('Incluir na OS 1042',{variant:'secondary',icon:'plus'})}${btn('Ver na agenda',{variant:'ghost',icon:'calendar-check'})}</div></section>`;}
 function vTimeline(v){
   const ticks=[['2026-11-26','hoje'],['2026-12-01','dez'],['2027-01-01','jan'],['2027-02-01','fev']];
   const ends=[];const placed=v.tl.map(([iso,n,lab,t])=>{const p=isoPos(iso);let r=0;while(ends[r]!==undefined&&ends[r]>p)r++;ends[r]=p+30;return [iso,n,lab,t,p,r];});
