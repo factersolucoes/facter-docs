@@ -70,6 +70,30 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 .sE .x .m{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--soft)}
 .sE .x .k{font-size:20px;font-weight:600;letter-spacing:-.4px}
 .sE .x .s{white-space:nowrap;font-size:12px;color:var(--soft);margin-top:2px}
+.photo2{position:absolute;inset:0;background:url(prato.jpg) 58% 50%/cover}
+.mc{position:absolute;left:16px;top:84px;width:244px;border-radius:18px;background:#fff;padding:12px 13px 6px;z-index:2;color:var(--ink)}
+.mh{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.mh small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--soft)}
+.mh b{font-size:21px;font-weight:600;letter-spacing:-.5px}
+.day{font-size:10.5px;color:var(--soft);text-align:right;white-space:nowrap}
+.day i{display:block;height:4px;border-radius:9px;background:var(--line);margin-top:4px}
+.day s{display:block;height:4px;border-radius:9px;background:var(--accent)}
+.mr{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.mr:last-of-type{border-bottom:0}
+.mr b{display:block;font-size:12px;font-weight:600}
+.mr em{display:block;font-style:normal;font-size:10.5px;color:var(--accent);font-weight:600;margin-top:1px}
+.mr span{font-size:12px;font-weight:600;color:var(--soft)}
+.mm{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0 5px;font-size:10px;color:var(--soft)}
+.mm b{display:block;font-size:13px;color:var(--ink)}
+.mc.dark{background:#1F1A22;color:#fff}
+.mc.dark .mh,.mc.dark .mr,.mc.dark .mm{border-color:rgba(255,255,255,.12)}
+.mc.dark .mh small,.mc.dark .day,.mc.dark .mr span,.mc.dark .mm{color:rgba(255,255,255,.6)}
+.mc.dark .mm b{color:#fff}
+.mc.dark .mr em{color:#C7B2F2}
+.mc.dark .day i{background:rgba(255,255,255,.15)}
+.mc.dark .day s{background:#C7B2F2}
+.igtext{position:absolute;right:22px;bottom:96px;z-index:2;background:#fff;padding:5px 10px;font-family:Georgia,serif;font-size:19px;color:#111}
+.preview .mc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);}
 /* app phone */
 .phone{position:relative;width:380px;height:676px;border-radius:44px;overflow:hidden;background:var(--cream);box-shadow:0 0 0 10px #1F1A22,0 30px 60px rgba(31,26,34,.22)}
 .dim{position:absolute;inset:0;background:rgba(31,26,34,.3)}
@@ -78,7 +102,7 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 .shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .shead b{font-size:18px;font-weight:600}
 .circle{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px}
-.preview{height:230px;border-radius:20px;background:repeating-conic-gradient(#efeaee 0 25%,#f8f5f7 0 50%) 0 0/18px 18px;position:relative;overflow:hidden}
+.preview{height:330px;border-radius:20px;background:repeating-conic-gradient(#efeaee 0 25%,#f8f5f7 0 50%) 0 0/18px 18px;position:relative;overflow:hidden}
 .preview .sA{position:absolute;left:50%;top:50%;right:auto;transform:translate(-50%,-50%) scale(1.15)}
 .dots{display:flex;justify-content:center;gap:6px;margin:12px 0}
 .dots i{width:7px;height:7px;border-radius:9px;background:var(--line)}
@@ -109,48 +133,29 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 .rec{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:99px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;vertical-align:middle}
 </style></head><body><div class="page">
 <h1>Compartilhar a refeição</h1>
-<p class="lead">Ela posta a foto do prato e queria pôr as calorias e as medidas do lado, hoje tirando print da tela. O app gera um adesivo com fundo transparente, a partir da refeição anotada, para colar em cima da foto no story. Cinco estilos de adesivo, e de onde ele sai no app.</p>
+<p class="lead">Ela posta a foto do prato e queria pôr as calorias e as medidas do lado, hoje tirando print da tela. O app gera o cartão da refeição pronto, com fundo transparente, para colar em cima da foto no story: o mesmo recorte do print, sem precisar cortar. Três variações e de onde sai no app.</p>
 <div class="flow"><span>Tarefa: <b>levar a refeição anotada para o story</b></span><span>1. calorias da refeição</span><span>2. o que tinha e quanto</span><span>3. proteína</span></div>
 
-<div class="opt-head"><h2>Os adesivos, em cima da foto</h2><p>A foto é dela; o prato desenhado aqui é só exemplo. Cada adesivo dá para mover e aumentar no Instagram como qualquer adesivo.</p></div>
+<div class="opt-head"><h2>O cartão da refeição, em cima da foto</h2><p>Como ela já posta hoje: um recorte grande e legível da refeição anotada, sem a barra do celular nem o resto da tela. Cada alimento com a medida e as calorias. O texto embaixo é dela, escrito no próprio Instagram. Foto de exemplo: Unsplash.</p></div>
 <div class="screens">
-<div class="state"><h2>A · Etiqueta ao lado<span class="rec">Recomendada</span></h2><p class="cap">Calorias grandes, cada item com a medida e os três números embaixo. Cabe na lateral sem cobrir o prato.</p>
-<div class="story"><div class="photo"></div><div class="plate"><div class="food f1"></div><div class="food f2"></div><div class="food f3"></div><div class="food f4"></div></div><span class="phnote">a sua foto do prato</span><div class="igtop"><span>✕</span><span>Aa</span></div>
-<div class="sA"><div class="m">almoço</div><div class="k">466<small>kcal</small></div><ul><li><b>300 g</b> frango cru</li><li><b>2 colheres</b> arroz</li><li><b>1 prato</b> salada</li></ul><div class="mac"><span><b>67 g</b>proteína</span><span><b>32 g</b>carbo</span><span><b>10 g</b>gordura</span></div></div>
-<div class="igbot"><span>Seu story</span><span>›</span></div></div></div>
-
-<div class="state"><h2>B · Tabela nutricional</h2><p class="cap">O rótulo de embalagem, em preto e branco. Reconhecível de longe e combina com qualquer foto.</p>
-<div class="story"><div class="photo"></div><div class="plate"><div class="food f1"></div><div class="food f2"></div><div class="food f3"></div><div class="food f4"></div></div><div class="igtop"><span>✕</span><span>Aa</span></div>
-<div class="sB"><h4>Almoço</h4><div class="p">Porção de 420 g</div><div class="cal"><span>Calorias</span><b>466</b></div><div class="r"><span><b>Proteína</b></span><span>67 g</span></div><div class="r"><span><b>Carboidrato</b></span><span>32 g</span></div><div class="r"><span><b>Gordura</b></span><span>10 g</span></div><div class="it">300 g frango cru · 90 g arroz · 30 g alface</div></div>
-<div class="igbot"><span>Seu story</span><span>›</span></div></div></div>
-
-<div class="state"><h2>C · Uma linha</h2><p class="cap">Só o essencial numa pílula, com o nome da refeição em cima. O prato aparece inteiro.</p>
-<div class="story"><div class="photo"></div><div class="plate"><div class="food f1"></div><div class="food f2"></div><div class="food f3"></div><div class="food f4"></div></div><div class="igtop"><span>✕</span><span>Aa</span></div>
-<div class="sC2">almoço de sexta</div><div class="sC"><b>466 kcal</b> · 67 g de proteína</div>
-<div class="igbot"><span>Seu story</span><span>›</span></div></div></div>
-
-<div class="state"><h2>D · Etiquetas no prato</h2><p class="cap">Cada alimento vira uma etiqueta para apontar no próprio prato, mais o total. São adesivos separados, ela posiciona cada um.</p>
-<div class="story"><div class="photo"></div><div class="plate"><div class="food f1"></div><div class="food f2"></div><div class="food f3"></div><div class="food f4"></div></div><div class="igtop"><span>✕</span><span>Aa</span></div>
-<div class="tot"><b>466</b>kcal</div><div class="tag t1">frango cru<b>300 g · 357 kcal</b></div><div class="tag t2">arroz<b>90 g · 105 kcal</b></div><div class="tag t3">salada<b>30 g · 4 kcal</b></div>
-<div class="igbot"><span>Seu story</span><span>›</span></div></div></div>
-
-<div class="state"><h2>E · Anel do dia</h2><p class="cap">O anel do cartão do dia, cheio até onde a refeição levou a meta. Liga o prato ao dia inteiro.</p>
-<div class="story"><div class="photo"></div><div class="plate"><div class="food f1"></div><div class="food f2"></div><div class="food f3"></div><div class="food f4"></div></div><div class="igtop"><span>✕</span><span>Aa</span></div>
-<div class="sE"><div class="ring"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="29" fill="none" stroke="#EFE8EC" stroke-width="8"/><circle cx="35" cy="35" r="29" fill="none" stroke="#7E5DC6" stroke-width="8" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="139.7"/></svg><span>23%</span></div><div class="x"><div class="m">almoço</div><div class="k">466 kcal</div><div class="s">67 g de proteína</div></div></div>
-<div class="igbot"><span>Seu story</span><span>›</span></div></div></div>
+<div class="state"><h2>A · Só a refeição<span class="rec">Recomendada</span></h2><p class="cap">O que ela recorta hoje, limpo: nome, total, o dia em uma linha e cada alimento.</p>
+<div class="story"><div class="photo2"></div><div class="igtop"><span>✕</span><span>Aa</span></div><div class="mc "><div class="mh"><div><small>Almoço</small><b>297 kcal</b></div><span class="day">791 de 2.000 no dia<i><s style="width:40%"></s></i></span></div><div class="mr"><div><b>Grão-de-bico, cozido</b><em>4 colheres de sopa · 88 g</em></div><span>106</span></div><div class="mr"><div><b>Batata-doce, cozida</b><em>1 unidade pequena · 100 g</em></div><span>77</span></div><div class="mr"><div><b>Abacate</b><em>½ unidade · 100 g</em></div><span>96</span></div><div class="mr"><div><b>Tomate cereja</b><em>6 unidades · 60 g</em></div><span>9</span></div><div class="mr"><div><b>Repolho roxo, cru</b><em>1 prato · 30 g</em></div><span>9</span></div></div><div class="igtext">Mais do mesmo ❤️</div><div class="igbot"><span>Seu story</span><span>›</span></div></div></div>
+<div class="state"><h2>B · Com proteína, carbo e gordura</h2><p class="cap">O mesmo cartão com os três números no rodapé, para quem acompanha a proteína.</p>
+<div class="story"><div class="photo2"></div><div class="igtop"><span>✕</span><span>Aa</span></div><div class="mc "><div class="mh"><div><small>Almoço</small><b>297 kcal</b></div><span class="day">791 de 2.000 no dia<i><s style="width:40%"></s></i></span></div><div class="mr"><div><b>Grão-de-bico, cozido</b><em>4 colheres de sopa · 88 g</em></div><span>106</span></div><div class="mr"><div><b>Batata-doce, cozida</b><em>1 unidade pequena · 100 g</em></div><span>77</span></div><div class="mr"><div><b>Abacate</b><em>½ unidade · 100 g</em></div><span>96</span></div><div class="mr"><div><b>Tomate cereja</b><em>6 unidades · 60 g</em></div><span>9</span></div><div class="mr"><div><b>Repolho roxo, cru</b><em>1 prato · 30 g</em></div><span>9</span></div><div class="mm"><span><b>11 g</b>proteína</span><span><b>46 g</b>carboidrato</span><span><b>15 g</b>gordura</span></div></div><div class="igtext">proteína tá baixa hoje</div><div class="igbot"><span>Seu story</span><span>›</span></div></div></div>
+<div class="state"><h2>C · Escuro</h2><p class="cap">O mesmo cartão em tom escuro, para foto clara (mesa branca, prato claro), onde o branco some.</p>
+<div class="story"><div class="photo2"></div><div class="igtop"><span>✕</span><span>Aa</span></div><div class="mc dark"><div class="mh"><div><small>Almoço</small><b>297 kcal</b></div><span class="day">791 de 2.000 no dia<i><s style="width:40%"></s></i></span></div><div class="mr"><div><b>Grão-de-bico, cozido</b><em>4 colheres de sopa · 88 g</em></div><span>106</span></div><div class="mr"><div><b>Batata-doce, cozida</b><em>1 unidade pequena · 100 g</em></div><span>77</span></div><div class="mr"><div><b>Abacate</b><em>½ unidade · 100 g</em></div><span>96</span></div><div class="mr"><div><b>Tomate cereja</b><em>6 unidades · 60 g</em></div><span>9</span></div><div class="mr"><div><b>Repolho roxo, cru</b><em>1 prato · 30 g</em></div><span>9</span></div><div class="mm"><span><b>11 g</b>proteína</span><span><b>46 g</b>carboidrato</span><span><b>15 g</b>gordura</span></div></div><div class="igtext">almoço de sexta</div><div class="igbot"><span>Seu story</span><span>›</span></div></div></div>
 </div>
-
 <div class="opt-head"><h2>De onde sai no app</h2><p>A refeição anotada, aberta na Alimentação, ganha "Story" ao lado de "Editar". Abre a mesma janela do adesivo do dia, com a refeição no lugar.</p></div>
 <div class="screens">
 <div class="state"><h2>1 · Na refeição anotada</h2><p class="cap">O botão escuro "Story" fica no rodapé da refeição aberta, junto de Editar.</p>
-<div class="phone"><div class="pagebg"><h3>Alimentação</h3><div class="card"><div class="ctop"><div class="ico"></div><div class="t">Almoço<small>frango, arroz e salada</small></div><span style="font-size:13px;font-weight:600;color:var(--soft)">466 kcal</span></div><div class="items"><div><span>Peito de frango, cru</span><span><em>300 g</em> · 357 kcal</span></div><div><span>Arroz branco</span><span><em>2 colheres</em> · 105 kcal</span></div><div><span>Alface</span><span><em>1 prato</em> · 4 kcal</span></div></div><div class="cfoot"><span>67 g proteína</span><span class="acts"><span>Editar</span><span class="z-btn">Story</span></span></div></div></div></div></div>
+<div class="phone"><div class="pagebg"><h3>Alimentação</h3><div class="card"><div class="ctop"><div class="ico"></div><div class="t">Almoço<small>grão-de-bico, batata-doce e mais 3</small></div><span style="font-size:13px;font-weight:600;color:var(--soft)">297 kcal</span></div><div class="items"><div><span>Grão-de-bico, cozido</span><span><em>88 g</em> · 106 kcal</span></div><div><span>Batata-doce, cozida</span><span><em>100 g</em> · 77 kcal</span></div><div><span>Abacate</span><span><em>100 g</em> · 96 kcal</span></div></div><div class="cfoot"><span>11 g proteína</span><span class="acts"><span>Editar</span><span class="z-btn">Story</span></span></div></div></div></div></div>
 <div class="state"><h2>2 · O adesivo pronto</h2><p class="cap">Fundo xadrez mostra que é transparente. Mesma janela do adesivo do dia: troca o estilo, compartilha direto no story ou salva na galeria.</p>
-<div class="phone"><div class="pagebg"><h3>Alimentação</h3></div><div class="dim"></div><div class="sheet"><div class="grab"></div><div class="shead"><b>Almoço no story</b><span class="circle">✕</span></div><div class="preview"><div class="sA" style="background:#fff"><div class="m">almoço</div><div class="k">466<small>kcal</small></div><ul><li><b>300 g</b> frango cru</li><li><b>2 colheres</b> arroz</li><li><b>1 prato</b> salada</li></ul><div class="mac"><span><b>67 g</b>proteína</span><span><b>32 g</b>carbo</span><span><b>10 g</b>gordura</span></div></div></div><div class="seg"><span class="on">Etiqueta</span><span>Tabela</span><span>Linha</span><span>Anel</span></div><div class="hint">Fica por cima da sua foto ou vídeo</div><div class="pill">Compartilhar</div><div class="qlink">Salvar na galeria</div></div></div></div>
+<div class="phone"><div class="pagebg"><h3>Alimentação</h3></div><div class="dim"></div><div class="sheet"><div class="grab"></div><div class="shead"><b>Almoço no story</b><span class="circle">✕</span></div><div class="preview"><div class="mc "><div class="mh"><div><small>Almoço</small><b>297 kcal</b></div><span class="day">791 de 2.000 no dia<i><s style="width:40%"></s></i></span></div><div class="mr"><div><b>Grão-de-bico, cozido</b><em>4 colheres de sopa · 88 g</em></div><span>106</span></div><div class="mr"><div><b>Batata-doce, cozida</b><em>1 unidade pequena · 100 g</em></div><span>77</span></div><div class="mr"><div><b>Abacate</b><em>½ unidade · 100 g</em></div><span>96</span></div><div class="mr"><div><b>Tomate cereja</b><em>6 unidades · 60 g</em></div><span>9</span></div><div class="mr"><div><b>Repolho roxo, cru</b><em>1 prato · 30 g</em></div><span>9</span></div></div></div><div class="seg"><span class="on">Só a refeição</span><span>Com proteína</span><span>Escuro</span></div><div class="hint">Fica por cima da sua foto ou vídeo</div><div class="pill">Compartilhar</div><div class="qlink">Salvar na galeria</div></div></div></div>
 </div>
 
 <div class="plan">
-<section><h3>Por que A</h3><ul><li>Mostra o que ela queria do print: calorias, cada item com a medida e a proteína.</li><li>Fica na lateral e não cobre o prato, que é o motivo da foto.</li><li>Mesma família visual do adesivo do cartão do dia.</li></ul></section>
-<section><h3>Peças e custo</h3><ul><li>Reusa a janela do adesivo do dia (sticker-sheet): imagem com fundo transparente, Compartilhar e Salvar na galeria.</li><li>Um componente por estilo, alimentado pela refeição anotada.</li><li>D é o mais caro: gera vários adesivos separados, por isso fica fora da janela por enquanto.</li></ul></section>
-<section><h3>Estados</h3><ul><li>Refeição só com registro, sem meta: os números aparecem do mesmo jeito.</li><li>Muitos itens: mostra os 4 maiores e "e mais 2".</li><li>Nome longo do alimento: usa o nome curto ("frango cru", "arroz").</li></ul></section>
+<section><h3>Por que A</h3><ul><li>É o que ela já faz com print, sem cortar a imagem e sem a barra do celular.</li><li>Lê de longe no story: nome do alimento, medida e calorias em linhas.</li><li>A linha do dia mostra quanto ainda cabe, que é o que dá conversa no story.</li></ul></section>
+<section><h3>Peças e custo</h3><ul><li>Reusa a janela do adesivo do dia: imagem com fundo transparente, Compartilhar e Salvar na galeria.</li><li>Um componente de cartão com tema claro e escuro, alimentado pela refeição anotada.</li></ul></section>
+<section><h3>Estados</h3><ul><li>Sem meta de calorias: some a linha do dia.</li><li>Mais de 6 alimentos: mostra os 6 maiores e "e mais 2".</li><li>Nome longo: corta em uma linha.</li></ul></section>
 </div>
 </div></body></html>
