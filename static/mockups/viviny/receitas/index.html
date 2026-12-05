@@ -118,6 +118,12 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 .tare{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;margin-top:10px}
 .sw{width:50px;height:30px;border-radius:99px;background:var(--accent);position:relative;flex:none}.sw i{position:absolute;right:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff}
 .draft{display:flex;align-items:center;gap:12px;border:1.5px dashed #E2D8DF;border-radius:18px;padding:12px 14px;margin-bottom:8px}.draft em{font-style:normal;font-size:14px;font-weight:600;color:var(--accent)}
+.ftitle{font-size:24px;font-weight:600;letter-spacing:-.5px;margin-top:6px}
+.amt{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.rnd{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.amc{display:flex;align-items:baseline;gap:8px}.amc b{font-size:64px;font-weight:600;letter-spacing:-2.5px;line-height:1}.unit{display:flex;align-items:center;gap:2px;font-size:20px;font-weight:600;color:var(--accent)}
+.quick{display:flex;justify-content:center;gap:24px;margin-top:12px}.quick span{font-size:15px;font-weight:600;color:var(--faint)}.quick span.on{color:var(--accent)}
+.macs{display:flex;margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.macs div{flex:1;text-align:center;padding:12px 0}.macs div+div{border-left:1px solid var(--line)}.macs b{display:block;font-size:16px;font-weight:600}.macs small{font-size:11.5px;color:var(--soft)}
 .empty{font-size:15px;color:var(--soft);margin:4px 2px}
 </style></head><body><div class="page">
 <h1>Receitas</h1><p class="lead">Ela cozinha em lote: compra o peito de frango, a abóbora e a cenoura, pesa tudo, faz uma panela grande e divide em potes. A receita soma os ingredientes uma vez e vira um alimento dela: na hora de comer é só escolher "1 pote" ou pesar o pote. Os valores saem da mesma tabela TACO, no cru, que é como ela pesa.</p>
@@ -155,12 +161,13 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 <div class="mcard"><div class="mtx"><b>Caldo de carne, tablete</b><span>241 kcal em 100 g</span></div><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
 <div class="mcard"><div class="mtx"><b>Caldo de galinha, tablete</b><span>251 kcal em 100 g</span></div><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
 </div></div></div>
-<div class="state"><h2>4 · Quanto comeu</h2><p class="cap">"1 pote" já vem escolhido e basta tocar em Pôr no Jantar. O teclado só aparece em "pesar", para o pote que saiu maior ou menor.</p><div class="phone"><div class="pagebg dimbg"></div><div class="dim"></div><div class="sheet"><div class="grab"></div>
-<div class="shead"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><b style="flex:1;margin-left:12px">Caldo de frango</b><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></div>
-<div class="chips"><span class="on">1 pote</span><span>½ pote</span><span>2 potes</span><span>pesar</span></div>
-<div class="big sm"><b>1</b><span>pote · 425 g</span></div>
-<div class="res one"><div><b>274 kcal</b><span>35 g proteína · 18 g carboidrato · 7 g gordura</span></div></div>
-<div class="pill" style="margin-top:14px">Pôr no Jantar</div></div></div></div>
+<div class="state"><h2>4 · Quanto comeu</h2><p class="cap">O mesmo passo de quantidade de qualquer alimento, com a medida "pote" já escolhida: basta tocar em Pôr no Jantar. Tocar em "pote" troca para gramas, para o pote que saiu maior ou menor; tocar no número abre o teclado.</p><div class="phone"><div class="pagebg dimbg"></div><div class="dim"></div><div class="sheet"><div class="grab"></div>
+<div class="shead"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><b style="flex:1;margin-left:12px">Jantar</b><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></div>
+<div class="ftitle">Caldo de frango</div>
+<div class="amt"><span class="rnd"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></span><div class="amc"><b>1</b><span class="unit">pote <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A63D2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></div><span class="rnd"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
+<div class="quick"><span>½</span><span class="on">1</span><span>2</span><span>3</span></div>
+<div class="macs"><div><b>274</b><small>kcal</small></div><div><b>35 g</b><small>proteína</small></div><div><b>18 g</b><small>carboidrato</small></div><div><b>7 g</b><small>gordura</small></div></div>
+<div class="pill" style="margin-top:22px">Pôr no Jantar</div></div></div></div>
 <div class="state"><h2>5 · A receita guardada</h2><p class="cap">"Fazer de novo" abre os mesmos ingredientes com os pesos da última vez; ela muda o que veio diferente e pesa a panela nova. Tocar num ingrediente corrige esta panela.</p><div class="phone scroll"><div class="nav"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span></div><div class="dhd"><div class="t">Caldo de frango</div><div class="s">feita em 1 de dez · rendeu 3,4 kg em 8 potes</div></div>
 <div class="res"><div><small>cada pote</small><b>274 kcal</b><span>35 g proteína</span></div><div class="vr"></div><div><small>100 g</small><b>65 kcal</b><span>8 g proteína</span></div></div>
 <div class="sec">Ingredientes <small>2.193 kcal</small></div>
@@ -184,7 +191,7 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 <section><h3>Corrigido</h3><ul>
 <li><b>Ícone repetido em toda linha.</b> Todas as receitas levavam o mesmo desenho de panela: não diferencia nada, só ocupa espaço. Saiu da lista e da busca.</li>
 <li><b>Instrução que ela não precisa.</b> "Só a comida, sem o peso da panela" saiu: ela usa a tara da balança, que já zera a panela.</li>
-<li><b>Teclado sem uso na hora de comer.</b> Com "1 pote" escolhido, o teclado era ruído. Aparece só em "pesar"; o caso comum vira dois toques. Entrou "2 potes".</li>
+<li><b>Quanto comeu, bagunçado.</b> Chips, um número que repetia o chip, um cartão com macros quebrando linha. Virou o passo de quantidade que o app já tem para todo alimento: − 1 pote +, atalhos ½ 1 2 3 e a faixa de kcal e macros. A receita não ganha tela própria; ganha a medida "pote".</li>
 <li><b>Dois botões com fronteira confusa.</b> "Fazer de novo" e "Editar" pareciam a mesma coisa. Editar saiu; tocar num ingrediente corrige esta panela, e Fazer de novo começa a próxima.</li>
 <li><b>Nome da tabela vazando.</b> "Frango, peito, sem pele, cru" é a escrita da TACO; o app já mostra "Peito de frango, sem pele, cru".</li>
 <li><b>A data que importa.</b> No congelador, quando foi feita conta. A data vai em cada receita da lista, em vez de uma legenda solta.</li>
