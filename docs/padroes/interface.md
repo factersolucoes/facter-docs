@@ -178,3 +178,15 @@ Formato de cada entrada: **quando** acontece, **o que usar**, **por quê**, e **
 **Por quê:** num grupo de cards clicáveis, borda forte em um lê como "selecionado", não como "urgente".
 
 **Onde já está:** mockup `shop/inicio`. O painel do Shop em produção ainda tem a borda em "Pedidos novos" (`Kpi` com `hot` em `home-screen.tsx`) e sai quando o Início novo for implementado.
+
+---
+
+## Botão principal aparece desabilitado, não some
+
+**Quando:** a ação principal de uma tela depende de um valor que a pessoa ainda vai preencher (salvar o rendimento, salvar um treino novo, enviar um formulário).
+
+**Use:** o botão **já está no lugar desde o começo, desabilitado** (opacidade baixa, sem toque), e acende quando o valor chega. Nunca renderizar só depois do preenchimento.
+
+**Por quê:** sem botão na tela, a pessoa não sabe se está no caminho certo e sai antes de digitar. Na tela de rendimento da receita do Viviny foi exatamente isso: "como não tem nada até colocar valor, me confundi e saí". O botão apagado mostra qual é o próximo passo antes de ele estar disponível.
+
+**Onde já está:** `viviny/src/components/ui/pill-button.tsx` (prop `disabled`), usado em `viviny/src/app/receitas/[id]/rendeu.tsx` e `receitas/[id]/index.tsx`.
