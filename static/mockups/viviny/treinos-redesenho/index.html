@@ -79,6 +79,21 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 .plan ul{padding-left:20px;font-size:14px;line-height:1.55;color:#3a3138}
 .plan li{margin-bottom:5px}
 
+.morph{position:relative;height:60px;border-radius:99px;background:#1F1A22;overflow:hidden;transition:background .45s ease,transform .14s ease}
+.morph.press{transform:scale(.96)}.morph.resting{background:#EDE4EA}
+.mlabel{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:17px;font-weight:600;transition:opacity .22s,transform .35s}
+.morph.resting .mlabel{opacity:0;transform:translateY(-10px)}
+.mrest{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 8px 0 22px;opacity:0;transform:translateY(10px);transition:opacity .3s .12s,transform .38s .12s}
+.morph.resting .mrest{opacity:1;transform:none}
+.mrest .rt{flex:1;text-align:left;font-size:15px;font-weight:600;color:#1F1A22}.mrest>*{position:relative}
+.mrest b{font-size:19px;font-variant-numeric:tabular-nums;display:inline-block}
+.mfill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#E9CBDA 0%,#D7AFC8 45%,#F1DCE7 50%,#D7AFC8 55%,#E9CBDA 100%);background-size:250% 100%;animation:sheen 2.2s linear infinite;opacity:0;transition:opacity .3s}
+.morph.resting .mfill{opacity:1}.morph.late .mfill{background-color:#D9A9C4}
+@keyframes sheen{from{background-position:100% 0}to{background-position:-150% 0}}
+.tick{animation:tick .45s ease}@keyframes tick{45%{transform:scale(1.16)}}
+.morph.end{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{40%{transform:scale(1.045)}}
+.sm.popin{animation:check .4s cubic-bezier(.3,1.6,.5,1)}@keyframes check{0%{transform:scale(.3)}100%{transform:scale(1)}}
+.setr{transition:background .3s,margin .3s,padding .3s}
 .cols.two{grid-template-columns:440px 440px 440px}
 .why.wide{margin-top:28px;max-width:1000px}.why.wide ul{columns:2;column-gap:40px}.why.wide li{break-inside:avoid}
 .seeall{display:flex;align-items:center;justify-content:center;gap:4px;height:44px;margin-top:6px;font-size:15px;font-weight:600;color:var(--accent)}
@@ -131,7 +146,7 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 .rest{position:relative;height:60px;border-radius:99px;background:#EDE4EA;overflow:hidden;display:flex;align-items:center;padding:0 8px 0 22px;gap:10px}
 .rest i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#E7C6D6,#D9B4CB)}
 .rest span,.rest b{position:relative}.rt{font-size:15px;font-weight:600;flex:1}.rest b{font-size:19px;font-variant-numeric:tabular-nums}
-.ra{height:44px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.85);display:grid;place-items:center;font-size:14px;font-weight:600}
+.ra{height:44px;padding:0 14px;white-space:nowrap;flex:none;border-radius:99px;background:rgba(255,255,255,.85);display:grid;place-items:center;font-size:14px;font-weight:600}
 .wlist{margin-top:20px;background:#fff;border-radius:20px;padding:2px 14px}
 .wrow{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.wrow:last-child{border-bottom:0}
 .vid{width:34px;height:34px;border-radius:50%;background:#F3ECF9;display:grid;place-items:center;flex:none}
@@ -200,17 +215,17 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 <div class="sets"><div class="setr ok"><span class="sm on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>Série 1</b><span class="kg">40<small>kg</small></span><span class="rp">× 8</span></div><div class="setr now"><span class="sm now"></span><b>Série 2</b><span class="kg">40<small>kg</small></span><span class="rp">× 8</span></div><div class="setr next"><span class="sm"></span><b>Série 3</b><span class="kg">40<small>kg</small></span><span class="rp">× 8</span></div></div>
 <div class="last">da última vez: 37,5 kg</div>
 <div class="dock"><div class="pill">Feito · série 2 de 3</div><div class="after">Depois: Agachamento búlgaro</div></div></div></div>
-<div class="why"><div class="tag">Por quê</div><ul><li><b>51 toques para 3 séries de 40 kg.</b> A carga começa vazia, sobe de 2,5 em 2,5 (16 toques) e não passa para a série seguinte. Medido na tela atual.</li><li><b>Depois: 3 toques.</b> A carga vem da última vez e cada série herda a anterior. Mudar é tocar no número e digitar. O app decide, ela corrige (Tesler: a complexidade fica com o app).</li><li><b>"Faltam 2" parecia ação e pulava o exercício.</b> O botão grande agora faz o que diz: "Feito · série 2 de 3", na zona do polegar, com a mão suada e o celular no banco (Fitts).</li><li><b>"Ver como faz" já existe nos dados</b> (o link do vídeo de cada exercício) e nunca apareceu no treino. É a dúvida número um de quem está começando.</li><li><b>"Trocar"</b> para a máquina ocupada, motivo real de largar o treino no meio: oferece os do mesmo músculo.</li></ul></div></div></div><div class="pair"><h2><span class="num">3</span>Descanso: nada pula na tela</h2><div class="cols">
+<div class="why"><div class="tag">Por quê</div><ul><li><b>51 toques para 3 séries de 40 kg.</b> A carga começa vazia, sobe de 2,5 em 2,5 (16 toques) e não passa para a série seguinte. Medido na tela atual.</li><li><b>Depois: 3 toques.</b> A carga vem da última vez e cada série herda a anterior. Mudar é tocar no número e digitar. O app decide, ela corrige (Tesler: a complexidade fica com o app).</li><li><b>"Faltam 2" parecia ação e pulava o exercício.</b> O botão grande agora faz o que diz: "Feito · série 2 de 3", na zona do polegar, com a mão suada e o celular no banco (Fitts).</li><li><b>"Ver como faz" já existe nos dados</b> (o link do vídeo de cada exercício) e nunca apareceu no treino. É a dúvida número um de quem está começando.</li><li><b>"Trocar"</b> para a máquina ocupada, motivo real de largar o treino no meio: oferece os do mesmo músculo.</li></ul></div></div></div><div class="pair"><h2><span class="num">3</span>Descanso: nada pula na tela, e o tempo se vê passar</h2><div class="cols">
 <div><div class="tag">Hoje</div><div class="phone shot"><img src="antes/run-rest.png" alt="Tela atual"></div></div>
-<div><div class="tag new">Depois</div><div class="phone scroll "><div class="rtop"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg></span><span class="step">Exercício 1 de 5</span><span style="width:44px"></span></div>
+<div><div class="tag new">Depois · animado, 90 s em 9 s</div><div id="p3" class="phone scroll "><div class="rtop"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg></span><span class="step">Exercício 1 de 5</span><span style="width:44px"></span></div>
 <div class="segs"><i class="half"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
 <div class="rname">Elevação pélvica com carga</div>
 <div class="rmeta">3 séries · 6 a 8 repetições · 90 s de descanso</div>
 <div class="links"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A63D2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg> Ver como faz</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A63D2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg> Trocar</span></div>
-<div class="sets"><div class="setr ok"><span class="sm on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>Série 1</b><span class="kg">40<small>kg</small></span><span class="rp">× 8</span></div><div class="setr ok"><span class="sm on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>Série 2</b><span class="kg">40<small>kg</small></span><span class="rp">× 8</span></div><div class="setr now"><span class="sm now"></span><b>Série 3</b><span class="kg">40<small>kg</small></span><span class="rp">× 8</span></div></div>
+<div class="sets"><div class="setr ok"><span class="sm on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>Série 1</b><span class="kg">40<small>kg</small></span><span class="rp">× 8</span></div><div class="setr now"><span class="sm now"></span><b>Série 2</b><span class="kg">40<small>kg</small></span><span class="rp">× 8</span></div><div class="setr next"><span class="sm"></span><b>Série 3</b><span class="kg">40<small>kg</small></span><span class="rp">× 8</span></div></div>
 <div class="last">da última vez: 37,5 kg</div>
-<div class="dock"><div class="rest"><i style="width:38%"></i><span class="rt">Descanso</span><b>0:56</b><span class="ra">+30 s</span><span class="ra">Pular</span></div><div class="after">A seguir: série 3 · 40 kg</div></div></div></div>
-<div class="why"><div class="tag">Por quê</div><ul><li><b>O anel de descanso empurra tudo 180 px para baixo</b> no momento em que ela vai tocar na próxima série. O alvo foge do dedo (fluxo suave, sem quebra).</li><li><b>O descanso mora no botão de baixo</b>, que vira a contagem com "+30 s" e "Pular". A série de cima já mostra o que vem: "série 3 · 40 kg".</li><li><b>Quando o descanso acaba</b>, o celular vibra e o botão volta a ser "Feito". Na última série, o próximo exercício entra sozinho.</li><li><b>"Depois: Agachamento búlgaro"</b> embaixo do botão tira a pergunta "e agora?" sem abrir lista (reconhecer em vez de lembrar).</li></ul></div></div></div><div class="pair"><h2><span class="num">4</span>Aquecimento: uma lista, uma tela</h2><div class="cols">
+<div class="dock"><div class="morph" id="mp"><i class="mfill" id="mf"></i><span class="mlabel" id="ml">Feito · série 2 de 3</span><span class="mrest"><span class="rt">Descanso</span><b id="mt">1:30</b><span class="ra">+30 s</span><span class="ra">Pular</span></span></div><div class="after" id="ma">Depois: Agachamento búlgaro</div></div></div></div>
+<div class="why"><div class="tag">Por quê</div><ul><li><b>O anel de descanso empurra tudo 180 px para baixo</b> no momento em que ela vai tocar na próxima série. O alvo foge do dedo (fluxo suave, sem quebra).</li><li><b>O descanso mora no botão de baixo</b>, que vira a contagem com "+30 s" e "Pular". A série de cima já mostra o que vem: "série 3 · 40 kg".</li><li><b>Quando o descanso acaba</b>, o celular vibra e o botão volta a ser "Feito". Na última série, o próximo exercício entra sozinho.</li><li><b>"Depois: Agachamento búlgaro"</b> embaixo do botão tira a pergunta "e agora?" sem abrir lista (reconhecer em vez de lembrar).</li><li><b>A animação conta o descanso sem ela olhar o número.</b> O toque em Feito afunda o botão e marca a série com um pulo; o botão vira a barra, que enche com um brilho correndo; nos últimos 10 segundos o número pulsa a cada segundo; no fim o celular vibra e a barra volta a ser Feito com um pulo leve.</li><li><b>Movimento com função</b>: cada animação diz uma coisa (marcou, está descansando, está acabando, pode ir). Com "Reduzir movimento" ligado no iPhone, fica só a troca de cor e a vibração.</li></ul></div></div></div><div class="pair"><h2><span class="num">4</span>Aquecimento: uma lista, uma tela</h2><div class="cols">
 <div><div class="tag">Hoje</div><div class="phone shot"><img src="antes/executar.png" alt="Tela atual"></div></div>
 <div><div class="tag new">Depois</div><div class="phone scroll "><div class="rtop"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg></span><span class="step">Aquecimento</span><span style="width:44px"></span></div>
 <div class="rname" style="margin-top:18px">Aquecimento</div>
@@ -278,4 +293,31 @@ h1{font-size:32px;font-weight:600;letter-spacing:-1px}
 <li>A semana, a ofensiva e o plano × realidade.</li>
 </ul></section>
 </div>
-</div></body></html>
+</div><script>
+(function(){
+const root=document.getElementById('p3'); if(!root) return;
+const mp=root.querySelector('#mp'), mf=root.querySelector('#mf'), ml=root.querySelector('#ml'), mt=root.querySelector('#mt'), ma=root.querySelector('#ma');
+const rows=[...root.querySelectorAll('.setr')]; const saved=rows.map(r=>[r.className,r.innerHTML]);
+const CHECK=rows[0].querySelector('.sm').outerHTML;
+const D=9000, TOTAL=90; const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+async function loop(){
+  rows.forEach((r,i)=>{r.className=saved[i][0];r.innerHTML=saved[i][1];});
+  mp.className='morph'; ml.textContent='Feito · série 2 de 3'; ma.textContent='Depois: Agachamento búlgaro'; mf.style.width='0'; mt.textContent=fmt(TOTAL);
+  await wait(1400);
+  mp.classList.add('press'); await wait(160); mp.classList.remove('press');
+  rows[1].className='setr ok'; rows[1].querySelector('.sm').outerHTML=CHECK; rows[1].querySelector('.sm').classList.add('popin');
+  rows[2].className='setr now'; rows[2].querySelector('.sm').className='sm now';
+  mp.classList.add('resting'); ma.textContent='A seguir: série 3 · 40 kg';
+  const t0=performance.now(); let last=TOTAL;
+  await new Promise(done=>{function f(now){const p=Math.min(1,(now-t0)/D); mf.style.width=(p*100)+'%';
+    const sec=Math.ceil(TOTAL*(1-p)); if(sec!==last){last=sec; mt.textContent=fmt(sec);
+      if(sec<=10&&sec>0){mp.classList.add('late'); mt.classList.remove('tick'); void mt.offsetWidth; mt.classList.add('tick');}}
+    if(p<1) requestAnimationFrame(f); else done();} requestAnimationFrame(f);});
+  mp.classList.remove('resting','late'); ml.textContent='Feito · série 3 de 3'; ma.textContent='Depois: Agachamento búlgaro';
+  void mp.offsetWidth; mp.classList.add('end');
+  await wait(2600); loop();
+}
+loop();
+})();
+</script></body></html>
