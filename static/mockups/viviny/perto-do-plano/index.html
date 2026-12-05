@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viviny · Perto do plano</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--cream:#FDFAF7;--muted:#F3EEF1;--ink:#1F1A22;--soft:#6E626B;--faint:#A99CA4;--accent:#8A63D2;--line:#EFE8EC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#E9E3E7;color:var(--ink);padding:40px 28px 80px}
+.page{max-width:1960px;margin:0 auto}
+h1{font-size:32px;font-weight:600;letter-spacing:-1px}
+.lead{color:var(--soft);font-size:15px;line-height:1.5;max-width:900px;margin:8px 0 22px}
+.flow{display:flex;flex-wrap:wrap;gap:8px}
+.flow span{background:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--soft)}
+.flow span b{color:var(--accent)}
+.opt-head{margin:44px 0 18px;padding-top:26px;border-top:1px solid #D9D0D6}
+.opt-head h2{font-size:22px;font-weight:600;letter-spacing:-.4px}
+.opt-head p{font-size:14px;color:var(--soft);line-height:1.5;max-width:900px;margin-top:6px}
+.screens{display:flex;flex-wrap:wrap;gap:40px 32px;align-items:flex-start}
+.state{width:440px}
+.state h2{font-size:15px;font-weight:600;margin-bottom:4px}
+.state .cap{font-size:13.5px;color:var(--soft);line-height:1.45;margin-bottom:16px;min-height:60px}
+.rec{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:99px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;vertical-align:middle}
+.story{position:relative;width:440px;height:956px;border-radius:56px;overflow:hidden;box-shadow:0 0 0 11px #1F1A22}
+.ph{position:absolute;inset:0;background-size:cover}
+.igtop{position:absolute;top:62px;left:18px;right:18px;display:flex;justify-content:space-between;color:#fff;font-size:20px;font-weight:600;z-index:3;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.igbot{position:absolute;left:16px;right:16px;bottom:30px;display:flex;justify-content:space-between;z-index:3}
+.igbot span{color:#fff;font-size:13px;font-weight:600;background:rgba(0,0,0,.35);padding:9px 14px;border-radius:99px}
+.igtext{position:absolute;right:26px;bottom:150px;z-index:2;background:#fff;padding:5px 10px;font-family:Georgia,serif;font-size:19px;color:#111}
+.pos{position:absolute;left:0;right:0;display:flex;justify-content:center;z-index:2}
+.pos.top{top:118px}.pos.top2{top:120px}.pos.bottom{bottom:96px}
+/* day card, same face as Hoje */
+.day{width:384px;border-radius:26px;padding:18px 20px 16px;background:linear-gradient(135deg,#EFE3F1 0%,#FAE8DC 55%,#F9D8CC 100%)}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.date{font-size:14px;color:var(--soft);white-space:nowrap}
+.streak{font-size:12.5px;font-weight:600;background:#fff;border-radius:99px;padding:5px 11px;white-space:nowrap}
+.dt{font-size:34px;font-weight:600;letter-spacing:-1px;margin:2px 0 10px}
+.rings{display:flex;justify-content:space-between}
+.rc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.rc b{margin-top:8px;font-size:15.5px;font-weight:600;white-space:nowrap}
+.rc small{font-size:13px;color:var(--soft)}
+.ring{position:relative}
+.ring>svg{position:absolute;inset:0}
+.ring>span{position:absolute;inset:0;display:grid;place-items:center}
+.movefill{display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#E7A98F,#C98BB0)}
+.dl{height:1px;background:rgba(110,98,107,.18);margin:12px 0 10px}
+.en{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--soft)}
+.en em{font-style:normal;font-size:12px}
+.day.b{padding-bottom:8px}
+.day.b .dt{font-size:28px;margin-bottom:8px}
+.day.b .rc b{font-size:14px;margin-top:6px}.day.b .rc small{font-size:12px}
+.dr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(110,98,107,.14);font-size:15px;font-weight:500}
+.dr:last-child{border-bottom:0}
+.dr em{font-style:normal;color:var(--accent);font-weight:600;font-size:14px}
+.bare{width:404px}
+.bdate{text-align:center;color:#fff;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.rings.onphoto .rc b{font-size:17px}.rings.onphoto .rc small{font-size:14px}
+.rings.onphoto .rc b,.rings.onphoto .rc small{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.45)}
+.rings.onphoto .ring{filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+.line{display:flex;align-items:center;gap:6px;padding:8px 16px 8px 14px;white-space:nowrap;border-radius:99px;background:linear-gradient(135deg,#EFE3F1,#FAE8DC 60%,#F9D8CC)}
+.ld{font-size:13.5px;font-weight:600;margin-right:4px}
+.lv{font-size:13.5px;font-weight:600;margin:0 6px 0 1px;white-space:nowrap}.lv:last-child{margin-right:0}
+/* app sheet */
+.phone{position:relative;width:440px;height:956px;border-radius:56px;overflow:hidden;background:var(--cream);box-shadow:0 0 0 11px #1F1A22}
+.pagebg{position:absolute;inset:0;padding:78px 22px 0}
+.pagebg h3{font-size:34px;font-weight:600;letter-spacing:-1px}
+.dim{position:absolute;inset:0;background:rgba(31,26,34,.3)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:26px 26px 0 0;padding:9px 20px 40px}
+.grab{width:38px;height:4px;border-radius:9px;background:var(--faint);opacity:.5;margin:0 auto 12px}
+.shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.shead b{font-size:20px;font-weight:600}
+.circle{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px}
+.preview .day{width:360px}
+.preview{display:flex;justify-content:center;padding:14px 0;border-radius:20px;background:repeating-conic-gradient(#efeaee 0 25%,#f8f5f7 0 50%) 0 0/18px 18px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--muted);margin:14px 0 8px}
+.seg span{flex:1;text-align:center;padding:10px 0;border-radius:99px;font-size:14px;font-weight:600;color:var(--soft)}
+.seg span.on{background:#fff;color:var(--ink)}
+.hint{text-align:center;font-size:13.5px;color:var(--faint);margin-bottom:10px}
+.pill{display:flex;justify-content:center;align-items:center;height:54px;border-radius:99px;background:var(--ink);color:#fff;font-size:17px;font-weight:600}
+.qlink{text-align:center;margin-top:8px;font-size:15px;font-weight:600;line-height:36px}
+.plan{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.plan section{background:#fff;border-radius:18px;padding:20px 22px}
+.plan h3{font-size:16px;font-weight:600;margin-bottom:10px}
+.plan ul{padding-left:20px;font-size:14px;line-height:1.55;color:#3a3138}
+.plan li{margin-bottom:5px}
+
+.phone.scroll{padding:62px 20px 0;background:linear-gradient(180deg,#F4ECF3 0%,#FDFAF7 30%)}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.circ{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.sheet .circ{width:36px;height:36px}
+.dhd{margin:16px 0 16px}.dhd .t{font-size:32px;font-weight:600;letter-spacing:-1px}.dhd .s{font-size:14px;color:var(--soft);margin-top:2px}
+.mcard{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:13px 14px;margin-bottom:8px}
+.mico{width:40px;height:40px;border-radius:12px;background:var(--muted);flex:none;display:grid;place-items:center}
+.mtx{flex:1;min-width:0}.mtx b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtx span{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtx .pur{color:var(--accent);font-size:12.5px}
+.ch{display:grid}
+.cap2{font-size:13px;color:var(--faint);margin:6px 2px}
+.bottom{position:absolute;left:20px;right:20px;bottom:34px}
+.field{background:#fff;border-radius:16px;padding:10px 16px}.field small{display:block;font-size:12px;color:var(--soft)}.field b{font-size:17px;font-weight:500}
+.sec{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:600;margin:20px 2px 10px}.sec small{font-size:13px;font-weight:500;color:var(--faint)}
+.card{background:#fff;border-radius:18px;padding:2px 14px}
+.irow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.irow b{font-size:14px;font-weight:500}.irow em{font-style:normal;font-size:13.5px;font-weight:600;color:var(--soft);white-space:nowrap}
+.addrow{display:flex;align-items:center;padding:13px 0;color:var(--accent);font-weight:600;font-size:14px}
+.tot{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#EFE3F1,#FAE8DC 60%,#F9D8CC);border-radius:18px;padding:12px 16px;margin-bottom:10px}
+.tot small{display:block;font-size:12.5px;color:var(--soft)}.tot b{font-size:20px;font-weight:600}.tot .r{text-align:right}
+.big{display:flex;justify-content:center;align-items:baseline;gap:6px;margin:22px 0 4px}.big b{font-size:56px;font-weight:600;letter-spacing:-2px}.big span{font-size:20px;color:var(--soft);font-weight:500}
+.big.sm{margin-top:10px}.big.sm b{font-size:46px}
+.res{display:flex;align-items:center;justify-content:space-around;background:linear-gradient(135deg,#EFE3F1,#FAE8DC 60%,#F9D8CC);border-radius:18px;padding:12px 10px;text-align:center;margin-top:8px}
+.res small{display:block;font-size:12.5px;color:var(--soft)}.res b{display:block;font-size:20px;font-weight:600}.res span{font-size:12.5px;color:var(--soft)}
+.res .vr{width:1px;align-self:stretch;background:rgba(31,26,34,.1)}
+.res.one{padding:12px}
+.pots{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 4px;font-size:14px;color:var(--soft)}.pots b{font-size:18px;color:var(--ink);min-width:18px;text-align:center}
+.step{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;color:var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.pad span{height:46px;display:grid;place-items:center;font-size:21px;font-weight:500;border-radius:14px;background:#fff}.pad span:nth-child(10){background:none}
+.dimbg{background:linear-gradient(180deg,#F4ECF3 0%,#FDFAF7 30%)}
+.sheet.tall{top:110px}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:13px 14px;font-size:16px}
+.glab{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--faint);margin:18px 2px 8px}
+.plus{width:36px;height:36px;border-radius:50%;background:var(--muted);display:grid;place-items:center;flex:none}
+.chips{display:flex;gap:8px;margin-top:4px}.chips span{height:34px;padding:0 14px;border-radius:99px;background:#fff;display:grid;place-items:center;font-size:13.5px;font-weight:600;color:var(--soft)}.chips span.on{background:var(--ink);color:#fff}
+.qlink2{text-align:center;margin-top:12px;font-size:14px;font-weight:600;color:var(--soft)}
+.tare{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;margin-top:10px}
+.sw{width:50px;height:30px;border-radius:99px;background:var(--accent);position:relative;flex:none}.sw i{position:absolute;right:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+.draft{display:flex;align-items:center;gap:12px;border:1.5px dashed #E2D8DF;border-radius:18px;padding:12px 14px;margin-bottom:8px}.draft em{font-style:normal;font-size:14px;font-weight:600;color:var(--accent)}
+.ftitle{font-size:24px;font-weight:600;letter-spacing:-.5px;margin-top:6px}
+.amt{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.rnd{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.amc{display:flex;align-items:baseline;gap:8px}.amc b{font-size:64px;font-weight:600;letter-spacing:-2.5px;line-height:1}.unit{display:flex;align-items:center;gap:2px;font-size:20px;font-weight:600;color:var(--accent)}
+.quick{display:flex;justify-content:center;gap:24px;margin-top:12px}.quick span{font-size:15px;font-weight:600;color:var(--faint)}.quick span.on{color:var(--accent)}
+.macs{display:flex;margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.macs div{flex:1;text-align:center;padding:12px 0}.macs div+div{border-left:1px solid var(--line)}.macs b{display:block;font-size:16px;font-weight:600}.macs small{font-size:11.5px;color:var(--soft)}
+.empty{font-size:15px;color:var(--soft);margin:4px 2px}
+
+.day.wide{width:auto;margin-top:4px}
+.day .dh{display:flex;justify-content:space-between;margin-bottom:14px;font-size:14px}.day .dh .date{font-weight:600}.day .dh .streak{color:var(--soft)}
+.day .dl{height:1px;background:rgba(255,255,255,.75);margin:14px 0 12px}
+.planline{display:flex;align-items:center;justify-content:space-between;padding-top:2px}
+.planline b{font-size:15px;font-weight:600;color:var(--ink)}.planline span{font-size:13px;color:var(--soft);margin-left:8px}
+.tm{font-style:normal;font-size:14px;font-weight:600;color:var(--faint)}
+.navr{display:flex;gap:10px}.circ.off{opacity:.6}
+.phead{display:flex;align-items:baseline;gap:10px;margin-top:4px}.phead b{font-size:46px;font-weight:600;letter-spacing:-1.5px}.phead b small{font-size:20px;color:var(--soft);font-weight:500;letter-spacing:0}.phead span{font-size:15px;color:var(--soft)}
+.segbar{display:flex;gap:5px;margin:10px 0 18px}.segbar i{flex:1;height:8px;border-radius:9px;background:#EDE4EA}.segbar i.on{background:linear-gradient(90deg,#E7A98F,#C98BB0)}.segbar i.open{background:repeating-linear-gradient(135deg,#EDE4EA 0 4px,#F7F1F4 4px 8px)}
+.plist{background:#fff;border-radius:18px;padding:2px 14px}
+.pitem{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.pitem:last-child{border-bottom:0}
+.pm{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid #E4DAE1}
+.pitem.ok .pm{background:linear-gradient(135deg,#E7A98F,#C98BB0);border:0}
+.pitem.out .pm{border-color:#D8CDD4}.dash{width:10px;height:2px;border-radius:2px;background:#A99CA4}
+.pitem.open .pm{border-style:dashed}
+.pitem b{font-size:15px}.pitem em{font-style:normal;font-size:13px;color:var(--faint);white-space:nowrap}
+.pitem.out em{color:var(--soft)}
+.wcard{background:#fff;border-radius:18px;padding:14px 12px 10px}
+.wbars{display:flex;justify-content:space-between;align-items:flex-end}
+.wb{display:flex;flex-direction:column;align-items:center;gap:6px;width:40px}.wb small{font-size:11.5px;color:var(--soft);font-weight:600;height:14px}
+.wt{width:22px;height:120px;border-radius:8px;background:#F3EEF1;display:flex;align-items:flex-end;overflow:hidden}
+.wt i{display:block;width:100%;border-radius:8px;background:linear-gradient(180deg,#C98BB0,#E7A98F)}
+.wb.today .wt i{background:repeating-linear-gradient(135deg,#E7A98F 0 4px,#F1C6B5 4px 8px)}
+.wb span{font-size:12px;color:var(--faint);font-weight:600}
+</style></head><body><div class="page">
+<h1>Perto do plano</h1><p class="lead">Hoje o app pergunta como ela está, de 1 a 5, e o número não volta para nada. Ela não quer responder: o que importa é ficar perto do que planejou. E isso o app já sabe sozinho, porque o plano e o dia já estão anotados. A pergunta sai; o plano do dia vira a medida.</p>
+<div class="flow"><span>Tarefa: <b>fiquei perto do que planejei?</b></span><span>no dia: quanto do plano já foi</span><span>na semana: se está ficando mais perto</span><span>no mês: o que mais fica de fora</span></div>
+<div class="opt-head"><h2>O dia</h2><p>O plano é feito só do que ela configurou: treino do dia, meta de água, meta de calorias, meta de proteína, refeições e os compromissos dela. Nada é perguntado.</p></div>
+<div class="screens">
+<div class="state"><h2>1 · No cartão do dia</h2><p class="cap">A linha de energia sai e entra "1 de 6 do plano, até agora". Toca e abre o plano. Os anéis continuam iguais.</p><div class="phone scroll"><div class="dhd" style="margin-top:6px"><div class="t">Sábado, 5</div><div class="s">dezembro</div></div>
+<div class="day wide"><div class="dh"><span class="date">Hoje</span><span class="streak">5 dias seguidos</span></div><div class="rings"><div class="rc"><div class="ring" style="width:84px;height:84px"><svg viewBox="0 0 84 84"><circle cx="42.0" cy="42.0" r="34.0" fill="rgba(255,255,255,.55)"/><circle cx="42.0" cy="42.0" r="38.0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="8"/><circle cx="42.0" cy="42.0" r="38.0" fill="none" stroke="#8A63D2" stroke-width="8" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="95.5" transform="rotate(-90 42.0 42.0)"/></svg><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8A63D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span></div><b>1,2 de 2 L</b><small>água</small></div><div class="rc"><div class="ring" style="width:84px;height:84px"><svg viewBox="0 0 84 84"><defs><linearGradient id="pp84" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7A98F"/><stop offset="1" stop-color="#C98BB0"/></linearGradient></defs><circle cx="42.0" cy="42.0" r="34.0" fill="rgba(255,255,255,.55)"/><circle cx="42.0" cy="42.0" r="38.0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="8"/><circle cx="42.0" cy="42.0" r="38.0" fill="none" stroke="url(#pp84)" stroke-width="8" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="0.0" transform="rotate(-90 42.0 42.0)"/></svg><span><i class="movefill" style="width:64px;height:64px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M11.1 7.1a16.55 16.55 0 0 1 10.9 4"/><path d="M12 12a12.6 12.6 0 0 1-8.7 5"/><path d="M16.8 13.6a16.55 16.55 0 0 1-9 7.5"/><path d="M20.7 17a12.8 12.8 0 0 0-8.7-5 13.3 13.3 0 0 1 0-10"/><path d="M6.3 3.8a16.55 16.55 0 0 0 1.9 11.5"/></svg></i></span></div><b>1 de 1</b><small>treino</small></div><div class="rc"><div class="ring" style="width:84px;height:84px"><svg viewBox="0 0 84 84"><circle cx="42.0" cy="42.0" r="34.0" fill="rgba(255,255,255,.55)"/><circle cx="42.0" cy="42.0" r="38.0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="8"/><circle cx="42.0" cy="42.0" r="38.0" fill="none" stroke="#1F1A22" stroke-width="8" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="81.2" transform="rotate(-90 42.0 42.0)"/></svg><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div><b>2 de 3</b><small>do seu dia</small></div></div><div class="dl"></div>
+<div class="planline"><div><b>1 de 6 do plano</b><span>até agora</span></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div></div>
+<div class="sec">Seu dia</div>
+<div class="mcard"><div class="mtx"><b>Lanche</b><span>você costuma às 16h</span></div><em class="tm">16:00</em></div>
+<div class="mcard"><div class="mtx"><b>Jantar</b><span>você costuma às 20h</span></div><em class="tm">20:00</em></div>
+<div class="mcard"><div class="mtx"><b>Água</b><span>1,2 de 2 L</span></div><em class="tm">+250 ml</em></div>
+</div></div>
+<div class="state"><h2>2 · Hoje, em andamento</h2><p class="cap">O que ainda pode acontecer fica tracejado, com o que falta ao lado. Calorias só fecham no fim do dia, porque 768 às três da tarde não é estar fora.</p><div class="phone scroll"><div class="nav"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><div class="navr"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><span class="circ off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C9BFC6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div></div>
+<div class="dhd"><div class="t">Seu plano</div><div class="s">hoje · sábado, 5 de dezembro</div></div>
+<div class="phead"><b>1 <small>de 6</small></b><span>até agora</span></div><div class="segbar"><i class="on"></i><i class="open"></i><i class="open"></i><i class="open"></i><i class="open"></i><i class="open"></i></div>
+<div class="plist"><div class="pitem ok"><span class="pm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div class="mtx"><b>Treino</b><span>Vôlei</span></div></div><div class="pitem open"><span class="pm"></span><div class="mtx"><b>Água</b><span>1,2 de 2 L</span></div><em>falta 800 ml</em></div><div class="pitem open"><span class="pm"></span><div class="mtx"><b>Calorias</b><span>768 de 1.800 kcal</span></div><em>fecha no fim do dia</em></div><div class="pitem open"><span class="pm"></span><div class="mtx"><b>Proteína</b><span>40 de 134 g</span></div><em>faltam 94 g</em></div><div class="pitem open"><span class="pm"></span><div class="mtx"><b>Refeições</b><span>2 de 4 anotadas</span></div></div><div class="pitem open"><span class="pm"></span><div class="mtx"><b>Do seu dia</b><span>2 de 3 feitos</span></div></div></div></div></div>
+<div class="state"><h2>3 · Um dia fechado</h2><p class="cap">Ontem, com os números do dia passado: 4 de 6. Calorias contam quando ficam a até 10% da meta, para cima ou para baixo. O que ficou de fora diz quanto faltou.</p><div class="phone scroll"><div class="nav"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><div class="navr"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div></div>
+<div class="dhd"><div class="t">Seu plano</div><div class="s">ontem · sexta, 4 de dezembro</div></div>
+<div class="phead"><b>4 <small>de 6</small></b><span>do plano</span></div><div class="segbar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div>
+<div class="plist"><div class="pitem ok"><span class="pm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div class="mtx"><b>Treino</b><span>Vôlei</span></div></div><div class="pitem ok"><span class="pm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div class="mtx"><b>Água</b><span>2,1 de 2 L</span></div></div><div class="pitem ok"><span class="pm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div class="mtx"><b>Calorias</b><span>1.721 de 1.800 kcal</span></div><em>dentro</em></div><div class="pitem out"><span class="pm"><span class="dash"></span></span><div class="mtx"><b>Proteína</b><span>92 de 134 g</span></div><em>faltaram 42 g</em></div><div class="pitem ok"><span class="pm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div class="mtx"><b>Refeições</b><span>4 de 4 anotadas</span></div></div><div class="pitem out"><span class="pm"><span class="dash"></span></span><div class="mtx"><b>Do seu dia</b><span>3 de 4 feitos</span></div><em>consulta</em></div></div></div></div>
+</div>
+<div class="opt-head"><h2>A semana e o que se repete</h2><p>Rolando a mesma tela. Aqui está o ganho que a energia nunca deu: o que ela pode mudar.</p></div>
+<div class="screens">
+<div class="state"><h2>4 · Semana e padrão</h2><p class="cap">Cada barra é quanto do plano o dia cumpriu; hoje fica tracejado. "O que mais fica de fora" olha quatro semanas: se proteína falta em 15 de 24 dias, é ali que dá para mexer. A frase só narra.</p><div class="phone scroll" style="padding-top:40px">
+<div class="sec" style="margin-top:0">Sua semana <small>78% do plano</small></div>
+<div class="wcard"><div class="wbars"><div class="wb "><small>5/6</small><div class="wt"><i style="height:100px"></i></div><span>S</span></div><div class="wb "><small>4/6</small><div class="wt"><i style="height:80px"></i></div><span>T</span></div><div class="wb "><small>6/6</small><div class="wt"><i style="height:120px"></i></div><span>Q</span></div><div class="wb "><small>3/5</small><div class="wt"><i style="height:72px"></i></div><span>Q</span></div><div class="wb "><small>4/6</small><div class="wt"><i style="height:80px"></i></div><span>S</span></div><div class="wb today"><small>1/6</small><div class="wt"><i style="height:20px"></i></div><span>S</span></div><div class="wb fut"><small></small><div class="wt"><i style="height:0px"></i></div><span>D</span></div></div></div>
+<div class="cap2">semana passada, 64%</div>
+<div class="sec">O que mais fica de fora <small>4 semanas</small></div>
+<div class="card"><div class="irow"><div class="mtx"><b>Proteína</b><span style="color:var(--soft);font-size:13px">ficou de fora em 15 de 24 dias</span></div></div><div class="irow"><div class="mtx"><b>Água</b><span style="color:var(--soft);font-size:13px">ficou de fora em 8 de 24 dias</span></div></div><div class="irow"><div class="mtx"><b>Do seu dia</b><span style="color:var(--soft);font-size:13px">ficou de fora em 5 de 24 dias</span></div></div></div>
+<div class="sec">Dias</div>
+<div class="mcard"><div class="mtx"><b>Sexta, 4</b><span>proteína e do seu dia ficaram de fora</span></div><em class="tm">4 de 6</em></div>
+<div class="mcard"><div class="mtx"><b>Quinta, 3</b><span>dia de descanso · água, proteína</span></div><em class="tm">3 de 5</em></div>
+</div></div>
+<div class="state"><h2>Pouco plano</h2><p class="cap">Domingo de descanso, sem meta de comida: o plano fica com 2 itens. Sem nenhum item, a linha some do cartão.</p><div class="phone scroll"><div class="nav"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span></div>
+<div class="dhd"><div class="t">Seu plano</div><div class="s">hoje · domingo, 6 de dezembro</div></div>
+<div class="phead"><b>0 <small>de 2</small></b><span>até agora</span></div><div class="segbar"><i class="open"></i><i class="open"></i></div>
+<div class="plist"><div class="pitem open"><span class="pm"></span><div class="mtx"><b>Água</b><span>0 de 2 L</span></div></div><div class="pitem open"><span class="pm"></span><div class="mtx"><b>Do seu dia</b><span>0 de 1 feito</span></div></div></div></div></div>
+</div>
+<div class="opt-head"><h2>Crítica de UX e UI</h2><p>Revisão contra o PLANEJAMENTO.md antes de mostrar.</p></div>
+<div class="plan" style="margin-top:0">
+<section><h3>Decidido</h3><ul>
+<li><b>Nada perguntado.</b> "Como você tá?" sai do dia e "Como você tá saindo?" sai do fim do treino. As respostas antigas continuam guardadas.</li>
+<li><b>Uma conta só, a que ela fez.</b> Cada item é do plano dela; sem meta de proteína, proteína não entra. O total muda de dia para dia e isso é honesto.</li>
+<li><b>Hoje não acusa.</b> Item que ainda pode acontecer é tracejado e diz o que falta; "ficou de fora" só aparece em dia fechado. O que está aberto convida, sem cobrar.</li>
+<li><b>Faixa nas calorias.</b> Passar 50 kcal não é sair do plano: até 10% da meta conta como dentro.</li>
+<li><b>O padrão é o ganho.</b> "O que mais fica de fora" transforma o histórico numa coisa que ela pode decidir, sem conselho na tela.</li>
+<li><b>Os anéis não mudam.</b> O cartão do dia é a régua visual do app; só a linha de baixo troca.</li>
+</ul></section>
+<section><h3>Estados</h3><ul>
+<li>Sem plano nenhum: a linha some do cartão.</li>
+<li>Dia de descanso: treino não entra.</li>
+<li>Dia sem nada anotado no passado: "0 de 6", com cada item fora, sem frase de culpa.</li>
+<li>Primeira semana: "O que mais fica de fora" só aparece com 7 dias fechados.</li>
+</ul></section>
+<section><h3>Custo</h3><ul>
+<li>Lógica pura e testável: os itens saem do que o app já guarda, sem dado novo.</li>
+<li>Muda a linha do cartão do dia (Home e dia passado), troca a tela de energia por esta e tira as duas perguntas.</li>
+</ul></section>
+</div>
+</div></body></html>
