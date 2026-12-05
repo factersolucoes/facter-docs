@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viviny · Receitas</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--cream:#FDFAF7;--muted:#F3EEF1;--ink:#1F1A22;--soft:#6E626B;--faint:#A99CA4;--accent:#8A63D2;--line:#EFE8EC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#E9E3E7;color:var(--ink);padding:40px 28px 80px}
+.page{max-width:1960px;margin:0 auto}
+h1{font-size:32px;font-weight:600;letter-spacing:-1px}
+.lead{color:var(--soft);font-size:15px;line-height:1.5;max-width:900px;margin:8px 0 22px}
+.flow{display:flex;flex-wrap:wrap;gap:8px}
+.flow span{background:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--soft)}
+.flow span b{color:var(--accent)}
+.opt-head{margin:44px 0 18px;padding-top:26px;border-top:1px solid #D9D0D6}
+.opt-head h2{font-size:22px;font-weight:600;letter-spacing:-.4px}
+.opt-head p{font-size:14px;color:var(--soft);line-height:1.5;max-width:900px;margin-top:6px}
+.screens{display:flex;flex-wrap:wrap;gap:40px 32px;align-items:flex-start}
+.state{width:440px}
+.state h2{font-size:15px;font-weight:600;margin-bottom:4px}
+.state .cap{font-size:13.5px;color:var(--soft);line-height:1.45;margin-bottom:16px;min-height:60px}
+.rec{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:99px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;vertical-align:middle}
+.story{position:relative;width:440px;height:956px;border-radius:56px;overflow:hidden;box-shadow:0 0 0 11px #1F1A22}
+.ph{position:absolute;inset:0;background-size:cover}
+.igtop{position:absolute;top:62px;left:18px;right:18px;display:flex;justify-content:space-between;color:#fff;font-size:20px;font-weight:600;z-index:3;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.igbot{position:absolute;left:16px;right:16px;bottom:30px;display:flex;justify-content:space-between;z-index:3}
+.igbot span{color:#fff;font-size:13px;font-weight:600;background:rgba(0,0,0,.35);padding:9px 14px;border-radius:99px}
+.igtext{position:absolute;right:26px;bottom:150px;z-index:2;background:#fff;padding:5px 10px;font-family:Georgia,serif;font-size:19px;color:#111}
+.pos{position:absolute;left:0;right:0;display:flex;justify-content:center;z-index:2}
+.pos.top{top:118px}.pos.top2{top:120px}.pos.bottom{bottom:96px}
+/* day card, same face as Hoje */
+.day{width:384px;border-radius:26px;padding:18px 20px 16px;background:linear-gradient(135deg,#EFE3F1 0%,#FAE8DC 55%,#F9D8CC 100%)}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.date{font-size:14px;color:var(--soft);white-space:nowrap}
+.streak{font-size:12.5px;font-weight:600;background:#fff;border-radius:99px;padding:5px 11px;white-space:nowrap}
+.dt{font-size:34px;font-weight:600;letter-spacing:-1px;margin:2px 0 10px}
+.rings{display:flex;justify-content:space-between}
+.rc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.rc b{margin-top:8px;font-size:15.5px;font-weight:600;white-space:nowrap}
+.rc small{font-size:13px;color:var(--soft)}
+.ring{position:relative}
+.ring>svg{position:absolute;inset:0}
+.ring>span{position:absolute;inset:0;display:grid;place-items:center}
+.movefill{display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#E7A98F,#C98BB0)}
+.dl{height:1px;background:rgba(110,98,107,.18);margin:12px 0 10px}
+.en{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--soft)}
+.en em{font-style:normal;font-size:12px}
+.day.b{padding-bottom:8px}
+.day.b .dt{font-size:28px;margin-bottom:8px}
+.day.b .rc b{font-size:14px;margin-top:6px}.day.b .rc small{font-size:12px}
+.dr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(110,98,107,.14);font-size:15px;font-weight:500}
+.dr:last-child{border-bottom:0}
+.dr em{font-style:normal;color:var(--accent);font-weight:600;font-size:14px}
+.bare{width:404px}
+.bdate{text-align:center;color:#fff;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.rings.onphoto .rc b{font-size:17px}.rings.onphoto .rc small{font-size:14px}
+.rings.onphoto .rc b,.rings.onphoto .rc small{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.45)}
+.rings.onphoto .ring{filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+.line{display:flex;align-items:center;gap:6px;padding:8px 16px 8px 14px;white-space:nowrap;border-radius:99px;background:linear-gradient(135deg,#EFE3F1,#FAE8DC 60%,#F9D8CC)}
+.ld{font-size:13.5px;font-weight:600;margin-right:4px}
+.lv{font-size:13.5px;font-weight:600;margin:0 6px 0 1px;white-space:nowrap}.lv:last-child{margin-right:0}
+/* app sheet */
+.phone{position:relative;width:440px;height:956px;border-radius:56px;overflow:hidden;background:var(--cream);box-shadow:0 0 0 11px #1F1A22}
+.pagebg{position:absolute;inset:0;padding:78px 22px 0}
+.pagebg h3{font-size:34px;font-weight:600;letter-spacing:-1px}
+.dim{position:absolute;inset:0;background:rgba(31,26,34,.3)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:26px 26px 0 0;padding:9px 20px 40px}
+.grab{width:38px;height:4px;border-radius:9px;background:var(--faint);opacity:.5;margin:0 auto 12px}
+.shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.shead b{font-size:20px;font-weight:600}
+.circle{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px}
+.preview .day{width:360px}
+.preview{display:flex;justify-content:center;padding:14px 0;border-radius:20px;background:repeating-conic-gradient(#efeaee 0 25%,#f8f5f7 0 50%) 0 0/18px 18px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--muted);margin:14px 0 8px}
+.seg span{flex:1;text-align:center;padding:10px 0;border-radius:99px;font-size:14px;font-weight:600;color:var(--soft)}
+.seg span.on{background:#fff;color:var(--ink)}
+.hint{text-align:center;font-size:13.5px;color:var(--faint);margin-bottom:10px}
+.pill{display:flex;justify-content:center;align-items:center;height:54px;border-radius:99px;background:var(--ink);color:#fff;font-size:17px;font-weight:600}
+.qlink{text-align:center;margin-top:8px;font-size:15px;font-weight:600;line-height:36px}
+.plan{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.plan section{background:#fff;border-radius:18px;padding:20px 22px}
+.plan h3{font-size:16px;font-weight:600;margin-bottom:10px}
+.plan ul{padding-left:20px;font-size:14px;line-height:1.55;color:#3a3138}
+.plan li{margin-bottom:5px}
+
+.phone.scroll{padding:62px 20px 0;background:linear-gradient(180deg,#F4ECF3 0%,#FDFAF7 30%)}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.circ{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.sheet .circ{width:36px;height:36px}
+.dhd{margin:16px 0 16px}.dhd .t{font-size:32px;font-weight:600;letter-spacing:-1px}.dhd .s{font-size:14px;color:var(--soft);margin-top:2px}
+.mcard{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:13px 14px;margin-bottom:8px}
+.mico{width:40px;height:40px;border-radius:12px;background:var(--muted);flex:none;display:grid;place-items:center}
+.mtx{flex:1;min-width:0}.mtx b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtx span{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtx .pur{color:var(--accent);font-size:12.5px}
+.ch{display:grid}
+.cap2{font-size:13px;color:var(--faint);margin:6px 2px}
+.bottom{position:absolute;left:20px;right:20px;bottom:34px}
+.field{background:#fff;border-radius:16px;padding:10px 16px}.field small{display:block;font-size:12px;color:var(--soft)}.field b{font-size:17px;font-weight:500}
+.sec{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:600;margin:20px 2px 10px}.sec small{font-size:13px;font-weight:500;color:var(--faint)}
+.card{background:#fff;border-radius:18px;padding:2px 14px}
+.irow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.irow b{font-size:14px;font-weight:500}.irow em{font-style:normal;font-size:13.5px;font-weight:600;color:var(--soft);white-space:nowrap}
+.addrow{display:flex;align-items:center;padding:13px 0;color:var(--accent);font-weight:600;font-size:14px}
+.tot{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#EFE3F1,#FAE8DC 60%,#F9D8CC);border-radius:18px;padding:12px 16px;margin-bottom:10px}
+.tot small{display:block;font-size:12.5px;color:var(--soft)}.tot b{font-size:20px;font-weight:600}.tot .r{text-align:right}
+.big{display:flex;justify-content:center;align-items:baseline;gap:6px;margin:22px 0 4px}.big b{font-size:56px;font-weight:600;letter-spacing:-2px}.big span{font-size:20px;color:var(--soft);font-weight:500}
+.big.sm{margin-top:10px}.big.sm b{font-size:46px}
+.res{display:flex;align-items:center;justify-content:space-around;background:linear-gradient(135deg,#EFE3F1,#FAE8DC 60%,#F9D8CC);border-radius:18px;padding:12px 10px;text-align:center;margin-top:8px}
+.res small{display:block;font-size:12.5px;color:var(--soft)}.res b{display:block;font-size:20px;font-weight:600}.res span{font-size:12.5px;color:var(--soft)}
+.res .vr{width:1px;align-self:stretch;background:rgba(31,26,34,.1)}
+.res.one{padding:12px}
+.pots{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 4px;font-size:14px;color:var(--soft)}.pots b{font-size:18px;color:var(--ink);min-width:18px;text-align:center}
+.step{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;color:var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.pad span{height:46px;display:grid;place-items:center;font-size:21px;font-weight:500;border-radius:14px;background:#fff}.pad span:nth-child(10){background:none}
+.dimbg{background:linear-gradient(180deg,#F4ECF3 0%,#FDFAF7 30%)}
+.sheet.tall{top:110px}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:13px 14px;font-size:16px}
+.glab{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--faint);margin:18px 2px 8px}
+.plus{width:36px;height:36px;border-radius:50%;background:var(--muted);display:grid;place-items:center;flex:none}
+.chips{display:flex;gap:8px;margin-top:4px}.chips span{height:34px;padding:0 14px;border-radius:99px;background:#fff;display:grid;place-items:center;font-size:13.5px;font-weight:600;color:var(--soft)}.chips span.on{background:var(--ink);color:#fff}
+.qlink2{text-align:center;margin-top:12px;font-size:14px;font-weight:600;color:var(--soft)}
+.tare{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;margin-top:10px}
+.sw{width:50px;height:30px;border-radius:99px;background:var(--accent);position:relative;flex:none}.sw i{position:absolute;right:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+.draft{display:flex;align-items:center;gap:12px;border:1.5px dashed #E2D8DF;border-radius:18px;padding:12px 14px;margin-bottom:8px}.draft em{font-style:normal;font-size:14px;font-weight:600;color:var(--accent)}
+.empty{font-size:15px;color:var(--soft);margin:4px 2px}
+</style></head><body><div class="page">
+<h1>Receitas</h1><p class="lead">Ela cozinha em lote: compra o peito de frango, a abóbora e a cenoura, pesa tudo, faz uma panela grande e divide em potes. A receita soma os ingredientes uma vez e vira um alimento dela: na hora de comer é só escolher "1 pote" ou pesar o pote. Os valores saem da mesma tabela TACO, no cru, que é como ela pesa.</p>
+<div class="flow"><span>Tarefa: <b>saber quanto tem em cada pote</b></span><span>1. pesar os ingredientes crus</span><span>2. dizer quanto rendeu</span><span>3. anotar um pote como qualquer alimento</span></div>
+<div class="opt-head"><h2>Fazer a receita</h2><p>Caldo de frango com os valores reais da TACO: a panela inteira dá 2.193 kcal e 282 g de proteína. Pronta, pesou 3,4 kg, porque a água entrou.</p></div>
+<div class="screens">
+<div class="state"><h2>1 · Ingredientes</h2><p class="cap">Cada ingrediente entra pela mesma busca e pelo mesmo teclado de peso da refeição. A soma da panela fica sempre à vista.</p><div class="phone scroll"><div class="nav"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span></div><div class="dhd"><div class="t">Nova receita</div></div>
+<div class="field"><small>Nome</small><b>Caldo de frango</b></div>
+<div class="sec">Ingredientes <small>pesados crus</small></div>
+<div class="card"><div class="irow"><div class="mtx"><b>Peito de frango, sem pele, cru</b><span class="pur">1.200 g</span></div><em>1.428 kcal</em></div><div class="irow"><div class="mtx"><b>Abóbora cabotiá, crua</b><span class="pur">600 g</span></div><em>234 kcal</em></div><div class="irow"><div class="mtx"><b>Batata, inglesa, crua</b><span class="pur">400 g</span></div><em>256 kcal</em></div><div class="irow"><div class="mtx"><b>Cenoura crua</b><span class="pur">300 g</span></div><em>102 kcal</em></div><div class="irow"><div class="mtx"><b>Cebola, crua</b><span class="pur">150 g</span></div><em>58 kcal</em></div><div class="irow"><div class="mtx"><b>Azeite</b><span class="pur">1 colher de sopa · 13 g</span></div><em>115 kcal</em></div><div class="addrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A63D2" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>&nbsp;Ingrediente</div></div>
+<div class="bottom"><div class="tot"><div><small>a panela inteira</small><b>2.193 kcal</b></div><div class="r"><small>proteína</small><b>282 g</b></div></div><div class="pill">Quanto rendeu</div></div></div></div>
+<div class="state"><h2>2 · Quanto rendeu, pesando</h2><p class="cap">O jeito mais preciso: a panela pronta já conta a água que entrou e o que evaporou. Pesar dentro da panela é o natural, então o app desconta a panela vazia e guarda o peso dela para a próxima vez. Os potes são opcionais e só dão o tamanho de um.</p><div class="phone scroll"><div class="nav"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span></div><div class="dhd"><div class="t">Quanto rendeu</div><div class="s">Caldo de frango</div></div>
+<div class="seg"><span class="on">Por peso</span><span>Por potes</span></div>
+<div class="big"><b>4.550</b><span>g</span></div>
+<div class="tare"><div class="mtx"><b>Pesei com a panela</b><span>a panela vazia pesa 1.150 g</span></div><span class="sw"><i></i></span></div>
+<div class="hint">3.400 g de comida</div>
+<div class="res"><div><small>100 g</small><b>65 kcal</b><span>8 g proteína</span></div><div class="vr"></div><div><small>em 8 potes</small><b>274 kcal</b><span>425 g cada</span></div></div>
+<div class="pots">em quantos potes <span class="step">−</span><b>8</b><span class="step">+</span></div>
+<div class="pad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span></span><span>0</span><span>⌫</span></div>
+<div class="bottom"><div class="pill">Salvar receita</div></div></div></div>
+<div class="state"><h2>2 · Quanto rendeu, contando</h2><p class="cap">Para quando ela divide no olho, sem balança. Cada pote vale a panela dividida pelo número de potes.</p><div class="phone scroll"><div class="nav"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span></div><div class="dhd"><div class="t">Quanto rendeu</div><div class="s">Caldo de frango</div></div>
+<div class="seg"><span>Por peso</span><span class="on">Por potes</span></div>
+<div class="big"><b>8</b><span>potes</span></div>
+<div class="hint">todos do mesmo tamanho</div>
+<div class="res"><div><small>cada pote</small><b>274 kcal</b><span>35 g proteína</span></div></div>
+<div class="pad"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span></span><span>0</span><span>⌫</span></div>
+<div class="bottom"><div class="pill">Salvar receita</div></div></div></div>
+</div>
+<div class="opt-head"><h2>Comer e repetir</h2><p>A receita aparece na busca da refeição, antes da tabela. Na próxima panela, os ingredientes já vêm preenchidos.</p></div>
+<div class="screens">
+<div class="state"><h2>3 · Na busca da refeição</h2><p class="cap">"Suas receitas" vem primeiro, com o valor do pote. Os caldos de tablete da TACO continuam embaixo.</p><div class="phone"><div class="pagebg dimbg"></div><div class="dim"></div><div class="sheet tall"><div class="grab"></div>
+<div class="shead"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><b style="flex:1;margin-left:12px">Jantar</b><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></div>
+<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>caldo</span></div>
+<div class="glab">Suas receitas</div>
+<div class="mcard"><div class="mtx"><b>Caldo de frango</b><span>274 kcal o pote · 65 kcal em 100 g</span></div><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
+<div class="glab">Outros com caldo</div>
+<div class="mcard"><div class="mtx"><b>Caldo de carne, tablete</b><span>241 kcal em 100 g</span></div><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
+<div class="mcard"><div class="mtx"><b>Caldo de galinha, tablete</b><span>251 kcal em 100 g</span></div><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></div>
+</div></div></div>
+<div class="state"><h2>4 · Quanto comeu</h2><p class="cap">"1 pote" já vem escolhido e basta tocar em Pôr no Jantar. O teclado só aparece em "pesar", para o pote que saiu maior ou menor.</p><div class="phone"><div class="pagebg dimbg"></div><div class="dim"></div><div class="sheet"><div class="grab"></div>
+<div class="shead"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span><b style="flex:1;margin-left:12px">Caldo de frango</b><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></div>
+<div class="chips"><span class="on">1 pote</span><span>½ pote</span><span>2 potes</span><span>pesar</span></div>
+<div class="big sm"><b>1</b><span>pote · 425 g</span></div>
+<div class="res one"><div><b>274 kcal</b><span>35 g proteína · 18 g carboidrato · 7 g gordura</span></div></div>
+<div class="pill" style="margin-top:14px">Pôr no Jantar</div></div></div></div>
+<div class="state"><h2>5 · A receita guardada</h2><p class="cap">"Fazer de novo" abre os mesmos ingredientes com os pesos da última vez; ela muda o que veio diferente e pesa a panela nova. Tocar num ingrediente corrige esta panela.</p><div class="phone scroll"><div class="nav"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span></div><div class="dhd"><div class="t">Caldo de frango</div><div class="s">feita em 1 de dez · rendeu 3,4 kg em 8 potes</div></div>
+<div class="res"><div><small>cada pote</small><b>274 kcal</b><span>35 g proteína</span></div><div class="vr"></div><div><small>100 g</small><b>65 kcal</b><span>8 g proteína</span></div></div>
+<div class="sec">Ingredientes <small>2.193 kcal</small></div>
+<div class="card"><div class="irow"><div class="mtx"><b>Peito de frango, sem pele, cru</b><span class="pur">1.200 g</span></div><em>1.428 kcal</em></div><div class="irow"><div class="mtx"><b>Abóbora cabotiá, crua</b><span class="pur">600 g</span></div><em>234 kcal</em></div><div class="irow"><div class="mtx"><b>Batata, inglesa, crua</b><span class="pur">400 g</span></div><em>256 kcal</em></div><div class="irow"><div class="mtx"><b>Cenoura crua</b><span class="pur">300 g</span></div><em>102 kcal</em></div><div class="irow"><div class="mtx"><b>Cebola, crua</b><span class="pur">150 g</span></div><em>58 kcal</em></div><div class="irow"><div class="mtx"><b>Azeite</b><span class="pur">1 colher de sopa · 13 g</span></div><em>115 kcal</em></div></div>
+<div class="bottom"><div class="pill">Fazer de novo</div></div></div></div>
+</div>
+<div class="opt-head"><h2>Onde ficam</h2><p>Na Alimentação, uma linha "Receitas" embaixo das refeições, do mesmo jeito que o "Lanche extra". Receita se faz na cozinha, então fica a um toque e fora do caminho de anotar.</p></div>
+<div class="screens">
+<div class="state"><h2>Receitas</h2><p class="cap">Cada receita com o valor do pote, ou de 100 g quando não foi dividida, e a data, que no congelador importa. Uma receita começada e não terminada fica como rascunho, no topo. Segurar uma receita oferece apagar.</p><div class="phone scroll"><div class="nav"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span></div><div class="dhd"><div class="t">Receitas</div></div>
+<div class="draft"><div class="mtx"><b>Feijão tropeiro</b><span>rascunho · 4 ingredientes</span></div><em>Continuar</em></div>
+<div class="mcard"><div class="mtx"><b>Caldo de frango</b><span>274 kcal o pote · feita em 1 de dez</span></div><em class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></em></div>
+<div class="mcard"><div class="mtx"><b>Carne moída com legumes</b><span>168 kcal em 100 g · feita em 24 de nov</span></div><em class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></em></div>
+
+<div class="bottom"><div class="pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>&nbsp;Nova receita</div></div></div></div>
+<div class="state"><h2>Vazio</h2><p class="cap">Primeira vez: uma linha e o botão.</p><div class="phone scroll"><div class="nav"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></span></div><div class="dhd"><div class="t">Receitas</div></div>
+<div class="empty">Nenhuma receita ainda.</div>
+<div class="bottom"><div class="pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>&nbsp;Nova receita</div></div></div></div>
+</div>
+<div class="opt-head"><h2>Crítica de UX e UI</h2><p>Revisão tela por tela contra o PLANEJAMENTO.md e as regras já aprovadas. O que mudou nesta rodada, e por quê.</p></div>
+<div class="plan" style="margin-top:0">
+<section><h3>Corrigido</h3><ul>
+<li><b>Ícone repetido em toda linha.</b> Todas as receitas levavam o mesmo desenho de panela: não diferencia nada, só ocupa espaço. Saiu da lista e da busca.</li>
+<li><b>O erro mais provável: pesar com a panela.</b> A primeira versão só pedia "sem o peso da panela", e quem pesa dentro dela erra o rendimento sem perceber. Agora uma chave "Pesei com a panela" desconta a panela vazia e guarda o peso dela.</li>
+<li><b>Teclado sem uso na hora de comer.</b> Com "1 pote" escolhido, o teclado era ruído. Aparece só em "pesar"; o caso comum vira dois toques. Entrou "2 potes".</li>
+<li><b>Dois botões com fronteira confusa.</b> "Fazer de novo" e "Editar" pareciam a mesma coisa. Editar saiu; tocar num ingrediente corrige esta panela, e Fazer de novo começa a próxima.</li>
+<li><b>Nome da tabela vazando.</b> "Frango, peito, sem pele, cru" é a escrita da TACO; o app já mostra "Peito de frango, sem pele, cru".</li>
+<li><b>A data que importa.</b> No congelador, quando foi feita conta. A data vai em cada receita da lista, em vez de uma legenda solta.</li>
+<li><b>Rascunho invisível.</b> Sair no meio guardava sem dizer onde. O rascunho aparece no topo da lista, tracejado, com Continuar.</li>
+<li><b>Dois nomes quase iguais.</b> A aba "Pesei a panela" e a chave "Pesei com a panela" se repetiam. As abas viraram "Por peso" e "Por potes".</li>
+<li><b>Apagar sem caminho.</b> Toda saída listada: segurar uma receita oferece apagar, com Desfazer, como a refeição.</li>
+</ul></section>
+<section><h3>Conferido e mantido</h3><ul>
+<li>Uma pílula escura por tela; o resto é texto ou cartão.</li>
+<li>A soma da panela presa embaixo dos ingredientes: é o número que ela acompanha enquanto adiciona (rank 2, logo depois da lista).</li>
+<li>Busca e teclado de peso iguais aos da refeição (Lei de Jakob dentro do próprio app).</li>
+<li>Alvos de toque de 44 pt nos botões redondos e na chave.</li>
+<li>Os potes já anotados guardam o valor da panela antiga: o histórico não muda quando a receita muda.</li>
+</ul></section>
+<section><h3>Estados</h3><ul>
+<li>Vazio: "Nenhuma receita ainda." e o botão.</li>
+<li>Cheio: 15 ingredientes rolam; a soma e o botão ficam presos embaixo.</li>
+<li>Sem rendimento: o botão Salvar só aparece com um número.</li>
+<li>Sem potes: a receita é anotada por peso, e a busca mostra "65 kcal em 100 g".</li>
+<li>Panela mais pesada que a balança mostrou: o app avisa que a comida deu zero e não salva.</li>
+<li>Nome longo: corta com reticências e mostra inteiro ao segurar.</li>
+</ul></section>
+<section><h3>Fica para depois</h3><ul>
+<li>Quantos potes ainda restam no congelador.</li>
+<li>Alimento pela embalagem com leitura do código de barras: próximo mockup.</li>
+</ul></section>
+</div>
+</div></body></html>
