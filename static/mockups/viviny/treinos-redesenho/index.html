@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viviny · Treinos, antes e depois</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--cream:#FDFAF7;--muted:#F3EEF1;--ink:#1F1A22;--soft:#6E626B;--faint:#A99CA4;--accent:#8A63D2;--line:#EFE8EC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:#E9E3E7;color:var(--ink);padding:40px 28px 80px}
+.page{max-width:1960px;margin:0 auto}
+h1{font-size:32px;font-weight:600;letter-spacing:-1px}
+.lead{color:var(--soft);font-size:15px;line-height:1.5;max-width:900px;margin:8px 0 22px}
+.flow{display:flex;flex-wrap:wrap;gap:8px}
+.flow span{background:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--soft)}
+.flow span b{color:var(--accent)}
+.opt-head{margin:44px 0 18px;padding-top:26px;border-top:1px solid #D9D0D6}
+.opt-head h2{font-size:22px;font-weight:600;letter-spacing:-.4px}
+.opt-head p{font-size:14px;color:var(--soft);line-height:1.5;max-width:900px;margin-top:6px}
+.screens{display:flex;flex-wrap:wrap;gap:40px 32px;align-items:flex-start}
+.state{width:440px}
+.state h2{font-size:15px;font-weight:600;margin-bottom:4px}
+.state .cap{font-size:13.5px;color:var(--soft);line-height:1.45;margin-bottom:16px;min-height:60px}
+.rec{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:99px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;vertical-align:middle}
+.story{position:relative;width:440px;height:956px;border-radius:56px;overflow:hidden;box-shadow:0 0 0 11px #1F1A22}
+.ph{position:absolute;inset:0;background-size:cover}
+.igtop{position:absolute;top:62px;left:18px;right:18px;display:flex;justify-content:space-between;color:#fff;font-size:20px;font-weight:600;z-index:3;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.igbot{position:absolute;left:16px;right:16px;bottom:30px;display:flex;justify-content:space-between;z-index:3}
+.igbot span{color:#fff;font-size:13px;font-weight:600;background:rgba(0,0,0,.35);padding:9px 14px;border-radius:99px}
+.igtext{position:absolute;right:26px;bottom:150px;z-index:2;background:#fff;padding:5px 10px;font-family:Georgia,serif;font-size:19px;color:#111}
+.pos{position:absolute;left:0;right:0;display:flex;justify-content:center;z-index:2}
+.pos.top{top:118px}.pos.top2{top:120px}.pos.bottom{bottom:96px}
+/* day card, same face as Hoje */
+.day{width:384px;border-radius:26px;padding:18px 20px 16px;background:linear-gradient(135deg,#EFE3F1 0%,#FAE8DC 55%,#F9D8CC 100%)}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.date{font-size:14px;color:var(--soft);white-space:nowrap}
+.streak{font-size:12.5px;font-weight:600;background:#fff;border-radius:99px;padding:5px 11px;white-space:nowrap}
+.dt{font-size:34px;font-weight:600;letter-spacing:-1px;margin:2px 0 10px}
+.rings{display:flex;justify-content:space-between}
+.rc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.rc b{margin-top:8px;font-size:15.5px;font-weight:600;white-space:nowrap}
+.rc small{font-size:13px;color:var(--soft)}
+.ring{position:relative}
+.ring>svg{position:absolute;inset:0}
+.ring>span{position:absolute;inset:0;display:grid;place-items:center}
+.movefill{display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#E7A98F,#C98BB0)}
+.dl{height:1px;background:rgba(110,98,107,.18);margin:12px 0 10px}
+.en{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--soft)}
+.en em{font-style:normal;font-size:12px}
+.day.b{padding-bottom:8px}
+.day.b .dt{font-size:28px;margin-bottom:8px}
+.day.b .rc b{font-size:14px;margin-top:6px}.day.b .rc small{font-size:12px}
+.dr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(110,98,107,.14);font-size:15px;font-weight:500}
+.dr:last-child{border-bottom:0}
+.dr em{font-style:normal;color:var(--accent);font-weight:600;font-size:14px}
+.bare{width:404px}
+.bdate{text-align:center;color:#fff;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.rings.onphoto .rc b{font-size:17px}.rings.onphoto .rc small{font-size:14px}
+.rings.onphoto .rc b,.rings.onphoto .rc small{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5),0 0 14px rgba(0,0,0,.45)}
+.rings.onphoto .ring{filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+.line{display:flex;align-items:center;gap:6px;padding:8px 16px 8px 14px;white-space:nowrap;border-radius:99px;background:linear-gradient(135deg,#EFE3F1,#FAE8DC 60%,#F9D8CC)}
+.ld{font-size:13.5px;font-weight:600;margin-right:4px}
+.lv{font-size:13.5px;font-weight:600;margin:0 6px 0 1px;white-space:nowrap}.lv:last-child{margin-right:0}
+/* app sheet */
+.phone{position:relative;width:440px;height:956px;border-radius:56px;overflow:hidden;background:var(--cream);box-shadow:0 0 0 11px #1F1A22}
+.pagebg{position:absolute;inset:0;padding:78px 22px 0}
+.pagebg h3{font-size:34px;font-weight:600;letter-spacing:-1px}
+.dim{position:absolute;inset:0;background:rgba(31,26,34,.3)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--cream);border-radius:26px 26px 0 0;padding:9px 20px 40px}
+.grab{width:38px;height:4px;border-radius:9px;background:var(--faint);opacity:.5;margin:0 auto 12px}
+.shead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.shead b{font-size:20px;font-weight:600}
+.circle{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px}
+.preview .day{width:360px}
+.preview{display:flex;justify-content:center;padding:14px 0;border-radius:20px;background:repeating-conic-gradient(#efeaee 0 25%,#f8f5f7 0 50%) 0 0/18px 18px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--muted);margin:14px 0 8px}
+.seg span{flex:1;text-align:center;padding:10px 0;border-radius:99px;font-size:14px;font-weight:600;color:var(--soft)}
+.seg span.on{background:#fff;color:var(--ink)}
+.hint{text-align:center;font-size:13.5px;color:var(--faint);margin-bottom:10px}
+.pill{display:flex;justify-content:center;align-items:center;height:54px;border-radius:99px;background:var(--ink);color:#fff;font-size:17px;font-weight:600}
+.qlink{text-align:center;margin-top:8px;font-size:15px;font-weight:600;line-height:36px}
+.plan{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.plan section{background:#fff;border-radius:18px;padding:20px 22px}
+.plan h3{font-size:16px;font-weight:600;margin-bottom:10px}
+.plan ul{padding-left:20px;font-size:14px;line-height:1.55;color:#3a3138}
+.plan li{margin-bottom:5px}
+
+.pair{margin-top:46px;padding-top:26px;border-top:1px solid #D9D0D6}
+.pair h2{font-size:21px;font-weight:600;letter-spacing:-.3px;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.num{width:30px;height:30px;border-radius:50%;background:#1F1A22;color:#fff;font-size:14px;display:grid;place-items:center;flex:none}
+.cols{display:grid;grid-template-columns:440px 440px minmax(280px,1fr);gap:36px;align-items:start}
+.tag{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.tag.new{color:var(--accent)}
+.why ul{padding-left:18px;font-size:14.5px;line-height:1.55;color:#3a3138}.why li{margin-bottom:12px}.why code{font-size:12.5px;background:#fff;padding:1px 5px;border-radius:5px}
+.phone.shot{padding:0}.phone.shot img{width:100%;display:block}
+.phone.note{display:grid;place-items:center;padding:40px;background:#F6F1F4}.phone.note b{font-size:20px}.phone.note p{margin-top:8px;font-size:15px;color:var(--soft);line-height:1.5}
+.phone.scroll{padding:62px 20px 0;background:linear-gradient(180deg,#F4ECF3 0%,#FDFAF7 30%)}
+.circ{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.dhd{margin:16px 0 14px}.dhd .t{font-size:34px;font-weight:600;letter-spacing:-1px}.dhd .s{font-size:14px;color:var(--soft)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600;margin:22px 2px 10px}.sec small{font-size:13px;font-weight:500;color:var(--soft)}
+.mcard{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:7px}
+.mico{width:40px;height:40px;border-radius:12px;background:var(--muted);flex:none;display:grid;place-items:center}
+.mtx{flex:1;min-width:0}.mtx b{display:block;font-size:15px;font-weight:600}.mtx span{display:block;font-size:13px;color:var(--soft);margin-top:1px}
+.hero{border-radius:24px;padding:18px 18px 16px;background:linear-gradient(135deg,#EFE3F1 0%,#FAE8DC 55%,#F9D8CC 100%)}
+.hk{font-size:13px;color:var(--soft)}.ht{font-size:26px;font-weight:600;letter-spacing:-.6px;margin-top:2px}.hs{font-size:14px;color:var(--soft);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}.chips span{background:rgba(255,255,255,.75);border-radius:99px;padding:6px 11px;font-size:13px;font-weight:500}
+.go{height:54px;border-radius:99px;background:#1F1A22;color:#fff;display:grid;place-items:center;font-size:17px;font-weight:600}
+.peek{font-size:12.5px;color:var(--faint);text-align:center;margin-top:8px}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.7);margin:14px 0 16px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#E7A98F,#C98BB0)}
+.rtop{display:flex;align-items:center;justify-content:space-between}.step{font-size:14px;font-weight:600}
+.okk{font-size:15px;font-weight:600;color:var(--accent);width:44px;text-align:right}
+.segs{display:flex;gap:5px;margin:14px 0 0}.segs i{flex:1;height:5px;border-radius:5px;background:#EDE4EA}.segs i.half{background:linear-gradient(90deg,#C98BB0 0 60%,#EDE4EA 60%)}
+.rname{font-size:27px;font-weight:600;letter-spacing:-.7px;margin-top:22px;line-height:1.15}
+.rmeta{font-size:14px;color:var(--soft);margin-top:4px}
+.links{display:flex;gap:18px;margin-top:14px}.links span{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--accent)}
+.sets{margin-top:20px;background:#fff;border-radius:20px;padding:4px 14px}
+.setr{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}.setr:last-child{border-bottom:0}
+.setr b{font-size:16px;font-weight:600;flex:1}.setr .kg{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:10px;background:var(--muted)}.setr .kg small{font-size:13px;color:var(--soft);font-weight:500}
+.setr .rp{font-size:14px;color:var(--soft);width:44px;text-align:right}.setr .rp:before{content:"× "}
+.setr.next b,.setr.next .kg{color:#B8ADB4}.setr.done .kg{background:transparent;padding:4px 0}
+.setr.now{margin:0 -14px;padding:15px 14px;background:#F6F0FA;border-radius:14px;border-bottom:0}
+.sm{width:26px;height:26px;border-radius:50%;border:2px solid #E4DAE1;display:grid;place-items:center;flex:none}.sm.on{background:linear-gradient(135deg,#E7A98F,#C98BB0);border:0}.sm.now{border-color:var(--accent)}
+.last{font-size:13px;color:var(--faint);margin:10px 4px 0}
+.dock{position:absolute;left:20px;right:20px;bottom:30px}
+.pill{height:60px;border-radius:99px;background:#1F1A22;color:#fff;display:grid;place-items:center;font-size:17px;font-weight:600}
+.after{text-align:center;font-size:13.5px;color:var(--soft);margin-top:10px}.after.link{font-size:15px;font-weight:600;color:var(--ink)}
+.rest{position:relative;height:60px;border-radius:99px;background:#EDE4EA;overflow:hidden;display:flex;align-items:center;padding:0 8px 0 22px;gap:10px}
+.rest i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#E7C6D6,#D9B4CB)}
+.rest span,.rest b{position:relative}.rt{font-size:15px;font-weight:600;flex:1}.rest b{font-size:19px;font-variant-numeric:tabular-nums}
+.ra{height:44px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.85);display:grid;place-items:center;font-size:14px;font-weight:600}
+.wlist{margin-top:20px;background:#fff;border-radius:20px;padding:2px 14px}
+.wrow{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.wrow:last-child{border-bottom:0}
+.vid{width:34px;height:34px;border-radius:50%;background:#F3ECF9;display:grid;place-items:center;flex:none}
+.phone.dimmed{background:#cfc6cc}.dim{position:absolute;inset:0;background:rgba(31,26,34,.35)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#FDFAF7;border-radius:28px 28px 0 0;padding:10px 20px 40px}
+.grab{width:40px;height:5px;border-radius:5px;background:#DCD3D9;margin:0 auto 16px}
+.shh{font-size:22px;font-weight:600;letter-spacing:-.4px}.shs{font-size:14px;color:var(--soft);margin:2px 0 16px}
+.opt{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:8px}.opt b{display:block;font-size:16px}.opt span{font-size:13px;color:var(--soft)}
+.opt.main{background:#1F1A22;color:#fff}.opt.main span{color:rgba(255,255,255,.7)}
+.endc{margin-top:16px;border-radius:24px;padding:22px 20px;background:linear-gradient(135deg,#EFE3F1 0%,#FAE8DC 55%,#F9D8CC 100%)}
+.done{font-size:44px;font-weight:600;letter-spacing:-1.5px}
+.peak{background:rgba(255,255,255,.8);border-radius:16px;padding:12px 14px;margin-top:14px}.peak span{font-size:13px;color:var(--soft);display:block}.peak b{font-size:26px;letter-spacing:-.5px}.peak em{font-style:normal;font-size:13.5px;color:var(--accent);font-weight:600;margin-left:8px}
+.trio{display:flex;gap:8px;margin-top:10px}.trio div{flex:1;background:rgba(255,255,255,.6);border-radius:14px;padding:10px;text-align:center}.trio b{display:block;font-size:22px}.trio small{font-size:12px;color:var(--soft)}
+.wk{display:flex;justify-content:space-between;background:#fff;border-radius:18px;padding:12px 14px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:6px}.wd span{font-size:12px;color:var(--faint);font-weight:600}
+.wd i{width:30px;height:30px;border-radius:50%;background:#F3EEF1;display:grid;place-items:center}.wd.on i{background:linear-gradient(135deg,#E7A98F,#C98BB0)}
+.wd.today i{background:linear-gradient(135deg,#E7A98F,#C98BB0);box-shadow:0 0 0 3px #fff,0 0 0 5px #C98BB0}.wd.today i:after{content:"";}
+.wd.miss i{border:2px dashed #DCD3D9;background:#fff}.wd.rest i{background:transparent}
+.tpl{background:#fff;border-radius:20px;padding:16px;margin-bottom:10px}.tpl b{font-size:18px!important}.tex{font-size:13px;color:var(--faint);margin-top:8px}
+.zero{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:18px;border:1.5px dashed #DCD3D9;font-size:15px;font-weight:600;color:var(--accent);margin-top:6px}
+.fld{background:#fff;border-radius:16px;padding:10px 15px;margin-top:20px}.fld small{display:block;font-size:11.5px;color:var(--soft)}.fld b{font-size:17px}
+.elist{background:#fff;border-radius:20px;padding:2px 12px}
+.erow{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.erow:last-child{border-bottom:0}
+.foot2{display:flex;justify-content:space-between;margin-top:28px;padding:0 4px;font-size:15px;font-weight:600}.foot2 .del{color:#B4485E}
+.tale{background:#fff;border-radius:20px;padding:22px 26px;max-width:900px}.tale p{font-size:15px;line-height:1.6;color:#3a3138;margin-bottom:10px}.tale p:last-child{margin-bottom:0}
+.nums{border-collapse:collapse;margin-top:18px;background:#fff;border-radius:18px;overflow:hidden;font-size:14.5px;min-width:720px}
+.nums th{text-align:left;padding:12px 18px;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line)}
+.nums td{padding:11px 18px;border-bottom:1px solid var(--line)}.nums tr:last-child td{border-bottom:0}.nums td:nth-child(2){color:var(--soft)}
+.prin{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:18px}.prin div{background:#fff;border-radius:18px;padding:16px 18px}.prin b{display:block;font-size:15.5px;margin-bottom:4px}.prin span{font-size:14px;color:var(--soft);line-height:1.5}
+</style></head><body><div class="page">
+<h1>Treinos, antes e depois</h1><p class="lead">Redesenho dos treinos pensando em quem usa no meio da academia: pouco tempo, mão ocupada, atenção dividida. Cada tela mostra como está hoje (foto do app atual, com dados reais de treino), como fica e por quê.</p>
+<div class="flow"><span>Tarefa: <b>treinar sem pensar no app</b></span><span>começar em um toque</span><span>cada série com um toque</span><span>sair sem perder</span><span>sair lembrando o melhor</span></div>
+<div class="opt-head"><h2>Ela usando</h2><p>A cena que guiou cada decisão.</p></div><div class="tale">
+<p><b>Terça, 18h40.</b> Ela chega na academia depois de oito horas sentada. Tem 50 minutos, o celular numa mão e a garrafa na outra.</p>
+<p><b>Hoje o app pede:</b> abrir, tocar em Começar, conferir uma tela que repete o que ela já sabe, tocar em Começar de novo, passar por três telas de aquecimento com campo de carga, e então tocar 16 vezes no + para chegar a 40 kg. Na série 2, mais 16. A máquina está ocupada: não há o que fazer além de pular. Ela fecha o app para atender o telefone e, ao voltar, cai de novo no exercício 1.</p>
+<p><b>Na terceira semana, ela anota o treino no bloco de notas.</b> O app custava mais atenção do que o próprio treino.</p>
+<p><b>Os três momentos de desistência</b> são sempre os mesmos: antes de começar (tela em branco, telas a mais), durante (cada série custa toques) e depois (o fim não lembra nada de bom). O redesenho ataca os três.</p>
+</div>
+<div class="opt-head"><h2>Em números</h2><p>Contados tocando na tela atual, com o Treino A dela.</p></div><table class="nums"><tr><th>Momento</th><th>Hoje</th><th>Depois</th></tr><tr><td>Do Hoje ao treino rodando</td><td>2 toques, 2 telas</td><td><b>1 toque</b></td></tr><tr><td>3 séries de 40 kg, na primeira vez</td><td>51 toques</td><td><b>6 toques</b></td></tr><tr><td>As mesmas 3 séries na semana seguinte</td><td>51 toques</td><td><b>3 toques</b></td></tr><tr><td>Aquecimento de 3 exercícios</td><td>3 telas, 6 marcações</td><td><b>1 tela, 3 toques</b></td></tr><tr><td>Sair no meio e voltar</td><td>abre no exercício 1</td><td><b>Continuar, no mesmo exercício</b></td></tr><tr><td>Montar o primeiro treino</td><td>tela em branco</td><td><b>2 toques, a partir de um pronto</b></td></tr><tr><td>Trocar um exercício do treino</td><td>não existe</td><td><b>Editar, no próprio treino</b></td></tr></table>
+<div class="opt-head"><h2>Cinco regras do redesenho</h2></div><div class="prin"><div><b>O app decide, ela corrige</b><span>carga da última vez, série herdando a anterior, treinos prontos com séries e descanso. Toda decisão que dá para tirar dela, sai.</span></div><div><b>Uma ação por momento, no polegar</b><span>o botão grande de baixo sempre faz a próxima coisa: Feito, Descanso, Próximo. O resto é consulta.</span></div><div><b>Nada pula na tela</b><span>o descanso mora no botão; nada empurra o alvo para longe do dedo.</span></div><div><b>Sair nunca perde</b><span>pausa guarda o lugar; terminar no meio conta o que foi feito.</span></div><div><b>O fim lembra o melhor</b><span>o pico real do treino abre a tela final; nada de pontos inventados.</span></div></div>
+<div class="pair"><h2><span class="num">1</span>Começar: um toque, direto no treino</h2><div class="cols">
+<div><div class="tag">Hoje</div><div class="phone shot"><img src="antes/detalhe.png" alt="Tela atual"></div></div>
+<div><div class="tag new">Depois</div><div class="phone scroll "><div class="dhd" style="margin-top:4px"><div class="t">Movimento</div><div class="s">3 de 6 nesta semana</div></div>
+<div class="hero"><div class="hk">hoje</div><div class="ht">Treino D</div><div class="hs">Inferiores · 6 exercícios · ~45 min</div>
+<div class="chips"><span>Agachamento livre</span><span>Stiff</span><span>Cadeira flexora</span><span>+3</span></div>
+<div class="go">Começar</div></div>
+<div class="peek">Toque no cartão para ver os exercícios antes</div>
+<div class="sec">Seus treinos</div>
+<div class="mcard"><div class="mico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg></div><div class="mtx"><b>Treino A</b><span>Glúteo e quadríceps · segunda</span></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div><div class="mcard"><div class="mico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg></div><div class="mtx"><b>Treino B</b><span>Costas e ombro · quarta</span></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div><div class="mcard"><div class="mico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6E626B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/></svg></div><div class="mtx"><b>Treino C</b><span>Posterior · sexta</span></div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+</div></div>
+<div class="why"><div class="tag">Por quê</div><ul><li><b>Dois "Começar" seguidos.</b> O Hoje leva para "Conferir o treino", que pede outro Começar. Cada tela antes do primeiro exercício é um lugar para desistir.</li><li><b>A tela do meio repete o óbvio.</b> "Dia: sábado, 5 de dezembro" e "Descanso entre séries: 90 segundos" parecem ajustes e não são tocáveis (similaridade: forma de controle promete controle).</li><li><b>Começar vai direto para o primeiro exercício.</b> Quem quer conferir toca no cartão; quem já sabe não paga a tela (divulgação progressiva).</li><li><b>O cartão mostra o que vem</b> pelos nomes dos primeiros exercícios, não por "6 exercícios". É isso que ela quer saber antes de sair de casa.</li></ul></div></div></div><div class="pair"><h2><span class="num">2</span>Durante a série: a carga vem pronta e o botão fica no polegar</h2><div class="cols">
+<div><div class="tag">Hoje</div><div class="phone shot"><img src="antes/run-strength.png" alt="Tela atual"></div></div>
+<div><div class="tag new">Depois</div><div class="phone scroll "><div class="rtop"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg></span><span class="step">Exercício 1 de 5</span><span style="width:44px"></span></div>
+<div class="segs"><i class="half"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+<div class="rname">Elevação pélvica com carga</div>
+<div class="rmeta">3 séries · 6 a 8 repetições · 90 s de descanso</div>
+<div class="links"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A63D2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg> Ver como faz</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A63D2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg> Trocar</span></div>
+<div class="sets"><div class="setr done"><span class="sm on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>Série 1</b><span class="kg">40<small> kg</small></span><span class="rp">8</span></div><div class="setr now"><span class="sm now"></span><b>Série 2</b><span class="kg">40<small> kg</small></span><span class="rp">8</span></div><div class="setr next"><span class="sm"></span><b>Série 3</b><span class="kg">40<small> kg</small></span><span class="rp">8</span></div></div>
+<div class="last">da última vez: 37,5 kg</div>
+<div class="dock"><div class="pill">Feito · série 2 de 3</div><div class="after">Depois: Agachamento búlgaro</div></div></div></div>
+<div class="why"><div class="tag">Por quê</div><ul><li><b>51 toques para 3 séries de 40 kg.</b> A carga começa vazia, sobe de 2,5 em 2,5 (16 toques) e não passa para a série seguinte. Medido na tela atual.</li><li><b>Depois: 3 toques.</b> A carga vem da última vez e cada série herda a anterior. Mudar é tocar no número e digitar. O app decide, ela corrige (Tesler: a complexidade fica com o app).</li><li><b>"Faltam 2" parecia ação e pulava o exercício.</b> O botão grande agora faz o que diz: "Feito · série 2 de 3", na zona do polegar, com a mão suada e o celular no banco (Fitts).</li><li><b>"Ver como faz" já existe nos dados</b> (o link do vídeo de cada exercício) e nunca apareceu no treino. É a dúvida número um de quem está começando.</li><li><b>"Trocar"</b> para a máquina ocupada, motivo real de largar o treino no meio: oferece os do mesmo músculo.</li></ul></div></div></div><div class="pair"><h2><span class="num">3</span>Descanso: nada pula na tela</h2><div class="cols">
+<div><div class="tag">Hoje</div><div class="phone shot"><img src="antes/run-rest.png" alt="Tela atual"></div></div>
+<div><div class="tag new">Depois</div><div class="phone scroll "><div class="rtop"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg></span><span class="step">Exercício 1 de 5</span><span style="width:44px"></span></div>
+<div class="segs"><i class="half"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+<div class="rname">Elevação pélvica com carga</div>
+<div class="rmeta">3 séries · 6 a 8 repetições · 90 s de descanso</div>
+<div class="links"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A63D2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg> Ver como faz</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A63D2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg> Trocar</span></div>
+<div class="sets"><div class="setr done"><span class="sm on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>Série 1</b><span class="kg">40<small> kg</small></span><span class="rp">8</span></div><div class="setr done"><span class="sm on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><b>Série 2</b><span class="kg">40<small> kg</small></span><span class="rp">8</span></div><div class="setr now"><span class="sm now"></span><b>Série 3</b><span class="kg">40<small> kg</small></span><span class="rp">8</span></div></div>
+<div class="last">da última vez: 37,5 kg</div>
+<div class="dock"><div class="rest"><i style="width:38%"></i><span class="rt">Descanso</span><b>0:56</b><span class="ra">+30 s</span><span class="ra">Pular</span></div><div class="after">A seguir: série 3 · 40 kg</div></div></div></div>
+<div class="why"><div class="tag">Por quê</div><ul><li><b>O anel de descanso empurra tudo 180 px para baixo</b> no momento em que ela vai tocar na próxima série. O alvo foge do dedo (fluxo suave, sem quebra).</li><li><b>O descanso mora no botão de baixo</b>, que vira a contagem com "+30 s" e "Pular". A série de cima já mostra o que vem: "série 3 · 40 kg".</li><li><b>Quando o descanso acaba</b>, o celular vibra e o botão volta a ser "Feito". Na última série, o próximo exercício entra sozinho.</li><li><b>"Depois: Agachamento búlgaro"</b> embaixo do botão tira a pergunta "e agora?" sem abrir lista (reconhecer em vez de lembrar).</li></ul></div></div></div><div class="pair"><h2><span class="num">4</span>Aquecimento: uma lista, uma tela</h2><div class="cols">
+<div><div class="tag">Hoje</div><div class="phone shot"><img src="antes/executar.png" alt="Tela atual"></div></div>
+<div><div class="tag new">Depois</div><div class="phone scroll "><div class="rtop"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg></span><span class="step">Aquecimento</span><span style="width:44px"></span></div>
+<div class="rname" style="margin-top:18px">Aquecimento</div>
+<div class="rmeta">3 exercícios · uns 6 minutos</div>
+<div class="wlist"><div class="wrow"><span class="sm on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div class="mtx"><b>Dorsiflexão de tornozelo na parede</b><span>2 × 10 por perna</span></div><span class="vid"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A63D2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg></span></div><div class="wrow"><span class="sm"></span><div class="mtx"><b>Rotação de quadril 90/90</b><span>2 × 8 por lado</span></div><span class="vid"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A63D2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg></span></div><div class="wrow"><span class="sm"></span><div class="mtx"><b>Ponte no chão</b><span>2 × 15</span></div><span class="vid"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A63D2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg></span></div></div>
+<div class="dock"><div class="pill">Ir para a força</div><div class="after">Elevação pélvica com carga</div></div></div></div>
+<div class="why"><div class="tag">Por quê</div><ul><li><b>Hoje o aquecimento conta como 3 dos 8 exercícios</b>, cada um com séries e campo de carga, que não existe em mobilidade.</li><li><b>Vira uma lista de marcar</b>: 3 toques em vez de 3 telas e 6 séries. O contador passa a falar só da força: "1 de 5".</li><li><b>Começar pela parte leve é aquecer a vontade também.</b> Uma tela curta e fácil é a primeira vitória do treino (gradiente de meta).</li><li><b>Dá para ir para a força sem marcar tudo</b>; o aquecimento é opcional e o botão não cobra.</li></ul></div></div></div><div class="pair"><h2><span class="num">5</span>Sair no meio: pausar nunca perde</h2><div class="cols">
+<div><div class="tag">Hoje</div><div class="phone shot note"><div><b>Não há tela.</b><p>O X sai sem perguntar nada. As séries marcadas ficam guardadas, mas a tela não diz isso, e ela sai sem saber se perdeu o treino.</p></div></div></div>
+<div><div class="tag new">Depois</div><div class="phone scroll dimmed"><div class="dim"></div>
+<div class="sheet"><div class="grab"></div><div class="shh">Pausar o treino?</div>
+<div class="shs">7 de 19 séries feitas</div>
+<div class="opt main"><b>Continuar depois</b><span>fica guardado até o fim do dia</span></div>
+<div class="opt"><b>Terminar aqui</b><span>conta como feito, com 7 séries</span></div>
+<div class="opt"><b>Voltar ao treino</b></div></div></div></div>
+<div class="why"><div class="tag">Por quê</div><ul><li><b>A academia interrompe</b>: fila na máquina, ligação, hora de buscar o filho. Se sair parece perder, ela não começa no dia corrido.</li><li><b>O X vira pausa</b> e diz o que acontece com cada saída: continuar depois, terminar aqui contando o que fez, ou voltar.</li><li><b>"Terminar aqui" conta como feito</b>, com as séries que teve. Treino pela metade também é treino.</li></ul></div></div></div><div class="pair"><h2><span class="num">6</span>De volta ao Hoje: continuar de onde parou</h2><div class="cols">
+<div><div class="tag">Hoje</div><div class="phone shot note"><div><b>Não há tela.</b><p>Nada no Hoje indica que o treino ficou pela metade. Ao voltar, a tela abre no exercício 1 e ela avança seta por seta até onde parou.</p></div></div></div>
+<div><div class="tag new">Depois</div><div class="phone scroll "><div class="dhd" style="margin-top:4px"><div class="t">Hoje</div></div>
+<div class="hero"><div class="hk">pela metade</div><div class="ht">Treino A</div><div class="hs">7 de 19 séries · parou no agachamento búlgaro</div>
+<div class="bar"><i style="width:37%"></i></div><div class="go">Continuar</div></div></div></div>
+<div class="why"><div class="tag">Por quê</div><ul><li><b>O cartão diz onde ela parou</b>: "7 de 19 séries · parou no agachamento búlgaro", e Continuar abre exatamente ali.</li><li><b>Efeito Zeigarnik a favor</b>: a barra pela metade convida a fechar, sem frase de cobrança.</li><li><b>À meia-noite o treino pausado fecha sozinho</b> com o que foi feito; nada fica pendurado para o dia seguinte.</li></ul></div></div></div><div class="pair"><h2><span class="num">7</span>O fim: lembrar o melhor do treino</h2><div class="cols">
+<div><div class="tag">Hoje</div><div class="phone shot"><img src="antes/concluido.png" alt="Tela atual"></div></div>
+<div><div class="tag new">Depois</div><div class="phone scroll "><div class="rtop"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="step">Treino A</span><span style="width:44px"></span></div>
+<div class="endc"><div class="done">Você foi.</div>
+<div class="peak"><span>Elevação pélvica</span><b>40 kg</b><em>2,5 kg a mais que da última vez</em></div>
+<div class="trio"><div><b>19</b><small>séries</small></div><div><b>48</b><small>minutos</small></div><div><b>5</b><small>exercícios</small></div></div></div>
+<div class="sec">Sua semana <small>3 de 6</small></div>
+<div class="wk"><div class="wd on"><span>S</span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></div><div class="wd on"><span>T</span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></div><div class="wd miss"><span>Q</span><i></i></div><div class="wd on"><span>Q</span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i></div><div class="wd today"><span>S</span><i></i></div><div class="wd "><span>S</span><i></i></div><div class="wd rest"><span>D</span><i></i></div></div>
+<div class="dock"><div class="pill">Compartilhar</div><div class="after link">Fechar</div></div></div></div>
+<div class="why"><div class="tag">Por quê</div><ul><li><b>"0 séries" e "+50 XP" lado a lado</b> premiam o nada e soam falsos. XP sai; ficam os números do que ela fez.</li><li><b>Regra do pico e fim</b>: o treino é lembrado pelo melhor momento e pelo final. A tela abre com o pico real: "40 kg, 2,5 kg a mais que da última vez".</li><li><b>A semana cortada em "Trei…", "Jiu-…"</b> vira 7 marcas com check; o "3 de 6" resume a semana.</li><li><b>"Você não precisa contar duas vezes"</b> explicava a regra do app na tela (quarto teste). Sai.</li></ul></div></div></div><div class="pair"><h2><span class="num">8</span>O primeiro treino: começar de um pronto</h2><div class="cols">
+<div><div class="tag">Hoje</div><div class="phone shot"><img src="antes/editar.png" alt="Tela atual"></div></div>
+<div><div class="tag new">Depois</div><div class="phone scroll "><div class="rtop"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span><span class="step"></span><span style="width:44px"></span></div>
+<div class="dhd"><div class="t">Primeiro treino</div><div class="s">Comece com um pronto e ajuste depois</div></div>
+<div class="tpl"><div class="mtx"><b>Inferiores</b><span>glúteo e perna · 6 exercícios · ~45 min</span></div><div class="tex">Agachamento livre, leg press, elevação pélvica…</div></div>
+<div class="tpl"><div class="mtx"><b>Superiores</b><span>costas, peito e braço · 6 exercícios · ~40 min</span></div><div class="tex">Puxada frontal, remada baixa, supino…</div></div>
+<div class="tpl"><div class="mtx"><b>Corpo inteiro</b><span>tudo um pouco · 5 exercícios · ~35 min</span></div><div class="tex">Agachamento, remada, supino, prancha…</div></div>
+<div class="zero"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A63D2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Montar do zero</div></div></div>
+<div class="why"><div class="tag">Por quê</div><ul><li><b>Tela em branco é onde mais se desiste.</b> Nome, foco, aquecimento e força vazios pedem que ela saiba montar treino antes de treinar.</li><li><b>Três prontos, escritos como ela fala</b> (inferiores, superiores, corpo inteiro), com séries, repetições e descanso já decididos. Dois toques e ela está treinando.</li><li><b>Ajustar depois</b> é mais fácil que decidir antes: o pronto vira o treino dela e se edita como qualquer outro.</li><li><b>Montar do zero continua</b>, para quem tem a ficha do personal.</li></ul></div></div></div><div class="pair"><h2><span class="num">9</span>Editar o treino que já existe</h2><div class="cols">
+<div><div class="tag">Hoje (Seus treinos)</div><div class="phone shot"><img src="antes/treinos.png" alt="Tela atual"></div></div>
+<div><div class="tag new">Depois</div><div class="phone scroll "><div class="rtop"><span class="circ"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></span><span class="step">Editar treino</span><span class="okk">Pronto</span></div>
+<div class="fld"><small>Nome</small><b>Treino A</b></div>
+<div class="sec">Força <small>5 exercícios</small></div>
+<div class="elist"><div class="erow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9BFC6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg><div class="mtx"><b>Elevação pélvica com carga</b><span>3 × 6 a 8 · 90 s</span></div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div><div class="erow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9BFC6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg><div class="mtx"><b>Agachamento búlgaro</b><span>3 × 6 a 8 por perna · 90 s</span></div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div><div class="erow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9BFC6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg><div class="mtx"><b>Leg press 45°</b><span>3 × 8 a 10 · 90 s</span></div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div><div class="erow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9BFC6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/></svg><div class="mtx"><b>Cadeira extensora</b><span>2 × 8 a 10 · 60 s</span></div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A99CA4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div></div>
+<div class="zero"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A63D2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Adicionar exercícios</div>
+<div class="foot2"><span>Duplicar treino</span><span class="del">Apagar treino</span></div></div></div>
+<div class="why"><div class="tag">Por quê</div><ul><li><b>Hoje não existe caminho para editar um treino.</b> O editor só abre como "novo"; trocar um exercício ou uma série é impossível. Achado no código: toda entrada do editor é <code>/treino/novo/editar</code>.</li><li><b>Lixeira a 8 px do duplicar</b>, em toda linha: o toque errado é o mais caro (Fitts). Apagar vai para o fim da edição, longe do resto.</li><li><b>Duas listas dos mesmos treinos</b> (Movimento e Seus treinos) com aparência diferente. Fica uma, na aba Movimento; tocar abre o treino com Editar.</li><li><b>Cada exercício se edita tocando na linha</b> (séries, repetições, descanso) e se reordena arrastando.</li></ul></div></div></div>
+<div class="opt-head"><h2>Para construir</h2><p>A versão completa, em fatias que se entregam sozinhas. Dá para cortar qualquer uma depois da primeira.</p></div><div class="plan">
+<section><h3>Fatias, na ordem do ganho</h3><ul>
+<li><b>1. Execução</b>: carga da última vez e herdada entre séries, Feito no botão de baixo, descanso no botão, Ver como faz, aquecimento em lista. É onde estão 51 dos toques.</li>
+<li><b>2. Pausar e continuar</b>: X vira pausa, Hoje mostra "pela metade".</li>
+<li><b>3. Editar o que existe</b>: Editar no treino, lista única, apagar no fim.</li>
+<li><b>4. Fim do treino</b>: pico real, semana em marcas, sem XP.</li>
+<li><b>5. Começar em um toque</b> e <b>primeiro treino com prontos</b>.</li>
+<li><b>6. Trocar exercício</b> no meio do treino, pelos do mesmo músculo.</li>
+</ul></section>
+<section><h3>Estados que o desenho cobre</h3><ul>
+<li>Exercício sem carga (mobilidade, peso do corpo): sem campo de kg.</li>
+<li>Primeira vez no exercício: carga vazia, toque para digitar; as séries seguintes herdam.</li>
+<li>Treino pausado que vira a meia-noite: fecha com o que foi feito.</li>
+<li>Terminar com 0 séries: pergunta se quer marcar como feito mesmo assim.</li>
+<li>Sem vídeo cadastrado: "Ver como faz" some.</li>
+</ul></section>
+<section><h3>O que não muda</h3><ul>
+<li>"Você foi." e a voz de diário na tela final.</li>
+<li>O catálogo de exercícios e a busca do editor.</li>
+<li>A semana, a ofensiva e o plano × realidade.</li>
+</ul></section>
+</div>
+</div></body></html>
