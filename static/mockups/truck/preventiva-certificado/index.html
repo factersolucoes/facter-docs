@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR" data-icons="local">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificado da preventiva obrigatória · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="cert.css">
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Certificado da preventiva obrigatória</h1>
+    <p>Parte 2 da task <b>2.23</b>. A preventiva <b>obrigatória</b> (cronotacógrafo, CIPP, extintor) conta pela <b>validade do certificado</b>. Quem conclui o serviço registra o <b>número</b> e o <b>vencimento</b>; quem ainda não tem o papel conclui assim mesmo, e o certificado fica <b>pendente</b> à vista na agenda e no veículo até alguém registrar. Exemplo: cavalo <b>QRT4B22</b>, OS 1042, cronotacógrafo que vale 2 anos. Já no código (parte 1): o selo "Obrigatório" na agenda, nos planos e na OS, e a contagem pelo certificado.</p>
+  </div>
+  <nav class="tabs"><a href="#concluir"><b>1</b> Concluir o serviço</a><a href="#pendente"><b>2</b> Certificado pendente</a><a href="#depois"><b>3</b> Depois de registrado</a><a href="#senao"><b>4</b> E se não der?</a><a href="#decidir"><b>5</b> Para decidir</a></nav>
+
+  <section class="sc" id="concluir"><h2><span class="tag">1</span>Concluir o serviço obrigatório</h2>
+    <p class="why">O mesmo <b>Concluir o serviço</b> de hoje (painel de serviços da OS e Meus serviços do mecânico) ganha o bloco <b>Certificado</b> quando o serviço veio de uma preventiva obrigatória. O vencimento já vem pelo plano (hoje + 2 anos) e muda quando o papel diz outra data. Sem o papel na mão, <b>Ainda não tenho o certificado</b> conclui do mesmo jeito.</p>
+    <div class="states" data-for="concluir"><button data-s="empty" aria-pressed="false">Abriu · sem número</button><button data-s="filled" aria-pressed="true">Número e vencimento</button><button data-s="errors" aria-pressed="false">Erro nos campos</button><button data-s="later" aria-pressed="false">Ainda não tenho</button><button data-s="busy" aria-pressed="false">Concluindo</button></div>
+    <div class="devices"><div style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook · encarregado</div><fx-app device="web" section="os" console eyebrow="Ordens de serviço" title="OS 1042" height="820"><div data-render="concluir" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular · mecânico</div><fx-app device="phone" section="home" console eyebrow="Início" title="Meus serviços" user="Carlos Souza"><div data-render="concluir" data-device="phone"></div></fx-app></div>
+      <div><div class="devlabel">Tablet em pé · pátio</div><fx-app device="tablet-p" section="home" console eyebrow="Início" title="Meus serviços" user="Carlos Souza"><div data-render="concluir" data-device="tablet-p"></div></fx-app></div></div>
+    <span class="note">Campos: número (texto livre, até 40 caracteres, sem espaços nas pontas) e vencimento (data depois de hoje). "Concluir" só acende com os dois válidos ou com "Ainda não tenho" marcado. Erro aparece no campo.</span>
+  </section>
+
+  <section class="sc" id="pendente"><h2><span class="tag">2</span>Certificado pendente · onde aparece e como registrar</h2>
+    <p class="why">O serviço está feito e o veículo pode sair. O que falta é o papel: o cartão fica em <b>Feita</b> com <b>Falta o certificado</b> até alguém registrar, a aba Preventiva do veículo mostra o mesmo aviso, e <b>Registrar certificado</b> abre o mesmo bloco do passo 1. Enquanto falta, a próxima contagem parte da conclusão mais a validade do plano, marcada como estimada.</p>
+    <div class="states" data-for="pendente"><button data-s="agenda" aria-pressed="true">Agenda · Feita</button><button data-s="vehicle" aria-pressed="false">Aba Preventiva do veículo</button><button data-s="register" aria-pressed="false">Registrar certificado</button><button data-s="old" aria-pressed="false">Pendente há 15 dias</button></div>
+    <div class="devices"><div style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook · planejador</div><fx-app device="web" section="plan" console eyebrow="Preventiva" title="Agenda" height="760" dots><div data-render="pendente" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="plan" console eyebrow="Preventiva" title="Agenda"><div data-render="pendente" data-device="phone"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="depois"><h2><span class="tag">3</span>Depois de registrado</h2>
+    <p class="why">O número e o vencimento ficam na preventiva do veículo e no histórico, com a OS e quem registrou. A agenda volta a mostrar o cronotacógrafo só quando entra no aviso ("Avisa 60 dias antes"). Corrigir um número errado guarda o anterior no histórico.</p>
+    <div class="states" data-for="depois"><button data-s="vehicle" aria-pressed="true">Aba Preventiva do veículo</button><button data-s="coming" aria-pressed="false">Agenda · vence em 60 dias</button><button data-s="fix" aria-pressed="false">Corrigir o certificado</button></div>
+    <div class="devices"><div style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="vehicles" console eyebrow="Veículos" title="QRT4B22" height="760" dots><div data-render="depois" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="vehicles" console eyebrow="Veículos" title="QRT4B22"><div data-render="depois" data-device="phone"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="senao"><h2><span class="tag">4</span>E se não der?</h2>
+    <p class="why">Cada caso que pode sair do caminho, o que a tela faz e por quê.</p>
+    <div data-render="senao"></div>
+  </section>
+
+  <section class="sc" id="decidir"><h2><span class="tag">5</span>Para decidir</h2>
+    <p class="why">O desenho acima segue a recomendação de cada linha. Mudando uma, o mockup muda antes do código.</p>
+    <div data-render="decidir"></div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script src="cert.js"></script>
+</body>
+</html>

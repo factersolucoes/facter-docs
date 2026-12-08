@@ -49,6 +49,14 @@ Tela `apps/web/src/features/vehicle-preventive`: rota `/vehicles/:id/preventive`
 
 Histórico completo (04/12/2026): `GET /vehicles/:id/preventive-history` (`maintenance_plan.view`), toda preventiva feita no veículo, da mais nova para a mais antiga, por cursor sobre os ciclos fechados por conclusão (mesmo índice da 0086, cursor pelo ciclo). Cada página junta uma entrada por preventiva e OS com `key`; uma entrada partida entre duas páginas volta com a mesma `key` e a tela fica com a primeira. Teste de integração (duas OS, páginas de 1), de permissão e isolamento e de plano. Na aba, "Ver tudo" no Histórico abre uma folha com a lista, carregando mais por cursor. Na aba também: "Registrar" no bloco Km (diálogo do detalhe do veículo, ver [Veículos](./veiculos.md)).
 
+## Obrigatório com certificado (2.23)
+
+- **Gatilho `certificate`** só numa preventiva `mandatory` e sozinho: o domínio recusa com `PLAN_TRIGGER_INVALID` e o banco garante no commit (`plan_preventive_triggers_certificate`, trigger adiado da migration 0087). Conta os meses a partir da validade do último certificado; sem certificado ainda, a partir da última execução.
+- **Selo na OS congelado:** `work_order_services.mandatory` é gravado quando a linha entra na OS (check: só com `origin = 'preventive'`); mudar o plano depois não reescreve a OS.
+- **Leituras:** o cartão da agenda traz `headlineMandatory`, o grupo de "Por serviço" traz `mandatory` (`bool_or`), o detalhe da OS traz `mandatory` por serviço. Os testes de plano existentes cobrem as três consultas.
+- **Na tela:** `MandatoryTag` (Badge do DS) em `shared/`; no editor, ligar obrigatório oferece "Validade do certificado" e o certificado substitui os outros gatilhos; desligar volta o ritmo para dias.
+- **Falta (parte 2, mockup em revisão):** número e vencimento do certificado ao concluir o serviço, certificado pendente na agenda e no veículo.
+
 ## Telas da agenda (02/12/2026)
 
 `apps/web/src/features/preventive-agenda`: rota `/preventive/agenda` (menu Preventiva, cada item pela sua permissão), modo console com a base na barra. Quadro por etapa no KanbanV2 `soft`, lista agrupada por prazo, `BigCalendar` com marcado e previsto, filtros de prazo em chip ("Todas" em muted), todos os estados. A gaveta (`Sheet`) agrupa as preventivas por veículo com checkbox tri-estado, pílulas de adiar (motivo e quando lembrar, cada preventiva com o seu), conteúdo (serviços e peças), juntar na mesma parada, incluir na OS aberta ou numa nova quando a OS fechou no meio, e desfazer pelo `toast.undo`. O cartão guarda os traços por veículo e a contagem de preventivas (migration 0081). Adiar aceita grupos, cada um com motivo e lembrete, num lote só.
