@@ -24,6 +24,7 @@ Na dúvida entre o que está aqui e o que parece mais rápido, vale o que está 
 - **Lideram pelo título** (verbo + objeto: "Registrar ajuste"). **Não** usar `ActionDialog.Context` (aquele eyebrow com ícone que repete o que está sendo mexido) por reflexo — só quando agrega significado de verdade, e aí é exceção.
 - Seguem o **mockup de diálogos aprovado** (`/telas/truck/dialogos`): seções com rótulo, **erro no campo**, **consequência ao vivo** no rodapé, **Cancelar** (contorno) à esquerda e a **ação** à direita (o botão nomeia a ação, nunca "Confirmar"), **folha de baixo** no celular, **confirmação** com a lista do que sai/fica/volta, e **bloqueio que leva ao que resolve**.
 - O botão principal fica desabilitado até o formulário estar válido.
+- **Gaveta (`Sheet`) no celular e no tablet em pé** → `<SheetContent {...useSheetPlacement()}>` (`shared/use-sheet-placement.ts`): folha de baixo com pegador até o tablet em pé, gaveta lateral do tablet deitado para cima → no celular o polegar alcança a ação e a tela de trás continua à vista → agenda e planos de preventiva, Ver tudo do histórico, Ver os veículos, registro da Portaria, Registrar km do veículo.
 
 ## 5. Estados: entregar todos de uma vez
 
