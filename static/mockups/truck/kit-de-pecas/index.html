@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kit de peças do serviço · 3 modelos · mockups</title>
+<title>Kit de peças · cartão · 3 modelos · mockups</title>
 <link rel="stylesheet" href="../_kit/kit.css">
 <style>
 .dv.full{flex:1 1 100%;min-width:0;max-width:100%}
@@ -14,7 +14,6 @@
 .sp-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:hsl(var(--muted-foreground))}
 .sp-body{flex:1;min-height:0;display:grid;gap:12px}
 .grow{flex:1}
-.sub{font-size:12px;color:hsl(var(--muted-foreground))}
 .col{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .col-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid hsl(var(--border)/.7)}
 .col-h h3{font:700 15px Sora}
@@ -24,7 +23,6 @@
 .ptile{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex:none}
 .ptile.part{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
 .ptile.supply{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
-/* kit lines */
 .box{border:1px solid hsl(var(--border));border-radius:14px;overflow:hidden}
 .khead,.line{display:grid;grid-template-columns:minmax(0,1fr) 120px 96px 28px;gap:10px;align-items:center;padding:7px 12px}
 .khead{background:hsl(var(--muted)/.6);font:700 10.5px Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground));padding-top:6px;padding-bottom:6px}
@@ -34,75 +32,18 @@
 .line .nm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
 .qty{display:flex;align-items:center;justify-content:space-between;border-radius:8px;background:hsl(var(--muted)/.8);height:28px;padding:0 6px;font-weight:700;gap:4px}
 .qty small{font-weight:500;color:hsl(var(--muted-foreground))}
-.qty .ic{color:hsl(var(--muted-foreground))}
 .cost{text-align:right;font-weight:600}
 .rm{color:hsl(var(--muted-foreground));display:grid;place-items:center}
 .foot{display:flex;align-items:center;gap:12px;border-top:1px solid hsl(var(--border)/.7);padding:10px 14px}
 .foot .mut{color:hsl(var(--muted-foreground));font-size:13px}
 .foot .mut b{color:hsl(var(--foreground))}
-/* service list (A) */
-.svc{display:flex;align-items:center;gap:10px;border-radius:10px;padding:8px 10px;font-size:13.5px}
-.svc .nm{flex:1;min-width:0}
-.svc .nm b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.svc.on{background:hsl(var(--primary-soft));box-shadow:inset 3px 0 0 hsl(var(--primary))}
-.svc.on b{font-weight:600;color:hsl(var(--primary-ink))}
-.kitpill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;background:hsl(var(--success-soft));color:hsl(var(--success-ink));white-space:nowrap}
-.kitpill.none{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
-/* search dropdown */
-.addf{position:relative}
-.drop{position:absolute;left:0;right:0;top:44px;z-index:5;background:hsl(var(--popover,var(--card)));border:1px solid hsl(var(--border));border-radius:12px;box-shadow:0 16px 40px -12px hsl(232 48% 15%/.28);padding:6px;display:flex;flex-direction:column;gap:2px}
-.drop .it{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13px}
-.drop .it.hl{background:hsl(var(--accent,var(--muted)))}
-.drop .it b{flex:1;font-weight:500;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.drop .it .in{font-size:12px;color:hsl(var(--success-ink));font-weight:600}
-/* table (B) */
-.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
-.tbl th{font:700 10.5px Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground));text-align:left;padding:9px 12px;background:hsl(var(--muted)/.6)}
-.tbl td{padding:9px 12px;border-top:1px solid hsl(var(--border)/.6);vertical-align:middle}
-.tbl .parts{color:hsl(var(--muted-foreground));max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prow{display:flex;align-items:center;gap:10px;border:1px solid hsl(var(--border));border-radius:12px;padding:8px 10px}
 .prow .nm{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
 .prow .nm b{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .add{width:30px;height:30px;border-radius:9px;border:1px solid hsl(var(--border));display:grid;place-items:center;color:hsl(var(--primary));flex:none}
 .add.on{background:hsl(var(--primary));color:#fff;border-color:hsl(var(--primary))}
-.svcpick{display:flex;align-items:center;gap:10px;border:1px solid hsl(var(--border));border-radius:12px;padding:6px 12px;background:hsl(var(--card));min-width:300px}
-.svcpick .nm{flex:1;min-width:0}
-.svcpick small{display:block;font:600 9.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
-.svcpick b{font:700 13.5px Sora}
-.svcpick.empty b{color:hsl(var(--muted-foreground));font-weight:600}
-/* cards (C) */
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;align-content:start}
-.kcard{border:1px solid hsl(var(--border));border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:hsl(var(--card))}
-.kcard.on{border-color:hsl(var(--primary));box-shadow:0 0 0 1px hsl(var(--primary))}
-.kcard.none{border-style:dashed;background:transparent}
-.kcard .t{display:flex;gap:10px;align-items:center}
-.kcard .t b{flex:1;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kcard .parts{font-size:12.5px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.side{position:absolute;top:0;right:0;bottom:0;width:560px;max-width:100%;background:hsl(var(--card));border-left:1px solid hsl(var(--border));box-shadow:-30px 0 60px -30px hsl(232 48% 15%/.4);display:flex;flex-direction:column;border-radius:16px 0 0 16px}
-.side .col-b{padding:14px}
-.hint{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:hsl(var(--muted-foreground));background:hsl(var(--primary)/.05);border:1px solid hsl(var(--primary)/.18);border-radius:10px;padding:9px 11px}
-.hint .ic{color:hsl(var(--primary));margin-top:1px}
 .empty-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;border:1.5px dashed hsl(var(--border));border-radius:14px;padding:24px;color:hsl(var(--muted-foreground));font-size:13px}
 .empty-c b{color:hsl(var(--foreground));font:700 15px Sora}
-.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-content:start}
-.kc{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:14px;display:flex;flex-direction:column;height:218px;min-width:0}
-.kc-h{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px}
-.kc-t{flex:1;min-width:0;display:flex;flex-direction:column}
-.kc-t b{font:700 14px Sora;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kc-t span{font-size:12px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kc-menu{color:hsl(var(--muted-foreground));flex:none}
-.kc-parts{flex:1;min-height:0;display:flex;flex-direction:column;gap:2px;padding:0 14px}
-.kc-p{display:flex;align-items:center;gap:8px;height:26px;font-size:13px;min-width:0}
-.kc-p .ptile{width:20px;height:20px;border-radius:6px}
-.kc-p .pn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kc-p .q{flex:none;font-weight:600;font-variant-numeric:tabular-nums;color:hsl(var(--foreground))}
-.kc-more{font-size:12px;color:hsl(var(--muted-foreground));padding-left:28px;height:22px;display:flex;align-items:center}
-.kc-f{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid hsl(var(--border)/.7);padding:9px 14px;font-size:12px;color:hsl(var(--muted-foreground));white-space:nowrap}
-.kc-f b{color:hsl(var(--foreground));font-size:13px}
-.kc-svc{display:flex;align-items:center;gap:5px;font-size:12px;color:hsl(var(--muted-foreground));min-width:0;white-space:nowrap}
-.kc-svc span{overflow:hidden;text-overflow:ellipsis;min-width:0}
-.kc-svc b{flex:none;font-weight:600;color:hsl(var(--primary-ink));background:hsl(var(--primary-soft));border-radius:99px;padding:0 6px;font-size:11px}
-.kc-svc.none{font-style:italic}
 .kit-meta{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;padding:12px 14px}
 .svcs{flex:2;min-width:300px;display:flex;flex-direction:column;gap:6px}
 .svcs-l{font-size:13px;font-weight:500}.svcs-l small{color:hsl(var(--muted-foreground));font-weight:400;margin-left:4px}
@@ -110,33 +51,89 @@
 .svcs-f .ph{font-size:13px;color:hsl(var(--muted-foreground));flex:1}
 .svcs-f .chip{display:inline-flex;align-items:center;gap:6px;border-radius:8px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));padding:4px 8px;font-size:12.5px;font-weight:600}
 .addsvc{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:hsl(var(--primary));margin-left:auto}
+
+/* ItemCard from @facter/ds-core (same classes, as V1 renders it) */
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;align-content:start;padding:2px 2px 70px}
+.icard{position:relative;display:flex;flex-direction:column;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:var(--radius);box-shadow:0 4px 6px -1px rgb(0 0 0/.1),0 2px 4px -2px rgb(0 0 0/.1);overflow:visible;min-width:0}
+.icard.muted{border-color:hsl(var(--border)/.5);opacity:.8}
+.ic-badge{position:absolute;top:-1px;right:0;border-radius:0 var(--radius) 0 var(--radius);padding:4px 10px;font-size:12px;font-weight:500;border-left:1px solid;border-bottom:1px solid}
+.ic-badge.primary{background:hsl(var(--primary)/.1);color:hsl(var(--primary));border-color:hsl(var(--primary)/.2)}
+.ic-badge.muted{background:hsl(var(--muted));color:hsl(var(--muted-foreground));border-color:hsl(var(--border))}
+.ic-h{display:flex;align-items:center;gap:16px;padding:24px 24px 16px;justify-content:space-between}
+.ic-h.tight{padding:20px 20px 14px;gap:14px;justify-content:flex-start}
+.ic-icon{position:relative;width:48px;height:48px;flex:none}
+.ic-icon i{position:absolute;inset:0;border-radius:16px;background:hsl(var(--primary)/.1);transform:scale(1.35)}
+.ic-icon i+i{transform:scale(1.7);background:hsl(var(--primary)/.05)}
+.ic-icon>span{position:relative;z-index:1;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:hsl(var(--primary));color:#fff;box-shadow:0 10px 15px -3px hsl(var(--primary)/.25)}
+.icard.muted .ic-icon>span{background:hsl(var(--muted));color:hsl(var(--muted-foreground));box-shadow:none}.icard.muted .ic-icon i{display:none}
+.ic-tg{flex:1;min-width:0}
+.ic-tg.r{text-align:right}
+.ic-tg h4{font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.ic-tg p{font-size:14px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px}
+.ic-tg.r p{justify-content:flex-end}
+.ic-tg p .ell{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ic-tg p b{flex:none;font-weight:600;color:hsl(var(--primary-ink));background:hsl(var(--primary-soft));border-radius:99px;padding:0 6px;font-size:11.5px}
+.ic-c{padding:12px 24px;background:hsl(var(--muted)/.4);display:flex;flex-direction:column;gap:8px}
+.ic-c.fix{height:156px}
+.ic-ci{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:hsl(var(--muted-foreground));min-height:20px}
+.ic-ci .l{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-ci .v{font-weight:500;flex:none}
+.ic-ci .ptile{width:20px;height:20px;border-radius:6px}
+.ic-more{font-size:13px;color:hsl(var(--muted-foreground))}
+.ic-f{padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ic-fi{display:flex;flex-direction:column;min-width:0}
+.ic-fi.r{align-items:flex-end;flex:none}
+.ic-fi span{font-size:12px;color:hsl(var(--muted-foreground))}
+.ic-fi b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ic-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 20px 16px}
+.ic-fields div{min-width:0}
+.ic-fields p{font-size:12px;font-weight:500}
+.ic-fields span{display:block;font-size:14px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-a{margin-top:auto;position:relative}
+.ic-ab{width:100%;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500;background:hsl(var(--secondary,var(--muted)));color:hsl(var(--secondary-foreground,var(--foreground)));border-radius:0 0 var(--radius) var(--radius)}
+.ic-ab.on{background:hsl(var(--muted))}
+.ic-ab .ic{opacity:.6}
+.ic-a .fx-menu{position:absolute;left:8px;right:8px;bottom:calc(100% + 6px);z-index:6}
+.fx-menu .it small{display:block;font-size:12px;color:hsl(var(--muted-foreground));font-weight:400;margin-top:1px}
+.fx-menu .it .ii{display:grid;place-items:center;color:hsl(var(--muted-foreground))}
+.fx-menu .it.d{color:hsl(var(--danger-ink))}.fx-menu .it.d .ii{color:hsl(var(--danger-ink))}
+.frow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.facts{display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+.facts div{display:flex;gap:10px;align-items:flex-start}
+.facts .fi{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
 </style>
 </head>
 <body>
 <div class="page">
   <div class="lead">
-    <h1>Kit de peças · 3 modelos</h1>
-    <p>O kit é uma lista de peças que costumam ser pedidas juntas, com a quantidade de cada uma. No <b>Solicitar peças</b>, "Adicionar kit" põe todas de uma vez e quem pede só ajusta. Os kits ganham <b>uma aba própria em Catálogos</b>, ao lado de Tipos de serviço: é ali que a empresa cria e mantém todos. <b>Atualizado em 04/12/2026:</b> o kit tem nome próprio e nem todo kit é de um serviço; o modelo B já mostra isso. A e C ainda são do desenho anterior (um kit por tipo de serviço).</p>
-    <div class="meta"><span>Em escolha · 04/12/2026</span><span>Notebook (é tela de gestão)</span><span>Configurações → Catálogos → Kits</span></div>
+    <h1>Kit de peças · cartão · 3 modelos</h1>
+    <p>O kit tem nome próprio e pode estar ligado a nenhum, um ou vários serviços (aprovado em 05/12/2026, modelo do kit em tela mais abaixo). <b>Atualizado em 06/12/2026:</b> o cartão passa a ser o <b>ItemCard do design system</b>, o mesmo do kit no V1, e ganha a barra <b>Ações</b> no pé, com <b>Editar kit</b> e <b>Desativar kit</b>. O kit desativado sai do Solicitar peças e da previsão de peças da preventiva, mas o histórico fica; ele aparece em <b>Inativos</b>, de onde volta com <b>Reativar kit</b>. Como nos outros catálogos (Tipos de serviço, Componentes, Categorias), desativar substitui o "Remover kit". <b>Atualizado em 07/12/2026:</b> sem o filtro por serviço (Todos / Com serviço / Sem serviço); a aba tem só a busca pelo nome e "Inativos · N". <b>Quem não pode ver custo</b> não vê preço nenhum no cartão, nem o de cada peça, nem o total; no lugar do total entra a data da última alteração, e o cartão mantém a mesma altura. Veja "Sem permissão de custo" em cada modelo.</p>
+    <div class="meta"><span>Aprovado (B) · 06/12/2026</span><span>Notebook (é tela de gestão)</span><span>Configurações → Catálogos → Kits</span></div>
   </div>
-  <nav class="tabs"><a href="#a"><b>A</b> Lista e kit lado a lado</a><a href="#b"><b>B</b> Cartões e kit em tela</a><a href="#c"><b>C</b> Cartões e folha lateral</a></nav>
+  <nav class="tabs"><a href="#a"><b>A</b> Cartão do V1</a><a href="#b"><b>B</b> Nome à esquerda e serviços</a><a href="#c"><b>C</b> Cartão enxuto</a><a href="#e"><b>Kit em tela</b> (aprovado)</a></nav>
 
-  <section class="sc" id="a"><h2><span class="tag">A</span>Lista e kit lado a lado</h2>
-    <p class="why">A aba mostra os tipos de serviço à esquerda, agrupados por categoria, cada um com quantas peças tem no kit (ou "Sem kit"). O da direita é o kit do serviço escolhido: um campo "Adicionar peça" que abre a busca, e as peças com a quantidade. Passar de um kit para o outro é um clique, sem abrir e fechar telas, o que ajuda na primeira vez, quando a empresa monta vários kits seguidos.</p>
-    <div class="states" data-for="a"><button data-s="ok" aria-pressed="true">Kit montado</button><button data-s="add" aria-pressed="false">Adicionando peça</button><button data-s="none" aria-pressed="false">Serviço sem kit</button><button data-s="load" aria-pressed="false">Carregando</button><button data-s="zero" aria-pressed="false">Nenhum tipo de serviço</button></div>
-    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Catálogos" height="740"><div data-render="a" data-device="web"></div></fx-app></div></div>
+  <section class="sc" id="a"><h2><span class="tag">A</span>Cartão do V1, como está no design system</h2>
+    <p class="why">O cartão do V1 sem mudanças: o selo no canto diz se o kit está ativo, o ícone à esquerda, o nome à direita com quantas peças tem, as peças com quantidade e custo de cada uma, e no pé o serviço e o custo total. "Ações" abre o menu para cima. Para os cartões terem a mesma altura, a lista mostra até quatro peças e o resto vira "+ 2 peças".</p>
+    <div class="states" data-for="a"><button data-s="list" aria-pressed="true">Kits</button><button data-s="nocost" aria-pressed="false">Sem permissão de custo</button><button data-s="menu" aria-pressed="false">Ações aberto</button><button data-s="off" aria-pressed="false">Inativos</button><button data-s="confirm" aria-pressed="false">Desativar kit</button></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Catálogos" height="760"><div data-render="a" data-device="web"></div></fx-app></div></div>
   </section>
 
-  <section class="sc" id="b"><h2><span class="tag">B</span>Cartões de kits e o kit em tela · recomendado</h2>
-    <p class="why">O kit tem <b>nome próprio</b>, dado por quem cria. Ligar a um serviço é opcional e pode ser mais de um: o kit ligado aparece já sugerido no Solicitar peças daquele serviço; o kit sem serviço (limpeza do box, socorro na estrada) fica na aba Kits do pedido para qualquer um usar. A aba mostra um cartão por kit, todos do mesmo tamanho: o nome e os serviços no topo, até três peças com a quantidade (o resto vira "+ 2 peças") e o custo embaixo. Nada quebra linha; texto longo termina em reticências com dica. "Novo kit" e o cartão abrem o kit em tela própria: o nome e os serviços no topo, a busca à esquerda e as peças à direita.</p>
-    <div class="states" data-for="b"><button data-s="list" aria-pressed="true">Kits</button><button data-s="new" aria-pressed="false">Novo kit</button><button data-s="edit" aria-pressed="false">Editando um kit</button><button data-s="zero" aria-pressed="false">Nenhum kit ainda</button></div>
-    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Catálogos" height="740"><div data-render="b" data-device="web"></div></fx-app></div></div>
+  <section class="sc" id="b"><h2><span class="tag">B</span>Nome à esquerda e os serviços embaixo · recomendado</h2>
+    <p class="why">O mesmo ItemCard, arrumado para o kit com nome próprio: o nome fica à esquerda, perto do ícone, e embaixo dele os serviços ligados ("Sem serviço" quando não tem). Três peças com quantidade; o custo de cada uma sai do cartão (fica no kit em tela) e só o total aparece no pé, ao lado do número de peças. O selo só aparece no kit desativado, para não repetir "Ativo" em todos. "Ações" abre Editar kit e Desativar kit.</p>
+    <div class="states" data-for="b"><button data-s="list" aria-pressed="true">Kits</button><button data-s="nocost" aria-pressed="false">Sem permissão de custo</button><button data-s="menu" aria-pressed="false">Ações aberto</button><button data-s="off" aria-pressed="false">Inativos</button><button data-s="confirm" aria-pressed="false">Desativar kit</button><button data-s="load" aria-pressed="false">Carregando</button></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Catálogos" height="760"><div data-render="b" data-device="web"></div></fx-app></div></div>
   </section>
 
-  <section class="sc" id="c"><h2><span class="tag">C</span>Cartões por categoria e folha lateral</h2>
-    <p class="why">Um cartão por tipo de serviço, agrupados por categoria, com as peças do kit escritas por extenso. O serviço sem kit aparece tracejado, com "Montar kit". Clicar abre o kit numa folha lateral, sem sair da aba. Bom para bater o olho em tudo; a folha fica apertada para kits com muitas peças.</p>
-    <div class="states" data-for="c"><button data-s="ok" aria-pressed="true">Kits</button><button data-s="edit" aria-pressed="false">Editando um kit</button></div>
-    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Catálogos" height="740"><div data-render="c" data-device="web"></div></fx-app></div></div>
+  <section class="sc" id="c"><h2><span class="tag">C</span>Cartão enxuto, sem a lista de peças</h2>
+    <p class="why">O ItemCard com campos rotulados (como o cartão de OS): serviços, peças e custo numa linha, sem listar as peças. Cabem mais kits na tela, mas para saber o que tem dentro é preciso abrir o kit.</p>
+    <div class="states" data-for="c"><button data-s="list" aria-pressed="true">Kits</button><button data-s="nocost" aria-pressed="false">Sem permissão de custo</button><button data-s="menu" aria-pressed="false">Ações aberto</button><button data-s="off" aria-pressed="false">Inativos</button></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Catálogos" height="640"><div data-render="c" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="e"><h2><span class="tag">✓</span>O kit em tela · aprovado em 05/12/2026</h2>
+    <p class="why">"Novo kit" e "Editar kit" abrem o kit em tela própria: o nome e os serviços (opcional) no topo, a busca à esquerda e as peças à direita. Com o desativar, o "Remover kit" sai do pé desta tela; no kit desativado, a tela abre com o aviso e o botão "Reativar kit".</p>
+    <div class="states" data-for="e"><button data-s="new" aria-pressed="true">Novo kit</button><button data-s="edit" aria-pressed="false">Editando um kit</button><button data-s="off" aria-pressed="false">Kit desativado</button><button data-s="zero" aria-pressed="false">Nenhum kit ainda</button></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Catálogos" height="740"><div data-render="e" data-device="web"></div></fx-app></div></div>
   </section>
 </div>
 <script src="../_kit/kit.js"></script>
@@ -157,67 +154,81 @@ const SEARCH = [
   { name: 'Rebite de lona 8x12', ni: 'SP-00418', in: true },
   { name: 'Estopa branca 1 kg', ni: 'SP-00031', supply: true },
 ];
-const GROUPS = [
-  ['Freios', [['Troca de lona de freio', 4], ['Regulagem de freio', 0], ['Substituir cinta de freio', 3], ['Trocar tambor de freio', 5]]],
-  ['Motor', [['Troca de óleo do motor', 3], ['Trocar filtro de ar', 1]]],
-  ['Elétrica', [['Trocar lâmpada de lanterna', 1], ['Revisar chicote', 0]]],
-  ['Estrutura', [['Soldar ciclista', 0], ['Trocar fueiro', 2]]],
+// [name, services, parts [name, qty, unit price, supply], total cost]
+const KITS = [
+  ['Troca de lona · eixo', ['Troca de lona de freio'], [['Lona de freio 4516 Fras-le', '4 un', 'R$ 90,00'], ['Rebite de lona 8x12', '32 un', 'R$ 0,35'], ['Mola de retorno da sapata', '4 un', 'R$ 18,90'], ['Graxa de rolamento 1 kg', '1 kg', 'R$ 41,00', 1]], 'R$ 487,80'],
+  ['Freio completo · eixo', ['Trocar tambor de freio', 'Substituir cinta de freio'], [['Tambor de freio 16,5"', '2 un', 'R$ 690,00'], ['Lona de freio 4516 Fras-le', '4 un', 'R$ 90,00'], ['Rebite de lona 8x12', '32 un', 'R$ 0,35'], ['Mola de retorno da sapata', '4 un', 'R$ 18,90'], ['Graxa de rolamento 1 kg', '1 kg', 'R$ 41,00', 1], ['Retentor de cubo', '2 un', 'R$ 32,00']], 'R$ 2.141,00'],
+  ['Revisão 40 mil km · Scania R450', ['Troca de óleo do motor', 'Trocar filtro de ar'], [['Óleo 15W40 semissintético', '38 L', 'R$ 26,00', 1], ['Filtro de óleo lubrificante', '2 un', 'R$ 98,00'], ['Filtro de diesel separador', '1 un', 'R$ 112,00'], ['Filtro de ar primário Scania', '1 un', 'R$ 96,00']], 'R$ 1.392,00'],
+  ['Limpeza do box', [], [['Estopa branca 1 kg', '2 kg', 'R$ 14,50', 1], ['Desengraxante 5 L', '1 un', 'R$ 48,40', 1], ['Luva nitrílica', '10 par', 'R$ 1,90', 1]], 'R$ 96,40'],
+  ['Lanterna traseira', ['Trocar lâmpada de lanterna'], [['Lâmpada 24V 21W', '2 un', 'R$ 6,20'], ['Soquete de lanterna', '1 un', 'R$ 12,50']], 'R$ 24,90'],
+  ['Socorro na estrada', [], [['Lâmpada 24V 21W', '4 un', 'R$ 6,20'], ['Abraçadeira nylon', '20 un', 'R$ 0,60', 1], ['Fita isolante', '2 un', 'R$ 11,15', 1]], 'R$ 58,30'],
 ];
-const ptile = (supply) => `<span class="ptile ${supply ? 'supply' : 'part'}" title="${supply ? 'Insumo' : 'Peça'}">${I(supply ? 'drop' : 'package', 's14')}</span>`;
-const line = (p) => `<div class="line"><div class="nm">${ptile(p.supply)}<span class="ni">${p.ni}</span><b title="${p.name}">${p.name}</b></div><div class="qty">${I('minus-bold', 's14')}<span>${p.q} <small>${p.u}</small></span>${I('plus', 's14')}</div><div class="cost">${p.cost}</div><span class="rm">${I('x', 's14')}</span></div>`;
-const kitTable = () => `<div class="box"><div class="khead"><span>Peça</span><span>Quantidade</span><span>Custo</span><span></span></div>${KIT.map(line).join('')}</div>`;
-const kitFoot = (empty, o = {}) => `<div class="foot"><span class="mut"><b>${empty ? 0 : 4}</b> ${empty ? 'peças' : 'peças'}</span><span class="mut" style="border-left:1px solid hsl(var(--border));padding-left:12px">custo estimado <b>${empty ? 'R$ 0,00' : 'R$ 487,80'}</b></span><span class="grow"></span>${o.remove ? F.btn('Remover kit', { variant: 'ghost' }) : ''}${F.btn('Descartar', { variant: 'outline', disabled: !o.dirty })}${F.btn(o.save || 'Salvar kit', { icon: 'check', disabled: !o.dirty })}</div>`;
-const emptyKit = (text) => `<div class="empty-c">${F.tile('primary', 'stack', 'lg')}<b>Este serviço ainda não tem kit</b>${text}</div>`;
-const addField = (open) => `<div class="addf">${F.input({ icon: 'magnifying-glass', placeholder: 'Adicionar peça por nome ou NI', value: open ? 'lona' : '' })}${open ? `<div class="drop">${SEARCH.map((p, i) => `<div class="it ${i === 1 ? 'hl' : ''}">${ptile(p.supply)}<span class="ni">${p.ni}</span><b>${p.name}</b>${p.in ? '<span class="in">no kit</span>' : ''}</div>`).join('')}</div>` : ''}</div>`;
+const OFF = [
+  ['Freio a disco · Volvo FH', ['Trocar pastilha de freio'], [['Pastilha de freio Volvo FH', '4 un', 'R$ 210,00'], ['Sensor de desgaste', '2 un', 'R$ 64,00']], 'R$ 968,00'],
+  ['Revisão 30 mil km · antigo', [], [['Óleo 15W40 mineral', '36 L', 'R$ 21,00', 1], ['Filtro de óleo lubrificante', '2 un', 'R$ 98,00'], ['Filtro de diesel separador', '1 un', 'R$ 112,00']], 'R$ 1.064,00'],
+];
+const ptile = (supply) => `<span class="ptile ${supply ? 'supply' : 'part'}" title="${supply ? 'Insumo' : 'Peça'}">${I(supply ? 'drop' : 'package', 's12')}</span>`;
+const pl = (n) => `${n} ${n === 1 ? 'peça' : 'peças'}`;
+const icon = () => `<span class="ic-icon"><i></i><i></i><span>${I('stack', 's20')}</span></span>`;
+const svcText = (svcs) => svcs.length === 0
+  ? '<span class="ell" style="font-style:italic">Sem serviço</span>'
+  : `${I('wrench', 's14')}<span class="ell" title="${svcs.join(', ')}">${svcs[0]}</span>${svcs.length > 1 ? `<b>+${svcs.length - 1}</b>` : ''}`;
+const menu = (off) => `<div class="fx-menu">${off
+  ? `<div class="it hl"><span class="ii">${I('arrow-counter-clockwise')}</span><span>Reativar kit<small>Volta para o Solicitar peças</small></span></div><div class="it"><span class="ii">${I('pencil-simple')}</span><span>Editar kit<small>Nome, serviços e peças</small></span></div>`
+  : `<div class="it"><span class="ii">${I('pencil-simple')}</span><span>Editar kit<small>Nome, serviços e peças</small></span></div><div class="it d hl"><span class="ii">${I('x-circle')}</span><span>Desativar kit<small>Sai do pedido de peças; o histórico fica</small></span></div>`}</div>`;
+const actions = (open, off) => `<div class="ic-a">${open ? menu(off) : ''}<span class="ic-ab ${open ? 'on' : ''}">Ações${I(open ? 'caret-down' : 'caret-right', 's16')}</span></div>`;
+const filters = (state) => `<div class="frow">${F.input({ icon: 'magnifying-glass', placeholder: 'Buscar kit pelo nome' })}<span class="grow"></span>${state === 'off' ? `<span style="font-size:14px;font-weight:600;color:hsl(var(--primary))">Ativos</span>` : `<span style="font-size:14px;font-weight:600;color:hsl(var(--muted-foreground))">Inativos · 2</span>`}</div>`;
 const pageTop = (action) => `<div class="sp-top">${F.tabs(TABS, 'Kits')}<span class="grow"></span>${action || ''}</div>`;
+const confirm = (name) => F.dialog({ size: 'sm', title: `Desativar o kit ${name}?`, body: `<div class="facts">
+    <div><span class="fi" style="background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))">${I('x-circle', 's14')}</span><span>Sai do Solicitar peças e da previsão de peças da preventiva.</span></div>
+    <div><span class="fi" style="background:hsl(var(--success-soft));color:hsl(var(--success-ink))">${I('check', 's14')}</span><span>Os pedidos já feitos com ele continuam como estão.</span></div>
+    <div><span class="fi" style="background:hsl(var(--primary-soft));color:hsl(var(--primary))">${I('arrow-counter-clockwise', 's14')}</span><span>Dá para reativar depois, em Inativos.</span></div></div>`,
+  foot: `<div class="fx-dfb">${F.btn('Cancelar', { variant: 'outline' })}${F.btn('Desativar kit', { variant: 'danger' })}</div>` });
+const screen = (state, cards, n) => `<div class="sp">${pageTop(F.btn('Novo kit', { icon: 'plus' }))}${filters(state, n)}<div style="flex:1;min-height:0;overflow:auto"><div class="igrid">${cards}</div></div>${state === 'confirm' ? confirm('Lanterna traseira') : ''}</div>`;
+
+const WHEN = ['03/12/2026', '28/11/2026', '14/11/2026', '02/10/2026', '30/09/2026', '11/09/2026'];
+const costOr = (o, value) => (o.noCost ? ['Atualizado', o.when] : ['Custo total', value]);
+
+/* A: V1 as is */
+const cardA = ([n, svcs, parts, cost], o = {}) => `<div class="icard ${o.off ? 'muted' : ''}"><span class="ic-badge ${o.off ? 'muted' : 'primary'}">${o.off ? 'Inativo' : 'Ativo'}</span>
+  <div class="ic-h">${icon()}<div class="ic-tg r"><h4 title="${n}">${n}</h4><p>${pl(parts.length)}</p></div></div>
+  <div class="ic-c fix">${parts.slice(0, 4).map(([pn, q, price]) => `<div class="ic-ci"><span class="l" title="${pn}">${pn}</span><span class="v">${q}</span>${o.noCost ? '' : `<span class="v">${price}</span>`}</div>`).join('')}${parts.length > 4 ? `<span class="ic-more">+ ${pl(parts.length - 4)}</span>` : ''}</div>
+  <div class="ic-f"><div class="ic-fi"><span>Serviço</span><b title="${svcs.join(', ')}">${svcs.length ? svcs[0] + (svcs.length > 1 ? ` +${svcs.length - 1}` : '') : 'Nenhum'}</b></div><div class="ic-fi r"><span>${costOr(o, cost)[0]}</span><b>${costOr(o, cost)[1]}</b></div></div>
+  ${actions(o.open, o.off)}</div>`;
+
+/* B: name left, services under it */
+const cardB = ([n, svcs, parts, cost], o = {}) => `<div class="icard ${o.off ? 'muted' : ''}">${o.off ? '<span class="ic-badge muted">Inativo</span>' : ''}
+  <div class="ic-h tight">${icon()}<div class="ic-tg"><h4 title="${n}">${n}</h4><p>${svcText(svcs)}</p></div></div>
+  <div class="ic-c fix" style="height:116px;padding:12px 20px">${parts.slice(0, 3).map(([pn, q, , sup]) => `<div class="ic-ci">${ptile(sup)}<span class="l" title="${pn}" style="color:hsl(var(--foreground))">${pn}</span><span class="v" style="color:hsl(var(--foreground));font-weight:600">${q}</span></div>`).join('')}${parts.length > 3 ? `<span class="ic-more" style="padding-left:28px">+ ${pl(parts.length - 3)}</span>` : ''}</div>
+  <div class="ic-f" style="padding:12px 20px"><div class="ic-fi"><span>Peças</span><b>${parts.length}</b></div><div class="ic-fi r"><span>${costOr(o, cost)[0]}</span><b>${costOr(o, cost)[1]}</b></div></div>
+  ${actions(o.open, o.off)}</div>`;
+
+/* C: labelled fields, no part list */
+const cardC = ([n, svcs, parts, cost], o = {}) => `<div class="icard ${o.off ? 'muted' : ''}">${o.off ? '<span class="ic-badge muted">Inativo</span>' : ''}
+  <div class="ic-h tight">${icon()}<div class="ic-tg"><h4 title="${n}">${n}</h4></div></div>
+  <div class="ic-fields"><div><p>Serviços</p><span title="${svcs.join(', ')}">${svcs.length ? svcs[0] + (svcs.length > 1 ? ` +${svcs.length - 1}` : '') : 'Nenhum'}</span></div><div><p>Peças</p><span>${parts.length}</span></div><div><p>${costOr(o, cost)[0]}</p><span>${costOr(o, cost)[1]}</span></div></div>
+  ${actions(o.open, o.off)}</div>`;
+
+const render = (card) => (s) => {
+  if (s === 'load') return `<div class="sp">${pageTop(F.btn('Novo kit', { icon: 'plus' }))}${filters('list', '…')}<div class="igrid">${Array.from({ length: 6 }, () => F.sk('100%', 304, 8)).join('')}</div></div>`;
+  if (s === 'off') return screen('off', OFF.map((k, i) => card(k, { off: 1, open: false, when: WHEN[i + 3] })).join(''), 6);
+  return screen(s === 'nocost' ? 'list' : s, KITS.map((k, i) => card(k, { open: s === 'menu' && i === 4, noCost: s === 'nocost', when: WHEN[i] })).join(''), 6);
+};
+
+const kitTable = () => `<div class="box"><div class="khead"><span>Peça</span><span>Quantidade</span><span>Custo</span><span></span></div>${KIT.map((p) => `<div class="line"><div class="nm">${ptile(p.supply)}<span class="ni">${p.ni}</span><b title="${p.name}">${p.name}</b></div><div class="qty">${I('minus-bold', 's14')}<span>${p.q} <small>${p.u}</small></span>${I('plus', 's14')}</div><div class="cost">${p.cost}</div><span class="rm">${I('x', 's14')}</span></div>`).join('')}</div>`;
+const kitFoot = (empty, o = {}) => `<div class="foot"><span class="mut"><b>${empty ? 0 : 4}</b> peças</span><span class="mut" style="border-left:1px solid hsl(var(--border));padding-left:12px">custo estimado <b>${empty ? 'R$ 0,00' : 'R$ 487,80'}</b></span><span class="grow"></span>${F.btn('Descartar', { variant: 'outline', disabled: !o.dirty })}${F.btn(o.save || 'Salvar kit', { icon: 'check', disabled: !o.dirty })}</div>`;
 
 F.bind({
-  a: (s) => {
-    const sel = s === 'none' ? 'Regulagem de freio' : 'Troca de lona de freio';
-    if (s === 'zero') {
-      return `<div class="sp">${pageTop()}<div class="col" style="flex:1"><div class="col-b" style="align-items:center;justify-content:center">${F.empty({ icon: 'stack', title: 'Nenhum tipo de serviço ainda', hint: 'O kit é de um tipo de serviço. Cadastre os tipos de serviço primeiro e volte aqui para montar os kits.', action: F.btn('Ir para Tipos de serviço', { variant: 'secondary', icon: 'arrow-right' }) })}</div></div></div>`;
-    }
-    const list = s === 'load'
-      ? Array.from({ length: 9 }, () => `<div class="svc">${F.sk('70%', 14)}<span class="grow"></span>${F.sk(58, 18, 99)}</div>`).join('')
-      : GROUPS.map(([cat, items]) => `<span class="lbl">${cat}</span>${items.map(([n, c]) => `<div class="svc ${n === sel ? 'on' : ''}"><div class="nm"><b title="${n}">${n}</b></div>${c ? `<span class="kitpill">${I('stack', 's12')}${c} ${c === 1 ? 'peça' : 'peças'}</span>` : '<span class="kitpill none">Sem kit</span>'}</div>`).join('')}`).join('');
-    const right = s === 'load'
-      ? `<div class="col"><div class="col-h">${F.sk(240, 18)}</div><div class="col-b">${F.sk('100%', 40, 10)}${Array.from({ length: 4 }, () => F.sk('100%', 36, 8)).join('')}</div></div>`
-      : s === 'none'
-        ? `<div class="col"><div class="col-h"><div class="grow"><h3>Regulagem de freio</h3><span class="sub">Freios · marca no eixo · 11 OS em 90 dias</span></div></div><div class="col-b">${addField(false)}${emptyKit('Busque acima as peças que este serviço costuma usar e ajuste a quantidade. Serviço sem kit continua funcionando: as peças são pedidas uma a uma.')}</div>${kitFoot(true)}</div>`
-        : `<div class="col"><div class="col-h"><div class="grow"><h3>Troca de lona de freio</h3><span class="sub">Freios · marca no eixo e no lado · 42 OS em 90 dias</span></div></div><div class="col-b">${addField(s === 'add')}${kitTable()}<div class="hint">${I('info', 's14')}<span>A quantidade é para um serviço feito uma vez. No pedido, quem pede ajusta se o caso for diferente.</span></div></div>${kitFoot(false, { dirty: s === 'add', remove: true })}</div>`;
-    return `<div class="sp">${pageTop()}
-      <div class="sp-body" style="grid-template-columns:minmax(260px,.75fr) minmax(0,1.6fr)">
-        <div class="col"><div class="col-h" style="flex-direction:column;align-items:stretch;gap:8px">${F.input({ icon: 'magnifying-glass', placeholder: 'Buscar tipo de serviço' })}<div style="display:flex;gap:6px">${F.fchip('Todos', { on: 1, size: 'sm' })}${F.fchip('Com kit', { size: 'sm', count: 7 })}${F.fchip('Sem kit', { size: 'sm', count: 3 })}</div></div><div class="col-b" style="gap:2px">${list}</div></div>
-        ${right}
-      </div></div>`;
-  },
-  b: (s) => {
+  a: render(cardA),
+  b: render(cardB),
+  c: render(cardC),
+  e: (s) => {
     if (s === 'zero') {
       return `<div class="sp">${pageTop(F.btn('Novo kit', { icon: 'plus' }))}<div class="col" style="flex:1"><div class="col-b" style="align-items:center;justify-content:center">${F.empty({ icon: 'stack', title: 'Nenhum kit ainda', hint: 'Um kit junta as peças que costumam ser pedidas juntas. No Solicitar peças, ele entra inteiro num toque.', action: F.btn('Criar o primeiro kit', { icon: 'plus' }) })}</div></div></div>`;
     }
-    if (s === 'list') {
-      const kits = [
-        ['Troca de lona · eixo', ['Troca de lona de freio'], [['Lona de freio 4516 Fras-le', '4 un'], ['Rebite de lona 8x12', '32 un'], ['Mola de retorno da sapata', '4 un'], ['Graxa de rolamento 1 kg', '1 kg', 1]], 'R$ 487,80', 'há 2 dias'],
-        ['Freio completo · eixo', ['Trocar tambor de freio', 'Substituir cinta de freio'], [['Tambor de freio 16,5"', '2 un'], ['Lona de freio 4516 Fras-le', '4 un'], ['Rebite de lona 8x12', '32 un'], ['Mola de retorno da sapata', '4 un'], ['Graxa de rolamento 1 kg', '1 kg', 1]], 'R$ 2.141,00', 'há 1 mês'],
-        ['Revisão 40 mil km · Scania R450', ['Troca de óleo do motor', 'Trocar filtro de ar'], [['Óleo 15W40 semissintético', '38 L', 1], ['Filtro de óleo lubrificante', '2 un'], ['Filtro de diesel separador', '1 un'], ['Filtro de ar primário Scania', '1 un']], 'R$ 1.392,00', 'há 1 mês'],
-        ['Limpeza do box', [], [['Estopa branca 1 kg', '2 kg', 1], ['Desengraxante 5 L', '1 un', 1], ['Luva nitrílica', '10 par', 1]], 'R$ 96,40', 'há 2 meses'],
-        ['Lanterna traseira', ['Trocar lâmpada de lanterna'], [['Lâmpada 24V 21W', '2 un'], ['Soquete de lanterna', '1 un']], 'R$ 24,90', 'há 2 meses'],
-        ['Fueiro', ['Trocar fueiro'], [['Fueiro 2,4 m', '1 un'], ['Pino trava do fueiro', '2 un']], 'R$ 640,00', 'há 3 meses'],
-        ['Socorro na estrada', [], [['Lâmpada 24V 21W', '4 un'], ['Abraçadeira nylon', '20 un', 1], ['Fita isolante', '2 un', 1]], 'R$ 58,30', 'há 3 meses'],
-      ];
-      const SHOW = 3;
-      const svcLine = (svcs) => svcs.length === 0
-        ? `<span class="kc-svc none">Sem serviço</span>`
-        : `<span class="kc-svc" title="${svcs.join(', ')}">${I('wrench', 's12')}<span>${svcs[0]}</span>${svcs.length > 1 ? `<b>+${svcs.length - 1}</b>` : ''}</span>`;
-      const card = ([n, svcs, parts, cost, when]) => `<div class="kc"><div class="kc-h">${F.tile('primary', 'stack')}<div class="kc-t"><b title="${n}">${n}</b>${svcLine(svcs)}</div><span class="kc-menu">${I('dots-three')}</span></div>
-        <div class="kc-parts">${parts.slice(0, SHOW).map(([pn, q, sup]) => `<div class="kc-p">${ptile(sup)}<span class="pn" title="${pn}">${pn}</span><span class="q">${q}</span></div>`).join('')}${parts.length > SHOW ? `<div class="kc-more">+ ${parts.length - SHOW} ${parts.length - SHOW === 1 ? 'peça' : 'peças'}</div>` : ''}</div>
-        <div class="kc-f"><span>${parts.length} ${parts.length === 1 ? 'peça' : 'peças'} · <b>${cost}</b></span><span>${when}</span></div></div>`;
-      return `<div class="sp">${pageTop(F.btn('Novo kit', { icon: 'plus' }))}
-        <div style="display:flex;gap:10px;align-items:center">${F.input({ icon: 'magnifying-glass', placeholder: 'Buscar kit por nome, serviço ou peça' })}${F.fchip('Todos', { on: 1, count: 7 })}${F.fchip('Com serviço', { count: 5 })}${F.fchip('Sem serviço', { count: 2 })}</div>
-        <div style="flex:1;min-height:0;overflow:auto"><div class="kgrid">${kits.map(card).join('')}</div></div></div>`;
-    }
     const isNew = s === 'new';
-    const head = `<div class="kit-meta">
+    const off = s === 'off';
+    const head = `${off ? F.notice('warning', 'x-circle', '<b>Kit desativado.</b> Não aparece no Solicitar peças nem na previsão da preventiva.', F.btn('Reativar kit', { variant: 'outline', size: 'sm', icon: 'arrow-counter-clockwise' })) : ''}<div class="kit-meta">
         <div style="flex:1;min-width:240px;max-width:380px">${F.input({ label: 'Nome do kit', required: 1, placeholder: 'Ex.: Troca de lona · eixo', value: isNew ? '' : 'Troca de lona · eixo', state: isNew ? 'focus' : '' })}</div>
         <div class="svcs"><span class="svcs-l">Serviços <small>opcional</small></span><div class="svcs-f">${isNew ? '<span class="ph">Nenhum: o kit fica disponível para qualquer pedido</span>' : `<span class="chip">${I('wrench', 's12')}Troca de lona de freio${I('x', 's12')}</span>`}<span class="addsvc">${I('plus', 's14')}Ligar a um serviço</span></div></div>
       </div>`;
@@ -225,16 +236,8 @@ F.bind({
     return `<div class="sp"><div class="sp-top"><span class="sp-back">${I('arrow-left')}Kits</span><b style="font:700 15px Sora">${isNew ? 'Novo kit' : 'Troca de lona · eixo'}</b></div>${head}
       <div class="sp-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)">
         <div class="col"><div class="col-b">${F.input({ icon: 'magnifying-glass', placeholder: 'Buscar peça por nome ou NI', value: 'lona' })}<span class="lbl">${I('package', 's14')}Resultados</span>${search}</div></div>
-        <div class="col"><div class="col-h"><h3 class="grow">Peças do kit</h3>${isNew ? '' : F.badge('4 peças', { variant: 'secondary', size: 'sm' })}</div><div class="col-b">${isNew ? `<div class="empty-c">${F.tile('primary', 'stack', 'lg')}<b>Kit sem peças</b>Busque à esquerda e adicione as peças que vão juntas.</div>` : kitTable()}</div>${kitFoot(isNew, { dirty: !isNew, remove: !isNew, save: isNew ? 'Criar kit' : 'Salvar kit' })}</div>
+        <div class="col"><div class="col-h"><h3 class="grow">Peças do kit</h3>${isNew ? '' : F.badge('4 peças', { variant: 'secondary', size: 'sm' })}</div><div class="col-b">${isNew ? `<div class="empty-c">${F.tile('primary', 'stack', 'lg')}<b>Kit sem peças</b>Busque à esquerda e adicione as peças que vão juntas.</div>` : kitTable()}</div>${kitFoot(isNew, { dirty: s === 'edit', save: isNew ? 'Criar kit' : 'Salvar kit' })}</div>
       </div></div>`;
-  },
-  c: (s) => {
-    const parts = { 'Troca de lona de freio': 'Lona 4516 × 4 · Rebite × 32 · Mola × 4 · Graxa × 1 kg', 'Substituir cinta de freio': 'Cinta 16,5" × 2 · Rebite × 24 · Mola × 4', 'Trocar tambor de freio': 'Tambor 16,5" × 2 · Lona 4516 × 4 · Rebite × 32 · +2', 'Troca de óleo do motor': 'Óleo 15W40 × 38 L · Filtro de óleo × 2 · Filtro de diesel × 1', 'Trocar filtro de ar': 'Filtro de ar × 1', 'Trocar lâmpada de lanterna': 'Lâmpada 24V 21W × 1', 'Trocar fueiro': 'Fueiro 2,4 m × 1 · Pino trava × 2' };
-    const groups = GROUPS.map(([cat, items]) => `<span class="lbl">${cat}</span><div class="cgrid">${items.map(([n, c]) => c
-      ? `<div class="kcard ${s === 'edit' && n === 'Troca de lona de freio' ? 'on' : ''}"><div class="t">${F.tile('primary', 'stack')}<b title="${n}">${n}</b><span class="kitpill">${c} ${c === 1 ? 'peça' : 'peças'}</span></div><div class="parts" title="${parts[n]}">${parts[n]}</div></div>`
-      : `<div class="kcard none"><div class="t">${F.tile('muted', 'stack')}<b style="color:hsl(var(--muted-foreground))">${n}</b>${F.btn('Montar kit', { variant: 'ghost', size: 'sm', icon: 'plus' })}</div><div class="parts">Sem kit</div></div>`).join('')}</div>`).join('');
-    const side = s === 'edit' ? `<div class="side"><div class="col-h"><div class="grow"><h3>Troca de lona de freio</h3><span class="sub">Freios · 42 OS em 90 dias</span></div>${I('x')}</div><div class="col-b">${addField(false)}${kitTable()}</div>${kitFoot(false, { dirty: true, remove: true })}</div>` : '';
-    return `<div class="sp">${pageTop()}<div style="display:flex;gap:10px;align-items:center">${F.input({ icon: 'magnifying-glass', placeholder: 'Buscar kit por serviço ou peça' })}${F.fchip('Todos', { on: 1 })}${F.fchip('Sem kit', { count: 3 })}</div><div style="flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px">${groups}</div>${side}</div>`;
   },
 });
 </script>

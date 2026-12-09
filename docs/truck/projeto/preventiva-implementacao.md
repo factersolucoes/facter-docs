@@ -80,7 +80,7 @@ Telemetria (Sascar, Autotrac, Cobli) e conformidade (atrasou, adiantou, vida út
 | `work_order_services` | Existe, **sem posição** e sem origem | 0036 |
 | Sessões e designações | Existem (`work_order_service_assignments`, `work_sessions`); a 2.4 ainda aparece ⬜ no plano, mas o código já tem iniciar, pausar e concluir | 0037, 0038 |
 | `service_types.location_kinds text[]` | Existe (`none, vehicle, side, directional, axle, wheel, structural`) | 0013 e seguintes |
-| `service_type_parts` (kit, `default_qty`) | Existe no contexto `stock` (`service-parts-kit`), quantidade fixa | 0040 |
+| `part_kits` (kit com nome, peças e serviços, [ADR-023](../engenharia/adrs/adr-023-kit-de-pecas-com-nome.md)) | Existe no contexto `stock` (`part-kits`), quantidade fixa; substituiu `service_type_parts` | 0088, 0089 |
 | `part_requests` | Existe | 0039 |
 | `shifts`, `shift_segments`, `boxes` por base | Existem; turno **sem base** | 0009, 0033 |
 | `meter_readings`, `meter_installs` | **Não existem** (só no schema v2) | |
