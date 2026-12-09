@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordens de serviço · lista · 3 modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.pg{display:flex;flex-direction:column;gap:12px;height:100%;min-height:0;position:relative}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grow{flex:1}
+.scroll{flex:1;min-height:0;overflow:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mut{color:hsl(var(--muted-foreground))}
+.os{font:700 14px Sora;color:hsl(var(--primary));font-variant-numeric:tabular-nums;white-space:nowrap}
+.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.whos{display:inline-flex}.whos .fx-ini{width:22px;height:22px;border-radius:6px;font-size:9.5px}.whos .fx-ini+.fx-ini{margin-left:-4px;box-shadow:0 0 0 2px hsl(var(--card))}
+.whos .fx-ini .dot{width:8px;height:8px;border-width:1.5px}
+.pbar{display:block;height:6px;border-radius:99px;background:hsl(var(--muted));overflow:hidden}.pbar i{display:block;height:100%;border-radius:99px;background:hsl(var(--primary))}
+.pbar.ok i{background:hsl(var(--success))}
+
+/* A: V1 card, redone */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px;align-content:start;padding-bottom:24px}
+.acard{border:1px solid hsl(var(--border));border-radius:14px;background:hsl(var(--card));overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.acard.e-d{box-shadow:inset 3px 0 0 0 hsl(var(--danger))}.acard.e-w{box-shadow:inset 3px 0 0 0 hsl(var(--warning))}
+.ach{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:hsl(var(--muted)/.55)}
+.ach .id{flex:1;min-width:0}
+.ach .id .t{display:flex;align-items:center;gap:8px;min-width:0}
+.ach .id .t b{font:700 17px Sora;white-space:nowrap}
+.ach .id .t .fx-comp{flex:none}
+.ach .id .s{font-size:12.5px;color:hsl(var(--muted-foreground));margin-top:2px}
+.ach .r{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.acb{padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.acb .pb{font-weight:600;font-size:14px}
+.afields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.afields div{min-width:0}.afields p{font-size:11.5px;font-weight:600;color:hsl(var(--foreground)/.75)}.afields span{display:flex;align-items:center;gap:4px;font-size:13px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acf{margin-top:auto;display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid hsl(var(--border)/.7)}
+.acf .by{display:flex;align-items:center;gap:8px;min-width:0}.acf .by .fx-ini{width:28px;height:28px;border-radius:8px;font-size:10.5px}
+.acf .by small{display:block;font-size:11px;color:hsl(var(--muted-foreground));line-height:1.2}.acf .by b{font-size:13px;font-weight:600;white-space:nowrap}
+.times{display:flex;gap:6px;margin-left:auto}
+.tm{display:flex;flex-direction:column;align-items:flex-start;padding:3px 9px;border-radius:8px;background:hsl(var(--muted)/.6);line-height:1.25}
+.tm small{font-size:10.5px;color:hsl(var(--muted-foreground))}.tm b{font:700 12.5px Sora;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tm.now{background:hsl(var(--primary-soft))}.tm.now b{color:hsl(var(--primary-ink))}
+.tm.now.w{background:hsl(var(--warning-soft))}.tm.now.w b{color:hsl(var(--warning-ink))}
+.live{display:inline-flex;align-items:center;gap:5px;font:600 12px Inter;color:hsl(var(--primary-ink));font-variant-numeric:tabular-nums;white-space:nowrap}
+.live i{width:7px;height:7px;border-radius:99px;background:currentColor;box-shadow:0 0 0 3px hsl(var(--primary)/.15)}
+.live.w{color:hsl(var(--warning-ink))}.live.w i{box-shadow:0 0 0 3px hsl(var(--warning)/.18)}
+.live.q{color:hsl(var(--muted-foreground))}.live.q i{box-shadow:none}
+
+/* B: list + day panel */
+.bwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:12px}
+.bwrap.closed{grid-template-columns:minmax(0,1fr)}
+.bmain{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
+.blist{border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));overflow:hidden}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 84px 164px 196px 16px;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid hsl(var(--border))}
+.brow:first-child{border-top:0}
+.brow:hover{background:hsl(var(--muted)/.4)}
+.brow.e-d{box-shadow:inset 3px 0 0 0 hsl(var(--danger))}.brow.e-w{box-shadow:inset 3px 0 0 0 hsl(var(--warning))}
+.brow .l1{display:flex;align-items:center;gap:8px;font-weight:600;min-width:0}.brow .l1 .vid{display:inline-flex;align-items:center;gap:7px;flex:none;color:hsl(var(--muted-foreground))}.brow .l1 .vid b{font:700 15px Sora;color:hsl(var(--foreground))}.brow .l1 .vid .fx-comp{flex:none}
+.brow .l2{display:flex;align-items:center;gap:6px;font-size:12.5px;color:hsl(var(--muted-foreground));margin-top:4px;min-width:0}
+.brow .l2 b{color:hsl(var(--foreground)/.85);font-weight:600;white-space:nowrap}.brow .l2 .fx-dot{margin:0}.brow .l2 .fx-comp{flex:none}
+.rprog{display:flex;align-items:center;gap:10px;min-width:0}
+.rprog .fx-ring b{font-size:10.5px}
+.rprog .rt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rprog .rt b{font-size:12.5px;font-weight:600;white-space:nowrap}
+.rprog .rt small{font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.rprog .wk{display:flex;align-items:center;gap:6px}
+.brow .prog{display:flex;flex-direction:column;gap:5px;min-width:0}
+.brow .prog .h{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}
+.brow .prog .h span{color:hsl(var(--muted-foreground));white-space:nowrap}
+.brow .st{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
+.brow .st b{font:700 15px Sora;font-variant-numeric:tabular-nums;color:hsl(var(--warning-ink));white-space:nowrap}.brow .st b.d{color:hsl(var(--danger-ink))}.brow .st b.q{color:hsl(var(--foreground)/.75)}
+.brow .os.osb{font-size:13px}
+.brow .st .tt2{text-transform:none;letter-spacing:0;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.brow .st .tt2.s b{font:600 12.5px Sora;color:hsl(var(--foreground)/.8)}
+.boxc{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;border-radius:6px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font:600 12.5px Inter;white-space:nowrap;flex:none}
+.boxc.none{background:hsl(var(--muted));color:hsl(var(--muted-foreground));font-weight:500}
+.brow .l2{gap:8px}
+.brow .st small{font-size:11px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.brow .car{color:hsl(var(--muted-foreground)/.5)}
+.bside{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+.panel{border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card))}
+.panel-h{display:flex;align-items:center;gap:8px;padding:12px 14px 8px}
+.panel-h h3{font:700 14px Sora;flex:1}
+.panel-h small{font-size:12px;color:hsl(var(--muted-foreground))}
+.day{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 14px 14px}
+.day div{border-radius:10px;background:hsl(var(--muted)/.5);padding:8px 10px}
+.day div.w2{grid-column:span 2;display:flex;align-items:baseline;gap:8px}
+.day span{display:block;font-size:11.5px;color:hsl(var(--muted-foreground))}
+.day b{font:700 18px Sora;font-variant-numeric:tabular-nums}
+.day b.ok{color:hsl(var(--success-ink))}
+.day small{font-size:11.5px;color:hsl(var(--muted-foreground))}
+.feed{display:flex;flex-direction:column;padding:0 14px 10px}
+.fe{display:flex;gap:10px;padding:8px 0;border-top:1px solid hsl(var(--border)/.6);font-size:12.5px;line-height:1.4}
+.fe:first-child{border-top:0}
+.fe .fx-tile{width:26px;height:26px;border-radius:8px;flex:none}
+.fe b{font-weight:600}.fe .os2{font-weight:600;color:hsl(var(--primary))}
+.fe small{display:block;color:hsl(var(--muted-foreground));font-size:11.5px}
+.pbtn{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;border:1px solid hsl(var(--border));background:hsl(var(--card));color:hsl(var(--muted-foreground))}
+.pbtn.on{color:hsl(var(--primary));border-color:hsl(var(--primary)/.4);background:hsl(var(--primary)/.05)}
+
+/* C: board */
+.board{flex:1;min-height:0;display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.board .fx-kb-col{min-width:250px}
+.board .fx-kb-b{min-height:0}
+.board .fx-kb-h .tile{width:8px;height:8px;border-radius:99px}
+.kc{display:flex;flex-direction:column;gap:8px;padding:12px;cursor:pointer}
+.kc .r1{display:flex;align-items:center;gap:6px}
+.kc .r2{display:flex;align-items:center;gap:8px;min-width:0}.kc .r2 b{font:700 15px Sora;white-space:nowrap}.kc .r2 .fx-comp{flex:none}
+.kc .pb{font-size:13px;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kc .meta{font-size:12px;color:hsl(var(--muted-foreground))}
+.kc .pr{display:flex;align-items:center;gap:8px;font-size:12px}.kc .pr .pbar{flex:1}
+.kc .ft{display:flex;align-items:center;gap:8px;padding-top:8px;border-top:1px solid hsl(var(--border)/.6)}
+.fx-kb-card.e-d{box-shadow:inset 3px 0 0 0 hsl(var(--danger)),0 2px 8px -2px hsl(var(--foreground)/.08)}.fx-kb-card.e-w{box-shadow:inset 3px 0 0 0 hsl(var(--warning)),0 2px 8px -2px hsl(var(--foreground)/.08)}
+.fx-kb-card{padding:0}
+.kmore{font-size:12.5px;font-weight:600;color:hsl(var(--primary));text-align:center;padding:6px}
+
+/* phone */
+.phl{display:flex;flex-direction:column;gap:10px;padding-bottom:80px}
+.pcard{border:1px solid hsl(var(--border));border-radius:14px;background:hsl(var(--card));overflow:hidden}
+.pcard.e-d{box-shadow:inset 3px 0 0 0 hsl(var(--danger))}.pcard.e-w{box-shadow:inset 3px 0 0 0 hsl(var(--warning))}
+.pcard .h{display:flex;align-items:center;gap:8px;padding:10px 12px;background:hsl(var(--muted)/.5)}
+.pcard .b{padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.pcard .b .v{display:flex;align-items:center;gap:6px;font-size:12.5px;color:hsl(var(--muted-foreground))}.pcard .b .v b{color:hsl(var(--foreground)/.85)}
+.pcard .f{display:flex;align-items:center;gap:6px;padding:8px 12px;border-top:1px solid hsl(var(--border)/.7)}
+.figs{display:flex;flex-direction:column;padding:0 14px 8px}.fig{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid hsl(var(--border)/.6)}.fig:first-child{border-top:0}.fig .fx-tile{width:26px;height:26px;border-radius:8px}.fig>span:not(.fx-tile){flex:1;font-size:12.5px;line-height:1.25;color:hsl(var(--foreground)/.8)}.fig b{font:700 15px Sora;white-space:nowrap}
+.pday{display:flex;gap:8px;overflow-x:auto}
+.pday div{flex:none;border:1px solid hsl(var(--border));border-radius:10px;background:hsl(var(--card));padding:6px 10px}
+.pday span{display:block;font-size:11px;color:hsl(var(--muted-foreground))}.pday b{font:700 16px Sora}
+.pseg{display:flex;gap:6px;overflow-x:auto}
+.pseg span{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:99px;border:1px solid hsl(var(--border));background:hsl(var(--card));font-size:13px;font-weight:500;color:hsl(var(--muted-foreground))}
+.pseg span.on{border-color:hsl(var(--primary));color:hsl(var(--primary));background:hsl(var(--primary)/.05)}
+.pseg span b{font-weight:600}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Ordens de serviço · lista · 3 modelos</h1>
+    <p>A lista de OS refeita olhando o V1. <b>O que vem do V1:</b> o cartão da OS com os <b>tempos de cada etapa</b> (na fila, em manutenção, pausada) e quem abriu; o <b>Resumo do dia</b> e as <b>Atividades recentes</b> ao lado da lista, num painel que recolhe; a aba <b>Todas</b>; e o <b>quadro</b> por situação. <b>O que muda em relação à tela de hoje:</b> o título sai do corpo (fica só na barra do topo, como manda o padrão de tela); a faixa "Na fila 8 · Em manutenção 4…" sai, porque repetia os números das abas; o botão <b>Abrir OS</b> sobe para a linha das abas; entram os filtros por base, prioridade e tipo; e cada OS mostra o <b>andamento dos serviços</b> e <b>quem está trabalhando</b>. Os dois últimos pedem campos novos na lista da API (contagem de serviços e executores ativos por OS).</p>
+    <div class="meta"><span>Aprovado (B) · 09/12/2026 · implementado</span><span>Notebook e tablet (gestão), celular</span><span>Menu → Ordens de serviço</span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Cartão do V1, refeito</a><a href="#b"><b>B</b> Lista com o painel do dia</a><a href="#c"><b>C</b> Quadro por situação</a></nav>
+
+  <section class="sc" id="a"><h2><span class="tag">A</span>Cartão do V1, refeito</h2>
+    <p class="why">O cartão do V1 em duas colunas, com o visual do Truck. No topo, o número da OS, o veículo ou conjunto, há quanto tempo está na etapa atual (ao vivo) e a situação. No meio, o problema relatado e quatro campos rotulados: tipo, prioridade, onde está (base e box) e quando abriu. No pé, quem abriu e os tempos de cada etapa, com a etapa atual destacada. Lê bem cada OS, mas cabem umas seis por tela.</p>
+    <div class="states" data-for="a"><button data-s="all" aria-pressed="true">Todas</button><button data-s="work" aria-pressed="false">Em manutenção</button><button data-s="load" aria-pressed="false">Carregando</button><button data-s="empty" aria-pressed="false">Vazio</button><button data-s="nomatch" aria-pressed="false">Sem resultado</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="780"><div data-render="a" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="a" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Lista com o painel do dia · aprovado em 09/12/2026</h2>
+    <p class="why">A lista densa de hoje, que serve para comparar muitas OS no notebook, com o que o V1 tinha de melhor ao lado: o <b>Hoje</b> (entraram, liberadas, paradas há mais de 2 dias e o tempo médio parado) e as <b>Atividades recentes</b> da oficina. O painel recolhe pelo botão ao lado do Abrir OS e a escolha fica salva. Cada linha ganha o <b>andamento</b> (um anel com os serviços prontos de quantos, "2/5") e <b>quem está trabalhando</b>; à direita, o tempo parado e, embaixo, há quanto tempo está na etapa atual. No tablet o painel começa recolhido; no celular ele não aparece e o Abrir OS vira o botão flutuante. <b>Na implementação</b> o Hoje virou uma lista (ícone, rótulo e número por linha), porque os quadrinhos não cabiam na largura do painel. A linha começa pelo veículo ou conjunto, sem o problema relatado (ele fica no detalhe da OS); embaixo, o box em destaque e as placas. O número da OS vem depois, antes do andamento. À direita, o tempo parado no total e, embaixo, o tempo na etapa atual, cada um com o seu nome.</p>
+    <div class="states" data-for="b"><button data-s="all" aria-pressed="true">Todas</button><button data-s="work" aria-pressed="false">Em manutenção</button><button data-s="closed" aria-pressed="false">Painel recolhido</button><button data-s="filter" aria-pressed="false">Filtro de prioridade</button><button data-s="load" aria-pressed="false">Carregando</button><button data-s="empty" aria-pressed="false">Vazio</button><button data-s="nomatch" aria-pressed="false">Sem resultado</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="780"><div data-render="b" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Tablet deitado</div><fx-app device="tablet-l" section="os" console eyebrow="Oficina" title="Ordens de serviço"><div data-render="b" data-device="tablet"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="b" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="c"><h2><span class="tag">C</span>Quadro por situação</h2>
+    <p class="why">O quadro do V1: uma coluna por situação (na fila, em manutenção, pausadas e concluídas hoje), cada OS num cartão com o tempo na etapa, o veículo, o problema, o box e o andamento. Mostra o gargalo de relance (muita coisa na fila, poucas em manutenção). Os cartões <b>não se arrastam</b>: começar pede o box e pausar pede o motivo, então a mudança de situação continua dentro da OS. "Lista" e "Quadro" trocam no topo; a lista é a de hoje. No celular o quadro vira abas.</p>
+    <div class="states" data-for="c"><button data-s="board" aria-pressed="true">Quadro</button><button data-s="load" aria-pressed="false">Carregando</button><button data-s="nomatch" aria-pressed="false">Sem resultado</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="780"><div data-render="c" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="c" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+const STAGE = { queued: 'na fila', in_maintenance: 'em manutenção', paused: 'pausada', finished: 'concluída' };
+// stage: time in the current stage; stop: total stopped; times: [fila, manutenção, pausada]
+const ROWS = [
+  { n: 'OS-000012', set: '22208', fronts: ['working', 'working', 'done'], plates: 'PTK1C31 · PTK2C32 · PTK3C33', problem: 'Checklist apontou avarias na estrutura', kind: 'Corretiva', prio: 'low', base: 'Base Curitiba', box: 'Box 3', status: 'in_maintenance', stage: '6h 10min', stop: '8d 23h', opened: '30/11, 14:02', by: 'Rafael Lima', times: ['8d 16h', '6h 10min', null], svc: [2, 5], who: [['Carlos Souza', 'busy']] },
+  { n: 'OS-000011', set: '22207', fronts: ['waiting', 'waiting', 'waiting'], plates: 'PTK8B28 · PTK9B29 · PTK0C30', problem: 'Motorista relatou barulho na suspensão', kind: 'Corretiva', prio: 'critical', base: 'Base Curitiba', box: null, status: 'queued', stage: '8d 23h', stop: '8d 23h', opened: '30/11, 13:40', by: 'Rafael Lima', times: ['8d 23h', null, null], svc: [0, 3], who: [] },
+  { n: 'OS-000010', set: '22206', fronts: ['waiting', 'waiting', 'waiting'], plates: 'PTK5B25 · PTK6B26 · PTK7B27', problem: 'Folga e desgaste vistos na portaria', kind: 'Corretiva', prio: 'critical', base: 'Base Curitiba', box: null, status: 'queued', stage: '8d 23h', stop: '8d 23h', opened: '30/11, 13:12', by: 'Marina Costa', times: ['8d 23h', null, null], svc: [0, 2], who: [] },
+  { n: 'OS-000009', plate: 'DLY1J07', fleet: '812', problem: 'Vazamento no circuito do freio', kind: 'Corretiva', prio: 'high', base: 'Base Curitiba', box: 'Box 7', status: 'in_maintenance', stage: '1h 25min', stop: '1d 4h', opened: '08/12, 08:30', by: 'Marina Costa', times: ['1d 2h', '1h 25min', null], svc: [1, 4], who: [['Ana Lima', 'busy'], ['Bruno Reis', 'busy']] },
+  { n: 'OS-000008', plate: 'RTF6K38', fleet: '540', problem: 'Preventiva de 50 mil km', kind: 'Preventiva', prio: 'medium', base: 'Base Ponta Grossa', box: 'Box 2', status: 'paused', stage: '3h 40min', stop: '2d 1h', opened: '07/12, 10:15', by: 'Rafael Lima', times: ['5h', '1d 16h', '3h 40min'], svc: [4, 6], who: [], block: 'Esperando peça' },
+  { n: 'OS-000007', set: '22205', fronts: ['working', 'done', 'left'], plates: 'PTK2B22 · PTK3B23 · PTK4B24', problem: 'Preparar para a próxima safra', kind: 'Corretiva', prio: 'medium', base: 'Base Curitiba', box: 'Box 1', status: 'in_maintenance', stage: '2d 3h', stop: '3d 8h', opened: '06/12, 07:50', by: 'Marina Costa', times: ['1d 5h', '2d 3h', null], svc: [7, 9], who: [['Diego Alves', 'busy']] },
+  { n: 'OS-000006', plate: 'QRT4B22', fleet: '301', problem: 'Troca de óleo e filtros', kind: 'Preventiva', prio: 'low', base: 'Base Curitiba', box: null, status: 'queued', stage: '40min', stop: '40min', opened: '09/12, 12:52', by: 'Rafael Lima', times: ['40min', null, null], svc: [0, 2], who: [] },
+];
+const COUNTS = { all: 7, queued: 3, in_maintenance: 3, paused: 1, finished: 2 };
+const TABS = [['Todas', COUNTS.all], ['Fila', COUNTS.queued], ['Em manutenção', COUNTS.in_maintenance], ['Pausadas', COUNTS.paused], ['Concluídas', COUNTS.finished]];
+const edge = (r) => (r.prio === 'critical' ? 'e-d' : r.prio === 'high' ? 'e-w' : '');
+const ident = (r, w, short) => (r.set ? `<b>${short ? '' : 'Conjunto '}${r.set}</b>${F.comp(r.fronts, w || Math.min(16 * r.fronts.length, 64))}` : `<b>${r.plate}</b>`);
+const vehSub = (r) => (r.set ? `<span class="trunc" title="${r.plates}">${r.plates}</span>` : `<span>frota ${r.fleet}</span>`);
+const boxChip = (r) => (r.box ? `<span class="boxc">${I('garage', 's14')}${r.box}</span>` : '');
+const where = (r) => `${r.base}${r.box ? ' · ' + r.box : ''}`;
+const live = (r) => `<span class="live ${r.status === 'paused' ? 'w' : r.status === 'queued' ? 'q' : ''}"><i></i>${STAGE[r.status]} há ${r.stage}</span>`;
+const prog = (r) => `<span class="pbar ${r.svc[0] === r.svc[1] ? 'ok' : ''}"><i style="width:${r.svc[1] ? (r.svc[0] / r.svc[1]) * 100 : 0}%"></i></span>`;
+const whos = (r) => (r.who.length ? `<span class="whos" title="${r.who.map((w) => w[0]).join(', ')} trabalhando">${r.who.map((w) => F.initials(w[0], w[1])).join('')}</span>` : '');
+const block = (r) => (r.block ? `<span class="fx-badge warning label fx-bsm">${I('package', 's12')}${r.block}</span>` : '');
+const rowsOf = (s) => (s === 'work' ? ROWS.filter((r) => r.status === 'in_maintenance') : s === 'filter' ? ROWS.filter((r) => r.prio === 'critical' || r.prio === 'high') : ROWS);
+const tabOf = (s) => (s === 'work' ? 'Em manutenção' : 'Todas');
+const search = (s, w) => `<div style="${w ? `width:${w}px` : 'flex:1;min-width:220px'};display:flex">${F.search('Buscar por nº, placa ou frota', { value: s === 'nomatch' ? 'PTK9Z99' : '' }).replace('class="fx-searchf ', 'style="flex:1;height:36px" class="fx-searchf ')}</div>`;
+const filters = (s) => `<div class="chips">${F.fchip('Base: todas', { menu: 1 })}${s === 'filter' ? F.fchip('Prioridade: Crítica, Alta', { on: 1, removable: 1 }) : F.fchip('Prioridade: todas', { menu: 1 })}${F.fchip('Tipo: todos', { menu: 1 })}</div>`;
+const listState = (s, skH) => {
+  if (s === 'load') return `<div style="display:flex;flex-direction:column;gap:10px">${[1, 2, 3, 4].map(() => F.sk('100%', skH || 72, 12)).join('')}</div>`;
+  if (s === 'empty') return F.empty({ icon: 'wrench', title: 'Nenhuma OS aberta', hint: 'Quando um veículo chega para manutenção, a OS aparece aqui. Abra pela recepção ou pelo botão Abrir OS.', action: F.btn('Abrir OS', { icon: 'plus' }) });
+  if (s === 'nomatch') return F.empty({ icon: 'magnifying-glass', title: 'Nenhuma OS com “PTK9Z99”', hint: 'Confira a placa ou busque pelo número da OS ou da frota.', action: F.btn('Limpar busca', { variant: 'outline' }) });
+  return null;
+};
+
+/* ---------- A ---------- */
+const cardA = (r) => {
+  const t = r.times;
+  const cur = { queued: 0, in_maintenance: 1, paused: 2 }[r.status];
+  const tm = (i, l) => (t[i] ? `<span class="tm ${i === cur ? 'now' + (i === 2 ? ' w' : '') : ''}"><small>${l}</small><b>${t[i]}</b></span>` : '');
+  return `<div class="acard ${edge(r)}">
+    <div class="ach"><div class="id"><div class="t"><span class="os">${r.n}</span><span class="fx-dot" style="margin:0"></span>${ident(r)}</div><div class="s trunc">${r.set ? r.plates : 'frota ' + r.fleet}</div></div>
+      <div class="r">${F.status(r.status)}${live(r)}</div></div>
+    <div class="acb"><div class="pb trunc" title="${r.problem}">${r.problem}</div>
+      <div class="afields"><div><p>Tipo</p><span>${r.kind}</span></div><div><p>Prioridade</p><span>${r.prio === 'critical' || r.prio === 'high' ? F.prio(r.prio) : ({ medium: 'Média', low: 'Baixa' })[r.prio]}</span></div><div><p>Onde está</p><span title="${where(r)}">${r.box || r.base}</span></div><div><p>Aberta em</p><span>${I('calendar-blank', 's14')}${r.opened}</span></div></div></div>
+    <div class="acf"><span class="by">${F.initials(r.by)}<span><small>Aberta por</small><b>${r.by}</b></span></span><span class="times">${tm(0, 'Na fila')}${tm(1, 'Em manutenção')}${tm(2, 'Pausada')}</span></div>
+  </div>`;
+};
+const phoneCard = (r, o = {}) => `<div class="pcard ${edge(r)}"><div class="h"><span class="os">${r.n}</span><span class="grow"></span>${F.status(r.status)}</div>
+  <div class="b">${o.noProblem ? '' : `<b style="font-size:14px">${r.problem}</b>`}<span class="v">${I(r.set ? 'link-simple' : 'truck', 's14')}${r.set ? `<b>${o.noProblem ? '' : 'Conjunto '}${r.set}</b>${F.comp(r.fronts, 48)}` : `<b>${r.plate}</b> · frota ${r.fleet}`}</span>${o.noProblem ? `<span class="v">${boxChip(r)}</span>` : `<span class="v">${I('map-pin', 's14')}${where(r)}</span>`}
+  ${o.prog ? `<span class="v" style="gap:8px">${F.ring(r.svc[0], r.svc[1], 32)}<span style="white-space:nowrap">serviços prontos</span><span class="grow"></span>${whos(r)}</span>` : ''}</div>
+  <div class="f">${F.kind(r.kind)}${F.prio(r.prio)}<span class="grow"></span>${live(r)}</div></div>`;
+const phoneTop = (s, extra = '') => `<div style="display:flex;flex-direction:column;gap:10px">${F.search('Buscar nº, placa ou frota', { value: s === 'nomatch' ? 'PTK9Z99' : '' }).replace('class="fx-searchf ', 'style="height:44px" class="fx-searchf ')}<div class="pseg">${TABS.map(([l, n]) => `<span class="${l === tabOf(s) ? 'on' : ''}">${l}<b>${n}</b></span>`).join('')}</div>${extra}</div>`;
+const fab = `<span class="fx-efab">${I('plus', 's20')}Abrir OS</span>`;
+
+const renderA = (s, dev) => {
+  if (dev === 'phone') {
+    const st = listState(s, 150);
+    return `<div class="phl">${phoneTop(s)}${st || rowsOf(s).map((r) => phoneCard(r)).join('')}</div>${fab}`;
+  }
+  const st = listState(s, 200);
+  return `<div class="pg"><div class="bar">${F.dtabs(TABS, tabOf(s))}<span class="grow"></span>${F.btn('Abrir OS', { icon: 'plus' })}</div>
+    <div class="bar">${search(s)}${filters(s)}</div>
+    <div class="scroll">${st ? (s === 'load' ? `<div class="agrid">${[1, 2, 3, 4].map(() => F.sk('100%', 210, 14)).join('')}</div>` : st) : `<div class="agrid">${rowsOf(s).map(cardA).join('')}</div>`}</div></div>`;
+};
+
+/* ---------- B ---------- */
+const rowB = (r) => `<div class="brow ${edge(r)}">
+  <div style="min-width:0"><div class="l1"><span class="vid" title="${r.set ? r.plates : ''}">${I(r.set ? 'link-simple' : 'truck', 's16')}${ident(r, 56, 1)}</span>${F.kind(r.kind)}${F.prio(r.prio)}${block(r)}</div>
+    <div class="l2">${boxChip(r)}${r.set ? `<span class="trunc" style="flex:0 1 auto" title="${r.plates}">${r.plates}</span>` : `<span>frota ${r.fleet}</span>`}</div></div>
+  <span class="os osb">${r.n}</span>
+  <div class="rprog">${F.ring(r.svc[0], r.svc[1], 40)}<span class="rt"><b>${r.svc[0] === r.svc[1] ? 'serviços prontos' : r.svc[0] ? 'serviços prontos' : 'nenhum pronto'}</b>${whos(r) ? `<span class="wk">${whos(r)}<small>trabalhando</small></span>` : `<small>${r.status === 'queued' ? 'na fila' : 'ninguém agora'}</small>`}</span></div>
+  <div class="st"><span class="tt2"><small>parado</small><b class="${r.prio === 'critical' ? 'd' : r.status === 'queued' && r.prio === 'low' ? 'q' : ''}">${r.stop}</b></span><span class="tt2 s">${r.status === 'queued' ? '<small>esperando box</small>' : `<small>${STAGE[r.status]}</small><b>${r.stage}</b>`}</span></div>
+  ${I('caret-right', 's16 car')}</div>`;
+const FEED = [
+  ['primary', 'play', '<b>Carlos Souza</b> começou Reforço da longarina', 'OS-000012', 'há 6 min'],
+  ['warning', 'pause', '<b>Diego Alves</b> pausou Troca de lona: esperando peça', 'OS-000008', 'há 22 min'],
+  ['success', 'check', '<b>Ana Lima</b> concluiu Troca de flexível', 'OS-000009', 'há 41 min'],
+  ['muted', 'wrench', '<b>Rafael Lima</b> abriu a OS do caminhão QRT4B22', 'OS-000006', 'há 1 h'],
+  ['success', 'sign-out', '<b>Marina Costa</b> liberou a carreta PTK4B24', 'OS-000007', 'há 2 h'],
+];
+const side = () => `<aside class="bside">
+  <div class="panel"><div class="panel-h"><h3>Hoje</h3><small>ter., 09/12</small></div>
+    <div class="figs"><div class="fig">${F.tile('primary', 'sign-in')}<span>Entraram</span><b style="">3</b></div><div class="fig">${F.tile('success', 'check-circle')}<span>Liberadas</span><b style="color:hsl(var(--success-ink))">2</b></div><div class="fig">${F.tile('danger', 'warning')}<span>OS paradas há mais de 2 dias</span><b style="color:hsl(var(--danger-ink))">4</b></div><div class="fig">${F.tile('muted', 'clock')}<span>Tempo médio parado das OS abertas</span><b style="">3d 2h</b></div></div></div>
+  <div class="panel"><div class="panel-h"><h3>Atividades recentes</h3></div>
+    <div class="feed">${FEED.map(([tone, ic, txt, os, when]) => `<div class="fe">${F.tile(tone, ic)}<span>${txt}<small><span class="os2">${os}</span> · ${when}</small></span></div>`).join('')}</div></div></aside>`;
+const renderB = (s, dev) => {
+  if (dev === 'phone') {
+    const st = listState(s, 160);
+    const day = `<div class="pday"><div><span>Entraram hoje</span><b>3</b></div><div><span>Liberadas hoje</span><b style="color:hsl(var(--success-ink))">2</b></div><div><span>Paradas +2 dias</span><b style="color:hsl(var(--danger-ink))">4</b></div><div><span>Tempo médio</span><b>3d 2h</b></div></div>`;
+    return `<div class="phl">${phoneTop(s)}${st || rowsOf(s).map((r) => phoneCard(r, { prog: 1, noProblem: 1 })).join('')}</div>${fab}`;
+  }
+  const closed = s === 'closed' || dev === 'tablet';
+  const st = listState(s, 72);
+  return `<div class="pg"><div class="bar">${F.dtabs(TABS, tabOf(s))}<span class="grow"></span><span class="pbtn ${closed ? '' : 'on'}" title="${closed ? 'Mostrar o painel do dia' : 'Recolher o painel do dia'}">${I(closed ? 'sidebar-simple' : 'sidebar-simple', 's16')}</span>${F.btn('Abrir OS', { icon: 'plus' })}</div>
+    <div class="bwrap ${closed ? 'closed' : ''}"><div class="bmain"><div class="bar">${search(s)}${filters(s)}</div>
+      <div class="scroll">${st || `<div class="blist">${rowsOf(s).map(rowB).join('')}</div>`}</div></div>${closed ? '' : side()}</div></div>`;
+};
+
+/* ---------- C ---------- */
+const kcard = (r) => F.kbCard(`<div class="kc">
+  <div class="r1"><span class="os" style="font-size:13px">${r.n}</span>${r.prio === 'critical' || r.prio === 'high' ? F.prio(r.prio) : ''}<span class="grow"></span>${live(r).replace(STAGE[r.status] + ' há ', '')}</div>
+  <div class="r2">${ident(r, 48)}</div>
+  <div class="pb" title="${r.problem}">${r.problem}</div>
+  <div class="meta">${r.kind} · ${where(r)}</div>
+  ${r.status === 'queued' ? '' : `<div class="pr"><span class="mut" style="white-space:nowrap">${r.svc[0]}/${r.svc[1]}</span>${prog(r)}${whos(r)}</div>`}
+  ${r.block ? `<div>${block(r)}</div>` : ''}</div>`, { state: edge(r) });
+const COLS = [['Na fila', 'queued', 'hsl(var(--muted-foreground))'], ['Em manutenção', 'in_maintenance', 'hsl(var(--primary))'], ['Pausadas', 'paused', 'hsl(var(--warning))'], ['Concluídas hoje', 'finished', 'hsl(var(--success))']];
+const DONE = [
+  { n: 'OS-000005', plate: 'RTE1J77', fleet: '210', problem: 'Troca de pastilhas', kind: 'Corretiva', prio: 'medium', base: 'Base Curitiba', box: 'Box 4', status: 'finished', stage: '2h', svc: [3, 3], who: [] },
+  { n: 'OS-000004', plate: 'SRK9H46', fleet: '118', problem: 'Lâmpada da lanterna queimada', kind: 'Corretiva', prio: 'low', base: 'Base Curitiba', box: 'Box 6', status: 'finished', stage: '5h', svc: [1, 1], who: [] },
+];
+const kcardDone = (r) => F.kbCard(`<div class="kc" style="opacity:.8"><div class="r1"><span class="os" style="font-size:13px">${r.n}</span><span class="grow"></span><span class="fx-badge success label fx-bsm">${I('check', 's12')}liberada há ${r.stage}</span></div><div class="r2">${ident(r)}</div><div class="pb">${r.problem}</div><div class="meta">${r.kind} · ${where(r)}</div></div>`);
+const toggle = (on) => F.seg(['Lista', 'Quadro'], on, { full: false });
+const renderC = (s, dev) => {
+  if (dev === 'phone') {
+    const st = s === 'load' ? listState('load', 150) : s === 'nomatch' ? listState('nomatch') : null;
+    return `<div class="phl">${F.search('Buscar nº, placa ou frota', { value: s === 'nomatch' ? 'PTK9Z99' : '' }).replace('class="fx-searchf ', 'style="height:44px" class="fx-searchf ')}<div class="pseg">${COLS.map(([l, k]) => `<span class="${k === 'in_maintenance' ? 'on' : ''}">${l}<b>${k === 'finished' ? 2 : ROWS.filter((r) => r.status === k).length}</b></span>`).join('')}</div>${st || ROWS.filter((r) => r.status === 'in_maintenance').map((r) => phoneCard(r, { prog: 1 })).join('')}</div>${fab}`;
+  }
+  const head = `<div class="bar">${toggle('Quadro')}${search(s, 340)}${filters(s)}<span class="grow"></span>${F.btn('Abrir OS', { icon: 'plus' })}</div>`;
+  if (s === 'nomatch') return `<div class="pg">${head}${listState('nomatch')}</div>`;
+  const body = COLS.map(([l, k, c]) => {
+    const items = k === 'finished' ? DONE : ROWS.filter((r) => r.status === k);
+    const cards = s === 'load' ? [1, 2].map(() => F.sk('100%', 150, 16)).join('') : items.map((r) => (k === 'finished' ? kcardDone(r) : kcard(r))).join('');
+    return F.kbCol({ title: `<span style="display:inline-flex;align-items:center;gap:8px"><i class="tile" style="display:inline-block;width:8px;height:8px;border-radius:99px;background:${c}"></i>${l}</span>`, count: s === 'load' ? '' : k === 'finished' ? 2 : items.length, body: cards, empty: 'Nenhuma OS', footer: k === 'finished' && s !== 'load' ? '<div class="kmore">Ver todas as concluídas</div>' : '' });
+  }).join('');
+  return `<div class="pg">${head}<div class="board">${body}</div></div>`;
+};
+
+F.bind({ a: renderA, b: renderB, c: renderC });
+</script>
+</body>
+</html>
