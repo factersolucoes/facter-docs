@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abrir OS · mais simples · 3 modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%;position:relative}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.mut{color:hsl(var(--muted-foreground))}
+.grow{flex:1}
+
+/* the OS list behind the dialog, just a hint */
+.behind{display:flex;flex-direction:column;gap:10px}
+.behind .r{height:58px;border-radius:12px;border:1px solid hsl(var(--border));background:hsl(var(--card))}
+
+/* dialog shell, as the DS dialog: title first, body, footer */
+.dlg{width:min(var(--w,780px),100%);max-height:100%;background:hsl(var(--card));border-radius:18px;box-shadow:0 24px 60px -20px hsl(230 30% 10%/.5);display:flex;flex-direction:column;overflow:hidden}
+.dlg.sheetd{width:100%;border-radius:22px 22px 0 0;max-height:94%}
+.dh{display:flex;align-items:flex-start;gap:12px;padding:18px 22px 14px;border-bottom:1px solid hsl(var(--border))}
+.dh .dt{flex:1;min-width:0}
+.dh .eyeb{font:700 11px Sora;letter-spacing:.07em;text-transform:uppercase;color:hsl(var(--primary))}
+.dh h3{font:800 20px/1.15 Sora;letter-spacing:-.02em;margin-top:3px}
+.dh p{font-size:13px;color:hsl(var(--muted-foreground));margin-top:4px}
+.dh .dx{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:hsl(var(--muted));color:hsl(var(--muted-foreground));flex:none}
+.db{flex:1;min-height:0;overflow:auto;padding:18px 22px}
+.df{display:flex;align-items:center;gap:10px;padding:12px 22px;border-top:1px solid hsl(var(--border));background:hsl(var(--muted)/.45)}
+.df .fnote{font-size:12.5px;color:hsl(var(--muted-foreground));min-width:0}
+.sheetd .df{flex-wrap:wrap;padding:10px 14px 22px}.sheetd .df .fnote{flex-basis:100%}.sheetd .df>.fx-btn,.sheetd .df .split{flex:1;height:46px}.sheetd .df .split .fx-btn{flex:1;height:46px}
+.sheetd .dh{padding:10px 16px 12px}.sheetd .db{padding:14px 16px}
+.grab{display:block;width:40px;height:4px;border-radius:99px;background:hsl(var(--border));margin:8px auto 0}
+
+/* pieces */
+.flbl{display:flex;align-items:center;gap:8px;font:700 11.5px Sora;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground));margin-bottom:8px}
+.flbl .opt{font:500 11.5px Inter;letter-spacing:0;text-transform:none}
+.sec+.sec{margin-top:18px}
+.srch{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:12px;border:1.5px solid hsl(var(--primary)/.45);box-shadow:0 0 0 4px hsl(var(--primary)/.1);background:hsl(var(--card));font-size:14.5px;color:hsl(var(--muted-foreground))}
+.srch .ic{color:hsl(var(--primary))}.srch b{font-weight:500;color:hsl(var(--foreground))}
+.res{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ritem{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid hsl(var(--border));background:hsl(var(--card))}
+.ritem .fx-tile{width:38px;height:38px;border-radius:11px}
+.ritem .tx{flex:1;min-width:0}.ritem .tx b{display:block;font:700 14.5px Sora}.ritem .tx>span{display:block;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.ritem.on{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.14)}
+.ttag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:99px;background:hsl(var(--muted));font:600 11px Inter;color:hsl(var(--foreground)/.75);margin-left:6px;vertical-align:2px}
+.units{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.unit{display:flex;flex-direction:column;min-width:108px;padding:6px 9px;border-radius:9px;border:1px solid hsl(var(--border));background:hsl(var(--background))}
+.unit b{font:700 12.5px Sora;display:flex;justify-content:space-between;gap:8px}.unit b small{font:600 10.5px Inter;color:hsl(var(--muted-foreground))}
+.unit span{font-size:11.5px;color:hsl(var(--muted-foreground))}
+.unit.lk{background:hsl(var(--warning-soft));border-color:hsl(var(--warning)/.4)}.unit.lk span{color:hsl(var(--warning-ink));font-weight:700}
+.chosen{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:hsl(var(--muted)/.55);border:1px solid hsl(var(--border))}
+.chosen .fx-tile{width:38px;height:38px;border-radius:11px;background:hsl(var(--card))}
+.chosen .tx{flex:1;min-width:0}.chosen .tx b{display:block;font:700 15px Sora}.chosen .tx>span{display:block;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.link{font-size:13px;font-weight:600;color:hsl(var(--primary));white-space:nowrap}
+.km{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border-radius:10px;border:1.5px solid hsl(var(--border));background:hsl(var(--card))}
+.km .kv{flex:1;font:700 15px Sora;font-variant-numeric:tabular-nums}.km .kv.phd{font:500 14px Inter;color:hsl(var(--muted-foreground))}
+.km small{font-size:12px;color:hsl(var(--muted-foreground))}
+.hint{font-size:12px;color:hsl(var(--muted-foreground));margin-top:6px}
+.ta{min-height:84px;padding:12px 14px;border-radius:12px;border:1.5px solid hsl(var(--border));background:hsl(var(--card));font-size:14.5px;line-height:1.5}
+.ta.focus{border-color:hsl(var(--primary));box-shadow:0 0 0 4px hsl(var(--primary)/.1)}
+.ta .phd{color:hsl(var(--muted-foreground))}
+.syms{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sym{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:99px;border:1px solid hsl(var(--border));background:hsl(var(--card));font-size:13px;font-weight:500}
+.sym .ic{color:hsl(var(--muted-foreground))}
+.sym.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font-weight:600}.sym.on .ic{color:hsl(var(--primary-ink))}
+.area{display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:28px;padding:0 11px;border-radius:99px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font-size:12.5px;font-weight:600}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chipb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:10px;border:1.5px solid hsl(var(--border));background:hsl(var(--card));font-size:13.5px;font-weight:600;color:hsl(var(--foreground)/.85)}
+.chipb .ic{color:hsl(var(--muted-foreground))}
+.chipb.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}.chipb.on .ic{color:hsl(var(--primary-ink))}
+.chipb.on.danger{border-color:hsl(var(--danger));background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))}
+.chipb.on.warning{border-color:hsl(var(--warning));background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.chipb.on.success{border-color:hsl(var(--success));background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.dim{opacity:.42;pointer-events:none}
+.split{display:inline-flex;border-radius:10px;overflow:hidden}
+.split .fx-btn{border-radius:0}.split .more{display:grid;place-items:center;width:40px;background:hsl(var(--primary));color:hsl(var(--primary-foreground));border-left:1px solid rgb(255 255 255/.25)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
+.cols>div:first-child{padding-right:22px;border-right:1px solid hsl(var(--border))}
+.stepper{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;font-weight:600;color:hsl(var(--muted-foreground))}
+.stepper .sn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:99px;background:hsl(var(--muted));font:700 11px Sora}
+.stepper .son{color:hsl(var(--foreground))}.stepper .son .sn{background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.stepper .sok .sn{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.stepper i{width:28px;height:1px;background:hsl(var(--border))}
+.defs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bmenu{position:absolute;right:22px;bottom:62px;width:270px;padding:6px;border-radius:12px;background:hsl(var(--card));border:1px solid hsl(var(--border));box-shadow:0 18px 40px -16px hsl(230 30% 10%/.45);z-index:30}
+.bmenu .mh{padding:6px 8px 4px;font:700 11px Sora;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.bmenu .mo{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px}.bmenu .mo.hl{background:hsl(var(--muted))}
+.bmenu .mo .fx-tile{width:32px;height:32px;border-radius:9px}
+.bmenu .mo b{display:block;font:700 13px Sora}.bmenu .mo span span{display:block;font-size:11.5px}
+.free{color:hsl(var(--success-ink))}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.sheetd .row2{grid-template-columns:minmax(0,1fr)}
+.popw{position:relative}.popw .bmenu{position:absolute;left:0;right:auto;bottom:calc(100% + 6px);width:220px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Abrir OS · mais simples · 3 modelos</h1>
+    <p>Hoje, abrir a OS de um conjunto passa por <b>quatro telas</b>: o que entra, o km do cavalo, o problema e a triagem (tipo e prioridade). Para um veículo só, são três. As três propostas cortam telas sem perder nenhum dado: o <b>km do cavalo</b> vai para junto do conjunto escolhido, o <b>problema</b> e a <b>triagem</b> ficam juntos, e tipo e prioridade já vêm marcados (<b>Corretiva</b> e <b>Média</b>, como hoje), então só se mexe quando é diferente. Os sintomas viram chips menores, o <b>resumo lateral</b> sai (ele só repetia o que está na tela) e o <b>microfone</b> sai até o ditado existir de verdade. Fica o botão dividido: <b>Abrir OS</b> manda para a fila; a seta ao lado abre e já começa num box livre.</p>
+    <div class="meta"><span>Em análise · 09/12/2026</span><span>Notebook e tablet (recepção), celular</span><span>Ordens de serviço → Abrir OS</span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Uma tela, duas colunas</a><a href="#b"><b>B</b> Duas etapas</a><a href="#c"><b>C</b> Uma coluna, o padrão já marcado</a></nav>
+
+  <section class="sc" id="a"><h2><span class="tag">A</span>Uma tela, duas colunas</h2>
+    <p class="why">Tudo numa tela só. À esquerda, <b>o que entra</b>: a busca e, depois de escolher, o conjunto com os veículos e o km do cavalo. À direita, <b>o que tem</b>: o relato, os sintomas, o tipo e a prioridade. Enquanto nada foi escolhido, a direita fica apagada. Bom no notebook e no tablet deitado: a pessoa vê a OS inteira antes de abrir. No celular as duas colunas viram uma, na mesma ordem.</p>
+    <div class="states" data-for="a"><button data-s="search" aria-pressed="true">Buscar</button><button data-s="set" aria-pressed="false">Conjunto escolhido</button><button data-s="filled" aria-pressed="false">Preenchido</button><button data-s="vehicle" aria-pressed="false">Veículo só</button><button data-s="held" aria-pressed="false">Veículo em outra OS</button><button data-s="start" aria-pressed="false">Abrir e começar</button><button data-s="nomatch" aria-pressed="false">Sem resultado</button><button data-s="load" aria-pressed="false">Carregando</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="760"><div data-render="a" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="a" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Duas etapas</h2>
+    <p class="why">O fluxo de hoje, com duas telas a menos. <b>1 · O que entra</b>: escolher o conjunto abre os veículos e o km do cavalo ali mesmo (a tela "Entrada do conjunto" some). <b>2 · O problema</b>: relato, sintomas, tipo e prioridade numa tela só (a "Triagem" some), com o veículo no topo. O diálogo fica estreito e cada tela tem uma pergunta só, o que ajuda no tablet em pé e no celular. Escolher um veículo só já passa direto para a etapa 2.</p>
+    <div class="states" data-for="b"><button data-s="search" aria-pressed="true">1 · Buscar</button><button data-s="set" aria-pressed="false">1 · Conjunto escolhido</button><button data-s="held" aria-pressed="false">1 · Veículo em outra OS</button><button data-s="problem" aria-pressed="false">2 · Problema</button><button data-s="filled" aria-pressed="false">2 · Preenchido</button><button data-s="nomatch" aria-pressed="false">Sem resultado</button><button data-s="load" aria-pressed="false">Carregando</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="760"><div data-render="b" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="b" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="c"><h2><span class="tag">C</span>Uma coluna, o padrão já marcado</h2>
+    <p class="why">A busca é a primeira coisa e, escolhido o conjunto, ela encolhe numa linha com "Trocar". Embaixo, numa coluna só: o km do cavalo, o relato com os sintomas e uma linha com <b>tipo e prioridade já marcados</b> (Corretiva · Média) em dois chips que abrem um menu, porque na maior parte das vezes ninguém muda. É a que pede menos toques: escolher, escrever o relato e abrir. O mesmo desenho serve no notebook, no tablet e no celular.</p>
+    <div class="states" data-for="c"><button data-s="search" aria-pressed="true">Buscar</button><button data-s="set" aria-pressed="false">Conjunto escolhido</button><button data-s="filled" aria-pressed="false">Preenchido</button><button data-s="change" aria-pressed="false">Mudar a prioridade</button><button data-s="vehicle" aria-pressed="false">Veículo só</button><button data-s="held" aria-pressed="false">Veículo em outra OS</button><button data-s="nomatch" aria-pressed="false">Sem resultado</button><button data-s="load" aria-pressed="false">Carregando</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="760"><div data-render="c" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="c" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+
+const SETS = [
+  { code: '22210', type: 'Tritrem', line: 'Engatado no cavalo RTA2F10', units: [['PTK7C37', 'Semirreboque'], ['PTK8C38', 'Semirreboque'], ['PTK9C39', 'Semirreboque']] },
+  { code: '22209', type: 'Tritrem', line: 'Sem cavalo engatado' },
+  { code: '22208', type: 'Bitrem', line: 'Engatado no cavalo QRS4D21' },
+];
+const SYMS = [['disc', 'puxando ao frear'], ['wrench', 'ruído metálico'], ['disc', 'não segura o freio'], ['wind', 'vazamento de ar'], ['lightning', 'luz no painel'], ['engine', 'superaquecendo'], ['engine', 'perdeu força'], ['wrench', 'batendo / folga'], ['tire', 'pneu / sulco']];
+const KINDS = [['wrench', 'Corretiva'], ['calendar-check', 'Preventiva'], ['clipboard-text', 'Inspeção'], ['arrows-clockwise', 'Revisão'], ['lightning', 'Emergência']];
+const PRIOS = [['Baixa', 'success', 'low'], ['Média', 'primary', 'medium'], ['Alta', 'warning', 'high'], ['Crítica', 'danger', 'critical']];
+const BOXES = [['Box 1', 'livre', 1], ['Box 2', 'ocupado · PTK2B22', 0], ['Box 5', 'livre', 1]];
+const RELATO = 'Puxando ao frear, vazamento de ar no 2º reboque';
+
+const behind = () => `<div class="behind">${[1, 2, 3, 4, 5, 6, 7].map(() => '<div class="r"></div>').join('')}</div>`;
+const shell = (dev, w, head, body, foot, extra = '') =>
+  dev === 'phone'
+    ? `${behind()}<div class="fx-overlay fx-bottom"><div class="dlg sheetd" style="position:relative"><i class="grab"></i>${head}<div class="db">${body}</div>${foot}${extra}</div></div>`
+    : `${behind()}<div class="fx-overlay"><div class="dlg" style="--w:${w}px;position:relative">${head}<div class="db">${body}</div>${foot}${extra}</div></div>`;
+const head = (title, desc, more = '') => `<div class="dh"><div class="dt"><div class="eyeb">Recepção</div><h3>${title}</h3>${desc ? `<p>${desc}</p>` : ''}${more}</div><span class="dx">${I('x')}</span></div>`;
+const foot = (note, o = {}) => `<div class="df">${o.back ? F.btn('Voltar', { variant: 'outline', icon: 'arrow-left' }) : ''}<span class="fnote grow">${note}</span>${o.next ? F.btn(o.next, { disabled: o.disabled }) : `<span class="split">${F.btn('Abrir OS', { icon: 'check', disabled: o.disabled })}<span class="more" title="Abrir e começar num box">${I('play')}</span></span>`}</div>`;
+const startMenu = (phone) => `<div class="bmenu" style="${phone ? 'right:14px;bottom:78px' : ''}"><div class="mh">Começar agora no box</div>${BOXES.map(([b, s, free], i) => `<div class="mo ${i === 0 ? 'hl' : ''}" style="${free ? '' : 'opacity:.5'}">${F.tile(free ? 'primary' : 'muted', 'garage')}<span class="grow"><b>${b}</b><span class="${free ? 'free' : 'mut'}">${s}</span></span>${free ? I('play', 's16') : ''}</div>`).join('')}</div>`;
+
+const search = (s, ph = 'Número do conjunto ou placa de um veículo') => `<div class="srch">${I('magnifying-glass', 's20')}${s === 'nomatch' ? '<b>22999</b>' : ph}</div>`;
+const unitsOf = (held) => `<div class="units">${SETS[0].units.map(([p, k], i) => `<div class="unit ${held && i === 1 ? 'lk' : ''}"><b>${p}<small>${i + 1}º</small></b><span>${held && i === 1 ? 'Em outra OS' : k}</span></div>`).join('')}</div>`;
+const setItem = (set, on, held) => `<div class="ritem ${on ? 'on' : ''}" style="${on ? 'flex-wrap:wrap' : ''}">${F.tile(on ? 'primary' : 'muted', 'link-simple')}<span class="tx"><b>Conjunto ${set.code}<span class="ttag">${set.type}</span></b><span>${set.line}</span></span>${on ? '' : I('caret-right', 's16 mut')}${on ? `<div style="flex-basis:100%">${unitsOf(held)}</div>` : ''}</div>`;
+const results = (s) => {
+  if (s === 'load') return `<div class="res">${[1, 2, 3].map(() => F.sk('100%', 60, 12)).join('')}</div>`;
+  if (s === 'nomatch') return `<div class="res">${F.empty({ icon: 'magnifying-glass', title: 'Nenhum conjunto encontrado para “22999”', hint: 'Confira o número do conjunto ou a placa, ou abra para um veículo só.' })}</div>`;
+  return `<div class="res">${SETS.map((x) => setItem(x, false)).join('')}</div>`;
+};
+const heldNotice = () => F.notice('warning', 'lock', 'PTK8C38 já está em outra OS aberta e só entra nesta quando a outra fechar. Os outros entram normalmente.');
+const chosenSet = (o = {}) => `<div class="chosen">${F.tile('muted', 'link-simple')}<span class="tx"><b>Conjunto 22210<span class="ttag">Tritrem</span></b><span>${o.held ? 'PTK7C37 · PTK9C39 entram' : 'PTK7C37 · PTK8C38 · PTK9C39'}</span></span><span class="link">Trocar</span></div>`;
+const chosenVehicle = () => `<div class="chosen">${F.tile('muted', 'truck')}<span class="tx"><b>DLY1J07</b><span>Cavalo mecânico · frota 812</span></span><span class="link">Trocar</span></div>`;
+const km = (label, filled, hint) => `<div><div class="flbl">${label}<span class="opt">opcional</span></div><div class="km">${I('gauge', 's16 mut')}<span class="kv ${filled ? '' : 'phd'}">${filled || 'Ex.: 285.400'}</span><small>km</small></div>${hint ? `<div class="hint">${hint}</div>` : ''}</div>`;
+const relato = (filled, focus) => `<div class="ta ${focus ? 'focus' : ''}">${filled ? RELATO : '<span class="phd">Descreva o que o motorista relatou</span>'}</div>`;
+const syms = (filled) => `<div class="syms">${SYMS.map(([ic, l]) => `<span class="sym ${filled && (l === 'puxando ao frear' || l === 'vazamento de ar') ? 'on' : ''}">${I(ic, 's14')}${l}</span>`).join('')}</div>${filled ? `<span class="area">${I('sparkle', 's14')}Área afetada: Freio</span>` : ''}`;
+const kinds = (on = 'Corretiva') => `<div class="chips2">${KINDS.map(([ic, l]) => `<span class="chipb ${l === on ? 'on' + (l === 'Emergência' ? ' danger' : '') : ''}">${I(ic, 's16')}${l}</span>`).join('')}</div>`;
+const prios = (on = 'Média') => `<div class="chips2">${PRIOS.map(([l, t]) => `<span class="chipb ${l === on ? 'on ' + t : ''}">${l}</span>`).join('')}</div>`;
+const sec = (label, inner, opt) => `<div class="sec"><div class="flbl">${label}${opt ? `<span class="opt">${opt}</span>` : ''}</div>${inner}</div>`;
+const singleLink = () => `<div style="margin-top:12px"><span class="link" style="color:hsl(var(--muted-foreground))">Abrir para um veículo só</span></div>`;
+const entering = (s) => (s === 'vehicle' ? 'DLY1J07 entra na fila' : s === 'held' ? '2 veículos entram · o cavalo fica fora' : '3 veículos entram · o cavalo fica fora');
+
+/* ---------- A ---------- */
+const renderA = (s, dev) => {
+  const picked = ['set', 'filled', 'vehicle', 'held', 'start'].includes(s);
+  const filled = s === 'filled' || s === 'start';
+  const left = !picked
+    ? `${sec('O que entra', search(s) + results(s))}${singleLink()}`
+    : s === 'vehicle'
+      ? `${sec('O que entra', chosenVehicle())}<div class="sec">${km('Km de entrada', '', 'Leitura do painel na chegada')}</div>`
+      : `${sec('O que entra', chosenSet({ held: s === 'held' }) + unitsOf(s === 'held'))}${s === 'held' ? `<div class="sec">${heldNotice()}</div>` : ''}<div class="sec">${km('Km do cavalo', filled ? '412.380' : '', 'O cavalo não entra na OS; o km dele fecha o período dos veículos.')}</div>`;
+  const right = `<div class="${picked ? '' : 'dim'}">${sec('O que tem', relato(filled, picked && !filled) + syms(filled))}${sec('Tipo', kinds())}${sec('Prioridade', prios(filled ? 'Alta' : 'Média'))}</div>`;
+  const note = picked ? entering(s) : 'Escolha o que entra';
+  const h = head('Abrir OS', 'Escolha o que entra e conte o que tem.');
+  if (dev === 'phone') return shell(dev, 0, h, `${left}<div style="height:18px"></div>${right}`, foot(note, { disabled: !picked }), s === 'start' ? startMenu(1) : '');
+  return shell(dev, 920, h, `<div class="cols"><div>${left}</div>${right}</div>`, foot(note, { disabled: !picked }), s === 'start' ? startMenu() : '');
+};
+
+/* ---------- B ---------- */
+const stepper = (n) => `<div class="stepper"><span class="${n === 1 ? 'son' : 'sok'}"><span class="sn">${n === 1 ? 1 : '✓'}</span> O que entra</span><i></i><span class="${n === 2 ? 'son' : ''}"><span class="sn">2</span> O problema</span></div>`;
+const renderB = (s, dev) => {
+  const step2 = s === 'problem' || s === 'filled';
+  if (!step2) {
+    const chosen = s === 'set' || s === 'held';
+    const body = chosen
+      ? `${search(s)}<div class="res">${setItem(SETS[0], true, s === 'held')}${s === 'held' ? heldNotice() : ''}<div style="padding:4px 2px 6px">${km('Km do cavalo ao deixar o conjunto', '', 'O cavalo não entra na OS; o km dele fecha o período dos veículos.')}</div>${setItem(SETS[1], false)}</div>`
+      : `${search(s)}${results(s)}${singleLink()}`;
+    return shell(dev, 640, head('O que entra na oficina', '', stepper(1)), body, foot(chosen ? entering(s) : 'Escolha o conjunto que entra', { next: 'Avançar', disabled: !chosen }));
+  }
+  const filled = s === 'filled';
+  const body = `${chosenSet()}${sec('O que o motorista relatou', relato(filled, !filled) + syms(filled))}${sec('Tipo', kinds())}${sec('Prioridade', prios(filled ? 'Alta' : 'Média'))}`;
+  return shell(dev, 640, head('O problema', '', stepper(2)), body, foot('', { back: 1 }));
+};
+
+/* ---------- C ---------- */
+const defaults = (change) => `<div class="defs">${F.fchip('Corretiva', { menu: 1, icon: 'wrench' })}${F.fchip(change ? 'Prioridade alta' : 'Prioridade média', { menu: 1, icon: 'flag', on: change })}</div>`;
+const prioMenu = () => `<div class="bmenu"><div class="mh">Prioridade</div>${PRIOS.map(([l, , p]) => `<div class="mo ${l === 'Alta' ? 'hl' : ''}">${F.prio(p)}<span class="grow"></span>${l === 'Alta' ? I('check', 's16') : ''}</div>`).join('')}</div>`;
+const renderC = (s, dev) => {
+  const picked = ['set', 'filled', 'vehicle', 'held', 'change'].includes(s);
+  const filled = s === 'filled' || s === 'change';
+  if (!picked) return shell(dev, 680, head('Abrir OS', 'Busque o conjunto ou a placa do veículo que chegou.'), `${search(s)}${results(s)}${singleLink()}`, '');
+  const what = s === 'vehicle' ? chosenVehicle() : chosenSet({ held: s === 'held' }) + unitsOf(s === 'held');
+  const kmRow = s === 'vehicle' ? km('Km de entrada', '', '') : km('Km do cavalo', filled ? '412.380' : '', '');
+  const body = `<div class="sec">${what}</div>${s === 'held' ? `<div class="sec">${heldNotice()}</div>` : ''}${sec('O que o motorista relatou', relato(filled, !filled) + syms(filled))}<div class="sec row2">${kmRow}<div class="popw"><div class="flbl">Tipo e prioridade</div>${defaults(s === 'change')}${s === 'change' ? prioMenu() : ''}</div></div>`;
+  return shell(dev, 680, head('Abrir OS', ''), body, foot(entering(s)));
+};
+
+F.bind({ a: renderA, b: renderB, c: renderC });
+</script>
+</body>
+</html>
