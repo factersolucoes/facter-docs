@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipos de manutenção · 3 modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%;position:relative}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.mut{color:hsl(var(--muted-foreground))}
+.grow{flex:1}
+
+/* settings frame: sections on the left, content on the right (SettingsLayout) */
+.tm-set{display:grid;grid-template-columns:260px minmax(0,1fr);height:100%;min-height:0;border-radius:14px;border:1px solid hsl(var(--border));background:hsl(var(--card));overflow:hidden}
+.tm-nav{border-right:1px solid hsl(var(--border));padding:16px 10px;display:flex;flex-direction:column;gap:2px;background:hsl(var(--muted)/.3)}
+.tm-nav h4{font:700 15px Inter;padding:2px 10px 10px}
+.tm-ni{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:10px}
+.tm-ni .ic{margin-top:2px;color:hsl(var(--muted-foreground))}
+.tm-ni b{display:block;font:600 13.5px Inter}.tm-ni span span{display:block;font-size:12px;color:hsl(var(--muted-foreground));line-height:1.35}
+.tm-ni.on{background:hsl(var(--card));box-shadow:0 1px 2px hsl(230 30% 10%/.08),inset 0 0 0 1px hsl(var(--border))}.tm-ni.on .ic{color:hsl(var(--primary))}
+.tm-ni .new{margin-left:auto;align-self:center;font:700 10px Inter;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:99px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.tm-main{min-width:0;overflow:auto;padding:22px 26px;position:relative}
+.tm-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px}
+.tm-head h3{font:700 19px Inter;letter-spacing:-.01em}.tm-head p{font-size:13.5px;color:hsl(var(--muted-foreground));margin-top:3px;max-width:620px}
+.tm-tabs{display:flex;gap:4px;border-bottom:1px solid hsl(var(--border));margin-bottom:16px;overflow:hidden}
+.tm-tab{padding:9px 12px;font-size:13.5px;font-weight:500;color:hsl(var(--muted-foreground));border-bottom:2px solid transparent;white-space:nowrap}
+.tm-tab.on{color:hsl(var(--foreground));font-weight:600;border-color:hsl(var(--primary))}
+.tm-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+
+/* model A: grouped list */
+.tm-grp+.tm-grp{margin-top:14px}
+.tm-gh{display:flex;align-items:center;gap:10px;padding:0 4px 8px}
+.tm-gh .fx-tile{width:30px;height:30px;border-radius:9px}
+.tm-gh b{font:600 14px Inter}.tm-gh small{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.tm-rows{border:1px solid hsl(var(--border));border-radius:12px;overflow:hidden}
+.tm-row{display:grid;grid-template-columns:minmax(0,1fr) 150px 36px;align-items:center;gap:12px;padding:10px 14px;font-size:14px}
+.tm-row+.tm-row{border-top:1px solid hsl(var(--border))}
+.tm-row .use{font-size:12.5px;color:hsl(var(--muted-foreground));text-align:right}
+.tm-row.base{background:hsl(var(--muted)/.35);color:hsl(var(--muted-foreground))}
+.tm-row.base b{font-weight:500;color:hsl(var(--foreground))}
+.tm-row .lockt{font-size:12px;color:hsl(var(--muted-foreground))}
+.tm-row.off{opacity:.55}
+.tm-dots{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;color:hsl(var(--muted-foreground))}
+.tm-emptyg{padding:10px 14px;font-size:13px;color:hsl(var(--muted-foreground));border:1px dashed hsl(var(--border));border-radius:12px;display:flex;align-items:center;gap:10px}
+
+/* model B: five cards */
+.tm-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tm-card{border:1px solid hsl(var(--border));border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;background:hsl(var(--card))}
+.tm-card .top{display:flex;align-items:center;gap:10px}
+.tm-card .top .fx-tile{width:36px;height:36px;border-radius:10px}
+.tm-card .top b{font:600 15px Inter;display:block}.tm-card .top small{font-size:12px;color:hsl(var(--muted-foreground))}
+.tm-card p{font-size:12.5px;color:hsl(var(--muted-foreground));line-height:1.45}
+.tm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tm-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 6px 0 11px;border-radius:99px;border:1px solid hsl(var(--border));background:hsl(var(--background));font-size:13px;font-weight:500}
+.tm-chip small{font-size:11.5px;color:hsl(var(--muted-foreground));font-weight:500}
+.tm-chip .x{display:grid;place-items:center;width:20px;height:20px;border-radius:99px;color:hsl(var(--muted-foreground))}
+.tm-chip.on{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.12)}
+.tm-add{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:99px;border:1px dashed hsl(var(--border));font-size:13px;font-weight:600;color:hsl(var(--primary))}
+.tm-inline{display:flex;align-items:center;gap:6px}
+.tm-inline .fx-input{flex:1;height:36px;padding:6px 10px}
+.tm-pop{position:absolute;z-index:6;width:220px;padding:6px;border-radius:12px;background:hsl(var(--popover,var(--card)));border:1px solid hsl(var(--border));box-shadow:0 16px 40px -12px hsl(230 30% 10%/.35)}
+.tm-pop .mo{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13.5px}.tm-pop .mo.hl{background:hsl(var(--muted))}.tm-pop .mo.d{color:hsl(var(--danger-ink,var(--danger)))}
+
+/* model C: table */
+.tm-tbl{border:1px solid hsl(var(--border));border-radius:12px;overflow:hidden}
+.tm-tr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 130px 110px 36px;align-items:center;gap:12px;padding:10px 14px;font-size:14px}
+.tm-tr+.tm-tr{border-top:1px solid hsl(var(--border))}
+.tm-tr.th{background:hsl(var(--muted)/.5);font:600 12px Inter;letter-spacing:.03em;text-transform:uppercase;color:hsl(var(--muted-foreground));padding:9px 14px}
+.tm-tr .num{text-align:right;font-variant-numeric:tabular-nums;color:hsl(var(--muted-foreground));font-size:13px}
+.tm-kind{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:99px;background:hsl(var(--muted));font-size:12.5px;font-weight:600}
+.tm-kind .ic{width:13px;height:13px}
+.tm-st{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
+.tm-st i{width:7px;height:7px;border-radius:99px;background:hsl(var(--success))}.tm-st.off i{background:hsl(var(--muted-foreground)/.5)}.tm-st.off{color:hsl(var(--muted-foreground))}
+
+/* dialog */
+.tm-dlg-h{display:flex;align-items:center;gap:14px;padding-right:36px}
+.tm-dlg-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:hsl(var(--primary));color:#fff;box-shadow:0 6px 14px -6px hsl(var(--primary)/.7);flex:none}
+.fx-dh.band{background:linear-gradient(hsl(var(--primary-soft)),hsl(var(--card)))}
+.tm-kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tm-k{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;border:1.5px solid hsl(var(--border));font-size:12.5px;font-weight:600;text-align:center}
+.tm-k .ic{color:hsl(var(--muted-foreground))}
+.tm-k.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}.tm-k.on .ic{color:hsl(var(--primary-ink))}
+.tm-lbl{font:600 12px Inter;color:hsl(var(--foreground));margin-bottom:8px}
+.tm-help{font-size:12px;color:hsl(var(--muted-foreground));margin-top:8px;line-height:1.45}
+
+/* phone */
+.tm-ph{height:100%;overflow:auto;padding:4px 2px}
+.tm-ph .tm-back{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:hsl(var(--primary));margin-bottom:10px}
+.tm-ph .tm-head h3{font-size:18px}
+.tm-ph .tm-row{grid-template-columns:minmax(0,1fr) auto 32px;padding:10px 12px}
+.tm-ph .tm-cards{grid-template-columns:minmax(0,1fr)}
+.tm-ph .tm-tr{grid-template-columns:minmax(0,1fr) auto 32px}.tm-ph .tm-tr .hide{display:none}
+.tm-ph .tm-tabs{overflow-x:auto}
+.fx-sheet .tm-kinds{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* preview of the open-OS select */
+.tm-prev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.tm-sel{border-radius:12px;border:1px solid hsl(var(--border));background:hsl(var(--card));box-shadow:0 16px 40px -12px hsl(230 30% 10%/.25);padding:4px;max-width:340px}
+.tm-sel .g{padding:8px 10px 4px;font:600 11px Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.tm-sel .o{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;font-size:13.5px}
+.tm-sel .o.hl{background:hsl(var(--muted))}
+.tm-sel .o .ic{color:hsl(var(--primary))}
+.tm-sel .o small{margin-left:auto;font-size:11.5px;color:hsl(var(--muted-foreground))}
+.tm-note{font-size:13.5px;line-height:1.55;color:hsl(var(--foreground)/.85)}
+.tm-note li{margin:6px 0 0 18px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Tipos de manutenção · 3 modelos</h1>
+    <p>Os cinco tipos da OS (<b>Corretiva, Preventiva, Inspeção, Revisão e Emergência</b>) seguem fixos, porque os indicadores contam por eles: custo corretiva × preventiva, disponibilidade e retrabalho. O que a empresa cadastra são <b>subtipos com o nome dela</b> (Elétrica, Funilaria, Socorro na estrada…), e cada subtipo <b>conta como</b> um dos cinco. Assim a recepção escolhe “Elétrica”, a OS mostra “Corretiva · Elétrica” e os números continuam comparáveis entre empresas. Fica em <b>Configurações</b>, com a permissão de quem já cuida dos catálogos. Subtipo usado em OS não se apaga: é <b>desativado</b> e some da lista de abrir OS, mas as OS antigas continuam com o nome.</p>
+    <div class="meta"><span>Em análise · 10/12/2026</span><span>Notebook (gestão), celular</span><span>Configurações → Tipos de manutenção</span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Aba em Catálogos, lista agrupada</a><a href="#b"><b>B</b> Seção própria, cinco cartões</a><a href="#c"><b>C</b> Seção própria, tabela</a><a href="#os">Na OS</a></nav>
+
+  <section class="sc" id="a"><h2><span class="tag">A</span>Aba em Catálogos, lista agrupada</h2>
+    <p class="why">Entra como mais uma aba de <b>Catálogos</b>, ao lado de Tipos de serviço e Categorias, que já é onde se cadastra o que a oficina usa. A lista vem <b>agrupada pelos cinco tipos fixos</b>: cada grupo começa pela linha do próprio tipo (cinza, com cadeado, sempre disponível) e embaixo os subtipos da empresa, com quantas OS usaram nos últimos 90 dias e o menu Editar / Desativar. “Novo tipo” abre um diálogo com o nome e o “Conta como”.</p>
+    <div class="states" data-for="a"><button data-s="list" aria-pressed="true">Lista</button><button data-s="new" aria-pressed="false">Novo tipo</button><button data-s="menu" aria-pressed="false">Menu da linha</button><button data-s="inactive" aria-pressed="false">Com desativado</button><button data-s="empty" aria-pressed="false">Sem subtipos</button><button data-s="load" aria-pressed="false">Carregando</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Catálogos" height="760"><div data-render="a" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="settings"><div data-render="a" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Seção própria, cinco cartões</h2>
+    <p class="why">Um item novo no menu de Configurações, <b>Tipos de manutenção</b>. A tela mostra os <b>cinco tipos como cartões</b>, cada um com uma linha do que ele significa nos indicadores e os subtipos como etiquetas. Para criar, “+ Adicionar” abre um campo ali mesmo no cartão (Enter salva), então o “Conta como” já vem do cartão e não precisa de diálogo. Tocar numa etiqueta abre Renomear / Desativar. É o mais rápido de montar no começo e deixa claro que os cinco são a base.</p>
+    <div class="states" data-for="b"><button data-s="list" aria-pressed="true">Cartões</button><button data-s="adding" aria-pressed="false">Adicionando</button><button data-s="menu" aria-pressed="false">Menu da etiqueta</button><button data-s="empty" aria-pressed="false">Sem subtipos</button><button data-s="load" aria-pressed="false">Carregando</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Tipos de manutenção" height="760"><div data-render="b" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="settings"><div data-render="b" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="c"><h2><span class="tag">C</span>Seção própria, tabela</h2>
+    <p class="why">O mesmo item novo em Configurações, mas no padrão de cadastro das outras telas: busca, filtro por tipo (Todos em cinza), tabela com <b>Nome · Conta como · OS em 90 dias · Situação</b> e menu por linha. “Novo tipo” abre o diálogo com o nome e o “Conta como” em cinco botões. Escala melhor quando a empresa tem muitos subtipos e quer achar e filtrar.</p>
+    <div class="states" data-for="c"><button data-s="list" aria-pressed="true">Tabela</button><button data-s="filter" aria-pressed="false">Filtrado: Corretiva</button><button data-s="new" aria-pressed="false">Novo tipo</button><button data-s="nomatch" aria-pressed="false">Sem resultado</button><button data-s="empty" aria-pressed="false">Sem subtipos</button><button data-s="load" aria-pressed="false">Carregando</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="settings" console eyebrow="Configurações" title="Tipos de manutenção" height="760"><div data-render="c" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="settings"><div data-render="c" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="os"><h2>Na OS, igual para os três modelos</h2>
+    <p class="why">O campo <b>Tipo de manutenção</b> do diálogo Abrir OS passa a listar os subtipos debaixo de cada tipo. O tipo sozinho continua lá (é o padrão, Corretiva). A OS guarda os dois: o tipo fixo, para os indicadores, e o subtipo, para o nome que a empresa usa.</p>
+    <div class="tm-prev">
+      <div class="tm-sel">
+        <div class="g">Corretiva</div>
+        <div class="o hl"><span class="ic s16" style="--i:url(https://api.iconify.design/ph/wrench.svg)"></span>Corretiva<small>padrão</small></div>
+        <div class="o" style="padding-left:34px">Elétrica</div>
+        <div class="o" style="padding-left:34px">Funilaria</div>
+        <div class="o" style="padding-left:34px">Mecânica geral</div>
+        <div class="g">Preventiva</div>
+        <div class="o"><span class="ic s16" style="--i:url(https://api.iconify.design/ph/calendar-check.svg)"></span>Preventiva</div>
+        <div class="o" style="padding-left:34px">Lubrificação</div>
+        <div class="g">Inspeção · Revisão · Emergência</div>
+        <div class="o"><span class="ic s16" style="--i:url(https://api.iconify.design/ph/clipboard-text.svg)"></span>Inspeção</div>
+        <div class="o"><span class="ic s16" style="--i:url(https://api.iconify.design/ph/arrows-clockwise.svg)"></span>Revisão</div>
+        <div class="o" style="padding-left:34px">Retífica de motor</div>
+        <div class="o"><span class="ic s16" style="--i:url(https://api.iconify.design/ph/lightning.svg)"></span>Emergência</div>
+        <div class="o" style="padding-left:34px">Socorro na estrada</div>
+      </div>
+      <div class="tm-note">
+        <b>O que muda por trás</b>
+        <ul>
+          <li>Tabela nova <code>maintenance_subtypes</code> (nome, <code>kind</code> fixo, ativo, por organização, com RLS) e <code>work_orders.subtype_id</code> opcional, com FK.</li>
+          <li>Na lista de OS e no detalhe, a etiqueta mostra <b>Corretiva · Elétrica</b>; o filtro de tipo continua pelos cinco.</li>
+          <li>Nome único por tipo dentro da empresa, sem diferença de acento e caixa.</li>
+          <li>Desativar não mexe nas OS antigas; reativar volta para a lista.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+const KINDS = [
+  ['corrective', 'Corretiva', 'wrench', 'Conserto do que quebrou ou falhou'],
+  ['preventive', 'Preventiva', 'calendar-check', 'Feita antes de quebrar, pelo plano'],
+  ['inspection', 'Inspeção', 'clipboard-text', 'Olhar e registrar, sem conserto previsto'],
+  ['overhaul', 'Revisão', 'arrows-clockwise', 'Revisão geral ou reforma grande'],
+  ['emergency', 'Emergência', 'lightning', 'Socorro ou parada na estrada'],
+];
+const SUBS = {
+  corrective: [['Elétrica', 14], ['Funilaria', 6], ['Mecânica geral', 31]],
+  preventive: [['Lubrificação', 9]],
+  inspection: [],
+  overhaul: [['Retífica de motor', 2]],
+  emergency: [['Socorro na estrada', 4]],
+};
+const NAV = [['users-three', 'Pessoas', 'Quem acessa e o que faz'], ['map-pin', 'Bases e boxes', 'Onde a oficina trabalha'], ['shield-check', 'Papéis', 'O que cada papel pode fazer'], ['device-tablet', 'Tablets', 'Tablets da oficina'], ['squares-four', 'Catálogos', 'Serviços, componentes e kits'], ['tire', 'Pneus', 'Número de fogo']];
+const useText = (n) => (n ? `${n} ${n > 1 ? 'OS' : 'OS'} em 90 dias` : 'Ainda sem OS');
+
+const frame = (dev, active, content, overlay = '', extraNav) => {
+  if (dev === 'phone') return `<div class="tm-ph"><div class="tm-back">${I('caret-left', 's14')}Configurações</div>${content}</div>${overlay}`;
+  const items = [...NAV];
+  if (extraNav) items.splice(5, 0, extraNav);
+  const nav = `<div class="tm-nav"><h4>Configurações</h4>${items.map(([ic, l, d]) => `<div class="tm-ni ${l === active ? 'on' : ''}">${I(ic, 's16')}<span><b>${l}</b><span>${d}</span></span>${extraNav && l === extraNav[1] ? '<span class="new">novo</span>' : ''}</div>`).join('')}</div>`;
+  return `<div class="tm-set">${nav}<div class="tm-main">${content}</div></div>${overlay}`;
+};
+const head = (title, desc, action = 'Novo tipo') => `<div class="tm-head"><div class="grow"><h3>${title}</h3><p>${desc}</p></div>${action ? F.btn(action, { icon: 'plus' }) : ''}</div>`;
+const loading = () => [1, 2, 3, 4].map(() => `<div style="margin-bottom:10px">${F.sk('100%', 52, 12)}</div>`).join('');
+
+function dialog(dev, o = {}) {
+  const body = `<div class="fx-input focus"><label>Nome *</label><span class="val">${o.name ?? 'Elétrica'}</span></div>
+    <div><div class="tm-lbl">Conta como *</div><div class="tm-kinds">${KINDS.map(([k, l, ic]) => `<span class="tm-k ${k === (o.kind ?? 'corrective') ? 'on' : ''}">${I(ic, 's20')}${l}</span>`).join('')}</div>
+    <div class="tm-help">É assim que a OS entra nos indicadores. Depois de usado em OS, o “Conta como” não muda: crie outro subtipo.</div></div>`;
+  const h = `<div class="fx-dh band"><div class="tm-dlg-h"><span class="tm-dlg-ic">${I('wrench', 's20')}</span><div><h3>Novo tipo de manutenção</h3><p>Aparece no Abrir OS debaixo do tipo escolhido.</p></div></div><span class="fx-x">${I('x')}</span></div>`;
+  const cons = `<p class="fx-cons2">${I('info', 's16')}<span>Na OS: <b>Corretiva · ${o.name ?? 'Elétrica'}</b></span></p>`;
+  const buttons = F.btn('Cancelar', { variant: 'outline' }) + F.btn('Salvar', { icon: 'check' });
+  const f = dev === 'phone' ? `<div class="fx-df">${cons}${buttons}</div>` : `<div class="fx-df">${cons}<div class="fx-dfb">${buttons}</div></div>`;
+  return dev === 'phone'
+    ? `<div class="fx-overlay fx-bottom"><div class="fx-sheet"><i class="fx-grab"></i>${h}<div class="fx-db">${body}</div>${f}</div></div>`
+    : `<div class="fx-overlay"><div class="fx-dialog">${h}<div class="fx-db">${body}</div>${f}</div></div>`;
+}
+
+/* ---------- A ---------- */
+function renderA(s, dev) {
+  const tabs = `<div class="tm-tabs">${['Tipos de serviço', 'Categorias', 'Componentes', 'Kits de peças', 'Motivos de pausa', 'Tipos de manutenção'].map((l) => `<span class="tm-tab ${l === 'Tipos de manutenção' ? 'on' : ''}">${l}</span>`).join('')}</div>`;
+  const group = ([k, l, ic, d]) => {
+    const subs = s === 'empty' ? [] : SUBS[k];
+    const rows = `<div class="tm-row base"><span><b>${l}</b> <span class="lockt">· tipo do sistema</span></span><span class="use">${dev === 'phone' ? '' : 'sempre disponível'}</span><span class="tm-dots">${I('lock-simple', 's14')}</span></div>${subs.map(([n, c], i) => `<div class="tm-row ${s === 'inactive' && k === 'corrective' && i === 1 ? 'off' : ''}"><span>${n}${s === 'inactive' && k === 'corrective' && i === 1 ? ' <span class="lockt">· desativado</span>' : ''}</span><span class="use">${useText(c)}</span><span class="tm-dots">${I('dots-three', 's16')}</span></div>`).join('')}`;
+    return `<div class="tm-grp"><div class="tm-gh">${F.tile(k === 'emergency' ? 'danger' : 'primary', ic)}<span><b>${l}</b><br><small>${d}</small></span></div><div class="tm-rows" style="position:relative">${rows}</div></div>`;
+  };
+  const tools = `<div class="tm-tools">${F.fchip('Ativos', { on: s !== 'inactive' })}${F.fchip('Desativados', { on: s === 'inactive' })}<span class="grow"></span>${F.btn('Novo tipo', { icon: 'plus' })}</div>`;
+  const content = `${dev === 'phone' ? `<div class="tm-head"><div class="grow"><h3>Catálogos</h3></div></div>` : ''}${tabs}${tools}${s === 'load' ? loading() : KINDS.map(group).join('')}`;
+  const menu = s === 'menu' ? `<div class="tm-pop" style="right:${dev === 'phone' ? 14 : 30}px;top:${dev === 'phone' ? 300 : 236}px"><div class="mo hl">${I('pencil-simple')}Editar</div><div class="mo d">${I('x-circle')}Desativar</div></div>` : '';
+  return frame(dev, 'Catálogos', content + menu, s === 'new' ? dialog(dev) : '');
+}
+
+/* ---------- B ---------- */
+function renderB(s, dev) {
+  const extra = ['wrench', 'Tipos de manutenção', 'Subtipos da OS'];
+  const card = ([k, l, ic, d]) => {
+    const subs = s === 'empty' ? [] : SUBS[k];
+    const adding = s === 'adding' && k === 'corrective';
+    const chips = subs.map(([n, c], i) => `<span class="tm-chip ${s === 'menu' && k === 'corrective' && i === 0 ? 'on' : ''}" title="${useText(c)}">${n}<small>${c || ''}</small><span class="x">${I('dots-three', 's14')}</span></span>`).join('');
+    const add = adding ? `<div class="tm-inline"><div class="fx-input nolabel focus"><span class="val">Ar-condicionado</span></div>${F.btn('Salvar', { size: 'sm' })}</div><div class="tm-help" style="margin-top:0">Enter salva · Esc cancela</div>` : `<span class="tm-add">${I('plus', 's14')}Adicionar</span>`;
+    const pop = s === 'menu' && k === 'corrective' ? `<div class="tm-pop" style="left:14px;top:${dev === 'phone' ? 150 : 140}px"><div class="mo hl">${I('pencil-simple')}Renomear</div><div class="mo">${I('chart-bar')}Ver as 14 OS</div><div class="mo d">${I('x-circle')}Desativar</div></div>` : '';
+    return `<div class="tm-card" style="position:relative"><div class="top">${F.tile(k === 'emergency' ? 'danger' : 'primary', ic)}<span><b>${l}</b><small>${subs.length ? `${subs.length} ${subs.length > 1 ? 'subtipos' : 'subtipo'}` : 'Só o tipo'}</small></span></div><p>${d}</p><div class="tm-chips">${chips}${adding ? '' : add}</div>${adding ? add : ''}${pop}</div>`;
+  };
+  const content = `${head('Tipos de manutenção', 'Os cinco tipos são fixos e contam nos indicadores. Dentro de cada um, crie os nomes que a sua oficina usa.', '')}${s === 'load' ? `<div class="tm-cards">${[1, 2, 3, 4, 5].map(() => F.sk('100%', 150, 14)).join('')}</div>` : `<div class="tm-cards">${KINDS.map(card).join('')}</div>`}`;
+  return frame(dev, 'Tipos de manutenção', content, '', extra);
+}
+
+/* ---------- C ---------- */
+function renderC(s, dev) {
+  const extra = ['wrench', 'Tipos de manutenção', 'Subtipos da OS'];
+  const all = KINDS.flatMap(([k, l, ic]) => SUBS[k].map(([n, c]) => ({ n, c, k, l, ic })));
+  const rows = s === 'filter' ? all.filter((r) => r.k === 'corrective') : all;
+  const filters = `<div class="tm-tools"><span class="fx-searchf ${s === 'nomatch' ? 'focus' : ''}" style="width:${dev === 'phone' ? '100%' : '260px'}">${I('magnifying-glass', 's14')}${s === 'nomatch' ? '<span style="color:hsl(var(--foreground))">pintura</span>' : 'Buscar tipo'}</span>${['Todos', ...KINDS.map((x) => x[1])].map((l) => F.fchip(l, { on: s === 'filter' ? l === 'Corretiva' : l === 'Todos', size: 'sm' })).join('')}</div>`;
+  let table;
+  if (s === 'load') table = loading();
+  else if (s === 'empty') table = F.empty({ icon: 'wrench', title: 'Nenhum subtipo ainda', hint: 'A OS abre com os cinco tipos do sistema. Crie subtipos para usar os nomes da sua oficina.', action: F.btn('Novo tipo', { icon: 'plus' }) });
+  else if (s === 'nomatch') table = F.empty({ icon: 'magnifying-glass', title: 'Nada encontrado para “pintura”', hint: 'Confira o nome ou crie um tipo novo.' });
+  else table = `<div class="tm-tbl"><div class="tm-tr th"><span>Nome</span><span class="hide">Conta como</span><span class="num hide">OS em 90 dias</span><span>Situação</span><span></span></div>${rows.map((r) => `<div class="tm-tr"><span><b style="font-weight:600">${r.n}</b>${dev === 'phone' ? `<br><span class="mut" style="font-size:12.5px">${r.l} · ${useText(r.c)}</span>` : ''}</span><span class="hide"><span class="tm-kind">${I(r.ic, 's14')}${r.l}</span></span><span class="num hide">${r.c}</span><span class="tm-st"><i></i>Ativo</span><span class="tm-dots">${I('dots-three', 's16')}</span></div>`).join('')}</div>`;
+  const content = `${head('Tipos de manutenção', 'Cada tipo conta como um dos cinco do sistema nos indicadores.')}${s === 'empty' || s === 'load' ? '' : filters}${table}`;
+  return frame(dev, 'Tipos de manutenção', content, s === 'new' ? dialog(dev, { name: 'Funilaria' }) : '', extra);
+}
+
+F.bind({ a: renderA, b: renderB, c: renderC });
+</script>
+</body>
+</html>
