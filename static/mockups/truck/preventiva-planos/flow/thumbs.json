@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T20:56:11.272Z",
+  "generatedAt": "2026-12-10T18:35:54.650Z",
   "frames": {
     "sg-first": {
       "width": 1440,
@@ -432,6 +432,94 @@
     "semplano": {
       "width": 1440,
       "height": 900
+    },
+    "newzero": {
+      "width": 1440,
+      "height": 900
+    },
+    "newnosug": {
+      "width": 1440,
+      "height": 900
+    },
+    "nscopy": {
+      "width": 1440,
+      "height": 900
+    },
+    "draft0": {
+      "width": 1440,
+      "height": 900
+    },
+    "pkg0": {
+      "width": 1440,
+      "height": 900
+    },
+    "pkg0fill": {
+      "width": 1440,
+      "height": 900
+    },
+    "draft1": {
+      "width": 1440,
+      "height": 900
+    },
+    "review0": {
+      "width": 1440,
+      "height": 900
+    },
+    "left0": {
+      "width": 1440,
+      "height": 900
+    },
+    "leave1": {
+      "width": 1440,
+      "height": 900
+    },
+    "pkg0miss": {
+      "width": 1440,
+      "height": 900
+    },
+    "draftlong": {
+      "width": 1440,
+      "height": 900
+    },
+    "pkglong": {
+      "width": 1440,
+      "height": 900
+    },
+    "p-new2z": {
+      "width": 414,
+      "height": 868
+    },
+    "p-new2ns": {
+      "width": 414,
+      "height": 868
+    },
+    "p-draft0": {
+      "width": 414,
+      "height": 868
+    },
+    "p-pkg0": {
+      "width": 414,
+      "height": 868
+    },
+    "p-pkg0miss": {
+      "width": 414,
+      "height": 868
+    },
+    "p-pkg0fill": {
+      "width": 414,
+      "height": 868
+    },
+    "p-draft1": {
+      "width": 414,
+      "height": 868
+    },
+    "p-draftlong": {
+      "width": 414,
+      "height": 868
+    },
+    "p-review0": {
+      "width": 414,
+      "height": 868
     }
   }
 }

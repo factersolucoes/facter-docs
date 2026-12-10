@@ -19,6 +19,10 @@
       "title": "Criar plano"
     },
     {
+      "id": "zero",
+      "title": "Montar do zero"
+    },
+    {
       "id": "pacote",
       "title": "Preventiva"
     },
@@ -242,7 +246,7 @@
       "label": "3 · Como começar",
       "frame": "notebook-1",
       "state": "newpick",
-      "hint": "Sugerido, copiar ou em branco"
+      "hint": "Sugerido, copiar ou montar do zero"
     },
     {
       "id": "newcopy",
@@ -315,6 +319,70 @@
       "frame": "notebook-1",
       "state": "exc",
       "hint": "Outro intervalo ou sem a preventiva, com motivo"
+    },
+    {
+      "id": "newzero",
+      "lane": "zero",
+      "label": "Como começar · do zero",
+      "frame": "notebook-1",
+      "state": "newzero",
+      "hint": "Montar do zero escolhido"
+    },
+    {
+      "id": "newnosug",
+      "lane": "zero",
+      "label": "Como começar · sem sugestão",
+      "frame": "notebook-1",
+      "state": "newnosug",
+      "hint": "Sem histórico de OS: Montar do zero vem escolhido"
+    },
+    {
+      "id": "nscopy",
+      "lane": "zero",
+      "label": "Sem sugestão · copiar",
+      "frame": "notebook-1",
+      "state": "nscopy",
+      "hint": "Copiar continua possível"
+    },
+    {
+      "id": "draft0",
+      "lane": "zero",
+      "label": "Rascunho vazio",
+      "frame": "notebook-1",
+      "state": "draft0",
+      "hint": "Cavalo e carretas sem preventiva; salvar apagado"
+    },
+    {
+      "id": "pkg0",
+      "lane": "zero",
+      "label": "Preventiva em branco",
+      "frame": "notebook-1",
+      "state": "pkg0",
+      "hint": "Cursor no nome; Pronto apagado"
+    },
+    {
+      "id": "pkg0fill",
+      "lane": "zero",
+      "label": "Preventiva preenchida",
+      "frame": "notebook-1",
+      "state": "pkg0fill",
+      "hint": "Nome, quando fazer e serviços: Pronto acende"
+    },
+    {
+      "id": "draft1",
+      "lane": "zero",
+      "label": "Primeira preventiva",
+      "frame": "notebook-1",
+      "state": "draft1",
+      "hint": "Salvar acende; a carreta segue vazia"
+    },
+    {
+      "id": "review0",
+      "lane": "zero",
+      "label": "Conferir e salvar · só o cavalo",
+      "frame": "notebook-1",
+      "state": "review0",
+      "hint": "As 28 carretas ficam sem preventiva"
     },
     {
       "id": "pkg",
@@ -491,15 +559,15 @@
       "label": "Preventiva nova · quando fazer",
       "frame": "notebook-1",
       "state": "notrig",
-      "hint": "Começa perguntando, sem erro"
+      "hint": "Começa perguntando, Pronto apagado"
     },
     {
       "id": "notrigerr",
       "lane": "fallback",
-      "label": "Salvar sem quando",
+      "label": "Sem quando fazer",
       "frame": "notebook-1",
       "state": "notrigerr",
-      "hint": "O aviso só depois de tentar salvar"
+      "hint": "Pronto apagado; o campo diz o que falta"
     },
     {
       "id": "odd",
@@ -564,6 +632,46 @@
       "frame": "notebook-1",
       "state": "readonly",
       "hint": "Papel que vê e não muda"
+    },
+    {
+      "id": "left0",
+      "lane": "fallback",
+      "label": "Descartar rascunho vazio",
+      "frame": "notebook-1",
+      "state": "left0",
+      "hint": "Sai sem perguntar; desfazer por 8 s"
+    },
+    {
+      "id": "leave1",
+      "lane": "fallback",
+      "label": "Sair com 1 preventiva",
+      "frame": "notebook-1",
+      "state": "leave1",
+      "hint": "Confirma o que se perde"
+    },
+    {
+      "id": "pkg0miss",
+      "lane": "fallback",
+      "label": "Preventiva sem quando",
+      "frame": "notebook-1",
+      "state": "pkg0miss",
+      "hint": "Pronto apagado; o campo diz o que falta"
+    },
+    {
+      "id": "draftlong",
+      "lane": "fallback",
+      "label": "Preventiva com nome longo",
+      "frame": "notebook-1",
+      "state": "draftlong",
+      "hint": "Duas linhas, o nome inteiro no tooltip"
+    },
+    {
+      "id": "pkglong",
+      "lane": "fallback",
+      "label": "Painel com nome longo",
+      "frame": "notebook-1",
+      "state": "pkglong",
+      "hint": "Título em duas linhas; inteiro no cartão"
     },
     {
       "id": "loading",
@@ -684,6 +792,78 @@
       "frame": "celular-2",
       "state": "list",
       "hint": "Nada corta em 320"
+    },
+    {
+      "id": "p-new2z",
+      "lane": "phone",
+      "label": "Celular · do zero",
+      "frame": "celular-1",
+      "state": "pnew2z",
+      "hint": "Montar do zero escolhido"
+    },
+    {
+      "id": "p-new2ns",
+      "lane": "phone",
+      "label": "Celular · sem sugestão",
+      "frame": "celular-1",
+      "state": "pnew2ns",
+      "hint": "Sem histórico de OS"
+    },
+    {
+      "id": "p-draft0",
+      "lane": "phone",
+      "label": "Celular · rascunho vazio",
+      "frame": "celular-1",
+      "state": "pdraft0",
+      "hint": "Salvar apagado, preso embaixo"
+    },
+    {
+      "id": "p-pkg0",
+      "lane": "phone",
+      "label": "Celular · preventiva em branco",
+      "frame": "celular-1",
+      "state": "ppkg0",
+      "hint": "Folha inteira, Pronto apagado"
+    },
+    {
+      "id": "p-pkg0miss",
+      "lane": "phone",
+      "label": "Celular · sem quando",
+      "frame": "celular-1",
+      "state": "ppkg0miss",
+      "hint": "O campo diz o que falta"
+    },
+    {
+      "id": "p-pkg0fill",
+      "lane": "phone",
+      "label": "Celular · preventiva preenchida",
+      "frame": "celular-1",
+      "state": "ppkg0fill",
+      "hint": "Pronto acende"
+    },
+    {
+      "id": "p-draft1",
+      "lane": "phone",
+      "label": "Celular · primeira preventiva",
+      "frame": "celular-1",
+      "state": "pdraft1",
+      "hint": "Salvar acende"
+    },
+    {
+      "id": "p-draftlong",
+      "lane": "phone",
+      "label": "Celular · nome longo",
+      "frame": "celular-1",
+      "state": "pdraftlong",
+      "hint": "Duas linhas"
+    },
+    {
+      "id": "p-review0",
+      "lane": "phone",
+      "label": "Celular · conferir e salvar",
+      "frame": "celular-1",
+      "state": "ppreview0",
+      "hint": "Só o cavalo por enquanto"
     },
     {
       "id": "t-list",
@@ -1202,7 +1382,7 @@
     {
       "from": "notrig",
       "to": "notrigerr",
-      "label": "Pronto sem quando"
+      "label": "Sem quando"
     },
     {
       "from": "sg-first",
@@ -1213,6 +1393,125 @@
       "from": "sg-list",
       "to": "sg-gloss",
       "label": "O que é cada coisa"
+    },
+    {
+      "from": "newpick",
+      "to": "newzero",
+      "label": "Montar do zero"
+    },
+    {
+      "from": "new",
+      "to": "newnosug",
+      "label": "Sem histórico de OS"
+    },
+    {
+      "from": "newzero",
+      "to": "draft0",
+      "label": "Criar rascunho"
+    },
+    {
+      "from": "newnosug",
+      "to": "draft0",
+      "label": "Criar rascunho"
+    },
+    {
+      "from": "newnosug",
+      "to": "nscopy",
+      "label": "Copiar"
+    },
+    {
+      "from": "draft0",
+      "to": "pkg0",
+      "label": "Adicionar preventiva"
+    },
+    {
+      "from": "pkg0",
+      "to": "pkg0fill",
+      "label": "Nome, quando e serviços"
+    },
+    {
+      "from": "pkg0fill",
+      "to": "draft1",
+      "label": "Pronto"
+    },
+    {
+      "from": "draft1",
+      "to": "review0",
+      "label": "Conferir e salvar"
+    },
+    {
+      "from": "review0",
+      "to": "savedag",
+      "label": "Salvar e ver na agenda"
+    },
+    {
+      "from": "draft0",
+      "to": "left0",
+      "label": "Descartar"
+    },
+    {
+      "from": "draft1",
+      "to": "leave1",
+      "label": "Descartar"
+    },
+    {
+      "from": "pkg0",
+      "to": "pkg0miss",
+      "label": "Sem quando fazer"
+    },
+    {
+      "from": "draft1",
+      "to": "draftlong",
+      "label": "Nome longo"
+    },
+    {
+      "from": "draftlong",
+      "to": "pkglong"
+    },
+    {
+      "from": "p-new2",
+      "to": "p-new2z",
+      "label": "Montar do zero"
+    },
+    {
+      "from": "p-new",
+      "to": "p-new2ns",
+      "label": "Sem histórico"
+    },
+    {
+      "from": "p-new2z",
+      "to": "p-draft0",
+      "label": "Criar rascunho"
+    },
+    {
+      "from": "p-draft0",
+      "to": "p-pkg0",
+      "label": "Adicionar preventiva"
+    },
+    {
+      "from": "p-pkg0",
+      "to": "p-pkg0fill",
+      "label": "Nome, quando e serviços"
+    },
+    {
+      "from": "p-pkg0",
+      "to": "p-pkg0miss",
+      "label": "Sem quando"
+    },
+    {
+      "from": "p-pkg0fill",
+      "to": "p-draft1",
+      "label": "Pronto"
+    },
+    {
+      "from": "p-draft1",
+      "to": "p-review0",
+      "label": "Conferir e salvar"
+    },
+    {
+      "from": "p-draft1",
+      "to": "p-draftlong",
+      "label": "Nome longo"
     }
   ],
   "notes": [
@@ -1251,6 +1550,14 @@
     {
       "attach": "newcopy2",
       "text": "A cópia vira um plano novo; mudar um não muda o outro."
+    },
+    {
+      "attach": "draft0",
+      "text": "Sem preventivas, salvar fica apagado; o tooltip diz o que falta. Cada grupo tem a ação de adicionar a primeira."
+    },
+    {
+      "attach": "left0",
+      "text": "Rascunho vazio não pergunta ao sair: nada se perde, e o desfazer traz de volta."
     }
   ]
 }
