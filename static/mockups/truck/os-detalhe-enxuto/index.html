@@ -19,6 +19,7 @@
 .od-pill i{width:7px;height:7px;border-radius:99px;background:currentColor}
 .od-pill.paused{background:hsl(var(--danger-soft,0 90% 96%));color:hsl(var(--danger-ink,0 65% 42%))}
 .od-pill.in_maintenance{background:hsl(var(--success-soft,150 60% 94%));color:hsl(var(--success-ink,155 60% 28%))}
+.od-pill.queued{background:hsl(var(--muted));color:hsl(var(--foreground)/.75)}
 .od-pill.finished{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
 .od-num{font:700 13px Inter;letter-spacing:.01em;padding:3px 8px;border-radius:7px;background:hsl(var(--muted))}
 .od-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:hsl(var(--muted-foreground))}
@@ -45,6 +46,18 @@
 .od-front.sel{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.12)}
 .od-front small{color:hsl(var(--muted-foreground));font-size:12px}
 
+/* time in each stage: queue, maintenance, paused (only when it happened) */
+.tm{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font-size:13px}
+.tm .t{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.tm .t i{width:8px;height:8px;border-radius:3px;flex:none}
+.tm .t span{color:hsl(var(--muted-foreground))}
+.tm .t b{font-weight:700;font-variant-numeric:tabular-nums}
+.tm .t em{font-style:normal;font:600 10.5px Inter;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:99px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.tm .tot{margin-left:auto;color:hsl(var(--muted-foreground))}.tm .tot b{color:hsl(var(--foreground))}
+.tm i.queued{background:hsl(var(--muted-foreground)/.55)}.tm i.in_maintenance{background:hsl(var(--success,150 55% 40%))}.tm i.paused{background:hsl(var(--danger,0 70% 50%))}
+.tm.col{flex-direction:column;align-items:stretch;gap:7px}.tm.col .t{justify-content:space-between}.tm.col .t span{flex:1}.tm.col .tot{margin-left:0;display:flex;justify-content:space-between;border-top:1px solid hsl(var(--border));padding-top:7px}
+.a-times{padding:9px 16px;border-top:1px solid hsl(var(--border));background:hsl(var(--muted)/.35);border-radius:0 0 14px 14px}
+
 /* A: one strip under the top bar */
 .a-strip{display:flex;align-items:center;gap:18px;padding:12px 16px;flex-wrap:wrap}
 .a-kpi{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -66,7 +79,8 @@
 .b-acts .fx-btn{width:100%;justify-content:center}
 
 /* C: fronts as the scope */
-.c-scope{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.c-scope{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:10px}
+.c-cell .tm{font-size:12.5px;gap:4px 12px}
 .c-cell{padding:12px 14px;display:flex;flex-direction:column;gap:6px;border-radius:12px;border:1px solid hsl(var(--border));background:hsl(var(--card));min-width:0}
 .c-cell.sel{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.12)}
 .c-cell .h{display:flex;align-items:center;gap:8px;justify-content:space-between}
@@ -88,14 +102,14 @@
 <div class="page">
   <div class="lead">
     <h1>Detalhe da OS enxuto · 3 modelos</h1>
-    <p>Hoje o topo ocupa quase metade da tela: o título repete o que já está na barra do topo, os fatos ficam em cartões grandes, o progresso tem um painel só para ele e as ações ficam numa <b>barra flutuante</b> que cobre o conteúdo. Nos três modelos, <b>a barra flutuante sai</b>: as ações da OS (Começar, Pausar, Retomar, Concluir, Adicionar veículo, Cancelar) vão para o topo, e as da frente (Sair da OS, Concluir a frente) para o menu da própria frente. O título fica <b>só na barra do topo</b>, como pede o padrão de interface, e os serviços começam logo abaixo.</p>
+    <p>Hoje o topo ocupa quase metade da tela: o título repete o que já está na barra do topo, os fatos ficam em cartões grandes, o progresso tem um painel só para ele e as ações ficam numa <b>barra flutuante</b> que cobre o conteúdo. Nos três modelos, <b>a barra flutuante sai</b>: as ações da OS (Começar, Pausar, Retomar, Concluir, Adicionar veículo, Cancelar) vão para o topo, e as da frente (Sair da OS, Concluir a frente) para o menu da própria frente. Os <b>tempos de fila, manutenção e pausa</b> ficam à vista (a pausa só aparece se aconteceu; o que corre agora leva “agora”). O título fica <b>só na barra do topo</b>, como pede o padrão de interface, e os serviços começam logo abaixo.</p>
     <div class="meta"><span>Em análise · 10/12/2026</span><span>Notebook (gestão), celular</span><span>Ordens de serviço → detalhe</span></div>
   </div>
   <nav class="tabs"><a href="#a"><b>A</b> Faixa única</a><a href="#b"><b>B</b> Painel ao lado</a><a href="#c"><b>C</b> Frentes como escopo</a></nav>
 
   <section class="sc" id="a"><h2><span class="tag">A</span>Faixa única com as ações</h2>
     <p class="why">Tudo o que hoje ocupa o topo cabe <b>numa faixa de uma linha</b>: status com o tempo, progresso em barra, abertos, travados, base, quem abriu e quando; à direita, as ações da OS (a principal em destaque e o resto no menu ⋯). Logo abaixo, as frentes viram <b>etiquetas pequenas</b> com o menu delas, e as abas começam na altura em que hoje fica o título. É o que mais devolve espaço sem mudar o jeito da tela.</p>
-    <div class="states" data-for="a"><button data-s="paused" aria-pressed="true">Pausada</button><button data-s="working" aria-pressed="false">Em manutenção</button><button data-s="menu" aria-pressed="false">Menu ⋯</button><button data-s="front" aria-pressed="false">Menu da frente</button><button data-s="done" aria-pressed="false">Concluída</button></div>
+    <div class="states" data-for="a"><button data-s="queued" aria-pressed="false">Na fila</button><button data-s="paused" aria-pressed="true">Pausada</button><button data-s="working" aria-pressed="false">Em manutenção</button><button data-s="menu" aria-pressed="false">Menu ⋯</button><button data-s="front" aria-pressed="false">Menu da frente</button><button data-s="done" aria-pressed="false">Concluída</button></div>
     <div class="devices">
       <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014 · Mecânica geral" title="Conjunto 22210" height="720"><div data-render="a" data-device="web"></div></fx-app></div>
       <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="a" data-device="phone"></div></fx-app></div>
@@ -104,7 +118,7 @@
 
   <section class="sc" id="b"><h2><span class="tag">B</span>Painel ao lado</h2>
     <p class="why">As abas e os serviços começam <b>no topo da página</b>, com a largura quase toda. À direita, um <b>painel fixo</b> junta o que hoje está espalhado: status, progresso, os fatos (base, abertura, quem abriu), as frentes com o menu delas e as ações da OS empilhadas embaixo. Rolar os serviços não esconde as ações. No celular, o painel vira o bloco de cima, compacto.</p>
-    <div class="states" data-for="b"><button data-s="paused" aria-pressed="true">Pausada</button><button data-s="working" aria-pressed="false">Em manutenção</button><button data-s="front" aria-pressed="false">Menu da frente</button><button data-s="done" aria-pressed="false">Concluída</button></div>
+    <div class="states" data-for="b"><button data-s="queued" aria-pressed="false">Na fila</button><button data-s="paused" aria-pressed="true">Pausada</button><button data-s="working" aria-pressed="false">Em manutenção</button><button data-s="front" aria-pressed="false">Menu da frente</button><button data-s="done" aria-pressed="false">Concluída</button></div>
     <div class="devices">
       <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014 · Mecânica geral" title="Conjunto 22210" height="720"><div data-render="b" data-device="web"></div></fx-app></div>
       <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="b" data-device="phone"></div></fx-app></div>
@@ -113,7 +127,7 @@
 
   <section class="sc" id="c"><h2><span class="tag">C</span>Frentes como escopo</h2>
     <p class="why">O topo vira <b>uma linha de cartões do mesmo tamanho</b>: o primeiro é a OS inteira (status, progresso, parada) e os outros são as frentes, cada uma com o seu andamento. Tocar numa frente filtra os serviços e troca as ações da barra de comando pelas da frente; a OS inteira volta tudo. As ações ficam numa barra fina logo acima das abas.</p>
-    <div class="states" data-for="c"><button data-s="paused" aria-pressed="true">Pausada</button><button data-s="working" aria-pressed="false">Em manutenção</button><button data-s="front" aria-pressed="false">Frente escolhida</button><button data-s="done" aria-pressed="false">Concluída</button></div>
+    <div class="states" data-for="c"><button data-s="queued" aria-pressed="false">Na fila</button><button data-s="paused" aria-pressed="true">Pausada</button><button data-s="working" aria-pressed="false">Em manutenção</button><button data-s="front" aria-pressed="false">Frente escolhida</button><button data-s="done" aria-pressed="false">Concluída</button></div>
     <div class="devices">
       <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014 · Mecânica geral" title="Conjunto 22210" height="720"><div data-render="c" data-device="web"></div></fx-app></div>
       <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="c" data-device="phone"></div></fx-app></div>
@@ -137,12 +151,15 @@ const SERVICES = [
 
 /* state → what the OS shows and which commands it offers */
 const STATE = {
-  paused: { pill: ['paused', 'Pausada há 242h 04m'], primary: ['Retomar', 'play'], rest: ['Adicionar veículo', 'Cancelar OS'], done: 0, comp: ['paused', 'paused', 'paused'] },
-  working: { pill: ['in_maintenance', 'Em manutenção há 2h 10min'], primary: ['Concluir OS', 'check'], second: ['Pausar', 'pause'], rest: ['Adicionar veículo', 'Cancelar OS'], done: 2, comp: ['working', 'working', 'waiting'] },
-  done: { pill: ['finished', 'Concluída em 08/12, 17:40'], primary: null, rest: [], done: 6, comp: ['done', 'done', 'done'] },
+  queued: { pill: ['queued', 'Na fila há 40min'], primary: ['Começar', 'play'], rest: ['Adicionar veículo', 'Cancelar OS'], done: 0, comp: ['waiting', 'waiting', 'waiting'], times: [['queued', 'Fila', '40min', 1]], total: '40min' },
+  paused: { pill: ['paused', 'Pausada há 242h 04m'], primary: ['Retomar', 'play'], rest: ['Adicionar veículo', 'Cancelar OS'], done: 0, comp: ['paused', 'paused', 'paused'], times: [['queued', 'Fila', '1h 20min'], ['in_maintenance', 'Manutenção', '3h 05min'], ['paused', 'Pausada', '242h 04m', 1]], total: '246h 29m' },
+  working: { pill: ['in_maintenance', 'Em manutenção há 2h 10min'], primary: ['Concluir OS', 'check'], second: ['Pausar', 'pause'], rest: ['Adicionar veículo', 'Cancelar OS'], done: 2, comp: ['working', 'working', 'waiting'], times: [['queued', 'Fila', '1h 20min'], ['in_maintenance', 'Manutenção', '5h 15min', 1], ['paused', 'Pausada', '45min']], total: '7h 20min' },
+  done: { pill: ['finished', 'Concluída em 08/12, 17:40'], primary: null, rest: [], done: 6, comp: ['done', 'done', 'done'], times: [['queued', 'Fila', '1h 20min'], ['in_maintenance', 'Manutenção', '6h 40min'], ['paused', 'Pausada', '45min']], total: '8h 45min' },
 };
 const stateOf = (s) => STATE[s === 'menu' || s === 'front' ? 'paused' : s];
 
+const times = (st, col) =>
+  `<div class="tm ${col ? 'col' : ''}">${st.times.map(([k, l, v, now]) => `<span class="t"><i class="${k}"></i><span>${l}</span><b>${v}</b>${now ? '<em>agora</em>' : ''}</span>`).join('')}<span class="tot">No total <b>${st.total}</b></span></div>`;
 const pill = ([tone, text]) => `<span class="od-pill ${tone}"><i></i>${text}</span>`;
 const bar = (done, total) => `<span class="od-bar" style="width:110px"><i style="width:${Math.round((done / total) * 100)}%"></i></span>`;
 const more = (open, items) =>
@@ -183,15 +200,16 @@ function renderA(s, dev) {
       <div class="od-card" style="padding:12px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span><span class="mut" style="font-size:12px">OS-000014 · Mecânica geral</span><b style="display:block;font:700 18px Sora">Conjunto 22210</b></span>${F.comp(st.comp, 54)}</div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${pill(st.pill)}<span class="grow">${bar(st.done, 6)}</span><b style="font-size:13px">${st.done}/6</b></div>
+        ${times(st)}
         ${st.primary ? `<div class="ph-acts">${st.second ? F.btn(st.second[0], { icon: st.second[1], variant: 'outline' }) : ''}${F.btn(st.primary[0], { icon: st.primary[1] })}${more(s === 'menu', OS_MENU)}</div>` : ''}
       </div>
       <div class="a-fronts" style="flex-wrap:nowrap;overflow-x:auto">${FRONTS.map((f, i) => frontChip(f, i, st, s === 'front' && i === 0, s === 'front')).join('')}</div>
       ${tabs(st)}${servicesList(st, dev)}</div>`;
   }
-  const strip = `<div class="od-card a-strip">${pill(st.pill)}<span class="a-sep"></span>
+  const strip = `<div class="od-card"><div class="a-strip">${pill(st.pill)}<span class="a-sep"></span>
     <span class="a-kpi"><span>Progresso</span><span style="display:flex;align-items:center;gap:8px">${bar(st.done, 6)}<b>${st.done}/6</b></span></span>
     ${kpis.slice(1).map(([l, v]) => `<span class="a-kpi"><span>${l}</span><b>${v}</b></span>`).join('')}
-    <span class="grow"></span>${actions(st, dev, s === 'menu')}</div>`;
+    <span class="grow"></span>${actions(st, dev, s === 'menu')}</div><div class="a-times">${times(st)}</div></div>`;
   const fronts = `<div class="a-fronts"><span class="mut" style="font-size:12px;font-weight:600;letter-spacing:.04em">FRENTES</span>${FRONTS.map((f, i) => frontChip(f, i, st, s === 'front' && i === 0, s === 'front')).join('')}<span class="grow"></span><span class="mut" style="font-size:12.5px">${st.done === 6 ? '3 de 3 prontas' : '0 de 3 prontas'}</span></div>`;
   return `<div style="display:flex;flex-direction:column;gap:12px">${strip}${fronts}${tabs(st)}${servicesList(st, dev)}</div>`;
 }
@@ -202,7 +220,8 @@ function renderB(s, dev) {
   const side = `<div class="od-card b-side">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">${pill(st.pill)}${F.comp(st.comp, 54)}</div>
     <div style="display:flex;align-items:center;gap:12px">${F.ring(st.done, 6, 52)}<span><b style="font:700 15px Inter">${st.done} de 6 serviços</b><small class="mut" style="display:block;font-size:12.5px">${6 - st.done} abertos · 0 travados</small></span></div>
-    <div class="b-facts"><span>Base</span><b>Curitiba</b><span>Aberta</span><b>30/11, 13:43</b><span>Por</span><b>Gestor Demo</b><span>Parada</span><b>242h 04m</b></div>
+    <div><h4 style="margin-bottom:8px">Tempos</h4>${times(st, 1)}</div>
+    <div class="b-facts"><span>Base</span><b>Curitiba</b><span>Aberta</span><b>30/11, 13:43</b><span>Por</span><b>Gestor Demo</b></div>
     <div><h4 style="margin-bottom:8px">Frentes · 0 de 3 prontas</h4><div class="b-fl">${FRONTS.map((f, i) => frontChip(f, i, st, s === 'front' && i === 0, s === 'front')).join('')}</div></div>
     ${st.primary ? `<div class="b-acts">${F.btn(st.primary[0], { icon: st.primary[1] })}${st.second ? F.btn(st.second[0], { icon: st.second[1], variant: 'outline' }) : ''}${F.btn('Adicionar veículo', { icon: 'plus', variant: 'outline' })}<span style="text-align:center;font-size:13px;color:hsl(var(--danger-ink,var(--danger)));font-weight:500;padding:4px">Cancelar OS</span></div>` : '<span class="mut" style="font-size:13px">Sem ações: a OS está concluída</span>'}
   </div>`;
@@ -211,6 +230,7 @@ function renderB(s, dev) {
       <div class="od-card" style="padding:12px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;align-items:center;gap:10px">${F.ring(st.done, 6, 46)}<span class="grow"><span class="mut" style="font-size:12px">OS-000014 · Mecânica geral</span><b style="display:block;font:700 17px Sora">Conjunto 22210</b></span></div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${pill(st.pill)}<span class="mut" style="font-size:12.5px">Curitiba · 30/11</span></div>
+        ${times(st)}
         ${st.primary ? `<div class="ph-acts">${st.second ? F.btn(st.second[0], { icon: st.second[1], variant: 'outline' }) : ''}${F.btn(st.primary[0], { icon: st.primary[1] })}${more(false, OS_MENU)}</div>` : ''}
       </div>
       <div class="a-fronts" style="flex-wrap:nowrap;overflow-x:auto">${FRONTS.map((f, i) => frontChip(f, i, st, s === 'front' && i === 0, s === 'front')).join('')}</div>
@@ -223,11 +243,11 @@ function renderB(s, dev) {
 function renderC(s, dev) {
   const st = stateOf(s);
   const sel = s === 'front';
-  const osCell = `<div class="c-cell ${sel ? '' : 'sel'}"><div class="h"><b>OS inteira</b>${pill(st.pill)}</div><span style="display:flex;align-items:center;gap:8px">${bar(st.done, 6)}<small>${st.done} de 6 serviços</small></span><small>Curitiba · aberta 30/11 por Gestor Demo</small></div>`;
+  const osCell = `<div class="c-cell ${sel ? '' : 'sel'}"><div class="h"><b>OS inteira</b>${pill(st.pill)}</div><span style="display:flex;align-items:center;gap:8px">${bar(st.done, 6)}<small>${st.done} de 6 serviços</small></span>${times(st)}<small>Curitiba · aberta 30/11 por Gestor Demo</small></div>`;
   const cells = FRONTS.map(([plate, n], i) => `<div class="c-cell ${sel && i === 0 ? 'sel' : ''}"><div class="h"><b class="od-plate" style="font-size:14px">${i + 1}º ${plate}</b>${F.status(st.comp[i] === 'done' ? 'finished' : st.comp[i] === 'working' ? 'in_maintenance' : st.comp[i] === 'paused' ? 'paused' : 'queued')}</div><span style="display:flex;align-items:center;gap:8px">${bar(Math.min(n, st.done), Math.max(n, 1))}<small>${Math.min(n, st.done)} de ${n} serviços</small></span><small>Semirreboque</small></div>`);
   const cmd = sel
     ? `<div class="od-card c-bar"><span style="font-size:13.5px"><b>PTK7C37</b> <span class="mut">· 1ª frente, 5 serviços</span></span><span class="grow"></span>${F.btn('Ver a OS inteira', { variant: 'outline' })}${F.btn('Sair da OS', { icon: 'sign-out', variant: 'outline' })}${F.btn('Concluir a frente', { icon: 'check-circle' })}</div>`
-    : `<div class="od-card c-bar"><span class="mut" style="font-size:13px">Parada há 242h 04m · 0 travados</span><span class="grow"></span>${st.primary ? `${F.btn('Adicionar veículo', { icon: 'plus', variant: 'outline' })}${st.second ? F.btn(st.second[0], { icon: st.second[1], variant: 'outline' }) : ''}${F.btn(st.primary[0], { icon: st.primary[1] })}${more(false, OS_MENU)}` : '<span class="mut" style="font-size:13px">Sem ações: a OS está concluída</span>'}</div>`;
+    : `<div class="od-card c-bar"><span class="mut" style="font-size:13px">${6 - st.done} abertos · 0 travados</span><span class="grow"></span>${st.primary ? `${F.btn('Adicionar veículo', { icon: 'plus', variant: 'outline' })}${st.second ? F.btn(st.second[0], { icon: st.second[1], variant: 'outline' }) : ''}${F.btn(st.primary[0], { icon: st.primary[1] })}${more(false, OS_MENU)}` : '<span class="mut" style="font-size:13px">Sem ações: a OS está concluída</span>'}</div>`;
   if (dev === 'phone') {
     return `<div class="ph"><div class="c-scope">${osCell}${cells.join('')}</div>${sel ? `<div class="ph-acts">${F.btn('Sair da OS', { icon: 'sign-out', variant: 'outline' })}${F.btn('Concluir a frente', { icon: 'check-circle' })}</div>` : st.primary ? `<div class="ph-acts">${st.second ? F.btn(st.second[0], { icon: st.second[1], variant: 'outline' }) : ''}${F.btn(st.primary[0], { icon: st.primary[1] })}${more(false, OS_MENU)}</div>` : ''}${tabs(st)}${servicesList(st, dev, sel ? 'PTK7C37' : null)}</div>`;
   }
