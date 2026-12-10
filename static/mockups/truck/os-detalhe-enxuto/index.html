@@ -96,6 +96,34 @@
 .ph-acts .fx-btn{flex:1;justify-content:center}
 .ph .c-scope{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:210px;overflow-x:auto}
 .ph .c-cell .h{flex-direction:column;align-items:flex-start;gap:6px}
+/* print: an A4 sheet in black and gray, what window.print() gives from the OS detail */
+.pr-wrap{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.pr-sheet{width:794px;min-height:1123px;background:#fff;color:#111;box-shadow:0 10px 40px -10px rgb(0 0 0/.25);border:1px solid #ddd;padding:40px 44px;font:12px/1.45 Inter,Arial,sans-serif;zoom:.82;display:flex;flex-direction:column;gap:16px}
+.pr-sheet h2{font:700 20px Sora,Inter,sans-serif;margin:0;letter-spacing:-.01em}
+.pr-sheet h3{font:700 11px Inter;text-transform:uppercase;letter-spacing:.06em;color:#555;margin:0 0 6px}
+.pr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:12px;border-bottom:2px solid #111}
+.pr-org b{font:700 14px Inter;display:block}.pr-org span{color:#555;font-size:11px}
+.pr-no{text-align:right}.pr-no b{font:800 22px Sora,Inter;display:block;letter-spacing:.01em}.pr-no span{font-size:11px;color:#555}
+.pr-qr{width:62px;height:62px;border:1px solid #111;display:grid;place-items:center;font:600 9px Inter;color:#555;background:repeating-linear-gradient(45deg,#fff 0 4px,#eee 4px 8px)}
+.pr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #bbb;border-radius:4px}
+.pr-grid>div{padding:7px 9px;border-right:1px solid #ddd;border-bottom:1px solid #ddd}
+.pr-grid>div:nth-child(4n){border-right:0}
+.pr-grid span{display:block;font-size:10px;color:#666;text-transform:uppercase;letter-spacing:.04em}.pr-grid b{font-weight:600;font-size:12.5px}
+.pr-t{width:100%;border-collapse:collapse;font-size:11.5px}
+.pr-t th{text-align:left;font:600 10px Inter;text-transform:uppercase;letter-spacing:.04em;color:#555;border-bottom:1.5px solid #111;padding:5px 6px}
+.pr-t td{border-bottom:1px solid #ddd;padding:7px 6px;vertical-align:top}
+.pr-t td.c{text-align:center}.pr-t .pl{font:600 11px ui-monospace,Consolas,monospace}
+.pr-box{width:13px;height:13px;border:1.5px solid #111;border-radius:2px;display:inline-block}
+.pr-line{border-bottom:1px solid #999;height:20px}
+.pr-note{border:1px solid #bbb;border-radius:4px;padding:8px 10px;min-height:44px}
+.pr-times{display:flex;gap:18px;flex-wrap:wrap}.pr-times span{color:#555}.pr-times b{font-weight:700}
+.pr-sign{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:auto;margin-bottom:-6px;padding-top:28px}
+.pr-sign div{border-top:1px solid #111;padding-top:5px;font-size:11px;color:#444;text-align:center}
+.pr-foot{margin-top:auto;display:flex;justify-content:space-between;font-size:10px;color:#777;border-top:1px solid #ddd;padding-top:6px}
+.pr-ring{width:74px;height:74px;border-radius:99px;display:grid;place-items:center;background:conic-gradient(#111 0 33%,#ddd 33% 100%)}
+.pr-ring span{width:58px;height:58px;border-radius:99px;background:#fff;display:grid;place-items:center;font:800 15px Sora,Inter}
+.pr-side{max-width:300px;font-size:13.5px;line-height:1.55;color:hsl(var(--foreground)/.85)}
+.pr-side li{margin:6px 0 0 18px}
 </style>
 </head>
 <body>
@@ -103,9 +131,9 @@
   <div class="lead">
     <h1>Detalhe da OS enxuto · 3 modelos</h1>
     <p>Hoje o topo ocupa quase metade da tela: o título repete o que já está na barra do topo, os fatos ficam em cartões grandes, o progresso tem um painel só para ele e as ações ficam numa <b>barra flutuante</b> que cobre o conteúdo. Nos três modelos, <b>a barra flutuante sai</b>: as ações da OS (Começar, Pausar, Retomar, Concluir, Adicionar veículo, Cancelar) vão para o topo, e as da frente (Sair da OS, Concluir a frente) para o menu da própria frente. Os <b>tempos de fila, manutenção e pausa</b> ficam à vista (a pausa só aparece se aconteceu; o que corre agora leva “agora”). O título fica <b>só na barra do topo</b>, como pede o padrão de interface, e os serviços começam logo abaixo.</p>
-    <div class="meta"><span>Em análise · 10/12/2026</span><span>Notebook (gestão), celular</span><span>Ordens de serviço → detalhe</span></div>
+    <div class="meta"><span>Em análise · 10/12/2026</span><span>Notebook (gestão), celular, impressão A4</span><span>Ordens de serviço → detalhe</span></div>
   </div>
-  <nav class="tabs"><a href="#a"><b>A</b> Faixa única</a><a href="#b"><b>B</b> Painel ao lado</a><a href="#c"><b>C</b> Frentes como escopo</a></nav>
+  <nav class="tabs"><a href="#a"><b>A</b> Faixa única</a><a href="#b"><b>B</b> Painel ao lado</a><a href="#c"><b>C</b> Frentes como escopo</a><a href="#p">Impressão</a></nav>
 
   <section class="sc" id="a"><h2><span class="tag">A</span>Faixa única com as ações</h2>
     <p class="why">Tudo o que hoje ocupa o topo cabe <b>numa faixa de uma linha</b>: status com o tempo, progresso em barra, abertos, travados, base, quem abriu e quando; à direita, as ações da OS (a principal em destaque e o resto no menu ⋯). Logo abaixo, as frentes viram <b>etiquetas pequenas</b> com o menu delas, e as abas começam na altura em que hoje fica o título. É o que mais devolve espaço sem mudar o jeito da tela.</p>
@@ -132,6 +160,11 @@
       <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014 · Mecânica geral" title="Conjunto 22210" height="720"><div data-render="c" data-device="web"></div></fx-app></div>
       <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="c" data-device="phone"></div></fx-app></div>
     </div>
+  </section>
+  <section class="sc" id="p"><h2>Impressão · 3 modelos</h2>
+    <p class="why">A impressão é a mesma para A, B ou C: o botão <b>Imprimir</b> fica no menu ⋯ das ações da OS e abre a folha A4 em preto e cinza, sem menu lateral, sem barra do topo e sem botões. Cada modelo serve a um uso. <b>P1 · Ficha da OS</b> é o documento completo, que fica na pasta do veículo e vai assinado. <b>P2 · Folha do mecânico</b> vai para o box, com quadrado para marcar e linha para escrever. <b>P3 · Resumo</b> é para o gestor ou o cliente: andamento, tempos e o que falta. O QR leva à OS no sistema.</p>
+    <div class="states" data-for="p"><button data-s="p1" aria-pressed="true">P1 · Ficha da OS</button><button data-s="p2" aria-pressed="false">P2 · Folha do mecânico</button><button data-s="p3" aria-pressed="false">P3 · Resumo</button></div>
+    <div data-render="p" data-device="print"></div>
   </section>
 </div>
 <script src="../_kit/kit.js"></script>
@@ -254,7 +287,60 @@ function renderC(s, dev) {
   return `<div style="display:flex;flex-direction:column;gap:12px"><div class="c-scope">${osCell}${cells.join('')}</div>${cmd}${tabs(st)}${servicesList(st, dev, sel ? 'PTK7C37' : null)}</div>`;
 }
 
-F.bind({ a: renderA, b: renderB, c: renderC });
+/* ---------- print ---------- */
+const PR_SVC = [
+  ['Troca de lona de freio', 'PTK7C37', 'Eixo 2', 'André Luiz', 'Concluído', '1h 40min'],
+  ['Regular freio', 'PTK7C37', 'Eixo 1', 'André Luiz', 'Concluído', '35min'],
+  ['Substituir cuíca', 'PTK7C37', 'Eixo 3 · lado direito', 'André Luiz', 'Em execução', '1h 05min'],
+  ['Trocar mola', 'PTK7C37', 'Eixo 2', '—', 'Na fila', '—'],
+  ['Lubrificar quinta roda', 'PTK7C37', '—', '—', 'Na fila', '—'],
+  ['Reparar chicote da lanterna', 'PTK8C38', 'Traseira', '—', 'Na fila', '—'],
+];
+const prTop = (title) => `<div class="pr-top"><div class="pr-org"><b>Transportadora Demo</b><span>CNPJ 00.000.000/0001-91 · Base Curitiba</span><div style="font:700 15px Inter;margin-top:10px">${title}</div></div><div style="display:flex;gap:12px;align-items:flex-start"><div class="pr-no"><b>OS-000014</b><span>Mecânica geral · prioridade Média</span><br><span>Em manutenção desde 10/12, 07:30</span></div><div class="pr-qr">QR</div></div></div>`;
+const prFacts = `<div class="pr-grid">
+  <div><span>Conjunto</span><b>22210 · Tritrem</b></div><div><span>Veículos</span><b class="pl">PTK7C37 · PTK8C38 · PTK9C39</b></div><div><span>Cavalo que trouxe</span><b>QRT4B22 · 412.380 km</b></div><div><span>Box</span><b>Box 3</b></div>
+  <div><span>Aberta</span><b>30/11/2026, 13:43</b></div><div><span>Por</span><b>Gestor Demo</b></div><div><span>Tipo</span><b>Mecânica geral</b></div><div><span>Base</span><b>Curitiba</b></div></div>`;
+const prTimes = `<div class="pr-times"><span>Fila <b>1h 20min</b></span><span>Manutenção <b>5h 15min</b></span><span>Pausada <b>45min</b></span><span>No total <b>7h 20min</b></span></div>`;
+const prFoot = `<div class="pr-foot"><span>Impresso em 10/12/2026, 15:02 por Gestor Demo</span><span>Facter Truck · página 1 de 1</span></div>`;
+
+function renderP(s) {
+  let body;
+  if (s === 'p2') {
+    body = `${prTop('Folha de serviço do mecânico')}
+      <div class="pr-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><span>Conjunto</span><b>22210 · Tritrem</b></div><div><span>Box</span><b>Box 3</b></div><div><span>Mecânico</span><b>&nbsp;</b></div></div>
+      <div><h3>O que o motorista relatou</h3><div class="pr-note">Puxando para a direita ao frear, vazamento de ar na terceira carreta.</div></div>
+      <div><h3>Serviços</h3><table class="pr-t"><thead><tr><th style="width:28px">Feito</th><th>Serviço</th><th>Veículo · posição</th><th style="width:70px">Início</th><th style="width:70px">Fim</th><th style="width:190px">Observação</th></tr></thead><tbody>
+        ${PR_SVC.map(([n, p, w, , st]) => `<tr><td class="c"><span class="pr-box" style="${st === 'Concluído' ? 'background:#111' : ''}"></span></td><td><b>${n}</b></td><td><span class="pl">${p}</span> · ${w}</td><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td></tr>`).join('')}
+        ${[1, 2].map(() => '<tr><td class="c"><span class="pr-box"></span></td><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td></tr>').join('')}
+      </tbody></table><div style="font-size:10.5px;color:#666;margin-top:4px">As duas linhas em branco são para serviço achado no box; ele entra no sistema por quem lança a OS.</div></div>
+      <div><h3>Peças usadas</h3><table class="pr-t"><thead><tr><th>Peça</th><th style="width:90px">Quantidade</th><th style="width:120px">Veículo</th></tr></thead><tbody>${[1, 2, 3].map(() => '<tr><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td></tr>').join('')}</tbody></table></div>
+      <div><h3>Observações</h3><div class="pr-note" style="min-height:70px"></div></div>
+      <div class="pr-sign"><div>Mecânico</div><div>Encarregado do box</div></div>${prFoot}`;
+  } else if (s === 'p3') {
+    body = `${prTop('Resumo da OS')}
+      <div style="display:flex;gap:18px;align-items:center"><div class="pr-ring"><span>2/6</span></div><div><b style="font:700 15px Inter">2 de 6 serviços concluídos</b><div style="color:#555">4 abertos · 0 travados · 0 de 3 veículos prontos</div><div style="margin-top:6px">${prTimes}</div></div></div>
+      ${prFacts}
+      <div><h3>Por veículo</h3><table class="pr-t"><thead><tr><th>Veículo</th><th>Situação</th><th style="width:90px">Serviços</th><th style="width:110px">Falta</th></tr></thead><tbody>
+        <tr><td class="pl">1º PTK7C37</td><td>Em manutenção</td><td>2 de 5</td><td>3 serviços</td></tr><tr><td class="pl">2º PTK8C38</td><td>Na fila</td><td>0 de 1</td><td>1 serviço</td></tr><tr><td class="pl">3º PTK9C39</td><td>Na fila</td><td>0 de 0</td><td>—</td></tr></tbody></table></div>
+      <div><h3>O que falta</h3><table class="pr-t"><tbody>${PR_SVC.filter((x) => x[4] !== 'Concluído').map(([n, p, w, , st]) => `<tr><td><b>${n}</b></td><td><span class="pl">${p}</span> · ${w}</td><td style="width:110px">${st}</td></tr>`).join('')}</tbody></table></div>
+      <div><h3>O que o motorista relatou</h3><div class="pr-note">Puxando para a direita ao frear, vazamento de ar na terceira carreta.</div></div>
+      ${prFoot}`;
+  } else {
+    body = `${prTop('Ordem de serviço')}${prFacts}
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><h3 style="margin:0">Tempos</h3>${prTimes}</div><div style="text-align:right"><b style="font:700 14px Inter">2 de 6 serviços</b><div style="color:#555;font-size:11px">0 de 3 veículos prontos</div></div></div>
+      <div><h3>O que o motorista relatou</h3><div class="pr-note">Puxando para a direita ao frear, vazamento de ar na terceira carreta.</div></div>
+      <div><h3>Serviços</h3><table class="pr-t"><thead><tr><th style="width:22px">#</th><th>Serviço</th><th>Veículo · posição</th><th>Executor</th><th style="width:86px">Situação</th><th style="width:64px">Tempo</th></tr></thead><tbody>
+        ${PR_SVC.map(([n, p, w, e, st, tm], i) => `<tr><td>${i + 1}</td><td><b>${n}</b></td><td><span class="pl">${p}</span> · ${w}</td><td>${e}</td><td>${st}</td><td>${tm}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div><h3>Peças</h3><table class="pr-t"><thead><tr><th>Peça</th><th style="width:90px">Quantidade</th><th style="width:110px">Situação</th></tr></thead><tbody><tr><td>Lona de freio 4707</td><td>2 jogos</td><td>Entregue</td></tr><tr><td>Cuíca 30/30</td><td>1 un</td><td>Aguardando</td></tr></tbody></table></div>
+      <div><h3>Observações</h3><div class="pr-note"></div></div>
+      <div class="pr-sign"><div>Responsável da oficina</div><div>Motorista / cliente</div></div>${prFoot}`;
+  }
+  const side = { p1: ['Tudo da OS numa folha: fatos, tempos, relato, serviços com executor e tempo, peças e as duas assinaturas.', 'Os custos só saem para quem tem permissão de ver custo, e só se você quiser (fora por padrão).'], p2: ['Sem custos nem tempos: só o que o mecânico precisa no box.', 'Quadrado para marcar, horário de início e fim e linha para escrever. Linhas em branco para serviço achado no box.'], p3: ['Uma página para mostrar o andamento: anel, tempos, cada veículo e o que falta.', 'Sem assinatura; serve para mandar ao cliente ou levar na reunião.'] }[s];
+  return `<div class="pr-wrap"><div class="pr-sheet">${body}</div><div class="pr-side"><b>${s === 'p1' ? 'P1 · Ficha da OS' : s === 'p2' ? 'P2 · Folha do mecânico' : 'P3 · Resumo'}</b><ul>${side.map((x) => `<li>${x}</li>`).join('')}<li>Na tela: Imprimir no menu ⋯; a impressão esconde menu, barra e botões e usa só preto e cinza.</li></ul></div></div>`;
+}
+
+F.bind({ a: renderA, b: renderB, c: renderC, p: renderP });
 </script>
 </body>
 </html>
