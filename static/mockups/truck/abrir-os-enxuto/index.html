@@ -91,7 +91,7 @@
   </section>
 
   <section class="sc" id="h"><h2><span class="tag">H</span>Uma etapa só</h2>
-    <p class="why">Tudo num diálogo só, de cima para baixo, na ordem do V1: <b>conjunto ou placa</b>, o que entra, a linha <b>Km · Tipo · Prioridade</b> e o <b>relato</b> com as sugestões rápidas. O relato e a linha de baixo ficam desabilitados até escolher o veículo. É o caminho mais curto: escolher, escrever e abrir, sem Continuar. No celular vira folha que sobe, com a mesma ordem.</p>
+    <p class="why">Tudo num diálogo só, de cima para baixo, na ordem do V1: <b>conjunto ou placa</b>, o que entra, a linha <b>Km · Tipo · Prioridade</b> e o <b>relato</b>, escrito pela pessoa (as sugestões rápidas saíram em 10/12/2026). O relato e a linha de baixo ficam desabilitados até escolher o veículo. É o caminho mais curto: escolher, escrever e abrir, sem Continuar. No celular vira folha que sobe, com a mesma ordem.</p>
     <div class="states" data-for="h"><button data-s="empty" aria-pressed="true">Vazio</button><button data-s="open" aria-pressed="false">Buscando</button><button data-s="set" aria-pressed="false">Conjunto escolhido</button><button data-s="filled" aria-pressed="false">Preenchido</button><button data-s="vehicle" aria-pressed="false">Veículo só</button><button data-s="held" aria-pressed="false">Veículo em outra OS</button><button data-s="nomatch" aria-pressed="false">Sem resultado</button></div>
     <div class="devices">
       <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="760"><div data-render="h" data-device="web"></div></fx-app></div>
@@ -168,7 +168,7 @@ function renderH(s, dev) {
   const vehicle = s === 'vehicle';
   const picked = ['set', 'filled', 'vehicle', 'held'].includes(s);
   const filled = s === 'filled';
-  const body = `${combo(s, { vehicle })}${picked ? units(s === 'held', vehicle) : ''}<div class="v1row c3">${kmField(vehicle ? 'Km de entrada' : 'Km do cavalo', filled ? '412.380' : '', !picked)}${kindField(!picked)}${prioField(filled ? 'Alta' : 'Média', !picked)}</div><div class="v1grp">${sugs(filled, !picked)}${relato(filled, { focus: picked && !filled, dis: !picked })}</div>`;
+  const body = `${combo(s, { vehicle })}${picked ? units(s === 'held', vehicle) : ''}<div class="v1row c3">${kmField(vehicle ? 'Km de entrada' : 'Km do cavalo', filled ? '412.380' : '', !picked)}${kindField(!picked)}${prioField(filled ? 'Alta' : 'Média', !picked)}</div><div class="v1grp">${relato(filled, { focus: picked && !filled, dis: !picked })}</div>`;
   return shell(dev, 660, head('Abrir OS', 'Escolha o que chegou e conte o que o motorista relatou.'), body, foot({ dis: !picked }));
 }
 
