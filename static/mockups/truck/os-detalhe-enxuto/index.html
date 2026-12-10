@@ -199,7 +199,7 @@ function renderA(s, dev) {
     return `<div class="ph">
       <div class="od-card" style="padding:12px;display:flex;flex-direction:column;gap:10px">
         <div style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span><span class="mut" style="font-size:12px">OS-000014 · Mecânica geral</span><b style="display:block;font:700 18px Sora">Conjunto 22210</b></span>${F.comp(st.comp, 54)}</div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${pill(st.pill)}<span class="grow">${bar(st.done, 6)}</span><b style="font-size:13px">${st.done}/6</b></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${pill(st.pill)}<span class="grow"></span>${F.ring(st.done, 6, 42)}</div>
         ${times(st)}
         ${st.primary ? `<div class="ph-acts">${st.second ? F.btn(st.second[0], { icon: st.second[1], variant: 'outline' }) : ''}${F.btn(st.primary[0], { icon: st.primary[1] })}${more(s === 'menu', OS_MENU)}</div>` : ''}
       </div>
@@ -207,7 +207,7 @@ function renderA(s, dev) {
       ${tabs(st)}${servicesList(st, dev)}</div>`;
   }
   const strip = `<div class="od-card"><div class="a-strip">${pill(st.pill)}<span class="a-sep"></span>
-    <span class="a-kpi"><span>Progresso</span><span style="display:flex;align-items:center;gap:8px">${bar(st.done, 6)}<b>${st.done}/6</b></span></span>
+    <span style="display:flex;align-items:center;gap:10px">${F.ring(st.done, 6, 44)}<span class="a-kpi"><span>Progresso</span><b>${st.done} de 6 serviços</b></span></span>
     ${kpis.slice(1).map(([l, v]) => `<span class="a-kpi"><span>${l}</span><b>${v}</b></span>`).join('')}
     <span class="grow"></span>${actions(st, dev, s === 'menu')}</div><div class="a-times">${times(st)}</div></div>`;
   const fronts = `<div class="a-fronts"><span class="mut" style="font-size:12px;font-weight:600;letter-spacing:.04em">FRENTES</span>${FRONTS.map((f, i) => frontChip(f, i, st, s === 'front' && i === 0, s === 'front')).join('')}<span class="grow"></span><span class="mut" style="font-size:12.5px">${st.done === 6 ? '3 de 3 prontas' : '0 de 3 prontas'}</span></div>`;
@@ -243,8 +243,8 @@ function renderB(s, dev) {
 function renderC(s, dev) {
   const st = stateOf(s);
   const sel = s === 'front';
-  const osCell = `<div class="c-cell ${sel ? '' : 'sel'}"><div class="h"><b>OS inteira</b>${pill(st.pill)}</div><span style="display:flex;align-items:center;gap:8px">${bar(st.done, 6)}<small>${st.done} de 6 serviços</small></span>${times(st)}<small>Curitiba · aberta 30/11 por Gestor Demo</small></div>`;
-  const cells = FRONTS.map(([plate, n], i) => `<div class="c-cell ${sel && i === 0 ? 'sel' : ''}"><div class="h"><b class="od-plate" style="font-size:14px">${i + 1}º ${plate}</b>${F.status(st.comp[i] === 'done' ? 'finished' : st.comp[i] === 'working' ? 'in_maintenance' : st.comp[i] === 'paused' ? 'paused' : 'queued')}</div><span style="display:flex;align-items:center;gap:8px">${bar(Math.min(n, st.done), Math.max(n, 1))}<small>${Math.min(n, st.done)} de ${n} serviços</small></span><small>Semirreboque</small></div>`);
+  const osCell = `<div class="c-cell ${sel ? '' : 'sel'}"><div class="h"><b>OS inteira</b>${pill(st.pill)}</div><span style="display:flex;align-items:center;gap:8px">${F.ring(st.done, 6, 38)}<small>${st.done} de 6 serviços</small></span>${times(st)}<small>Curitiba · aberta 30/11 por Gestor Demo</small></div>`;
+  const cells = FRONTS.map(([plate, n], i) => `<div class="c-cell ${sel && i === 0 ? 'sel' : ''}"><div class="h"><b class="od-plate" style="font-size:14px">${i + 1}º ${plate}</b>${F.status(st.comp[i] === 'done' ? 'finished' : st.comp[i] === 'working' ? 'in_maintenance' : st.comp[i] === 'paused' ? 'paused' : 'queued')}</div><span style="display:flex;align-items:center;gap:8px">${F.ring(Math.min(n, st.done), n, 38)}<small>${Math.min(n, st.done)} de ${n} serviços</small></span><small>Semirreboque</small></div>`);
   const cmd = sel
     ? `<div class="od-card c-bar"><span style="font-size:13.5px"><b>PTK7C37</b> <span class="mut">· 1ª frente, 5 serviços</span></span><span class="grow"></span>${F.btn('Ver a OS inteira', { variant: 'outline' })}${F.btn('Sair da OS', { icon: 'sign-out', variant: 'outline' })}${F.btn('Concluir a frente', { icon: 'check-circle' })}</div>`
     : `<div class="od-card c-bar"><span class="mut" style="font-size:13px">${6 - st.done} abertos · 0 travados</span><span class="grow"></span>${st.primary ? `${F.btn('Adicionar veículo', { icon: 'plus', variant: 'outline' })}${st.second ? F.btn(st.second[0], { icon: st.second[1], variant: 'outline' }) : ''}${F.btn(st.primary[0], { icon: st.primary[1] })}${more(false, OS_MENU)}` : '<span class="mut" style="font-size:13px">Sem ações: a OS está concluída</span>'}</div>`;
