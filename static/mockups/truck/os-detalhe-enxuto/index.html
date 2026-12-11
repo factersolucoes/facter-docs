@@ -63,6 +63,8 @@
 .a-kpi{display:flex;flex-direction:column;gap:2px;min-width:0}
 .a-kpi span{font-size:11.5px;color:hsl(var(--muted-foreground))}
 .a-kpi b{font:700 14px Inter;font-variant-numeric:tabular-nums}
+.a-kpis{flex:1 1 auto;display:flex;align-items:center;justify-content:space-evenly;gap:18px;flex-wrap:wrap;min-width:0}
+.a-kpis>.a-kpi{align-items:center;text-align:center}
 .a-sep{width:1px;align-self:stretch;background:hsl(var(--border))}
 .a-fronts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
@@ -240,9 +242,9 @@ function renderA(s, dev) {
       ${tabs(st)}${servicesList(st, dev)}</div>`;
   }
   const strip = `<div class="od-card"><div class="a-strip">${pill(st.pill)}<span class="a-sep"></span>
-    <span style="display:flex;align-items:center;gap:10px">${F.ring(st.done, 6, 44)}<span class="a-kpi"><span>Progresso</span><b>${st.done} de 6 serviços</b></span></span>
-    ${kpis.slice(1).map(([l, v]) => `<span class="a-kpi"><span>${l}</span><b>${v}</b></span>`).join('')}
-    <span class="grow"></span>${actions(st, dev, s === 'menu')}</div><div class="a-times">${times(st)}</div></div>`;
+    <span class="a-kpis"><span style="display:flex;align-items:center;gap:10px">${F.ring(st.done, 6, 44)}<span class="a-kpi"><span>Progresso</span><b>${st.done} de 6 serviços</b></span></span>
+    ${kpis.slice(1).map(([l, v]) => `<span class="a-kpi"><span>${l}</span><b>${v}</b></span>`).join('')}</span>
+    <span class="a-sep"></span>${actions(st, dev, s === 'menu')}</div><div class="a-times">${times(st)}</div></div>`;
   const fronts = `<div class="a-fronts"><span class="mut" style="font-size:12px;font-weight:600;letter-spacing:.04em">FRENTES</span>${FRONTS.map((f, i) => frontChip(f, i, st, s === 'front' && i === 0, s === 'front')).join('')}<span class="grow"></span><span class="mut" style="font-size:12.5px">${st.done === 6 ? '3 de 3 prontas' : '0 de 3 prontas'}</span></div>`;
   return `<div style="display:flex;flex-direction:column;gap:12px">${strip}${fronts}${tabs(st)}${servicesList(st, dev)}</div>`;
 }
