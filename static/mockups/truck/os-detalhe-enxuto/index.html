@@ -18,9 +18,9 @@
 .od-pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;font:600 12.5px Inter;white-space:nowrap}
 .od-pill i{width:7px;height:7px;border-radius:99px;background:currentColor}
 .od-pill.paused{background:hsl(var(--danger-soft,0 90% 96%));color:hsl(var(--danger-ink,0 65% 42%))}
-.od-pill.in_maintenance{background:hsl(var(--success-soft,150 60% 94%));color:hsl(var(--success-ink,155 60% 28%))}
-.od-pill.queued{background:hsl(var(--muted));color:hsl(var(--foreground)/.75)}
-.od-pill.finished{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.od-pill.in_maintenance{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.od-pill.queued{background:hsl(var(--warning-soft,45 95% 92%));color:hsl(var(--warning-ink,32 80% 30%))}
+.od-pill.finished{background:hsl(var(--success-soft,150 60% 94%));color:hsl(var(--success-ink,155 60% 28%))}
 .od-num{font:700 13px Inter;letter-spacing:.01em;padding:3px 8px;border-radius:7px;background:hsl(var(--muted))}
 .od-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:hsl(var(--muted-foreground))}
 .od-meta b{color:hsl(var(--foreground));font-weight:600}
@@ -71,7 +71,7 @@
 /* K: color of the strip. --tone is the color of the OS status */
 .k-list{display:flex;flex-direction:column;gap:14px}
 .k-list .k-cap{font:600 11px Inter;text-transform:uppercase;letter-spacing:.05em;color:hsl(var(--muted-foreground));margin-bottom:6px}
-.tone-paused{--tone:var(--danger,0 70% 50%)}.tone-in_maintenance{--tone:var(--success,150 55% 40%)}.tone-queued{--tone:var(--muted-foreground)}.tone-finished{--tone:var(--success,150 55% 40%)}
+.tone-paused{--tone:var(--danger,0 70% 50%)}.tone-in_maintenance{--tone:var(--primary)}.tone-queued{--tone:var(--warning,38 92% 50%)}.tone-finished{--tone:var(--success,150 55% 40%)}
 /* K1: status tone - a bar in the status color, the strip washed in it */
 .k1 .od-card{position:relative;overflow:hidden;border-color:hsl(var(--tone)/.35)}
 .k1 .od-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:hsl(var(--tone))}
@@ -174,7 +174,7 @@
   </section>
 
   <section class="sc" id="k"><h2>Cor da faixa · 3 opções</h2>
-    <p class="why">A faixa do modelo A aprovado, em quatro situações, com três jeitos de ganhar cor. <b>K1 · Tom da situação</b>: uma barra à esquerda e um fundo leve na cor da situação (vermelho pausada, verde em manutenção, cinza na fila), então a cor já diz como a OS está. <b>K2 · Azul da marca</b>: o mesmo acabamento sempre em azul; a situação fica só na etiqueta. <b>K3 · Faixa cheia</b>: a faixa preenchida em azul com texto claro, a mais forte, puxa o olho para as ações.</p>
+    <p class="why">A faixa do modelo A aprovado, em quatro situações, com três jeitos de ganhar cor. <b>K1 · Tom da situação</b> (aprovada em 11/12/2026): uma barra à esquerda e um fundo leve na cor da situação (amarelo na fila, azul em manutenção, vermelho pausada, verde concluída), então a cor já diz como a OS está. <b>K2 · Azul da marca</b>: o mesmo acabamento sempre em azul; a situação fica só na etiqueta. <b>K3 · Faixa cheia</b>: a faixa preenchida em azul com texto claro, a mais forte, puxa o olho para as ações.</p>
     <div class="states" data-for="k"><button data-s="k1" aria-pressed="true">K1 · Tom da situação</button><button data-s="k2" aria-pressed="false">K2 · Azul da marca</button><button data-s="k3" aria-pressed="false">K3 · Faixa cheia</button></div>
     <div data-render="k" data-device="web"></div>
   </section>
