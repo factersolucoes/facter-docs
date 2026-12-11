@@ -68,6 +68,33 @@
 .a-sep{width:1px;align-self:stretch;background:hsl(var(--border))}
 .a-fronts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
+/* K: color of the strip. --tone is the color of the OS status */
+.k-list{display:flex;flex-direction:column;gap:14px}
+.k-list .k-cap{font:600 11px Inter;text-transform:uppercase;letter-spacing:.05em;color:hsl(var(--muted-foreground));margin-bottom:6px}
+.tone-paused{--tone:var(--danger,0 70% 50%)}.tone-in_maintenance{--tone:var(--success,150 55% 40%)}.tone-queued{--tone:var(--muted-foreground)}.tone-finished{--tone:var(--success,150 55% 40%)}
+/* K1: status tone - a bar in the status color, the strip washed in it */
+.k1 .od-card{position:relative;overflow:hidden;border-color:hsl(var(--tone)/.35)}
+.k1 .od-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:hsl(var(--tone))}
+.k1 .a-strip{background:linear-gradient(90deg,hsl(var(--tone)/.10),hsl(var(--tone)/.03) 55%,transparent);border-radius:14px 14px 0 0}
+.k1 .a-times{background:hsl(var(--tone)/.05)}
+/* K2: brand blue - a soft primary wash, the same in every status */
+.k2 .od-card{position:relative;overflow:hidden;border-color:hsl(var(--primary)/.30)}
+.k2 .od-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:hsl(var(--primary))}
+.k2 .a-strip{background:linear-gradient(90deg,hsl(var(--primary)/.09),hsl(var(--primary)/.03) 60%,transparent);border-radius:14px 14px 0 0}
+.k2 .a-times{background:hsl(var(--primary)/.05)}
+.k2 .a-kpi span{color:hsl(var(--primary-ink)/.75)}
+/* K3: solid strip - the strip filled in primary, light text */
+.k3 .od-card{overflow:hidden;border-color:hsl(var(--primary))}
+.k3 .a-strip{background:linear-gradient(100deg,hsl(var(--primary)),hsl(var(--primary)/.82));color:hsl(var(--primary-foreground));border-radius:13px 13px 0 0}
+.k3 .a-kpi span{color:hsl(var(--primary-foreground)/.72)}
+.k3 .a-sep{background:hsl(var(--primary-foreground)/.25)}
+.k3 .od-pill{background:hsl(var(--primary-foreground));}
+.k3 .fx-ring circle:first-child{stroke:hsl(var(--primary-foreground)/.25)}.k3 .fx-ring circle+circle{stroke:hsl(var(--primary-foreground))}.k3 .fx-ring b{color:hsl(var(--primary-foreground))}
+.k3 .a-strip .fx-btn{background:hsl(var(--primary-foreground));color:hsl(var(--primary));border-color:transparent}
+.k3 .a-strip .fx-btn.outline,.k3 .a-strip .fx-btn[class*=outline]{background:transparent;color:hsl(var(--primary-foreground));border-color:hsl(var(--primary-foreground)/.5)}
+.k3 .a-strip .mut{color:hsl(var(--primary-foreground)/.8)}
+.k3 .od-more{border-color:hsl(var(--primary-foreground)/.35);color:hsl(var(--primary-foreground))}
+
 /* B: side panel */
 .b-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
 .b-side{padding:16px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0}
@@ -146,6 +173,11 @@
     </div>
   </section>
 
+  <section class="sc" id="k"><h2>Cor da faixa · 3 opções</h2>
+    <p class="why">A faixa do modelo A aprovado, em quatro situações, com três jeitos de ganhar cor. <b>K1 · Tom da situação</b>: uma barra à esquerda e um fundo leve na cor da situação (vermelho pausada, verde em manutenção, cinza na fila), então a cor já diz como a OS está. <b>K2 · Azul da marca</b>: o mesmo acabamento sempre em azul; a situação fica só na etiqueta. <b>K3 · Faixa cheia</b>: a faixa preenchida em azul com texto claro, a mais forte, puxa o olho para as ações.</p>
+    <div class="states" data-for="k"><button data-s="k1" aria-pressed="true">K1 · Tom da situação</button><button data-s="k2" aria-pressed="false">K2 · Azul da marca</button><button data-s="k3" aria-pressed="false">K3 · Faixa cheia</button></div>
+    <div data-render="k" data-device="web"></div>
+  </section>
   <section class="sc" id="b"><h2><span class="tag">B</span>Painel ao lado</h2>
     <p class="why">As abas e os serviços começam <b>no topo da página</b>, com a largura quase toda. À direita, um <b>painel fixo</b> junta o que hoje está espalhado: status, progresso, os fatos (base, abertura, quem abriu), as frentes com o menu delas e as ações da OS empilhadas embaixo. Rolar os serviços não esconde as ações. No celular, o painel vira o bloco de cima, compacto.</p>
     <div class="states" data-for="b"><button data-s="queued" aria-pressed="false">Na fila</button><button data-s="paused" aria-pressed="true">Pausada</button><button data-s="working" aria-pressed="false">Em manutenção</button><button data-s="front" aria-pressed="false">Menu da frente</button><button data-s="done" aria-pressed="false">Concluída</button></div>
@@ -227,6 +259,22 @@ const frontChip = ([plate, n], i, st, sel, menu) =>
   `<span class="od-front ${sel ? 'sel' : ''}" style="position:relative"><span class="mut" style="font-size:12px">${i + 1}º</span><span class="od-plate">${plate}</span><small>${n} serv.</small>${F.status(st.comp[i] === 'done' ? 'finished' : st.comp[i] === 'working' ? 'in_maintenance' : st.comp[i] === 'paused' ? 'paused' : 'queued')}${sel ? more(menu, FRONT_MENU) : `<span class="mut">${I('dots-three-vertical', 's14')}</span>`}</span>`;
 
 /* ---------- A ---------- */
+function stripA(st, s, dev, kpis) {
+  return `<div class="od-card"><div class="a-strip">${pill(st.pill)}<span class="a-sep"></span>
+    <span class="a-kpis"><span style="display:flex;align-items:center;gap:10px">${F.ring(st.done, 6, 44)}<span class="a-kpi"><span>Progresso</span><b>${st.done} de 6 serviços</b></span></span>
+    ${kpis.slice(1).map(([l, v]) => `<span class="a-kpi"><span>${l}</span><b>${v}</b></span>`).join('')}</span>
+    <span class="a-sep"></span>${actions(st, dev, s === 'menu')}</div><div class="a-times">${times(st)}</div></div>`;
+}
+
+/* ---------- K: color of the strip ---------- */
+const K_STATES = [['paused', 'Pausada'], ['working', 'Em manutenção'], ['queued', 'Na fila'], ['done', 'Concluída']];
+function renderK(s) {
+  return `<div class="k-list ${s}">${K_STATES.map(([key, label]) => {
+    const st = STATE[key];
+    const kpis = [['Serviços', `${st.done} de 6`], ['Abertos', 6 - st.done], ['Travados', 0], ['Base', 'Curitiba'], ['Aberta', '30/11, 13:43 · Gestor Demo']];
+    return `<div class="tone-${st.pill[0]}"><div class="k-cap">${label}</div>${stripA(st, key, 'web', kpis)}</div>`;
+  }).join('')}</div>`;
+}
 function renderA(s, dev) {
   const st = stateOf(s);
   const kpis = [['Serviços', `${st.done} de 6`], ['Abertos', 6 - st.done], ['Travados', 0], ['Base', 'Curitiba'], ['Aberta', '30/11, 13:43 · Gestor Demo']];
@@ -241,10 +289,7 @@ function renderA(s, dev) {
       <div class="a-fronts" style="flex-wrap:nowrap;overflow-x:auto">${FRONTS.map((f, i) => frontChip(f, i, st, s === 'front' && i === 0, s === 'front')).join('')}</div>
       ${tabs(st)}${servicesList(st, dev)}</div>`;
   }
-  const strip = `<div class="od-card"><div class="a-strip">${pill(st.pill)}<span class="a-sep"></span>
-    <span class="a-kpis"><span style="display:flex;align-items:center;gap:10px">${F.ring(st.done, 6, 44)}<span class="a-kpi"><span>Progresso</span><b>${st.done} de 6 serviços</b></span></span>
-    ${kpis.slice(1).map(([l, v]) => `<span class="a-kpi"><span>${l}</span><b>${v}</b></span>`).join('')}</span>
-    <span class="a-sep"></span>${actions(st, dev, s === 'menu')}</div><div class="a-times">${times(st)}</div></div>`;
+  const strip = stripA(st, s, dev, kpis);
   const fronts = `<div class="a-fronts"><span class="mut" style="font-size:12px;font-weight:600;letter-spacing:.04em">FRENTES</span>${FRONTS.map((f, i) => frontChip(f, i, st, s === 'front' && i === 0, s === 'front')).join('')}<span class="grow"></span><span class="mut" style="font-size:12.5px">${st.done === 6 ? '3 de 3 prontas' : '0 de 3 prontas'}</span></div>`;
   return `<div style="display:flex;flex-direction:column;gap:12px">${strip}${fronts}${tabs(st)}${servicesList(st, dev)}</div>`;
 }
@@ -342,7 +387,7 @@ function renderP(s) {
   return `<div class="pr-wrap"><div class="pr-sheet">${body}</div><div class="pr-side"><b>${s === 'p1' ? 'P1 · Ficha da OS' : s === 'p2' ? 'P2 · Folha do mecânico' : 'P3 · Resumo'}</b><ul>${side.map((x) => `<li>${x}</li>`).join('')}<li>Na tela: Imprimir no menu ⋯; a impressão esconde menu, barra e botões e usa só preto e cinza.</li></ul></div></div>`;
 }
 
-F.bind({ a: renderA, b: renderB, c: renderC, p: renderP });
+F.bind({ a: renderA, b: renderB, c: renderC, p: renderP, k: renderK });
 </script>
 </body>
 </html>
