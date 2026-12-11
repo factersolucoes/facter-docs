@@ -56,6 +56,7 @@
 .tm .tot{margin-left:auto;color:hsl(var(--muted-foreground))}.tm .tot b{color:hsl(var(--foreground))}
 .tm i.queued{background:hsl(var(--muted-foreground)/.55)}.tm i.in_maintenance{background:hsl(var(--success,150 55% 40%))}.tm i.paused{background:hsl(var(--danger,0 70% 50%))}
 .tm.col{flex-direction:column;align-items:stretch;gap:7px}.tm.col .t{justify-content:space-between}.tm.col .t span{flex:1}.tm.col .tot{margin-left:0;display:flex;justify-content:space-between;border-top:1px solid hsl(var(--border));padding-top:7px}
+.a-times .tm .tot{margin-left:0}.tm .tf{margin-left:auto;display:inline-flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 16px}.tm .tf span{white-space:nowrap;color:hsl(var(--muted-foreground))}.tm .tf b{color:hsl(var(--foreground));font-weight:600}
 .a-times{padding:9px 16px;border-top:1px solid hsl(var(--border));background:hsl(var(--muted)/.35);border-radius:0 0 14px 14px}
 
 /* A: one strip under the top bar */
@@ -94,6 +95,22 @@
 .k3 .a-strip .fx-btn.outline,.k3 .a-strip .fx-btn[class*=outline]{background:transparent;color:hsl(var(--primary-foreground));border-color:hsl(var(--primary-foreground)/.5)}
 .k3 .a-strip .mut{color:hsl(var(--primary-foreground)/.8)}
 .k3 .od-more{border-color:hsl(var(--primary-foreground)/.35);color:hsl(var(--primary-foreground))}
+
+/* M: what fills the middle of the strip */
+.m-block{display:flex;flex-direction:column;gap:5px;min-width:0}
+.m-block>span:first-child{font-size:11.5px;color:hsl(var(--muted-foreground))}
+.m-row{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.m-chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;font:600 12.5px Inter;white-space:nowrap;background:hsl(var(--muted));color:hsl(var(--foreground)/.8)}
+.m-chip i{width:7px;height:7px;border-radius:99px;flex:none}
+.m-chip b{font-variant-numeric:tabular-nums}
+.m-chip.run{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}.m-chip.run i{background:hsl(var(--primary))}
+.m-chip.todo i{background:hsl(var(--muted-foreground)/.6)}
+.m-chip.stuck{background:hsl(var(--danger-soft,0 90% 96%));color:hsl(var(--danger-ink,0 65% 42%))}.m-chip.stuck i{background:hsl(var(--danger,0 70% 50%))}
+.m-chip.ok{background:hsl(var(--success-soft,150 60% 94%));color:hsl(var(--success-ink,155 60% 28%))}.m-chip.ok i{background:hsl(var(--success,150 55% 40%))}
+.m-chip.warn{background:hsl(var(--warning-soft,45 95% 92%));color:hsl(var(--warning-ink,32 80% 30%))}.m-chip.warn i{background:hsl(var(--warning,38 92% 50%))}
+.m-av{display:flex}.m-av span{width:28px;height:28px;border-radius:99px;display:grid;place-items:center;font:700 11px Inter;color:#fff;border:2px solid hsl(var(--card));margin-left:-6px}.m-av span:first-child{margin-left:0}
+.m-av .a1{background:hsl(var(--primary))}.m-av .a2{background:hsl(160 55% 38%)}
+.m-none{font-size:13px;color:hsl(var(--muted-foreground))}
 
 /* B: side panel */
 .b-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
@@ -159,7 +176,7 @@
 <div class="page">
   <div class="lead">
     <h1>Detalhe da OS enxuto · 3 modelos</h1>
-    <p>Hoje o topo ocupa quase metade da tela: o título repete o que já está na barra do topo, os fatos ficam em cartões grandes, o progresso tem um painel só para ele e as ações ficam numa <b>barra flutuante</b> que cobre o conteúdo. Nos três modelos, <b>a barra flutuante sai</b>: as ações da OS (Começar, Pausar, Retomar, Concluir, Adicionar veículo, Cancelar) vão para o topo, e as da frente (Sair da OS, Concluir a frente) para o menu da própria frente. Os <b>tempos de fila, manutenção e pausa</b> ficam à vista (a pausa só aparece se aconteceu; o que corre agora leva “agora”). O título fica <b>só na barra do topo</b>, como pede o padrão de interface, e os serviços começam logo abaixo.</p>
+    <p>Hoje o topo ocupa quase metade da tela: o título repete o que já está na barra do topo, os fatos ficam em cartões grandes, o progresso tem um painel só para ele e as ações ficam numa <b>barra flutuante</b> que cobre o conteúdo. Nos três modelos, <b>a barra flutuante sai</b>: as ações da OS (Começar, Pausar, Retomar, Concluir, Adicionar veículo, Cancelar) vão para o topo, e as da frente (Sair da OS, Concluir a frente) para o menu da própria frente. Box, transportadora e abertura ficam na linha dos tempos, à direita, para nada ser cortado na faixa (11/12/2026). Os <b>tempos de fila, manutenção e pausa</b> ficam à vista (a pausa só aparece se aconteceu; o que corre agora leva “agora”). O título fica <b>só na barra do topo</b>, como pede o padrão de interface, e os serviços começam logo abaixo.</p>
     <div class="meta"><span>Em análise · 10/12/2026</span><span>Notebook (gestão), celular, impressão A4</span><span>Ordens de serviço → detalhe</span></div>
   </div>
   <nav class="tabs"><a href="#a"><b>A</b> Faixa única</a><a href="#b"><b>B</b> Painel ao lado</a><a href="#c"><b>C</b> Frentes como escopo</a><a href="#p">Impressão</a></nav>
@@ -173,6 +190,11 @@
     </div>
   </section>
 
+  <section class="sc" id="m"><h2>Meio da faixa · 3 opções</h2>
+    <p class="why">"Abertos" e "Travados" sozinhos no meio da faixa dizem pouco. Três jeitos de usar o espaço com o que a OS já sabe. <b>M1 · Serviços por situação</b>: no lugar de dois números, os serviços contados por situação, com cor (em execução, a fazer, travado, concluídos). <b>M2 · Quem está e peças</b>: quem está trabalhando na OS agora e como estão os pedidos de peça. <b>M3 · Precisa de atenção</b>: só o que pede ação (serviço travado, peça para aprovar, ninguém na OS) e as horas trabalhadas; quando está tudo certo, "Nada pendente".</p>
+    <div class="states" data-for="m"><button data-s="m1" aria-pressed="true">M1 · Serviços por situação</button><button data-s="m2" aria-pressed="false">M2 · Quem está e peças</button><button data-s="m3" aria-pressed="false">M3 · Precisa de atenção</button></div>
+    <div data-render="m" data-device="web"></div>
+  </section>
   <section class="sc" id="k"><h2>Cor da faixa · 3 opções</h2>
     <p class="why">A faixa do modelo A aprovado, em quatro situações, com três jeitos de ganhar cor. <b>K1 · Tom da situação</b> (aprovada em 11/12/2026): uma barra à esquerda e um fundo leve na cor da situação (amarelo na fila, azul em manutenção, vermelho pausada, verde concluída), então a cor já diz como a OS está. <b>K2 · Azul da marca</b>: o mesmo acabamento sempre em azul; a situação fica só na etiqueta. <b>K3 · Faixa cheia</b>: a faixa preenchida em azul com texto claro, a mais forte, puxa o olho para as ações.</p>
     <div class="states" data-for="k"><button data-s="k1" aria-pressed="true">K1 · Tom da situação</button><button data-s="k2" aria-pressed="false">K2 · Azul da marca</button><button data-s="k3" aria-pressed="false">K3 · Faixa cheia</button></div>
@@ -225,8 +247,8 @@ const STATE = {
 };
 const stateOf = (s) => STATE[s === 'menu' || s === 'front' ? 'paused' : s];
 
-const times = (st, col) =>
-  `<div class="tm ${col ? 'col' : ''}">${st.times.map(([k, l, v, now]) => `<span class="t"><i class="${k}"></i><span>${l}</span><b>${v}</b>${now ? '<em>agora</em>' : ''}</span>`).join('')}<span class="tot">No total <b>${st.total}</b></span></div>`;
+const times = (st, col, extra = '') =>
+  `<div class="tm ${col ? 'col' : ''}">${st.times.map(([k, l, v, now]) => `<span class="t"><i class="${k}"></i><span>${l}</span><b>${v}</b>${now ? '<em>agora</em>' : ''}</span>`).join('')}<span class="tot">No total <b>${st.total}</b></span>${extra}</div>`;
 const pill = ([tone, text]) => `<span class="od-pill ${tone}"><i></i>${text}</span>`;
 const bar = (done, total) => `<span class="od-bar" style="width:110px"><i style="width:${Math.round((done / total) * 100)}%"></i></span>`;
 const more = (open, items) =>
@@ -259,11 +281,40 @@ const frontChip = ([plate, n], i, st, sel, menu) =>
   `<span class="od-front ${sel ? 'sel' : ''}" style="position:relative"><span class="mut" style="font-size:12px">${i + 1}º</span><span class="od-plate">${plate}</span><small>${n} serv.</small>${F.status(st.comp[i] === 'done' ? 'finished' : st.comp[i] === 'working' ? 'in_maintenance' : st.comp[i] === 'paused' ? 'paused' : 'queued')}${sel ? more(menu, FRONT_MENU) : `<span class="mut">${I('dots-three-vertical', 's14')}</span>`}</span>`;
 
 /* ---------- A ---------- */
-function stripA(st, s, dev, kpis) {
+const FACTS = '<span class="tf"><span><b>Box 3</b></span><span>Transportadora <b>Translog Paraná</b></span><span>Aberta <b>30/11, 13:43 · Gestor Demo</b></span></span>';
+function stripA(st, s, dev, kpis, mid) {
   return `<div class="od-card"><div class="a-strip">${pill(st.pill)}<span class="a-sep"></span>
     <span class="a-kpis"><span style="display:flex;align-items:center;gap:10px">${F.ring(st.done, 6, 44)}<span class="a-kpi"><span>Progresso</span><b>${st.done} de 6 serviços</b></span></span>
-    ${kpis.slice(1).map(([l, v]) => `<span class="a-kpi"><span>${l}</span><b>${v}</b></span>`).join('')}</span>
-    <span class="a-sep"></span>${actions(st, dev, s === 'menu')}</div><div class="a-times">${times(st)}</div></div>`;
+    ${mid ?? kpis.slice(1, 3).map(([l, v]) => `<span class="a-kpi"><span>${l}</span><b>${v}</b></span>`).join('')}</span>
+    <span class="a-sep"></span>${actions(st, dev, s === 'menu')}</div><div class="a-times">${times(st, false, FACTS)}</div></div>`;
+}
+
+/* ---------- M: what fills the middle of the strip ---------- */
+const chip = (tone, n, label) => `<span class="m-chip ${tone}"><i></i><b>${n}</b> ${label}</span>`;
+const SVC = { paused: [0, 5, 1, 0], working: [1, 3, 0, 2], queued: [0, 6, 0, 0], done: [0, 0, 0, 6] };
+const MIDDLE = {
+  m1: (key) => {
+    const [run, todo, stuck, done] = SVC[key];
+    const chips = [run && chip('run', run, 'em execução'), todo && chip('todo', todo, 'a fazer'), stuck && chip('stuck', stuck, 'travado'), done && chip('ok', done, 'concluídos')].filter(Boolean).join('');
+    return `<span class="m-block"><span>Serviços</span><span class="m-row">${chips}</span></span>`;
+  },
+  m2: (key) => {
+    const team = key === 'working' ? '<span class="m-av"><span class="a1">AL</span><span class="a2">JS</span></span><b style="font-size:13.5px">André e Josué</b>' : '<span class="m-none">Ninguém trabalhando agora</span>';
+    const parts = key === 'done' ? chip('ok', 3, 'peças entregues') : chip('warn', 2, 'para aprovar') + chip('todo', 1, 'a entregar');
+    return `<span class="m-block"><span>Na OS agora</span><span class="m-row">${team}</span></span><span class="m-block"><span>Peças</span><span class="m-row">${parts}</span></span>`;
+  },
+  m3: (key) => {
+    const items = { paused: [chip('stuck', 1, 'serviço travado'), chip('warn', 2, 'peças para aprovar'), chip('todo', '', 'Ninguém na OS')], working: [chip('warn', 2, 'peças para aprovar')], queued: [chip('warn', 2, 'peças para aprovar')], done: [] }[key];
+    const body = items.length ? items.join('') : chip('ok', '', 'Nada pendente');
+    return `<span class="m-block"><span>Precisa de atenção</span><span class="m-row">${body}</span></span><span class="m-block" style="align-items:center"><span>Trabalhado</span><b style="font:700 14px Inter">${{ paused: '3h 05min', working: '5h 15min', queued: '—', done: '6h 40min' }[key]}</b></span>`;
+  },
+};
+function renderM(s) {
+  return `<div class="k-list k1">${K_STATES.map(([key, label]) => {
+    const st = STATE[key];
+    const kpis = [['Serviços', `${st.done} de 6`]];
+    return `<div class="tone-${st.pill[0]}"><div class="k-cap">${label}</div>${stripA(st, key, 'web', kpis, MIDDLE[s](key))}</div>`;
+  }).join('')}</div>`;
 }
 
 /* ---------- K: color of the strip ---------- */
@@ -387,7 +438,7 @@ function renderP(s) {
   return `<div class="pr-wrap"><div class="pr-sheet">${body}</div><div class="pr-side"><b>${s === 'p1' ? 'P1 · Ficha da OS' : s === 'p2' ? 'P2 · Folha do mecânico' : 'P3 · Resumo'}</b><ul>${side.map((x) => `<li>${x}</li>`).join('')}<li>Na tela: Imprimir no menu ⋯; a impressão esconde menu, barra e botões e usa só preto e cinza.</li></ul></div></div>`;
 }
 
-F.bind({ a: renderA, b: renderB, c: renderC, p: renderP, k: renderK });
+F.bind({ a: renderA, b: renderB, c: renderC, p: renderP, k: renderK, m: renderM });
 </script>
 </body>
 </html>
