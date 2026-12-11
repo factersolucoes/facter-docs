@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adicionar serviço · 3 modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%;position:relative}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.mut{color:hsl(var(--muted-foreground))}
+.grow{flex:1}
+.behind{display:flex;flex-direction:column;gap:10px}
+.behind .r{height:58px;border-radius:12px;border:1px solid hsl(var(--border));background:hsl(var(--card))}
+.fx-dialog .fx-db,.fx-sheet .fx-db{gap:14px;padding:16px 20px 18px}
+.fx-dialog .fx-dh,.fx-sheet .fx-dh{padding:16px 20px 14px}
+.fx-dh .eb{font:700 11px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--primary));margin-bottom:2px}
+.fx-input .val{font-weight:500}
+.fx-input.off{opacity:.5}
+.fx-input>.ic.chev{left:auto;right:12px}
+.sec{font:700 11px Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+
+/* compact choice buttons, 32px tall */
+.cs{display:flex;gap:6px;flex-wrap:nowrap;min-width:0}
+.cs>span{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid hsl(var(--border));background:hsl(var(--card));font:600 13px Inter;white-space:nowrap}
+.cs>span small{font:500 11.5px Inter;color:hsl(var(--muted-foreground))}
+.cs>span.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));box-shadow:0 0 0 2px hsl(var(--primary)/.12)}
+.cs>span.on small{color:hsl(var(--primary-ink));opacity:.75}
+.cs.fill>span{flex:1}
+
+/* A · one row per question, the place area keeps its height */
+.qa{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:10px 12px}
+.qa>.l{font:600 12.5px Inter;color:hsl(var(--muted-foreground))}
+.place{display:flex;flex-direction:column;gap:10px;min-height:118px;padding:12px;border-radius:10px;background:hsl(var(--muted)/.45)}
+.place .ttl{display:flex;align-items:center;gap:8px;font:600 13px Inter}
+.place .ttl .grow{flex:1}
+.place .ttl .sum{font:500 12px Inter;color:hsl(var(--muted-foreground))}
+.place .none{flex:1;display:grid;place-items:center;text-align:center;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.place .none b{display:block;color:hsl(var(--foreground));font:600 13px Inter;margin-bottom:2px}
+.place .qa{grid-template-columns:66px minmax(0,1fr)}
+
+/* B · the set seen from above; one tap on the wheel says vehicle, axle and side */
+.plan{display:flex;gap:10px;justify-content:center;padding:14px 10px 10px;border-radius:10px;background:hsl(var(--muted)/.45);min-height:206px}
+.tr{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;max-width:150px}
+.tr .nm{font:600 12px Inter;text-align:center;line-height:1.25}.tr .nm small{display:block;font:500 11px Inter;color:hsl(var(--muted-foreground))}
+.tr.on .nm{color:hsl(var(--primary-ink))}
+.body{position:relative;width:62px;height:146px;border-radius:6px;border:1.5px solid hsl(var(--border-strong,var(--border)));background:hsl(var(--card))}
+.tr.on .body{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.12)}
+.tr.whole.on .body{background:hsl(var(--primary-soft))}
+.tr.dim{opacity:.45}
+.body .front{position:absolute;top:4px;left:50%;transform:translateX(-50%);font:600 9px Inter;color:hsl(var(--muted-foreground));letter-spacing:.04em}
+.ax{position:absolute;left:-13px;right:-13px;height:20px;display:flex;justify-content:space-between;align-items:center}
+.ax:before{content:"";position:absolute;left:10px;right:10px;top:50%;height:2px;background:hsl(var(--border));z-index:0}
+.ax>i{position:relative;z-index:1;width:11px;height:20px;border-radius:3px;background:hsl(var(--foreground)/.75)}
+.ax>i.on{background:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.25)}
+.ax>em{position:relative;z-index:1;font:600 9.5px Inter;font-style:normal;color:hsl(var(--muted-foreground));background:hsl(var(--card));padding:0 2px}
+.ax.on>em{color:hsl(var(--primary-ink))}
+.post{position:absolute;width:9px;height:9px;border-radius:2px;background:hsl(var(--foreground)/.6)}
+.post.on{background:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.25)}
+.postn{position:absolute;left:50%;transform:translate(-50%,-50%);font:600 9.5px Inter;color:hsl(var(--muted-foreground))}
+.picked{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid hsl(var(--border));font-size:13px}
+.picked b{font-weight:600}.picked .sep{width:1px;height:14px;background:hsl(var(--border))}
+.picked.hint{border-style:dashed;color:hsl(var(--muted-foreground))}
+.picked.ok{border-color:hsl(var(--primary)/.4);background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+
+/* C · fields side by side, always the same height */
+.row3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fx-sheet .row3{grid-template-columns:1fr 1fr}.fx-sheet .row3>:first-child{grid-column:1/-1}
+
+.fx-sheet .qa{grid-template-columns:1fr}.fx-sheet .qa>.l{margin-bottom:-4px}
+.fx-sheet .cs{flex-wrap:wrap}.fx-sheet .cs>span{flex:1;height:38px}
+.fx-dialog.menu-open,.fx-dialog.menu-open .fx-db{overflow:visible}
+.fx-sheet .place{min-height:0}
+.fx-sheet .fx-df{display:flex;flex-wrap:nowrap;gap:8px}.fx-sheet .fx-df .fx-btn{flex:1}
+.fx-sheet .plan{gap:6px;padding:12px 4px 8px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Adicionar serviço · 3 modelos</h1>
+    <p>Hoje o diálogo cresce a cada pergunta que aparece (veículo, eixo, lado), sobra espaço nos lados e os botões de escolha são altos demais (48 px, um por linha). Nos três modelos o diálogo <b>fica do mesmo tamanho do começo ao fim</b>: o espaço do “onde” já está reservado, e o tipo que não pede lugar mostra “Veículo todo” nesse espaço. As escolhas ficam com <b>32 px</b> (40 px no celular, para o dedo). Mesmas regras de hoje: o veículo só é perguntado quando a OS tem mais de um, e eixo, lado, posição e frente ou traseira aparecem conforme o tipo de serviço.</p>
+    <div class="meta"><span>Proposta · 11/12/2026</span><span>Notebook e tablet, celular</span><span>Detalhe da OS → Serviços → Adicionar serviço</span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Linhas curtas · recomendado</a><a href="#b"><b>B</b> Planta do conjunto</a><a href="#c"><b>C</b> Campos lado a lado</a></nav>
+
+  <section class="sc" id="a"><h2><span class="tag">A</span>Linhas curtas</h2>
+    <p class="why">Cada pergunta é <b>uma linha</b>: o nome à esquerda e as opções em botões baixos à direita. O veículo vem numa linha só, com a posição e a placa. Embaixo, uma área de altura fixa para o <b>onde</b>, com o resumo do que foi escolhido no título (“2º eixo · Esquerdo”); se o tipo não pede lugar, a área diz “Veículo todo”. Um toque por escolha, bom no tablet, e o diálogo não mexe.</p>
+    <div class="states" data-for="a"><button data-s="empty" aria-pressed="true">Vazio</button><button data-s="place" aria-pressed="false">Tipo com eixo e lado</button><button data-s="full" aria-pressed="false">Preenchido</button><button data-s="whole" aria-pressed="false">Veículo todo</button><button data-s="struct" aria-pressed="false">Posição e lado</button><button data-s="single" aria-pressed="false">OS de um veículo</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000021 · Mecânica geral" title="Conjunto 22500" height="640"><div data-render="a" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="a" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Planta do conjunto</h2>
+    <p class="why">Depois do tipo, o conjunto aparece <b>visto de cima</b>, com os reboques lado a lado. <b>Um toque na roda</b> já diz o reboque, o eixo e o lado; no fueiro, toca na posição; no serviço do veículo todo, toca no reboque. A linha de baixo confirma o que foi escolhido. É o mais rápido quando o lugar importa, mas é desenho novo (falta no DS) e fica apertado em conjunto com muitos eixos.</p>
+    <div class="states" data-for="b"><button data-s="empty" aria-pressed="true">Vazio</button><button data-s="place" aria-pressed="false">Tipo com eixo e lado</button><button data-s="full" aria-pressed="false">Preenchido</button><button data-s="whole" aria-pressed="false">Veículo todo</button><button data-s="struct" aria-pressed="false">Posição e lado</button><button data-s="single" aria-pressed="false">OS de um veículo</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000021 · Mecânica geral" title="Conjunto 22500" height="640"><div data-render="b" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="b" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="c"><h2><span class="tag">C</span>Campos lado a lado</h2>
+    <p class="why">O mais enxuto: o tipo em cima e, numa linha só, <b>Veículo · Eixo · Lado</b> como listas (ou Posição e Frente ou traseira, conforme o tipo). A pergunta que o tipo não faz fica apagada com “Veículo todo” ou “Não se aplica”. Sempre duas linhas de campos, o menor diálogo dos três. Em troca, cada escolha custa dois toques (abrir a lista e escolher).</p>
+    <div class="states" data-for="c"><button data-s="empty" aria-pressed="true">Vazio</button><button data-s="place" aria-pressed="false">Tipo com eixo e lado</button><button data-s="open" aria-pressed="false">Lista do eixo aberta</button><button data-s="full" aria-pressed="false">Preenchido</button><button data-s="whole" aria-pressed="false">Veículo todo</button><button data-s="struct" aria-pressed="false">Posição e lado</button><button data-s="single" aria-pressed="false">OS de um veículo</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000021 · Mecânica geral" title="Conjunto 22500" height="640"><div data-render="c" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="c" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+const behind = () => `<div class="behind">${[1, 2, 3, 4, 5, 6, 7].map(() => '<div class="r"></div>').join('')}</div>`;
+
+const TRAILERS = [['1º reboque', 'PTK4C34', 2], ['2º reboque', 'PTK5C35', 2], ['3º reboque', 'PTK6C36', 3]];
+const TYPES = { place: 'Conferir folga de roda', full: 'Conferir folga de roda', single: 'Conferir folga de roda', whole: 'Lavar o reboque', struct: 'Trocar fueiro', open: 'Conferir folga de roda' };
+/* what each state has picked: vehicle index, axle, side, structural position */
+const PICK = {
+  empty: {},
+  place: { v: 0 },
+  full: { v: 0, axle: 2, side: 'Esquerdo' },
+  whole: { v: 1 },
+  struct: { v: 2, pos: 3, side: 'Direito' },
+  single: {},
+  open: { v: 0 },
+};
+const asks = (s) => s === 'empty' ? null : s === 'whole' ? [] : s === 'struct' ? ['pos', 'side'] : ['axle', 'side'];
+const ready = (s) => s === 'full' || s === 'whole' || s === 'struct';
+const axlesOf = (s, p) => s === 'single' ? 3 : TRAILERS[p.v ?? 0][2];
+
+const head = () => `<div class="fx-dh"><div class="eb">Ordem de serviço</div><h3>Adicionar serviço</h3><span class="fx-x">${I('x')}</span></div>`;
+const typeField = (s) => `<div class="fx-input"><label>Tipo de serviço</label>${TYPES[s] ? `<span class="val">${TYPES[s]}</span>` : '<span class="ph">Escolha o tipo de serviço</span>'}${I('caret-down', 's16 chev')}</div>`;
+const foot = (s, dev) => `<div class="fx-df"><div class="fx-dfb" style="${dev === 'phone' ? 'width:100%' : ''}">${F.btn('Cancelar', { variant: 'outline' })}${F.btn('Adicionar serviço', { disabled: !ready(s) })}</div></div>`;
+const shell = (dev, w, body, s, cls = "") => dev === 'phone'
+  ? `${behind()}<div class="fx-overlay fx-bottom"><div class="fx-sheet"><i class="fx-grab"></i>${head()}<div class="fx-db">${body}</div>${foot(s, dev)}</div></div>`
+  : `${behind()}<div class="fx-overlay"><div class="fx-dialog ${cls}" style="width:min(${w}px,100%)">${head()}<div class="fx-db">${body}</div>${foot(s, dev)}</div></div>`;
+const cs = (opts, on, cls = '') => `<div class="cs ${cls}">${opts.map(([l, sub]) => `<span class="${l === on ? 'on' : ''}">${l}${sub ? `<small>${sub}</small>` : ''}</span>`).join('')}</div>`;
+const sumOf = (s, p) => [p.axle && `${p.axle}º eixo`, p.pos && `Posição ${p.pos}`, p.side].filter(Boolean).join(' · ');
+
+/* ---------- A ---------- */
+function renderA(s, dev) {
+  const p = PICK[s];
+  const q = asks(s);
+  const vehicleRow = s === 'single' ? '' : `<div class="qa"><span class="l">Veículo</span>${cs(TRAILERS.map(([n, pl]) => [n.replace(' reboque', ''), pl]), TRAILERS[p.v]?.[0].replace(' reboque', ''), 'fill')}</div>`;
+  let place;
+  if (q === null) place = `<div class="none"><span><b>Onde vai ser feito</b>Escolha o tipo de serviço para ver o que perguntar</span></div>`;
+  else if (q.length === 0) place = `<div class="none"><span><b>Veículo todo</b>Este tipo de serviço não pede eixo nem lado</span></div>`;
+  else {
+    const rows = q.map((k) => k === 'axle'
+      ? `<span class="l">Eixo</span>${cs(Array.from({ length: axlesOf(s, p) }, (_, i) => [`${i + 1}º`]), p.axle ? `${p.axle}º` : null)}`
+      : k === 'pos' ? `<span class="l">Posição</span>${cs([1, 2, 3, 4].map((n) => [String(n)]), p.pos ? String(p.pos) : null)}`
+      : `<span class="l">Lado</span>${cs([['Esquerdo'], ['Direito']], p.side)}`).join('');
+    place = `<div class="qa">${rows}</div>`;
+  }
+  const sum = sumOf(s, p);
+  const body = `${typeField(s)}${vehicleRow}<div class="place"><div class="ttl">${I('map-pin', 's16 mut')}<span>Onde</span><span class="grow"></span>${sum ? `<span class="sum">${sum}</span>` : ''}</div>${place}</div>`;
+  return shell(dev, 520, body, s);
+}
+
+/* ---------- B ---------- */
+function trailer(idx, s, p, big) {
+  const [name, plate, axles] = s === 'single' ? ['Carreta', 'PTK4C34', 3] : TRAILERS[idx];
+  const on = s === 'single' ? true : p.v === idx;
+  const q = asks(s);
+  const whole = q && q.length === 0;
+  const dim = q === null;
+  const h = big ? 170 : 146;
+  const axRows = Array.from({ length: axles }, (_, i) => {
+    const n = i + 1;
+    const hit = on && p.axle === n;
+    const top = h - 14 - (axles - i) * 24;
+    return `<div class="ax ${hit ? 'on' : ''}" style="top:${top}px"><i class="${hit && p.side === 'Esquerdo' ? 'on' : ''}"></i><em>${n}º</em><i class="${hit && p.side === 'Direito' ? 'on' : ''}"></i></div>`;
+  }).join('');
+  const posts = q && q.includes('pos') ? [1, 2, 3, 4].map((n) => {
+    const y = 22 + (n - 1) * 24;
+    const hitL = on && p.pos === n && p.side === 'Esquerdo';
+    const hitR = on && p.pos === n && p.side === 'Direito';
+    return `<i class="post ${hitL ? 'on' : ''}" style="left:-5px;top:${y}px"></i><i class="post ${hitR ? 'on' : ''}" style="right:-5px;top:${y}px"></i><span class="postn" style="top:${y + 5}px">${n}</span>`;
+  }).join('') : '';
+  return `<div class="tr ${on ? 'on' : ''} ${whole ? 'whole' : ''} ${dim ? 'dim' : ''}"><div class="body" style="height:${h}px;${big ? 'width:72px' : ''}"><span class="front">FRENTE</span>${posts}${q && q.includes('pos') ? '' : axRows}</div><div class="nm">${name}<small>${plate}</small></div></div>`;
+}
+function renderB(s, dev) {
+  const p = PICK[s];
+  const q = asks(s);
+  const plan = s === 'single' ? `<div class="plan">${trailer(0, s, p, true)}</div>` : `<div class="plan">${TRAILERS.map((_, i) => trailer(i, s, p)).join('')}</div>`;
+  const veh = s === 'single' ? 'Carreta PTK4C34' : TRAILERS[p.v ?? 0][0];
+  let line;
+  if (q === null) line = `<div class="picked hint">${I('hand-pointing', 's16')}Escolha o tipo de serviço para marcar o lugar</div>`;
+  else if (ready(s)) line = `<div class="picked ok">${I('check', 's16')}<b>${veh}</b>${q.length === 0 ? '<span class="sep"></span>Veículo todo' : `<span class="sep"></span>${sumOf(s, p)}`}<span class="grow"></span><span style="font-weight:600;font-size:12.5px">Limpar</span></div>`;
+  else line = `<div class="picked hint">${I('hand-pointing', 's16')}${q.includes('pos') ? 'Toque na posição do fueiro' : 'Toque na roda: o eixo e o lado'}</div>`;
+  return shell(dev, 540, `${typeField(s)}${plan}${line}`, s);
+}
+
+/* ---------- C ---------- */
+const sel = (label, val, o = {}) => `<div class="fx-input ${o.off ? 'off' : ''} ${o.focus ? 'focus' : ''}"><label>${label}</label>${val ? `<span class="val" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${val}</span>` : `<span class="ph">${o.ph || 'Escolha'}</span>`}${I('caret-down', 's16 chev')}</div>`;
+function renderC(s, dev) {
+  const p = PICK[s];
+  const q = asks(s);
+  const vName = s === 'single' ? null : p.v != null ? `${TRAILERS[p.v][0]} · ${TRAILERS[p.v][1]}` : null;
+  const vField = s === 'single' ? sel('Veículo', 'Carreta · PTK4C34', { off: 1 }) : sel('Veículo', vName);
+  const off = q === null || q.length === 0;
+  const offText = q && q.length === 0 ? 'Veículo todo' : null;
+  const a = q && q.includes('pos') ? sel('Posição', p.pos ? `Posição ${p.pos}` : null) : sel('Eixo', p.axle ? `${p.axle}º eixo` : offText, { off, focus: s === 'open', ph: off ? '—' : 'Escolha' });
+  const b = sel('Lado', p.side || (q && q.length === 0 ? 'Veículo todo' : null), { off, ph: off ? '—' : 'Escolha' });
+  const menu = s === 'open' && dev !== 'phone' ? `<div class="fx-menu" style="position:absolute;z-index:5;top:54px;left:calc(41.6% + 4px);width:calc(29% - 4px);min-width:0">${[1, 2].map((n) => `<div class="it ${n === 1 ? 'hl' : ''}">${n}º eixo</div>`).join('')}</div>` : '';
+  const body = `${typeField(s)}<div style="position:relative"><div class="row3">${vField}${a}${b}</div>${menu}</div>`;
+  return shell(dev, 600, body, s, s === 'open' ? 'menu-open' : '');
+}
+
+F.bind({ a: renderA, b: renderB, c: renderC });
+</script>
+</body>
+</html>
