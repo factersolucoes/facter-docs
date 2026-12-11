@@ -191,7 +191,7 @@
   </section>
 
   <section class="sc" id="m"><h2>Meio da faixa · 3 opções</h2>
-    <p class="why">"Abertos" e "Travados" sozinhos no meio da faixa dizem pouco. Três jeitos de usar o espaço com o que a OS já sabe. <b>M1 · Serviços por situação</b>: no lugar de dois números, os serviços contados por situação, com cor (em execução, a fazer, travado, concluídos). <b>M2 · Quem está e peças</b>: quem está trabalhando na OS agora e como estão os pedidos de peça. <b>M3 · Precisa de atenção</b>: só o que pede ação (serviço travado, peça para aprovar, ninguém na OS) e as horas trabalhadas; quando está tudo certo, "Nada pendente".</p>
+    <p class="why"><b>Escolhido (11/12/2026): nenhuma das três</b>; o meio da faixa mostra <b>Executores</b> (pessoas designadas nos serviços da OS) e <b>Peças</b> (itens pedidos, fora os cancelados e recusados), já no modelo A e na cor da faixa acima. "Abertos" e "Travados" sozinhos no meio da faixa diziam pouco. Três jeitos de usar o espaço com o que a OS já sabe. <b>M1 · Serviços por situação</b>: no lugar de dois números, os serviços contados por situação, com cor (em execução, a fazer, travado, concluídos). <b>M2 · Quem está e peças</b>: quem está trabalhando na OS agora e como estão os pedidos de peça. <b>M3 · Precisa de atenção</b>: só o que pede ação (serviço travado, peça para aprovar, ninguém na OS) e as horas trabalhadas; quando está tudo certo, "Nada pendente".</p>
     <div class="states" data-for="m"><button data-s="m1" aria-pressed="true">M1 · Serviços por situação</button><button data-s="m2" aria-pressed="false">M2 · Quem está e peças</button><button data-s="m3" aria-pressed="false">M3 · Precisa de atenção</button></div>
     <div data-render="m" data-device="web"></div>
   </section>
@@ -322,13 +322,13 @@ const K_STATES = [['paused', 'Pausada'], ['working', 'Em manutenção'], ['queue
 function renderK(s) {
   return `<div class="k-list ${s}">${K_STATES.map(([key, label]) => {
     const st = STATE[key];
-    const kpis = [['Serviços', `${st.done} de 6`], ['Abertos', 6 - st.done], ['Travados', 0], ['Base', 'Curitiba'], ['Aberta', '30/11, 13:43 · Gestor Demo']];
+    const kpis = [['Serviços', `${st.done} de 6`], ['Executores', st.done ? 2 : 0], ['Peças', 3], ['Base', 'Curitiba'], ['Aberta', '30/11, 13:43 · Gestor Demo']];
     return `<div class="tone-${st.pill[0]}"><div class="k-cap">${label}</div>${stripA(st, key, 'web', kpis)}</div>`;
   }).join('')}</div>`;
 }
 function renderA(s, dev) {
   const st = stateOf(s);
-  const kpis = [['Serviços', `${st.done} de 6`], ['Abertos', 6 - st.done], ['Travados', 0], ['Base', 'Curitiba'], ['Aberta', '30/11, 13:43 · Gestor Demo']];
+  const kpis = [['Serviços', `${st.done} de 6`], ['Executores', st.done ? 2 : 0], ['Peças', 3], ['Base', 'Curitiba'], ['Aberta', '30/11, 13:43 · Gestor Demo']];
   if (dev === 'phone') {
     return `<div class="ph">
       <div class="od-card" style="padding:12px;display:flex;flex-direction:column;gap:10px">
