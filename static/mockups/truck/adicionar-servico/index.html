@@ -65,7 +65,7 @@
 .picked.ok{border-color:hsl(var(--primary)/.4);background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
 
 /* C · fields side by side, always the same height */
-.row3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:10px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .fx-sheet .row3{grid-template-columns:1fr 1fr}.fx-sheet .row3>:first-child{grid-column:1/-1}
 
@@ -82,9 +82,9 @@
   <div class="lead">
     <h1>Adicionar serviço · 3 modelos</h1>
     <p>Hoje o diálogo cresce a cada pergunta que aparece (veículo, eixo, lado), sobra espaço nos lados e os botões de escolha são altos demais (48 px, um por linha). Nos três modelos o diálogo <b>fica do mesmo tamanho do começo ao fim</b>: o espaço do “onde” já está reservado, e o tipo que não pede lugar mostra “Veículo todo” nesse espaço. As escolhas ficam com <b>32 px</b> (40 px no celular, para o dedo). Mesmas regras de hoje: o veículo só é perguntado quando a OS tem mais de um, e eixo, lado, posição e frente ou traseira aparecem conforme o tipo de serviço.</p>
-    <div class="meta"><span>Proposta · 11/12/2026</span><span>Notebook e tablet, celular</span><span>Detalhe da OS → Serviços → Adicionar serviço</span></div>
+    <div class="meta"><span>Aprovado · modelo C · 11/12/2026</span><span>Notebook e tablet, celular</span><span>Detalhe da OS → Serviços → Adicionar serviço</span></div>
   </div>
-  <nav class="tabs"><a href="#a"><b>A</b> Linhas curtas · recomendado</a><a href="#b"><b>B</b> Planta do conjunto</a><a href="#c"><b>C</b> Campos lado a lado</a></nav>
+  <nav class="tabs"><a href="#a"><b>A</b> Linhas curtas</a><a href="#b"><b>B</b> Planta do conjunto</a><a href="#c"><b>C</b> Campos lado a lado · aprovado</a></nav>
 
   <section class="sc" id="a"><h2><span class="tag">A</span>Linhas curtas</h2>
     <p class="why">Cada pergunta é <b>uma linha</b>: o nome à esquerda e as opções em botões baixos à direita. O veículo vem numa linha só, com a posição e a placa. Embaixo, uma área de altura fixa para o <b>onde</b>, com o resumo do que foi escolhido no título (“2º eixo · Esquerdo”); se o tipo não pede lugar, a área diz “Veículo todo”. Um toque por escolha, bom no tablet, e o diálogo não mexe.</p>
