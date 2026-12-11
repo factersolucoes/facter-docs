@@ -121,7 +121,7 @@ const head = (title, desc, step) => `<div class="fx-dh"><div class="v1h"><span c
 const steps = (n, labels = ['Veículo e entrada', 'Problema']) => `<div class="v1steps"><span class="${n === 1 ? 'on' : 'ok'}"><span class="sn">${n === 1 ? 1 : '✓'}</span>${labels[0]}</span><i class="${n === 2 ? 'ok' : ''}"></i><span class="${n === 2 ? 'on' : ''}"><span class="sn">2</span>${labels[1]}</span></div>`;
 const field = (label, val, o = {}) => `<div class="fx-input ${o.icon ? 'icon' : ''} ${o.focus ? 'focus' : ''} ${o.dis ? 'disabled' : ''} ${o.cls || ''}">${o.icon ? I(o.icon) : ''}<label>${label}${o.req ? ' *' : ''}</label>${val ? `<span class="val">${o.dot ? `<i class="dot" style="background:hsl(var(--${o.dot}))"></i>` : ''}${val}</span>` : `<span class="ph">${o.ph || ''}</span>`}${o.chev ? I('caret-down', 's16 chev') : ''}</div>`;
 const prioField = (v = 'Média', dis) => field('Prioridade', v, { chev: 1, dot: PRIO_DOT[v], req: 1, dis });
-const kindField = (dis) => field('Tipo de manutenção', 'Corretiva', { chev: 1, req: 1, dis });
+const kindField = (dis, v) => field('Tipo de manutenção', v || '', { chev: 1, req: 1, dis, ph: 'Escolha o tipo' });
 const kmField = (label, v, dis) => field(label, v, { ph: 'Ex.: 285.400', dis, cls: 'km' });
 
 const SETS = [
@@ -168,7 +168,7 @@ function renderH(s, dev) {
   const vehicle = s === 'vehicle';
   const picked = ['set', 'filled', 'vehicle', 'held'].includes(s);
   const filled = s === 'filled';
-  const body = `${combo(s, { vehicle })}${picked ? units(s === 'held', vehicle) : ''}<div class="v1row c3">${kmField(vehicle ? 'Km de entrada' : 'Km do cavalo', filled ? '412.380' : '', !picked)}${kindField(!picked)}${prioField(filled ? 'Alta' : 'Média', !picked)}</div><div class="v1grp">${relato(filled, { focus: picked && !filled, dis: !picked })}</div>`;
+  const body = `${combo(s, { vehicle })}${picked ? units(s === 'held', vehicle) : ''}<div class="v1row c3">${kmField(vehicle ? 'Km de entrada' : 'Km do cavalo', filled ? '412.380' : '', !picked)}${kindField(!picked, filled ? 'Mecânica geral' : '')}${prioField(filled ? 'Alta' : 'Média', !picked)}</div><div class="v1grp">${relato(filled, { focus: picked && !filled, dis: !picked })}</div>`;
   return shell(dev, 660, head('Abrir OS', 'Escolha o que chegou e conte o que o motorista relatou.'), body, foot({ dis: !picked }));
 }
 

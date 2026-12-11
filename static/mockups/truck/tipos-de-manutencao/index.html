@@ -94,7 +94,7 @@
 <div class="page">
   <div class="lead">
     <h1>Tipos de manutenção · modelo do V1</h1>
-    <p>O cadastro do <b>Facter V1</b>, sem a categoria de manutenção: nome, prefixo do código da OS, descrição, intervalos (dias, horas, km) e se requer agendamento. Os cinco tipos fixos (Corretiva, Preventiva, Inspeção, Revisão, Emergência) <b>saem da tela</b>; o Abrir OS lista os tipos que a oficina cadastrou, com um <b>padrão</b> já marcado. Corretiva × preventiva, para os indicadores, sai da <b>origem</b> da OS. Tipo usado em OS não se apaga: é <b>desativado</b>.</p>
+    <p>O cadastro do <b>Facter V1</b>, sem a categoria de manutenção: nome, prefixo do código da OS, descrição, intervalos (dias, horas, km) e se requer agendamento. Os cinco tipos fixos (Corretiva, Preventiva, Inspeção, Revisão, Emergência) <b>saem da tela</b>; o Abrir OS lista os tipos que a oficina cadastrou e a pessoa escolhe um (sem tipo padrão na tela desde 11/12/2026). Corretiva × preventiva, para os indicadores, sai da <b>origem</b> da OS. Tipo usado em OS não se apaga: é <b>desativado</b>.</p>
     <div class="meta"><span>Aprovado e implementado · 10/12/2026</span><span>Notebook (gestão), celular</span><span>Configurações → Tipos de manutenção</span></div>
   </div>
   <nav class="tabs"><a href="#v1"><b>V1</b> Cadastro do V1, sem categoria</a><a href="#os">Na OS</a></nav>
@@ -109,7 +109,7 @@
   </section>
 
   <section class="sc" id="os"><h2>Na OS</h2>
-    <p class="why">No Abrir OS, o campo <b>Tipo de manutenção</b> lista os tipos ativos da oficina, com o padrão já marcado. A pessoa não escolhe mais Corretiva ou Preventiva.</p>
+    <p class="why">No Abrir OS, o campo <b>Tipo de manutenção</b> lista os tipos ativos da oficina; nenhum vem marcado. A pessoa não escolhe mais Corretiva ou Preventiva.</p>
     <div class="tm-os">
       <div class="tm-osd">
         <div class="h"><span class="tm-dlg-ic"></span><b>Abrir OS</b></div>
@@ -118,7 +118,7 @@
           <div class="tm-r3">
             <div class="fx-input"><label>Km do cavalo</label><span class="val">412.380</span></div>
             <div class="tm-dd"><div class="fx-input focus"><label>Tipo de manutenção *</label><span class="val">Mecânica geral</span></div>
-              <div class="tm-menu"><div class="o hl">Mecânica geral<small>padrão</small></div><div class="o">Troca de óleo</div><div class="o">Revisão diária</div><div class="o">Elétrica</div><div class="o">Funilaria</div><div class="o">Socorro</div></div></div>
+              <div class="tm-menu"><div class="o hl">Mecânica geral</div><div class="o">Troca de óleo</div><div class="o">Revisão diária</div><div class="o">Elétrica</div><div class="o">Funilaria</div><div class="o">Socorro</div></div></div>
             <div class="fx-input"><label>Prioridade *</label><span class="val">Média</span></div>
           </div>
           <div style="height:190px"></div>
@@ -134,7 +134,7 @@
           <li>Os indicadores (custo corretiva × preventiva, disponibilidade, retrabalho) continuam funcionando, agora pela origem.</li>
           <li>Relatórios ganham o corte pelo tipo da oficina: quanto foi para Elétrica, Funilaria…</li>
           <li>O número da OS ganha o prefixo do tipo: <b>EL-000123</b> em vez de OS-000123, na sequência única da empresa.</li>
-          <li>Por trás: tabela de tipos por empresa (nome, prefixo, descrição, intervalos, agendamento, ativo, padrão), a OS aponta para um deles. Decisão registrada no schema de Manutenção.</li>
+          <li>Por trás: tabela de tipos por empresa (nome, prefixo, descrição, intervalos, agendamento, ativo), a OS aponta para um deles. Decisão registrada no schema de Manutenção.</li>
         </ul>
       </div>
     </div>
@@ -162,9 +162,9 @@ const frame = (dev, content, overlay = '') => {
   return `<div class="tm-set">${nav}<div class="tm-main">${content}</div></div>${overlay}`;
 };
 const loading = () => [1, 2, 3, 4, 5].map(() => `<div style="margin-bottom:10px">${F.sk('100%', 52, 12)}</div>`).join('');
-const menu = (x, y) => `<div class="tm-pop" style="left:${x};top:${y}px"><div class="mo hl">${I('pencil-simple')}Editar</div><div class="mo">${I('star')}Tornar padrão</div><div class="mo d">${I('x-circle')}Desativar</div></div>`;
+const menu = (x, y) => `<div class="tm-pop" style="left:${x};top:${y}px"><div class="mo hl">${I('pencil-simple')}Editar</div><div class="mo d">${I('x-circle')}Desativar</div></div>`;
 
-const tr = ([n, p, d, iv, ag, def], o = {}) => `<div class="tm-tr ${o.off ? 'off' : ''}"><span style="min-width:0"><b>${n}${def ? '<span class="tm-def">padrão</span>' : ''}</b><small>${o.off ? 'desativado · ' : ''}${d}</small></span><span><span class="tm-pre">${p}</span></span><span class="c-int ${iv ? '' : 'mut'}">${iv || '—'}</span><span class="c-ag ${ag ? '' : 'mut'}">${ag ? 'Requer' : 'Não requer'}</span><span class="tm-dots">${I('dots-three', 's16')}</span></div>`;
+const tr = ([n, p, d, iv, ag, def], o = {}) => `<div class="tm-tr ${o.off ? 'off' : ''}"><span style="min-width:0"><b>${n}</b><small>${o.off ? 'desativado · ' : ''}${d}</small></span><span><span class="tm-pre">${p}</span></span><span class="c-int ${iv ? '' : 'mut'}">${iv || '—'}</span><span class="c-ag ${ag ? '' : 'mut'}">${ag ? 'Requer' : 'Não requer'}</span><span class="tm-dots">${I('dots-three', 's16')}</span></div>`;
 const th = '<div class="tm-tr th"><span>Nome</span><span>Prefixo</span><span class="c-int">Intervalo</span><span class="c-ag">Agendamento</span><span></span></div>';
 
 function input(label, value, o = {}) {
