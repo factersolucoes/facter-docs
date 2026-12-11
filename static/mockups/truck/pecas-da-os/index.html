@@ -518,19 +518,10 @@ function availHTML(p){
   // reserved / delivered are states, not stock levels — visible to everyone; the assigned unit codes are identity, not quantity
   if(p.status==='delivered')return `<span class="avail ok"><span class="d"></span>Entregue</span>${dep}${unitsHTML(p)}`;
   if(p.status==='approved')return `<span class="avail ok"><span class="d"></span>${p.serial?'Unidade reservada':'Reservada'}</span>${dep}${unitsHTML(p)}`;
-  // without stock-view permission the column collapses to a binary: Disponível / Em falta — no number, no partial, no procurement action
-  if(!showQty){
-    if(p.status==='none')return `<span class="avail none"><span class="d"></span>Em falta</span>${dep}`;
-    const ok=p.stock>0;
-    return `<span class="avail ${ok?'ok':'none'}"><span class="d"></span>${ok?'Disponível':'Em falta'}</span>${dep}${p.serial?unitsHTML(p):''}`;
-  }
-  if(p.status==='none')return `<span class="avail none"><span class="d"></span>0 em estoque</span><button class="fix buy" data-buy="${p.id}"><i class="ic i-cart"></i>Pedir compra</button>`;
-  // pending / requested — exact balance (sensitive)
-  let cls=p.stock>=p.qty?'ok':(p.stock>0?'low':'none');
-  let lbl=p.stock>=p.qty?(p.stock+' em estoque'):(p.stock>0?(p.stock+' · abaixo do pedido'):'0 em estoque');
-  if(p.serial)return `<span class="avail ${cls}"><span class="d"></span>${p.stock} unidades</span>${dep}${unitsHTML(p)}`;
-  let fix=p.stock>=p.qty?dep:(p.stock>0?'<button class="fix xfer"><i class="ic i-truck"></i>Transferir o que falta</button>':`<button class="fix buy" data-buy="${p.id}"><i class="ic i-cart"></i>Pedir compra</button>`);
-  return `<span class="avail ${cls}"><span class="d"></span>${lbl}</span>${fix}`;
+  // The OS list never shows the stock balance, only whether the part is there.
+  if(p.status==='none')return `<span class="avail none"><span class="d"></span>Em falta</span>${dep}`;
+  const ok=p.stock>=p.qty;
+  return `<span class="avail ${ok?'ok':'none'}"><span class="d"></span>${ok?'Disponível':'Em falta'}</span>${dep}${p.serial?unitsHTML(p):''}`;
 }
 function originHTML(o){
   if(o==='plan')return '<div class="origin plan"><i class="ic i-plan"></i>Do plano</div>';
