@@ -53,6 +53,18 @@ Formato de cada entrada: **quando** acontece, **o que usar**, **por quê**, e **
 
 ---
 
+## Campo não puxa o histórico do navegador
+
+**Quando:** qualquer campo de texto (`Input`, `Textarea`, `NumberInput`, e as versões `Form.*`).
+
+**Use:** `autoComplete="off"` em todo campo de dado do negócio (cargo, peça, placa, busca). O valor real (`username`, `current-password`, `email`, `tel`) só onde a pessoa digita **os próprios** dados, como no login.
+
+**Por quê:** sem isso o navegador oferece tudo o que já foi digitado em qualquer campo parecido: no cadastro de cargo aparecia "capacitor" e "lona 4516".
+
+**Onde já está:** Truck, com trava no lint (`eslint.config.mjs`: campo sem `autoComplete` reprova). **Trava ideal:** o DS já vir com `off` por padrão.
+
+---
+
 ## Diálogo lidera pelo título
 
 **Quando:** qualquer diálogo de ação (criar, editar, confirmar).
