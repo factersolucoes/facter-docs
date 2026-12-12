@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnos que giram · três modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%;position:relative}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.mut{color:hsl(var(--muted-foreground))}
+.grow{flex:1}
+
+.tr-page{padding:22px 26px;height:100%;overflow:auto;position:relative}
+.tr-ph .tr-page{padding:6px 2px}
+.tr-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tr-tools .act{margin-left:auto;display:flex;gap:8px}
+
+/* shift pills: one tone per time window */
+.hp{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:99px;font:600 12px Inter;white-space:nowrap}
+.hp.m{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.hp.t{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.hp.n{background:hsl(var(--foreground)/.82);color:hsl(var(--background))}
+.hp.f{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.hp.a{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.seq{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.seq .ar{color:hsl(var(--muted-foreground));font-size:12px}
+
+/* table */
+.tb{border:1px solid hsl(var(--border));border-radius:12px;overflow:hidden;background:hsl(var(--card));position:relative}
+.trw{display:grid;align-items:center;gap:14px;padding:10px 16px;font-size:13.5px;min-height:60px}
+.trw+.trw{border-top:1px solid hsl(var(--border))}
+.trw.th{min-height:0;padding:9px 16px;background:hsl(var(--muted)/.45);font:600 11.5px Inter;color:hsl(var(--muted-foreground));text-transform:uppercase;letter-spacing:.04em}
+.trw b{font-weight:600;display:block}
+.trw small{display:block;font-size:12px;color:hsl(var(--muted-foreground));margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{display:flex;align-items:center;gap:8px;min-width:0}.who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.dots{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:hsl(var(--muted-foreground))}
+.gA{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 120px 120px minmax(0,1.1fr) 64px 30px}
+.gH{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 150px minmax(0,1fr) 30px}
+.gB{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.1fr) 64px 30px}
+.bar{position:relative;height:6px;border-radius:99px;background:hsl(var(--muted));margin-top:6px;width:150px}
+.bar i{position:absolute;top:0;bottom:0;border-radius:99px;background:hsl(var(--primary))}
+.cyc{display:flex;gap:3px;margin-top:6px}.cyc i{width:22px;height:6px;border-radius:99px;background:hsl(var(--muted))}.cyc i.on{background:hsl(var(--primary))}
+
+/* dialog bits */
+.fx-dialog.w620{width:620px;max-width:calc(100% - 32px)}
+.fx-dialog.w720{width:720px;max-width:calc(100% - 32px)}
+.dlg-h{display:flex;align-items:center;gap:14px;padding-right:36px}
+.dlg-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:hsl(var(--primary));color:#fff;box-shadow:0 6px 14px -6px hsl(var(--primary)/.7);flex:none}
+.fx-dh.band{background:linear-gradient(hsl(var(--primary-soft)),hsl(var(--card)));border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.frm{display:flex;flex-direction:column;gap:14px}
+.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.r4{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center}
+.sec{font:600 13px Inter;margin-bottom:-6px}.sec span{font-weight:400;color:hsl(var(--muted-foreground))}
+.fx-input .cr{margin-left:auto;color:hsl(var(--muted-foreground))}
+.fx-input{display:flex;align-items:center}
+.box{border:1px solid hsl(var(--border));border-radius:12px;padding:12px 14px}
+.steps{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.step{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 10px;border-radius:9px;border:1px solid hsl(var(--input));background:hsl(var(--card));font:600 13px Inter}
+.step .n{font:600 11px Inter;color:hsl(var(--muted-foreground))}
+.step .x{color:hsl(var(--muted-foreground));display:grid;place-items:center}
+.add{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:9px;border:1px dashed hsl(var(--input));color:hsl(var(--primary));font:600 13px Inter}
+.inl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px}
+.inl .fx-input{min-width:0}
+.fx-sheet .r4{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-sheet .r4>b{grid-column:1/-1}
+
+/* preview strip */
+.pv{display:grid;gap:4px}
+.pv .hd,.pv .rw{display:grid;grid-template-columns:110px repeat(6,minmax(0,1fr));gap:4px;align-items:center}
+.pv .hd span{font:600 11px Inter;color:hsl(var(--muted-foreground));text-align:center}
+.pv .hd span:first-child{text-align:left}
+.pv .rw b{font:600 12.5px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell{height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:5px;font:600 11.5px Inter}
+.cell.m{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.cell.t{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.cell.n{background:hsl(var(--foreground)/.82);color:hsl(var(--background))}
+.cell.f{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.cell.a{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.cell.now{box-shadow:0 0 0 2px hsl(var(--card)),0 0 0 4px hsl(var(--primary))}
+.cell.edit{outline:2px dashed hsl(var(--primary));outline-offset:1px}
+.cov{display:flex;align-items:center;justify-content:center;gap:4px;height:26px;border-radius:7px;font:600 11px Inter}
+.cov.ok{color:hsl(var(--success-ink));background:hsl(var(--success-soft))}
+.cov.bad{color:hsl(var(--danger-ink));background:hsl(var(--danger-soft))}
+
+/* model C board */
+.board{border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));padding:14px 16px}
+.board .bh{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.board .bh b{font:700 14.5px Inter}
+.board .pv .hd,.board .pv .rw{grid-template-columns:200px repeat(6,minmax(0,1fr))}
+.board .cell{height:40px;font-size:12.5px}
+.rwho{display:flex;flex-direction:column;min-width:0}.rwho small{font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk{display:flex;flex-direction:column;line-height:1.2}.wk em{font-style:normal;font-weight:400;color:hsl(var(--muted-foreground));font-size:10.5px}
+.wk.now{color:hsl(var(--primary-ink))}
+.fixed{margin-top:16px}
+.fixed h4{font:600 12px Inter;text-transform:uppercase;letter-spacing:.04em;color:hsl(var(--muted-foreground));margin-bottom:8px}
+.pop{position:absolute;z-index:6;width:270px;padding:6px;border-radius:12px;background:hsl(var(--card));border:1px solid hsl(var(--border));box-shadow:0 16px 40px -12px hsl(230 30% 10%/.35)}
+.pop .mo{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13.5px}.pop .mo.hl{background:hsl(var(--muted))}
+.pop .lbl{font:600 11px Inter;color:hsl(var(--muted-foreground));padding:6px 10px 4px}
+
+/* phone cards */
+.pc{border:1px solid hsl(var(--border));border-radius:14px;background:hsl(var(--card));padding:12px 14px;margin-bottom:10px}
+.pc .t1{display:flex;align-items:center;gap:8px}.pc .t1 b{font:600 15px Inter;flex:1}
+.pc .t2{font-size:12.5px;color:hsl(var(--muted-foreground));margin-top:6px}
+.pc .t3{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px}
+.ph-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}.ph-h h3{font:700 18px Inter;flex:1}
+
+.note{font-size:13.5px;line-height:1.55;color:hsl(var(--foreground)/.85);max-width:980px;margin-top:14px}
+.note li{margin:5px 0 0 18px}
+.cmp{border-collapse:collapse;font-size:13px;margin-top:10px;width:100%;max-width:980px;background:hsl(var(--card))}
+.cmp th,.cmp td{padding:8px 10px;border:1px solid hsl(var(--border));text-align:left;vertical-align:top}
+.cmp th{background:hsl(var(--muted)/.5);font-weight:600}
+.rec{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:99px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font:700 11px Inter;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Turnos que giram · três modelos</h1>
+    <p>Hoje um turno é um horário fixo por dia da semana e cada pessoa fica presa a ele, então o sistema não entende a oficina onde o <b>Turno A</b> trabalha de manhã numa semana, de tarde na outra e de noite na seguinte. Os três modelos resolvem isso de jeitos diferentes. Todos guardam uma <b>regra</b> (a sequência, de quanto em quanto troca e a data de partida) e o sistema calcula sozinho onde cada equipe está em qualquer dia: ninguém monta a escala toda semana. Mudar a regra vale a partir de uma data; o passado continua com a regra antiga. Os exemplos usam a semana de hoje, 07/12 a 13/12/2026.</p>
+    <div class="meta"><span>Em discussão · 12/12/2026</span><span>Notebook (gestão), celular</span><span>Pessoas → Turnos</span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Horários e equipes</a><a href="#b"><b>B</b> Ciclo de semanas no turno</a><a href="#c"><b>C</b> Rodízio da oficina</a><a href="#cmp">Comparar</a></nav>
+
+  <section class="sc" id="a"><h2><span class="tag">A</span>Horários e equipes</h2>
+    <p class="why">Separa as duas coisas que hoje estão juntas. <b>Horários</b> são as janelas de trabalho (Manhã, Tarde, Noite, Administrativo), cada uma com dias e intervalo, cadastradas uma vez. <b>Equipes</b> são as pessoas com responsável e uma <b>escala</b>: fixa (sempre o mesmo horário) ou que gira (uma sequência de horários, de quanto em quanto troca e onde começa). Cada equipe tem a sua escala, então cabe qualquer combinação: 3 turnos por semana, 12x36 (troca todo dia, com folga na sequência), 4x4, 6x1. Antes de salvar, a faixa mostra as próximas semanas para conferir.</p>
+    <div class="states" data-for="a"><button data-s="list" aria-pressed="true">Equipes</button><button data-s="hours" aria-pressed="false">Horários</button><button data-s="fixed" aria-pressed="false">Nova equipe · fixa</button><button data-s="rot" aria-pressed="false">Nova equipe · gira</button><button data-s="d12" aria-pressed="false">12x36</button><button data-s="empty" aria-pressed="false">Vazio</button><button data-s="load" aria-pressed="false">Carregando</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="shifts" console eyebrow="Pessoas" title="Turnos" height="760"><div data-render="a" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="shifts"><div data-render="a" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Ciclo de semanas no turno</h2>
+    <p class="why">Fica a tela de hoje, com uma escolha a mais no cadastro: o turno <b>repete toda semana</b> (como hoje) ou <b>em ciclo</b> de 2, 3 ou 4 semanas, cada semana com o seu horário. Não cria conceito novo e é o menor passo no código. Em troca, cada equipe repete os mesmos horários (A, B e C digitam Manhã, Tarde e Noite três vezes), ninguém confere se as três janelas ficaram cobertas, e escala por dia (12x36, 4x4) não cabe, porque o ciclo conta semanas.</p>
+    <div class="states" data-for="b"><button data-s="list" aria-pressed="true">Lista</button><button data-s="week" aria-pressed="false">Novo turno · toda semana</button><button data-s="cycle" aria-pressed="false">Novo turno · em ciclo</button><button data-s="empty" aria-pressed="false">Vazio</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="shifts" console eyebrow="Pessoas" title="Turnos" height="760"><div data-render="b" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="shifts"><div data-render="b" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="c"><h2><span class="tag">C</span>Rodízio da oficina</h2>
+    <p class="why">Do jeito que a oficina fala: “os três turnos giram toda semana”. Um <b>rodízio</b> junta horários e equipes de uma vez: Manhã, Tarde e Noite giram entre A, B e C, trocando na segunda. A tela principal é a <b>grade</b>: equipes nas linhas, semanas nas colunas, a semana de hoje marcada, e uma linha de <b>cobertura</b> que fica vermelha se alguma janela ficar sem equipe. Exceção de uma semana (feriado, troca combinada) é um clique na célula e fica registrada, sem mexer na regra. Quem não gira (Administrativo) aparece embaixo, fora do rodízio. Por trás, é o mesmo dado do modelo A: cada equipe vira uma sequência com o ponto de partida deslocado.</p>
+    <div class="states" data-for="c"><button data-s="board" aria-pressed="true">Grade</button><button data-s="swap" aria-pressed="false">Trocar uma semana</button><button data-s="gap" aria-pressed="false">Janela descoberta</button><button data-s="new" aria-pressed="false">Montar rodízio</button><button data-s="empty" aria-pressed="false">Sem rodízio</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="shifts" console eyebrow="Pessoas" title="Turnos" height="760"><div data-render="c" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="shifts"><div data-render="c" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="cmp"><h2>Comparar</h2>
+    <table class="cmp">
+      <tr><th></th><th>A · Horários e equipes</th><th>B · Ciclo no turno</th><th>C · Rodízio da oficina <span class="rec">recomendado</span></th></tr>
+      <tr><td>3 turnos que giram por semana</td><td>Sim, uma escala por equipe</td><td>Sim, digitando o ciclo em cada turno</td><td>Sim, uma regra só para as três</td></tr>
+      <tr><td>12x36, 4x4, 6x1 (troca por dia)</td><td>Sim</td><td>Não</td><td>Sim, o rodízio também troca por dia</td></tr>
+      <tr><td>Confere se toda janela tem equipe</td><td>Não</td><td>Não</td><td>Sim, linha de cobertura</td></tr>
+      <tr><td>Exceção de uma semana</td><td>Depois</td><td>Depois</td><td>Na grade, registrada</td></tr>
+      <tr><td>Esforço</td><td>Médio</td><td>Pequeno</td><td>Médio: o dado do A + a grade</td></tr>
+    </table>
+    <div class="note">
+      <b>Em todos os modelos</b>
+      <ul>
+        <li>A pausa automática e a capacidade da oficina na preventiva passam a perguntar “qual horário vale para esta pessoa neste dia”, calculado pela regra.</li>
+        <li>Mudar a escala vale a partir de uma data; horas e custo do passado não mudam.</li>
+        <li>O horário noturno que vira o dia (22:00–06:00) conta para o dia em que começa.</li>
+        <li>A troca pontual de uma pessoa (“o João cobre a noite na quinta”) fica para uma segunda etapa, junto com a escala de plantão.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+const HOURS = {
+  m: ['Manhã', '06:00–14:00', 'intervalo 10:00–11:00', 'Seg a Sáb', 25, 33],
+  t: ['Tarde', '14:00–22:00', 'intervalo 18:00–19:00', 'Seg a Sáb', 58, 33],
+  n: ['Noite', '22:00–06:00', 'intervalo 02:00–03:00', 'Seg a Sex', 91, 9],
+  a: ['Administrativo', '08:00–17:00', 'intervalo 12:00–13:00', 'Seg a Sex', 33, 38],
+  f: ['Folga', '', '', '', 0, 0],
+};
+const WEEKS = [['07/12', 'esta semana', 1], ['14/12'], ['21/12'], ['28/12'], ['04/01'], ['11/01']];
+const TEAMS = [
+  ['Turno A', 'Carlos Henrique Dantas', 10, 'm'],
+  ['Turno B', 'Patrícia Gonçalves', 5, 't'],
+  ['Turno C', 'Anderson Ribeiro da Silva', 3, 'n'],
+];
+const ORDER = ['m', 't', 'n'];
+const at = (start, w) => ORDER[(ORDER.indexOf(start) + w) % 3];
+const pill = (k, o = {}) => `<span class="hp ${k}">${o.icon ? I(o.icon, 's14') : ''}${HOURS[k][0]}${o.extra || ''}</span>`;
+const seq = (ks) => `<span class="seq">${ks.map((k) => pill(k)).join('<span class="ar">→</span>')}</span>`;
+const who = (name) => `<span class="who">${F.initials(name)}<span>${name}</span></span>`;
+const caret = I('caret-down', 's14');
+function input(label, value, o = {}) {
+  return `<div style="${o.w ? `width:${o.w}px` : ''}"><div class="fx-input ${o.state || ''}">${label ? `<label>${label}${o.req ? '<span style="color:hsl(var(--danger));margin-left:2px">*</span>' : ''}</label>` : ''}${value ? `<span class="val">${value}</span>` : `<span class="ph">${o.ph || ''}</span>`}${o.sel ? `<span class="cr">${caret}</span>` : ''}</div>${o.help ? `<div class="fx-help ${o.state === 'error' ? 'err' : ''}">${o.help}</div>` : ''}</div>`;
+}
+const loading = () => [1, 2, 3, 4].map(() => `<div style="margin-bottom:10px">${F.sk('100%', 56, 12)}</div>`).join('');
+const dlg = (dev, title, sub, icon, body, ok, w = 'w620') => {
+  const h = `<div class="fx-dh band"><div class="dlg-h"><span class="dlg-ic">${I(icon, 's20')}</span><div><h3>${title}</h3><p>${sub}</p></div></div><span class="fx-x">${I('x')}</span></div>`;
+  const buttons = F.btn('Cancelar', { variant: 'outline' }) + F.btn('Salvar', { icon: 'check', disabled: !ok });
+  return dev === 'phone'
+    ? `<div class="fx-overlay fx-bottom"><div class="fx-sheet"><i class="fx-grab"></i>${h}<div class="fx-db">${body}</div><div class="fx-df">${buttons}</div></div></div>`
+    : `<div class="fx-overlay"><div class="fx-dialog ${w}">${h}<div class="fx-db">${body}</div><div class="fx-df"><div class="fx-dfb">${buttons}</div></div></div></div>`;
+};
+const preview = (rows, o = {}) => `<div class="pv"><div class="hd"><span>${o.first || 'Semana de'}</span>${(o.cols || WEEKS).map(([d, , now]) => `<span>${d}</span>`).join('')}</div>${rows.map(([name, cells]) => `<div class="rw"><b>${name}</b>${cells.map((k, i) => `<span class="cell ${k} ${i === 0 && !o.noNow ? 'now' : ''}">${HOURS[k][0]}</span>`).join('')}</div>`).join('')}</div>`;
+const page = (dev, content) => `<div class="${dev === 'phone' ? 'tr-ph' : ''}" style="height:100%"><div class="tr-page">${content}</div></div>`;
+
+/* ---------- A ---------- */
+function renderA(s, dev) {
+  const phone = dev === 'phone';
+  const tabs = F.seg(['Equipes', 'Horários'], s === 'hours' ? 'Horários' : 'Equipes', { full: false });
+  const tools = `<div class="tr-tools">${tabs}${phone ? '' : F.search(s === 'hours' ? 'Buscar horário' : 'Buscar equipe', { width: 260 })}<span class="act">${F.btn(s === 'hours' ? 'Novo horário' : 'Nova equipe', { icon: 'plus' })}</span></div>`;
+  let list;
+  if (s === 'load') list = loading();
+  else if (s === 'empty') list = F.empty({ icon: 'clock', title: 'Nenhuma equipe ainda', hint: 'Cadastre os horários da oficina e depois as equipes que trabalham neles.', action: F.btn('Nova equipe', { icon: 'plus' }) });
+  else if (s === 'hours') {
+    const rows = ['m', 't', 'n', 'a'].map((k) => { const [n, h, iv, d, l, w] = HOURS[k]; return phone
+      ? `<div class="pc"><div class="t1">${pill(k)}<b></b><span class="dots">${I('dots-three')}</span></div><div class="t2">${h} · ${iv} · ${d}</div></div>`
+      : `<div class="trw gH"><span><b>${n}</b><small>${d}</small></span><span>${h} · ${iv}<div class="bar"><i style="left:${l}%;width:${w}%"></i></div></span><span class="mut">${k === 'a' ? 'Sem pausa' : 'No intervalo'}</span><span class="mut">${k === 'a' ? '1 equipe' : '3 equipes no rodízio'}</span><span class="dots">${I('dots-three')}</span></div>`; }).join('');
+    list = phone ? rows : `<div class="tb"><div class="trw gH th"><span>Horário</span><span>Dias e horário</span><span>Pausa automática</span><span>Usado por</span><span></span></div>${rows}</div>`;
+  } else {
+    const rows = TEAMS.map(([n, r, p, k]) => phone
+      ? `<div class="pc"><div class="t1"><b>${n}</b>${pill(k, { icon: 'clock' })}</div><div class="t2">Gira toda semana · troca seg 14/12 para ${HOURS[at(k, 1)][0]}</div><div class="t3">${who(r)}<span class="grow"></span><span class="mut">${p} pessoas</span></div></div>`
+      : `<div class="trw gA"><span><b>${n}</b><small>Troca toda semana</small></span>${seq(ORDER)}<span>${pill(k)}</span><span><b style="font-weight:500">seg 14/12</b><small>vai para ${HOURS[at(k, 1)][0]}</small></span>${who(r)}<span class="num">${p}</span><span class="dots">${I('dots-three')}</span></div>`).join('')
+      + (phone ? `<div class="pc"><div class="t1"><b>Administrativo</b>${pill('a')}</div><div class="t2">Fixa · 08:00–17:00 · Seg a Sex</div><div class="t3"><span class="mut">Sem responsável</span><span class="grow"></span><span class="mut">2 pessoas</span></div></div>`
+        : `<div class="trw gA"><span><b>Administrativo</b><small>Fixa</small></span><span class="seq">${pill('a')}</span><span>${pill('a')}</span><span class="mut">Não troca</span><span class="mut">Sem responsável</span><span class="num">2</span><span class="dots">${I('dots-three')}</span></div>`);
+    list = phone ? rows : `<div class="tb"><div class="trw gA th"><span>Equipe</span><span>Escala</span><span>Agora</span><span>Próxima troca</span><span>Responsável</span><span class="num">Pessoas</span><span></span></div>${rows}</div>`;
+  }
+  let overlay = '';
+  if (s === 'fixed' || s === 'rot' || s === 'd12') {
+    const rot = s !== 'fixed';
+    const top3 = `<div class="r2">${input('Nome', s === 'd12' ? 'Portaria 12x36' : s === 'rot' ? 'Turno A' : 'Administrativo', { req: 1 })}${input('Responsável', s === 'd12' ? '' : s === 'rot' ? 'Carlos Henrique Dantas' : '', { sel: 1, ph: 'Escolha alguém da Liderança' })}</div>`;
+    const kind = `<div class="sec">Escala</div>${F.seg(['Fixa', 'Gira'], rot ? 'Gira' : 'Fixa')}`;
+    let body;
+    if (!rot) body = `${top3}${kind}${input('Horário', 'Administrativo · 08:00–17:00 · Seg a Sex', { req: 1, sel: 1 })}`;
+    else if (s === 'rot') body = `${top3}${kind}
+      <div class="box frm">
+        <div><div class="sec" style="margin-bottom:8px">Ordem dos horários</div><div class="steps">${ORDER.map((k, i) => `<span class="step"><span class="n">${i + 1}</span>${HOURS[k][0]}<span class="x">${I('x', 's14')}</span></span>`).join('<span class="ar mut">→</span>')}<span class="add">${I('plus', 's14')}Horário ou folga</span></div></div>
+        <div class="inl">Troca a cada ${input('', '1', { w: 70 })}${input('', 'semana', { w: 120, sel: 1 })}na ${input('', 'segunda', { w: 130, sel: 1 })}</div>
+        <div class="inl">Na semana de ${input('', '07/12/2026', { w: 140 })}está em ${input('', 'Manhã', { w: 130, sel: 1 })}</div>
+      </div>
+      <div><div class="sec" style="margin-bottom:10px">Próximas semanas</div>${preview([['Turno A', WEEKS.map((_, w) => at('m', w))]])}</div>`;
+    else body = `${top3}${kind}
+      <div class="box frm">
+        <div><div class="sec" style="margin-bottom:8px">Ordem dos horários</div><div class="steps"><span class="step"><span class="n">1</span>Dia 07:00–19:00<span class="x">${I('x', 's14')}</span></span><span class="ar mut">→</span><span class="step"><span class="n">2</span>Folga<span class="x">${I('x', 's14')}</span></span><span class="add">${I('plus', 's14')}Horário ou folga</span></div></div>
+        <div class="inl">Troca a cada ${input('', '1', { w: 70 })}${input('', 'dia', { w: 120, sel: 1 })}</div>
+        <div class="inl">No dia ${input('', '12/12/2026', { w: 140 })}está em ${input('', 'Dia', { w: 130, sel: 1 })}</div>
+      </div>
+      <div><div class="sec" style="margin-bottom:10px">Próximos dias</div>${preview([['Portaria 12x36', ['a', 'f', 'a', 'f', 'a', 'f']]], { first: 'Dia', cols: [['sáb 12'], ['dom 13'], ['seg 14'], ['ter 15'], ['qua 16'], ['qui 17']] }).replace(/>Administrativo</g, '>Dia<')}</div>`;
+    overlay = dlg(dev, 'Nova equipe', 'As pessoas, o responsável e a escala que elas seguem', 'users-three', `<div class="frm">${body}</div>`, true, 'w620');
+  }
+  const content = phone ? `<div class="ph-h"><h3>Turnos</h3></div>${s === 'empty' || s === 'load' ? '' : `<div class="tr-tools">${tabs}</div>`}${list}` : `${s === 'empty' || s === 'load' ? '' : tools}${list}`;
+  return page(dev, content) + overlay;
+}
+
+/* ---------- B ---------- */
+function renderB(s, dev) {
+  const phone = dev === 'phone';
+  const tools = `<div class="tr-tools">${phone ? '' : F.search('Buscar turno', { width: 300 })}<span class="act">${F.btn('Novo turno', { icon: 'plus' })}</span></div>`;
+  let list;
+  if (s === 'empty') list = F.empty({ icon: 'clock', title: 'Nenhum turno ainda', hint: 'Cadastre os horários da equipe e os intervalos.', action: F.btn('Novo turno', { icon: 'plus' }) });
+  else {
+    const rows = TEAMS.map(([n, r, p, k], i) => { const [, h, iv] = HOURS[k]; return phone
+      ? `<div class="pc"><div class="t1"><b>${n}</b>${F.chip('muted', `Semana ${i + 1} de 3`)}</div><div class="t2">Agora ${h} · ${iv}</div><div class="t3">${who(r)}<span class="grow"></span><span class="mut">${p} pessoas</span></div></div>`
+      : `<div class="trw gB"><span><b>${n}</b><small>Ciclo de 3 semanas</small></span><span>Semana ${i + 1} de 3 · ${h} · ${iv}<div class="cyc">${[0, 1, 2].map((w) => `<i class="${w === i ? 'on' : ''}"></i>`).join('')}</div></span>${who(r)}<span class="num">${p}</span><span class="dots">${I('dots-three')}</span></div>`; }).join('')
+      + (phone ? `<div class="pc"><div class="t1"><b>Administrativo</b></div><div class="t2">Toda semana · 08:00–17:00 · Seg a Sex</div></div>`
+        : `<div class="trw gB"><span><b>Administrativo</b><small>Seg a Sex</small></span><span>08:00–17:00 · intervalo 12:00–13:00<div class="bar"><i style="left:33%;width:38%"></i></div></span><span class="mut">Sem responsável</span><span class="num">2</span><span class="dots">${I('dots-three')}</span></div>`);
+    list = phone ? rows : `<div class="tb"><div class="trw gB th"><span>Turno</span><span>Dias e horário</span><span>Responsável</span><span class="num">Pessoas</span><span></span></div>${rows}</div>`;
+  }
+  let overlay = '';
+  if (s === 'week' || s === 'cycle') {
+    const cyc = s === 'cycle';
+    const top3 = `<div class="r2">${input('Nome', cyc ? 'Turno A' : 'Administrativo', { req: 1 })}${input('Responsável', cyc ? 'Carlos Henrique Dantas' : '', { sel: 1, ph: 'Escolha alguém da Liderança' })}</div>`;
+    const rep = `<div class="sec">Repete</div>${F.seg(['Toda semana', 'Em ciclo'], cyc ? 'Em ciclo' : 'Toda semana')}`;
+    const row = (lab, k) => { const [, h, iv, d] = HOURS[k]; const [a, b] = h.split('–'); const [ia, ib] = iv.replace('intervalo ', '').split('–'); return `<div class="r4"><b style="font:600 13px Inter">${lab}</b>${input('Dias', d, { sel: 1 })}${input('Entrada e saída', `${a} – ${b}`)}${input('Intervalo', `${ia} – ${ib}`)}</div>`; };
+    const body = cyc
+      ? `${top3}${rep}<div class="inl">Ciclo de ${input('', '3 semanas', { w: 140, sel: 1 })}a semana 1 começa em ${input('', '07/12/2026', { w: 140 })}</div><div class="box frm">${row('Semana 1', 'm')}${row('Semana 2', 't')}${row('Semana 3', 'n')}</div>${F.notice('info', 'info', 'Os turnos B e C precisam do mesmo ciclo, começando na semana 2 e na semana 3.')}`
+      : `${top3}${rep}<div class="box frm">${row('Toda semana', 'a')}</div>`;
+    overlay = dlg(dev, 'Novo turno', 'Os horários da equipe e os intervalos', 'clock', `<div class="frm">${body}</div>`, true, 'w720');
+  }
+  const content = phone ? `<div class="ph-h"><h3>Turnos</h3>${s === 'empty' ? '' : F.btn('Novo', { icon: 'plus' })}</div>${list}` : `${s === 'empty' ? '' : tools}${list}`;
+  return page(dev, content) + overlay;
+}
+
+/* ---------- C ---------- */
+function renderC(s, dev) {
+  const phone = dev === 'phone';
+  if (s === 'empty') {
+    const e = F.empty({ icon: 'arrows-clockwise', title: 'Nenhum rodízio montado', hint: 'Se as equipes trocam de horário, monte o rodízio: o sistema calcula onde cada uma está em qualquer semana.', action: F.btn('Montar rodízio', { icon: 'plus' }) });
+    return page(dev, (phone ? '<div class="ph-h"><h3>Turnos</h3></div>' : '') + e);
+  }
+  const cellOf = (k, w) => (s === 'swap' && k === 'm' && w === 3 ? 'n' : s === 'swap' && k === 'n' && w === 3 ? 'm' : at(k, w));
+  const rows = TEAMS.filter(([, , , k]) => !(s === 'gap' && k === 'n'));
+  if (phone) {
+    const cards = TEAMS.map(([n, r, p, k]) => `<div class="pc"><div class="t1"><b>${n}</b>${pill(k)}</div><div class="t2">Próximas: ${[1, 2, 3].map((w) => HOURS[at(k, w)][0]).join(' → ')}</div><div class="t3">${who(r)}<span class="grow"></span><span class="mut">${p} pessoas</span></div></div>`).join('');
+    return page(dev, `<div class="ph-h"><h3>Turnos</h3></div>${F.notice('info', 'arrows-clockwise', 'Rodízio semanal · troca seg 14/12')}<div style="height:10px"></div>${cards}<div class="pc"><div class="t1"><b>Administrativo</b>${pill('a')}</div><div class="t2">Fora do rodízio · Seg a Sex</div></div>`);
+  }
+  const head = `<div class="pv"><div class="hd"><span style="text-align:left">Equipe</span>${WEEKS.map(([d, l, now]) => `<span class="wk ${now ? 'now' : ''}">${d}<em>${l || '&nbsp;'}</em></span>`).join('')}</div>`;
+  const body = rows.map(([n, r, p, k]) => `<div class="rw"><span class="rwho"><b>${n}</b><small>${r} · ${p} pessoas</small></span>${WEEKS.map((_, w) => { const c = cellOf(k, w); const swapped = s === 'swap' && w === 3 && (k === 'm' || k === 'n'); return `<span class="cell ${c} ${w === 0 ? 'now' : ''} ${swapped ? 'edit' : ''}">${HOURS[c][0]}${swapped ? ' ' + I('arrows-left-right', 's14') : ''}</span>`; }).join('')}</div>`).join('');
+  const cover = `<div class="rw"><span class="rwho"><b style="font-weight:500">Cobertura</b><small>Manhã, Tarde e Noite</small></span>${WEEKS.map((_, w) => { const covered = new Set(rows.map(([, , , k]) => cellOf(k, w))); const ok = covered.size === 3; return `<span class="cov ${ok ? 'ok' : 'bad'}">${ok ? I('check', 's14') + ' ok' : 'sem ' + HOURS[['m', 't', 'n'].find((x) => !covered.has(x))][0]}</span>`; }).join('')}</div></div>`;
+  const tools = `<div class="tr-tools">${F.search('Buscar equipe ou pessoa', { width: 280 })}<span class="act">${F.btn('Editar rodízio', { icon: 'pencil-simple', variant: 'outline' })}${F.btn('Nova equipe', { icon: 'plus' })}</span></div>`;
+  const board = `<div class="board"><div class="bh">${I('arrows-clockwise', 's16')}<b>Rodízio semanal</b>${seq(ORDER)}<span class="mut" style="font-size:13px">troca na segunda · desde 07/12/2026</span></div>${head}${body}${cover}</div>`;
+  const fixed = `<div class="fixed"><h4>Fora do rodízio</h4><div class="tb"><div class="trw gA"><span><b>Administrativo</b><small>Fixa</small></span><span>${pill('a')} <span class="mut" style="margin-left:6px">08:00–17:00 · Seg a Sex</span></span><span></span><span></span><span class="mut">Sem responsável</span><span class="num">2</span><span class="dots">${I('dots-three')}</span></div></div></div>`;
+  const gapNote = s === 'gap' ? F.notice('danger', 'warning', 'O Turno C foi desativado: com duas equipes para três horários, toda semana um horário fica sem ninguém.', F.btn('Editar rodízio', { size: 'sm', variant: 'outline' })) + '<div style="height:12px"></div>' : '';
+  const swapPop = s === 'swap' ? `<div class="pop" style="left:calc(200px + 26px + 16px + (100% - 268px) * 3 / 6 + 10px);top:160px"><div class="lbl">Semana de 28/12 · Turno A</div><div class="mo hl">${I('arrows-left-right')}Trocar com o Turno C (Noite)</div><div class="mo">${I('arrows-left-right')}Trocar com o Turno B (Tarde)</div><div class="mo">${I('arrow-counter-clockwise')}Voltar ao rodízio</div></div>` : '';
+  let overlay = '';
+  if (s === 'new') {
+    const b = `<div class="frm">
+      <div><div class="sec" style="margin-bottom:8px">Horários que giram</div><div class="steps">${ORDER.map((k, i) => `<span class="step"><span class="n">${i + 1}</span>${HOURS[k][0]}<span class="x">${I('x', 's14')}</span></span>`).join('<span class="ar mut">→</span>')}<span class="add">${I('plus', 's14')}Horário ou folga</span></div></div>
+      <div class="inl">Troca a cada ${input('', '1', { w: 70 })}${input('', 'semana', { w: 120, sel: 1 })}na ${input('', 'segunda', { w: 130, sel: 1 })}</div>
+      <div><div class="sec" style="margin-bottom:8px">Equipes e onde começam <span>· semana de 07/12/2026</span></div>
+        <div class="box" style="display:flex;flex-direction:column;gap:8px">${TEAMS.map(([n, , , k]) => `<div class="inl"><b style="font:600 13px Inter;width:90px">${n}</b>${input('', HOURS[k][0], { w: 160, sel: 1 })}</div>`).join('')}<span class="add" style="align-self:flex-start">${I('plus', 's14')}Equipe</span></div></div>
+      <div><div class="sec" style="margin-bottom:10px">Próximas semanas</div>${preview(TEAMS.map(([n, , , k]) => [n, WEEKS.map((_, w) => at(k, w))]))}</div>
+    </div>`;
+    overlay = dlg(dev, 'Montar rodízio', 'Quais horários giram, entre quais equipes e de quanto em quanto', 'arrows-clockwise', b, true, 'w720');
+  }
+  return page(dev, `${tools}${gapNote}<div style="position:relative">${board}${swapPop}</div>${fixed}`) + overlay;
+}
+
+F.bind({ a: renderA, b: renderB, c: renderC });
+</script>
+</body>
+</html>

@@ -182,6 +182,12 @@ Aprovado em 17/10/2026. A estrutura da manutenção numa tela só — gerente �
 
 [Ver o mockup](/telas/truck/organograma)
 
+### Turnos que giram
+
+Em discussão (12/12/2026). Hoje um turno é um horário fixo por dia da semana e cada pessoa fica presa a ele, então o sistema não entende a oficina onde o **Turno A** trabalha de manhã numa semana, de tarde na outra e de noite na seguinte. Três modelos: **A · Horários e equipes** (separa o horário, a janela de trabalho, da equipe, que tem uma escala fixa ou que gira: sequência, de quanto em quanto troca e onde começa; cabe 12x36, 4x4, 6x1); **B · Ciclo de semanas no turno** (a tela de hoje com "repete em ciclo de N semanas"; o menor passo, mas cada equipe repete os horários e não cabe escala por dia); **C · Rodízio da oficina** (uma regra para as três equipes juntas, a grade de semanas com a linha de **cobertura** e a troca de uma semana registrada na célula; por trás, o mesmo dado do A). Em todos, o sistema calcula onde cada equipe está em qualquer dia pela regra, mudar a escala vale a partir de uma data e a pausa automática e a capacidade da preventiva passam a perguntar o horário do dia. Recomendado: **C**.
+
+[Ver o mockup](/telas/truck/turnos-rodizio)
+
 ### Planejar turnos
 
 Aprovado em 17/10/2026. A evolução do organograma para um **workflow real**: a mesa onde o gestor e a equipe sentam pra **remanejar turno**. Tela de **console** — colunas por turno (ou por base, alterna na navbar), cards de pessoas que se **arrastam** entre as colunas, dá pra projetar numa TV na reunião. As mudanças ficam num **rascunho**: nada toca o sistema até o **Aplicar**; quem foi movido fica marcado e uma barra conta quantas mudanças esperam. O que faz valer é o **impacto ao vivo** por coluna — contagem e **custo/hora** com o *delta* da proposta (gated por `labor_rate.view`; adicional de noturno/feriado entra na 2.4) e a **cobertura** (poucos / sem responsável / ok). O **Aplicar** lista o que muda, mostra o efeito e roda as ações de verdade (cada uma um "Mudar turno" com `employee.assign` e concorrência) — conflito é avisado por pessoa, nunca sobrescreve calado; e cada aplicação **grava a movimentação** (quem, de→para, quando), pra próxima reunião já ver o que mudou. Reaproveita o board controlado do DS (`Kanban`, `onDragEnd`, `canDrop`) + Turnos + "Mudar turno"; o novo é o modo rascunho e o painel de impacto.
