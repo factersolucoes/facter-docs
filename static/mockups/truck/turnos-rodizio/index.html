@@ -67,6 +67,25 @@
 .inl .fx-input{min-width:0}
 .fx-sheet .r4{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-sheet .r4>b{grid-column:1/-1}
 
+/* rotation block variants */
+.steps.sm .step{height:28px;font-size:12.5px;padding:0 4px 0 9px;border-radius:8px}
+.steps.sm .add{height:28px;font-size:12.5px;padding:0 9px;border-radius:8px}
+.rg{display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px 14px;align-items:start}
+.rg>.l{font:500 13px Inter;color:hsl(var(--muted-foreground));padding-top:6px}
+.rg .h{font-size:12px;color:hsl(var(--muted-foreground));margin-top:5px}
+.rg .fx-seg.sm>span{height:28px}
+.fx-sheet .rg{grid-template-columns:minmax(0,1fr);gap:4px}.fx-sheet .rg>.l{padding-top:8px}
+.num-mini{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font-size:13px}
+.num-mini span.b{display:inline-grid;place-items:center;width:44px;height:28px;border:1px solid hsl(var(--input));border-radius:8px;background:hsl(var(--card));font-weight:600}
+.sent{font-size:14px;line-height:2.3}
+.tok{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 6px 0 9px;margin:0 2px;border-radius:8px;border:1px solid hsl(var(--input));background:hsl(var(--card));font:600 13px Inter;vertical-align:middle;cursor:pointer}
+.tok .cr{color:hsl(var(--muted-foreground));display:grid;place-items:center}
+.tok.on{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.15)}
+.sent{position:relative}.pop.in{width:220px;left:330px;top:42px;line-height:1.4}.fx-sheet .pop.in{left:70px;top:76px}
+.step.now{border-color:hsl(var(--primary));background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.step .nb{font:700 10px Inter;background:hsl(var(--primary));color:hsl(var(--primary-foreground));border-radius:99px;padding:1px 6px;margin-left:2px}
+.blk-h{display:flex;align-items:center;gap:8px;font:600 13px Inter;margin-bottom:10px}
+
 /* preview strip */
 .pv{display:grid;gap:4px}
 .pv .hd,.pv .rw{display:grid;grid-template-columns:110px repeat(6,minmax(0,1fr));gap:4px;align-items:center}
@@ -122,7 +141,7 @@
     <p>Hoje um turno é um horário fixo por dia da semana e cada pessoa fica presa a ele, então o sistema não entende a oficina onde o <b>Turno A</b> trabalha de manhã numa semana, de tarde na outra e de noite na seguinte. Os três modelos resolvem isso de jeitos diferentes. Todos guardam uma <b>regra</b> (a sequência, de quanto em quanto troca e a data de partida) e o sistema calcula sozinho onde cada equipe está em qualquer dia: ninguém monta a escala toda semana. Mudar a regra vale a partir de uma data; o passado continua com a regra antiga. Os exemplos usam a semana de hoje, 07/12 a 13/12/2026.</p>
     <div class="meta"><span>Em discussão · 12/12/2026</span><span>Notebook (gestão), celular</span><span>Pessoas → Turnos</span></div>
   </div>
-  <nav class="tabs"><a href="#a"><b>A</b> Horários e equipes</a><a href="#b"><b>B</b> Ciclo de semanas no turno</a><a href="#c"><b>C</b> Rodízio da oficina</a><a href="#cmp">Comparar</a></nav>
+  <nav class="tabs"><a href="#a"><b>A</b> Horários e equipes</a><a href="#ar"><b>A</b> Escala que gira</a><a href="#b"><b>B</b> Ciclo de semanas no turno</a><a href="#c"><b>C</b> Rodízio da oficina</a><a href="#cmp">Comparar</a></nav>
 
   <section class="sc" id="a"><h2><span class="tag">A</span>Horários e equipes</h2>
     <p class="why">Separa as duas coisas que hoje estão juntas. <b>Horários</b> são as janelas de trabalho (Manhã, Tarde, Noite, Administrativo), cada uma com dias e intervalo, cadastradas uma vez. <b>Equipes</b> são as pessoas com responsável e uma <b>escala</b>: fixa (sempre o mesmo horário) ou que gira (uma sequência de horários, de quanto em quanto troca e onde começa). Cada equipe tem a sua escala, então cabe qualquer combinação: 3 turnos por semana, 12x36 (troca todo dia, com folga na sequência), 4x4, 6x1. Antes de salvar, a faixa mostra as próximas semanas para conferir.</p>
@@ -130,6 +149,15 @@
     <div class="devices">
       <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="shifts" console eyebrow="Pessoas" title="Turnos" height="760"><div data-render="a" data-device="web"></div></fx-app></div>
       <div><div class="devlabel">Celular</div><fx-app device="phone" section="shifts"><div data-render="a" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="ar"><h2><span class="tag">A</span>Escala que gira · três jeitos de preencher</h2>
+    <p class="why">O bloco “Ordem dos horários” do modelo A, revisto: os campos grandes saem e a data de partida some. O que importa é <b>onde a equipe está esta semana</b>; o sistema conta dali para a frente. A troca acontece na <b>virada de domingo para segunda, 00:00</b>, porque ninguém trabalha no domingo; a noite que passa da meia-noite conta para o dia em que começa. <b>R1</b> é uma frase com cada valor clicável. <b>R2</b> são linhas com rótulo e botões de escolha, sem digitar nada no caso comum <span class="rec">recomendado</span>. <b>R3</b> põe tudo na própria sequência: toca no horário em que a equipe está agora.</p>
+    <div class="states" data-for="ar"><button data-s="r1" aria-pressed="true">R1 · Frase</button><button data-s="r1o" aria-pressed="false">R1 · valor aberto</button><button data-s="r2" aria-pressed="false">R2 · Linhas</button><button data-s="r2n" aria-pressed="false">R2 · a cada 2 semanas</button><button data-s="r2d" aria-pressed="false">R2 · 12x36</button><button data-s="r3" aria-pressed="false">R3 · Na sequência</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="shifts" console eyebrow="Pessoas" title="Turnos" height="760"><div data-render="ar" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="shifts"><div data-render="ar" data-device="phone"></div></fx-app></div>
     </div>
   </section>
 
@@ -209,7 +237,35 @@ const preview = (rows, o = {}) => `<div class="pv"><div class="hd"><span>${o.fir
 const page = (dev, content) => `<div class="${dev === 'phone' ? 'tr-ph' : ''}" style="height:100%"><div class="tr-page">${content}</div></div>`;
 
 /* ---------- A ---------- */
-function renderA(s, dev) {
+const smallSteps = (names, o = {}) => `<div class="steps sm">${names.map((n, i) => `<span class="step ${o.now === i ? 'now' : ''}"><span class="n">${i + 1}</span>${n}${o.now === i ? '<span class="nb">agora</span>' : ''}<span class="x">${I('x', 's14')}</span></span>`).join('<span class="ar mut">→</span>')}<span class="add">${I('plus', 's14')}${o.add || 'Horário ou folga'}</span></div>`;
+const tok = (v, on) => `<span class="tok ${on ? 'on' : ''}">${v}<span class="cr">${caret}</span></span>`;
+function rotBlock(v) {
+  const names = ORDER.map((k) => HOURS[k][0]);
+  if (v === 'r1' || v === 'r1o') {
+    const pop = v === 'r1o' ? `<div class="pop in"><div class="lbl">Troca</div><div class="mo hl">${I('check')}Toda semana</div><div class="mo"><span style="width:16px"></span>Todo dia</div><div class="mo"><span style="width:16px"></span>A cada 2 semanas</div><div class="mo"><span style="width:16px"></span>Outro…</div></div>` : '';
+    return `<div class="box"><div class="blk-h">${I('arrows-clockwise')}Como gira</div>
+      <div class="sent">Gira entre ${tok(names.join(' → '))}, trocando ${tok('toda semana', v === 'r1o')} na virada para segunda, 00:00.${pop}<br>Esta semana a equipe está na ${tok('Manhã')}.</div></div>`;
+  }
+  if (v === 'r2' || v === 'r2n') {
+    const every = v === 'r2n' ? 'A cada…' : 'Toda semana';
+    return `<div class="box"><div class="rg">
+      <span class="l">Sequência</span><div>${smallSteps(names)}</div>
+      <span class="l">Troca</span><div>${F.seg(['Toda semana', 'Todo dia', 'A cada…'], every, { size: 'sm', full: false })}${v === 'r2n' ? `<span class="num-mini"><span class="b">2</span>semanas</span>` : ''}<div class="h">Vira na segunda, 00:00.</div></div>
+      <span class="l">Esta semana</span><div>${F.seg(names, 'Manhã', { size: 'sm', full: false })}<div class="h">Semana de 07/12. Daqui em diante o sistema conta sozinho.</div></div>
+    </div></div>`;
+  }
+  if (v === 'r2d') return `<div class="box"><div class="rg">
+      <span class="l">Sequência</span><div>${smallSteps(['Dia 07:00–19:00', 'Folga'])}</div>
+      <span class="l">Troca</span><div>${F.seg(['Toda semana', 'Todo dia', 'A cada…'], 'Todo dia', { size: 'sm', full: false })}<div class="h">Vira à 00:00.</div></div>
+      <span class="l">Hoje</span><div>${F.seg(['Dia', 'Folga'], 'Dia', { size: 'sm', full: false })}<div class="h">Sábado, 12/12.</div></div>
+    </div></div>`;
+  return `<div class="box"><div class="blk-h">${I('arrows-clockwise')}Sequência<span class="grow"></span>${tok('Troca toda semana, segunda 00:00')}</div>
+      ${smallSteps(names, { now: 0 })}
+      <div class="mut" style="font-size:12px;margin-top:8px">Toque no horário em que a equipe está esta semana (07/12).</div></div>`;
+}
+function renderAR(s, dev) { return renderA('rot', dev, s); }
+
+function renderA(s, dev, variant) {
   const phone = dev === 'phone';
   const tabs = F.seg(['Equipes', 'Horários'], s === 'hours' ? 'Horários' : 'Equipes', { full: false });
   const tools = `<div class="tr-tools">${tabs}${phone ? '' : F.search(s === 'hours' ? 'Buscar horário' : 'Buscar equipe', { width: 260 })}<span class="act">${F.btn(s === 'hours' ? 'Novo horário' : 'Nova equipe', { icon: 'plus' })}</span></div>`;
@@ -236,6 +292,14 @@ function renderA(s, dev) {
     const kind = `<div class="sec">Escala</div>${F.seg(['Fixa', 'Gira'], rot ? 'Gira' : 'Fixa')}`;
     let body;
     if (!rot) body = `${top3}${kind}${input('Horário', 'Administrativo · 08:00–17:00 · Seg a Sex', { req: 1, sel: 1 })}`;
+    else if (variant) {
+      const daily = variant === 'r2d';
+      const ahead = daily
+        ? preview([['Portaria 12x36', ['a', 'f', 'a', 'f', 'a', 'f']]], { first: 'Dia', cols: [['sáb 12'], ['dom 13'], ['seg 14'], ['ter 15'], ['qua 16'], ['qui 17']] }).replace(/>Administrativo</g, '>Dia<')
+        : preview([['Turno A', WEEKS.map((_, w) => variant === 'r2n' ? at('m', Math.floor(w / 2)) : at('m', w))]]);
+      const top = daily ? `<div class="r2">${input('Nome', 'Portaria 12x36', { req: 1 })}${input('Responsável', '', { sel: 1, ph: 'Escolha alguém da Liderança' })}</div>` : top3;
+      body = `${top}${kind}${rotBlock(variant)}<div><div class="sec" style="margin-bottom:10px">${daily ? 'Próximos dias' : 'Próximas semanas'}</div>${ahead}</div>`;
+    }
     else if (s === 'rot') body = `${top3}${kind}
       <div class="box frm">
         <div><div class="sec" style="margin-bottom:8px">Ordem dos horários</div><div class="steps">${ORDER.map((k, i) => `<span class="step"><span class="n">${i + 1}</span>${HOURS[k][0]}<span class="x">${I('x', 's14')}</span></span>`).join('<span class="ar mut">→</span>')}<span class="add">${I('plus', 's14')}Horário ou folga</span></div></div>
@@ -320,7 +384,7 @@ function renderC(s, dev) {
   return page(dev, `${tools}${gapNote}<div style="position:relative">${board}${swapPop}</div>${fixed}`) + overlay;
 }
 
-F.bind({ a: renderA, b: renderB, c: renderC });
+F.bind({ a: renderA, ar: renderAR, b: renderB, c: renderC });
 </script>
 </body>
 </html>
