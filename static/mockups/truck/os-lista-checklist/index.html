@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-list na lista de OS · três modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.pg{display:flex;flex-direction:column;gap:12px;height:100%;min-height:0}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grow{flex:1}
+.scroll{flex:1;min-height:0;overflow:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mut{color:hsl(var(--muted-foreground))}
+.os{font:700 13px Sora;color:hsl(var(--primary));font-variant-numeric:tabular-nums;white-space:nowrap}
+.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.whos{display:inline-flex}.whos .fx-ini{width:22px;height:22px;border-radius:6px;font-size:9.5px}.whos .fx-ini+.fx-ini{margin-left:-4px;box-shadow:0 0 0 2px hsl(var(--card))}
+
+.blist{border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));overflow:hidden}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 84px 190px 150px 16px;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid hsl(var(--border))}
+.brow.k3{grid-template-columns:minmax(0,1fr) 84px 164px 150px 120px 16px}
+.brow:first-child{border-top:0}
+.brow:hover{background:hsl(var(--muted)/.4)}
+.brow.e-d{box-shadow:inset 3px 0 0 0 hsl(var(--danger))}.brow.e-w{box-shadow:inset 3px 0 0 0 hsl(var(--warning))}
+.l1{display:flex;align-items:center;gap:8px;font-weight:600;min-width:0}
+.vid{display:inline-flex;align-items:center;gap:7px;flex:none;color:hsl(var(--muted-foreground))}.vid b{font:700 15px Sora;color:hsl(var(--foreground))}
+.l2{display:flex;align-items:center;gap:8px;font-size:12.5px;color:hsl(var(--muted-foreground));margin-top:4px;min-width:0}
+.tg{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:99px;background:hsl(var(--muted));font:500 12px Inter;color:hsl(var(--foreground)/.8);white-space:nowrap;flex:none}
+.tg.p{border-radius:6px;font-weight:600}
+.tg.w{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink));border-radius:6px;font-weight:600}
+.tg.b{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));border-radius:6px;font-weight:600}
+.tg.d{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink));border-radius:6px;font-weight:600}
+.boxc{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;border-radius:6px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font:600 12.5px Inter;white-space:nowrap;flex:none}
+.rprog{display:flex;align-items:center;gap:10px;min-width:0}
+.rprog .fx-ring b{font-size:10.5px}
+.rt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rt b{font-size:12.5px;font-weight:600;white-space:nowrap}
+.rt small{font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap;display:flex;align-items:center;gap:4px}
+.rt small.b{color:hsl(var(--primary-ink));font-weight:600}
+.rt small.w{color:hsl(var(--warning-ink));font-weight:600}
+.wk{display:flex;align-items:center;gap:6px}
+.st{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;white-space:nowrap}
+.st small{font-size:11px;color:hsl(var(--muted-foreground))}
+.st b{font:700 15px Sora;font-variant-numeric:tabular-nums;color:hsl(var(--warning-ink))}.st b.d{color:hsl(var(--danger-ink))}.st b.q{color:hsl(var(--foreground)/.75)}
+.car{color:hsl(var(--muted-foreground)/.5)}
+.ckc{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ckc b{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.ckc small{font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.ckc.b b{color:hsl(var(--primary-ink))}.ckc.w b{color:hsl(var(--warning-ink))}.ckc.ok b{color:hsl(var(--success-ink))}.ckc.no b{color:hsl(var(--muted-foreground));font-weight:500}
+.th{display:grid;grid-template-columns:minmax(0,1fr) 84px 164px 150px 120px 16px;gap:12px;padding:8px 14px;background:hsl(var(--muted)/.45);font:600 11px Inter;color:hsl(var(--muted-foreground));text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid hsl(var(--border))}
+.tipw{position:relative;display:inline-flex}
+.tipw .fx-tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;z-index:3}
+
+/* phone */
+.phl{display:flex;flex-direction:column;gap:10px;padding-bottom:80px}
+.pcard{border:1px solid hsl(var(--border));border-radius:14px;background:hsl(var(--card));overflow:hidden}
+.pcard.e-d{box-shadow:inset 3px 0 0 0 hsl(var(--danger))}.pcard.e-w{box-shadow:inset 3px 0 0 0 hsl(var(--warning))}
+.pcard .h{display:flex;align-items:center;gap:8px;padding:10px 12px;background:hsl(var(--muted)/.5)}
+.pcard .bd{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.pcard .v{display:flex;align-items:center;gap:6px;font-size:12.5px;color:hsl(var(--muted-foreground));flex-wrap:wrap}.pcard .v b{color:hsl(var(--foreground)/.85)}
+.pcard .f{display:flex;align-items:center;gap:6px;padding:8px 12px;border-top:1px solid hsl(var(--border)/.7);flex-wrap:wrap}
+.pcard .f .st b{font-size:13px}
+
+/* detail tab bar */
+.dtab{display:flex;gap:4px;border-bottom:1px solid hsl(var(--border));padding:0 4px;overflow-x:auto}
+.dtab span{display:inline-flex;align-items:center;gap:6px;padding:10px 12px;font:500 13.5px Inter;color:hsl(var(--muted-foreground));white-space:nowrap;border-bottom:2px solid transparent}
+.dtab span.on{color:hsl(var(--foreground));border-color:hsl(var(--primary));font-weight:600}
+.dtab i{font-style:normal;border-radius:99px;padding:0 7px;font:600 11.5px Inter;background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.dtab i.b{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}.dtab i.w{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.ckp{border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));padding:14px 16px;display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.ckp .r{display:flex;align-items:center;gap:10px}
+.ckp .r b{font:700 14px Sora}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.legend div{border:1px solid hsl(var(--border));border-radius:10px;padding:10px 12px;font-size:13px;background:hsl(var(--card))}
+.legend b{display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Check-list na lista de OS · três modelos</h1>
+    <p>Hoje a linha da OS diz quantos serviços estão prontos ("0/7"), mas não diz se essa lista já está completa. Enquanto o check-list da OS está aberto, cada item reprovado ainda pode virar serviço, então o gerente não sabe se pode planejar o box e prometer prazo. Depois de concluído, pode sobrar <b>falha sem decisão</b>: um item reprovado que ninguém transformou em serviço nem descartou. Esses são os dois casos que a lista precisa mostrar. Check-list concluído e já decidido é o normal e <b>não aparece na linha</b>. OS sem check-list também não, porque hoje nada exige check-list na entrada. Os três modelos mostram as mesmas cinco OS: com check-list em andamento, com check-list parado há mais de um dia, com falha sem decisão, com check-list resolvido e sem check-list.</p>
+    <div class="meta"><span>Em escolha · 12/12/2026</span><span>Notebook e celular</span><span>Menu → Ordens de serviço (parte do modelo B aprovado)</span></div>
+  </div>
+  <nav class="tabs"><a href="#k1"><b>K1</b> Selo na linha</a><a href="#k2"><b>K2</b> No andamento</a><a href="#k3"><b>K3</b> Coluna do check-list</a><a href="#det">No detalhe da OS</a></nav>
+
+  <section class="sc" id="k1"><h2><span class="tag">K1</span>Selo na linha · recomendado</h2>
+    <p class="why">Um selo ao lado da prioridade, no mesmo lugar e do mesmo jeito que "Serviço externo" e "Fim de turno". <b>Azul, "Check-list 18/40"</b>, enquanto o check-list estiver aberto. <b>Vermelho, "Check-list parado 1d"</b>, quando ninguém responde há mais de um dia. <b>Amarelo, "2 falhas sem decisão"</b>, quando o check-list terminou e sobrou falha para decidir. Fora isso, não aparece selo. Bate o olho e aparece só o que pede ação. O filtro ganha "Check-list: em andamento, sem decisão". O celular mostra o mesmo selo no pé do cartão.</p>
+    <div class="states" data-for="k1"><button data-s="all" aria-pressed="true">Todas</button><button data-s="tip" aria-pressed="false">Dica no selo</button><button data-s="filter" aria-pressed="false">Filtro de check-list</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="600"><div data-render="k1" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="k1" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="k2"><h2><span class="tag">K2</span>No andamento dos serviços</h2>
+    <p class="why">Nenhum selo novo. A informação vai para a linha de baixo do anel, que já fala dos serviços: "check-list 18/40" em azul no lugar de "esperando box" ou "ninguém agora", e "2 falhas sem decisão" em amarelo. A linha fica igual à de hoje e o check-list aparece junto do número que ele afeta. O ponto fraco é que essa linha também mostra quem está trabalhando. Quando há gente no serviço e check-list aberto, as duas coisas disputam o espaço e o check-list vai para a dica do anel.</p>
+    <div class="states" data-for="k2"><button data-s="all" aria-pressed="true">Todas</button><button data-s="tip" aria-pressed="false">Dica no anel</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="600"><div data-render="k2" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="k2" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="k3"><h2><span class="tag">K3</span>Coluna do check-list</h2>
+    <p class="why">Uma coluna fixa entre o andamento e o tempo, preenchida em toda linha: "18/40 · em andamento", "concluído · 5 serviços", "2 sem decisão" ou "sem check-list". Dá para comparar as OS e ordenar pela coluna. Por outro lado, ocupa 120 px e repete "concluído" na maioria das linhas, que é justamente o que não pede ação. No celular vira uma linha a mais no cartão.</p>
+    <div class="states" data-for="k3"><button data-s="all" aria-pressed="true">Todas</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="600"><div data-render="k3" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="k3" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="det"><h2>No detalhe da OS · vale para os três</h2>
+    <p class="why">O detalhe já tem a aba <b>Checklists</b>, com o check-list, as falhas e os serviços que viraram. Aqui só a aba ganha um número, com a mesma cor da lista: "18/40" em azul enquanto estiver aberto e "2" em amarelo quando sobrar falha sem decisão. Clicar no selo da lista abre a OS direto nessa aba.</p>
+    <div class="states" data-for="det"><button data-s="open" aria-pressed="true">Check-list aberto</button><button data-s="undecided" aria-pressed="false">Falha sem decisão</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="OS-000015" height="360"><div data-render="det" data-device="web"></div></fx-app></div>
+    </div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+const STAGE = { queued: 'na fila', in_maintenance: 'em manutenção', paused: 'pausada' };
+// ck: open = answered/total (+ stale), undecided = failures left without a decision, done = services created, none
+const ROWS = [
+  { n: 'FU-000015', set: '22209', fronts: ['waiting', 'waiting', 'waiting'], plates: 'PTK4C34 · PTK5C35 · PTK6C36', kind: 'Funilaria', prio: 'medium', status: 'queued', stage: '1d 6h', svc: [0, 7], who: [], ck: { open: [18, 40] } },
+  { n: 'OS-000011', set: '22207', fronts: ['waiting', 'waiting', 'waiting'], plates: 'PTK8B28 · PTK9B29 · PTK0C30', kind: 'Mecânica geral', prio: 'critical', status: 'queued', stage: '2d 9h', svc: [0, 3], who: [], ck: { open: [6, 40], stale: '1d' } },
+  { n: 'OS-000014', set: '22210', fronts: ['working', 'working', 'waiting'], plates: 'PTK7C37 · PTK8C38 · PTK9C39', kind: 'Mecânica geral', prio: 'low', status: 'paused', stage: '3d 1h', svc: [0, 6], who: [], block: 'Serviço externo', ck: { undecided: 2, done: 4 } },
+  { n: 'OS-000012', set: '22208', fronts: ['working', 'working', 'done'], plates: 'PTK1C31 · PTK2C32 · PTK3C33', kind: 'Mecânica geral', prio: 'low', status: 'in_maintenance', stage: '6h 10min', box: 'Box 3', svc: [2, 5], who: [['Carlos Souza', 'busy']], ck: { done: 5 } },
+  { n: 'OS-000009', plate: 'DLY1J07', fleet: '812', kind: 'Freios', prio: 'high', status: 'in_maintenance', stage: '1h 25min', box: 'Box 7', svc: [1, 4], who: [['Ana Lima', 'busy'], ['Bruno Reis', 'busy']], ck: null },
+];
+const TABS = [['Todas', 7], ['Fila', 3], ['Em manutenção', 3], ['Pausadas', 1], ['Concluídas', 2]];
+const edge = (r) => (r.prio === 'critical' ? 'e-d' : r.prio === 'high' ? 'e-w' : '');
+const PRIO = { critical: ['d', 'Crítica', 1], high: ['w', 'Alta', 1], medium: ['', 'Média'], low: ['', 'Baixa'] };
+const prio = (r) => { const [c, l, f] = PRIO[r.prio]; return `<span class="tg p ${c}">${f ? I('flag', 's12', 1) : ''}${l}</span>`; };
+const ident = (r) => (r.set ? `<b>${r.set}</b>${F.comp(r.fronts, 56)}` : `<b>${r.plate}</b>`);
+const block = (r) => (r.block ? `<span class="tg w">${I('clock', 's14')}${r.block}</span>` : '');
+const whos = (r) => (r.who.length ? `<span class="whos">${r.who.map((w) => F.initials(w[0], w[1])).join('')}</span>` : '');
+const sub = (r) => `${r.box ? `<span class="boxc">${I('garage', 's14')}${r.box}</span>` : ''}${r.set ? `<span class="trunc">${r.plates}</span>` : `<span>frota ${r.fleet}</span>`}`;
+const stage = (r) => `<div class="st"><small>${STAGE[r.status]}</small><b class="${r.prio === 'critical' ? 'd' : r.prio === 'low' ? 'q' : ''}">${r.stage}</b></div>`;
+const progTitle = (r) => (r.svc[0] ? 'serviços prontos' : 'nenhum pronto');
+const baseNote = (r) => (whos(r) ? `<span class="wk">${whos(r)}<small>trabalhando</small></span>` : `<small>${r.status === 'queued' ? 'esperando box' : 'ninguém agora'}</small>`);
+const tabsBar = () => `<div class="bar">${F.dtabs(TABS, 'Todas')}<span class="grow"></span>${F.btn('Abrir OS', { icon: 'plus' })}</div>`;
+const searchBar = (extra = '') => `<div class="bar"><div style="flex:1;min-width:220px;display:flex">${F.search('Buscar por nº, placa ou frota').replace('class="fx-searchf ', 'style="flex:1;height:36px" class="fx-searchf ')}</div><div class="chips">${F.fchip('Base: todas', { menu: 1 })}${F.fchip('Prioridade: todas', { menu: 1 })}${F.fchip('Tipo: todos', { menu: 1 })}${extra}</div></div>`;
+const tipped = (html, tip, show) => (show ? `<span class="tipw">${html}${F.tooltip(tip)}</span>` : html);
+
+/* ---------- K1: badge in the row ---------- */
+const ckBadge = (r, tip) => {
+  const c = r.ck;
+  if (!c) return '';
+  if (c.open && c.stale) return tipped(`<span class="tg d">${I('list-checks', 's14')}Check-list parado ${c.stale}</span>`, `${c.open[0]} de ${c.open[1]} itens · última resposta há 1 dia`, tip);
+  if (c.open) return tipped(`<span class="tg b">${I('list-checks', 's14')}Check-list ${c.open[0]}/${c.open[1]}</span>`, 'Ainda pode virar serviço · última resposta há 12 min', tip);
+  if (c.undecided) return tipped(`<span class="tg w">${I('list-checks', 's14')}${c.undecided} falhas sem decisão</span>`, 'Itens reprovados que não viraram serviço', tip);
+  return '';
+};
+const rowK1 = (r, s) => `<div class="brow ${edge(r)}">
+  <div style="min-width:0"><div class="l1"><span class="vid">${I(r.set ? 'link-simple' : 'truck', 's16')}${ident(r)}</span><span class="tg">${r.kind}</span>${prio(r)}${block(r)}${ckBadge(r, s === 'tip' && r.n === 'FU-000015')}</div><div class="l2">${sub(r)}</div></div>
+  <span class="os">${r.n}</span>
+  <div class="rprog">${F.ring(r.svc[0], r.svc[1], 40)}<span class="rt"><b>${progTitle(r)}</b>${baseNote(r)}</span></div>
+  ${stage(r)}${I('caret-right', 's16 car')}</div>`;
+const phoneCard = (r, foot) => `<div class="pcard ${edge(r)}"><div class="h"><span class="os">${r.n}</span><span class="grow"></span>${F.status(r.status)}</div>
+  <div class="bd"><span class="v">${I(r.set ? 'link-simple' : 'truck', 's14')}${r.set ? `<b>${r.set}</b>${F.comp(r.fronts, 48)}` : `<b>${r.plate}</b> · frota ${r.fleet}`}</span><span class="v" style="gap:8px">${F.ring(r.svc[0], r.svc[1], 32)}<span>${foot.note ? foot.note(r) : progTitle(r)}</span><span class="grow"></span>${whos(r)}</span>${foot.line ? foot.line(r) : ''}</div>
+  <div class="f">${prio(r)}${block(r)}${foot.badge ? foot.badge(r) : ''}<span class="grow"></span>${stage(r)}</div></div>`;
+const phoneList = (foot) => `<div class="phl">${F.search('Buscar nº, placa ou frota').replace('class="fx-searchf ', 'style="height:44px" class="fx-searchf ')}${ROWS.map((r) => phoneCard(r, foot)).join('')}</div><span class="fx-efab">${I('plus', 's20')}Abrir OS</span>`;
+const renderK1 = (s, dev) => {
+  if (dev === 'phone') return phoneList({ badge: (r) => ckBadge(r) });
+  const rows = s === 'filter' ? ROWS.filter((r) => r.ck && (r.ck.open || r.ck.undecided)) : ROWS;
+  const chip = s === 'filter' ? F.fchip('Check-list: em andamento, sem decisão', { on: 1, removable: 1 }) : F.fchip('Check-list: todos', { menu: 1 });
+  return `<div class="pg">${tabsBar()}${searchBar(chip)}<div class="scroll" style="padding-top:${s === 'tip' ? 34 : 0}px"><div class="blist" style="overflow:visible">${rows.map((r) => rowK1(r, s)).join('')}</div></div></div>`;
+};
+
+/* ---------- K2: in the progress note ---------- */
+const ckNote = (r) => {
+  const c = r.ck;
+  if (c && c.open && c.stale) return `<small class="w" style="color:hsl(var(--danger-ink))">${I('list-checks', 's12')}check-list parado ${c.stale}</small>`;
+  if (c && c.open && !r.who.length) return `<small class="b">${I('list-checks', 's12')}check-list ${c.open[0]}/${c.open[1]}</small>`;
+  if (c && c.undecided) return `<small class="w">${I('list-checks', 's12')}${c.undecided} falhas sem decisão</small>`;
+  return baseNote(r);
+};
+const rowK2 = (r, s) => `<div class="brow ${edge(r)}">
+  <div style="min-width:0"><div class="l1"><span class="vid">${I(r.set ? 'link-simple' : 'truck', 's16')}${ident(r)}</span><span class="tg">${r.kind}</span>${prio(r)}${block(r)}</div><div class="l2">${sub(r)}</div></div>
+  <span class="os">${r.n}</span>
+  <div class="rprog">${tipped(F.ring(r.svc[0], r.svc[1], 40), '0 de 7 prontos · o check-list ainda está aberto (18/40)', s === 'tip' && r.n === 'FU-000015')}<span class="rt"><b>${progTitle(r)}</b>${ckNote(r)}</span></div>
+  ${stage(r)}${I('caret-right', 's16 car')}</div>`;
+const renderK2 = (s, dev) => {
+  if (dev === 'phone') return phoneList({ note: (r) => (r.ck && (r.ck.open || r.ck.undecided) ? ckNote(r).replace(/<\/?small[^>]*>/g, '') : progTitle(r)) });
+  return `<div class="pg">${tabsBar()}${searchBar()}<div class="scroll" style="padding-top:${s === 'tip' ? 34 : 0}px"><div class="blist" style="overflow:visible">${ROWS.map((r) => rowK2(r, s)).join('')}</div></div></div>`;
+};
+
+/* ---------- K3: a checklist column ---------- */
+const ckCell = (r) => {
+  const c = r.ck;
+  if (!c) return `<div class="ckc no"><b>sem check-list</b></div>`;
+  if (c.open && c.stale) return `<div class="ckc w"><b style="color:hsl(var(--danger-ink))">${I('list-checks', 's14')}${c.open[0]}/${c.open[1]}</b><small>parado há ${c.stale}</small></div>`;
+  if (c.open) return `<div class="ckc b"><b>${I('list-checks', 's14')}${c.open[0]}/${c.open[1]}</b><small>em andamento</small></div>`;
+  if (c.undecided) return `<div class="ckc w"><b>${I('list-checks', 's14')}${c.undecided} sem decisão</b><small>${c.done} viraram serviço</small></div>`;
+  return `<div class="ckc ok"><b>${I('check-circle', 's14')}concluído</b><small>${c.done} viraram serviço</small></div>`;
+};
+const rowK3 = (r) => `<div class="brow k3 ${edge(r)}">
+  <div style="min-width:0"><div class="l1"><span class="vid">${I(r.set ? 'link-simple' : 'truck', 's16')}${ident(r)}</span><span class="tg">${r.kind}</span>${prio(r)}${block(r)}</div><div class="l2">${sub(r)}</div></div>
+  <span class="os">${r.n}</span>
+  <div class="rprog">${F.ring(r.svc[0], r.svc[1], 40)}<span class="rt"><b>${progTitle(r)}</b>${baseNote(r)}</span></div>
+  ${stage(r)}${ckCell(r)}${I('caret-right', 's16 car')}</div>`;
+const renderK3 = (s, dev) => {
+  if (dev === 'phone') return phoneList({ line: (r) => `<span class="v">${ckCell(r).replace('class="ckc', 'style="flex-direction:row;gap:8px;align-items:baseline" class="ckc')}</span>` });
+  return `<div class="pg">${tabsBar()}${searchBar()}<div class="scroll"><div class="blist"><div class="th"><span>Veículo</span><span>OS</span><span>Serviços</span><span style="text-align:right">Situação</span><span>Check-list ${I('caret-down', 's12')}</span><span></span></div>${ROWS.map(rowK3).join('')}</div></div></div>`;
+};
+
+/* ---------- detail ---------- */
+const renderDet = (s) => {
+  const open = s === 'open';
+  const tabs = [['info', 'Visão geral'], ['wrench', 'Serviços', '0/7'], ['package', 'Peças'], ['list-checks', 'Checklists', open ? '18/40' : '2', open ? 'b' : 'w'], ['clock-counter-clockwise', 'Histórico']];
+  const panel = open
+    ? `<div class="ckp"><div class="r">${I('list-checks', 's20')}<b>CK-000123 · Entrada de carreta</b><span class="tg b">Em andamento</span><span class="grow"></span>${F.btn('Continuar', { variant: 'outline' })}</div><span class="mut" style="font-size:13px">18 de 40 itens · 3 reprovados até agora, já viraram 3 serviços · última resposta há 12 min</span></div>`
+    : `<div class="ckp"><div class="r">${I('list-checks', 's20')}<b>CK-000119 · Entrada de carreta</b><span class="tg w">2 falhas sem decisão</span><span class="grow"></span>${F.btn('Decidir', {})}</div><span class="mut" style="font-size:13px">Concluído em 09/12 · 6 reprovados, 4 viraram serviço, 2 esperam decisão</span></div>`;
+  return `<div style="padding:4px 2px"><div class="dtab">${tabs.map(([ic, l, n, c], i) => `<span class="${i === 3 ? 'on' : ''}">${I(ic, 's16')}${l}${n ? `<i class="${c || ''}">${n}</i>` : ''}</span>`).join('')}</div>${panel}</div>`;
+};
+
+F.bind({ k1: renderK1, k2: renderK2, k3: renderK3, det: renderDet });
+</script>
+</body>
+</html>
