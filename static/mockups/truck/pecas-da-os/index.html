@@ -417,7 +417,7 @@ const TABS={
 const GROUPBYS=[['status','Situação'],['depot','Depósito']];
 let UID=100;
 const P=(svc,name,pn,cat,brand,qty,unit,status,stock,cost,serial,origin,units)=>(
-  {id:++UID,svc,name,pn,cat,brand,qty,unit,status,stock,cost,serial:!!serial,origin,units:units||null,
+  {id:++UID,svc,name,pn,cat,brand,qty,unit,status:status==='none'?'pending':status,stock,cost,serial:!!serial,origin,units:units||null,
    alloc:svc==='geral'?'rateio':'direct',
    depot:svc==='estrutura'?'Almox. Florestal':'Almox. Central',
    cand:serial?['FOGO-1182','FOGO-1190','FOGO-1205','FOGO-1211','FOGO-1230','FOGO-1244']:null});
@@ -501,7 +501,7 @@ let sel=new Set(), filter='open', collapsed=new Set(['lub','st:delivered']), car
 const money=n=>'R$ '+Number(n).toLocaleString('pt-BR',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const $=s=>document.querySelector(s);
 
-const FILTERS=[['open','Abertas'],['pending','Pendentes'],['requested','Aguardando aprovação'],['none','Em falta'],['all','Todas']];
+const FILTERS=[['open','Abertas'],['pending','Pendentes'],['requested','Aguardando aprovação'],['all','Todas']];
 function matchFilter(p){
   if(filter==='all')return true;
   if(filter==='open')return p.status!=='delivered';
@@ -515,13 +515,8 @@ function unitsHTML(p){
 }
 function availHTML(p){
   const dep=`<div class="dep"><i class="ic i-wh"></i>${p.depot}</div>`;
-  // reserved / delivered are states, not stock levels — visible to everyone; the assigned unit codes are identity, not quantity
-  if(p.status==='delivered')return `<span class="avail ok"><span class="d"></span>Entregue</span>${dep}${unitsHTML(p)}`;
-  if(p.status==='approved')return `<span class="avail ok"><span class="d"></span>${p.serial?'Unidade reservada':'Reservada'}</span>${dep}${unitsHTML(p)}`;
-  // The OS list never shows the stock balance, only whether the part is there.
-  if(p.status==='none')return `<span class="avail none"><span class="d"></span>Em falta</span>${dep}`;
-  const ok=p.stock>=p.qty;
-  return `<span class="avail ${ok?'ok':'none'}"><span class="d"></span>${ok?'Disponível':'Em falta'}</span>${dep}${p.serial?unitsHTML(p):''}`;
+  // The OS does not see the storeroom: where the part comes from, never whether it is there.
+  return dep+unitsHTML(p);
 }
 function originHTML(o){
   if(o==='plan')return '<div class="origin plan"><i class="ic i-plan"></i>Do plano</div>';
@@ -536,7 +531,7 @@ function costHTML(p){
 function groupList(){
   if(groupBy==='service')return SERVICES.map(s=>({key:s.key,title:s.name,sub:s.sub,svc:true,items:DATA.filter(p=>p.svc===s.key)})).filter(g=>g.items.length);
   if(groupBy==='depot'){const ds=[...new Set(DATA.map(p=>p.depot))];return ds.map(d=>({key:'dep:'+d,title:d,sub:'almoxarifado',items:DATA.filter(p=>p.depot===d)}));}
-  const order=[['none','Em falta'],['pending','Pendentes'],['requested','Aguardando aprovação'],['approved','Reservadas · a entregar'],['delivered','Entregues']];
+  const order=[['pending','Pendentes'],['requested','Aguardando aprovação'],['approved','Reservadas · a entregar'],['delivered','Entregues']];
   return order.map(([k,l])=>({key:'st:'+k,title:l,status:k,items:DATA.filter(p=>p.status===k)})).filter(g=>g.items.length);
 }
 function rowHTML(p){
@@ -602,7 +597,7 @@ function render(){
         </span>
       </div>
       <div class="body">
-        <div class="colh"><span></span><span>Peça</span><span class="q">Qtd</span><span class="av">Disponibilidade</span><span class="r cst">Custo</span><span></span></div>
+        <div class="colh"><span></span><span>Peça</span><span class="q">Qtd</span><span class="av">Depósito</span><span class="r cst">Custo</span><span></span></div>
         ${rows.length?rows.map(rowHTML).join(''):'<div class="emptyg">Nenhuma peça neste filtro</div>'}
         ${(g.svc&&g.key!=='avulsas'&&g.key!=='geral')?`<div class="gfoot"><button class="solbtn" data-addto="${g.key}"><i class="ic i-plus"></i>Solicitar peça</button></div>`:''}
       </div>
