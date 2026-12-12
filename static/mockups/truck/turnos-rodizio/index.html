@@ -17,13 +17,13 @@
 .tr-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .tr-tools .act{margin-left:auto;display:flex;gap:8px}
 
-/* shift pills: one tone per time window */
+/* shift pills: the tone follows the start time (before 12:00 warning, before 18:00 primary, night dark) */
 .hp{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:99px;font:600 12px Inter;white-space:nowrap}
 .hp.m{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
 .hp.t{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
 .hp.n{background:hsl(var(--foreground)/.82);color:hsl(var(--background))}
 .hp.f{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
-.hp.a{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.hp.a{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
 .seq{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .seq .ar{color:hsl(var(--muted-foreground));font-size:12px}
 
@@ -97,7 +97,7 @@
 .cell.t{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
 .cell.n{background:hsl(var(--foreground)/.82);color:hsl(var(--background))}
 .cell.f{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
-.cell.a{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.cell.a{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
 .cell.now{box-shadow:0 0 0 2px hsl(var(--card)),0 0 0 4px hsl(var(--primary))}
 .cell.edit{outline:2px dashed hsl(var(--primary));outline-offset:1px}
 .cov{display:flex;align-items:center;justify-content:center;gap:4px;height:26px;border-radius:7px;font:600 11px Inter}
@@ -153,7 +153,7 @@
   </section>
 
   <section class="sc" id="ar"><h2><span class="tag">A</span>Escala que gira · três jeitos de preencher</h2>
-    <p class="why">O bloco “Ordem dos horários” do modelo A, revisto: os campos grandes saem e a data de partida some. O que importa é <b>onde a equipe está esta semana</b>; o sistema conta dali para a frente. A troca acontece na <b>virada de domingo para segunda, 00:00</b>, porque ninguém trabalha no domingo; a noite que passa da meia-noite conta para o dia em que começa. <b>R1</b> é uma frase com cada valor clicável. <b>R2</b> são linhas com rótulo e botões de escolha, sem digitar nada no caso comum <span class="rec">recomendado</span>. <b>R3</b> põe tudo na própria sequência: toca no horário em que a equipe está agora.</p>
+    <p class="why">O bloco “Ordem dos horários” do modelo A, revisto: os campos grandes saem e a data de partida some. O que importa é <b>onde a equipe está esta semana</b>; o sistema conta dali para a frente. A troca acontece na <b>virada de domingo para segunda, 00:00</b>, porque ninguém trabalha no domingo; a noite que passa da meia-noite conta para o dia em que começa. <b>R1</b> é uma frase com cada valor clicável. <b>R2</b> são linhas com rótulo e botões de escolha, sem digitar nada no caso comum <span class="rec">aprovado</span>. <b>R3</b> põe tudo na própria sequência: toca no horário em que a equipe está agora.</p>
     <div class="states" data-for="ar"><button data-s="r1" aria-pressed="true">R1 · Frase</button><button data-s="r1o" aria-pressed="false">R1 · valor aberto</button><button data-s="r2" aria-pressed="false">R2 · Linhas</button><button data-s="r2n" aria-pressed="false">R2 · a cada 2 semanas</button><button data-s="r2d" aria-pressed="false">R2 · 12x36</button><button data-s="r3" aria-pressed="false">R3 · Na sequência</button></div>
     <div class="devices">
       <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="shifts" console eyebrow="Pessoas" title="Turnos" height="760"><div data-render="ar" data-device="web"></div></fx-app></div>
@@ -265,7 +265,8 @@ function rotBlock(v) {
 }
 function renderAR(s, dev) { return renderA('rot', dev, s); }
 
-function renderA(s, dev, variant) {
+function renderA(s, dev, picked) {
+  const variant = picked || (s === 'rot' ? 'r2' : s === 'd12' ? 'r2d' : undefined);
   const phone = dev === 'phone';
   const tabs = F.seg(['Equipes', 'Horários'], s === 'hours' ? 'Horários' : 'Equipes', { full: false });
   const tools = `<div class="tr-tools">${tabs}${phone ? '' : F.search(s === 'hours' ? 'Buscar horário' : 'Buscar equipe', { width: 260 })}<span class="act">${F.btn(s === 'hours' ? 'Novo horário' : 'Nova equipe', { icon: 'plus' })}</span></div>`;
