@@ -35,7 +35,7 @@ create table employees (
   registration  text,                          -- matrícula: login por PIN e busca
   job_title_id  uuid not null references job_titles(id),
   base_id       uuid references bases(id),
-  shift_id      uuid references shifts(id),
+  team_id       uuid references teams(id),     -- a equipe; o horário de cada dia vem da escala dela
   active        boolean not null default true,
   unique (org_id, registration)
 );
@@ -45,10 +45,42 @@ create table shifts (
   org_id             uuid not null references organizations(id),
   name               text not null,
   auto_pause_breaks  boolean not null default false,   -- pausa sozinha as sessões no intervalo; "Voltar" retoma
+  -- "Horário" na tela: só a janela de trabalho; o responsável fica na equipe (teams)
   unique (org_id, name)
 );
 
-create table shift_segments (                  -- trechos do turno: trabalho e intervalos
+create table teams (                           -- equipe: quem trabalha junto e segue a mesma escala
+  id                       uuid primary key,
+  org_id                   uuid not null references organizations(id),
+  name                     text not null,
+  responsible_employee_id  uuid references employees(id),   -- da Liderança; responde pela equipe nas OS
+  active                   boolean not null default true,
+  version                  int not null default 0
+  -- unique (org_id, lower(name))
+);
+
+create table team_schedules (                  -- escala da equipe; só insert, a mais recente vale
+  id              uuid primary key,
+  org_id          uuid not null references organizations(id),
+  team_id         uuid not null references teams(id),
+  unit            text not null check (unit in ('week','day')),
+  step_length     smallint not null check (step_length between 1 and 12),  -- troca a cada N semanas ou dias
+  anchor_on       date not null,                 -- início do período de referência; semana = uma segunda (isodow 1)
+  anchor_step     smallint not null check (anchor_step between 0 and 11),  -- passo da sequência no anchor_on
+  effective_from  date not null,                 -- dia em que passou a valer (fuso da organização)
+  created_at      timestamptz not null default now()
+);
+
+create table team_schedule_steps (             -- sequência da escala: horário ou folga, até 12 passos
+  id           uuid primary key,
+  org_id       uuid not null references organizations(id),
+  schedule_id  uuid not null references team_schedules(id),
+  position     smallint not null check (position between 0 and 11),
+  shift_id     uuid references shifts(id),     -- null = folga
+  unique (schedule_id, position)
+);
+
+create table shift_segments (                  -- trechos do horário: trabalho e intervalos
   id            uuid primary key,
   org_id        uuid not null references organizations(id),
   shift_id      uuid not null references shifts(id),
@@ -80,9 +112,10 @@ create table labor_premiums (                  -- adicionais sobre o custo/hora 
 );
 ```
 
-- **Horas disponíveis** do mecânico no dia = soma dos trechos `work` do turno, sem os intervalos, e zero em feriado (indicador 11).
+- **Horário do dia de uma equipe** = passo da escala vigente: `(anchor_step + floor(períodos desde anchor_on / step_length)) mod passos`; a semana vira na segunda, 00:00, no fuso da organização. Fixa = um passo só. Editar a escala sem mudar a sequência nem o passo de hoje mantém a escala vigente (não perde a fase de quem troca a cada 2 semanas).
+- **Horas disponíveis** do mecânico no dia = soma dos trechos `work` do horário do dia da equipe dele, sem os intervalos, e zero em feriado (indicador 11).
 - **Intervalo não é tempo perdido:** as pausas `meal_break` e `rest_break` são planejadas (ver `pause_reasons` em [manutenção](./manutencao.md#executores-e-sessões-de-trabalho)). Para o **veículo**, o tempo parado conta tudo, inclusive o almoço, porque ele continua fora de operação.
-- **Custo de mão de obra de uma sessão** = minutos × custo/hora do cargo × adicional de cada trecho: fora dos trechos `work` do turno é hora extra, dentro da janela noturna é noturno, em domingo ou feriado é o adicional de feriado (o maior vale quando se sobrepõem). Calculado e congelado ao fechar a sessão (SVC-10).
+- **Custo de mão de obra de uma sessão** = minutos × custo/hora do cargo × adicional de cada trecho: fora dos trechos `work` do horário do dia é hora extra, dentro da janela noturna é noturno, em domingo ou feriado é o adicional de feriado (o maior vale quando se sobrepõem). Calculado e congelado ao fechar a sessão (SVC-10).
 
 ## Pneus
 
