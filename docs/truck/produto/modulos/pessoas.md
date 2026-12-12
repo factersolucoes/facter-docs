@@ -24,7 +24,7 @@ Quem trabalha na oficina — cargos, funcionários, equipes e horários. É o ca
 1. **Criar cargo** — nome + grupo (Oficina ou Liderança). O valor da hora entra depois, no reajuste, e vale a partir da data escolhida.
 2. **Adicionar funcionário** — nome e cargo bastam (o cargo já traz grupo e valor); base, equipe e matrícula são opcionais.
 3. **Criar horário** (aba Horários em Turnos) — os dias e o horário desenhados numa régua do dia (bloco de trabalho e intervalo que se arrastam) e a pausa automática. Ex.: Manhã, Tarde, Noite.
-4. **Criar equipe** (aba Equipes) — nome, responsável (alguém da Liderança) e a escala: **Fixa** (um horário) ou **Gira** (sequência de horários e folgas, trocando toda semana, todo dia ou a cada N semanas). Diz-se só onde a equipe está esta semana (ou hoje); daí em diante o sistema conta sozinho e mostra as próximas trocas.
+4. **Criar equipe** (aba Equipes) — nome, responsável (alguém da Liderança) e a escala: **Fixa** (o horário digitado ali mesmo, que fica salvo com o nome da equipe na aba Horários, ou um horário já cadastrado) ou **Gira** (sequência de horários e folgas, trocando toda semana, todo dia ou a cada N semanas). Diz-se só onde a equipe está esta semana (ou hoje); daí em diante o sistema conta sozinho e mostra as próximas trocas.
 5. **Designar** — mudar a base ou a equipe de alguém (ação nomeada, não edição livre).
 6. **Corrigir** — nome e matrícula depois do cadastro.
 7. **Reajustar valor** — abre um novo valor datado para o cargo; o passado não é reescrito.
