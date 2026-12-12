@@ -117,6 +117,9 @@
 .fixed h4{font:600 12px Inter;text-transform:uppercase;letter-spacing:.04em;color:hsl(var(--muted-foreground));margin-bottom:8px}
 .pop{position:absolute;z-index:6;width:270px;padding:6px;border-radius:12px;background:hsl(var(--card));border:1px solid hsl(var(--border));box-shadow:0 16px 40px -12px hsl(230 30% 10%/.35)}
 .pop .mo{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13.5px}.pop .mo.hl{background:hsl(var(--muted))}
+.wd{display:flex;gap:6px;flex-wrap:wrap}.wd span{display:inline-grid;place-items:center;min-width:42px;height:32px;padding:0 8px;border-radius:8px;border:1px solid hsl(var(--input));font:600 12.5px Inter;color:hsl(var(--muted-foreground))}.wd span.on{background:hsl(var(--primary));border-color:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.r4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.fx-sheet .r4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pop.sel{position:relative;width:auto;margin-top:-8px}
 .pop .lbl{font:600 11px Inter;color:hsl(var(--muted-foreground));padding:6px 10px 4px}
 
 /* phone cards */
@@ -141,7 +144,7 @@
     <p>Hoje um turno é um horário fixo por dia da semana e cada pessoa fica presa a ele, então o sistema não entende a oficina onde o <b>Turno A</b> trabalha de manhã numa semana, de tarde na outra e de noite na seguinte. Os três modelos resolvem isso de jeitos diferentes. Todos guardam uma <b>regra</b> (a sequência, de quanto em quanto troca e a data de partida) e o sistema calcula sozinho onde cada equipe está em qualquer dia: ninguém monta a escala toda semana. Mudar a regra vale a partir de uma data; o passado continua com a regra antiga. Os exemplos usam a semana de hoje, 07/12 a 13/12/2026.</p>
     <div class="meta"><span>Em discussão · 12/12/2026</span><span>Notebook (gestão), celular</span><span>Pessoas → Turnos</span></div>
   </div>
-  <nav class="tabs"><a href="#a"><b>A</b> Horários e equipes</a><a href="#ar"><b>A</b> Escala que gira</a><a href="#b"><b>B</b> Ciclo de semanas no turno</a><a href="#c"><b>C</b> Rodízio da oficina</a><a href="#cmp">Comparar</a></nav>
+  <nav class="tabs"><a href="#a"><b>A</b> Horários e equipes</a><a href="#ar"><b>A</b> Escala que gira</a><a href="#af"><b>A</b> Fixa com horário próprio</a><a href="#b"><b>B</b> Ciclo de semanas no turno</a><a href="#c"><b>C</b> Rodízio da oficina</a><a href="#cmp">Comparar</a></nav>
 
   <section class="sc" id="a"><h2><span class="tag">A</span>Horários e equipes</h2>
     <p class="why">Separa as duas coisas que hoje estão juntas. <b>Horários</b> são as janelas de trabalho (Manhã, Tarde, Noite, Administrativo), cada uma com dias e intervalo, cadastradas uma vez. <b>Equipes</b> são as pessoas com responsável e uma <b>escala</b>: fixa (sempre o mesmo horário) ou que gira (uma sequência de horários, de quanto em quanto troca e onde começa). Cada equipe tem a sua escala, então cabe qualquer combinação: 3 turnos por semana, 12x36 (troca todo dia, com folga na sequência), 4x4, 6x1. Antes de salvar, a faixa mostra as próximas semanas para conferir.</p>
@@ -158,6 +161,15 @@
     <div class="devices">
       <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="shifts" console eyebrow="Pessoas" title="Turnos" height="760"><div data-render="ar" data-device="web"></div></fx-app></div>
       <div><div class="devlabel">Celular</div><fx-app device="phone" section="shifts"><div data-render="ar" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="af"><h2><span class="tag">A</span>Fixa com horário próprio · três jeitos</h2>
+    <p class="why">Pedido de 12/12: na equipe <b>Fixa</b>, poder pôr o horário ali mesmo, sem ir antes à aba Horários. <b>F1</b> deixa a lista como está e acrescenta no fim “Novo horário”, que abre o cadastro de horário por cima e volta já escolhido. <b>F2</b> põe uma escolha a mais: <b>Um horário cadastrado</b> ou <b>Definir aqui</b>, com os dias, a entrada, a saída e o intervalo no próprio diálogo <span class="rec">recomendado</span>. <b>F3</b> abre sempre com os campos do horário e deixa “usar um horário cadastrado” como atalho. Em F2 e F3 o horário digitado é salvo com o nome da equipe e aparece na aba Horários, para outra equipe poder usar depois.</p>
+    <div class="states" data-for="af"><button data-s="f1" aria-pressed="true">F1 · Novo na lista</button><button data-s="f1d" aria-pressed="false">F1 · cadastro por cima</button><button data-s="f2" aria-pressed="false">F2 · Definir aqui</button><button data-s="f2l" aria-pressed="false">F2 · cadastrado</button><button data-s="f3" aria-pressed="false">F3 · Campos primeiro</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="shifts" console eyebrow="Pessoas" title="Turnos" height="760"><div data-render="af" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="shifts"><div data-render="af" data-device="phone"></div></fx-app></div>
     </div>
   </section>
 
@@ -385,7 +397,30 @@ function renderC(s, dev) {
   return page(dev, `${tools}${gapNote}<div style="position:relative">${board}${swapPop}</div>${fixed}`) + overlay;
 }
 
-F.bind({ a: renderA, ar: renderAR, b: renderB, c: renderC });
+/* ---------- A · fixed with its own hours ---------- */
+const days = (on) => `<div class="wd">${['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'].map((d, i) => `<span class="${on.includes(i) ? 'on' : ''}">${d}</span>`).join('')}</div>`;
+const ownHours = () => `<div class="box frm"><div><div class="sec" style="margin-bottom:8px">Dias</div>${days([0, 1, 2, 3, 4])}</div>
+  <div class="r4">${input('Entrada', '08:00', { req: 1 })}${input('Saída', '17:00', { req: 1 })}${input('Intervalo de', '12:00')}${input('até', '13:00')}</div>
+  <div class="mut" style="font-size:12px">Seg a Sex · 08:00–17:00 · intervalo 12:00–13:00. Salvo como o horário “Administrativo”.</div></div>`;
+function renderAF(s, dev) {
+  const top = `<div class="r2">${input('Nome', 'Administrativo', { req: 1 })}${input('Responsável', '', { sel: 1, ph: 'Escolha alguém da Liderança' })}</div>`;
+  const kind = `<div class="sec">Escala</div>${F.seg(['Fixa', 'Gira'], 'Fixa')}`;
+  let body;
+  if (s === 'f1' || s === 'f1d') {
+    const list = s === 'f1' ? `<div class="pop sel">${['m', 't', 'n', 'a'].map((k) => `<div class="mo">${HOURS[k][0]} · ${HOURS[k][1]} · ${HOURS[k][3]}</div>`).join('')}<div class="mo" style="border-top:1px solid hsl(var(--border));color:hsl(var(--primary));font-weight:600">${I('plus')}Novo horário</div></div>` : '';
+    body = `${top}${kind}${input('Horário', '', { req: 1, sel: 1, ph: 'Escolha o horário', state: s === 'f1' ? 'focus' : '' })}${list}`;
+  } else if (s === 'f2' || s === 'f2l') {
+    const own = s === 'f2';
+    body = `${top}${kind}${F.seg(['Um horário cadastrado', 'Definir aqui'], own ? 'Definir aqui' : 'Um horário cadastrado', { size: 'sm', full: false })}${own ? ownHours() : input('Horário', 'Administrativo · 08:00–17:00 · Seg a Sex', { req: 1, sel: 1 })}`;
+  } else {
+    body = `${top}${kind}${ownHours()}<div style="font-size:13px;color:hsl(var(--primary));font-weight:600">Usar um horário cadastrado</div>`;
+  }
+  let overlay = dlg(dev, 'Nova equipe', 'As pessoas, o responsável e a escala que elas seguem', 'users-three', `<div class="frm">${body}</div>`, true, 'w620');
+  if (s === 'f1d') overlay += dlg(dev, 'Novo horário', 'Os dias, o horário de trabalho e o intervalo', 'clock', `<div class="frm">${input('Nome', 'Administrativo', { req: 1 })}${ownHours().replace(/ Salvo como.*?<\/div>/, '</div>')}</div>`, true, 'w620').replace('fx-overlay', 'fx-overlay" style="background:hsl(0 0% 0%/.35)');
+  return renderA('list', dev).replace(/<div class="fx-overlay[\s\S]*$/, '') + overlay;
+}
+
+F.bind({ a: renderA, ar: renderAR, af: renderAF, b: renderB, c: renderC });
 </script>
 </body>
 </html>
