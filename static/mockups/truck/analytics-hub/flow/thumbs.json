@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T20:23:00.482Z",
+  "generatedAt": "2026-12-13T20:32:29.836Z",
   "frames": {
     "a0": {
       "width": 1440,
@@ -241,41 +241,69 @@
       "width": 1440,
       "height": 1100
     },
+    "xT": {
+      "width": 1440,
+      "height": 620
+    },
+    "xT2": {
+      "width": 1440,
+      "height": 620
+    },
+    "xA": {
+      "width": 1440,
+      "height": 1760
+    },
     "x0": {
       "width": 1440,
-      "height": 1560
+      "height": 1760
     },
-    "x0v": {
+    "x0a": {
       "width": 1440,
-      "height": 1560
+      "height": 1760
     },
     "x0e": {
       "width": 1440,
-      "height": 1560
+      "height": 1760
     },
     "x1": {
       "width": 1440,
-      "height": 1560
+      "height": 1760
+    },
+    "xP": {
+      "width": 414,
+      "height": 868
+    },
+    "xW": {
+      "width": 414,
+      "height": 868
+    },
+    "xM": {
+      "width": 414,
+      "height": 868
+    },
+    "xE": {
+      "width": 414,
+      "height": 868
     },
     "x2": {
       "width": 1440,
-      "height": 1560
+      "height": 1760
     },
     "x3": {
       "width": 1440,
-      "height": 1560
+      "height": 1760
     },
     "x4": {
       "width": 1440,
-      "height": 1560
+      "height": 1760
     },
     "x5": {
       "width": 1440,
-      "height": 1560
+      "height": 1760
     },
     "x6": {
       "width": 1440,
-      "height": 1560
+      "height": 1760
     },
     "m1": {
       "width": 414,
@@ -362,14 +390,6 @@
       "height": 1100
     },
     "s15": {
-      "width": 414,
-      "height": 868
-    },
-    "m8": {
-      "width": 414,
-      "height": 868
-    },
-    "m9": {
       "width": 414,
       "height": 868
     }

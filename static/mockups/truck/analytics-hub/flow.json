@@ -509,19 +509,42 @@
       "state": "ask"
     },
     {
-      "id": "x0",
+      "id": "xT",
       "lane": "dec",
-      "label": "Marcar decisão",
-      "frame": "dec",
-      "state": "marcar",
-      "hint": "Abre de qualquer gráfico, com o indicador já escolhido"
+      "label": "Plano publicado: acompanhar?",
+      "frame": "decT",
+      "state": "toast",
+      "hint": "Um toque; o Truck já sabe o que mudou, quando e onde"
     },
     {
-      "id": "x0v",
+      "id": "xT2",
       "lane": "dec",
-      "label": "Formulário vazio",
+      "label": "Acompanhando",
+      "frame": "decT",
+      "state": "feito"
+    },
+    {
+      "id": "xA",
+      "lane": "dec",
+      "label": "Vamos agir, na reunião",
       "frame": "dec",
-      "state": "vazio"
+      "state": "agir",
+      "hint": "O problema já vem ligado; só uma linha para escrever"
+    },
+    {
+      "id": "x0",
+      "lane": "dec",
+      "label": "Marcar decisão no gráfico",
+      "frame": "dec",
+      "state": "marcar",
+      "hint": "Decisão de fora do Truck: dois campos"
+    },
+    {
+      "id": "x0a",
+      "lane": "dec",
+      "label": "Ajustar aberto",
+      "frame": "dec",
+      "state": "ajustar"
     },
     {
       "id": "x0e",
@@ -533,10 +556,38 @@
     {
       "id": "x1",
       "lane": "dec",
-      "label": "Clicou no número do gráfico",
+      "label": "O número no gráfico",
       "frame": "dec",
-      "state": "pop",
-      "hint": "Quem, quando, onde vale e o efeito"
+      "state": "pop"
+    },
+    {
+      "id": "xP",
+      "lane": "dec",
+      "label": "Vamos agir no celular",
+      "frame": "decC",
+      "state": "agir"
+    },
+    {
+      "id": "xW",
+      "lane": "dec",
+      "label": "O resultado no WhatsApp",
+      "frame": "decC",
+      "state": "retorno",
+      "hint": "Quando o prazo acaba"
+    },
+    {
+      "id": "xM",
+      "lane": "dec",
+      "label": "O e-mail de segunda",
+      "frame": "decC",
+      "state": "email"
+    },
+    {
+      "id": "xE",
+      "lane": "dec",
+      "label": "O efeito, ao tocar",
+      "frame": "decC",
+      "state": "efeito"
     },
     {
       "id": "x2",
@@ -544,15 +595,14 @@
       "label": "Melhorou",
       "frame": "dec",
       "state": "efeito",
-      "hint": "Antes e depois contra o mesmo período de 2025"
+      "hint": "Contra o mesmo período de 2025"
     },
     {
       "id": "x3",
       "lane": "dec",
       "label": "Sem efeito claro",
       "frame": "dec",
-      "state": "semefeito",
-      "hint": "A chuva subiu menos que em 2025, mas cabe na variação normal"
+      "state": "semefeito"
     },
     {
       "id": "x4",
@@ -567,7 +617,7 @@
       "label": "Todas as decisões",
       "frame": "dec",
       "state": "lista",
-      "hint": "Dentro de Metas e alertas, filtro por pilar"
+      "hint": "Com as mudanças que ninguém acompanha"
     },
     {
       "id": "x6",
@@ -728,20 +778,6 @@
       "label": "Celular sem conexão",
       "frame": "cel",
       "state": "erro"
-    },
-    {
-      "id": "m8",
-      "lane": "cel",
-      "label": "Marcar decisão",
-      "frame": "cel",
-      "state": "decisao"
-    },
-    {
-      "id": "m9",
-      "lane": "cel",
-      "label": "O efeito da decisão",
-      "frame": "cel",
-      "state": "efeito"
     }
   ],
   "arrows": [
@@ -966,46 +1002,6 @@
       "label": "Menu no trilho"
     },
     {
-      "from": "p0",
-      "to": "x0",
-      "label": "Marcar decisão"
-    },
-    {
-      "from": "x0",
-      "to": "x0e",
-      "label": "Data depois de hoje"
-    },
-    {
-      "from": "p0",
-      "to": "x1",
-      "label": "Clicar no número 1"
-    },
-    {
-      "from": "x1",
-      "to": "x2",
-      "label": "Ver o efeito"
-    },
-    {
-      "from": "x2",
-      "to": "x3",
-      "label": "Outro resultado"
-    },
-    {
-      "from": "x5",
-      "to": "x4",
-      "label": "Abrir a decisão"
-    },
-    {
-      "from": "g2",
-      "to": "x5",
-      "label": "Ver as decisões"
-    },
-    {
-      "from": "x5",
-      "to": "x6",
-      "label": "Sem decisões"
-    },
-    {
       "from": "aq1",
       "to": "f2",
       "label": "Clicar no ponto"
@@ -1019,6 +1015,96 @@
       "from": "rq2",
       "to": "f6",
       "label": "Ficha"
+    },
+    {
+      "from": "xT",
+      "to": "xT2",
+      "label": "Acompanhar"
+    },
+    {
+      "from": "xT2",
+      "to": "x1",
+      "label": "O número no gráfico"
+    },
+    {
+      "from": "x1",
+      "to": "x2",
+      "label": "Ver o efeito"
+    },
+    {
+      "from": "x2",
+      "to": "xW",
+      "label": "Prazo acabou: avisa"
+    },
+    {
+      "from": "xW",
+      "to": "xE",
+      "label": "Tocar em Ver o efeito"
+    },
+    {
+      "from": "x2",
+      "to": "xM",
+      "label": "E-mail de segunda"
+    },
+    {
+      "from": "xM",
+      "to": "xE",
+      "label": "Ver o efeito"
+    },
+    {
+      "from": "p0",
+      "to": "xA",
+      "label": "Vamos agir"
+    },
+    {
+      "from": "xA",
+      "to": "x1",
+      "label": "Acompanhar"
+    },
+    {
+      "from": "xA",
+      "to": "xP",
+      "label": "No celular"
+    },
+    {
+      "from": "p0",
+      "to": "x0",
+      "label": "Marcar decisão"
+    },
+    {
+      "from": "x0",
+      "to": "x0a",
+      "label": "Ajustar"
+    },
+    {
+      "from": "x0",
+      "to": "x0e",
+      "label": "Data depois de hoje"
+    },
+    {
+      "from": "x0",
+      "to": "x1",
+      "label": "Marcar"
+    },
+    {
+      "from": "x2",
+      "to": "x3",
+      "label": "Outro resultado"
+    },
+    {
+      "from": "g2",
+      "to": "x5",
+      "label": "Ver as decisões"
+    },
+    {
+      "from": "x5",
+      "to": "x4",
+      "label": "Abrir a decisão"
+    },
+    {
+      "from": "x5",
+      "to": "x6",
+      "label": "Sem decisões"
     },
     {
       "from": "x2",
@@ -1054,6 +1140,14 @@
     {
       "attach": "x3",
       "text": "Sem efeito claro também é resposta: a tela não força um veredito."
+    },
+    {
+      "attach": "xT",
+      "text": "Também oferece acompanhar ao trocar de recapadora ou prestador, mudar o kit do sintoma ou o limite de aprovação."
+    },
+    {
+      "attach": "x5",
+      "text": "O que ninguém marcou aparece em \"Vimos mudanças que podem ter efeito\"."
     }
   ]
 }
