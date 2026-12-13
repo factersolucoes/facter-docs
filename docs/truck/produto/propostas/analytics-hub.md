@@ -11,6 +11,38 @@ Em discussão desde 13/12/2026. Substitui a organização em 6 pilares de [julho
 
 Todos entregam painel de custo, lembrete de preventiva, alertas, relatórios prontos e, desde 2025, um assistente de IA. As queixas também são as mesmas: **relatório rígido e dado em que ninguém confia** (G2 e Capterra da Fleetio e da Samsara; a Decisiv admite que o código da falha falta em 80% a 95% dos registros). No Brasil, cada assunto é um produto (pneu na Prolog, cartão na Ticket Log, telemetria na Cobli e na Sascar, manutenção na Sofit), e cruzar exige BI montado à mão. Não existe benchmark de manutenção de frota pesada no Brasil.
 
+## Para quem, primeiro: a Suzano, que coordena o ecossistema
+
+**Decidido em 13/12/2026.** O primeiro usuário do hub é a Suzano: o embarcador que coordena os outros. Ela tem frota própria, uma oficina própria em outro CNPJ (mesmo grupo econômico, acesso completo), transportadoras parceiras com frota própria, oficinas terceiras (ex.: Vale das Carretas) e socorro. O hub é a torre de comando dela: tudo o que é dela, por completo, e o que cada parceiro compartilha, no nível que concedeu ([ADR-011](../../engenharia/adrs/adr-011-ecossistema-e-compartilhamento.md)). Os hubs próprios da oficina terceira, do socorro e da transportadora isolada ficam para depois.
+
+### O que isso muda em todas as telas
+
+- **De quem é o número.** Todo pilar tem o filtro de escopo: **Própria · Parceiros · Tudo**, e por organização. A Suzano compara a própria operação com a dos parceiros na mesma tela.
+- **Até onde o parceiro mostra.** Cada número diz em quantos parceiros ele se baseia ("baseado em 7 de 9 transportadoras"). Quem não concede o nível que o número precisa aparece como total, sem placa, e a tela diz o que falta conceder.
+- **Custo do ponto de vista certo.** Para a Suzano, o custo do parceiro é o **valor cobrado** (quando compartilhado); o da oficina do grupo é o custo interno completo.
+- **Parceiros é a visão da carteira,** não uma página no fim: cada transportadora, oficina e prestador com disponibilidade contratada, panes, preventiva em dia, retrabalho e custo, lado a lado e contra a média.
+- **Bases são as unidades florestais** (Três Lagoas, Ribas do Rio Pardo, Água Clara…); o gerente de uma unidade vê a unidade dele (escopo B), e a tela inicial muda por papel.
+
+### O que entra por causa da Suzano
+
+| O quê | Por quê |
+| --- | --- |
+| **Custo de manutenção por km, sempre com esse nome** | O custo total por km da controladoria tem combustível, motorista e depreciação; o hub mostra a parte da manutenção, e diz isso |
+| **Custo por tonelada e por viagem** | É como a Suzano mede a operação. Toneladas e viagens vêm do SAP (importação); sem elas, a tela mostra por km |
+| **Horas de motor no florestal** | Na estrada da fazenda o horímetro diz mais que o km |
+| **Safra e chuva** | O mesmo mês do ano passado compara melhor que o mês anterior; período de chuva nas estradas internas aparece marcado |
+| **Conformidade e segurança dos parceiros** | Preventiva em dia, itens de segurança do checklist, AET do rodotrem, aferição do tacógrafo, inspeção de segurança veicular: o que expõe a Suzano a acidente ou multa dentro da operação dela. Página em Ativos e coluna em Parceiros |
+| **Bate com o SAP** | A controladoria só aceita o hub se ele fecha com o SAP por centro de custo; uma conciliação visível mostra a diferença e o motivo |
+| **Os dados saem para o BI** | A Suzano tem BI próprio: exportação contínua ou API de dados, no nível de acesso de quem pede |
+| **Medir se a decisão funcionou** | Marcar no gráfico "trocamos de recapadora" ou "mudamos a preventiva do rodotrem" e ver o efeito depois |
+| **Planejar o próximo ano** | Orçamento anual a partir do histórico, da idade da carteira e do plano de renovação |
+| **Alerta no WhatsApp** | Onde o gestor está; e-mail para o resumo |
+| **Começar do zero** | No primeiro dia não há histórico: importar o do v1 onde existir, e a tela mostra "aprendendo" com quanto falta para cada número valer |
+
+### Depois
+
+Hub da oficina terceira (faturamento por cliente, margem, horas vendidas contra trabalhadas), hub do socorro terceirizado, hub da transportadora isolada, "meu painel" com números fixados de qualquer pilar, telemetria alimentando o risco de falha, e em qual plano comercial cada pilar entra.
+
 ## Quem decide e o que precisa
 
 Gestores de operações do porte de JSL, Vamos, Suzano e Tegma. *(Síntese de mercado e do que o Truck já ouviu; validar nas entrevistas.)*
