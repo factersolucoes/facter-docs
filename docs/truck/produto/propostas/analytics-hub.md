@@ -1,0 +1,187 @@
+---
+title: Analytics Hub do Truck
+sidebar_label: Analytics Hub
+---
+
+# Analytics Hub: o gestor decide com o dado da frota inteira, e confia nele
+
+Em discussão desde 13/12/2026. Substitui a organização em 6 pilares de [julho](./analytics-pillars.mdx) (feita sobre o v1) e absorve a [gramática das telas](./analytics-pillars-telas.mdx). Base: os [13 indicadores de decisão](../indicadores-de-decisao.md), o [socorro no hub](./socorro-inteligencia.md), uma pesquisa sobre o analytics de 20 concorrentes (Fleetio, Samsara, Geotab, Motive, Decisiv, Trimble TMT, Fullbay, Uptake, Element, Sofit, Cobli, Prolog, Ticket Log, Sascar e outros) e as definições de indicador de manutenção da SMRP e do TMC/ATA. As fontes estão no fim.
+
+## O mercado em uma frase
+
+Todos entregam painel de custo, lembrete de preventiva, alertas, relatórios prontos e, desde 2025, um assistente de IA. As queixas também são as mesmas: **relatório rígido e dado em que ninguém confia** (G2 e Capterra da Fleetio e da Samsara; a Decisiv admite que o código da falha falta em 80% a 95% dos registros). No Brasil, cada assunto é um produto (pneu na Prolog, cartão na Ticket Log, telemetria na Cobli e na Sascar, manutenção na Sofit), e cruzar exige BI montado à mão. Não existe benchmark de manutenção de frota pesada no Brasil.
+
+## Quem decide e o que precisa
+
+Gestores de operações do porte de JSL, Vamos, Suzano e Tegma. *(Síntese de mercado e do que o Truck já ouviu; validar nas entrevistas.)*
+
+| Quem | Decide | Precisa saber | Hoje faz como |
+| --- | --- | --- | --- |
+| **Diretor de operações ou de frota** | Orçamento, renovação da frota, terceirizar ou não, contrato com embarcador | Custo por km contra o planejado, disponibilidade contra o contrato, quando trocar o veículo | Planilha da controladoria no fim do mês |
+| **Gerente de manutenção** | Onde pôr gente, peça e preventiva | O que vai quebrar, onde a oficina perde tempo, o que se repete | Reunião de segunda com números de cada base |
+| **Coordenador de oficina** | A fila de hoje e da semana | O que entra, o que está travado e por quê, se a equipe dá conta | Quadro e WhatsApp |
+| **Controladoria** | Fechar o mês, explicar o desvio | Custo por centro, por veículo, por contrato; o que está fora do padrão | Exporta de três sistemas e cruza |
+| **Compras e almoxarifado** | O que comprar, de quem, quanto ter | Giro, falta que parou veículo, preço subindo, dinheiro parado | Relatório do ERP |
+| **Gestor de contrato do embarcador** | Cobrar, renovar ou trocar a transportadora | Disponibilidade, panes e prazo de cada transportadora | Pede relatório à transportadora |
+
+## O que eles nem sabem que precisam
+
+O que o gestor pede é o painel de custo. O que muda a operação são as perguntas que ele não faz porque nenhum sistema responde. Cada uma sai de fatos que o Truck já grava ou vai gravar.
+
+| # | O que descobre | Por que ninguém mostra | De onde sai no Truck |
+| --- | --- | --- | --- |
+| 1 | **Dinheiro deixado na garantia:** peça trocada de novo ainda na garantia, sem acionamento | O sistema de manutenção não guarda a garantia da peça, e o da compra não sabe da troca | Item com série e `warranty_until`, serviço no mesmo componente |
+| 2 | **Quanto custa esperar:** horas de veículo parado aguardando peça, aprovação ou box, em reais | Mede-se o tempo da OS, nunca o motivo da espera em dinheiro | Motivo de cada pausa × valor da hora parada |
+| 3 | **A peça que vale ter em estoque:** a falta que mais parou veículo, e em quantos dias o estoque de segurança se paga | Estoque e oficina não conversam | Pausa "aguardando peça" ligada ao item do pedido |
+| 4 | **A hora certa de trocar o veículo:** quando o custo por km do veículo passa o de um novo | Exige custo por veículo ao longo da vida, que ninguém tem limpo | Custo por veículo e km por leitura |
+| 5 | **Pane evitável em reais:** a quebra que a preventiva, o checklist ou o pneu avisaram antes | Checklist, preventiva e socorro ficam em sistemas diferentes | [Socorro no hub](./socorro-inteligencia.md) |
+| 6 | **O checklist que ninguém tratou:** item reprovado que virou quebra, e quanto tempo do apontamento ao reparo | Nenhum concorrente fecha esse ciclo | Resultado do checklist ligado ao serviço |
+| 7 | **Carga da oficina nas próximas 4 semanas** contra a capacidade dos turnos | A preventiva é lembrete, não planejamento | Preventivas que vencem, falhas recorrentes, turnos |
+| 8 | **Dinheiro parado no estoque:** peça sem giro há 180 dias, por base | O ERP mostra saldo, não decisão | Movimentações |
+| 9 | **A mesma peça mais cara em outra base ou fornecedor,** e o preço subindo acima da inflação | Compra descentralizada | Entradas de nota com preço |
+| 10 | **Oficina terceira cobrando além do padrão:** horas cobradas contra o tempo das outras oficinas no mesmo serviço | Não há base de comparação | Serviços com valor cobrado e tempo por tipo |
+| 11 | **Pneu sucateado que podia recapar,** e o desgaste irregular que denuncia alinhamento | Pneu fica num sistema à parte | Ciclo de vida e eventos de cada pneu |
+| 12 | **Disponibilidade contra o contrato:** o risco de multa antes de o embarcador cobrar | Contrato não está no sistema | Meta de disponibilidade por contrato ou embarcador |
+| 13 | **O mês fecha acima do orçamento?** Projeção no dia 10, não descoberta no dia 30 | Custo só é olhado depois | Ritmo do mês e metas |
+| 14 | **Em quais números dá para confiar:** quanto do dado está completo, por base e por pessoa | Nenhum concorrente mostra a qualidade do dado | Campos de cada OS, leitura de km, motivo de pausa |
+| 15 | **Como estou contra empresas parecidas** (mesma composição, operação e região) | No Brasil não existe; lá fora é PDF anual ou consultoria | Ecossistema, anônimo e com consentimento |
+
+## Os pilares
+
+Oito pilares e uma capa. Cada pilar responde uma pergunta de negócio; o nome é a pergunta resumida, não a área.
+
+| # | Pilar | Pergunta | Veredito (5 s) | História central (30 s) | O que nenhum outro mostra |
+| --- | --- | --- | --- | --- | --- |
+| 0 | **Capa** | O que precisa da minha atenção? | Um sinal por pilar, com meta | Avisos do que mudou, com prova | Projeção do mês contra o orçamento (13) |
+| 1 | **Disponibilidade** | Quantos veículos posso pôr na estrada? | Disponibilidade, parados agora, km entre falhas | Parados por motivo ao longo do tempo | Disponibilidade contra o contrato (12) |
+| 2 | **Custo** | Onde está o dinheiro e o que compensa? | Custo total, custo por km, contra o orçamento | Custo por km dos veículos contra a idade | Hora de trocar (4), garantia perdida (1), custo da espera (2) |
+| 3 | **Oficina** | Onde a oficina perde tempo? | Tempo na oficina, prazo cumprido, fila | Tempo por motivo, da entrada à liberação | Carga das próximas 4 semanas contra a capacidade (7) |
+| 4 | **Prevenção** | Estou evitando a quebra ou apagando incêndio? | Preventiva em dia, corretiva contra preventiva, panes evitáveis em R$ | Panes evitáveis por sinal | Checklist que virou quebra (6), veículos com risco de pane |
+| 5 | **Qualidade** | O serviço fica bem feito? | Retrabalho, falhas que se repetem, resolvido na 1ª vez | Falhas por componente, as que se repetem em destaque | Retrabalho por oficina e por prestador |
+| 6 | **Pessoas** | A equipe dá conta? | Horas trabalhadas contra disponíveis, tempo de mão na obra | Capacidade por turno ao longo da semana | Para onde vai o tempo que não é mão na obra, por motivo |
+| 7 | **Pneus e peças** | Os materiais rendem e estão onde precisam? | CPK de pneu, cobertura do estoque, falta que parou veículo | Ciclo de vida do pneu; giro do estoque | Peça que vale ter (3), dinheiro parado (8), preço subindo (9), carcaça perdida (11) |
+| 8 | **Parceiros** | Quem trabalha comigo entrega? | Por transportadora, oficina e prestador: disponibilidade, retrabalho, custo | Comparação lado a lado | Oficina cobrando além do padrão (10), benchmark do ecossistema (15) |
+
+**A qualidade do dado (14) não é pilar:** ela aparece em todos, como selo no canto de cada número e numa página própria em Configurações.
+
+## As definições
+
+Cada indicador tem definição escrita, teste com números conhecidos e corte no fuso da empresa ([regras KPI-1 a KPI-3](../indicadores-de-decisao.md)). As novas:
+
+| Termo | Definição |
+| --- | --- |
+| **Km entre falhas** (MTBF) | Km rodados ÷ falhas corretivas no período, por veículo, modelo, sistema ou componente. Padrão SMRP adaptado a frota; comparável ao "km entre socorros" do TMC |
+| **Tempo de reparo** (MTTR) | Da entrada na oficina à liberação, dividido em espera (fila, peça, aprovação, externo) e mão na obra (sessões) |
+| **Preventiva em dia** | Preventivas feitas dentro da tolerância ÷ preventivas que venceram no período |
+| **Manutenção planejada** | Horas de preventiva e inspeção ÷ horas totais de manutenção (referência SMRP: 85% ou mais) |
+| **Tempo de mão na obra** | Horas em sessão de trabalho ÷ horas disponíveis do turno, sem intervalos |
+| **Custo da espera** | Horas de veículo parado por motivo de pausa × valor da hora parada do tipo de veículo |
+| **Garantia perdida** | Item com série trocado de novo enquanto `warranty_until` ainda valia, sem acionamento registrado, pelo valor do item |
+| **Hora de trocar** | Mês em que o custo por km de manutenção do veículo, em média móvel de 6 meses, passa o custo por km de um veículo novo (parcela mais manutenção esperada), configurado pela empresa |
+| **Projeção do mês** | Custo até hoje + ritmo diário dos últimos 30 dias × dias que faltam, contra o orçamento |
+| **Peça que vale ter** | Item cuja falta somou mais custo de espera no período do que o custo de manter o estoque de segurança dele |
+| **Benchmark do ecossistema** | Mediana das empresas do mesmo grupo (composição, operação, região), com pelo menos 5 empresas; nunca o número de outra empresa |
+| **Selo de confiança** | Percentual dos registros que entram no número com todos os campos que ele precisa (ex.: "baseado em 92% das OS com km válido") |
+
+## A experiência
+
+Vale para todas as telas do hub. O [socorro no hub](./socorro-inteligencia.md#a-experiência) aplica o mesmo molde.
+
+### A gramática de toda tela
+
+1. **Veredito** (5 s): até 4 números, cada um com a meta, a variação contra o período anterior e o selo de confiança.
+2. **O que mudou** (10 s): até 3 avisos com prova, que abrem os registros. Só mudança acima do limite e com dados suficientes.
+3. **História central** (30 s): um gráfico dominante que explica o veredito.
+4. **Diagnóstico** (2 min): o porquê, em 2 colunas.
+5. **Ação** (quando precisar): a tabela com o que fazer, ordenada pelo que mais pesa.
+
+### Do número ao registro
+
+Todo número abre **a composição**, cada parte abre **a lista de registros** que a somam (com os filtros herdados), e cada registro abre **o detalhe** (a OS, o chamado, o pneu, a peça). O trilho no topo mostra o caminho; voltar devolve a tela como estava; os filtros vivem no endereço; a lista soma exatamente o número de onde veio. Entre pilares, o mesmo recorte abre com "Ver em Custo", "Ver em Prevenção".
+
+### A tela se explica
+
+- **Guia da tela** no "?" (padrão do ecossistema): tour de 3 a 5 passos e glossário; aviso na primeira visita, uma vez só.
+- **"i" em cada indicador** com a definição em linguagem do pátio e a decisão que ele apoia.
+- **"Por que este número?"** com a conta feita com os valores reais.
+- **Poucos dados não viram percentual:** "3 de 4", com o aviso de que é pouco para concluir.
+- **O vazio ensina:** o que falta configurar (hora parada, orçamento, metas) e o atalho até lá.
+
+### Metas, alertas e rotina
+
+- Metas da empresa por indicador, como banda no gráfico e barra no veredito.
+- **Alertas por desvio, além de vencimento:** custo por km do veículo acima do p75 do grupo, CPK de uma marca de pneu piorando, projeção do mês passando o orçamento. Cada alerta com limite e destinatário configuráveis.
+- E-mail de segunda e relatório do mês em PDF para a diretoria e para o embarcador, no nível concedido.
+
+### Comparar, simular e perguntar
+
+- Comparar com o período anterior, com o mesmo período do ano passado e com o ecossistema; duas bases, oficinas, marcas ou transportadoras lado a lado.
+- **Simuladores:** trocar o veículo agora ou daqui a 6 meses; terceirizar a oficina ou o socorro; estoque de segurança de uma peça; base nova de socorro no mapa.
+- **Perguntar em português** ("quanto gastei com freio nos rodotrens de Três Lagoas?"): a resposta sempre cita os registros de origem e o selo de confiança. Sem registro, sem resposta.
+
+### Filtros, visões e exportação
+
+- Chips contextuais por pilar, com o "geral" em muted; período padrão de 30 dias no fuso da empresa.
+- Visões salvas por pessoa e compartilháveis por link.
+- Exportação da tabela de ação sem os campos que a pessoa não pode ver, registrada com autor.
+
+### Confiança no dado
+
+- "Atualizado às 14:32" em cada tela.
+- O selo de confiança em cada número, e a página **Qualidade do dado** com o que falta por base e por pessoa, e o atalho para completar.
+- Correção nunca apaga: é estorno com autor, e os indicadores se refazem pelo evento.
+
+### Desempenho
+
+- Indicador em menos de 300 ms com cache frio e 100 mil OS (meta do repositório), lista em menos de 200 ms.
+- **Tabelas de agregação por evento**, por dia, organização, base, veículo, componente, motivo e parceiro. A tela nunca varre o histórico.
+- **Percentis por consulta com plano testado** sobre tabelas de fatos com índice (sem `Seq Scan`, sem `Sort` em memória).
+- Mapa agrupado por zoom; listas por cursor até 100; o próximo nível pré-carregado ao passar o mouse.
+- Trocar filtro mantém a tela anterior com opacidade reduzida, sem piscar o skeleton. Cache por chave de filtro começando pelo `orgId`.
+- O hub carrega só quando é aberto, com orçamento de peso e de tempo de consulta medidos no CI.
+
+### Celular, tablet e acessibilidade
+
+- **Celular:** capa e veredito de cada pilar, avisos e alertas, cada um até a lista de registros. Gráfico grande fica no notebook. Tocar mostra o valor; o segundo toque abre o nível de baixo.
+- **Tablet deitado:** veredito e história central lado a lado.
+- Cor nunca é o único sinal; algarismos tabulares; contraste conferido nos dois temas; todo gráfico com "Ver como tabela".
+
+### Permissões e ecossistema
+
+- Leitura sensível segue as permissões: sem `cost.view`, não aparece custo; produtividade individual só com `productivity.view_individual` e nunca em ranking.
+- O embarcador vê cada transportadora no nível concedido (ADR-011); quem não concede aparece como total, sem placa.
+- O benchmark é anônimo, com consentimento, e só aparece com pelo menos 5 empresas no grupo.
+
+### Todos os estados
+
+Carregando (skeleton só na primeira vez), vazio (o que vai aparecer e quando), poucos dados, dado incompleto (o selo e quanto falta), sem permissão (o que falta e quem concede), erro (tentar de novo, sem código técnico).
+
+## O que precisa existir
+
+| Fato ou cadastro | Para | Situação |
+| --- | --- | --- |
+| Valor da hora parada por tipo de veículo | Custo da espera, custo real das panes | Novo |
+| Orçamento por mês e centro | Projeção do mês | Novo (centros de custo estão para depois do lançamento) |
+| Metas por indicador | Veredito contra a meta | Novo (`metric_goals`) |
+| Contrato ou meta de disponibilidade por embarcador | Disponibilidade contra o contrato | Novo |
+| Custo de um veículo novo por tipo | Hora de trocar | Novo |
+| Acionamento de garantia | Garantia perdida | Novo; a data de garantia já existe no item com série |
+| Grupo do benchmark (composição, operação, região) e consentimento | Benchmark do ecossistema | Novo |
+| Tabelas de agregação do hub | Tudo | Novas, por evento |
+
+## Decisões em aberto
+
+1. Os 8 pilares e os nomes.
+2. Quais das 15 descobertas entram no lançamento do hub. Recomendo começar por 2, 5, 6, 7, 14 e 15, que só o Truck consegue e que usam fatos que já gravamos.
+3. Benchmark do ecossistema: consentimento por adesão, mínimo de 5 empresas.
+4. Perguntar em português entra junto, ou depois dos pilares?
+5. O orçamento entra antes dos centros de custo (um orçamento por mês e base)?
+
+## Fontes
+
+- Queixas sobre relatório: [G2 Fleetio](https://www.g2.com/products/Fleetio/reviews), [Capterra Fleetio](https://www.capterra.com/p/120855/Fleetio/reviews/), [G2 Samsara](https://g2.com/products/samsara/reviews_and_filters?page=10).
+- Dado incompleto: [Truckinginfo sobre a Decisiv e o VMRS](https://www.truckinginfo.com/articles/actual-cost-data-helps-fleets-benchmark-performance), [CCJ](https://www.ccjdigital.com/business/article/14899624/easy-entry).
+- Benchmark lá fora: [Fleetio 2026](https://www.truckinginfo.com/news/fleetio-benchmark-report-aging-vehicles-rising-costs-strain-fleet-maintenance), [Element](https://elementfleet.com/resources/blog/optimizing-your-fleet-the-power-of-fleet-benchmarking), [Geotab](https://www.geotab.com/fleet-management-solutions/fleet-benchmarking), [ATA sobre km entre panes](https://trucking.org/news-insights/study-finds-miles-between-breakdowns-vary-widely-sector).
+- Mercado no Brasil: [Sofit e Veltec](https://mundologistica.com.br/noticias/sofit-anuncia-acordo-de-parceria-com-a-veltec), [Prolog](https://prologapp.com/?p=54069), [Cobli API](https://docs.cobli.co/reference/createpart).
+- IA conversacional: [Geotab Ace](https://www.geotab.com/products/ace-ai-assistant/).
+- Definições de indicadores: [SMRP](https://smrp.org/Resources/SMRP-Library/Best-Practices-Metrics-Guidelines), [Reliamag](https://reliamag.com/topics/guides/maintenance-reliability-kpi-reference), [Fullbay](https://www.fullbay.com/insights/), [VMRS](https://www.fleetmaintenance.com/in-the-bay/diagnostic-and-repair/article/55242699/how-vmrs-works-in-modern-fleet-maintenance).
