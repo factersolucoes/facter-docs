@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T20:32:29.836Z",
+  "generatedAt": "2026-12-13T20:47:33.705Z",
   "frames": {
     "a0": {
       "width": 1440,
@@ -15,29 +15,33 @@
     },
     "aq1": {
       "width": 1440,
-      "height": 2090
-    },
-    "aq2": {
-      "width": 1440,
-      "height": 2090
-    },
-    "aq3": {
-      "width": 1440,
-      "height": 2090
-    },
-    "aq4": {
-      "width": 1440,
-      "height": 2090
-    },
-    "aq5": {
-      "width": 1440,
-      "height": 2090
+      "height": 2095
     },
     "aqm": {
       "width": 1440,
-      "height": 2090
+      "height": 720
+    },
+    "aq2": {
+      "width": 1440,
+      "height": 1654
+    },
+    "aq3": {
+      "width": 1440,
+      "height": 1409
+    },
+    "aq4": {
+      "width": 1440,
+      "height": 1873
+    },
+    "aq5": {
+      "width": 1440,
+      "height": 1794
     },
     "c0": {
+      "width": 1440,
+      "height": 1830
+    },
+    "c0h": {
       "width": 1440,
       "height": 1830
     },
@@ -47,23 +51,27 @@
     },
     "cq1": {
       "width": 1440,
-      "height": 2210
+      "height": 1589
+    },
+    "cqm": {
+      "width": 1440,
+      "height": 720
     },
     "cq2": {
       "width": 1440,
-      "height": 2210
+      "height": 2213
     },
     "cq3": {
       "width": 1440,
-      "height": 2210
+      "height": 859
     },
     "cq4": {
       "width": 1440,
-      "height": 2210
+      "height": 695
     },
     "cq5": {
       "width": 1440,
-      "height": 2210
+      "height": 1099
     },
     "o0": {
       "width": 1440,
@@ -71,19 +79,23 @@
     },
     "oq1": {
       "width": 1440,
-      "height": 1000
+      "height": 790
+    },
+    "oqm": {
+      "width": 1440,
+      "height": 720
     },
     "oq2": {
       "width": 1440,
-      "height": 1000
+      "height": 647
     },
     "oq3": {
       "width": 1440,
-      "height": 1000
+      "height": 852
     },
     "oq4": {
       "width": 1440,
-      "height": 1000
+      "height": 676
     },
     "p0": {
       "width": 1440,
@@ -95,23 +107,27 @@
     },
     "pq1": {
       "width": 1440,
-      "height": 1140
+      "height": 901
+    },
+    "pqm": {
+      "width": 1440,
+      "height": 720
     },
     "pq2": {
       "width": 1440,
-      "height": 1140
+      "height": 944
     },
     "pq3": {
       "width": 1440,
-      "height": 1140
+      "height": 723
     },
     "pq4": {
       "width": 1440,
-      "height": 1140
+      "height": 620
     },
     "pq5": {
       "width": 1440,
-      "height": 1140
+      "height": 620
     },
     "k0": {
       "width": 1440,
@@ -119,23 +135,27 @@
     },
     "kq1": {
       "width": 1440,
-      "height": 900
+      "height": 620
+    },
+    "kqm": {
+      "width": 1440,
+      "height": 720
     },
     "kq2": {
       "width": 1440,
-      "height": 900
+      "height": 695
     },
     "kq3": {
       "width": 1440,
-      "height": 900
+      "height": 668
     },
     "kq4": {
       "width": 1440,
-      "height": 900
+      "height": 620
     },
     "kq5": {
       "width": 1440,
-      "height": 900
+      "height": 620
     },
     "r0": {
       "width": 1440,
@@ -143,19 +163,23 @@
     },
     "rq1": {
       "width": 1440,
-      "height": 1720
+      "height": 1727
+    },
+    "rqm": {
+      "width": 1440,
+      "height": 720
     },
     "rq2": {
       "width": 1440,
-      "height": 1720
+      "height": 753
     },
     "rq3": {
       "width": 1440,
-      "height": 1720
+      "height": 892
     },
     "rq4": {
       "width": 1440,
-      "height": 1720
+      "height": 624
     },
     "d1": {
       "width": 1440,
@@ -198,6 +222,10 @@
       "height": 1150
     },
     "f6": {
+      "width": 1440,
+      "height": 1150
+    },
+    "fq": {
       "width": 1440,
       "height": 1150
     },

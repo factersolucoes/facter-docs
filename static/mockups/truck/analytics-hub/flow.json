@@ -77,49 +77,43 @@
     {
       "id": "aq1",
       "lane": "ativos",
-      "label": "Quais ativos devo trocar?",
-      "frame": "atv",
-      "state": "trocar",
-      "hint": "23 passaram o custo de um novo"
-    },
-    {
-      "id": "aq2",
-      "lane": "ativos",
-      "label": "A frota está do tamanho certo?",
-      "frame": "atv",
-      "state": "tamanho",
-      "hint": "17 ociosos; falta reserva em Ribas do Rio Pardo"
-    },
-    {
-      "id": "aq3",
-      "lane": "ativos",
-      "label": "Onde a frota mais quebra?",
-      "frame": "atv",
-      "state": "quebra",
-      "hint": "Rodagem das carretas Randon, a cada 27 mil km"
-    },
-    {
-      "id": "aq4",
-      "lane": "ativos",
-      "label": "Como estão os pneus?",
-      "frame": "atv",
-      "state": "pneus",
-      "hint": "R$ 0,021 por km, dentro da meta; 11 carcaças perdidas"
-    },
-    {
-      "id": "aq5",
-      "lane": "ativos",
-      "label": "O que me expõe a multa ou acidente?",
-      "frame": "atv",
-      "state": "multa",
-      "hint": "4 autorizações do rodotrem vencem em 15 dias"
+      "label": "Renovação",
+      "frame": "q-ativos-trocar",
+      "hint": "23 ativos já custam mais que um novo"
     },
     {
       "id": "aqm",
       "lane": "ativos",
-      "label": "Trocar de pergunta pelo trilho",
-      "frame": "atv",
-      "state": "menu"
+      "label": "Trilho aberto: outra página",
+      "frame": "q-ativos-trocar-menu"
+    },
+    {
+      "id": "aq2",
+      "lane": "ativos",
+      "label": "Tamanho da frota",
+      "frame": "q-ativos-tamanho",
+      "hint": "17 ociosos, e falta reserva em Ribas do Rio Pardo"
+    },
+    {
+      "id": "aq3",
+      "lane": "ativos",
+      "label": "Confiabilidade",
+      "frame": "q-ativos-quebra",
+      "hint": "Freio dos rodotrens 2017 lidera as panes"
+    },
+    {
+      "id": "aq4",
+      "lane": "ativos",
+      "label": "Pneus",
+      "frame": "q-ativos-pneus",
+      "hint": "Custo por km dentro da meta, 11 carcaças perdidas"
+    },
+    {
+      "id": "aq5",
+      "lane": "ativos",
+      "label": "Conformidade",
+      "frame": "q-ativos-multa",
+      "hint": "4 autorizações do rodotrem vencem em 15 dias"
     },
     {
       "id": "c0",
@@ -128,6 +122,14 @@
       "frame": "custo",
       "state": "ok",
       "hint": "Previsão em faixa, ponte de novembro a dezembro, mesmo mês de 2025"
+    },
+    {
+      "id": "c0h",
+      "lane": "custo",
+      "label": "Passar o mouse numa linha",
+      "frame": "custo",
+      "state": "qhover",
+      "hint": "Clicar abre a página"
     },
     {
       "id": "c0s",
@@ -139,42 +141,43 @@
     {
       "id": "cq1",
       "lane": "custo",
-      "label": "Por que o custo mudou?",
-      "frame": "cst",
-      "state": "mudou",
-      "hint": "R$ 410 mil a mais que novembro, puxado por pneus e peças"
+      "label": "Variação do custo",
+      "frame": "q-custo-mudou",
+      "hint": "Pneus e peças explicam 83% da alta de dezembro"
+    },
+    {
+      "id": "cqm",
+      "lane": "custo",
+      "label": "Trilho aberto: outra página",
+      "frame": "q-custo-mudou-menu"
     },
     {
       "id": "cq2",
       "lane": "custo",
-      "label": "Onde está o dinheiro?",
-      "frame": "cst",
-      "state": "onde",
-      "hint": "Água Clara, Volvo FH 2017, freio; 12 ativos são metade"
+      "label": "Onde está o dinheiro",
+      "frame": "q-custo-onde",
+      "hint": "12 ativos somam metade do custo, 8 deles rodotrens de Água Clara"
     },
     {
       "id": "cq3",
       "lane": "custo",
-      "label": "Quanto perco esperando?",
-      "frame": "cst",
-      "state": "espera",
-      "hint": "R$ 312 mil no mês, metade esperando peça"
+      "label": "Custo da espera",
+      "frame": "q-custo-espera",
+      "hint": "R$ 156 mil parados esperando peça, metade lona de freio"
     },
     {
       "id": "cq4",
       "lane": "custo",
-      "label": "Estou deixando dinheiro na garantia?",
-      "frame": "cst",
-      "state": "garantia",
-      "hint": "R$ 18,4 mil em 14 itens sem acionamento"
+      "label": "Garantia",
+      "frame": "q-custo-garantia",
+      "hint": "R$ 18,4 mil cobrados que a garantia cobriria"
     },
     {
       "id": "cq5",
       "lane": "custo",
-      "label": "Bate com o SAP?",
-      "frame": "cst",
-      "state": "sap",
-      "hint": "96,1%; 3 centros de custo não fecham"
+      "label": "Conciliação com o SAP",
+      "frame": "q-custo-sap",
+      "hint": "3 centros de custo não fecham, R$ 41 mil de diferença"
     },
     {
       "id": "o0",
@@ -187,34 +190,36 @@
     {
       "id": "oq1",
       "lane": "ofi",
-      "label": "Onde o tempo se perde?",
-      "frame": "ofp",
-      "state": "tempo",
-      "hint": "Esperando peça, 24% do tempo da OS"
+      "label": "Tempo da OS",
+      "frame": "q-ofi-tempo",
+      "hint": "Esperar peça come 24% do tempo da OS"
+    },
+    {
+      "id": "oqm",
+      "lane": "ofi",
+      "label": "Trilho aberto: outra página",
+      "frame": "q-ofi-tempo-menu"
     },
     {
       "id": "oq2",
       "lane": "ofi",
-      "label": "A oficina dá conta das próximas semanas?",
-      "frame": "ofp",
-      "state": "carga",
+      "label": "Carga das próximas semanas",
+      "frame": "q-ofi-carga",
       "hint": "Faltam 70 horas na semana de 05/01"
     },
     {
       "id": "oq3",
       "lane": "ofi",
-      "label": "A equipe está bem distribuída?",
-      "frame": "ofp",
-      "state": "equipe",
-      "hint": "Turno da noite acima de 90%"
+      "label": "Equipe",
+      "frame": "q-ofi-equipe",
+      "hint": "Turno da noite passa de 90% de ocupação"
     },
     {
       "id": "oq4",
       "lane": "ofi",
-      "label": "Quem refaz serviço?",
-      "frame": "ofp",
-      "state": "retrab",
-      "hint": "Oficina Ribas, 8,4% de retrabalho"
+      "label": "Retrabalho",
+      "frame": "q-ofi-retrab",
+      "hint": "Oficina Ribas refaz 8,4% dos serviços"
     },
     {
       "id": "p0",
@@ -234,42 +239,43 @@
     {
       "id": "pq1",
       "lane": "prev",
-      "label": "Quais panes dava para evitar?",
-      "frame": "pvp",
-      "state": "panes",
-      "hint": "R$ 84 mil em 31 panes no mês"
+      "label": "Panes evitáveis",
+      "frame": "q-prev-panes",
+      "hint": "R$ 84 mil em 31 panes que dava para evitar"
+    },
+    {
+      "id": "pqm",
+      "lane": "prev",
+      "label": "Trilho aberto: outra página",
+      "frame": "q-prev-panes-menu"
     },
     {
       "id": "pq2",
       "lane": "prev",
-      "label": "A preventiva está em dia?",
-      "frame": "pvp",
-      "state": "emdia",
-      "hint": "86%; Rota Verde com 79%"
+      "label": "Preventiva em dia",
+      "frame": "q-prev-emdia",
+      "hint": "86%, e a Rota Verde puxa para baixo com 79%"
     },
     {
       "id": "pq3",
       "lane": "prev",
-      "label": "O checklist está virando conserto?",
-      "frame": "pvp",
-      "state": "check",
+      "label": "Checklist",
+      "frame": "q-prev-check",
       "hint": "17 itens reprovados viraram pane"
     },
     {
       "id": "pq4",
       "lane": "prev",
-      "label": "Quem deve quebrar em seguida?",
-      "frame": "pvp",
-      "state": "risco",
-      "hint": "12 ativos com sinal aberto"
+      "label": "Risco de pane",
+      "frame": "q-prev-risco",
+      "hint": "12 ativos com sinal aberto agora"
     },
     {
       "id": "pq5",
       "lane": "prev",
-      "label": "Falta plano para algum componente?",
-      "frame": "pvp",
-      "state": "planos",
-      "hint": "Cubo e rolamento em 14 carretas"
+      "label": "Cobertura dos planos",
+      "frame": "q-prev-planos",
+      "hint": "Cubo e rolamento sem plano em 14 carretas"
     },
     {
       "id": "k0",
@@ -282,41 +288,42 @@
     {
       "id": "kq1",
       "lane": "pecas",
-      "label": "O que faltou e parou ativo?",
-      "frame": "pcp",
-      "state": "falta",
-      "hint": "18 faltas, R$ 156 mil de espera"
+      "label": "Faltas",
+      "frame": "q-pecas-falta",
+      "hint": "18 faltas pararam ativos, R$ 156 mil de espera"
+    },
+    {
+      "id": "kqm",
+      "lane": "pecas",
+      "label": "Trilho aberto: outra página",
+      "frame": "q-pecas-falta-menu"
     },
     {
       "id": "kq2",
       "lane": "pecas",
-      "label": "Que peça vale ter em estoque?",
-      "frame": "pcp",
-      "state": "vale",
+      "label": "Peça que vale ter",
+      "frame": "q-pecas-vale",
       "hint": "Lona de freio 4707 se paga em 9 dias"
     },
     {
       "id": "kq3",
       "lane": "pecas",
-      "label": "Tenho dinheiro parado?",
-      "frame": "pcp",
-      "state": "giro",
+      "label": "Dinheiro parado",
+      "frame": "q-pecas-giro",
       "hint": "R$ 214 mil sem saída há 180 dias"
     },
     {
       "id": "kq4",
       "lane": "pecas",
-      "label": "Estou pagando caro?",
-      "frame": "pcp",
-      "state": "preco",
+      "label": "Preço",
+      "frame": "q-pecas-preco",
       "hint": "Lona da Fras-le subiu 11% em 3 meses"
     },
     {
       "id": "kq5",
       "lane": "pecas",
-      "label": "O kit do socorro está certo?",
-      "frame": "pcp",
-      "state": "kits",
+      "label": "Kit do socorro",
+      "frame": "q-pecas-kits",
       "hint": "38% do kit de perda de força volta sem uso"
     },
     {
@@ -330,33 +337,35 @@
     {
       "id": "rq1",
       "lane": "parc",
-      "label": "Como estão as transportadoras?",
-      "frame": "pap",
-      "state": "transp",
+      "label": "Transportadoras",
+      "frame": "q-parc-transp",
       "hint": "Rota Verde abaixo do combinado há 2 meses"
+    },
+    {
+      "id": "rqm",
+      "lane": "parc",
+      "label": "Trilho aberto: outra página",
+      "frame": "q-parc-transp-menu"
     },
     {
       "id": "rq2",
       "lane": "parc",
-      "label": "Oficinas e recapadoras entregam o combinado?",
-      "frame": "pap",
-      "state": "oficinas",
+      "label": "Oficinas e recapadoras",
+      "frame": "q-parc-oficinas",
       "hint": "Oficina Ribas cobra 18% acima do padrão"
     },
     {
       "id": "rq3",
       "lane": "parc",
-      "label": "O socorro chega a tempo?",
-      "frame": "pap",
-      "state": "socorro",
+      "label": "Socorro",
+      "frame": "q-parc-socorro",
       "hint": "1 em cada 12 chamados passa de 3 horas"
     },
     {
       "id": "rq4",
       "lane": "parc",
-      "label": "Como estou contra empresas parecidas?",
-      "frame": "pap",
-      "state": "eco",
+      "label": "Comparação com o mercado",
+      "frame": "q-parc-eco",
       "hint": "Custo de manutenção 8% acima da mediana"
     },
     {
@@ -437,6 +446,14 @@
       "label": "Ficha do parceiro",
       "frame": "ficha",
       "state": "parceiro"
+    },
+    {
+      "id": "fq",
+      "lane": "drill",
+      "label": "Buscar com uma pergunta",
+      "frame": "ficha",
+      "state": "pergunta",
+      "hint": "\"por que o custo subiu?\" acha Variação do custo"
     },
     {
       "id": "e1",
@@ -854,152 +871,147 @@
     {
       "from": "a0",
       "to": "aq1",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "a0",
       "to": "aq2",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "a0",
       "to": "aq3",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "a0",
       "to": "aq4",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "a0",
       "to": "aq5",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "c0",
       "to": "cq1",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "c0",
       "to": "cq2",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "c0",
       "to": "cq3",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "c0",
       "to": "cq4",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "c0",
       "to": "cq5",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "o0",
       "to": "oq1",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "o0",
       "to": "oq2",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "o0",
       "to": "oq3",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "o0",
       "to": "oq4",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "p0",
       "to": "pq1",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "p0",
       "to": "pq2",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "p0",
       "to": "pq3",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "p0",
       "to": "pq4",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "p0",
       "to": "pq5",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "k0",
       "to": "kq1",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "k0",
       "to": "kq2",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "k0",
       "to": "kq3",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "k0",
       "to": "kq4",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "k0",
       "to": "kq5",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "r0",
       "to": "rq1",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "r0",
       "to": "rq2",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "r0",
       "to": "rq3",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "r0",
       "to": "rq4",
-      "label": "Para entender melhor"
+      "label": "Clicar na linha"
     },
     {
       "from": "a0",
       "to": "a0f",
       "label": "Clicar na barra"
-    },
-    {
-      "from": "aq1",
-      "to": "aqm",
-      "label": "Menu no trilho"
     },
     {
       "from": "aq1",
@@ -1110,6 +1122,186 @@
       "from": "x2",
       "to": "p0e",
       "label": "O efeito no resumo"
+    },
+    {
+      "from": "aq1",
+      "to": "aqm",
+      "label": "Abrir o trilho"
+    },
+    {
+      "from": "aqm",
+      "to": "aq2",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "aqm",
+      "to": "aq3",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "aqm",
+      "to": "aq4",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "aqm",
+      "to": "aq5",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "aqm",
+      "to": "a0",
+      "label": "Voltar ao resumo"
+    },
+    {
+      "from": "cq1",
+      "to": "cqm",
+      "label": "Abrir o trilho"
+    },
+    {
+      "from": "cqm",
+      "to": "cq2",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "cqm",
+      "to": "cq3",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "cqm",
+      "to": "cq4",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "cqm",
+      "to": "cq5",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "cqm",
+      "to": "c0",
+      "label": "Voltar ao resumo"
+    },
+    {
+      "from": "oq1",
+      "to": "oqm",
+      "label": "Abrir o trilho"
+    },
+    {
+      "from": "oqm",
+      "to": "oq2",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "oqm",
+      "to": "oq3",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "oqm",
+      "to": "oq4",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "oqm",
+      "to": "o0",
+      "label": "Voltar ao resumo"
+    },
+    {
+      "from": "pq1",
+      "to": "pqm",
+      "label": "Abrir o trilho"
+    },
+    {
+      "from": "pqm",
+      "to": "pq2",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "pqm",
+      "to": "pq3",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "pqm",
+      "to": "pq4",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "pqm",
+      "to": "pq5",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "pqm",
+      "to": "p0",
+      "label": "Voltar ao resumo"
+    },
+    {
+      "from": "kq1",
+      "to": "kqm",
+      "label": "Abrir o trilho"
+    },
+    {
+      "from": "kqm",
+      "to": "kq2",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "kqm",
+      "to": "kq3",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "kqm",
+      "to": "kq4",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "kqm",
+      "to": "kq5",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "kqm",
+      "to": "k0",
+      "label": "Voltar ao resumo"
+    },
+    {
+      "from": "rq1",
+      "to": "rqm",
+      "label": "Abrir o trilho"
+    },
+    {
+      "from": "rqm",
+      "to": "rq2",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "rqm",
+      "to": "rq3",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "rqm",
+      "to": "rq4",
+      "label": "Escolher no trilho"
+    },
+    {
+      "from": "rqm",
+      "to": "r0",
+      "label": "Voltar ao resumo"
+    },
+    {
+      "from": "c0h",
+      "to": "cq2",
+      "label": "Clicar"
+    },
+    {
+      "from": "fq",
+      "to": "cq1",
+      "label": "Abrir"
     }
   ],
   "notes": [
@@ -1135,7 +1327,7 @@
     },
     {
       "attach": "aq1",
-      "text": "O menu mostra só os pilares. As perguntas ficam no fim do resumo e no trilho do topo."
+      "text": "O menu mostra só os pilares. As páginas ficam no fim do resumo e no trilho do topo; a pergunta por extenso só aparece na busca."
     },
     {
       "attach": "x3",
