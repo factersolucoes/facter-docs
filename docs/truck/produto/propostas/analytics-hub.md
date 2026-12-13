@@ -154,21 +154,37 @@ Pessoa não tem ficha pública: o tempo de cada um aparece só para a gestão, c
 
 ## Os pilares
 
-Oito pilares e uma capa. Cada pilar responde uma pergunta de negócio; o nome é a pergunta resumida, não a área.
+**Estrutura revista em 13/12/2026.** A versão com capa e 8 pilares está guardada ([mockup](/telas/truck/analytics-hub-8-pilares), marca `mockup-analytics-hub-8-pilares` no git). A nova segue o menu do v1: cada pilar é uma seção que abre e mostra as próprias páginas; a primeira é sempre o **resumo do pilar**, e as outras aprofundam. Não há capa: um ponto ao lado do pilar mostra que há algo fora da meta, e o hub abre no último pilar usado.
 
-| # | Pilar | Pergunta | Veredito (5 s) | História central (30 s) | O que nenhum outro mostra |
-| --- | --- | --- | --- | --- | --- |
-| 0 | **Capa** | O que precisa da minha atenção? | Um sinal por pilar, com meta | Avisos do que mudou, com prova | Projeção do mês contra o orçamento (13) |
-| 1 | **Disponibilidade** | Quantos veículos posso pôr na estrada? | Disponibilidade, parados agora, km entre falhas | Parados por motivo ao longo do tempo | Disponibilidade contra o contrato (12) |
-| 2 | **Custo** | Onde está o dinheiro e o que compensa? | Custo total, custo por km, contra o orçamento | Custo por km dos veículos contra a idade | Hora de trocar (4), garantia perdida (1), custo da espera (2) |
-| 3 | **Oficina** | Onde a oficina perde tempo? | Tempo na oficina, prazo cumprido, fila | Tempo por motivo, da entrada à liberação | Carga das próximas 4 semanas contra a capacidade (7) |
-| 4 | **Prevenção** | Estou evitando a quebra ou apagando incêndio? | Preventiva em dia, corretiva contra preventiva, panes evitáveis em R$ | Panes evitáveis por sinal | Checklist que virou quebra (6), veículos com risco de pane |
-| 5 | **Qualidade** | O serviço fica bem feito? | Retrabalho, falhas que se repetem, resolvido na 1ª vez | Falhas por componente, as que se repetem em destaque | Retrabalho por oficina e por prestador |
-| 6 | **Pessoas** | A equipe dá conta? | Horas trabalhadas contra disponíveis, tempo de mão na obra | Capacidade por turno ao longo da semana | Para onde vai o tempo que não é mão na obra, por motivo |
-| 7 | **Pneus e peças** | Os materiais rendem e estão onde precisam? | CPK de pneu, cobertura do estoque, falta que parou veículo | Ciclo de vida do pneu; giro do estoque | Peça que vale ter (3), dinheiro parado (8), preço subindo (9), carcaça perdida (11) |
-| 8 | **Parceiros** | Quem trabalha comigo entrega? | Por transportadora, oficina e prestador: disponibilidade, retrabalho, custo | Comparação lado a lado | Oficina cobrando além do padrão (10), benchmark do ecossistema (15) |
+| Pilar | Pergunta | Páginas |
+| --- | --- | --- |
+| **Ativos** | Cada ativo rende o que custa, e até quando? | Carteira de ativos (resumo) · Disponibilidade · Confiabilidade · Ciclo de vida · Marcas e modelos · Uso e dimensionamento · Conjuntos · Pneus · Itens rastreados · Criticidade |
+| **Custo** | Onde está o dinheiro e o mês fecha no orçamento? | Resumo · Por ativo, base e transportadora · Composição · Custo da espera · Garantia perdida · Serviços externos |
+| **Oficina** | A oficina dá conta, no tempo e com qualidade? | Resumo · Onde o tempo se perde · Carga das próximas 4 semanas · Equipe e turnos · Retrabalho |
+| **Prevenção** | Minha estratégia de manutenção evita a quebra? | Resumo · Preventiva em dia · Panes evitáveis · Checklist que virou quebra · Risco de falha · Planos que faltam |
+| **Peças e estoque** | A peça certa está no lugar certo, pelo preço certo? | Resumo · Falta que parou veículo · Peça que vale ter · Giro e dinheiro parado · Preço por fornecedor · Kits e consumo |
+| **Parceiros** | Quem trabalha comigo entrega o combinado? | Resumo · Transportadoras · Oficinas terceiras · Prestadores de socorro · Recapadoras · Comparação com o ecossistema |
 
-**A qualidade do dado (14) não é pilar:** ela aparece em todos, como selo no canto de cada número e numa página própria em Configurações.
+Fora dos pilares, para todos: **Fichas** (ativo, componente, peça, pneu, parceiro), **Qualidade do dado** e **Metas e alertas**.
+
+### Ativos: o pilar central
+
+"Ativo" é patrimônio com vida: comprado, operado, mantido, desvalorizado, trocado ou vendido (a lente da gestão de ativos, ISO 55000). Ativo é tudo o que o Truck rastreia com identidade e vida: cavalos, carretas, dollies, os conjuntos montados, os pneus (número de fogo, vidas, recapagens) e os itens com série (baterias, componentes com garantia). Por isso o pneu mora aqui, e o pilar de materiais vira Peças e estoque.
+
+| Página | Responde | O que o gestor nem sabe que precisa |
+| --- | --- | --- |
+| **Carteira de ativos** | Quantos, de que tipo, idade, disponibilidade, custo por km | Quanto da carteira já passou do ponto de troca |
+| **Disponibilidade** | Parados agora e por quê, contra o contrato | O risco de multa do embarcador antes da cobrança |
+| **Confiabilidade** | Km entre falhas por modelo e sistema, panes, socorro | Qual sistema quebra mais cedo em cada modelo |
+| **Ciclo de vida** | Custo por km ao longo da idade de cada ativo | Reparar, reformar ou substituir, por ativo, com o custo de cada caminho |
+| **Marcas e modelos** | Comparação na mesma idade e no mesmo km | Qual modelo comprar, com o dado da própria operação |
+| **Uso e dimensionamento** | Km por dia, ociosos, sobrecarregados | O tamanho certo da reserva; patrimônio parado sem rodar |
+| **Conjuntos** | O rodotrem como unidade, os engates | A carreta que encarece o conjunto; carreta sem cavalo |
+| **Pneus** | Vidas, recapagem, custo por km, posição | Carcaça perdida; desgaste que denuncia alinhamento |
+| **Itens rastreados** | Baterias e componentes com série | Troca dentro da garantia sem acionamento |
+| **Criticidade** | Quais ativos mais doem quando param (contrato, rota, sem reserva) | Onde a preventiva deve ser mais rígida |
+
+**Faltam dois cadastros:** valor e data de compra de cada veículo (para valor contábil, residual e o custo de substituir) e a criticidade de cada ativo (contrato ou rota).
 
 ## As definições
 
@@ -277,7 +293,7 @@ Carregando (skeleton só na primeira vez), vazio (o que vai aparecer e quando), 
 
 ## Decisões em aberto
 
-1. Os 8 pilares e os nomes.
+1. Os 6 pilares, com Ativos como pilar central, e a estrutura de resumo e páginas por pilar.
 2. Quais das 15 descobertas entram no lançamento do hub. Recomendo começar por 2, 5, 6, 7, 14 e 15, que só o Truck consegue e que usam fatos que já gravamos.
 3. Benchmark do ecossistema: consentimento por adesão, mínimo de 5 empresas.
 4. Perguntar em português entra junto, ou depois dos pilares?
