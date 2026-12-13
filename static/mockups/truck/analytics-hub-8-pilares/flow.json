@@ -1,0 +1,541 @@
+{
+  "title": "Analytics Hub",
+  "mockup": "index.html",
+  "lanes": [
+    {
+      "id": "capa",
+      "title": "Capa e pilares"
+    },
+    {
+      "id": "drill",
+      "title": "Drill-down"
+    },
+    {
+      "id": "fichas",
+      "title": "Fichas"
+    },
+    {
+      "id": "ent",
+      "title": "Entender o número"
+    },
+    {
+      "id": "cfg",
+      "title": "Configurar e simular"
+    },
+    {
+      "id": "cel",
+      "title": "Celular"
+    },
+    {
+      "id": "st",
+      "title": "Estados"
+    }
+  ],
+  "frames": [
+    {
+      "id": "c1",
+      "lane": "capa",
+      "label": "Capa",
+      "frame": "capa",
+      "state": "ok",
+      "hint": "Projeção do mês, o que mudou e um sinal por pilar"
+    },
+    {
+      "id": "p1",
+      "lane": "capa",
+      "label": "Disponibilidade",
+      "frame": "disp",
+      "state": "ok",
+      "hint": "Horas paradas pelo motivo, mapa de panes, contrato"
+    },
+    {
+      "id": "p2",
+      "lane": "capa",
+      "label": "Custo",
+      "frame": "custo",
+      "state": "ok",
+      "hint": "Custo por km pela idade: a hora de trocar"
+    },
+    {
+      "id": "p3",
+      "lane": "capa",
+      "label": "Oficina",
+      "frame": "ofi",
+      "state": "ok",
+      "hint": "Para onde vai o tempo e a carga das próximas semanas"
+    },
+    {
+      "id": "p4",
+      "lane": "capa",
+      "label": "Prevenção",
+      "frame": "prev",
+      "state": "ok",
+      "hint": "Pane evitável pelo sinal que avisou antes"
+    },
+    {
+      "id": "p5",
+      "lane": "capa",
+      "label": "Qualidade",
+      "frame": "qual",
+      "state": "ok",
+      "hint": "Falha que se repete e retrabalho por oficina"
+    },
+    {
+      "id": "p6",
+      "lane": "capa",
+      "label": "Pessoas",
+      "frame": "pes",
+      "state": "ok",
+      "hint": "Por turno e equipe, sem ranking"
+    },
+    {
+      "id": "p7",
+      "lane": "capa",
+      "label": "Pneus e peças",
+      "frame": "pneu",
+      "state": "ok",
+      "hint": "Custo por km do pneu e a peça que vale ter"
+    },
+    {
+      "id": "p8",
+      "lane": "capa",
+      "label": "Parceiros",
+      "frame": "parc",
+      "state": "ok",
+      "hint": "Oficinas e prestadores com quatro números"
+    },
+    {
+      "id": "p9",
+      "lane": "capa",
+      "label": "Parceiros · embarcador",
+      "frame": "parc",
+      "state": "emb",
+      "hint": "Cada transportadora no nível que concedeu"
+    },
+    {
+      "id": "p10",
+      "lane": "capa",
+      "label": "Parceiros · ecossistema",
+      "frame": "parc",
+      "state": "eco",
+      "hint": "Você contra o grupo, sem número de outra empresa"
+    },
+    {
+      "id": "d1",
+      "lane": "drill",
+      "label": "As partes",
+      "frame": "drill",
+      "state": "comp",
+      "hint": "Cada parte com valor, contagem e 6 meses"
+    },
+    {
+      "id": "d2",
+      "lane": "drill",
+      "label": "Preventiva vencida",
+      "frame": "drill",
+      "state": "pv",
+      "hint": "Os chamados e os veículos para agendar"
+    },
+    {
+      "id": "d3",
+      "lane": "drill",
+      "label": "Checklist sem OS",
+      "frame": "drill",
+      "state": "ck",
+      "hint": "Itens reprovados para abrir OS"
+    },
+    {
+      "id": "d4",
+      "lane": "drill",
+      "label": "Retrabalho",
+      "frame": "drill",
+      "state": "rt",
+      "hint": "O serviço original de cada volta"
+    },
+    {
+      "id": "d5",
+      "lane": "drill",
+      "label": "Pneu no limite",
+      "frame": "drill",
+      "state": "pn",
+      "hint": "Os pneus para trocar"
+    },
+    {
+      "id": "d6",
+      "lane": "drill",
+      "label": "O chamado",
+      "frame": "drill",
+      "state": "reg",
+      "hint": "Sinal, linha do tempo e custo real"
+    },
+    {
+      "id": "d7",
+      "lane": "drill",
+      "label": "Ver em Custo",
+      "frame": "drill",
+      "state": "cross",
+      "hint": "O mesmo recorte em outro pilar"
+    },
+    {
+      "id": "f1",
+      "lane": "fichas",
+      "label": "Veículo",
+      "frame": "ficha",
+      "state": "veiculo",
+      "hint": "A vida dele, tudo ligado"
+    },
+    {
+      "id": "f2",
+      "lane": "fichas",
+      "label": "Componente",
+      "frame": "ficha",
+      "state": "componente"
+    },
+    {
+      "id": "f3",
+      "lane": "fichas",
+      "label": "Peça",
+      "frame": "ficha",
+      "state": "peca"
+    },
+    {
+      "id": "f4",
+      "lane": "fichas",
+      "label": "Pneu",
+      "frame": "ficha",
+      "state": "pneu"
+    },
+    {
+      "id": "f5",
+      "lane": "fichas",
+      "label": "Parceiro",
+      "frame": "ficha",
+      "state": "parceiro"
+    },
+    {
+      "id": "e1",
+      "lane": "ent",
+      "label": "Por que este número?",
+      "frame": "ent",
+      "state": "porque",
+      "hint": "A conta aberta, com o selo"
+    },
+    {
+      "id": "e2",
+      "lane": "ent",
+      "label": "O \"i\" de cada número",
+      "frame": "ent",
+      "state": "info"
+    },
+    {
+      "id": "e3",
+      "lane": "ent",
+      "label": "Guia: passo 1",
+      "frame": "ent",
+      "state": "guia1"
+    },
+    {
+      "id": "e4",
+      "lane": "ent",
+      "label": "Guia: passo 3",
+      "frame": "ent",
+      "state": "guia3"
+    },
+    {
+      "id": "e5",
+      "lane": "ent",
+      "label": "O que é cada coisa",
+      "frame": "ent",
+      "state": "glossario"
+    },
+    {
+      "id": "e6",
+      "lane": "ent",
+      "label": "Convite para o guia",
+      "frame": "ent",
+      "state": "nudge",
+      "hint": "Uma vez só, para quem chega"
+    },
+    {
+      "id": "g1",
+      "lane": "cfg",
+      "label": "Qualidade do dado",
+      "frame": "cfg",
+      "state": "dados",
+      "hint": "O que falta, por campo e base"
+    },
+    {
+      "id": "g2",
+      "lane": "cfg",
+      "label": "Metas e alertas",
+      "frame": "cfg",
+      "state": "metas"
+    },
+    {
+      "id": "g3",
+      "lane": "cfg",
+      "label": "Novo alerta",
+      "frame": "cfg",
+      "state": "alerta"
+    },
+    {
+      "id": "g4",
+      "lane": "cfg",
+      "label": "Trocar ou manter",
+      "frame": "cfg",
+      "state": "sim"
+    },
+    {
+      "id": "g5",
+      "lane": "cfg",
+      "label": "Perguntar",
+      "frame": "cfg",
+      "state": "ask",
+      "hint": "Responde citando os registros"
+    },
+    {
+      "id": "g6",
+      "lane": "cfg",
+      "label": "Pergunta recusada",
+      "frame": "cfg",
+      "state": "asknao"
+    },
+    {
+      "id": "m1",
+      "lane": "cel",
+      "label": "Capa no celular",
+      "frame": "cel",
+      "state": "capa"
+    },
+    {
+      "id": "m2",
+      "lane": "cel",
+      "label": "Pilar no celular",
+      "frame": "cel",
+      "state": "pilar",
+      "hint": "Só o veredito e o que mudou"
+    },
+    {
+      "id": "m3",
+      "lane": "cel",
+      "label": "Abrir um número",
+      "frame": "cel",
+      "state": "dparts",
+      "hint": "As partes numa folha de baixo"
+    },
+    {
+      "id": "m4",
+      "lane": "cel",
+      "label": "Os registros",
+      "frame": "cel",
+      "state": "dlist",
+      "hint": "Segunda folha por cima, termina em agendar"
+    },
+    {
+      "id": "m5",
+      "lane": "cel",
+      "label": "Trocar de pilar",
+      "frame": "cel",
+      "state": "pilares"
+    },
+    {
+      "id": "s1",
+      "lane": "st",
+      "label": "Carregando",
+      "frame": "custo",
+      "state": "loading"
+    },
+    {
+      "id": "s2",
+      "lane": "st",
+      "label": "Trocando filtro",
+      "frame": "custo",
+      "state": "refetch"
+    },
+    {
+      "id": "s3",
+      "lane": "st",
+      "label": "Vazio que ensina",
+      "frame": "prev",
+      "state": "vazio"
+    },
+    {
+      "id": "s4",
+      "lane": "st",
+      "label": "Poucos dados",
+      "frame": "capa",
+      "state": "poucos"
+    },
+    {
+      "id": "s5",
+      "lane": "st",
+      "label": "Dado incompleto",
+      "frame": "custo",
+      "state": "incompleto"
+    },
+    {
+      "id": "s6",
+      "lane": "st",
+      "label": "Sem permissão",
+      "frame": "custo",
+      "state": "perm"
+    },
+    {
+      "id": "s7",
+      "lane": "st",
+      "label": "Erro",
+      "frame": "custo",
+      "state": "erro"
+    },
+    {
+      "id": "s8",
+      "lane": "st",
+      "label": "Lista vazia",
+      "frame": "drill",
+      "state": "listavazia"
+    },
+    {
+      "id": "s9",
+      "lane": "st",
+      "label": "Lista longa",
+      "frame": "drill",
+      "state": "muitos"
+    },
+    {
+      "id": "s10",
+      "lane": "st",
+      "label": "Ficha nova",
+      "frame": "ficha",
+      "state": "novo"
+    },
+    {
+      "id": "s11",
+      "lane": "st",
+      "label": "Sem custo na ficha",
+      "frame": "ficha",
+      "state": "perm"
+    },
+    {
+      "id": "s12",
+      "lane": "st",
+      "label": "Simular sem configurar",
+      "frame": "cfg",
+      "state": "simsem"
+    },
+    {
+      "id": "s13",
+      "lane": "st",
+      "label": "Celular sem conexão",
+      "frame": "cel",
+      "state": "erro"
+    }
+  ],
+  "arrows": [
+    {
+      "from": "c1",
+      "to": "p4",
+      "label": "Abrir o pilar"
+    },
+    {
+      "from": "p2",
+      "to": "f1",
+      "label": "Clicar no ponto"
+    },
+    {
+      "from": "p2",
+      "to": "e1",
+      "label": "Por que?"
+    },
+    {
+      "from": "e1",
+      "to": "g1",
+      "label": "Ver o que falta"
+    },
+    {
+      "from": "p2",
+      "to": "g4",
+      "label": "Trocar ou manter"
+    },
+    {
+      "from": "g4",
+      "to": "s12"
+    },
+    {
+      "from": "c1",
+      "to": "m1"
+    },
+    {
+      "from": "m1",
+      "to": "m2"
+    },
+    {
+      "from": "g5",
+      "to": "p2",
+      "label": "Abrir em Custo"
+    },
+    {
+      "from": "p4",
+      "to": "d1",
+      "label": "Clicar no número"
+    },
+    {
+      "from": "d1",
+      "to": "d2",
+      "label": "Clicar na parte"
+    },
+    {
+      "from": "d2",
+      "to": "d6",
+      "label": "Chamado 141"
+    },
+    {
+      "from": "d2",
+      "to": "d7",
+      "label": "Ver em Custo"
+    },
+    {
+      "from": "d6",
+      "to": "f1",
+      "label": "Ficha do veículo"
+    },
+    {
+      "from": "m2",
+      "to": "m3"
+    },
+    {
+      "from": "m3",
+      "to": "m4"
+    }
+  ],
+  "notes": [
+    {
+      "attach": "c1",
+      "text": "Cada aviso de \"O que mudou\" abre a lista de registros. Nunca repete o número do pilar."
+    },
+    {
+      "attach": "d1",
+      "text": "As partes ficam à esquerda; a lista da parte escolhida abre ao lado e soma o valor dela."
+    },
+    {
+      "attach": "f1",
+      "text": "A ficha liga transportadora, base, conjunto, panes, preventiva e checklist do mesmo veículo."
+    },
+    {
+      "attach": "e1",
+      "text": "Todo número abre a conta. Selo diz quanto dos registros está completo."
+    },
+    {
+      "attach": "g6",
+      "text": "Perguntar não liga pane a motorista, nem responde sem registro para citar."
+    },
+    {
+      "attach": "m2",
+      "text": "No celular, o veredito e o que mudou. Gráfico e diagnóstico ficam no notebook."
+    },
+    {
+      "attach": "d2",
+      "text": "Termina no que dá para fazer: agendar, abrir OS, ver o serviço original ou programar a troca."
+    }
+  ],
+  "banner": "Versão anterior: capa e 8 pilares (13/12/2026)"
+}
