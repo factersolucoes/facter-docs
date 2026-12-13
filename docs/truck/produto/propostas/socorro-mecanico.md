@@ -153,7 +153,7 @@ Tempo para despachar, tempo para chegar (previsto e real), tempo para resolver, 
 
 1. **Chamado e OS:** o chamado registra a parada e a linha do tempo; o trabalho do socorrista é uma OS da organização que executa, com sessões, peças e custo como qualquer outra OS.
 2. **Teto de aprovação:** configurável por organização e por prestador, em valor; sem teto, todo custo pede aprovação. Pode ser aprovado pelo celular.
-3. **Peças no carro de socorro:** cada veículo de socorro é um depósito; a peça usada sai dele para a OS.
+3. **Kit de socorro com retorno** (pedido em 13/12/2026). O sintoma sugere as peças que costumam ser necessárias (o mesmo modelo do [kit de peças por tipo de serviço](./service-parts-kit.mdx)); quem despacha ajusta. As peças saem da base presas ao chamado, em nome do socorrista. No local, ele marca o que usou, e isso entra na OS. O que não foi usado vira devolução pendente, que a base confere e confirma (a mesma [devolução de peças](./part-return.mdx)); a pendência fica visível com quem está e há quanto tempo. Peça danificada ou perdida sai como perda, com motivo e autor. O carro de socorro tem ainda um estoque fixo (depósito próprio), e o que sai dele mostra o que repor. Fatos gravados: sugerido, levado, usado, devolvido; daí sai se a triagem acerta e como afinar o kit de cada sintoma.
 4. **Transbordo entra** como resultado do chamado, com quem autorizou. **Acidente e roubo ficam fora:** o chamado marca o tipo e avisa quem cuida, sem fluxo próprio.
 
 ### Telas
