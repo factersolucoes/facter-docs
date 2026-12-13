@@ -372,7 +372,7 @@ O que ficar de fora vai escrito no mockup, com o porquê.
 
 **Onde já está:** `viviny/src/components/movement/plan-covers.tsx`; mockup `facter-docs/static/mockups/viviny/movimento-redesenho/`.
 
-### Lista "precisa de atenção": valor, problema, ação
+## Lista "precisa de atenção": valor, problema, ação
 
 **Quando:** uma lista curta de problemas para agir, ordenada pelo que mais pesa (resumos de painel, reunião semanal).
 
@@ -381,3 +381,23 @@ O que ficar de fora vai escrito no mockup, com o porquê.
 **Por quê:** um número grande por linha e a ação no mesmo lugar deixam a lista legível de relance; ações repetidas em toda linha viram ruído.
 
 **Onde já está:** mockup `facter-docs/static/mockups/truck/analytics-hub/` (todos os resumos).
+
+## Ir mais fundo em análise: cartões com a conclusão e a prévia do gráfico
+
+**Quando:** o fim de um resumo leva às páginas de detalhe, e o fim de cada página leva às análises que continuam a investigação.
+
+**O que usar:** cartões em ilha suave, sem borda, com o nome curto apagado, a conclusão de hoje (até 2 linhas, tooltip se cortar), uma prévia pequena do tipo de gráfico que está dentro (apagada, com um destaque, sem eixos, diferente em cada cartão) e chevron. No notebook, grade de 3; no celular, fileira que desliza com encaixe. No fim da página, "Análises relacionadas" com 3 cartões e uma linha apagada dizendo o motivo da ligação, cruzando pilares quando o dado liga.
+
+**Por quê:** a resposta vem antes do clique e a prévia diz o que se vai ver; a lista de relatórios não guia ninguém.
+
+**Onde já está:** mockup `facter-docs/static/mockups/truck/analytics-hub/` (todos os resumos e páginas).
+
+## Cruzar de área numa análise leva o contexto junto
+
+**Quando:** um cartão ou link leva de uma análise para outra, principalmente de outro pilar ou módulo.
+
+**O que usar:** o destino abre já filtrado, com uma barra de contexto abaixo do trilho ("Vindo de …", um chip removível por filtro e "Ver tudo"). O trilho conta o caminho da investigação, e cada passo volta com o estado exato, inclusive pelo voltar do navegador. Filtro que não vale no destino aparece como chip apagado ("não se aplica aqui"), nunca some calado. "Copiar link da análise" leva filtros e caminho, e as ações dali já vêm preenchidas com o contexto.
+
+**Por quê:** quem investiga perde o fio quando a tela seguinte esquece o recorte; filtro que some calado faz o número parecer errado.
+
+**Onde já está:** mockup `facter-docs/static/mockups/truck/analytics-hub/` (Pneus vindo de Variação do custo; Faltas vindo de Transportadoras).

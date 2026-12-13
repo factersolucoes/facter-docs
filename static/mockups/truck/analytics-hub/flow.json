@@ -109,6 +109,31 @@
       "hint": "Custo por km dentro da meta, 11 carcaças perdidas"
     },
     {
+      "id": "actx",
+      "lane": "ativos",
+      "label": "Pneus, vindo de Variação do custo",
+      "frame": "q-ativos-pneus-ctx",
+      "hint": "Abre filtrado; o trilho conta o caminho"
+    },
+    {
+      "id": "alink",
+      "lane": "ativos",
+      "label": "Copiar link da análise",
+      "frame": "q-ativos-pneus-link"
+    },
+    {
+      "id": "aagir",
+      "lane": "ativos",
+      "label": "Vamos agir, com o contexto",
+      "frame": "q-ativos-pneus-agir"
+    },
+    {
+      "id": "asel",
+      "lane": "ativos",
+      "label": "Recapadora Três Lagoas no trilho",
+      "frame": "q-ativos-pneus-sel"
+    },
+    {
       "id": "aq5",
       "lane": "ativos",
       "label": "Conformidade",
@@ -299,6 +324,13 @@
       "label": "Faltas",
       "frame": "q-pecas-falta",
       "hint": "18 faltas pararam ativos, R$ 156 mil de espera"
+    },
+    {
+      "id": "kna",
+      "lane": "pecas",
+      "label": "Faltas, vindo de Transportadoras",
+      "frame": "q-pecas-falta-na",
+      "hint": "Transportadora não se aplica aqui, à vista"
     },
     {
       "id": "kqm",
@@ -657,6 +689,13 @@
       "label": "Resumo do pilar",
       "frame": "cel",
       "state": "resumo"
+    },
+    {
+      "id": "m10",
+      "lane": "cel",
+      "label": "Para entender melhor, deslizando",
+      "frame": "cel",
+      "state": "entender"
     },
     {
       "id": "m2",
@@ -1315,6 +1354,466 @@
       "from": "p0h",
       "to": "xA",
       "label": "Vamos agir"
+    },
+    {
+      "from": "aq1",
+      "to": "cq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "aq1",
+      "to": "aq3",
+      "label": "Relacionada"
+    },
+    {
+      "from": "aq1",
+      "to": "rq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "aq2",
+      "to": "rq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "aq2",
+      "to": "oq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "aq2",
+      "to": "rq3",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "aq3",
+      "to": "pq5",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "aq3",
+      "to": "kq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "aq3",
+      "to": "pq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "aq4",
+      "to": "rq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "aq4",
+      "to": "cq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "aq4",
+      "to": "pq3",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "aq5",
+      "to": "rq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "aq5",
+      "to": "pq3",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "aq5",
+      "to": "oq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "cq1",
+      "to": "aq4",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "cq1",
+      "to": "cq3",
+      "label": "Relacionada"
+    },
+    {
+      "from": "cq1",
+      "to": "kq4",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "cq2",
+      "to": "aq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "cq2",
+      "to": "rq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "cq2",
+      "to": "aq3",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "cq3",
+      "to": "kq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "cq3",
+      "to": "kq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "cq3",
+      "to": "oq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "cq4",
+      "to": "rq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "cq4",
+      "to": "aq3",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "cq4",
+      "to": "cq5",
+      "label": "Relacionada"
+    },
+    {
+      "from": "cq5",
+      "to": "cq4",
+      "label": "Relacionada"
+    },
+    {
+      "from": "cq5",
+      "to": "rq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "cq5",
+      "to": "cq2",
+      "label": "Relacionada"
+    },
+    {
+      "from": "oq1",
+      "to": "cq3",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "oq1",
+      "to": "kq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "oq1",
+      "to": "oq2",
+      "label": "Relacionada"
+    },
+    {
+      "from": "oq2",
+      "to": "pq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "oq2",
+      "to": "oq3",
+      "label": "Relacionada"
+    },
+    {
+      "from": "oq2",
+      "to": "aq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "oq3",
+      "to": "oq2",
+      "label": "Relacionada"
+    },
+    {
+      "from": "oq3",
+      "to": "oq1",
+      "label": "Relacionada"
+    },
+    {
+      "from": "oq3",
+      "to": "rq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "oq4",
+      "to": "rq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "oq4",
+      "to": "cq4",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "oq4",
+      "to": "aq3",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "pq1",
+      "to": "pq2",
+      "label": "Relacionada"
+    },
+    {
+      "from": "pq1",
+      "to": "pq3",
+      "label": "Relacionada"
+    },
+    {
+      "from": "pq1",
+      "to": "aq3",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "pq2",
+      "to": "rq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "pq2",
+      "to": "oq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "pq2",
+      "to": "pq1",
+      "label": "Relacionada"
+    },
+    {
+      "from": "pq3",
+      "to": "pq4",
+      "label": "Relacionada"
+    },
+    {
+      "from": "pq3",
+      "to": "pq1",
+      "label": "Relacionada"
+    },
+    {
+      "from": "pq3",
+      "to": "aq5",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "pq4",
+      "to": "pq3",
+      "label": "Relacionada"
+    },
+    {
+      "from": "pq4",
+      "to": "oq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "pq4",
+      "to": "kq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "pq5",
+      "to": "aq3",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "pq5",
+      "to": "pq1",
+      "label": "Relacionada"
+    },
+    {
+      "from": "pq5",
+      "to": "kq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "kq1",
+      "to": "cq3",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "kq1",
+      "to": "kq2",
+      "label": "Relacionada"
+    },
+    {
+      "from": "kq1",
+      "to": "oq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "kq2",
+      "to": "kq1",
+      "label": "Relacionada"
+    },
+    {
+      "from": "kq2",
+      "to": "kq3",
+      "label": "Relacionada"
+    },
+    {
+      "from": "kq2",
+      "to": "aq3",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "kq3",
+      "to": "kq2",
+      "label": "Relacionada"
+    },
+    {
+      "from": "kq3",
+      "to": "kq5",
+      "label": "Relacionada"
+    },
+    {
+      "from": "kq3",
+      "to": "kq4",
+      "label": "Relacionada"
+    },
+    {
+      "from": "kq4",
+      "to": "cq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "kq4",
+      "to": "rq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "kq4",
+      "to": "kq2",
+      "label": "Relacionada"
+    },
+    {
+      "from": "kq5",
+      "to": "rq3",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "kq5",
+      "to": "kq3",
+      "label": "Relacionada"
+    },
+    {
+      "from": "kq5",
+      "to": "pq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "rq1",
+      "to": "aq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "rq1",
+      "to": "pq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "rq1",
+      "to": "kq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "rq2",
+      "to": "oq4",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "rq2",
+      "to": "aq4",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "rq2",
+      "to": "cq5",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "rq3",
+      "to": "kq5",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "rq3",
+      "to": "pq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "rq3",
+      "to": "aq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "rq4",
+      "to": "cq2",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "rq4",
+      "to": "rq1",
+      "label": "Relacionada"
+    },
+    {
+      "from": "rq4",
+      "to": "aq1",
+      "label": "Relacionada: outro pilar"
+    },
+    {
+      "from": "cq1",
+      "to": "actx",
+      "label": "Pneus, com os filtros"
+    },
+    {
+      "from": "actx",
+      "to": "cq1",
+      "label": "Voltar pelo trilho, mesmo estado"
+    },
+    {
+      "from": "actx",
+      "to": "alink",
+      "label": "Copiar link"
+    },
+    {
+      "from": "rq1",
+      "to": "kna",
+      "label": "Faltas, com os filtros"
+    },
+    {
+      "from": "actx",
+      "to": "aagir",
+      "label": "Vamos agir"
+    },
+    {
+      "from": "aagir",
+      "to": "x1",
+      "label": "Acompanhar"
+    },
+    {
+      "from": "actx",
+      "to": "asel",
+      "label": "Clicar na recapadora"
+    },
+    {
+      "from": "asel",
+      "to": "actx",
+      "label": "Voltar um passo"
     }
   ],
   "notes": [
@@ -1353,6 +1852,10 @@
     {
       "attach": "x5",
       "text": "O que ninguém marcou aparece em \"Vimos mudanças que podem ter efeito\"."
+    },
+    {
+      "attach": "actx",
+      "text": "Os filtros vão junto ao cruzar de pilar; cada passo do trilho volta com o estado exato, e o voltar do navegador também. Vamos agir daqui já vem com unidade, modelo e indicador."
     }
   ]
 }
