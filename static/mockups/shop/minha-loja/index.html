@@ -266,6 +266,29 @@ button{cursor:pointer}
 .phx .dom-pad{padding:16px 16px 0 !important}
 .row b{overflow-wrap:anywhere}
 .p-url.hl{padding-right:64px}
+.stwrap{position:relative;display:inline-flex}
+.stbtn{display:inline-flex;align-items:center;gap:4px;border:0;cursor:pointer;font:inherit;font-size:12px;font-weight:600}
+.stbtn .ic{width:12px;height:12px}
+.chip.off{background:hsl(240 5% 92%);color:hsl(240 4% 36%)}
+.stpop{position:absolute;top:30px;left:0;z-index:15;width:280px;background:#fff;border:1px solid hsl(var(--border));border-radius:12px;padding:6px;box-shadow:0 12px 32px -12px hsl(240 10% 4%/.25)}
+.stpop button{display:flex;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;font:inherit;color:inherit}
+.stpop button:hover{background:hsl(240 5% 96%)}
+.stpop b{display:block;font-size:13.5px;font-weight:600;letter-spacing:0}.stpop small{display:block;font-size:12px;color:hsl(var(--mf));font-weight:400;margin-top:1px}
+.stline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 22px;border-top:1px solid hsl(var(--border));font-size:13.5px}
+.stline.paused{background:hsl(var(--warn-soft));color:hsl(var(--warn-ink))}.stline.off{background:hsl(240 5% 96%)}
+.stline span{flex:1;min-width:200px}
+.when{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.when button{height:36px;padding:0 14px;border-radius:99px;border:1px solid hsl(var(--border));background:#fff;font:600 13px Inter;cursor:pointer}
+.when button[aria-pressed=true]{background:hsl(var(--fg));border-color:hsl(var(--fg));color:#fff}
+.seen{margin-top:16px;border:1px solid hsl(var(--border));border-radius:12px;overflow:hidden}
+.seen small{display:block;padding:8px 12px;font-size:12px;color:hsl(var(--mf))}
+.seen .p-notice{font-size:12px;padding:8px}
+.p-closed{height:calc(100% - 26px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
+.p-closed b{font:500 17px/1 "Cormorant Garamond",serif;letter-spacing:.28em}.p-closed h3{font:600 22px/1.15 "Cormorant Garamond",serif;margin-top:18px}.p-closed p{font-size:11px;color:#666}
+.p-fail{height:100%;position:relative;background:#f4f4f5}
+.p-fail .sk{background:hsl(240 5% 88%);border-radius:6px;margin:10px 12px}
+.p-fail .msg{position:absolute;left:12px;right:12px;bottom:16px;background:#fff;border:1px solid hsl(var(--border));border-radius:12px;padding:14px;text-align:center}
+.p-fail .msg b{display:block;font-size:13px}.p-fail .msg small{display:block;font-size:11.5px;color:hsl(var(--mf));margin:4px 0 10px}
 @media (max-width:900px){.doc{padding:24px 16px 64px}.phx{width:100%}}
 </style>
 </head>
@@ -281,8 +304,12 @@ button{cursor:pointer}
     <button type="button" data-sec="showcase">Vitrine</button><button type="button" data-sec="look">Aparência</button><button type="button" data-sec="address">Endereço</button></div></div>
   <div class="bar"><small>Domínio</small><div class="seg" id="seg">
     <button type="button" data-s="none">Sem domínio</button><button type="button" data-s="plan">Fora do plano</button><button type="button" data-s="change">Trocando</button><button type="button" data-s="records">Criar registros</button><button type="button" data-s="wrong">Registro diferente</button><button type="button" data-s="almost">Quase no ar</button><button type="button" data-s="live">No ar</button></div></div>
+  <div class="bar"><small>Loja</small><div class="seg" id="stseg">
+    <button type="button" data-st="live">No ar</button><button type="button" data-st="paused">Pedidos pausados</button><button type="button" data-st="off">Fora do ar</button></div></div>
+  <div class="bar"><small>Prévia</small><div class="seg" id="pvseg">
+    <button type="button" data-pv="ok">Abriu</button><button type="button" data-pv="fail">Não abriu</button></div></div>
   <div class="bar"><small>Diálogos</small><div class="seg" id="dlgs">
-    <button type="button" data-d="slug">Trocar o final</button><button type="button" data-d="remove">Remover domínio</button></div></div>
+    <button type="button" data-d="slug">Trocar o final</button><button type="button" data-d="remove">Remover domínio</button><button type="button" data-d="pause">Pausar pedidos</button><button type="button" data-d="off">Tirar do ar</button></div></div>
 
   <h2 class="sec-t">Notebook 1440</h2>
   <div class="frame" id="desk"></div>
@@ -301,11 +328,16 @@ button{cursor:pointer}
       <li>Cada seção diz como está agora. Endereço fica amarelo enquanto falta algo para ela fazer.</li>
       <li>A loja no celular marca a parte que a seção mexe. Em Endereço, a barra do navegador.</li>
       <li>Mudou a aparência, aparece a barra escura com Descartar e Salvar, como no Chef.</li>
+      <li>O "No ar" do cabeçalho abre o que dá para fazer com a loja: pausar os pedidos até uma data ou tirar a loja do ar. Pausada ou fora do ar, uma linha embaixo do cabeçalho diz desde quando e traz o botão de voltar.</li>
+      <li>Pedidos pausados: a loja continua aberta e o aviso do topo diz quando volta a receber. Fora do ar: quem abre o link vê o nome da loja e "Voltamos logo".</li>
+      <li>Se a prévia não abrir, o celular mostra a loja em cinza com Tentar de novo. Nunca aparece a página de erro do servidor.</li>
     </ul></div>
     <div><h4>Por trás</h4><ul>
       <li>O Shop ainda não conta visitas. Por isso o quarto número é "Peças na loja", e não "Visitas na semana".</li>
       <li>Entrega e Contato continuam em Configurações nesta fase.</li>
       <li>Domínio: confere sozinho a cada minuto com a tela aberta; Registro.br reconhecido pelos servidores; no ar só quando abre a loja de verdade.</li>
+      <li>Pausar e tirar do ar usam o que já existe em Configurações (data de pausa e loja publicada). Volta sozinha no dia escolhido.</li>
+      <li>A prévia pergunta antes ao servidor do painel se a loja abre; não abrindo, tenta de novo a cada 15 segundos enquanto a tela está aberta.</li>
       <li>Endereço em ?tab=address; os links antigos (?tab=domain) continuam abrindo a seção certa.</li>
     </ul></div>
   </div>
@@ -320,21 +352,32 @@ const I = {
   link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
 };
 const HOST='sualoja.com.br', FACTER='loja.facter.com.br/store/sualoja';
-const ST={sec:'address', s:'records', dlg:null, menu:null, dirty:false, theme:'editorial', color:0};
+const ST={sec:'address', s:'records', dlg:null, menu:null, dirty:false, theme:'editorial', color:0, st:'live', pv:'ok', smenu:null, until:'mon'};
+const UNTIL={tomorrow:'13 nov',mon:'16 nov',week:'19 nov',pick:'30 nov'};
 const hasDomain = s => ['records','wrong','almost','live'].includes(s);
 const live = () => ST.s==='live';
 
 /* ---------- header ---------- */
-const header = () => `<section class="box"><div class="shead">
+const header = (where='desk') => `<section class="box"><div class="shead">
   <span class="slogo">LUME</span>
-  <div style="min-width:0"><h1>Ateliê Lume <span class="chip ok">No ar</span></h1>
+  <div style="min-width:0"><h1>Ateliê Lume ${stchip(where)}</h1>
     <p class="lk"><code title="${live()?HOST:FACTER}">${live()?HOST:FACTER}</code><button type="button" data-copyhead>Copiar</button></p></div>
   <div class="acts"><a class="btn sm" href="#">${I.ext}Ver loja</a><a class="btn sm" href="#">${ic('whatsapp-logo','s16')}Compartilhar</a></div></div>
   <div class="kpis">
     <div class="kpi"><small>Pedidos na semana</small><b>12<em>+20%</em></b></div>
     <div class="kpi"><small>Vendido na semana</small><b>R$ 1.840</b></div>
     <div class="kpi"><small>Mais vendida</small><b class="sm" title="Anel solitário">Anel solitário</b></div>
-    <div class="kpi"><small>Peças na loja</small><b>86</b></div></div></section>`;
+    <div class="kpi"><small>Peças na loja</small><b>86</b></div></div>${stline()}</section>`;
+const STATES = {live:['ok','No ar'], paused:['wait','Pedidos pausados'], off:['off','Fora do ar']};
+const stchip = (where) => `<span class="stwrap"><button type="button" class="chip stbtn ${STATES[ST.st][0]}" aria-haspopup="menu" aria-expanded="${!!ST.smenu}" data-act="smenu">${STATES[ST.st][1]}${ic('caret-down-bold')}</button>${ST.smenu===where?stpop():''}</span>`;
+const opt = (attr, title, text) => `<button type="button" role="menuitem" ${attr}><span><b>${title}</b><small>${text}</small></span></button>`;
+const stpop = () => `<div class="stpop" role="menu">${ST.st==='live'
+  ? opt('data-d="pause"','Pausar pedidos','A loja fica aberta e avisa quando volta a receber') + opt('data-d="off"','Tirar a loja do ar','Ninguém abre a loja até você voltar')
+  : ST.st==='paused'
+  ? opt('data-st="live"','Voltar a receber pedidos','A loja volta a aceitar pedidos agora') + opt('data-d="pause"','Mudar a data',`Hoje até ${UNTIL[ST.until]}`) + opt('data-d="off"','Tirar a loja do ar','Ninguém abre a loja até você voltar')
+  : opt('data-st="live"','Pôr a loja no ar','Quem tem o link volta a ver a loja')}</div>`;
+const stline = () => ST.st==='paused' ? `<div class="stline paused"><span>Pedidos pausados até ${UNTIL[ST.until]}. A loja continua aberta para quem quiser olhar.</span><button class="btn sm" type="button" data-st="live">Voltar a receber</button></div>`
+  : ST.st==='off' ? `<div class="stline off"><span>A loja está fora do ar desde 12 nov. Quem abre o link vê que ela volta logo.</span><button class="btn sm pri" type="button" data-st="live">Pôr no ar</button></div>` : '';
 
 /* ---------- section nav ---------- */
 const addrSummary = () => ({none:['','loja.facter.com.br/store/sualoja'],plan:['','loja.facter.com.br/store/sualoja'],change:['','Trocando de domínio'],
@@ -420,9 +463,18 @@ const sectionHtml = where => ST.sec==='showcase' ? showcase() : ST.sec==='look' 
 /* ---------- phone preview ---------- */
 const preview = () => { const spot = {showcase:'banner',look:'head',address:'url'}[ST.sec];
   const font = THEMES.find(t=>t[0]===ST.theme)[3];
+  const url = `<div class="p-url ${live()?'ok':''} ${spot==='url'?'hl':''}" data-hl="Endereço">${I.lock}${live()?HOST:FACTER}</div>`;
+  if (ST.pv==='fail') return `<aside class="box pv"><div class="pvh"><b>Sua loja no celular</b></div><div class="phone"><div class="p-fail">
+    <div class="sk" style="height:14px;margin-top:12px"></div><div class="sk" style="height:18px;width:50%;margin:10px auto"></div><div class="sk" style="height:110px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 12px"><div class="sk" style="height:90px;margin:0"></div><div class="sk" style="height:90px;margin:0"></div></div>
+    <div class="msg" role="status"><b>A prévia não abriu agora</b><small>Tentando de novo em alguns segundos</small><button class="btn sm" type="button" data-pv="ok">${I.ref}Tentar de novo</button></div></div></div>
+    <small>&nbsp;</small></aside>`;
+  if (ST.st==='off') return `<aside class="box pv"><div class="pvh"><b>Sua loja no celular</b></div><div class="phone">${url}
+    <div class="p-closed"><b>ATELIÊ LUME</b><h3>Voltamos logo</h3><p>A loja está fechada por um tempo.</p></div></div>
+    <small>Assim aparece para quem abre o link</small></aside>`;
   return `<aside class="box pv"><div class="pvh"><b>Sua loja no celular</b></div><div class="phone">
   <div class="p-url ${live()?'ok':''} ${spot==='url'?'hl':''}" data-hl="Endereço">${I.lock}${live()?HOST:FACTER}</div>
-  <div class="p-notice">Frete grátis acima de R$ 199</div>
+  <div class="p-notice">${ST.st==='paused'?`Voltamos a receber pedidos em ${UNTIL[ST.until]}`:'Frete grátis acima de R$ 199'}</div>
   <div class="p-hd ${spot==='head'?'hl':''}" data-hl="Aparência" style="font-family:${font}">ATELIÊ LUME</div>
   <div class="p-banner ${spot==='banner'?'hl':''}" data-hl="Vitrine">Coleção de verão</div>
   <div class="p-sec">Novidades</div>
@@ -430,7 +482,15 @@ const preview = () => { const spot = {showcase:'banner',look:'head',address:'url
   <small>Marcado: a parte que esta seção mexe</small></aside>`; };
 
 /* ---------- dialogs ---------- */
-const dialogHtml = () => ST.dlg==='slug' ? `<div class="scrim" data-act="close"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+const pauseDlg = () => `<div class="scrim" data-act="close"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+    <h2 id="dt">Pausar pedidos até quando?</h2><p>A loja fica aberta. Os pedidos que já chegaram continuam no painel.</p>
+    <div class="when" role="group" aria-label="Até quando">${[['tomorrow','Amanhã'],['mon','Segunda, 16 nov'],['week','Uma semana'],['pick','Escolher data']].map(([k,l])=>`<button type="button" data-until="${k}" aria-pressed="${ST.until===k}">${k==='pick'&&ST.until==='pick'?'30 nov':l}</button>`).join('')}</div>
+    <div class="seen"><div class="p-notice">Voltamos a receber pedidos em ${UNTIL[ST.until]}</div><small>Assim aparece no topo da loja</small></div>
+    <div class="row2"><button class="btn" type="button" data-act="close">Cancelar</button><button class="btn pri" type="button" data-st="paused">Pausar pedidos</button></div></div></div>`;
+const offDlg = () => `<div class="scrim" data-act="close"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+    <h2 id="dt">Tirar a loja do ar?</h2><p>Quem abrir o link vê que a loja volta logo. Os pedidos que já chegaram continuam no painel, e você põe no ar de novo quando quiser.</p>
+    <div class="row2"><button class="btn" type="button" data-act="close">Cancelar</button><button class="btn pri" type="button" data-st="off">Tirar do ar</button></div></div></div>`;
+const dialogHtml = () => ST.dlg==='pause' ? pauseDlg() : ST.dlg==='off' ? offDlg() : ST.dlg==='slug' ? `<div class="scrim" data-act="close"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
     <h2 id="dt">Trocar o final do endereço Facter</h2><p>Dá para trocar uma vez. Quem tiver o link antigo cai no novo.</p>
     <label class="inp"><span>loja.facter.com.br/store/</span><input value="atelie-lume" aria-label="Final do endereço"></label>
     <p class="was">Hoje: <b>${FACTER}</b></p>
@@ -450,10 +510,12 @@ const desk = () => `<div class="app"><nav class="sidenav" aria-label="Menu princ
 const ptop = (back) => `<div class="ptop">${back?`<button class="back" type="button">${ic('caret-left','s16')}Minha loja</button>`:`${ic('list')}<span>Minha loja</span>`}<span style="flex:1"></span><span class="avatar" style="width:30px;height:30px;font-size:11px">AL</span></div>`;
 function render(){
   document.getElementById('desk').innerHTML = desk();
-  document.getElementById('ph-list').innerHTML = ptop(false) + `<div class="pcx">${header()}${snav(true)}</div>`;
+  document.getElementById('ph-list').innerHTML = ptop(false) + `<div class="pcx">${header('phone')}${snav(true)}</div>`;
   document.getElementById('ph-sec').innerHTML = ptop(true) + `<div class="pcx"><section class="box panel">${sectionHtml('phone')}</section></div>${ST.where==='phone'?dialogHtml():''}`;
   document.querySelectorAll('#secs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sec===ST.sec));
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===ST.s));
+  document.querySelectorAll('#stseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===ST.st));
+  document.querySelectorAll('#pvseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===ST.pv));
   document.querySelectorAll('#dlgs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===ST.dlg));
 }
 const valid = h => /^([a-z0-9-]+\.)+[a-z]{2,}$/.test(h);
@@ -469,6 +531,11 @@ document.addEventListener('click', e => {
   const t = e.target, where = t.closest('.phx') ? 'phone' : 'desk';
   const cp = t.closest('.cp'); if(cp){ cp.classList.add('copied'); cp.innerHTML='<span>Copiado</span>'; return; }
   if (t.closest('[data-go]')) { Object.assign(ST,{s:'records',dlg:null,menu:null,sec:'address'}); render(); return; }
+  const st = t.closest('[data-st]'); if(st){ Object.assign(ST,{st:st.dataset.st,dlg:null,smenu:null}); render(); return; }
+  const pv = t.closest('[data-pv]'); if(pv){ ST.pv=pv.dataset.pv; render(); return; }
+  const un = t.closest('[data-until]'); if(un){ ST.until=un.dataset.until; render(); return; }
+  if (t.closest('[data-act=smenu]')) { ST.smenu = ST.smenu===where ? null : where; ST.menu=null; render(); return; }
+  const dd = t.closest('[data-d="pause"],[data-d="off"]'); if(dd){ ST.dlg=dd.dataset.d; ST.where = t.closest('#dlgs') ? 'desk' : where; ST.smenu=null; render(); return; }
   const sec = t.closest('[data-sec]'); if(sec){ ST.sec=sec.dataset.sec; ST.menu=null; render(); return; }
   const th = t.closest('[data-theme]'); if(th){ ST.theme=th.dataset.theme; ST.dirty=true; render(); return; }
   const co = t.closest('[data-color]'); if(co){ ST.color=+co.dataset.color; ST.dirty=true; render(); return; }
@@ -479,7 +546,7 @@ document.addEventListener('click', e => {
     if(ST.dlg==='remove' && !hasDomain(ST.s)) ST.s='live'; ST.sec='address'; render(); return; }
   if (t.closest('[data-act=menu]')) { ST.menu = ST.menu===where ? null : where; render(); return; }
   if (t.matches('[data-act=close]') || t.closest('button[data-act=close]')) { ST.dlg=null; render(); return; }
-  if (ST.menu && !t.closest('.pop')) { ST.menu=null; render(); }
+  if ((ST.menu && !t.closest('.pop')) || (ST.smenu && !t.closest('.stpop'))) { ST.menu=null; ST.smenu=null; render(); }
 });
 render();
 </script>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produto simples · Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17171a;--muted:#6f6f78;--line:#e6e6ea;--soft:#f5f5f7;--bg:#ececef;--ok:#2f7d4f;--warn:#8a5a00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #ddd;font-size:13px}
+.bar b{font-weight:600;color:#555;margin-right:6px}
+.seg{display:inline-flex;border:1px solid #ddd;border-radius:999px;padding:2px}
+.seg button{padding:6px 11px;border-radius:999px;color:#555}
+.seg button.on{background:var(--ink);color:#fff}
+
+.stage{display:grid;place-items:start center;padding:24px 16px 60px}
+.phone{width:390px;max-width:100%;height:800px;border-radius:40px;background:#111;padding:10px;position:relative}
+.screen{height:100%;border-radius:32px;overflow:hidden;background:#7a7a80;position:relative}
+.desk{width:760px;max-width:100%;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px -20px rgba(0,0,0,.35);display:flex;flex-direction:column;max-height:calc(100vh - 120px)}
+.sheet{position:absolute;inset:56px 0 0;background:#fff;border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.handle{width:40px;height:5px;border-radius:9px;background:#d4d4da;margin:8px auto 2px}
+.head{display:flex;align-items:center;gap:12px;padding:10px 18px 12px;border-bottom:1px solid var(--line)}
+.head h2{font-size:18px;font-weight:600;flex:1}
+.head .x{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--muted);font-size:20px}
+.body{flex:1;overflow-y:auto;padding:16px 18px 20px}
+.foot{border-top:1px solid var(--line);padding:12px 18px 18px;display:grid;gap:4px;background:#fff}
+.desk .foot{grid-template-columns:1fr auto auto auto;align-items:center;gap:10px}
+.btn{height:48px;border-radius:12px;font-weight:600;font-size:15.5px}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.link{height:38px;font-size:14.5px;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+.desk .btn{height:40px;padding:0 18px;font-size:14px;border-radius:10px}
+.desk .btn.link{border:1px solid var(--line);text-decoration:none}
+.desk .btn.cancel{border:1px solid var(--line)}
+.desk .note{font-size:13px;color:var(--muted)}
+
+/* photos strip */
+.photos{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:-4px -4px 12px}
+.ph{flex:none;width:92px;height:92px;border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--line);background:var(--soft)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.ph.dragging{opacity:.35}
+.ph.ghost{position:fixed;z-index:50;pointer-events:none;box-shadow:0 12px 30px -8px rgba(0,0,0,.45);transform:scale(1.06)}
+.ph .star,.ph .del{position:absolute;top:5px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);font-size:15px;line-height:1}
+.ph .star{left:5px;color:#9a9aa3}
+.ph .star.on{background:var(--ink);color:#f5c84b}
+.ph .del{right:5px;color:var(--ink);font-size:13px}
+.drag-hint{font-size:12.5px;color:var(--muted);margin:-8px 0 14px}
+.ph .cover{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.65);color:#fff;font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:6px;pointer-events:none}
+.ph.add{display:grid;place-items:center;border:1.5px dashed #cfcfd6;color:var(--muted);font-size:12px;text-align:center;line-height:1.3}
+.ph.add span{font-size:22px;display:block;line-height:1}
+.ph.add.big{width:100%;height:120px;font-size:14px;color:var(--ink);background:#fafafb}
+.photo-tools{display:flex;gap:6px;margin:-6px 0 14px;flex-wrap:wrap}
+.chip{height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;background:#fff}
+.chip:disabled{opacity:.4}
+
+/* fields */
+.field{position:relative;border:2px solid var(--line);border-radius:10px;padding:16px 12px 8px;background:#fff}
+.field:focus-within{border-color:var(--ink)}
+.field label{position:absolute;top:-9px;left:10px;background:#fff;padding:0 4px;font-size:12.5px;font-weight:500}
+.field input,.field textarea,.field select{width:100%;border:0;outline:0;font-size:16px;background:transparent}
+.field textarea{resize:none;min-height:66px}
+.field .pre{color:var(--muted);font-size:13px;margin-right:6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stack{display:grid;gap:14px}
+.money{display:flex;align-items:baseline}
+.money input{text-align:right;font-weight:600}
+.placeholder::placeholder{color:#a3a3ad}
+
+/* optional rows */
+.more{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.more h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:12px 14px 6px}
+.opt{border-top:1px solid var(--line)}
+.opt:first-of-type{border-top:0}
+.opt>button{width:100%;display:flex;align-items:center;gap:10px;padding:13px 14px;text-align:left}
+.opt>button .t{flex:1;font-size:15px;font-weight:500}
+.opt>button .s{color:var(--muted);font-size:13.5px;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt>button .plus{width:22px;height:22px;border-radius:50%;border:1.5px solid #c9c9d1;display:grid;place-items:center;font-size:14px;color:var(--muted);flex:none}
+.opt.filled>button .plus{background:var(--ink);border-color:var(--ink);color:#fff;font-size:11px}
+.opt .in{padding:2px 14px 14px;display:grid;gap:12px}
+.opt .in .hint{font-size:12.5px;color:var(--muted)}
+.opt .in .remove{justify-self:start;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill .rm{opacity:.6}
+.addpill{display:flex;gap:6px}
+.addpill input{flex:1;height:36px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px}
+.addpill button{height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-size:14px}
+.switch{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-top:1px solid var(--line)}
+.switch span{font-size:15px;font-weight:500}
+.switch small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.tg{width:46px;height:28px;border-radius:999px;background:#d4d4da;position:relative;transition:.15s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
+.tg.on{background:var(--ink)}
+.tg.on::after{left:21px}
+
+.toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;padding:10px 14px;border-radius:12px;white-space:nowrap;z-index:9}
+.desk-wrap{position:relative}
+.notes{max-width:760px;margin:18px auto 0;font-size:13px;color:#555;line-height:1.5;padding:0 4px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span><b>Ver</b><span class="seg" id="view"><button data-v="phone" class="on">Celular</button><button data-v="desk">Computador</button></span></span>
+  <span><b>Abrir</b><span class="seg" id="mode"><button data-v="new" class="on">Novo</button><button data-v="edit">Editar</button><button data-v="copy">Duplicar</button></span></span>
+  <span><b>A loja vende</b><span class="seg" id="sells"><button data-v="one" class="on">Só pronta entrega</button><button data-v="many">De vários jeitos</button></span></span>
+</div>
+<div class="stage" id="stage"></div>
+<p class="notes">Um formulário só para criar, editar e duplicar. Em cima o que toda peça tem; embaixo o que é opcional, uma parte por vez, no mesmo lugar. "Como vende" só aparece quando a loja vende de mais de um jeito (Configurações). Loja e peças fictícias.</p>
+
+<script>
+const BGS=[['#efe6da','#d9c8b2'],['#f6f3ee','#e3ddd3'],['#e9e4ea','#cfc6d2'],['#e4ebe6','#c8d5cc'],['#f3e7e3','#dcc4bc']];
+const G='stroke="#b8923f" fill="none"';
+const DRAW={
+  drop:`<g ${G} stroke-width="6"><circle cx="150" cy="170" r="10"/><path d="M150 180v40"/><circle cx="250" cy="170" r="10"/><path d="M250 180v40"/></g><path d="M150 220c-26 40-26 74 0 84 26-10 26-44 0-84z" fill="#c9504f"/><path d="M250 220c-26 40-26 74 0 84 26-10 26-44 0-84z" fill="#c9504f"/>`,
+  dropBlue:`<g ${G} stroke-width="6"><circle cx="150" cy="170" r="10"/><path d="M150 180v40"/><circle cx="250" cy="170" r="10"/><path d="M250 180v40"/></g><path d="M150 220c-26 40-26 74 0 84 26-10 26-44 0-84z" fill="#4f7fc9"/><path d="M250 220c-26 40-26 74 0 84 26-10 26-44 0-84z" fill="#4f7fc9"/>`,
+  ring:`<ellipse cx="200" cy="290" rx="78" ry="34" ${G} stroke-width="16"/><circle cx="200" cy="240" r="26" fill="#8fd3c9" stroke="#b8923f" stroke-width="7"/>`,
+  hoop:`<circle cx="140" cy="250" r="58" ${G} stroke-width="11"/><circle cx="270" cy="250" r="58" ${G} stroke-width="11"/>`,
+};
+const pic=(k,b,z)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${z?'110 150 180 180':'40 90 320 320'}"><rect x="0" y="0" width="400" height="500" fill="${BGS[b][1]}"/><rect x="0" y="0" width="400" height="500" fill="${BGS[b][0]}" opacity=".6"/>${DRAW[k]}</svg>`);
+const GALLERY=[pic('dropBlue',2),pic('dropBlue',2,1),pic('dropBlue',1)];
+
+const brl=c=>c==null?'':(c/100).toLocaleString('pt-BR',{minimumFractionDigits:2});
+const EDIT={name:'Brinco gota vermelha',price:3990,stock:4,cat:'Brincos',photos:[pic('drop',4),pic('drop',4,1),pic('drop',0)],
+  desc:'Banhado a ouro 18k, antialérgico. Leve para usar o dia todo.',promo:null,sku:'BR-GOTA-01',vars:['Vermelho','Azul'],extras:['Caixinha para presente'],
+  specs:null,sell:'Pronta entrega',visible:true};
+
+let S={view:'phone',mode:'new',sells:'one',open:null,sel:0,toast:null};
+let F;
+function fresh(){
+  if(S.mode==='new') F={name:'',price:null,stock:null,cat:'Sem categoria',photos:[],desc:'',promo:null,sku:'',vars:[],extras:[],specs:null,sell:'Pronta entrega',visible:true};
+  else F=JSON.parse(JSON.stringify(EDIT));
+  if(S.mode==='copy'){F.name=EDIT.name+' (cópia)';F.photos=[];F.sku='';F.visible=false;}
+  S.open=null;S.sel=0;
+}
+fresh();
+
+const OPTS=[
+  ['desc','Descrição',()=>F.desc?F.desc:''],
+  ['promo','Preço promocional',()=>F.promo?`R$ ${brl(F.promo)}`:''],
+  ['sku','Código (SKU)',()=>F.sku],
+  ['vars','Cores e tamanhos',()=>F.vars.join(', ')],
+  ['extras','Personalização',()=>F.extras.join(', ')],
+  ['specs','Peso e medidas',()=>F.specs||''],
+  ['sell','Como vende',()=>F.sell],
+];
+
+function optBody(k){
+  switch(k){
+    case 'desc':return `<div class="field"><label>Descrição na loja</label><textarea data-f="desc" placeholder="Duas linhas, do jeito que você falaria pra cliente." class="placeholder">${F.desc}</textarea></div>`;
+    case 'promo':return `<div class="field"><label>Preço promocional</label><div class="money"><span class="pre">R$</span><input data-f="promo" data-money inputmode="decimal" placeholder="0,00" value="${brl(F.promo)}"></div></div><p class="hint">Aparece com o preço normal riscado.</p>`;
+    case 'sku':return `<div class="field"><label>Código</label><input data-f="sku" placeholder="Ex.: BR-GOTA-01" value="${F.sku}"></div>`;
+    case 'vars':return `<div class="pills">${F.vars.map((v,i)=>`<span class="pill on">${v}<button class="rm" data-rmvar="${i}">✕</button></span>`).join('')}</div>
+      <div class="addpill"><input id="newvar" placeholder="Ex.: Dourado, P, M"><button data-addvar>Adicionar</button></div><p class="hint">Cada uma vira uma opção para a cliente escolher. Estoque e preço por opção ficam aqui também.</p>`;
+    case 'extras':return `<div class="pills">${['Caixinha para presente','Gravação do nome','Embrulho'].map(e=>`<button class="pill ${F.extras.includes(e)?'on':''}" data-extra="${e}">${F.extras.includes(e)?'✓ ':'+ '}${e}</button>`).join('')}</div><p class="hint">O valor de cada uma soma no preço quando a cliente escolhe.</p>`;
+    case 'specs':return `<div class="row2"><div class="field"><label>Peso</label><input data-f="w" placeholder="g" inputmode="numeric"></div><div class="field"><label>Medida</label><input data-f="m" placeholder="Ex.: 3 cm"></div></div>`;
+    case 'sell':return `<div class="pills">${['Pronta entrega','Sob encomenda','Com data'].map(s=>`<button class="pill ${F.sell===s?'on':''}" data-sell="${s}">${s}</button>`).join('')}</div>${F.sell==='Sob encomenda'?`<div class="field"><label>Fica pronto em</label><input placeholder="dias" inputmode="numeric" value="7"></div>`:''}`;
+  }
+}
+
+function form(){
+  const opts=OPTS.filter(([k])=>k!=='sell'||S.sells==='many');
+  const photos = F.photos.length===0
+    ? `<div class="photos"><button class="ph add big" data-addphotos><div><span>＋</span>${S.mode==='copy'?'Adicione as fotos desta peça':'Adicionar fotos'}<br><small style="color:var(--muted)">até 5, pode escolher várias</small></div></button></div>`
+    : `<div class="photos" id="photos">${F.photos.map((p,i)=>`<div class="ph" data-idx="${i}"><img src="${p}" alt="" draggable="false">
+         <button class="star ${i===0?'on':''}" data-star="${i}" aria-label="${i===0?'Capa':'Usar como capa'}">${i===0?'★':'☆'}</button>
+         <button class="del" data-del="${i}" aria-label="Tirar foto">✕</button>${i===0?'<span class="cover">Capa</span>':''}</div>`).join('')}${F.photos.length<5?`<button class="ph add" data-addphotos><div><span>＋</span>Foto</div></button>`:''}</div>
+       ${F.photos.length>1?'<p class="drag-hint">Arraste para mudar a ordem. A estrela escolhe a capa.</p>':''}`;
+  return `${photos}
+  <div class="stack">
+    <div class="field"><label>Nome</label><input id="name" data-f="name" class="placeholder" placeholder="Ex.: Brinco gota" value="${F.name}"></div>
+    <div class="row2">
+      <div class="field"><label>Preço</label><div class="money"><span class="pre">R$</span><input data-f="price" data-money inputmode="decimal" placeholder="0,00" value="${brl(F.price)}"></div></div>
+      <div class="field"><label>Em estoque</label><input data-f="stock" inputmode="numeric" class="placeholder" placeholder="Sem controle" value="${F.stock??''}"></div>
+    </div>
+    <div class="field"><label>Aparece em</label><select data-f="cat">${['Sem categoria','Brincos','Colares','Anéis'].map(c=>`<option ${c===F.cat?'selected':''}>${c}</option>`).join('')}</select></div>
+  </div>
+  <div class="more">
+    <h4>Opcionais</h4>
+    ${opts.map(([k,t,sum])=>{const s=sum();const open=S.open===k;return `<div class="opt ${s?'filled':''}">
+      <button data-open="${k}"><span class="plus">${s?'✓':'+'}</span><span class="t">${t}</span><span class="s">${open?'':s}</span><span style="color:var(--muted)">${open?'⌃':'›'}</span></button>
+      ${open?`<div class="in">${optBody(k)}${s&&k!=='sell'?`<button class="remove" data-clear="${k}">Tirar ${t.toLowerCase()}</button>`:''}</div>`:''}
+    </div>`}).join('')}
+    <div class="switch"><span>Mostrar na loja<small>${F.visible?'A cliente já vê esta peça':'Fica guardada até você mostrar'}</small></span><button class="tg ${F.visible?'on':''}" data-visible aria-label="Mostrar na loja"></button></div>
+  </div>`;
+}
+
+function title(){return S.mode==='new'?'Novo produto':S.mode==='edit'?'Editar produto':'Duplicar produto';}
+function second(){return S.mode==='new'?'Salvar e cadastrar outro':'Salvar e duplicar';}
+
+function render(){
+  const st=document.getElementById('stage');
+  const toast=S.toast?`<div class="toast">${S.toast}</div>`:'';
+  if(S.view==='phone'){
+    st.innerHTML=`<div class="phone"><div class="screen"><div class="sheet"><div class="handle"></div>
+      <div class="head"><h2>${title()}</h2><button class="x" data-close>✕</button></div>
+      <div class="body" id="body">${form()}</div>
+      <div class="foot"><button class="btn primary" data-save>Salvar</button><button class="btn link" data-save2>${second()}</button></div>
+      ${toast}</div></div></div>`;
+  } else {
+    st.innerHTML=`<div class="desk-wrap"><div class="desk">
+      <div class="head" style="padding:16px 22px"><h2>${title()}</h2><button class="x" data-close>✕</button></div>
+      <div class="body" id="body" style="padding:20px 22px">${form()}</div>
+      <div class="foot" style="padding:14px 22px"><span class="note">${F.photos.length?(F.visible?'Aparece na loja ao salvar.':'Fica guardada, fora da loja.'):'Sem foto: não aparece na loja.'}</span><button class="btn cancel" data-close>Cancelar</button><button class="btn link" data-save2>${second()}</button><button class="btn primary" data-save>Salvar</button></div>
+    </div>${toast}</div>`;
+  }
+  if(S.mode==='copy' && !S.focused){const n=document.getElementById('name'); if(n){n.focus();n.select();S.focused=true;}}
+}
+
+function parseMoney(v){const d=String(v).replace(/\D/g,'');return d?parseInt(d,10):null;}
+document.addEventListener('input',e=>{
+  const f=e.target.dataset.f; if(!f) return;
+  if(e.target.dataset.money){const c=parseMoney(e.target.value);F[f]=c;e.target.value=brl(c);return;}
+  if(f==='stock'){const d=e.target.value.replace(/\D/g,'');F.stock=d===''?null:+d;e.target.value=d;return;}
+  if(f==='w'||f==='m'){F.specs=[...document.querySelectorAll('[data-f=w],[data-f=m]')].map(i=>i.value).filter(Boolean).join(' · ');return;}
+  F[f]=e.target.value;
+});
+document.addEventListener('change',e=>{if(e.target.dataset.f==='cat')F.cat=e.target.value;});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t) return;
+  const bar=t.closest('.seg');
+  if(bar){S[bar.id]=t.dataset.v;bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));if(bar.id==='mode'){S.focused=false;fresh();}if(bar.id==='sells'&&S.open==='sell')S.open=null;render();return;}
+  const keepScroll=()=>{const b=document.getElementById('body');const y=b?b.scrollTop:0;render();const b2=document.getElementById('body');if(b2)b2.scrollTop=y;};
+  if(t.dataset.open){S.open=S.open===t.dataset.open?null:t.dataset.open;keepScroll();return;}
+  if(t.dataset.clear){const k=t.dataset.clear;F[k]=k==='vars'||k==='extras'?[]:k==='promo'||k==='specs'?null:'';S.open=null;keepScroll();return;}
+  if('addphotos' in t.dataset){const need=Math.min(5-F.photos.length,GALLERY.length);F.photos.push(...GALLERY.slice(0,need));S.toast=`${need} fotos adicionadas`;keepScroll();setTimeout(()=>{S.toast=null;keepScroll();},1400);return;}
+  if(t.dataset.star!==undefined){const i=+t.dataset.star;if(i>0){const p=F.photos.splice(i,1)[0];F.photos.unshift(p);}keepScroll();return;}
+  if(t.dataset.del!==undefined){F.photos.splice(+t.dataset.del,1);keepScroll();return;}
+  if(t.dataset.move){const j=S.sel+ +t.dataset.move;[F.photos[S.sel],F.photos[j]]=[F.photos[j],F.photos[S.sel]];S.sel=j;keepScroll();return;}
+  if('cover' in t.dataset){const p=F.photos.splice(S.sel,1)[0];F.photos.unshift(p);S.sel=0;keepScroll();return;}
+  if('rmph' in t.dataset){F.photos.splice(S.sel,1);S.sel=Math.max(0,S.sel-1);keepScroll();return;}
+  if(t.dataset.addvar!==undefined){const i=document.getElementById('newvar');if(i.value.trim()){F.vars.push(...i.value.split(',').map(x=>x.trim()).filter(Boolean));}keepScroll();return;}
+  if(t.dataset.rmvar){F.vars.splice(+t.dataset.rmvar,1);keepScroll();return;}
+  if(t.dataset.extra){const x=t.dataset.extra;F.extras=F.extras.includes(x)?F.extras.filter(y=>y!==x):[...F.extras,x];keepScroll();return;}
+  if(t.dataset.sell){F.sell=t.dataset.sell;keepScroll();return;}
+  if('visible' in t.dataset){F.visible=!F.visible;keepScroll();return;}
+  if('save' in t.dataset||'close' in t.dataset){S.toast='save' in t.dataset?`${F.name||'Produto'} salvo`:'Fechado sem salvar';render();setTimeout(()=>{S.toast=null;S.focused=false;fresh();render();},1200);return;}
+  if('save2' in t.dataset){const name=F.name||'Produto';
+    if(S.mode==='new'){const keep={cat:F.cat,price:F.price};fresh();Object.assign(F,keep);S.toast=`${name} salvo. Próximo!`;}
+    else{S.mode='copy';document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.v==='copy'));const base={...F};F={...base,name:base.name.replace(/ \(cópia\)$/,'')+' (cópia)',photos:[],sku:'',visible:false};S.open=null;S.focused=false;S.toast=`${name} salvo. Agora a cópia.`;}
+    render();setTimeout(()=>{S.toast=null;keepScroll();},1500);return;}
+});
+// Drag to reorder: works with a finger or a mouse.
+let drag=null;
+document.addEventListener('pointerdown',e=>{
+  const ph=e.target.closest('.ph[data-idx]'); if(!ph||e.target.closest('button')) return;
+  const r=ph.getBoundingClientRect();
+  const ghost=ph.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width=r.width+'px'; ghost.style.height=r.height+'px'; ghost.style.left=r.left+'px'; ghost.style.top=r.top+'px';
+  document.body.appendChild(ghost); ph.classList.add('dragging');
+  drag={from:+ph.dataset.idx,to:+ph.dataset.idx,dx:e.clientX-r.left,dy:e.clientY-r.top,ghost};
+  e.preventDefault();
+});
+document.addEventListener('pointermove',e=>{
+  if(!drag) return;
+  drag.ghost.style.left=(e.clientX-drag.dx)+'px'; drag.ghost.style.top=(e.clientY-drag.dy)+'px';
+  const items=[...document.querySelectorAll('#photos .ph[data-idx]')];
+  let to=drag.from;
+  items.forEach((el,i)=>{const r=el.getBoundingClientRect(); if(e.clientX>r.left+r.width/2) to=i;});
+  const first=items[0]?.getBoundingClientRect(); if(first&&e.clientX<first.left+first.width/2) to=0;
+  drag.to=to;
+});
+document.addEventListener('pointerup',()=>{
+  if(!drag) return;
+  drag.ghost.remove();
+  const {from,to}=drag; drag=null;
+  if(from!==to){const p=F.photos.splice(from,1)[0];F.photos.splice(to,0,p);}
+  const b=document.getElementById('body');const y=b?b.scrollTop:0;render();const b2=document.getElementById('body');if(b2)b2.scrollTop=y;
+});
+render();
+</script>
+</body>
+</html>

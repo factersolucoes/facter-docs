@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamento em PDF · Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --head:Fraunces,serif; --body:Inter,system-ui,sans-serif; --band:#f3f1ee; --gold:var(--accent);
+  --accent:#7a1230; --accent-soft:#f6ecef; --ink:#1d1b1a; --muted:#6f6a66; --line:#e8e3df; --paper:#fff; --desk:#ecebe8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--desk);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+
+/* controls (not part of the document) */
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid #ddd;font-size:13px}
+.bar b{font-weight:600;margin-right:6px;color:#555}
+.seg{display:inline-flex;border:1px solid #ddd;border-radius:999px;padding:2px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:999px;font:inherit;cursor:pointer;color:#555}
+.seg button.on{background:#1d1b1a;color:#fff}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff;outline:1px solid #ccc;cursor:pointer;margin-right:4px}
+.sw.on{outline:2px solid #1d1b1a}
+.print{text-decoration:none;color:inherit;font-weight:600;margin-left:auto;border:1px solid #ddd;background:#fff;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+
+.stage{display:grid;place-items:start center;padding:32px 16px 64px}
+.phone{width:390px;max-width:100%;border-radius:36px;background:#111;padding:12px;}
+.phone .chat{background:#efeae2;border-radius:26px;overflow:hidden}
+.phone .chat-top{background:#075e54;color:#fff;padding:14px 16px;font-size:14px;font-weight:600}
+.phone .msg{margin:14px 12px;background:#fff;border-radius:10px;padding:6px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.phone .msg-file{display:flex;gap:10px;align-items:center;padding:10px 8px 4px;font-size:13px}
+.phone .msg-file i{width:34px;height:40px;border-radius:4px;background:#e2574c;color:#fff;font-style:normal;font-size:10px;font-weight:700;display:grid;place-items:center}
+.phone .msg-file small{display:block;color:#888;font-size:11.5px}
+.phone .thumb{height:420px;overflow:hidden;border-radius:6px;border:1px solid #eee;position:relative}
+.phone .thumb .sheet{transform-origin:top left;position:absolute;left:0;top:0}
+.phone .text{font-size:13.5px;padding:8px 8px 4px;line-height:1.4}
+.phone .time{text-align:right;font-size:10.5px;color:#999;padding:0 8px 4px}
+
+/* the document: A4 */
+.sheet{width:210mm;min-height:297mm;background:var(--paper);box-shadow:0 2px 24px rgba(0,0,0,.08);padding:16mm 16mm 12mm;display:flex;flex-direction:column;font-size:10pt;line-height:1.45}
+.head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-size:22px;font-weight:600}
+.brand h1{font-family:Fraunces,serif;font-weight:600;font-size:20pt;line-height:1.1;letter-spacing:-.01em}
+.brand p{color:var(--muted);font-size:9pt;margin-top:2px}
+.doc{text-align:right}
+.doc .kind{font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.doc .no{font-family:Fraunces,serif;font-size:18pt;font-weight:600;line-height:1.2}
+.doc .when{color:var(--muted);font-size:9pt}
+.valid{display:inline-block;margin-top:8px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:9pt;padding:4px 10px;border-radius:999px}
+.rule{height:2px;background:var(--accent);margin:14px 0 18px;border-radius:2px}
+
+.who{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:22px}
+.who h3,.sec{font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:5px}
+.who p{font-size:10pt}
+.who p.strong{font-weight:600}
+.who p.sub{color:var(--muted);font-size:9pt}
+
+table{width:100%;border-collapse:collapse}
+thead th{font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;text-align:right;padding:0 0 8px;border-bottom:1px solid var(--ink)}
+thead th:first-child{text-align:left}
+tbody td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:middle;text-align:right;white-space:nowrap}
+tbody td:first-child{text-align:left;white-space:normal}
+.item{display:flex;gap:12px;align-items:center}
+.item img,.item .ph{width:54px;height:54px;border-radius:8px;object-fit:cover;flex:none;background:#f3f0ec}
+.item .ph{display:grid;place-items:center;color:var(--muted);font-size:8pt}
+.item b{font-weight:600;display:block}
+.item span{color:var(--muted);font-size:9pt}
+.item .add{color:var(--accent)}
+td.qty{color:var(--muted);padding-right:4px}
+td.unit{color:var(--muted);width:24mm}
+td.tot{font-weight:600;width:26mm}
+
+.bottom{display:grid;grid-template-columns:1fr 78mm;gap:24px;margin-top:18px;align-items:start}
+.notes p{font-size:9.5pt;color:var(--ink);margin-bottom:10px}
+.notes .pay{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.notes .pay span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:9pt}
+.sum div{display:flex;justify-content:space-between;padding:3px 0;font-size:10pt}
+.sum .m{color:var(--muted)}
+.sum .neg{color:#2f7d4f}
+.sum .total{border-top:1px solid var(--ink);margin-top:6px;padding-top:10px;align-items:baseline}
+.sum .total span:first-child{font-weight:600}
+.sum .total span:last-child{font-family:Fraunces,serif;font-size:20pt;font-weight:600;color:var(--accent)}
+.sum .split{display:block;margin-top:10px;background:var(--accent-soft);border-radius:10px;padding:10px 12px}
+.sum .split div{font-size:9.5pt}
+.sum .split b{color:var(--accent)}
+.status{display:inline-block;font-size:8.5pt;font-weight:600;padding:3px 9px;border-radius:999px;background:#fff4dc;color:#8a5a00}
+
+.cta{margin-top:auto;display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.cta svg{flex:none}
+.cta h4{font-size:11pt;font-weight:600}
+.cta p{color:var(--muted);font-size:9pt;margin-top:2px}
+.cta .btn{margin-left:auto;background:var(--accent);color:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:9.5pt;white-space:nowrap}
+.foot{display:flex;justify-content:space-between;color:var(--muted);font-size:8pt;margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
+
+
+/* ---------- Version B ---------- */
+.b{padding:0;font-size:10pt}
+.b .cover{background:var(--accent-soft);padding:14mm 16mm 10mm;position:relative}
+.b .top{display:flex;justify-content:space-between;align-items:center}
+.b .mark{display:flex;gap:10px;align-items:center}
+.b .mark .logo{width:40px;height:40px;font-size:18px}
+.b .mark b{font-family:Fraunces,serif;font-size:14pt;font-weight:600;display:block;line-height:1.1}
+.b .mark span{color:var(--muted);font-size:8.5pt}
+.b .tag{font-size:8pt;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);text-align:right}
+.b .tag small{display:block;letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted);font-size:8.5pt;margin-top:2px}
+.b .hello{margin-top:10mm;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end}
+.b .hello h1{font-family:Fraunces,serif;font-weight:500;font-size:24pt;line-height:1.1;letter-spacing:-.015em}
+.b .hello p{color:var(--ink);opacity:.8;margin-top:6px;max-width:105mm;font-size:10.5pt}
+.b .big{text-align:right}
+.b .big small{display:block;color:var(--muted);font-size:8.5pt}
+.b .big strong{font-family:Fraunces,serif;font-size:26pt;font-weight:600;color:var(--accent);line-height:1}
+.b .big .valid{margin-top:6px;background:#fff}
+.b .body{padding:8mm 16mm 10mm;display:flex;flex-direction:column;flex:1}
+.b .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b .card{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:8px;align-items:center}
+.b .card img,.b .card .ph{width:30mm;height:30mm;border-radius:8px;object-fit:cover;flex:none;background:#f3f0ec}
+.b .card .ph{display:grid;place-items:center;color:var(--muted);font-size:8.5pt;border:1px dashed var(--line);background:#fbfaf9}
+.b .card b{display:block;font-weight:600;font-size:10pt;line-height:1.3}
+.b .card .d{color:var(--muted);font-size:8.8pt;margin-top:2px}
+.b .card .add{color:var(--accent);font-size:8.8pt;margin-top:2px}
+.b .card .p{margin-top:8px;display:flex;gap:8px;align-items:baseline}
+.b .card .p em{font-style:normal;color:var(--muted);font-size:9pt}
+.b .card .p strong{font-weight:600}
+.b .mid{display:grid;grid-template-columns:1fr 74mm;gap:22px;margin-top:8mm}
+.b .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;align-content:start}
+.b .facts h3{font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:3px}
+.b .facts p{font-size:9.5pt}
+.b .facts .sub{color:var(--muted);font-size:8.8pt}
+.b .facts .wide{grid-column:1/-1}
+.b .sum div{display:flex;justify-content:space-between;padding:2.5px 0;font-size:9.8pt}
+.b .sum .total span:last-child{font-size:17pt}
+.b .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8mm;counter-reset:s}
+.b .step{border-top:3px solid var(--line);padding-top:8px;font-size:9pt}
+.b .step b{display:block;font-size:9.5pt;font-weight:600}
+.b .step span{color:var(--muted)}
+.b .sum .split{display:block;padding:8px 12px}
+.b .sum .split div{display:flex}
+.b .step.now{border-color:var(--accent)}
+.b .step.done{border-color:var(--accent)}
+.b .step.done b::before{content:"✓ ";color:var(--accent)}
+.b .step.now b{color:var(--accent)}
+.b .approve{margin-top:auto;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--accent);color:#fff;border-radius:16px;padding:14px 18px}
+.b .approve .qr{background:#fff;border-radius:10px;padding:6px}
+.b .approve h4{font-family:Fraunces,serif;font-weight:500;font-size:15pt;line-height:1.15}
+.b .approve p{opacity:.85;font-size:9.2pt;margin-top:4px}
+.b .approve .btn{display:inline-block;margin-top:9px;background:#fff;color:var(--accent);border-radius:999px;padding:7px 14px;font-weight:600;font-size:9.5pt}
+.b .approve .btn small{font-weight:500;opacity:.75;margin-left:6px}
+.b .trust{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:8.3pt;margin-top:8px;padding-top:8px}
+.b .trust span{white-space:nowrap}
+
+
+/* ---------- Version C: quiet ---------- */
+.c{padding:0 20mm 14mm;font-size:10pt;font-family:var(--body)}
+.c .band{background:var(--band);margin:0 -20mm;padding:14mm 20mm 11mm}
+.c .wm{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.c .wm .w{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:30pt;letter-spacing:.02em;color:#0d0c0a}
+.c .wm .s{font-family:Manrope,sans-serif;font-size:5.2pt;letter-spacing:.62em;margin-top:2px;padding-left:.3em;color:#0d0c0a}
+.c .lines{margin-top:8mm !important}
+.c .top{display:flex;justify-content:space-between;align-items:center}
+.c .mark{display:flex;gap:10px;align-items:center}
+.c .mark .logo{width:36px;height:36px;font-size:16px}
+.c .mark b{font-family:Fraunces,serif;font-size:13pt;font-weight:600}
+.c .meta{text-align:right;color:var(--muted);font-size:9pt;line-height:1.5}
+.c .meta b{color:var(--ink);font-weight:600}
+.c h1{font-family:var(--head);font-weight:500;font-size:21pt;line-height:1.15;letter-spacing:-.01em;margin-top:12mm}
+.esla .c .meta b,.esla .c .info h3{letter-spacing:.14em;text-transform:uppercase;font-size:7.5pt}
+.c .lead{color:var(--muted);margin-top:4px}
+.c .lines{margin-top:10mm;border-top:1px solid var(--line)}
+.c .line{display:grid;grid-template-columns:18mm 1fr auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.c .line img,.c .line .ph{width:18mm;height:18mm;object-position:center 40%;border-radius:6px;object-fit:cover;background:#f5f3f0}
+.c .line b{font-weight:500;display:block}
+.c .line span{color:var(--muted);font-size:9pt}
+.c .line .v{text-align:right;white-space:nowrap}
+.c .line .v small{display:block;color:var(--muted);font-size:8.5pt}
+.c .totals{margin:6mm 0 0 auto;width:72mm}
+.c .totals div{display:flex;justify-content:space-between;padding:2px 0;color:var(--muted);font-size:9.5pt}
+.c .totals .t{color:var(--ink);border-top:1px solid var(--ink);margin-top:6px;padding-top:8px;align-items:baseline}
+.c .totals .t b{font-variant-numeric:lining-nums tabular-nums;font-family:var(--head);font-size:18pt;font-weight:600;color:var(--accent)}
+.c .totals .s{color:var(--ink);font-size:9.5pt;padding-top:4px}
+.c .info{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:12mm;font-size:9.5pt}
+.c .info h3{font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:3px}
+.c .info p+p{color:var(--muted)}
+.c .go{margin-top:auto;display:flex;gap:14px;align-items:center;padding-top:8mm}
+.c .go p{font-size:9.5pt;color:var(--muted)}
+.c .go p b{display:block;color:var(--ink);font-weight:600;font-size:10.5pt}
+.c .go a{color:var(--gold);font-weight:600;text-decoration:none}
+.c .foot{border-top:1px solid var(--line);margin-top:8mm}
+
+
+/* ---------- Version D: B's opening, C's body ---------- */
+.d .tag{font-size:8pt;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);text-align:right}
+.d .tag small{display:block;letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted);font-size:8.5pt;margin-top:2px}
+.d .hello{margin-top:10mm;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end}
+.d .hello h1{margin-top:0;font-size:22pt}
+.d .hello h1{font-size:26pt}
+.d .hello p{color:var(--ink);opacity:.75;margin-top:6px;max-width:105mm;font-size:10.3pt}
+.d .big{text-align:right}
+.d .big small{display:block;color:var(--muted);font-size:8.5pt}
+.d .big strong{font-family:var(--head);font-variant-numeric:lining-nums;font-size:24pt;font-weight:600;color:var(--accent);line-height:1}
+.d .big .valid{display:inline-block;margin-top:6px;background:var(--band);color:var(--accent);font-weight:600;font-size:9pt;padding:4px 10px;border-radius:999px}
+.d .big .status{margin-top:6px}
+.d.c{padding-bottom:10mm}
+.d .band{padding:9mm 20mm}
+.d .hello{margin-top:11mm}
+.d .lines{margin-top:9mm !important}
+.d .line{padding:7px 0}
+.d .totals{margin-top:4mm}
+.d .info{margin-top:8mm}
+.d .go{padding-top:6mm}
+.d .totals{margin-bottom:10mm}
+.d .info{margin-top:auto !important;margin-bottom:5mm}
+.d .cta{margin-top:0}
+.d .foot{margin-top:6mm}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .bar{display:none}
+  .stage{padding:0}
+  .sheet{box-shadow:none}
+}
+@media (max-width:860px){
+  .stage{overflow-x:auto;place-items:start}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span><b>Loja</b><span class="seg" id="store"><button data-v="aurora" class="on">Exemplo</button><button data-v="esla">ESLA</button></span></span>
+  <span><b>Versão</b><span class="seg" id="ver"><button data-v="a">A</button><button data-v="b">B</button><button data-v="c">C</button><button data-v="d" class="on">D</button></span></span>
+  <span><b>Documento</b><span class="seg" id="kind"><button data-v="quote" class="on">Orçamento</button><button data-v="order">Pedido</button></span></span>
+  <span id="colorWrap"><b>Cor da loja</b><span id="colors"></span></span>
+  <span><b>Ver</b><span class="seg" id="view"><button data-v="a4" class="on">Folha A4</button><button data-v="phone">No celular</button></span></span>
+  <a class="print" id="download" download>Baixar PDF</a>
+</div>
+<div class="stage" id="stage"></div>
+
+<script>
+/* Generic example store; no client data. */
+const BGS = [['#efe6da','#d9c8b2'],['#f6f3ee','#e3ddd3'],['#e9e4ea','#cfc6d2'],['#e4ebe6','#c8d5cc'],['#f3e7e3','#dcc4bc']];
+const GOLD = 'stroke="#b8923f" fill="none"';
+function drawPiece(kind){
+  switch(kind){
+    case 'ring': return `<ellipse cx="200" cy="290" rx="78" ry="34" ${GOLD} stroke-width="16"/><circle cx="200" cy="240" r="26" fill="#8fd3c9" stroke="#b8923f" stroke-width="7"/>`;
+    case 'drop': return `<g ${GOLD} stroke-width="6"><circle cx="150" cy="170" r="10"/><path d="M150 180v40"/><circle cx="250" cy="170" r="10"/><path d="M250 180v40"/></g><path d="M150 220c-26 40-26 74 0 84 26-10 26-44 0-84z" fill="#c9504f"/><path d="M250 220c-26 40-26 74 0 84 26-10 26-44 0-84z" fill="#c9504f"/>`;
+    case 'necklace': return `<path d="M80 120c20 160 220 160 240 0" ${GOLD} stroke-width="5" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M200 239v18" ${GOLD} stroke-width="5"/><path d="M200 257l22 30-22 30-22-30z" fill="#e6c77a" stroke="#b8923f" stroke-width="5"/>`;
+    case 'bracelet': return `<ellipse cx="200" cy="260" rx="110" ry="60" ${GOLD} stroke-width="20"/><ellipse cx="200" cy="260" rx="110" ry="60" fill="none" stroke="#f1d98c" stroke-width="4" stroke-dasharray="6 18"/>`;
+    case 'hoop': return `<circle cx="140" cy="250" r="58" ${GOLD} stroke-width="11"/><circle cx="270" cy="250" r="58" ${GOLD} stroke-width="11"/>`;
+  }
+}
+const photo = (kind,bg) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 100 280 300"><defs><radialGradient id="g" cx=".45" cy=".35" r=".9"><stop offset="0" stop-color="${BGS[bg][0]}"/><stop offset="1" stop-color="${BGS[bg][1]}"/></radialGradient></defs><rect x="0" y="0" width="400" height="500" fill="url(#g)"/>${drawPiece(kind)}</svg>`);
+
+const COLORS = [['#7a1230','#f6ecef'],['#2f5d4e','#e9f1ed'],['#1d1b1a','#f1efed'],['#a3562b','#f8eee7']];
+const brl = c => (c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+const STORES = {
+  aurora:{name:'Ateliê Aurora', initial:'A', handle:'@atelieaurora', phone:'(11) 98765-4321', site:'atelieaurora.com.br', file:'Atelie-Aurora', city:'São Paulo · 04001-000'},
+  esla:{name:'ESLA Semijoias', initial:'E', handle:'@useesla_', phone:'(98) 98415-3414', site:'eslaacessorios.com.br', file:'ESLA', city:'São Luís · 65000-000', wordmark:true,
+        theme:{'--accent':'#0d0c0a','--accent-soft':'#f1eee9','--gold':'#a8893a','--band':'#f1eee9','--muted':'#76716c','--line':'#e4dfd6'}},
+};
+let STORE = STORES.aurora;
+const ESLA_ITEMS = [
+  {name:'Relógio Girassol', detail:'Pulseira dourada', qty:1, unit:6990, img:'img/esla-relogio-girassol.jpg'},
+  {name:'Brinco Azaleia', detail:'Banhado a ouro 18k', qty:2, unit:4990, img:'img/esla-brinco-azaleia.jpg'},
+  {name:'Conjunto Astromeria', detail:'Colar e brinco', add:'+ Caixinha para presente R$ 5,00', qty:1, unit:8290+500, img:'img/esla-conjunto-astromeria.jpg'},
+  {name:'Bracelete Tulipa', detail:'', qty:1, unit:3990, img:'img/esla-bracelete-tulipa.jpg'},
+];
+let ITEMS = [];
+const AURORA_ITEMS = [
+  {name:'Relógio quadrado dourado', detail:'Pulseira: dourada', qty:1, unit:11990, img:photo('bracelet',0)},
+  {name:'Brinco gota vermelha', detail:'', qty:2, unit:2090, img:photo('drop',4)},
+  {name:'Conjunto colar e brinco', detail:'Cor: azul', add:'+ Gravação com as iniciais  R$ 15,00', qty:1, unit:2490+1500, img:photo('necklace',2)},
+  {name:'Embalagem para presente', detail:'Item avulso', qty:3, unit:500, img:null},
+];
+
+let S = {kind:'quote', color:0, view:'a4', ver:'d', store:'aurora'};
+{ const q = new URLSearchParams(location.search);
+  if(q.get('ver')) S.ver=q.get('ver'); if(q.get('kind')) S.kind=q.get('kind'); if(q.get('color')) S.color=+q.get('color'); if(q.get('store')) S.store=q.get('store'); }
+const fileName = () => `${S.kind==='quote'?'Orcamento-0012':'Pedido-0058'}-${STORES[S.store].file}.pdf`;
+const pdfPath = () => S.store==='esla' ? `pdf/esla-${S.ver}-${S.kind}.pdf` : `pdf/${S.ver}-${S.kind}-${S.color}.pdf`;
+
+function sheet(){
+  const quote = S.kind==='quote';
+  const sub = ITEMS.reduce((s,i)=>s+i.qty*i.unit,0);
+  const disc = quote ? 1000 : 0;
+  const ship = 1500;
+  const fee = quote ? 0 : Math.round((sub+ship)*0.05);
+  const total = sub - disc + ship + fee;
+  const half = Math.round(total/2);
+  return `<div class="sheet">
+    <div class="head">
+      <div class="brand"><div class="logo">${STORE.initial}</div><div><h1>${STORE.name}</h1><p>${STORE.handle} · WhatsApp ${STORE.phone}<br>${STORE.site}</p></div></div>
+      <div class="doc">
+        <div class="kind">${quote?'Orçamento':'Pedido'}</div>
+        <div class="no">nº ${quote?'0012':'0058'}</div>
+        <div class="when">${quote?'Feito em 22/11/2026':'22/11/2026 às 15:02'}</div>
+        ${quote?'<span class="valid">Vale até 29/11/2026</span>':'<span class="status">Pagamento pendente</span>'}
+      </div>
+    </div>
+    <div class="rule"></div>
+    <div class="who">
+      <div><h3>Para</h3><p class="strong">Joana Martins</p><p class="sub">(11) 91234-5678</p></div>
+      <div><h3>${quote?'Entrega':'Retirada'}</h3>${quote?'<p>Rua das Flores, 120, ap. 32</p><p class="sub">Vila Mariana · São Paulo · 04001-000</p>':'<p>No ateliê</p><p class="sub">Rua do Ateliê, 45 · São Paulo</p>'}</div>
+      <div><h3>${quote?'Fica pronto em':'Pagamento'}</h3>${quote?'<p class="strong">até 05/12/2026</p><p class="sub">7 dias depois do sinal</p>':'<p class="strong">Cartão em até 3x</p><p class="sub">Link enviado no WhatsApp</p>'}</div>
+    </div>
+    <table>
+      <thead><tr><th>Peça</th><th>Qtd</th><th>Valor</th><th>Total</th></tr></thead>
+      <tbody>${ITEMS.map(i=>`<tr>
+        <td><div class="item">${i.img?`<img src="${i.img}" alt="">`:'<div class="ph">avulso</div>'}<div><b>${i.name}</b>${i.detail?`<span>${i.detail}</span>`:''}${i.add?`<br><span class="add">${i.add}</span>`:''}</div></div></td>
+        <td class="qty">${i.qty}×</td><td class="unit">${brl(i.unit)}</td><td class="tot">${brl(i.qty*i.unit)}</td></tr>`).join('')}
+      </tbody>
+    </table>
+    <div class="bottom">
+      <div class="notes">
+        ${quote?`<div class="sec">Formas de pagamento</div><div class="pay"><span>Pix</span><span>Cartão em até 3x</span><span>Dinheiro na retirada</span></div>
+        <div class="sec">Observações</div><p>Gravação feita à mão, as letras podem variar um pouco. Embalagem de presente com laço na cor da loja.</p>`
+        :`<div class="sec">Observações</div><p>Retirar a partir de 25/11, das 10h às 18h. Avise no WhatsApp quando estiver a caminho.</p>`}
+      </div>
+      <div class="sum">
+        <div><span class="m">Peças</span><span>${brl(sub)}</span></div>
+        ${disc?`<div><span class="m">Cupom PRIMEIRACOMPRA</span><span class="neg">− ${brl(disc)}</span></div>`:''}
+        <div><span class="m">Entrega</span><span>${brl(ship)}</span></div>
+        ${fee?`<div><span class="m">Taxa do cartão</span><span>${brl(fee)}</span></div>`:''}
+        <div class="total"><span>Total</span><span>${brl(total)}</span></div>
+        ${quote?`<div class="split"><div><span>Sinal para começar</span><b>${brl(half)}</b></div><div><span class="m">Na entrega</span><span>${brl(total-half)}</span></div></div>`:''}
+      </div>
+    </div>
+    <div class="cta" style="margin-top:28px">
+      ${qr()}
+      <div><h4>${quote?'Gostou? Aprove pelo link':'Acompanhe seu pedido'}</h4><p>${quote?'Aponte a câmera ou toque no botão. Você vê as fotos, confirma e paga o sinal.':'Aponte a câmera ou toque no botão para ver como está o pedido.'}</p></div>
+      <span class="btn">${quote?'Aprovar orçamento':'Ver pedido'}</span>
+    </div>
+    <div class="foot"><span>${STORE.name} · ${STORE.site}</span><span>Página 1 de 1</span></div>
+  </div>`;
+}
+
+
+function totals(quote){
+  const sub = ITEMS.reduce((s,i)=>s+i.qty*i.unit,0);
+  const disc = quote ? 1000 : 0, ship = 1500;
+  const fee = quote ? 0 : Math.round((sub+ship)*0.05);
+  const total = sub - disc + ship + fee;
+  return {sub,disc,ship,fee,total,half:Math.round(total/2)};
+}
+function sheetB(){
+  const quote = S.kind==='quote';
+  const t = totals(quote);
+  const steps = quote
+    ? [['Aprovar','pelo link abaixo','now'],['Sinal',brl(t.half),''],['Produção','até 05/12',''],['Entrega','no seu endereço','']]
+    : [['Confirmado','22/11','done'],['Pagamento','link no WhatsApp','now'],['Pronto','a partir de 25/11',''],['Retirada','no ateliê','']];
+  return `<div class="sheet b">
+    <div class="cover">
+      <div class="top">
+        <div class="mark"><div class="logo">${STORE.initial}</div><div><b>${STORE.name}</b><span>${STORE.handle} · ${STORE.phone}</span></div></div>
+        <div class="tag">${quote?'Orçamento':'Pedido'} nº ${quote?'0012':'0058'}<small>${quote?'Feito em 22/11/2026':'22/11/2026 às 15:02'}</small></div>
+      </div>
+      <div class="hello">
+        <div><h1>${quote?'Joana, separei as peças<br>que conversamos.':'Joana, seu pedido<br>está confirmado.'}</h1>
+          <p>${quote?'Confira as fotos e os valores. Se estiver tudo certo, é só aprovar pelo link no fim da página.':'Obrigada pela compra! Aqui está tudo o que você levou e o que falta.'}</p></div>
+        <div class="big"><small>Total</small><strong>${brl(t.total)}</strong><br>${quote?'<span class="valid">Vale até 29/11</span>':'<span class="status">Pagamento pendente</span>'}</div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="grid">${ITEMS.map(i=>`<div class="card">${i.img?`<img src="${i.img}" alt="">`:'<div class="ph">sem foto</div>'}
+        <div><b>${i.name}</b>${i.detail?`<div class="d">${i.detail}</div>`:''}${i.add?`<div class="add">${i.add.replace(/\s+R\$\s/,' · R$\u00a0')}</div>`:''}
+        <div class="p">${i.qty>1?`<em>${i.qty} × ${brl(i.unit)}</em>`:''}<strong>${brl(i.qty*i.unit)}</strong></div></div></div>`).join('')}</div>
+      <div class="mid">
+        <div class="facts">
+          <div><h3>Para</h3><p>Joana Martins</p><p class="sub">(11) 91234-5678</p></div>
+          <div><h3>${quote?'Entrega':'Retirada'}</h3>${quote?'<p>Rua das Flores, 120, ap. 32</p><p class="sub">Vila Mariana · São Paulo</p>':'<p>No ateliê</p><p class="sub">Rua do Ateliê, 45 · São Paulo</p>'}</div>
+          <div class="wide"><h3>${quote?'Pagamento':'Observações'}</h3><p>${quote?'Pix, cartão em até 3x ou dinheiro na retirada.':'Retirar das 10h às 18h. Avise no WhatsApp quando estiver a caminho.'}</p></div>
+          ${quote?'<div class="wide"><h3>Observações</h3><p>Gravação feita à mão, as letras podem variar um pouco. Embalagem com laço na cor da loja.</p></div>':''}
+        </div>
+        <div class="sum">
+          <div><span class="m">Peças</span><span>${brl(t.sub)}</span></div>
+          ${t.disc?`<div><span class="m">Cupom PRIMEIRACOMPRA</span><span class="neg">− ${brl(t.disc)}</span></div>`:''}
+          <div><span class="m">Entrega</span><span>${brl(t.ship)}</span></div>
+          ${t.fee?`<div><span class="m">Taxa do cartão</span><span>${brl(t.fee)}</span></div>`:''}
+          <div class="total"><span>Total</span><span>${brl(t.total)}</span></div>
+          ${quote?`<div class="split"><div><span>Sinal para começar</span><b>${brl(t.half)}</b></div><div><span class="m">Na entrega</span><span>${brl(t.total-t.half)}</span></div></div>`:''}
+        </div>
+      </div>
+      <div class="steps">${steps.map(([b,sp,c])=>`<div class="step ${c}"><b>${b}</b><span>${sp}</span></div>`).join('')}</div>
+      <div class="approve" style="margin-top:8mm">
+        <div class="qr">${qr()}</div>
+        <div><h4>${quote?'Aprove em um toque':'Acompanhe seu pedido'}</h4>
+          <p>${quote?'Aponte a câmera para o código ou toque no botão. Você confirma as peças e paga o sinal pelo Pix ou cartão.':'Aponte a câmera para o código ou toque no botão para ver cada etapa.'}</p>
+          <span class="btn">${quote?'Aprovar orçamento':'Ver meu pedido'}<small>${STORE.site}</small></span></div>
+      </div>
+      <div class="trust"><span>${STORE.name}</span><span>Troca em até 7 dias</span><span>WhatsApp ${STORE.phone}</span><span>${STORE.site}</span></div>
+    </div>
+  </div>`;
+}
+
+
+function sheetC(){
+  const quote = S.kind==='quote';
+  const t = totals(quote);
+  const brand = STORE.wordmark ? '<div class="wm"><span class="w">ESLA</span><span class="s">SEMIJOIAS</span></div>' : `<div class="mark"><div class="logo">${STORE.initial}</div><b>${STORE.name}</b></div>`;
+  return `<div class="sheet c"><div class="band">
+    <div class="top">
+      ${brand}
+      <div class="meta"><b>nº ${quote?'0012':'0058'}</b><br>${quote?'22/11/2026':'22/11/2026 às 15:02'}</div>
+    </div>
+    <h1>${quote?'Orçamento':'Pedido confirmado'}</h1>
+    <p class="lead">${quote?'Vale até 29/11/2026 · fica pronto em até 7 dias depois do sinal':'Pagamento pendente · retirada a partir de 25/11'}</p></div>
+    <div class="lines">${ITEMS.map(i=>`<div class="line">${i.img?`<img src="${i.img}" alt="">`:'<div class="ph"></div>'}
+      <div><b>${i.name}</b><span>${[i.detail, i.add ? i.add.replace(/^\+\s*/,'').replace(/\s+R\$.*/,'') : ''].filter(Boolean).join(' · ')}</span></div>
+      <div class="v">${brl(i.qty*i.unit)}${i.qty>1?`<small>${i.qty} × ${brl(i.unit)}</small>`:''}</div></div>`).join('')}</div>
+    <div class="totals">
+      <div><span>Peças</span><span>${brl(t.sub)}</span></div>
+      ${t.disc?`<div><span>Cupom</span><span>− ${brl(t.disc)}</span></div>`:''}
+      <div><span>Entrega</span><span>${brl(t.ship)}</span></div>
+      ${t.fee?`<div><span>Taxa do cartão</span><span>${brl(t.fee)}</span></div>`:''}
+      <div class="t"><span>Total</span><b>${brl(t.total)}</b></div>
+      ${quote?`<div class="s"><span>Sinal para começar</span><span>${brl(t.half)}</span></div>`:''}
+    </div>
+    <div class="info">
+      <div><h3>Para</h3><p>Joana Martins</p><p>(11) 91234-5678</p></div>
+      <div><h3>${quote?'Entrega':'Retirada'}</h3>${quote?`<p>Rua das Flores, 120, ap. 32</p><p>${STORE.city}</p>`:'<p>No ateliê, das 10h às 18h</p><p>Rua do Ateliê, 45</p>'}</div>
+      <div><h3>Pagamento</h3>${quote?`<p>Pix ou cartão em até 3x</p><p>${S.store==='esla'?'5% de desconto no Pix':'Gravação feita à mão'}</p>`:'<p>Cartão em até 3x</p><p>Pendente</p>'}</div>
+    </div>
+    <div class="go">${qr()}<p><b>${quote?'Para aprovar, aponte a câmera':'Para acompanhar, aponte a câmera'}</b>ou acesse <a>${STORE.site}/${quote?'o/0012':'p/0058'}</a></p></div>
+    <div class="foot">${''}</div>
+    <div class="trust" style="display:flex;justify-content:space-between;color:var(--muted);font-size:8.3pt;padding-top:8px"><span>${STORE.name} · ${STORE.handle}</span><span>WhatsApp ${STORE.phone}</span></div>
+  </div>`;
+}
+
+function sheetD(){
+  const quote = S.kind==='quote';
+  const t = totals(quote);
+  const brand = STORE.wordmark ? '<div class="wm"><span class="w">ESLA</span><span class="s">SEMIJOIAS</span></div>' : `<div class="mark"><div class="logo">${STORE.initial}</div><b>${STORE.name}</b></div>`;
+  return `<div class="sheet c d"><div class="band">
+    <div class="top">
+      ${brand}
+      <div class="tag">Nº ${quote?'0012':'0058'}<small>${quote?'Feito em 22/11/2026':'22/11/2026 às 15:02'}</small></div>
+    </div></div>
+    <div class="hello">
+      <div><h1>${quote?'Orçamento':'Pedido confirmado'}</h1>
+        <p>Para Joana Martins · ${ITEMS.reduce((n,i)=>n+i.qty,0)} peças${quote?'':' · retirada a partir de 25/11'}</p></div>
+      <div class="big"><small>Total</small><strong>${brl(t.total)}</strong><br>${quote?'<span class="valid">Vale até 29/11</span>':'<span class="status">Pagamento pendente</span>'}</div>
+    </div>
+    <div class="lines">${ITEMS.map(i=>`<div class="line">${i.img?`<img src="${i.img}" alt="">`:'<div class="ph"></div>'}
+      <div><b>${i.name}</b><span>${[i.detail, i.add ? i.add.replace(/^\+\s*/,'').replace(/\s+R\$.*/,'') : ''].filter(Boolean).join(' · ')}</span></div>
+      <div class="v">${brl(i.qty*i.unit)}${i.qty>1?`<small>${i.qty} × ${brl(i.unit)}</small>`:''}</div></div>`).join('')}</div>
+    <div class="totals">
+      <div><span>Peças</span><span>${brl(t.sub)}</span></div>
+      ${t.disc?`<div><span>Cupom</span><span>− ${brl(t.disc)}</span></div>`:''}
+      <div><span>Entrega</span><span>${brl(t.ship)}</span></div>
+      ${t.fee?`<div><span>Taxa do cartão</span><span>${brl(t.fee)}</span></div>`:''}
+      <div class="t"><span>Total</span><b>${brl(t.total)}</b></div>
+      ${quote?`<div class="s"><span>Sinal para começar</span><span>${brl(t.half)}</span></div>`:''}
+    </div>
+    <div class="info">
+      <div><h3>Para</h3><p>Joana Martins</p><p>(11) 91234-5678</p></div>
+      <div><h3>${quote?'Entrega':'Retirada'}</h3>${quote?`<p>Rua das Flores, 120, ap. 32</p><p>${STORE.city}</p>`:'<p>No ateliê, das 10h às 18h</p><p>Rua do Ateliê, 45</p>'}</div>
+      <div><h3>Pagamento</h3>${quote?`<p>Pix ou cartão em até 3x</p><p>${S.store==='esla'?'5% de desconto no Pix':'Gravação feita à mão'}</p>`:'<p>Cartão em até 3x</p><p>Pendente</p>'}</div>
+    </div>
+    <div class="cta">
+      ${qr()}
+      <div><h4>${quote?'Gostou? Aprove pelo link':'Acompanhe seu pedido'}</h4><p>${quote?'Aponte a câmera ou toque no botão. Você vê as fotos, confirma e paga o sinal.':'Aponte a câmera ou toque no botão para ver como está o pedido.'}</p></div>
+      <span class="btn">${quote?'Aprovar orçamento':'Ver pedido'}</span>
+    </div>
+    <div class="foot">${''}</div>
+    <div class="trust" style="display:flex;justify-content:space-between;color:var(--muted);font-size:8.3pt;padding-top:8px"><span>${STORE.name} · ${STORE.handle}</span><span>WhatsApp ${STORE.phone}</span></div>
+  </div>`;
+}
+
+function qr(){
+  let seed = 7; const rnd = () => (seed = (seed*9301+49297)%233280)/233280;
+  const n=21, c=3; let r='';
+  const finder=(x,y)=>`<rect x="${x*c}" y="${y*c}" width="${7*c}" height="${7*c}" fill="var(--ink)"/><rect x="${x*c+c}" y="${y*c+c}" width="${5*c}" height="${5*c}" fill="#fff"/><rect x="${x*c+2*c}" y="${y*c+2*c}" width="${3*c}" height="${3*c}" fill="var(--ink)"/>`;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const inF=(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);
+    if(!inF&&rnd()>.52) r+=`<rect x="${x*c}" y="${y*c}" width="${c}" height="${c}"/>`;
+  }
+  return `<svg width="64" height="64" viewBox="0 0 ${n*c} ${n*c}" fill="var(--ink)">${r}${finder(0,0)}${finder(n-7,0)}${finder(0,n-7)}</svg>`;
+}
+
+function syncBar(){
+  for(const id of ['kind','view','ver','store']) document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle('on',b.dataset.v===S[id]));
+  document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',+b.dataset.i===S.color));
+  const a=document.getElementById('download'); a.href=pdfPath(); a.setAttribute('download',fileName());
+}
+function render(){
+  syncBar();
+  STORE = STORES[S.store];
+  ITEMS = S.store==='esla' ? ESLA_ITEMS : AURORA_ITEMS;
+  const root = document.documentElement;
+  for(const k of ['--accent','--accent-soft','--gold','--band','--head','--body','--muted','--line']) root.style.removeProperty(k);
+  const [a,s] = COLORS[S.color];
+  root.style.setProperty('--accent',a); root.style.setProperty('--accent-soft',s);
+  if(STORE.theme) for(const [k,v] of Object.entries(STORE.theme)) root.style.setProperty(k,v);
+  document.body.classList.toggle('esla', S.store==='esla');
+  document.getElementById('colorWrap').hidden = !!STORE.theme;
+  const st = document.getElementById('stage');
+  const doc = () => S.ver==='d' ? sheetD() : S.ver==='c' ? sheetC() : S.ver==='b' ? sheetB() : sheet();
+  if(S.view==='a4'){ st.innerHTML = doc(); return; }
+  const quote = S.kind==='quote';
+  st.innerHTML = `<div class="phone"><div class="chat"><div class="chat-top">Joana Martins</div>
+    <div class="msg"><div class="thumb">${doc()}</div>
+      <div class="msg-file"><i>PDF</i><div>${quote?'Orcamento-0012':'Pedido-0058'}-Atelie-Aurora.pdf<small>1 página · 180 kB</small></div></div>
+      <div class="text">${quote?'Oi, Joana! Segue o orçamento das peças. Vale até 29/11. Pra aprovar é só tocar no link no fim da página.':'Oi, Joana! Seu pedido está confirmado, segue o resumo.'}</div>
+      <div class="time">15:04</div></div></div></div>`;
+  const thumb = st.querySelector('.thumb'), sh = thumb.querySelector('.sheet');
+  sh.style.transform = `scale(${thumb.clientWidth / sh.offsetWidth})`;
+}
+
+document.getElementById('colors').innerHTML = COLORS.map((c,i)=>`<button class="sw${i===0?' on':''}" data-i="${i}" style="background:${c[0]}" aria-label="Cor ${i+1}"></button>`).join('');
+document.getElementById('colors').onclick = e => { const b=e.target.closest('.sw'); if(!b) return; S.color=+b.dataset.i; document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b)); render(); };
+for(const id of ['kind','view','ver','store']) document.getElementById(id).onclick = e => {
+  const b=e.target.closest('button'); if(!b) return; S[id]=b.dataset.v;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); render();
+};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrine carregando</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=Cormorant+Garamond:wght@500;600&display=swap">
+<style>
+:root{--fg:240 10% 4%;--mf:240 4% 46%;--border:240 6% 90%;--bg:0 0% 98%;--ok:142 60% 36%}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:hsl(var(--bg));color:hsl(var(--fg));-webkit-font-smoothing:antialiased}
+.doc{max-width:1320px;margin:0 auto;padding:40px 16px 80px}
+.doc>h1{font:800 30px/1.15 Sora,sans-serif;letter-spacing:-.02em}
+.doc>p{margin-top:10px;max-width:760px;color:hsl(var(--mf));font-size:15px;line-height:1.55}
+.sec-t{font:700 13px Inter;text-transform:uppercase;letter-spacing:.08em;color:hsl(var(--mf));margin:40px 0 16px}
+.row{display:flex;gap:28px;flex-wrap:wrap}
+.cap{margin-top:12px;max-width:270px;font-size:13px;line-height:1.45;color:hsl(var(--mf))}.cap b{display:block;color:hsl(var(--fg));font-size:14px;margin-bottom:2px}
+.ctl{display:flex;gap:8px;margin-top:12px}
+.ctl button{height:34px;padding:0 14px;border-radius:8px;border:1px solid hsl(240 6% 84%);background:#fff;font:600 13px Inter;cursor:pointer}
+
+/* phone */
+.phone{width:270px;height:560px;border:9px solid #121214;border-radius:38px;overflow:hidden;background:#fbf9f6;position:relative;font-family:Inter}
+.sb{height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:10px;font-weight:600;background:#fbf9f6}
+.url{margin:0 10px 6px;background:#ececee;border-radius:99px;font-size:10px;text-align:center;padding:5px;color:#333}
+.notice{background:#111;color:#fafafa;font-size:9px;text-align:center;padding:5px 8px;letter-spacing:.06em}
+.hd{text-align:center;padding:12px 0;border-bottom:1px solid #ece6de;font:500 18px/1 "Cormorant Garamond",serif;letter-spacing:.3em}
+.banner{height:130px;background:linear-gradient(150deg,hsl(35 30% 88%),hsl(28 22% 70%));display:flex;align-items:flex-end;padding:12px;color:#fff;font:600 19px/1.05 "Cormorant Garamond",serif}
+.st{padding:12px 12px 6px;font:600 16px "Cormorant Garamond",serif}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px}
+.card{background:#fff;border-radius:8px;overflow:hidden;border:1px solid #eee6db}
+.card i{display:block;height:82px;background:linear-gradient(160deg,hsl(35 25% 90%),hsl(30 18% 80%))}
+.card span{display:block;padding:6px 8px 2px;font-size:10px;font-weight:600}.card em{display:block;padding:0 8px 7px;font-size:10px;font-style:normal;color:#555}
+
+/* loading */
+.bar{position:absolute;top:26px;left:0;right:0;height:2px;background:transparent;z-index:3}
+.bar i{display:block;height:100%;background:#111;width:0;transition:width .6s ease}
+.sk{background:linear-gradient(90deg,#efebe5 0%,#f7f4ef 40%,#efebe5 80%);background-size:300% 100%;animation:sh 1.6s ease-in-out infinite;border-radius:8px}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:0 0}}
+.msgbox{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;z-index:2}
+.msg{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #e7e1d8;border-radius:99px;padding:8px 14px;font-size:11.5px;font-weight:500;color:#2b2b2b;min-height:34px}
+.msg .dot{width:6px;height:6px;border-radius:99px;background:#111;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+.msg span{transition:opacity .35s}
+.msg span.out{opacity:0}
+
+/* closed */
+.closed{position:absolute;inset:26px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:6px;background:#fbf9f6}
+.closed .logo{font:500 18px/1 "Cormorant Garamond",serif;letter-spacing:.3em;margin-bottom:22px}
+.closed h3{font:600 26px/1.1 "Cormorant Garamond",serif}
+.closed p{font-size:11.5px;color:#666;line-height:1.5;max-width:200px}
+.wa{margin-top:18px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:99px;background:#111;color:#fff;font-size:12px;font-weight:600}
+.wa svg{width:15px;height:15px}
+.retry{margin-top:14px;font-size:10.5px;color:#888;display:flex;align-items:center;gap:6px}
+.retry .dot{width:5px;height:5px;border-radius:99px;background:#999;animation:pulse 1.2s infinite}
+
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-top:44px}
+.notes h4{font:700 14px Inter;margin-bottom:8px}
+.notes ul{padding-left:18px;font-size:14px;line-height:1.55;color:hsl(240 4% 30%)}.notes li{margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){.sk,.msg .dot,.retry .dot{animation:none}}
+</style>
+</head>
+<body>
+<div class="doc">
+  <h1>Vitrine carregando</h1>
+  <p>O que a cliente vê enquanto a loja abre. Ela nunca vê página de erro nem tela do servidor: ou a loja aparece na hora, ou aparece o esqueleto da loja com mensagens que mudam, ou, se não abrir de jeito nenhum, o nome da loja com "Voltamos logo" e o WhatsApp da dona. Loja de exemplo, de ninguém.</p>
+
+  <h2 class="sec-t">Ao vivo</h2>
+  <div class="row">
+    <div>
+      <div class="phone" id="live"></div>
+      <div class="ctl"><button type="button" data-run="fast">Abriu em 4 s</button><button type="button" data-run="slow">Demorou</button><button type="button" data-run="fail">Não abriu</button></div>
+    </div>
+    <div class="cap" style="max-width:420px;margin-top:0"><b>Como a espera parece menor</b>
+      O nome da loja aparece logo de cara, então ela sabe que chegou no lugar certo. O desenho da loja em cinza ocupa a tela e brilha devagar. A barra fina no topo anda sempre, mais rápida no começo. As mensagens trocam a cada 2 segundos e dizem o que está acontecendo. Passando de 10 segundos, a mensagem admite a demora com calma. Se em 25 segundos não abrir, vem a tela de "Voltamos logo", que continua tentando sozinha.</div>
+  </div>
+
+  <h2 class="sec-t">Cada momento</h2>
+  <div class="row">
+    <div><div class="phone" id="s-ok"></div><p class="cap"><b>Quase sempre: abre na hora</b>A última versão da loja fica guardada e sai na hora. Se a loja mudou, a nova vem por trás.</p></div>
+    <div><div class="phone" id="s-load"></div><p class="cap"><b>Primeira visita do dia</b>Nome da loja, esqueleto e "Separando as peças".</p></div>
+    <div><div class="phone" id="s-slow"></div><p class="cap"><b>Passou de 10 segundos</b>"Está levando um pouquinho mais hoje. Já já abre."</p></div>
+    <div><div class="phone" id="s-fail"></div><p class="cap"><b>Não abriu em 25 segundos</b>Nome da loja, o WhatsApp dela para a venda não se perder, e nova tentativa sozinha.</p></div>
+  </div>
+
+  <div class="notes">
+    <div><h4>Como lê</h4><ul>
+      <li>Nada em inglês, nenhum código de erro, nenhuma marca do servidor. Para a cliente, quem fala é a loja.</li>
+      <li>Mensagens na ordem: Abrindo a loja, Separando as peças, Arrumando a vitrine, Quase pronto.</li>
+      <li>Depois de 10 segundos: "Está levando um pouquinho mais hoje. Já já abre."</li>
+      <li>Sem abrir em 25 segundos: "Voltamos logo", "A loja está se arrumando e abre em instantes.", o botão "Falar com a loja no WhatsApp" e "Tentando de novo sozinho". Quando abre, a loja aparece no lugar, sem ela tocar em nada.</li>
+      <li>Com o celular pedindo menos movimento, o brilho e o pulso param.</li>
+    </ul></div>
+    <div><h4>Por trás</h4><ul>
+      <li>Precisa da vitrine fora do Render: na Vercel a página sai de lá sempre, e o Render só é chamado por trás. Hoje, se o Render cai, é ele quem responde à cliente, e não temos como trocar essa página.</li>
+      <li>Cada loja guarda a última versão que abriu (nome, logo, cores, WhatsApp, peças). Abre com ela na hora e atualiza por trás; se a API não responder, continua mostrando a guardada.</li>
+      <li>Sem versão guardada (primeira visita ou loja nova), a página sai na hora com o esqueleto, e as peças chegam depois, sem trocar de página.</li>
+      <li>Erro inesperado em qualquer página cai na mesma tela de "Voltamos logo", com nova tentativa a cada 8 segundos.</li>
+      <li>A API do Shop no Starter do Render (US$ 7) acaba com a primeira visita lenta do dia; o resto vale com ou sem.</li>
+    </ul></div>
+  </div>
+</div>
+<script>
+const WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>';
+const MSGS = ['Abrindo a loja','Separando as peças','Arrumando a vitrine','Quase pronto'];
+const SLOW = 'Está levando um pouquinho mais hoje. Já já abre.';
+const chrome = `<div class="sb"><span>9:41</span><span>●●● ▮</span></div><div class="url">🔒 sualoja.com.br</div>`;
+const store = () => `${chrome}<div class="notice">FRETE GRÁTIS ACIMA DE R$ 199</div><div class="hd">ATELIÊ LUME</div>
+  <div class="banner">Coleção de verão</div><div class="st">Novidades</div>
+  <div class="grid">${['Anel solitário','Brinco gota','Colar ponto de luz','Pulseira elos'].map((n,i)=>`<div class="card"><i></i><span>${n}</span><em>R$ ${[89,69,119,99][i]},90</em></div>`).join('')}</div>`;
+const loading = (msg, pct) => `${chrome}<div class="bar"><i style="width:${pct}%"></i></div><div class="notice" style="color:#111">.</div><div class="hd">ATELIÊ LUME</div>
+  <div class="sk" style="height:130px;border-radius:0"></div><div style="padding:12px"><div class="sk" style="height:14px;width:40%"></div></div>
+  <div class="grid">${[0,1,2,3].map(()=>`<div><div class="sk" style="height:82px"></div><div class="sk" style="height:9px;width:70%;margin-top:7px"></div><div class="sk" style="height:9px;width:40%;margin-top:5px"></div></div>`).join('')}</div>
+  <div class="msgbox"><div class="msg" role="status" aria-live="polite"><i class="dot"></i><span>${msg}</span></div></div>`;
+const closed = () => `${chrome}<div class="closed"><div class="logo">ATELIÊ LUME</div><h3>Voltamos logo</h3><p>A loja está se arrumando e abre em instantes.</p>
+  <span class="wa">${WA}Falar com a loja no WhatsApp</span><span class="retry"><i class="dot"></i>Tentando de novo sozinho</span></div>`;
+
+document.getElementById('s-ok').innerHTML = store();
+document.getElementById('s-load').innerHTML = loading(MSGS[1], 45);
+document.getElementById('s-slow').innerHTML = loading(SLOW, 82);
+document.getElementById('s-fail').innerHTML = closed();
+
+const live = document.getElementById('live');
+let timers = [];
+function run(kind){
+  timers.forEach(clearTimeout); timers = [];
+  live.innerHTML = loading(MSGS[0], 0);
+  const bar = () => live.querySelector('.bar i'), span = () => live.querySelector('.msg span');
+  const pctAt = s => Math.round(92 * (1 - Math.exp(-s / 6)));
+  const say = text => { const sp = span(); if (!sp || sp.textContent === text) return; sp.classList.add('out'); timers.push(setTimeout(() => { const s2 = span(); if (s2) { s2.textContent = text; s2.classList.remove('out'); } }, 350)); };
+  const end = kind === 'fast' ? 4 : kind === 'slow' ? 14 : 25;
+  for (let s = 0; s <= end; s++) timers.push(setTimeout(() => {
+    if (s === end) {
+      if (kind === 'fail') { live.innerHTML = closed(); timers.push(setTimeout(() => run('fail'), 8000)); return; }
+      const b = bar(); if (b) b.style.width = '100%';
+      timers.push(setTimeout(() => { live.innerHTML = store(); }, 400)); return;
+    }
+    const b = bar(); if (b) b.style.width = pctAt(s) + '%';
+    if (s >= 10) say(SLOW); else if (s % 2 === 0) say(MSGS[Math.min(s / 2, MSGS.length - 1)]);
+  }, s * 1000));
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-run]'); if (b) run(b.dataset.run); });
+run('slow');
+</script>
+</body>
+</html>

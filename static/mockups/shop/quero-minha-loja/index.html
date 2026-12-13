@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Começar no Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+  :root{
+    --bg:#0d0d11; --panel:#16161d; --panel-2:#1c1c24; --panel-3:#24242d;
+    --line:#26262e; --line-2:#333340;
+    --fg:#fafafa; --muted:#a1a1aa; --faint:#71717a;
+    --primary:#ffffff; --primary-ink:#0d0d11;
+    /* acento monocromático do Shop: branco no escuro. Sem verde, sem dourado. */
+    --ac:#ffffff; --ac-soft:rgba(255,255,255,.09); --ac-line:rgba(255,255,255,.22);
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(760px 460px at 80% -8%,rgba(255,255,255,.05) 0%,transparent 55%),var(--bg);
+    color:var(--fg);line-height:1.5;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1060px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:34px 60px}
+  .kicker{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  h1{font-size:clamp(23px,4.6vw,32px);margin:9px 0 5px;letter-spacing:-.025em;font-weight:800}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 26px;max-width:62ch}
+  .cols{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+  @media (max-width:780px){.cols{grid-template-columns:1fr}}
+  .colhdr{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 4px 11px;display:flex;align-items:center;gap:8px}
+  .colhdr .n{margin-left:auto;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--muted)}
+
+  .card{background:linear-gradient(180deg,#17171e,#121218);border:1px solid var(--line-2);border-radius:22px;padding:24px;box-shadow:0 40px 80px -50px #000}
+  .row1{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .nm{font-size:17px;font-weight:600}
+  .toggle{display:inline-flex;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .toggle button{font:inherit;font-size:12px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:5px 13px;cursor:pointer}
+  .toggle button[aria-pressed="true"]{background:var(--fg);color:var(--primary-ink)}
+  .price{display:flex;align-items:baseline;gap:5px}
+  .price .c{color:var(--muted);font-size:16px;font-weight:600}.price .v{font-size:50px;font-weight:800;letter-spacing:-.04em;line-height:1}.price .per{color:var(--muted);font-size:14px}
+  .pnote{color:var(--faint);font-size:12.5px;margin:6px 0 18px}
+  .feats{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:11px}
+  .feats li{display:flex;align-items:center;gap:11px;font-size:13.5px}.feats li.bold{font-weight:650}
+  .feats .ck{width:20px;height:20px;border-radius:50%;background:var(--ac-soft);border:1px solid var(--ac-line);display:grid;place-items:center;flex:none;color:var(--fg);font-size:11px}
+  .cta{width:100%;font:inherit;font-size:15.5px;font-weight:700;background:var(--primary);color:var(--primary-ink);border:0;border-radius:13px;padding:15px;cursor:pointer;transition:.18s;display:flex;align-items:center;justify-content:center;gap:8px}
+  .cta:hover{transform:translateY(-1px);box-shadow:0 14px 30px -14px rgba(255,255,255,.45)}
+  .cta .arw{transition:.2s}.cta:hover .arw{transform:translateX(3px)}
+  .cta-note{text-align:center;color:var(--faint);font-size:12px;margin-top:11px}
+
+  .inbox{background:linear-gradient(180deg,#15151b,#0f0f14);border:1px solid var(--line);border-radius:22px;padding:13px;min-height:260px}
+  .req{background:var(--panel-2);border:1px solid var(--line-2);border-radius:14px;padding:13px;margin-bottom:10px;animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+  .req .r1{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .req .ava{width:30px;height:30px;border-radius:9px;background:var(--panel-3);border:1px solid var(--line-2);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--fg);flex:none}
+  .req .store{font-weight:650;font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .req .badge{margin-left:auto;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--fg);border:1px solid rgba(255,255,255,.2);white-space:nowrap}
+  .req .meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:12px;padding-left:40px}.req .meta .pill{color:var(--faint)}
+  .req .act{margin-top:11px;padding-left:40px;display:flex;gap:8px}
+  .req .act button{font:inherit;font-size:12px;font-weight:600;border-radius:9px;padding:8px 13px;cursor:pointer;border:1px solid var(--line-2);background:var(--panel-3);color:var(--fg)}
+  .req .act .lib{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+  .empty{color:var(--faint);font-size:13px;text-align:center;padding:60px 14px;line-height:1.7}.empty .big{font-size:24px;display:block;margin-bottom:8px;opacity:.5}
+
+  /* WIZARD */
+  .scrim{position:fixed;inset:0;background:rgba(5,5,7,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;z-index:30;animation:fade .2s}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .wz{background:linear-gradient(180deg,#191921,#131319);border:1px solid var(--line-2);border-radius:22px;width:100%;max-width:440px;box-shadow:0 40px 110px -40px #000;overflow:hidden;animation:rise .3s cubic-bezier(.2,.9,.3,1.1)}
+  @keyframes rise{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
+  .wz-top{display:flex;align-items:center;gap:12px;padding:16px 18px 0}
+  .wz-back{width:30px;height:30px;border-radius:9px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--muted);display:grid;place-items:center;cursor:pointer;flex:none}
+  .wz-back:hover{color:var(--fg)}.wz-back[hidden]{display:none}
+  .wz-bar{flex:1;height:5px;border-radius:999px;background:var(--panel-3);overflow:hidden}
+  .wz-fill{height:100%;background:var(--fg);border-radius:999px;transition:width .4s cubic-bezier(.3,.8,.3,1)}
+  .wz-step{font-size:11.5px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums;flex:none}
+  .wz-body{padding:22px 24px 24px;min-height:230px}
+  .wz-pane{animation:slideIn .32s cubic-bezier(.2,.9,.3,1.05)}
+  @keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+  .wz-ico{width:42px;height:42px;border-radius:12px;background:var(--panel-3);border:1px solid var(--line-2);display:grid;place-items:center;color:var(--fg);margin-bottom:13px}
+  .wz-ico svg{width:21px;height:21px}
+  .wz-q{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
+  .wz-hint{color:var(--muted);font-size:13px;margin:0 0 16px}
+  .wz-flabel{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin:0 0 6px 2px}
+  .wz-inwrap{display:flex;align-items:center;background:var(--panel-2);border:1px solid var(--line-2);border-radius:13px;padding:0 15px;transition:.15s}
+  .wz-inwrap:focus-within{border-color:#52525f;box-shadow:0 0 0 3px rgba(255,255,255,.08);background:#1e1e26}
+  .wz-pre{color:var(--muted);font-size:17px;font-weight:700;margin-right:11px;padding-right:11px;border-right:1px solid var(--line-2)}
+  .wz-inwrap input{flex:1;min-width:0;background:transparent;border:0;color:var(--fg);font:inherit;font-size:18px;font-weight:500;padding:16px 0;outline:none}
+  .wz-inwrap input::placeholder{color:#55555c;font-weight:400}
+  .wz-gap{height:11px}
+  .wz-err{font-size:11.5px;color:#e0867c;margin:5px 2px 0;min-height:14px;font-weight:500}
+
+  .wz-prev{margin-top:16px;border:1px solid var(--line-2);border-radius:13px;overflow:hidden;background:#101015}
+  .wz-prev-chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#17171d;border-bottom:1px solid var(--line)}
+  .wz-prev-chrome .d{width:7px;height:7px;border-radius:50%;background:#2c2c34}
+  .wz-prev-url{margin-left:8px;font-size:11.5px;color:var(--muted);font-family:ui-monospace,monospace}.wz-prev-url b{color:var(--fg);font-weight:600}
+  .wz-prev-body{padding:14px;display:flex;align-items:center;gap:11px}
+  .wz-prev-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#3a3a44,#23232b);display:grid;place-items:center;color:var(--fg);font-weight:800;font-size:14px;flex:none}
+  .wz-prev-title{font-weight:700;font-size:15px;letter-spacing:-.01em}
+  .wz-prev-sub{color:var(--faint);font-size:11.5px;display:flex;align-items:center;gap:5px;margin-top:1px}
+  .wz-prev-sub .dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.6)}
+
+  .wz-actions{display:flex;flex-direction:column;gap:9px;margin-top:20px}
+  .wz-next{width:100%;font:inherit;font-size:15.5px;font-weight:700;background:var(--primary);color:var(--primary-ink);border:0;border-radius:13px;padding:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+  .wz-next:disabled{opacity:.38;cursor:default}
+  .wz-next:not(:disabled):hover{filter:brightness(.93)}
+  .wz-next .arw{transition:.2s}.wz-next:not(:disabled):hover .arw{transform:translateX(3px)}
+  .wz-skip{background:transparent;border:0;color:var(--muted);font:inherit;font-size:13px;padding:4px;cursor:pointer}.wz-skip:hover{color:var(--fg)}
+  .wz-tip{text-align:center;color:var(--faint);font-size:11px;margin-top:2px}.wz-tip b{color:var(--muted)}
+
+  .wz-done{padding:30px 24px 26px;text-align:center}
+  .wz-check{width:60px;height:60px;border-radius:50%;background:var(--ac-soft);border:1px solid var(--ac-line);color:var(--fg);display:grid;place-items:center;margin:0 auto 16px;animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
+  .wz-check svg{width:30px;height:30px}
+  .wz-done h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0 0 5px}
+  .wz-done p{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .wz-done .next{background:var(--panel-2);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:9px;text-align:left;margin-bottom:14px}
+
+  .foot{margin-top:24px;font-size:12px;color:var(--faint);line-height:1.65;border-top:1px solid var(--line);padding-top:16px}.foot b{color:var(--muted);font-weight:600}
+</style>
+
+<div class="wrap">
+  <div class="kicker">Shop · gancho do "Quero minha loja"</div>
+  <h1>Um pedido que parece um grande player</h1>
+  <p class="sub">Uma pergunta por vez, com progresso e a sua vitrine tomando forma na hora. No fim, cai no seu Hub como solicitação. Clique no botão.</p>
+
+  <div class="cols">
+    <div>
+      <div class="colhdr">Na landing do Shop</div>
+      <div class="card">
+        <div class="row1"><span class="nm">Loja</span>
+          <span class="toggle"><button id="tM" aria-pressed="true" onclick="cycle('mensal')">Mensal</button><button id="tA" aria-pressed="false" onclick="cycle('anual')">Anual</button></span></div>
+        <div class="price"><span class="c">R$</span><span class="v" id="price">150</span><span class="per">/mês</span></div>
+        <div class="pnote" id="pnote">No plano mensal</div>
+        <ul class="feats">
+          <li><span class="ck">✓</span>Catálogo, busca e sacola</li>
+          <li><span class="ck">✓</span>Produtos e variações, com foto</li>
+          <li><span class="ck">✓</span>Domínio próprio com cadeado</li>
+          <li class="bold"><span class="ck">✓</span>Sem taxa por venda</li>
+        </ul>
+        <button class="cta" onclick="openWz()">Quero minha loja <span class="arw">→</span></button>
+        <div class="cta-note">Comece grátis · a gente ativa sua loja</div>
+      </div>
+    </div>
+    <div>
+      <div class="colhdr">No seu Hub <span class="n" id="count">0</span></div>
+      <div class="inbox" id="inbox"><div class="empty" id="empty"><span class="big">✉</span>As solicitações chegam aqui.<br>Faça um pedido ao lado pra ver.</div></div>
+    </div>
+  </div>
+  <p class="foot" id="foot"></p>
+</div>
+
+<div class="scrim" id="scrim" hidden><div class="wz" id="wz"></div></div>
+
+<script>
+  const IC={
+    user:'<circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0114 0"/>',
+    tag:'<path d="M3 3h7l11 11-7 7L3 10V3z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+    phone:'<path d="M21 16.5v2.6a2 2 0 01-2.2 2 19 19 0 01-8.3-3 18.6 18.6 0 01-5.7-5.7 19 19 0 01-3-8.4A2 2 0 013.8 2h2.6a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L7.3 9.7a15 15 0 005.7 5.7l1.1-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/>',
+    check:'<path d="M20 6L9 17l-5-5"/>'
+  };
+  const ico=(p,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||1.8}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+
+  const STEPS=[
+    {ic:IC.tag, q:'Qual o nome da sua loja?', hint:'Dá pra mudar depois.', preview:true,
+      fields:[{key:'loja', ph:'Ex.: Ateliê da Dani', required:true}]},
+    {ic:IC.phone, q:'Quase no ar', hint:'Seu nome e um WhatsApp pra ativar.',
+      fields:[
+        {key:'nome', label:'Seu nome', ph:'Ex.: Dani', required:true},
+        {key:'zap', label:'WhatsApp', pre:'+55', ph:'(11) 9 9999-9999', mode:'tel', required:true},
+        {key:'email', label:'E-mail (opcional)', ph:'voce@email.com', mode:'email'},
+      ]},
+  ];
+
+  let cyc='mensal', step=0;
+  const data={nome:'',loja:'',zap:'',email:''};
+  const $=id=>document.getElementById(id);
+  function cycle(c){cyc=c;$('tM').setAttribute('aria-pressed',c==='mensal');$('tA').setAttribute('aria-pressed',c==='anual');$('price').textContent=c==='mensal'?'150':'125';$('pnote').textContent=c==='mensal'?'No plano mensal':'No anual, sai por R$ 125/mês';}
+  function slug(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,22);}
+  function digits(v){return (v||'').replace(/\D/g,'');}
+  function maskPhone(v){const d=digits(v).slice(0,11);if(!d)return '';if(d.length<=2)return '('+d;if(d.length<=3)return '('+d.slice(0,2)+') '+d.slice(2);if(d.length<=7)return '('+d.slice(0,2)+') '+d.slice(2,3)+' '+d.slice(3);return '('+d.slice(0,2)+') '+d.slice(2,3)+' '+d.slice(3,7)+'-'+d.slice(7);}
+  function initials(s){return s.replace(/[^A-Za-zÀ-ÿ ]/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'•';}
+  function esc(s){return String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));}
+
+  function openWz(){step=0;data.nome=data.loja=data.zap=data.email='';$('scrim').hidden=false;render();}
+  function closeWz(){$('scrim').hidden=true;}
+  const multi=s=>s.fields.length>1;
+
+  function render(){
+    const s=STEPS[step], pct=Math.round(step/STEPS.length*100);
+    const fields=s.fields.map(f=>`
+      ${multi(s)?`<label class="wz-flabel">${f.label}</label>`:''}
+      <div class="wz-inwrap">${f.pre?`<span class="wz-pre">${f.pre}</span>`:''}<input data-key="${f.key}" inputmode="${f.mode||'text'}" placeholder="${f.ph}" autocomplete="off" value="${esc(data[f.key])}"></div>
+      <div class="wz-err" data-err="${f.key}"></div>
+    `).join('<div class="wz-gap"></div>');
+    const optionalStep=!s.fields.some(f=>f.required);
+    $('wz').innerHTML=`
+      <div class="wz-top">
+        <button class="wz-back" ${step===0?'hidden':''} onclick="back()" aria-label="Voltar">${ico('<path d="M15 18l-6-6 6-6"/>')}</button>
+        <div class="wz-bar"><div class="wz-fill" style="width:${pct}%"></div></div>
+        <span class="wz-step">${step+1} / ${STEPS.length}</span>
+      </div>
+      <div class="wz-body"><div class="wz-pane">
+        <div class="wz-ico">${ico(s.ic)}</div>
+        <h2 class="wz-q">${s.q}</h2>
+        <p class="wz-hint">${s.hint}</p>
+        ${fields}
+        ${s.preview?`<div class="wz-prev"><div class="wz-prev-chrome"><span class="d"></span><span class="d"></span><span class="d"></span><span class="wz-prev-url"><b id="pvUrl">sualoja</b>.shop</span></div><div class="wz-prev-body"><div class="wz-prev-logo" id="pvLogo">•</div><div><div class="wz-prev-title" id="pvTitle">Sua loja</div><div class="wz-prev-sub"><span class="dot"></span>vitrine no ar em minutos</div></div></div></div>`:''}
+        <div class="wz-actions">
+          <button class="wz-next" id="wznext" onclick="next()">${step===STEPS.length-1?'Enviar meu pedido':'Continuar'} <span class="arw">→</span></button>
+          ${optionalStep?`<button class="wz-skip" onclick="finish()">Pular e enviar</button>`:`<div class="wz-tip">aperte <b>Enter</b> pra continuar</div>`}
+        </div>
+      </div></div>`;
+    $('wz').querySelectorAll('input[data-key]').forEach((inp,idx)=>{
+      inp.addEventListener('input',()=>{if(inp.dataset.key==='zap'){inp.value=maskPhone(inp.value);data.zap=inp.value;}else{data[inp.dataset.key]=inp.value;}validate();if(s.preview)updatePreview();});
+      inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();next();}});
+      if(idx===0)setTimeout(()=>inp.focus(),120);
+    });
+    if(s.preview)updatePreview();
+    validate();
+  }
+  function updatePreview(){const v=data.loja.trim();$('pvTitle').textContent=v||'Sua loja';$('pvUrl').textContent=slug(v)||'sualoja';$('pvLogo').textContent=v?initials(v):'•';}
+  const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function fieldErr(key){const v=(data[key]||'').trim();if(key==='zap'){const n=digits(v).length;if(n>0&&n<10)return 'Número incompleto';}if(key==='email'){if(v&&!EMAIL_RE.test(v))return 'E-mail inválido';}return '';}
+  function validate(){const s=STEPS[step];let bad=false;s.fields.forEach(f=>{const err=fieldErr(f.key);const el=$('wz').querySelector('[data-err="'+f.key+'"]');if(el)el.textContent=err;if(err||(f.required&&!data[f.key].trim()))bad=true;});$('wznext').disabled=bad;}
+  function back(){if(step>0){step--;render();}}
+  function next(){const s=STEPS[step];if(s.fields.some(f=>f.required && !data[f.key].trim()))return;if(step<STEPS.length-1){step++;render();}else finish();}
+
+  function finish(){
+    $('wz').innerHTML=`
+      <div class="wz-done">
+        <div class="wz-check">${ico(IC.check,2.4)}</div>
+        <h2>Pronto, ${esc(data.nome.split(' ')[0]||'tudo certo')}.</h2>
+        <p>A <b style="color:var(--fg)">${esc(data.loja||'sua loja')}</b> está na fila.</p>
+        <div class="next"><span style="color:var(--fg)">●</span> A gente te chama no WhatsApp pra ativar.</div>
+        <button class="wz-next" onclick="closeWz()">Fechar</button>
+      </div>`;
+    addToHub();
+  }
+
+  let n=0;
+  function addToHub(){
+    n++;$('empty')?.remove();
+    const loja=data.loja||'Loja sem nome', nome=data.nome||'Sem nome', zap=data.zap?('+55 '+data.zap):'WhatsApp não informado';
+    const el=document.createElement('div');el.className='req';
+    el.innerHTML=`<div class="r1"><span class="ava">${esc(initials(loja))}</span><span class="store">${esc(loja)}</span><span class="badge">Nova</span></div>
+      <div class="meta"><span>${esc(nome)}</span><span>${esc(zap)}</span><span class="pill">Loja · ${cyc}</span><span class="pill">agora</span></div>
+      <div class="act"><button class="lib" onclick="libera(this)">Liberar produto</button><button onclick="contato(this)">Marquei contato</button></div>`;
+    $('inbox').prepend(el);$('count').textContent=n;
+  }
+  function contato(b){const x=b.closest('.req').querySelector('.badge');x.textContent='Em contato';x.style.cssText='background:rgba(255,255,255,.05);color:var(--muted);border-color:var(--line-2)';}
+  function libera(b){const r=b.closest('.req'),x=r.querySelector('.badge');x.textContent='Liberada';x.style.cssText='background:rgba(255,255,255,.14);color:var(--fg);border-color:rgba(255,255,255,.3)';r.querySelector('.act').innerHTML='<span style="color:var(--fg);font-size:12.5px;font-weight:600">✓ Loja ativada no Hub</span>';}
+
+  $('scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeWz();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWz();});
+  $('foot').innerHTML=`<b>O loop:</b> wizard de 3 passos → cai no Hub como <b>solicitação Nova</b> → você faz <b>Marquei contato</b> e <b>Liberar produto</b>. O Shop nunca cria conta: quem nasce conta é o Hub.`;
+</script>
+
+</body>
+</html>
