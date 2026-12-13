@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR" data-icons="local">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics Hub</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Analytics Hub</h1>
+    <p>O gestor decide com o dado da frota inteira e confia nele. <b>Tudo se liga</b>: a pane chega à preventiva, ao checklist, à peça, ao pneu, a quem fez e ao parceiro, e cada número abre os registros que o somam. Oito pilares, cada um responde uma pergunta de negócio. Base: a <a href="/docs/truck/produto/propostas/analytics-hub">proposta do Analytics Hub</a> e o <a href="/docs/truck/produto/propostas/socorro-inteligencia">socorro no hub</a>. Dados ilustrativos de uma transportadora com 186 veículos em três bases.</p>
+    <div class="meta"><span>Em revisão · 13/12/2026</span><span>Notebook 1440, tablet deitado 1180, celular 390</span><span>Só tokens do tema Truck, claro e escuro</span><span>Gráficos: paleta de 4 séries validada para daltonismo, com legenda e tabela</span></div>
+    <nav class="toc">
+      <a href="#capa"><b>0</b>Capa</a><a href="#disp"><b>1</b>Disponibilidade</a><a href="#custo"><b>2</b>Custo</a><a href="#ofi"><b>3</b>Oficina</a><a href="#prev"><b>4</b>Prevenção</a><a href="#qual"><b>5</b>Qualidade</a><a href="#pes"><b>6</b>Pessoas</a><a href="#pneu"><b>7</b>Pneus e peças</a><a href="#parc"><b>8</b>Parceiros</a><a href="#drill"><b>D</b>Do número ao registro</a><a href="#fichas"><b>F</b>Fichas</a><a href="#entender"><b>E</b>Entender o número</a><a href="#config"><b>C</b>Configurar e simular</a><a href="#celular"><b>M</b>Celular</a><a href="#confirmar"><b>?</b>Para confirmar</a>
+    </nav>
+  </div>
+
+  <div class="why2"><div class="box" style="grid-column:1/-1"><h3>A gramática de toda tela</h3><ol>
+    <li><b>Veredito</b> em 5 segundos: até 4 números, cada um com a meta, a variação contra o mês anterior e o selo de confiança.</li>
+    <li><b>O que mudou</b>: até 3 avisos com prova, que abrem os registros. Nunca repetem o número do veredito.</li>
+    <li><b>História central</b>: um gráfico dominante que explica o veredito.</li>
+    <li><b>Diagnóstico</b>: o porquê, em duas colunas.</li>
+    <li><b>Ação</b>: a tabela com o que fazer, ordenada pelo que mais pesa. Todo número, barra, ponto e linha abre o nível de baixo.</li>
+  </ol></div></div>
+
+  <section class="sc" id="capa"><h2><span class="tag">0</span>Capa · o que precisa da minha atenção</h2>
+    <p class="why">A capa não repete os pilares: diz <b>por que ir a cada um</b>. No topo, a projeção do mês contra o orçamento, que a controladoria só descobre no dia 30. Depois, o que mudou com prova e um sinal por pilar, com a meta.</p>
+    <div class="states" data-for="capa"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Com dados</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="refetch">Trocando filtro</button><button data-s="vazio">Vazio que ensina</button><button data-s="poucos">Poucos dados</button><button data-s="incompleto">Dado incompleto</button><button data-s="perm">Sem permissão</button><button data-s="erro">Erro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices">
+      <div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="capa" class="hub" data-hub="capa" device="web" section="none" console eyebrow="Analytics" title="Capa" width="1440" height="900"><div data-render="capa"></div></fx-app></div>
+      <div class="dv full"><div class="devlabel">Tablet deitado · 1180 × 820 · mesma capa, pilares em 2 colunas</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="capa-tablet" class="hub" data-hub="capa" device="tablet-l" section="none" console eyebrow="Analytics" title="Capa"><div data-render="capaT" data-device="tablet-l" data-state="ok"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="disp"><h2><span class="tag">1</span>Disponibilidade · quantos veículos posso pôr na estrada?</h2>
+    <p class="why">A parada conta <b>desde a pane na estrada</b>, não desde a abertura da OS. O contrato com cada embarcador vira meta: a transportadora vê o risco de multa antes de ser cobrada. O mapa mostra o trecho que mais quebra.</p>
+    <div class="states" data-for="disp"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Com dados</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="refetch">Trocando filtro</button><button data-s="vazio">Vazio que ensina</button><button data-s="poucos">Poucos dados</button><button data-s="incompleto">Dado incompleto</button><button data-s="perm">Sem permissão</button><button data-s="erro">Erro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="disp" class="hub" data-hub="disp" device="web" section="none" console eyebrow="Analytics" title="Disponibilidade" width="1440" height="1640"><div data-render="disp"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="custo"><h2><span class="tag">2</span>Custo · onde está o dinheiro e o que compensa?</h2>
+    <p class="why">Três coisas que ninguém mostra: <b>a hora de trocar o veículo</b> (o custo por km passa o de um novo), <b>o dinheiro deixado na garantia</b> e <b>quanto custa esperar</b>, em reais, por motivo.</p>
+    <div class="states" data-for="custo"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Com dados</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="refetch">Trocando filtro</button><button data-s="vazio">Vazio que ensina</button><button data-s="poucos">Poucos dados</button><button data-s="incompleto">Dado incompleto</button><button data-s="perm">Sem permissão</button><button data-s="erro">Erro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="custo" class="hub" data-hub="custo" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="1640"><div data-render="custo"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="ofi"><h2><span class="tag">3</span>Oficina · onde a oficina perde tempo?</h2>
+    <p class="why">O tempo da OS separado em espera e mão na obra, com o motivo de cada pausa. E o que a preventiva vira quando é planejamento: <b>a carga das próximas 4 semanas contra a capacidade dos turnos</b>, a tempo de reforçar a equipe ou terceirizar.</p>
+    <div class="states" data-for="ofi"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Com dados</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="refetch">Trocando filtro</button><button data-s="vazio">Vazio que ensina</button><button data-s="poucos">Poucos dados</button><button data-s="incompleto">Dado incompleto</button><button data-s="perm">Sem permissão</button><button data-s="erro">Erro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="ofi" class="hub" data-hub="ofi" device="web" section="none" console eyebrow="Analytics" title="Oficina" width="1440" height="1600"><div data-render="ofi"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="prev"><h2><span class="tag">4</span>Prevenção · estou evitando a quebra ou apagando incêndio?</h2>
+    <p class="why">A pane evitável em reais, pelo sinal que avisou antes: preventiva vencida, item reprovado no checklist sem OS, retrabalho ou pneu no limite. <b>O checklist que virou quebra</b> fecha o ciclo que nenhum concorrente fecha.</p>
+    <div class="states" data-for="prev"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Com dados</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="refetch">Trocando filtro</button><button data-s="vazio">Vazio que ensina</button><button data-s="poucos">Poucos dados</button><button data-s="incompleto">Dado incompleto</button><button data-s="perm">Sem permissão</button><button data-s="erro">Erro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="prev" class="hub" data-hub="prev" device="web" section="none" console eyebrow="Analytics" title="Prevenção" width="1440" height="1600"><div data-render="prev"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="qual"><h2><span class="tag">5</span>Qualidade · o serviço fica bem feito?</h2>
+    <p class="why">Falha que se repete no mesmo componente é problema estrutural. O retrabalho aparece <b>por oficina e por prestador de socorro</b>, com o mesmo critério para a própria e para a terceira.</p>
+    <div class="states" data-for="qual"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Com dados</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="refetch">Trocando filtro</button><button data-s="vazio">Vazio que ensina</button><button data-s="poucos">Poucos dados</button><button data-s="incompleto">Dado incompleto</button><button data-s="perm">Sem permissão</button><button data-s="erro">Erro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="qual" class="hub" data-hub="qual" device="web" section="none" console eyebrow="Analytics" title="Qualidade" width="1440" height="1480"><div data-render="qual"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="pes"><h2><span class="tag">6</span>Pessoas · a equipe dá conta?</h2>
+    <p class="why">Começa no coletivo: capacidade por turno e <b>para onde vai o tempo que não é mão na obra</b>. Sem ranking de pessoas; o tempo de cada um só aparece para a gestão, com permissão.</p>
+    <div class="states" data-for="pes"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Com dados</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="refetch">Trocando filtro</button><button data-s="vazio">Vazio que ensina</button><button data-s="poucos">Poucos dados</button><button data-s="incompleto">Dado incompleto</button><button data-s="perm">Sem permissão</button><button data-s="erro">Erro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="pes" class="hub" data-hub="pes" device="web" section="none" console eyebrow="Analytics" title="Pessoas" width="1440" height="1420"><div data-render="pes"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="pneu"><h2><span class="tag">7</span>Pneus e peças · os materiais rendem e estão onde precisam?</h2>
+    <p class="why">Pneu e peça são dinheiro e decisão de compra. <b>A peça que vale ter em estoque</b> (a falta que mais parou veículo, e em quantos dias o estoque se paga), o dinheiro parado, o preço subindo acima da inflação e a carcaça que podia recapar.</p>
+    <div class="states" data-for="pneu"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Com dados</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="refetch">Trocando filtro</button><button data-s="vazio">Vazio que ensina</button><button data-s="poucos">Poucos dados</button><button data-s="incompleto">Dado incompleto</button><button data-s="perm">Sem permissão</button><button data-s="erro">Erro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="pneu" class="hub" data-hub="pneu" device="web" section="none" console eyebrow="Analytics" title="Pneus e peças" width="1440" height="1560"><div data-render="pneu"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="parc"><h2><span class="tag">8</span>Parceiros · quem trabalha comigo entrega?</h2>
+    <p class="why">O diferencial do ecossistema. A transportadora compara oficinas terceiras e prestadores de socorro; <b>o embarcador vê cada transportadora no nível que ela concedeu</b>; e todos se comparam com a mediana de empresas parecidas, sem nunca ver o número de outra empresa.</p>
+    <div class="states" data-for="parc"><span class="sgl">Visão</span><button data-s="ok" aria-pressed="true">Oficinas e socorro</button><button data-s="emb">Visão do embarcador</button><button data-s="eco">Ecossistema</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="refetch">Trocando filtro</button><button data-s="vazio">Vazio que ensina</button><button data-s="poucos">Poucos dados</button><button data-s="incompleto">Dado incompleto</button><button data-s="perm">Sem permissão</button><button data-s="erro">Erro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="parc" class="hub" data-hub="parc" device="web" section="none" console eyebrow="Analytics" title="Parceiros" width="1440" height="1300"><div data-render="parc"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="drill"><h2><span class="tag">D</span>Do número ao registro</h2>
+    <p class="why">Três níveis, sempre os mesmos: <b>o número abre a composição, a parte abre os registros, o registro abre o detalhe</b>. O trilho no topo mostra o caminho, os filtros vêm junto e a lista soma exatamente o número de onde veio. "Ver em Custo" abre o mesmo recorte em outro pilar.</p>
+    <div class="states" data-for="drill"><span class="sgl">Caminho</span><button data-s="comp" aria-pressed="true">1 Composição</button><button data-s="lista">2 Os registros</button><button data-s="reg">3 O chamado</button><button data-s="cross">Ver em Custo</button><span class="br"></span><span class="sgl">E se não der</span><button data-s="listavazia">Nenhum registro no recorte</button><button data-s="muitos">Lista longa</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="drill" class="hub" data-hub="prev" device="web" section="none" console eyebrow="Prevenção" title="Panes evitáveis" width="1440" height="900"><div data-render="drill"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="fichas"><h2><span class="tag">F</span>Fichas · tudo o que se liga a uma coisa</h2>
+    <p class="why">O drill-down chega aos registros; a ficha mostra <b>tudo o que se liga</b> a um veículo, componente, peça, pneu ou parceiro, numa tela. A do veículo é a vitrine: custo por km de pneu, peça, mão de obra e socorro, panes e as evitáveis, a vida dele em transportadoras e bases, a preventiva, os checklists e a hora de trocar.</p>
+    <div class="states" data-for="ficha"><span class="sgl">Ficha</span><button data-s="veiculo" aria-pressed="true">Veículo</button><button data-s="componente">Componente</button><button data-s="peca">Peça</button><button data-s="pneu">Pneu</button><button data-s="parceiro">Parceiro</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="novo">Veículo novo, pouca história</button><button data-s="perm">Sem custo</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="ficha" class="hub" data-hub="fichas" device="web" section="none" console eyebrow="Fichas" title="SUZ4E21" width="1440" height="1060"><div data-render="ficha"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="entender"><h2><span class="tag">E</span>Entender o número</h2>
+    <p class="why">A tela se explica sem manual. <b>"Por que este número?"</b> mostra a conta com os valores reais. O "i" de cada indicador traz a definição em linguagem do pátio e a decisão que apoia. O "?" da barra do topo abre o guia (3 a 5 passos, um elemento aceso por vez) e o glossário.</p>
+    <div class="states" data-for="ent"><span class="sgl">Abrir</span><button data-s="porque" aria-pressed="true">Por que este número?</button><button data-s="info">Definição no "i"</button><button data-s="guia1">Guia · passo 1</button><button data-s="guia3">Guia · passo 3</button><button data-s="glossario">Glossário</button><button data-s="nudge">Primeira visita</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="ent" class="hub" data-hub="custo" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="900"><div data-render="ent"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="config"><h2><span class="tag">C</span>Configurar, simular e perguntar</h2>
+    <p class="why"><b>Qualidade do dado</b> mostra o que falta completar e onde. <b>Metas e alertas</b> avisam por desvio, além de vencimento. O <b>simulador</b> compara trocar o veículo agora ou daqui a 6 meses. <b>Perguntar</b> responde em português e sempre cita os registros e o selo de confiança: sem registro, sem resposta.</p>
+    <div class="states" data-for="cfg"><span class="sgl">Tela</span><button data-s="dados" aria-pressed="true">Qualidade do dado</button><button data-s="metas">Metas e alertas</button><button data-s="alerta">Novo alerta</button><button data-s="sim">Simulador: trocar o veículo</button><button data-s="ask">Perguntar</button><span class="br"></span><span class="sgl">E se não der</span><button data-s="asknao">Pergunta sem registro</button><button data-s="simsem">Simulador sem custo do novo</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 960</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="cfg" class="hub" data-hub="dados" device="web" section="none" console eyebrow="Analytics" title="Qualidade do dado" width="1440" height="960"><div data-render="cfg"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="celular"><h2><span class="tag">M</span>Celular</h2>
+    <p class="why">No celular, o hub é <b>veredito e avisos</b>: a capa, o veredito de cada pilar e a lista de registros. Gráfico grande fica no notebook. Tocar mostra o valor; o segundo toque abre o nível de baixo.</p>
+    <div class="states" data-for="cel"><span class="sgl">Tela</span><button data-s="capa" aria-pressed="true">Capa</button><button data-s="pilar">Um pilar</button><button data-s="lista">Os registros</button><button data-s="pilares">Trocar de pilar</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="erro">Sem conexão</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices">
+      <div class="dv"><div class="devlabel">Celular · estado escolhido</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="cel" class="hub" data-hub="capa" device="phone" section="none" console eyebrow="Analytics" title="Capa"><div data-render="cel" data-device="phone"></div></fx-app></div>
+      <div class="dv"><div class="devlabel">Celular · um pilar</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="cel-pilar" class="hub" data-hub="prev" device="phone" section="none" console eyebrow="Analytics" title="Prevenção"><div data-render="celFix" data-device="phone" data-state="pilar"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="confirmar"><h2><span class="tag">?</span>Para confirmar</h2>
+    <div class="why2"><div class="box" style="grid-column:1/-1"><ol>
+      <li><b>Hub como área separada,</b> com menu próprio (Capa, 8 pilares, Fichas, Qualidade do dado) e "Voltar ao sistema", como aprovado em julho. No celular, a troca de pilar é uma folha de baixo.</li>
+      <li><b>Selo de confiança discreto:</b> um ícone ao lado do número quando o dado está completo; o texto "baseado em 78% das OS" só aparece quando falta dado.</li>
+      <li><b>Cores dos gráficos:</b> quatro séries fixas (azul, laranja, verde-água, amarelo) validadas para daltonismo, sempre com legenda e "Ver como tabela". Status continua só com ícone e texto.</li>
+      <li><b>Valor da hora parada</b> por tipo de veículo (R$ 1.000 no rodotrem dos exemplos) e o <b>custo de um veículo novo</b> por tipo: os dois em Metas e alertas.</li>
+      <li><b>Benchmark do ecossistema</b> com pelo menos 5 empresas no grupo; com menos, a tela diz quantas faltam e não mostra a mediana.</li>
+      <li><b>Perguntar</b> responde só com registros; o que não tem registro vira "não sei" com o motivo.</li>
+    </ol></div></div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>
