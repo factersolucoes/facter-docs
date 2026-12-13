@@ -114,6 +114,107 @@ Cada pilar ganha uma camada de socorro na própria tela, seguindo as 4 camadas (
 
 Entram no resumo semanal que já existe: panes da semana e custo real, panes evitáveis novas (com o sinal), veículos com risco de pane, e o prestador que mais atrasou. Cada número leva à tela.
 
+## A experiência
+
+Indicador certo numa tela confusa não decide nada. Esta parte vale para o socorro e serve de molde para o hub inteiro.
+
+### Quem abre o hub, com qual pergunta, e onde chega
+
+| Quem | Pergunta | Onde chega | Em 30 segundos sabe |
+| --- | --- | --- | --- |
+| **Dono ou diretor** | Quanto as panes me custam e quanto disso era evitável? | Capa do hub, pelo e-mail de segunda | Custo real do mês, a parte evitável e a tendência |
+| **Gestor de manutenção** | Onde agir esta semana? | Prevenção | Veículos com risco de pane e o sinal de cada um |
+| **Coordenador da torre** | O socorro está chegando no tempo? | Operacional | Tempo para chegar contra a meta e a etapa que atrasa |
+| **Financeiro** | O que paguei a mais? | Financeiro | Cobrado contra aprovado, por prestador |
+| **Embarcador** | Qual transportadora para mais? | Ativos, visão do ecossistema | Panes por 100 mil km por transportadora |
+| **Prestador** | Como meus clientes me veem? | A própria nota | Os quatro números, iguais aos que o cliente vê |
+
+### Do número ao chamado: drill-down
+
+Todo número é uma porta. O caminho é sempre o mesmo, em 3 níveis, e nunca termina num beco:
+
+1. **O número** (R$ 48.200 em panes evitáveis) abre **a composição**: as partes que somam o número, cada uma clicável (preventiva vencida R$ 26 mil, retrabalho R$ 12 mil…).
+2. **A parte** abre **a lista dos chamados** que a compõem, com os filtros herdados, ordenada pelo que mais pesa.
+3. **O chamado** abre **a linha do tempo**, com a OS, o veículo, o prestador e o sinal que o classificou.
+
+Regras:
+
+- **Um trilho no topo** mostra o caminho ("Prevenção › Panes evitáveis › Preventiva vencida › 12 chamados"), e cada passo volta para ele.
+- **Voltar devolve a tela como estava:** filtros, rolagem e a parte aberta.
+- **Os filtros vivem no endereço:** o link copiado abre a mesma visão para quem tem permissão.
+- **Todo gráfico é clicável:** a barra, a fatia, o ponto no mapa e a linha da tabela levam ao nível de baixo.
+- **Entre pilares:** a pane evitável no Financeiro tem "Ver na Prevenção", que abre o mesmo recorte.
+- **A soma bate:** a lista de chamados soma exatamente o número de onde veio. O teste com números conhecidos cobre isso.
+
+### A tela se explica: guia, definição e "por que este número"
+
+- **Guia da tela** (padrão do ecossistema): o "?" na barra do topo abre o tour de 3 a 5 passos e o glossário "O que é cada coisa". Na primeira visita, um aviso pequeno uma vez só. Quem já viu recebe só o ponto de "o que mudou".
+- **Cada indicador tem um "i"** que abre a definição desta página em linguagem do pátio, sem fórmula, e a decisão que ele apoia.
+- **"Por que este número?"** mostra a conta com os valores reais: "R$ 48.200 = socorro R$ 12.100 + OS R$ 8.900 + 26 h paradas × R$ 1.000 + perdas R$ 1.200".
+- **Poucos dados não viram percentual:** com menos de 5 chamados, a tela mostra "3 de 4" e avisa que é pouco para concluir.
+- **O vazio ensina:** sem a hora parada configurada, o custo real não aparece, e a tela diz o que falta e leva à configuração.
+
+### O que mudou: avisos com prova
+
+No topo de cada tela, até 3 avisos sobre o que mudou de verdade em relação ao período anterior: "Panes evitáveis subiram R$ 8 mil, puxadas por preventiva vencida em 4 rodotrens". Cada aviso abre os chamados que o provam. A regra é escrita e testada: só aparece mudança acima de um limite e com dados suficientes, para não virar ruído. O aviso não repete o número que o veredito já mostra.
+
+### Metas, alertas e rotina
+
+- **Metas da empresa** em cada indicador (tempo para chegar, resolvido na 1ª ida, panes por 100 mil km), desenhadas como banda no gráfico e como barra contra a meta no veredito.
+- **Alertas que chegam sem abrir o hub:** chamado sem despacho além do limite, atraso, peça de kit fora há mais de 2 dias, pane repetida, pane evitável nova. Cada um com limite configurável e para quem vai.
+- **E-mail de segunda** (já existente) com a parte do socorro, e **relatório do mês em PDF** para a diretoria e para o embarcador, no nível concedido.
+
+### Comparar e simular
+
+- **Comparar:** com o período anterior e com o mesmo período do ano passado; dois prestadores, duas bases ou duas transportadoras lado a lado.
+- **Simular o carro de socorro:** no mapa de panes, a pessoa põe uma base nova, e a tela mostra quanto o tempo para chegar teria caído com as panes do período.
+- **Simular própria ou terceirizada:** quantos chamados por mês fazem uma equipe própria se pagar, com o custo real dos dois lados.
+
+### Filtros e visões salvas
+
+- Chips contextuais do hub: período, base, transportadora, prestador, sintoma, tipo de veículo e "incluir informados". O "geral" de cada chip fica em muted.
+- Período padrão: últimos 30 dias, no fuso da empresa.
+- **Visões salvas** por pessoa ("Rodotrens da base Três Lagoas"), que podem ser compartilhadas por link.
+
+### Exportar e compartilhar
+
+- A tabela de ação exporta em planilha, sem os campos que a pessoa não pode ver: sem `cost.view`, não sai custo.
+- Toda exportação fica registrada, com quem e quando.
+
+### Confiança no dado
+
+- **Atualizado às 14:32** no canto de cada tela.
+- **Qualidade do dado:** quantos chamados estão sem km, sem a hora da pane, informados pela torre ou com chegada fora do raio. Um número com dado incompleto leva a marca e diz quanto falta.
+- **Correção não apaga:** corrigir um chamado é um estorno com autor, e os indicadores se refazem pelo evento.
+
+### Desempenho
+
+As metas do repositório valem aqui: indicador em menos de 300 ms com cache frio, com 100 mil OS.
+
+- **Tabelas de agregação por evento:** por dia, organização, base, prestador, sintoma e veículo. A tela nunca varre o histórico.
+- **Mediana e p90 sem varrer:** a duração de cada etapa fica gravada por chamado numa tabela de fatos com índice, e o percentil sai por consulta com plano testado (sem `Seq Scan` e sem `Sort` em memória).
+- **Mapa leve:** as panes chegam agrupadas por região conforme o zoom, nunca milhares de pontos.
+- **Lista do drill-down por cursor**, até 100 por página, e o próximo nível pré-carregado quando o mouse passa sobre o número.
+- **Trocar filtro mantém a tela anterior** com opacidade reduzida até chegar o novo dado, sem piscar o skeleton.
+- **Cache por chave de filtro**, começando pelo `orgId`.
+- **Cada tela tem orçamento medido no CI:** tempo da consulta (teste de plano) e peso do pacote do hub, que só carrega quando é aberto.
+
+### Celular e tablet
+
+- **No celular, o veredito e os avisos:** os números grandes e o que mudou, cada um levando à lista de chamados. Gráfico grande fica para o notebook.
+- **Sem hover:** tocar no gráfico mostra o valor, e o toque seguinte abre o nível de baixo.
+- **Tablet deitado:** veredito e história central lado a lado.
+
+### Acessível e legível
+
+- A cor nunca é o único sinal: status sempre com ícone e texto.
+- Algarismos tabulares, contraste conferido no tema claro e no escuro.
+- Todo gráfico tem "Ver como tabela", que também atende leitor de tela e teclado.
+
+### Todos os estados
+
+Carregando (skeleton só na primeira vez), vazio (o que vai aparecer aqui e quando), poucos dados, sem permissão (o que falta e quem concede), erro (tentar de novo, sem código técnico) e dado incompleto (a marca e quanto falta).
+
 ## Fatos que precisam existir para isso
 
 Tudo isto já está nos fatos da [descoberta](./socorro-mecanico.md#os-fatos-que-precisam-ser-gravados-desde-o-primeiro-dia), mais estes:
@@ -134,3 +235,5 @@ Tudo isto já está nos fatos da [descoberta](./socorro-mecanico.md#os-fatos-que
 3. **Comparação anônima no ecossistema:** entra no lançamento? Mínimo de 5 empresas?
 4. **Motorista:** não mostrar panes por motorista (risco de virar culpa e de boicote ao registro), ou mostrar só para a gestão?
 5. **Página do socorro no pilar Operacional,** com o socorro também espalhado nos outros pilares?
+6. **Simuladores** (base nova no mapa, própria ou terceirizada) entram junto?
+7. **A experiência vira padrão do hub inteiro?** Se sim, o drill-down em 3 níveis, o "por que este número", os avisos com prova e a confiança no dado ganham uma linha em `padroes/interface.md`.
