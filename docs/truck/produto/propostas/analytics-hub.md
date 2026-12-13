@@ -267,6 +267,28 @@ Todo número abre **a composição**, cada parte abre **a lista de registros** q
 - **Alertas por desvio, além de vencimento:** custo por km do veículo acima do p75 do grupo, CPK de uma marca de pneu piorando, projeção do mês passando o orçamento. Cada alerta com limite e destinatário configuráveis.
 - E-mail de segunda e relatório do mês em PDF para a diretoria e para o embarcador, no nível concedido.
 
+### Técnicas de análise
+
+Decididas em 13/12/2026. O nome técnico nunca aparece na tela; a pergunta que a técnica responde, sim.
+
+| Técnica | Responde | Onde |
+| --- | --- | --- |
+| **Ponte** (cascata) | Por que o número foi de A para B, parte por parte | Resumo de Custo; cada parte abre o drill-down |
+| **Preço contra volume** | A variação veio de comprar mais ou de pagar mais caro | Custo e Peças e estoque |
+| **Árvore de decomposição** | Onde está a causa, abrindo sozinha o ramo que mais pesa | A partir de qualquer número de custo ou de pane |
+| **Antecede e confirma** | O que avisa antes (preventiva em dia, checklist tratado) e o resultado depois (panes, custo) | Resumo de cada pilar, separados |
+| **Limite de controle** | O que é variação normal e o que saiu do padrão | Gráficos no tempo; o "o que mudou" só dispara fora da faixa |
+| **Curva de sobrevivência** | Quanto de um grupo ainda roda depois de X km | Ativos: pneus e componentes |
+| **Coorte** | Grupos que começaram juntos, comparados na mesma idade | Ativos: ciclo de vida, marcas e modelos |
+| **Pareto** | Os poucos que explicam a maior parte | Onde a concentração decide (custo por ativo, motivos de espera) |
+| **Ano anterior e sazonalidade** | O mesmo período do ano passado; safra e chuva marcadas | Opção de período em todo gráfico no tempo |
+| **Previsão com faixa** | O provável, em intervalo | Projeção do mês |
+| **Filtro cruzado** | Clicar num gráfico filtra a página inteira | Todas as páginas, com o filtro aparecendo como chip removível |
+| **Seleção no tempo** | Arrastar sobre um período para olhar só ele | Gráficos no tempo |
+| **Quadrante** | Dois indicadores cruzados, os piores num canto | Ativos: custo por km contra disponibilidade |
+| **Múltiplos pequenos** | O mesmo gráfico por grupo, na mesma escala | Parceiros: disponibilidade por transportadora |
+| **Distribuição** | A espalhada, não só a média | Tempos (chegada do socorro, tempo na oficina) |
+
 ### Comparar, simular e perguntar
 
 - Comparar com o período anterior, com o mesmo período do ano passado e com o ecossistema; duas bases, oficinas, marcas ou transportadoras lado a lado.
