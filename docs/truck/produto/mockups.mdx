@@ -488,6 +488,12 @@ Aprovado em 11/10/2026. Não é a triagem da oficina — é **despacho de incide
 
 [Ver o mockup](/telas/truck/socorro-mecanico)
 
+### Socorro mecânico · todas as pessoas
+
+Em revisão · 13/12/2026. Um chamado só, do pedido do motorista até o caminhão voltar a rodar, a partir da [descoberta do socorro](./propostas/socorro-mecanico.md). **Motorista** (celular): três perguntas, local pelo GPS, pedido guardado sem sinal, quem vem com foto e placa, nova previsão no atraso e confirmação de que voltou a rodar. **Torre**: fila com mapa, abrir pelo telefone, despachar para equipe própria ou prestador com o **kit sugerido pelo sintoma**, linha do tempo, custo e como terminou; o pedido em dobro entra no chamado existente. **Socorro terceirizado**: pedidos de vários clientes, equipes livres, aceitar ou recusar com motivo. **Socorrista** (celular): ficha do veículo, um toque por passo, usei ou não usei peça por peça do kit, custo por item e espera de aprovação acima do limite. **Gestor**: aprovar pelo celular e panes que se repetem. **Base**: peças de kit fora, com quem e há quanto tempo, conferência peça por peça e perda com motivo. **Financeiro**: fatura contra o aprovado. **Embarcador**: parados por transportadora. Indicadores (inclusive se o kit acerta) e configurações. Claro e escuro, só tokens do tema Truck.
+
+[Ver o mockup](/telas/truck/socorro) · [Ver no canvas](/telas/truck/socorro/canvas)
+
 ### Pátio da oficina — console vivo
 
 Proposta (11/10/2026). A tela da Recepção como **console vivo** (página, não diálogo): o **fluxo físico da oficina da esquerda pra direita** — **entrada** (aguardando OS, o que a Portaria deixou) → **boxes** (em manutenção, ocupação ao vivo de cada box + os livres) → **saída** (pronto pra retirada). Pulso no topo (aguardando, em manutenção, pausadas, pronto, boxes livres) e o **tempo** em cada ponto: parada desde `stopped_at` (WO-10) e o **tempo de retirada** (oficina liberou × motorista pegou) na saída. Mostra o conceito de **console em página** × o socorro, que é **console em modal**. Fatia 2 (Oficina), junto com a Portaria/Recepção.

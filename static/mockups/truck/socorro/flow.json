@@ -1,0 +1,568 @@
+{
+  "title": "Socorro mecânico",
+  "mockup": "index.html",
+  "lanes": [
+    {
+      "id": "mot",
+      "title": "Motorista"
+    },
+    {
+      "id": "torre",
+      "title": "Torre de controle"
+    },
+    {
+      "id": "desp",
+      "title": "Socorro terceirizado"
+    },
+    {
+      "id": "soc",
+      "title": "Socorrista"
+    },
+    {
+      "id": "gest",
+      "title": "Gestor"
+    },
+    {
+      "id": "base",
+      "title": "Base: kit e devoluções"
+    },
+    {
+      "id": "fin",
+      "title": "Financeiro"
+    },
+    {
+      "id": "emb",
+      "title": "Embarcador e indicadores"
+    },
+    {
+      "id": "fallback",
+      "title": "E se não der?"
+    },
+    {
+      "id": "states",
+      "title": "Estados da tela"
+    }
+  ],
+  "frames": [
+    {
+      "id": "m1",
+      "lane": "mot",
+      "label": "1 · O que aconteceu",
+      "frame": "motorista",
+      "state": "p1",
+      "hint": "Três perguntas, segurança antes de tudo"
+    },
+    {
+      "id": "m2",
+      "lane": "mot",
+      "label": "2 · Qual parou",
+      "frame": "motorista",
+      "state": "p2"
+    },
+    {
+      "id": "m3",
+      "lane": "mot",
+      "label": "3 · Onde está",
+      "frame": "motorista",
+      "state": "p3",
+      "hint": "Local pelo GPS do celular"
+    },
+    {
+      "id": "m4",
+      "lane": "mot",
+      "label": "Pedido recebido",
+      "frame": "motorista",
+      "state": "recebido"
+    },
+    {
+      "id": "m5",
+      "lane": "mot",
+      "label": "Socorro a caminho",
+      "frame": "motorista",
+      "state": "vindo",
+      "hint": "Quem vem, a placa e quando chega"
+    },
+    {
+      "id": "m6",
+      "lane": "mot",
+      "label": "Socorrista no local",
+      "frame": "motorista",
+      "state": "local"
+    },
+    {
+      "id": "m7",
+      "lane": "mot",
+      "label": "Voltou a rodar?",
+      "frame": "motorista",
+      "state": "fim",
+      "hint": "O motorista confirma; o tempo parado fecha aqui"
+    },
+    {
+      "id": "t1",
+      "lane": "torre",
+      "label": "Fila com mapa",
+      "frame": "torre",
+      "state": "fila"
+    },
+    {
+      "id": "t2",
+      "lane": "torre",
+      "label": "Abrir pelo telefone",
+      "frame": "torre",
+      "state": "abrir"
+    },
+    {
+      "id": "t3",
+      "lane": "torre",
+      "label": "Despachar com o kit",
+      "frame": "torre",
+      "state": "despachar",
+      "hint": "Kit sugerido pelo sintoma, editável"
+    },
+    {
+      "id": "t4",
+      "lane": "torre",
+      "label": "Chamado a caminho",
+      "frame": "torre",
+      "state": "sel",
+      "hint": "Linha do tempo, triagem e custo"
+    },
+    {
+      "id": "t5",
+      "lane": "torre",
+      "label": "Encerrar",
+      "frame": "torre",
+      "state": "encerrar"
+    },
+    {
+      "id": "d1",
+      "lane": "desp",
+      "label": "Pedidos e equipes",
+      "frame": "despachante",
+      "state": "fila"
+    },
+    {
+      "id": "d2",
+      "lane": "desp",
+      "label": "Aceitar com equipe e kit",
+      "frame": "despachante",
+      "state": "aceitar"
+    },
+    {
+      "id": "d3",
+      "lane": "desp",
+      "label": "No celular",
+      "frame": "despachante-celular",
+      "state": "aceitar"
+    },
+    {
+      "id": "s1",
+      "lane": "soc",
+      "label": "Meus chamados",
+      "frame": "socorrista",
+      "state": "lista"
+    },
+    {
+      "id": "s2",
+      "lane": "soc",
+      "label": "Ficha e kit",
+      "frame": "socorrista",
+      "state": "ficha",
+      "hint": "Última OS, preventiva vencida e o kit em nome dele"
+    },
+    {
+      "id": "s3",
+      "lane": "soc",
+      "label": "A caminho",
+      "frame": "socorrista",
+      "state": "caminho"
+    },
+    {
+      "id": "s4",
+      "lane": "soc",
+      "label": "Como ficou?",
+      "frame": "socorrista",
+      "state": "local"
+    },
+    {
+      "id": "s5",
+      "lane": "soc",
+      "label": "Usei ou não usei",
+      "frame": "socorrista",
+      "state": "kit",
+      "hint": "O usado vai para a OS; o resto volta"
+    },
+    {
+      "id": "s6",
+      "lane": "soc",
+      "label": "O que foi feito",
+      "frame": "socorrista",
+      "state": "registrar"
+    },
+    {
+      "id": "s7",
+      "lane": "soc",
+      "label": "Encerrado: devolver",
+      "frame": "socorrista",
+      "state": "fim"
+    },
+    {
+      "id": "g1",
+      "lane": "gest",
+      "label": "Aprovar no celular",
+      "frame": "gestor-celular",
+      "state": "aprovar"
+    },
+    {
+      "id": "g2",
+      "lane": "gest",
+      "label": "Aprovações e repetidas",
+      "frame": "gestor",
+      "state": "dados"
+    },
+    {
+      "id": "b1",
+      "lane": "base",
+      "label": "Fora da base",
+      "frame": "base",
+      "state": "pend",
+      "hint": "Com quem está e há quanto tempo"
+    },
+    {
+      "id": "b2",
+      "lane": "base",
+      "label": "Conferir peça por peça",
+      "frame": "base",
+      "state": "conferir"
+    },
+    {
+      "id": "b3",
+      "lane": "base",
+      "label": "Danificada: perda",
+      "frame": "base",
+      "state": "perda",
+      "hint": "Motivo e autor"
+    },
+    {
+      "id": "b4",
+      "lane": "base",
+      "label": "Conferida",
+      "frame": "base",
+      "state": "ok"
+    },
+    {
+      "id": "f1",
+      "lane": "fin",
+      "label": "Conferir a fatura",
+      "frame": "financeiro",
+      "state": "fatura"
+    },
+    {
+      "id": "f2",
+      "lane": "fin",
+      "label": "Contestar",
+      "frame": "financeiro",
+      "state": "contestar"
+    },
+    {
+      "id": "e1",
+      "lane": "emb",
+      "label": "Parados por transportadora",
+      "frame": "embarcador",
+      "state": "dados"
+    },
+    {
+      "id": "i1",
+      "lane": "emb",
+      "label": "Indicadores e kit",
+      "frame": "indicadores",
+      "state": "dados",
+      "hint": "Sugerido, levado, usado e devolvido"
+    },
+    {
+      "id": "c1",
+      "lane": "emb",
+      "label": "Configurações: sintomas e kits",
+      "frame": "configuracoes",
+      "state": "sint"
+    },
+    {
+      "id": "x1",
+      "lane": "fallback",
+      "label": "Sem sinal",
+      "frame": "motorista",
+      "state": "offline",
+      "hint": "O pedido sai quando o sinal volta"
+    },
+    {
+      "id": "x2",
+      "lane": "fallback",
+      "label": "Socorro atrasou",
+      "frame": "motorista",
+      "state": "atraso"
+    },
+    {
+      "id": "x3",
+      "lane": "fallback",
+      "label": "Pedido em dobro",
+      "frame": "torre",
+      "state": "dup",
+      "hint": "Entra no chamado que já existe"
+    },
+    {
+      "id": "x4",
+      "lane": "fallback",
+      "label": "Prestador recusou",
+      "frame": "torre",
+      "state": "recusado"
+    },
+    {
+      "id": "x5",
+      "lane": "fallback",
+      "label": "Passou do limite",
+      "frame": "socorrista",
+      "state": "teto"
+    },
+    {
+      "id": "x6",
+      "lane": "fallback",
+      "label": "Precisa de outra peça",
+      "frame": "socorrista",
+      "state": "peca"
+    },
+    {
+      "id": "x7",
+      "lane": "fallback",
+      "label": "Faltou peça no kit",
+      "frame": "socorrista",
+      "state": "faltou",
+      "hint": "Segunda ida contada no chamado"
+    },
+    {
+      "id": "x8",
+      "lane": "fallback",
+      "label": "Peça não voltou",
+      "frame": "base",
+      "state": "atrasada",
+      "hint": "Depois de 2 dias sobe para o gestor"
+    },
+    {
+      "id": "x9",
+      "lane": "fallback",
+      "label": "Precisa de guincho",
+      "frame": "socorrista",
+      "state": "guincho"
+    },
+    {
+      "id": "x10",
+      "lane": "fallback",
+      "label": "Cancelar com motivo",
+      "frame": "torre",
+      "state": "cancelar"
+    },
+    {
+      "id": "x11",
+      "lane": "fallback",
+      "label": "Sem sinal no socorrista",
+      "frame": "socorrista",
+      "state": "offline"
+    },
+    {
+      "id": "z1",
+      "lane": "states",
+      "label": "Carregando",
+      "frame": "torre",
+      "state": "loading"
+    },
+    {
+      "id": "z2",
+      "lane": "states",
+      "label": "Ninguém parado",
+      "frame": "torre",
+      "state": "vazio"
+    },
+    {
+      "id": "z3",
+      "lane": "states",
+      "label": "Erro",
+      "frame": "torre",
+      "state": "erro"
+    },
+    {
+      "id": "z4",
+      "lane": "states",
+      "label": "Sem permissão",
+      "frame": "torre",
+      "state": "semperm"
+    },
+    {
+      "id": "z5",
+      "lane": "states",
+      "label": "Nenhum chamado",
+      "frame": "socorrista",
+      "state": "vazio"
+    },
+    {
+      "id": "z6",
+      "lane": "states",
+      "label": "Poucos chamados",
+      "frame": "indicadores",
+      "state": "poucos"
+    }
+  ],
+  "arrows": [
+    {
+      "from": "m1",
+      "to": "m2"
+    },
+    {
+      "from": "m2",
+      "to": "m3"
+    },
+    {
+      "from": "m3",
+      "to": "m4"
+    },
+    {
+      "from": "m4",
+      "to": "m5"
+    },
+    {
+      "from": "m5",
+      "to": "m6"
+    },
+    {
+      "from": "m6",
+      "to": "m7"
+    },
+    {
+      "from": "t1",
+      "to": "t2"
+    },
+    {
+      "from": "t2",
+      "to": "t3"
+    },
+    {
+      "from": "t3",
+      "to": "t4"
+    },
+    {
+      "from": "t4",
+      "to": "t5"
+    },
+    {
+      "from": "d1",
+      "to": "d2"
+    },
+    {
+      "from": "d2",
+      "to": "d3"
+    },
+    {
+      "from": "s1",
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "to": "s3"
+    },
+    {
+      "from": "s3",
+      "to": "s4"
+    },
+    {
+      "from": "s4",
+      "to": "s5"
+    },
+    {
+      "from": "s5",
+      "to": "s6"
+    },
+    {
+      "from": "s6",
+      "to": "s7"
+    },
+    {
+      "from": "g1",
+      "to": "g2"
+    },
+    {
+      "from": "b1",
+      "to": "b2"
+    },
+    {
+      "from": "b2",
+      "to": "b3"
+    },
+    {
+      "from": "b3",
+      "to": "b4"
+    },
+    {
+      "from": "f1",
+      "to": "f2"
+    },
+    {
+      "from": "e1",
+      "to": "i1"
+    },
+    {
+      "from": "i1",
+      "to": "c1"
+    },
+    {
+      "from": "m3",
+      "to": "t1",
+      "label": "o pedido chega"
+    },
+    {
+      "from": "t3",
+      "to": "d1",
+      "label": "pedido ao prestador"
+    },
+    {
+      "from": "d2",
+      "to": "s1",
+      "label": "equipe escolhida"
+    },
+    {
+      "from": "s6",
+      "to": "g1",
+      "label": "passou do limite"
+    },
+    {
+      "from": "s7",
+      "to": "b1",
+      "label": "sobra do kit"
+    },
+    {
+      "from": "s6",
+      "to": "f1",
+      "label": "custo por item"
+    },
+    {
+      "from": "t4",
+      "to": "e1",
+      "label": "situação compartilhada"
+    }
+  ],
+  "notes": [
+    {
+      "attach": "t3",
+      "text": "As peças saem da base presas ao chamado, em nome de quem vai."
+    },
+    {
+      "attach": "s5",
+      "text": "Usado vai para a OS com custo. Não usado vira devolução pendente."
+    },
+    {
+      "attach": "m5",
+      "text": "Confere a placa antes de abrir a cabine: golpe do falso mecânico."
+    },
+    {
+      "attach": "i1",
+      "text": "Se o kit acerta, por sintoma. Daí se afina o kit de cada um."
+    }
+  ]
+}

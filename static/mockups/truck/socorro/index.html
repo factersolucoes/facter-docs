@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR" data-icons="local">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Socorro mecânico</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="socorro.css">
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Socorro mecânico</h1>
+    <p>Um chamado só, do pedido do motorista até o caminhão voltar a rodar. <b>Cada pessoa vê a parte que decide</b>: o motorista pede e acompanha, a torre despacha, o socorrista registra o que fez, o gestor aprova o que passa do limite, o financeiro confere a fatura e o embarcador vê quem está parado. Base: a <a href="/docs/truck/produto/propostas/socorro-mecanico">descoberta do socorro</a>.</p>
+    <div class="meta"><span>Em revisão · 13/12/2026</span><span>Notebook 1440, celular 390</span><span>Só tokens do tema Truck, claro e escuro</span></div>
+    <nav class="toc">
+      <a href="#motorista"><b>1</b>Motorista</a><a href="#torre"><b>2</b>Torre de controle</a><a href="#despachante"><b>3</b>Socorro terceirizado</a><a href="#socorrista"><b>4</b>Socorrista</a><a href="#gestor"><b>5</b>Gestor</a><a href="#financeiro"><b>6</b>Financeiro</a><a href="#embarcador"><b>7</b>Embarcador</a><a href="#indicadores"><b>8</b>Indicadores</a><a href="#configuracoes"><b>9</b>Configurações</a><a href="#base"><b>10</b>Base: kit e devoluções</a><a href="#nao-der"><b>E</b>E se não der?</a>
+    </nav>
+  </div>
+
+  <section class="sc" id="motorista"><h2><span class="tag">1</span>Motorista · celular</h2>
+    <p class="why">Três perguntas e o pedido sai, com o local pelo GPS do celular. Sem sinal, o pedido fica guardado e sai sozinho quando o sinal volta. Depois, a tela mostra <b>quem vem, a placa do socorro e quando chega</b>, para o motorista conferir antes de abrir a cabine.</p>
+    <div class="states" data-for="mot"><span class="sgl">Pedir</span><button data-s="p1" aria-pressed="true">1 O que aconteceu</button><button data-s="p2">2 Qual parou</button><button data-s="p3">3 Onde está</button><span class="br"></span><span class="sgl">Acompanhar</span><button data-s="recebido">Pedido recebido</button><button data-s="vindo">Socorro a caminho</button><button data-s="local">Socorrista no local</button><button data-s="fim">Voltou a rodar?</button><button data-s="guincho">Vai ser guinchado</button><span class="br"></span><span class="sgl">E se não der</span><button data-s="offline">Sem sinal</button><button data-s="atraso">Socorro atrasou</button><button data-s="erro">Pedido não saiu</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices">
+      <div class="dv"><div class="devlabel">Celular do motorista · estado escolhido</div><fx-app frame="motorista" class="drvapp" user="Josué Ferreira" device="phone" section="none"><div data-render="mot" data-device="phone"></div></fx-app></div>
+      <div class="dv"><div class="devlabel">Celular pequeno · 320 px · socorro a caminho</div><fx-app frame="motorista-320" class="drvapp" user="Josué Ferreira" device="phone" section="none" width="320"><div data-render="motFix" data-device="phone" data-state="vindo"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="torre"><h2><span class="tag">2</span>Torre de controle · notebook</h2>
+    <p class="why">Ao despachar, o sintoma sugere o <b>kit de socorro</b> e quem despacha tira ou acrescenta peças; elas saem da base presas ao chamado, em nome do socorrista. A fila de quem está parado, com o mapa ao lado. Cada linha diz <b>quem parou, o que houve e há quanto tempo</b>; o atraso aparece na linha, sem alarme. Escolher um chamado troca o mapa pelo detalhe: linha do tempo, triagem, quem vai, custo e como terminou. Um pedido pelo telefone abre no mesmo lugar; o segundo pedido do mesmo veículo entra no chamado que já existe.</p>
+    <div class="states" data-for="torre"><span class="sgl">Caminho</span><button data-s="fila" aria-pressed="true">Fila com mapa</button><button data-s="abrir">Abrir pelo telefone</button><button data-s="despachar">Despachar</button><button data-s="sel">Chamado a caminho</button><button data-s="encerrar">Encerrar: guinchado</button><span class="br"></span><span class="sgl">E se não der</span><button data-s="dup">Pedido em dobro</button><button data-s="cancelar">Cancelar com motivo</button><button data-s="recusado">Prestador recusou</button><span class="br"></span><span class="sgl">Estados da tela</span><button data-s="loading">Carregando</button><button data-s="vazio">Ninguém parado</button><button data-s="erro">Erro</button><button data-s="semperm">Sem permissão</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app frame="torre" device="web" section="none" console eyebrow="Socorro" title="Chamados" controls="&lt;span class=&quot;chip&quot;&gt;Base Três Lagoas&lt;/span&gt;" width="1440" height="900"><div data-render="torre"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="despachante"><h2><span class="tag">3</span>Socorro terceirizado · despachante</h2>
+    <p class="why">O prestador tem o Truck dele e recebe pedidos de vários clientes. A fila mostra <b>de quem é o pedido, onde e a que distância</b>, e ao lado as equipes livres. Aceitar já escolhe a equipe e a previsão; recusar pede o motivo e devolve o pedido à torre na hora.</p>
+    <div class="states" data-for="desp"><span class="sgl">Caminho</span><button data-s="fila" aria-pressed="true">Pedidos e equipes</button><button data-s="aceitar">Aceitar e escolher a equipe</button><button data-s="recusar">Recusar com motivo</button><span class="br"></span><span class="sgl">Estados da tela</span><button data-s="loading">Carregando</button><button data-s="vazio">Nenhum pedido</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app frame="despachante" device="web" section="none" console eyebrow="Socorro" title="Pedidos" user="Bruno Alves" width="1440" height="900"><div data-render="desp"></div></fx-app></div></div>
+    <div class="states" data-for="despPh" style="margin-top:28px"><span class="sgl">No celular</span><button data-s="fila" aria-pressed="true">Pedidos</button><button data-s="aceitar">Aceitar</button></div>
+    <div class="devices"><div class="dv"><div class="devlabel">Celular do despachante</div><fx-app frame="despachante-celular" class="drvapp" user="Bruno Alves" device="phone" section="none"><div data-render="despPh" data-device="phone"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="socorrista"><h2><span class="tag">4</span>Socorrista · celular</h2>
+    <p class="why">Antes de sair, o kit que leva, em nome dele, e a ficha do veículo: última OS, preventiva vencida e pneus. Na estrada, <b>um toque por passo</b> (a caminho, cheguei, como ficou). No local, marca peça por peça do kit o que usou; o usado vai para a OS com o custo e o resto volta para a base. O registro leva ainda componente, causa, peças do estoque fixo do caminhão, fotos e custo por item. Passou do limite, o custo espera a aprovação do gestor.</p>
+    <div class="states" data-for="soc"><span class="sgl">Caminho</span><button data-s="lista" aria-pressed="true">Meus chamados</button><button data-s="ficha">Ficha do veículo</button><button data-s="caminho">A caminho</button><button data-s="local">Cheguei: como ficou?</button><button data-s="kit">Kit: usei ou não usei</button><button data-s="registrar">O que foi feito</button><button data-s="fim">Encerrado</button><span class="br"></span><span class="sgl">E se não der</span><button data-s="teto">Passou do limite</button><button data-s="peca">Precisa de outra peça</button><button data-s="guincho">Precisa de guincho</button><button data-s="faltou">Faltou peça no kit</button><button data-s="offline">Sem sinal</button><button data-s="vazio">Nenhum chamado</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv"><div class="devlabel">Celular do socorrista</div><fx-app frame="socorrista" class="drvapp" user="Anderson Brito" device="phone" section="none"><div data-render="soc" data-device="phone"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="gestor"><h2><span class="tag">5</span>Gestor de manutenção · celular e notebook</h2>
+    <p class="why">O pedido de aprovação chega no celular com o que mudou e quanto passa do limite. No notebook, o que espera aprovação, <b>as panes que se repetem</b>, ligadas à última OS e à preventiva, e as peças de kit que ainda não voltaram.</p>
+    <div class="states" data-for="gest"><span class="sgl">Aprovar no celular</span><button data-s="aprovar" aria-pressed="true">Pedido de aprovação</button><button data-s="aprovado">Aprovado</button><button data-s="recusar">Recusar e dizer o que fazer</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices">
+      <div class="dv"><div class="devlabel">Celular do gestor</div><fx-app frame="gestor-celular" device="phone" section="os" console eyebrow="Socorro" title="Chamado 141" user="Carla Mendes"><div data-render="gest" data-device="phone"></div></fx-app></div>
+    </div>
+    <div class="states" data-for="gestW" style="margin-top:28px"><span class="sgl">Notebook</span><button data-s="dados" aria-pressed="true">Aprovações e panes repetidas</button><button data-s="vazio">Nada repetido</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app frame="gestor" device="web" section="none" console eyebrow="Socorro" title="Aprovações e repetidas" user="Carla Mendes" width="1440" height="900"><div data-render="gestW"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="financeiro"><h2><span class="tag">6</span>Financeiro · notebook</h2>
+    <p class="why">A fatura do prestador conferida contra o que foi aprovado em cada chamado, item por item. O que não bate fica marcado, e <b>só o aprovado é aceito</b>; o resto vira contestação com o motivo.</p>
+    <div class="states" data-for="fin"><span class="sgl">Caminho</span><button data-s="fatura" aria-pressed="true">Conferir a fatura</button><button data-s="contestar">Contestar 2 itens</button><button data-s="conferida">Fatura conferida</button><span class="br"></span><span class="sgl">Estados da tela</span><button data-s="vazio">Nenhuma fatura</button><button data-s="semperm">Sem permissão</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app frame="financeiro" device="web" section="none" console eyebrow="Socorro" title="Faturas" user="Patrícia Souza" width="1440" height="900"><div data-render="fin"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="embarcador"><h2><span class="tag">7</span>Embarcador · notebook</h2>
+    <p class="why">Quantos veículos estão parados, de qual transportadora e quando voltam. O embarcador vê <b>situação e previsão</b>, o que cada transportadora compartilha; custo fica com quem paga.</p>
+    <div class="states" data-for="emb"><span class="sgl">Estados</span><button data-s="dados" aria-pressed="true">Parados agora</button><button data-s="vazio">Ninguém parado</button><button data-s="loading">Carregando</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app frame="embarcador" device="web" section="none" console eyebrow="Socorro" title="Veículos parados" user="Helena Costa" width="1440" height="900"><div data-render="emb"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="indicadores"><h2><span class="tag">8</span>Indicadores · notebook</h2>
+    <p class="why">Quatro números do mês e o que mais quebra. Por prestador, quem chega no prazo e quanto custa. Por sintoma, <b>se o kit acerta</b>: sugerido, levado, usado e devolvido.</p>
+    <div class="states" data-for="ind"><span class="sgl">Estados</span><button data-s="dados" aria-pressed="true">Mês com dados</button><button data-s="poucos">Poucos chamados</button><button data-s="loading">Carregando</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app frame="indicadores" device="web" section="none" console eyebrow="Socorro" title="Indicadores" controls="&lt;span class=&quot;chip&quot;&gt;Dezembro de 2026&lt;/span&gt;" width="1440" height="900"><div data-render="ind"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="configuracoes"><h2><span class="tag">9</span>Configurações · notebook</h2>
+    <p class="why">Prestadores com o preço combinado, o limite sem aprovação e quem aprova, os sintomas que o motorista vê e as equipes próprias com o caminhão de socorro de cada uma.</p>
+    <div class="states" data-for="cfg"><span class="sgl">Abas</span><button data-s="prest" aria-pressed="true">Prestadores</button><button data-s="limite">Limite e aprovação</button><button data-s="sint">Sintomas</button><button data-s="equipes">Equipes próprias</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app frame="configuracoes" device="web" section="none" console eyebrow="Configurações" title="Socorro" width="1440" height="900"><div data-render="cfg"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="base"><h2><span class="tag">10</span>Base · kit de socorro e devoluções</h2>
+    <p class="why">O almoxarifado vê cada peça de kit que saiu: <b>com quem está e há quanto tempo</b>. Quando o socorrista volta, a base confere peça por peça: chegou, chegou danificada ou não voltou. Danificada ou perdida sai como perda, com o motivo e quem registrou.</p>
+    <div class="states" data-for="alm"><span class="sgl">Caminho</span><button data-s="pend" aria-pressed="true">Devoluções pendentes</button><button data-s="conferir">Conferir a devolução</button><button data-s="perda">Peça danificada: perda</button><button data-s="ok">Devolução conferida</button><span class="br"></span><span class="sgl">E se não der</span><button data-s="atrasada">Peça não voltou</button><button data-s="vazio">Nada pendente</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app frame="base" device="web" section="none" console eyebrow="Estoque" title="Kit de socorro" user="Diego Ramos" width="1440" height="900"><div data-render="alm"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="nao-der"><h2><span class="tag">E</span>E se não der?</h2>
+    <p class="why">Cada caso tem o seu estado nas barras acima. O chamado é um só; o que muda é quem precisa saber.</p>
+    <div class="why2"><div class="box" style="grid-column:1/-1"><table class="cmp"><thead><tr><th>Caso</th><th>Como o Truck responde</th><th>Onde ver</th></tr></thead><tbody>
+      <tr><td>Sem sinal na fazenda</td><td>O pedido do motorista e os passos do socorrista ficam no celular e sobem quando o sinal volta, com a hora em que aconteceram</td><td>Motorista e Socorrista · Sem sinal</td></tr>
+      <tr><td>Motorista e torre pedem juntos</td><td>Um veículo tem um chamado aberto por vez; o segundo pedido entra no primeiro</td><td>Torre · Pedido em dobro</td></tr>
+      <tr><td>O socorro atrasa</td><td>O socorrista muda a previsão com o motivo; a torre vê na linha e o motorista recebe a nova hora</td><td>Motorista · Socorro atrasou</td></tr>
+      <tr><td>O prestador recusa</td><td>O pedido volta para a torre com o motivo e a torre escolhe outro</td><td>Torre · Prestador recusou</td></tr>
+      <tr><td>O conserto não resolve</td><td>O socorrista pede outra peça ou o guincho; o chamado segue o mesmo e a segunda ida fica contada</td><td>Socorrista · Outra peça, Guincho</td></tr>
+      <tr><td>O custo passa do limite</td><td>O socorrista espera; o gestor aprova ou diz o que fazer pelo celular</td><td>Socorrista · Passou do limite; Gestor</td></tr>
+      <tr><td>Faltou peça no kit</td><td>O socorrista pede a peça que faltou; a base separa, a segunda ida fica contada no chamado e o sintoma ganha a peça como sugestão</td><td>Socorrista · Faltou peça no kit</td></tr>
+      <tr><td>Peça do kit não voltou</td><td>Depois de 2 dias a pendência sobe para o gestor; o socorrista devolve ou a base registra a perda com motivo</td><td>Base · Peça não voltou</td></tr>
+      <tr><td>A fatura cobra o que ninguém aprovou</td><td>O financeiro aceita só o aprovado e contesta o resto com o motivo</td><td>Financeiro</td></tr>
+      <tr><td>Não era pane</td><td>Cancelar pede o motivo (resolveu sozinho, pedido em dobro, foi acidente ou roubo); acidente e roubo avisam quem cuida</td><td>Torre · Cancelar</td></tr>
+      <tr><td>A transportadora não compartilha</td><td>O embarcador vê só quantos estão parados, sem placa</td><td>Embarcador</td></tr>
+    </tbody></table></div></div>
+    <div class="why2"><div class="box" style="grid-column:1/-1"><h3>Para confirmar</h3><ol>
+      <li><b>Onde fica no menu:</b> "Socorro" como item próprio, logo depois de Ordens de serviço. O kit ainda não tem o item, por isso o menu destes quadros não marca nada.</li>
+      <li><b>Motorista e socorrista</b> usam um celular só com o socorro, sem o menu de gestão.</li>
+      <li><b>Limite sem aprovação por prestador</b> (R$ 1.500 na Rota Sul) e um padrão da empresa para equipe própria.</li>
+      <li><b>Preço por item</b> combinado no cadastro do prestador: saída, km rodado, hora técnica, guincho por km.</li>
+      <li><b>Abrir chamado da torre:</b> o console aprovado em 11/10/2026 (<a href="/telas/truck/socorro-mecanico">abrir chamado</a>, com mapa, segurança primeiro e carga) continua valendo para a abertura completa; aqui o diálogo curto cobre o pedido pelo telefone. Confirmar se fica um só.</li>
+      <li><b>O embarcador não vê custo</b>, mesmo com o nível "valores cobrados"; o socorro entra só no nível de situação e serviços.</li>
+    </ol></div></div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script src="socorro.js"></script>
+</body>
+</html>
