@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A tela Semana sai</title>
+<style>
+:root{--cream:#FDFAF7;--muted:#F3EEF1;--ink:#1F1A22;--soft:#6E626B;--faint:#A99CA4;--accent:#7E5DC6;--line:#EFE8EC;--move:#C98BB0;--moveBg:#F7E6EF;--food:#D9876A;--foodBg:#FBEDE6;--water:#7E5DC6;--waterBg:#EFE4F3;--cut:#C25B5B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:#E9E3E7;color:var(--ink);padding:40px 28px 80px}
+.page{max-width:1880px;margin:0 auto}
+h1{font-size:32px;font-weight:600;letter-spacing:-1px}
+.lead{color:var(--soft);font-size:15px;line-height:1.55;max-width:920px;margin:8px 0 0}
+.sec{margin:46px 0 20px;padding-top:26px;border-top:1px solid #D9D0D6}
+.sec h2{font-size:22px;font-weight:600;letter-spacing:-.4px}
+.sec p{font-size:14px;color:var(--soft);line-height:1.5;max-width:920px;margin-top:6px}
+.screens{display:flex;flex-wrap:wrap;gap:40px 30px;align-items:flex-start}
+.state{width:390px}
+.state h3{font-size:15px;font-weight:600;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.state .cap{font-size:13.5px;color:var(--soft);line-height:1.45;margin-bottom:14px;min-height:78px}
+.tag{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px}
+.tag.out{background:#F6DEDE;color:var(--cut)}.tag.keep{background:#E3F1E6;color:#3F7A4E}.tag.new{background:var(--accent);color:#fff}.tag.same{background:#fff;color:var(--soft)}
+.shot{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #1F1A22;background:var(--cream);position:relative}
+.shot img{display:block;width:100%}
+.shot.cut img{opacity:.45;filter:grayscale(.4)}
+.x{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.x span{background:var(--cut);color:#fff;font-weight:600;font-size:14px;padding:8px 14px;border-radius:99px}
+.callout{position:absolute;border:2.5px solid var(--accent);border-radius:18px}
+.callout b{position:absolute;left:50%;transform:translateX(-50%);bottom:-16px;white-space:nowrap;background:var(--accent);color:#fff;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px}
+/* drawn phone */
+.ph{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #1F1A22;position:relative;
+  background:radial-gradient(420px 260px at 90% 0%,#F7DCCF 0%,rgba(247,220,207,0) 70%),radial-gradient(360px 240px at 0% 0%,#EEE3F3 0%,rgba(238,227,243,0) 70%),var(--cream);padding:58px 17px 0}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px}
+.circ{width:38px;height:38px;border-radius:99px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(31,26,34,.08)}
+.big{font-size:32px;font-weight:700;letter-spacing:-1px}
+.lt{font-size:30px;font-weight:700;letter-spacing:-.9px;margin-top:6px}
+.ld{font-size:14px;color:var(--soft);margin-top:3px;line-height:1.4}
+.strip{display:flex;justify-content:space-between;margin-top:14px;padding:0 4px}
+.sd{width:44px;text-align:center;padding:8px 0 8px;border-radius:16px}
+.sd .w{font-size:12px;color:var(--soft);font-weight:500}.sd .n{font-size:19px;font-weight:600;margin-top:3px}
+.sd .dot{width:6px;height:6px;border-radius:9px;margin:6px auto 0}
+.sd.on{background:var(--ink);color:#fff}.sd.on .w{color:#fff}
+.dot.done{background:var(--accent)}.dot.plan{border:1.5px solid var(--accent)}.dot.none{background:transparent}
+.sd.on .dot.plan{border-color:#fff}
+.card{background:#fff;border-radius:22px;margin-top:14px;overflow:hidden}
+.dh{font-size:13.5px;font-weight:600;color:var(--soft);padding:12px 16px 4px}
+.dh i{font-style:normal;font-weight:500;color:var(--faint);margin-left:6px}
+.dh.today{color:var(--accent)}
+.dh.free{padding:12px 16px 12px}
+.rule{height:1px;background:var(--line)}
+.row{display:flex;align-items:center;gap:12px;padding:8px 16px 12px;min-height:52px}
+.ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.ic.m{background:var(--moveBg)}.ic.f{background:var(--foodBg)}.ic.w{background:var(--waterBg)}
+.rt{flex:1;min-width:0}.rt b{display:block;font-size:15px;font-weight:600}.rt s{display:block;text-decoration:none;font-size:13px;color:var(--soft);margin-top:1px}
+.past{opacity:.5}
+.add{display:flex;gap:10px;align-items:center;color:var(--accent);font-weight:500;font-size:16px;padding:16px 8px 4px}
+.nav{background:#fff;border-radius:20px;margin-top:14px;display:flex;align-items:center;padding:14px 16px}
+.nav .rt b{font-size:16px}.nav .rt s{font-size:13.5px}
+.chev{color:var(--faint)}
+.sh{font-size:13px;font-weight:600;color:var(--soft);margin:22px 4px 0;text-transform:uppercase;letter-spacing:.4px}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:48px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:15.5px;padding:0 22px;margin:4px 16px 16px}
+.tabbar{position:absolute;left:14px;right:14px;bottom:18px;height:62px;border-radius:99px;background:#fff;display:flex;justify-content:space-around;align-items:center;box-shadow:0 2px 12px rgba(31,26,34,.08)}
+.tabbar span{width:46px;height:46px;border-radius:99px;display:flex;align-items:center;justify-content:center}
+.tabbar span.on{background:var(--ink);width:68px}
+/* reasons table */
+table{border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;overflow:hidden;width:100%;max-width:1300px;margin-top:16px}
+th,td{text-align:left;padding:14px 18px;font-size:14px;line-height:1.5;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--soft);background:#FAF6F8}
+td:first-child{font-weight:600;width:28%}
+tr:last-child td{border-bottom:0}
+.note{font-size:13.5px;color:var(--soft);line-height:1.5;max-width:1300px;margin-top:14px}
+</style></head><body><div class="page">
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="#C98BB0" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="fork" viewBox="0 0 24 24"><path d="M5 2v7a3 3 0 0 0 6 0V2M8 2v20M17 2c-2 2-2 6 0 9v11" fill="none" stroke="#D9876A" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="none" stroke="#7E5DC6" stroke-width="2"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="#A99CA4" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="#1F1A22" stroke-width="2.1" stroke-linecap="round"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="#7E5DC6" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5" fill="none" stroke="#1F1A22" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="#1F1A22" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="tb" viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="13" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M5 10h14" stroke="#fff" stroke-width="2"/></symbol>
+<symbol id="tbg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="none" stroke="#A99CA4" stroke-width="2"/></symbol>
+</defs></svg>
+
+<h1>A tela Semana sai</h1>
+<p class="lead">A Agenda nova já mostra esta semana e a próxima, dia a dia. Duas das três abas da Semana viraram a mesma coisa em outro lugar. A terceira, a semana fixa, já se muda pela folha do treino na própria Agenda.</p>
+
+<div class="sec"><h2>Antes · o que tem hoje e onde mais aparece</h2>
+<p>As capturas são do app rodando agora. Em cada uma, o que ela faz e se outra tela já faz o mesmo.</p></div>
+<div class="screens">
+  <div class="state"><h3>Semana · Esta <span class="tag out">sai</span></h3>
+    <p class="cap">Esta semana dia a dia: tocar num dia mostra o que tem nele e "Pôr na terça". A Agenda faz o mesmo com a semana inteira aberta, sem precisar tocar dia por dia, e tem "Acrescentar a um dia".</p>
+    <div class="shot cut"><img src="antes/esta.png" alt=""><div class="x"><span>repete a Agenda</span></div></div></div>
+  <div class="state"><h3>Semana · Próxima <span class="tag out">sai</span></h3>
+    <p class="cap">A próxima semana, igual. Na Agenda ela abre pela seta ou pela linha "Próxima semana", e no domingo já aparece embaixo sozinha.</p>
+    <div class="shot cut"><img src="antes/proxima.png" alt=""><div class="x"><span>repete a Agenda</span></div></div></div>
+  <div class="state"><h3>Semana · Toda semana <span class="tag out">sai</span></h3>
+    <p class="cap">A semana fixa: qual treino cai em cada dia, mais refeições e água de todo dia. Mudar "toda terça" já é a chave "Repetir" da folha do treino, aberta pela Agenda.</p>
+    <div class="shot cut"><img src="antes/toda-semana.png" alt=""><div class="x"><span>já muda pela folha do treino</span></div></div></div>
+  <div class="state"><h3>Agenda · esta semana <span class="tag same">já existe</span></h3>
+    <p class="cap">A Agenda nova, para comparar com as duas abas que saem: a semana inteira de uma vez, com o que foi feito e o que está planejado.</p>
+    <div class="shot"><img src="antes/agenda.png" alt=""></div></div>
+  <div class="state"><h3>Você <span class="tag same">muda o destino</span></h3>
+    <p class="cap">O calendário do mês olha para trás: o que ela viveu. A Agenda olha para frente. Não se repetem. Só o cartão "Esta semana" abria a Semana.</p>
+    <div class="shot"><img src="antes/voce.png" alt=""><div class="callout" style="left:14px;right:14px;top:92px;height:212px"><b>abria a Semana</b></div></div></div>
+</div>
+
+<div class="sec"><h2>Depois · sem tela de rotina</h2>
+<p>Uma tela "Sua rotina" com os sete dias ficaria igual à Agenda. A diferença entre "só esta quarta" e "toda quarta" já é uma chave na folha do treino. Então a rotina muda onde ela aparece: na própria Agenda.</p></div>
+<div class="screens">
+
+  <div class="state"><h3>Agenda <span class="tag same">como está</span></h3>
+    <p class="cap">A tela é a mesma. Muda o toque: hoje tocar no treino abre a página do dia, e a folha fica um passo mais fundo. Depois, tocar no treino abre a folha direto; tocar no nome do dia continua abrindo o dia. Tocar num dia livre abre "Quinta é dia de", para pôr treino nele.</p>
+    <div class="ph">
+      <div class="top"><span class="big">dezembro</span><span class="circ"><svg width="18" height="18"><use href="#cal"/></svg></span></div>
+      <div class="strip">
+        <div class="sd"><div class="w">Seg</div><div class="n">7</div><div class="dot done"></div></div>
+        <div class="sd on"><div class="w">Ter</div><div class="n">8</div><div class="dot none"></div></div>
+        <div class="sd"><div class="w">Qua</div><div class="n">9</div><div class="dot plan"></div></div>
+        <div class="sd"><div class="w">Qui</div><div class="n">10</div><div class="dot none"></div></div>
+        <div class="sd"><div class="w">Sex</div><div class="n">11</div><div class="dot plan"></div></div>
+        <div class="sd"><div class="w">Sáb</div><div class="n">12</div><div class="dot none"></div></div>
+        <div class="sd"><div class="w">Dom</div><div class="n">13</div><div class="dot none"></div></div>
+      </div>
+      <div class="card">
+        <div class="past"><div class="dh">Segunda, 7</div><div class="row"><span class="ic m"><svg width="18" height="18"><use href="#bolt"/></svg></span><span class="rt"><b>Perna</b><s>você registrou</s></span></div></div>
+        <div class="rule"></div><div class="dh today free">Hoje · terça, 8<i>livre</i></div>
+        <div class="rule"></div><div class="dh">Quarta, 9</div><div class="row" style="outline:2.5px solid var(--accent);outline-offset:-4px;border-radius:14px"><span class="ic m"><svg width="18" height="18"><use href="#bolt"/></svg></span><span class="rt"><b>Costas e braço</b><s>18h30</s></span></div>
+        <div class="rule"></div><div class="dh free">Quinta, 10<i>livre</i></div>
+        <div class="rule"></div><div class="dh">Sexta, 11</div><div class="row"><span class="ic m"><svg width="18" height="18"><use href="#bolt"/></svg></span><span class="rt"><b>Glúteo</b></span></div>
+        <div class="rule"></div><div class="dh free">Sábado e domingo<i>livres</i></div>
+      </div>
+      <div class="add"><svg width="18" height="18"><use href="#plus"/></svg>Acrescentar a um dia</div>
+      <div class="nav"><span class="rt"><b>Próxima semana</b><s>3 treinos</s></span><svg width="18" height="18"><use href="#chev"/></svg></div>
+      <div class="tabbar"><span><svg width="20" height="20"><use href="#tbg"/></svg></span><span><svg width="20" height="20"><use href="#tbg"/></svg></span><span><svg width="20" height="20"><use href="#tbg"/></svg></span><span class="on"><svg width="20" height="20"><use href="#tb"/></svg></span><span><svg width="20" height="20"><use href="#tbg"/></svg></span></div>
+    </div></div>
+
+  <div class="state"><h3>Tocar no treino de quarta <span class="tag new">começa desligada</span></h3>
+    <p class="cap">A folha "Quarta é dia de" já tem a chave "Repetir toda quarta". Aberta pela Agenda, ela começa desligada: ela está olhando a quarta, dia 9. Ligar a chave é mexer na rotina. Ao escolher, a folha fecha e o aviso diz o que mudou ("Quarta, 9: Perna · só nessa quarta"), com Desfazer.</p>
+    <div class="ph" style="padding:0">
+      <div style="position:absolute;inset:0;background:rgba(31,26,34,.28)"></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:560px;background:var(--cream);border-radius:28px 28px 0 0;padding:10px 18px 0">
+        <div style="width:38px;height:5px;border-radius:9px;background:#DDD3D9;margin:0 auto 14px"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:22px;font-weight:700;letter-spacing:-.4px">Quarta é dia de</span><span class="circ" style="width:34px;height:34px;font-size:16px">✕</span></div>
+        <div style="display:flex;align-items:center;background:#fff;border-radius:18px;padding:14px 16px;margin-top:16px;gap:12px">
+          <span class="rt"><b>Repetir toda quarta</b><s>Vale só nessa quarta.</s></span>
+          <span style="width:51px;height:31px;border-radius:99px;background:#E4DCE1;position:relative;flex:none"><span style="position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:99px;background:#fff"></span></span>
+        </div>
+        <div class="sh">Treinos que você montou</div>
+        <div class="card" style="margin-top:8px">
+          <div class="row" style="padding-top:12px"><span class="ic m"><svg width="18" height="18"><use href="#bolt"/></svg></span><span class="rt"><b>Costas e braço</b></span><span style="color:var(--accent);font-weight:600;font-size:14px">✓</span></div>
+          <div class="rule" style="margin-left:64px"></div>
+          <div class="row" style="padding-top:12px"><span class="ic m"><svg width="18" height="18"><use href="#bolt"/></svg></span><span class="rt"><b>Perna</b></span></div>
+          <div class="rule" style="margin-left:64px"></div>
+          <div class="row" style="padding-top:12px"><span class="ic m"><svg width="18" height="18"><use href="#bolt"/></svg></span><span class="rt"><b>Glúteo</b></span></div>
+        </div>
+        <div class="sh">Descanso</div>
+        <div class="card" style="margin-top:8px">
+          <div class="row" style="padding-top:12px"><span class="ic" style="background:var(--muted);font-size:16px">☾</span><span class="rt"><b>Folga</b><s>descanso escolhido</s></span></div>
+        </div>
+      </div>
+    </div></div>
+
+  <div class="state"><h3>Agenda · conta nova <span class="tag same">convite que já existe</span></h3>
+    <p class="cap">Sem nenhum treino na semana, o convite leva para escolher os dias de treino, o mesmo passo do começo do app. Antes ele abria a Semana.</p>
+    <div class="ph">
+      <div class="top"><span class="big">dezembro</span><span class="circ"><svg width="18" height="18"><use href="#cal"/></svg></span></div>
+      <div class="strip">
+        <div class="sd"><div class="w">Seg</div><div class="n">7</div><div class="dot none"></div></div>
+        <div class="sd on"><div class="w">Ter</div><div class="n">8</div><div class="dot none"></div></div>
+        <div class="sd"><div class="w">Qua</div><div class="n">9</div><div class="dot none"></div></div>
+        <div class="sd"><div class="w">Qui</div><div class="n">10</div><div class="dot none"></div></div>
+        <div class="sd"><div class="w">Sex</div><div class="n">11</div><div class="dot none"></div></div>
+        <div class="sd"><div class="w">Sáb</div><div class="n">12</div><div class="dot none"></div></div>
+        <div class="sd"><div class="w">Dom</div><div class="n">13</div><div class="dot none"></div></div>
+      </div>
+      <div class="card" style="padding:18px 18px 18px">
+        <div style="font-size:18px;font-weight:700">Monte a sua rotina</div>
+        <div class="ld" style="margin-top:4px">Escolha os dias de treino e eles aparecem aqui toda semana.</div>
+        <span class="pill" style="margin:14px 0 0">Escolher os dias</span>
+      </div>
+      <div class="add"><svg width="18" height="18"><use href="#plus"/></svg>Acrescentar a um dia</div>
+      <div class="tabbar"><span><svg width="20" height="20"><use href="#tbg"/></svg></span><span><svg width="20" height="20"><use href="#tbg"/></svg></span><span><svg width="20" height="20"><use href="#tbg"/></svg></span><span class="on"><svg width="20" height="20"><use href="#tb"/></svg></span><span><svg width="20" height="20"><use href="#tbg"/></svg></span></div>
+    </div></div>
+
+  <div class="state"><h3>Você <span class="tag same">mesmo desenho</span></h3>
+    <p class="cap">Nada muda na tela. Tocar em "Esta semana" passa a abrir a Agenda, que é onde a semana está agora.</p>
+    <div class="shot"><img src="antes/voce.png" alt=""><div class="callout" style="left:14px;right:14px;top:92px;height:212px"><b>abre a Agenda</b></div></div></div>
+</div>
+
+<div class="sec"><h2>As três críticas e o que cada uma mudou</h2></div>
+<table>
+<tr><th>Crítica</th><th>O que achou</th><th>O que mudou</th></tr>
+<tr><td>UX · já existe?</td><td>A primeira versão tinha uma tela "Sua rotina" com os sete dias: igual à Agenda, só sem as datas.</td><td>A tela saiu. A rotina muda pela folha do treino, que já tem a chave "Repetir".</td></tr>
+<tr><td>UX · o toque leva mesmo lá?</td><td>Na Agenda de hoje, tocar no treino abre a página do dia; a folha fica um passo mais fundo.</td><td>Tocar no treino abre a folha direto. O nome do dia continua abrindo o dia.</td></tr>
+<tr><td>UX · e um dia novo de treino?</td><td>Sem a Semana, pôr treino numa quinta livre não tinha caminho claro.</td><td>Tocar no dia livre abre "Quinta é dia de", a mesma folha.</td></tr>
+<tr><td>UX · erro fácil</td><td>A chave começa ligada: uma troca rápida na quarta, dia 9, mudaria todas as quartas sem ela perceber.</td><td>Aberta pela Agenda, a chave começa desligada. O aviso diz se mudou só aquele dia ou toda quarta, com Desfazer.</td></tr>
+<tr><td>UI</td><td>A folha do mockup tinha "Outros · Livre" com um quadrado vazio, que não existe no app.</td><td>Desenhada como é: "Descanso · Folga".</td></tr>
+<tr><td>App</td><td>Algum caminho antigo pode ainda abrir /semana e cair numa tela de erro.</td><td>/semana passa a abrir a Agenda.</td></tr>
+</table>
+
+<div class="sec"><h2>Cada mudança e o motivo</h2></div>
+<table>
+<tr><th>Mudança</th><th>Motivo</th></tr>
+<tr><td>A tela Semana sai inteira</td><td>As abas Esta e Próxima mostram o que a Agenda já mostra, só que pior: um dia por vez. E uma tela "Sua rotina" com os sete dias ficaria igual à Agenda, só sem as datas. Duas telas com a mesma cara fazem ela perguntar onde mexe.</td></tr>
+<tr><td>Mudar a rotina pela folha do treino, na Agenda</td><td>A folha já pergunta "Repetir toda quarta". Quem quer trocar o treino de quarta está olhando a quarta na Agenda quando pensa nisso. Tocar no treino abre a folha direto, sem passar pela página do dia.</td></tr>
+<tr><td>A chave começa desligada quando a folha abre pela Agenda</td><td>Na Agenda ela está olhando uma data. Mudar todas as quartas tem que ser escolha dela, não o padrão. O aviso com Desfazer cobre o toque errado.</td></tr>
+<tr><td>O convite "Monte a sua rotina" leva para escolher os dias</td><td>Conta nova não tem treino nenhum para tocar. O passo de escolher os dias já existe no começo do app; reusar evita uma tela nova.</td></tr>
+<tr><td>Refeições e água de todo dia saem daqui</td><td>Elas já se mudam onde são usadas: os horários das refeições na Alimentação, a meta de água nos Ajustes e na folha da água. Na Semana eram só um atalho.</td></tr>
+<tr><td>"Esta semana" no Você e "ver a semana" no Movimento abrem a Agenda</td><td>Os dois falam desta semana, e ela agora mora na Agenda. Nada some do caminho que ela já usa, só troca de destino.</td></tr>
+<tr><td>O calendário do Você fica como está</td><td>Ele olha para trás (o que foi feito no mês); a Agenda olha para frente. Não se repetem.</td></tr>
+</table>
+<p class="note">Os "Outros movimentos" do Movimento, que abriam "Toda semana", passam a abrir a Agenda. Nenhuma tela nova entra.</p>
+
+</div></body></html>
