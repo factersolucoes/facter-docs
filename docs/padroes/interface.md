@@ -24,6 +24,8 @@ Formato de cada entrada: **quando** acontece, **o que usar**, **por quê**, e **
 
 **Onde já está:** `facter-shop-web/src/features/items/components/items-screen.tsx` (tabs Itens/Categorias/Extras) e `FilterChipGroup` nas listas do Truck.
 
+**Faixa de filtros no celular:** o `SegmentedControl` de filtro vai numa linha só (`fullWidth={false}`, `className="w-max whitespace-nowrap"`) dentro de uma faixa que rola sozinha (`-mx-4 min-w-0 overflow-x-auto px-4`). Nunca deixar a pílula quebrar o rótulo ("Em / aberto", "Tudo / 10") nem a página rolar para o lado. Onde já está: Pedidos, Cobranças e Novidades do `facter-shop-web`.
+
 ---
 
 ## Opção neutra e ação num select
@@ -37,7 +39,7 @@ Formato de cada entrada: **quando** acontece, **o que usar**, **por quê**, e **
 
 **Por quê:** baseline e ação não são "mais uma opção". Tratá-las igual faz a pessoa ler "Sem categoria" como se fosse uma categoria e "+ Nova" como se fosse um item. A cor e a posição dizem o papel de cada uma. É a mesma lógica da "opção geral em muted" nos chips de filtro.
 
-**Trava ideal:** nasce no DS — o `Select` expõe item `variant="muted"` pra baseline e um slot de ação no rodapé (separado), pra ninguém estilizar na mão.
+**Trava:** está no DS (1.46.0). Baseline usa `<SelectItem variant="muted">`, que fica cinza mesmo quando escolhida. A ação usa `<SelectSeparator />` + `<SelectItem variant="action">`, que já desenha o "+" e não leva o check. Não estilizar na mão. **Onde já está:** "Aparece em" no cadastro de produto do Shop.
 
 ---
 
@@ -181,6 +183,134 @@ Formato de cada entrada: **quando** acontece, **o que usar**, **por quê**, e **
 
 ---
 
+## Cadastro novo começa rápido; o completo abre em "Mais detalhes"
+
+**Quando:** um cadastro que a pessoa repete muitas vezes seguidas (produto, peça, item) e que tem muitos campos opcionais.
+
+**Use:** criar abre só o que o registro precisa para existir (no produto: fotos, nome, preço, categoria), com o resto vindo de padrão do negócio (ex.: "Pronta entrega" pelo tipo da loja). Um botão **Mais detalhes** abre o formulário completo, com o mesmo estado, sem perder o que foi digitado. Editar abre completo. **Salvar e cadastrar outro** limpa o formulário e mantém o que costuma repetir (categoria, preço). **Duplicar** cria uma cópia fora da loja (rascunho).
+
+**Por quê:** uma cliente com 150 peças desistiu do formulário completo e voltou para um catálogo pronto mais simples (nov/2026). O campo opcional não pode atrasar quem só quer pôr a peça no ar.
+
+**Onde já está:** Shop, `item-dialog.tsx` (modo rápido, várias fotos de uma vez, salvar e cadastrar outro) e Duplicar no menu do catálogo; protótipo em `static/mockups/shop/cadastro-rapido`.
+
+---
+
+## Campo de digitar com 16 px no celular
+
+**Quando:** qualquer campo onde se digita (input, textarea, select nativo) aparece numa tela de celular.
+
+**Use:** 16 px de letra até 639 px de largura. A partir daí, volta o tamanho do componente (`text-sm`). Já vem pronto no preset do DS (`facterPreset`). Não diminuir a letra do campo na mão.
+
+**Por quê:** o Safari do iPhone aproxima a tela sozinho quando a letra do campo é menor que 16 px, e a pessoa precisa afastar com os dedos a cada campo. Travar o zoom pela tag viewport tira o zoom de quem precisa dele para ler.
+
+**Onde já está:** DS 1.46.0 (`themes/tailwind-preset.ts`). Vale para Shop, Hub e Vagas, que usam o preset.
+
+---
+
+## Formulário longo no celular é tela inteira
+
+**Quando:** um diálogo com formulário longo (cadastro de produto, ficha com várias partes) abre no celular.
+
+**Use:** `<ActionDialog mobileFullScreen>`. No celular ocupa a tela toda, sem puxador e sem cantos, com o X no cabeçalho. No computador continua diálogo. Com o teclado aberto, a tela termina em cima das teclas e o rodapé com os botões fica à vista. Confirmações e escolhas curtas seguem como folha de baixo.
+
+**Por quê:** a folha de baixo deixa pouco espaço para um formulário longo. Com o teclado do iPhone aberto, ela ficava escondida atrás das teclas, com a página aparecendo por cima.
+
+**Onde já está:** Novo, Editar e Duplicar produto no Shop (DS 1.46.0).
+
+---
+
+## Subtítulo de página mostra estado, não instrução
+
+**Quando:** uma página tem título (`PageHeader`) e cabe uma linha embaixo.
+
+**Use:**
+- **Lista:** contagem ou situação viva ("23 na loja · 112 em rascunho", "2 em aberto · 1 aprovado").
+- **Detalhe de um registro:** de quem e de quando ("Para Joana Martins · vale até 06/12", "Aprovado em 29/11").
+- **Criação:** sem subtítulo fixo; se houver, o resumo que vai se formando ("Para Joana · 3 peças · R$ 221,60").
+
+Até umas 8 palavras, a palavra que importa primeiro, sem repetir o título e sem "aqui você pode". Se tirar o subtítulo e nada fizer falta, ele não deveria estar lá.
+
+**Por quê:** instrução a pessoa lê uma vez e depois vira ruído. Dado vivo ela olha toda vez que volta à tela.
+
+**Onde já está:** Catálogo e Orçamentos (lista, novo e detalhe) no Shop.
+
+---
+
+## Cards de seção num formulário
+
+**Quando:** um formulário longo dividido em blocos (Para quem, Peças, Entrega, Condições, Resumo).
+
+**Use:**
+- **Uma casca só para todos:** borda suave (`border-border/60`), sem sombra, mesmo raio, mesmo respiro (16 px no celular, 20 px a partir de 640 px), mesmo espaço entre os campos.
+- **Cabeçalho igual em todos:** título à esquerda; à direita, quando existir, o resumo vivo do bloco ("3 peças · R$ 76,14"), na mesma linha de base.
+- **Lista dentro do card:** só divisória entre os itens, nada de linha em cima e embaixo da lista. A borda do card já fecha.
+- **Opções em cards (radio visual):** mesma altura, borda suave; o escolhido ganha fundo leve e borda um tom acima, sem anel grosso nem cor de marca.
+- **Linha de item:** foto, nome e detalhe colados (o detalhe pertence ao nome), controles numa linha só, centralizados entre si; o valor alinha pela direita com o total embaixo.
+
+**Por quê:** blocos com cascas e cabeçalhos diferentes fazem a tela parecer remendada. Borda forte em tudo compete com o conteúdo; o que precisa chamar atenção é o escolhido e o valor.
+
+**Onde já está:** editor de orçamento do Shop (`Section` em `quote-editor.tsx`).
+
+---
+
+## Nome longo no celular quebra em duas linhas
+
+**Quando:** lista ou resultado de busca com nome que pode ser longo, no celular.
+
+**Use:** até 2 linhas (`line-clamp-2`) com o texto inteiro no `title`; a coluna do conteúdo com `min-w-0` e o grid da página com `minmax(0,1fr)`, para nada empurrar a largura. Ação da linha vira botão redondo só com ícone (o nome fica no `sr-only`); com texto a partir de 640 px.
+
+**Por quê:** no celular não existe hover, então tooltip não serve. Duas linhas mostram o nome quase sempre inteiro e mantêm a página na largura da tela.
+
+**Onde já está:** busca de peças do orçamento no Shop.
+
+---
+
+## Montar algo no celular: barra de ação no lugar do menu
+
+**Quando:** uma tela em que a pessoa monta um registro com várias partes (orçamento, e o mesmo vale para pedido manual).
+
+**Use:**
+- **Barra fixa no rodapé, como carrinho:** resumo à esquerda ("2 peças", total em destaque) e uma ação principal à direita. Ela substitui a barra de menu nessa tela e some enquanto o teclado está aberto.
+- **Escolha feita vira cartão:** a cliente escolhida aparece como inicial, nome, WhatsApp e "Trocar", no lugar dos campos.
+- **Bloco opcional fecha numa linha:** título mais o resumo do que está valendo ("Vale até 06/12 · sem desconto · sem sinal"), e um toque abre os campos.
+- **Topo:** só a seta de voltar e o título, numa linha.
+- **Campo com lista** (busca, cliente): ao focar no celular, ele sobe para o topo da tela, e a lista aparece acima do teclado.
+
+**Por quê:** no celular, o total e o salvar no fim de uma página longa obrigam a rolar tudo a cada conferida. Campos que já têm resposta ocupam a tela sem precisar.
+
+**Onde já está:** editor de orçamento do Shop (`isComposing` em `config/navigation`).
+
+---
+
+## Tela de configuração: alteração não salva aparece onde o dedo está
+
+**Quando:** uma tela que junta várias configurações e salva tudo de uma vez.
+
+**Use:** `FloatingBar` que sobe só quando há alteração, com "Alterações não salvas", **Descartar** e **Salvar**. No celular ela fica acima da barra de menu, no computador flutua embaixo. Sair da tela com alteração pendente pergunta "Salvar as alterações antes de sair?" (Salvar e sair / Continuar / Sair sem salvar), inclusive pela barra de menu do celular (`navigateGuarded`). Recarregar ou fechar a aba usa o aviso do navegador.
+
+**Por quê:** o Salvar pequeno no topo some quando a pessoa rola até o campo; ela sai achando que salvou.
+
+**Onde já está:** Configurações do Shop (`useLeaveGuard` em `src/hooks`).
+
+---
+
+## Onde cada coisa mora no menu do painel
+
+**Quando:** decidir em que grupo do menu entra uma tela nova, ou se uma regra vira página própria ou parte de Configurações.
+
+**Use:**
+- **Vendas:** o que acontece com uma cliente (pedidos, orçamentos, cobranças, clientes, cupons).
+- **Loja:** o que a cliente vê (catálogo, aparência, contato, link na bio). Contato mora aqui, junto da cara da loja.
+- **Gestão:** dinheiro e regras de vender às quais ela volta (Financeiro, Entrega, Pagamentos). Cada uma é página própria.
+- **Configurações** (no pé do menu): só o que se define uma vez e se esquece (integrações, ramo, conta).
+- No celular, a barra de baixo leva o que ela abre todo dia (Início, Pedidos, Catálogo, Clientes); o resto vai para "Mais".
+
+**Por quê:** com tudo em Configurações, a taxa de entrega e o desconto no Pix ficavam escondidos atrás de uma tela de "mexo uma vez", e o dinheiro aparecia espalhado em quatro telas. Um grupo que só abraça Configurações não organiza nada.
+
+**Onde já está:** `facter-shop-web/src/config/navigation.tsx` (`navBlocks`), `SettingsScreen` com `parts`.
+
+---
+
 ## Botão principal aparece desabilitado, não some
 
 **Quando:** a ação principal de uma tela depende de um valor que a pessoa ainda vai preencher (salvar o rendimento, salvar um treino novo, enviar um formulário).
@@ -190,3 +320,54 @@ Formato de cada entrada: **quando** acontece, **o que usar**, **por quê**, e **
 **Por quê:** sem botão na tela, a pessoa não sabe se está no caminho certo e sai antes de digitar. Na tela de rendimento da receita do Viviny foi exatamente isso: "como não tem nada até colocar valor, me confundi e saí". O botão apagado mostra qual é o próximo passo antes de ele estar disponível.
 
 **Onde já está:** `viviny/src/components/ui/pill-button.tsx` (prop `disabled`), usado em `viviny/src/app/receitas/[id]/rendeu.tsx` e `receitas/[id]/index.tsx`.
+
+---
+
+## Hierarquia conferida bloco por bloco, antes de mostrar
+
+**Quando:** qualquer tela ou mockup, antes de mandar para aprovação; principalmente blocos com número e rótulo (anéis, métricas, cartões de resumo) e linhas com título e subtítulo.
+
+**Use:** em cada bloco, dizer qual é o primário, o secundário e o terciário, e conferir se cor, tamanho e peso dizem o mesmo. Número em destaque na cor forte do texto; rótulo embaixo, menor, no cinza secundário; complemento ("de 4", unidade) também no cinza. Título de linha forte, subtítulo cinza. Quem desenha faz essa conferência sozinho; não espera a revisão apontar.
+
+**Por quê:** a hierarquia da tela inteira pode estar certa e cada bloco brigar por dentro. Nos anéis da aba Você do Viviny os rótulos saíram na mesma cor do número, e a leitura ficou sem ponto de partida até ela apontar.
+
+**Onde já está:** `viviny/src/components/profile/week-rings.tsx` (`value` em ink, `of` e `label` em inkSoft), `viviny/PLANEJAMENTO.md` etapa 4.
+
+---
+
+## Três críticas antes de liberar um mockup: UX, UI e plataforma
+
+**Quando:** todo mockup, antes de ir para aprovação, em qualquer produto.
+
+**Use:** três críticas escritas, nesta ordem, e as correções aplicadas no mockup antes de mandar.
+1. **UX:** a tarefa se resolve; regras que faltam (duplicado, editar, apagar, desfazer); estados sem dado; obrigação nova; risco emocional e de privacidade; toques de cada caminho.
+2. **UI:** hierarquia da tela e de cada bloco; um jeito só de agir por linha; títulos de seção iguais; paleta; alvos de toque.
+3. **Plataforma profissional:** app mede pela régua de app nativo (alcance do polegar, gestos, folhas, teclado, fonte grande, leitor de tela, permissões, backup, o que a loja e a conta exigem); web mede pela régua de produto web de primeira linha (teclado, foco, responsivo, desktop projetado).
+
+O que ficar de fora vai escrito no mockup, com o porquê.
+
+**Por quê:** no mockup do Peso do Viviny as três críticas, feitas só depois de ela pedir, acharam o peso vazando em print de story, a média sem sentido no ritmo semanal, a folha que perdia o número e as fotos fora do backup. Tudo isso teria chegado ao código.
+
+**Onde já está:** `viviny/PLANEJAMENTO.md` etapa 10; mockup `facter-docs/static/mockups/viviny/peso/`.
+
+
+## Anotar começa em folha baixa e cresce para tela cheia
+
+**Quando:** uma ação de registro tem várias formas de começar (buscar, foto, voz, código de barras, repetir).
+
+**O que usar:** folha baixa só com as formas de começar (busca em pílula, botões grandes, "Igual a ontem"); tocar em qualquer uma faz a folha crescer para tela cheia, com X à esquerda e o nome da coisa no meio. No Viviny é o `Sheet` com `full`.
+
+**Por quê:** a folha baixa decide o caminho sem esconder a tela de trás; digitar e revisar precisam da tela inteira e do teclado sem brigar por espaço. É o padrão de apps de diário de comida maduros.
+
+**Onde já está:** `viviny/src/components/food/meal-sheet.tsx`; mockup `facter-docs/static/mockups/viviny/fluxo-comida/`.
+
+
+## O que vem pronto do app tem outra forma que o que é da pessoa
+
+**Quando:** a mesma tela mostra coisas que a pessoa cadastrou e coisas que o app oferece prontas (planos, modelos, sugestões).
+
+**O que usar:** o que é dela fica na lista branca agrupada (linhas com divisória e chevron); o pronto vira catálogo: capas coloridas numa fileira que desliza, com a próxima aparecendo na borda, cor de tom da paleta, sem rótulo "pronto" em cada uma (o título da seção diz).
+
+**Por quê:** na mesma lista branca, um plano pronto parece algo que ela cadastrou e esqueceu. A forma diferente diz a origem sem texto, e capas que deslizam são o padrão dos apps de treino profissionais.
+
+**Onde já está:** `viviny/src/components/movement/plan-covers.tsx`; mockup `facter-docs/static/mockups/viviny/movimento-redesenho/`.

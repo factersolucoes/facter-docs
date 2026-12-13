@@ -65,10 +65,10 @@ Não liste features. Mostre a **transformação**. Monte a tabela antes→depois
 Não é copiar o hex da Stripe. É o **nível de acabamento**, consistente na página inteira.
 
 - **Contraste alto + muito respiro.** Pegue o espaço que parece suficiente e **dobre**. Contraste sem respiro agride; respiro sem tipografia afiada entedia.
-- **Base quase monocromática + um acento.** Cada produto tem a **sua** cor (não a azul do Facter/Truck, que é da marca-mãe). Cor só por token.
+- **Base quase monocromática + um acento.** Cada produto tem a **sua** cor (a azul é do Facter/Truck, a marca-mãe). A da **Shop é preto e branco** (sem cor): o acento acompanha a banda, branco no fundo escuro e preto no claro. Cor só por token.
 - **Mostre o produto real, não ilustração.** Pedaços de verdade da tela, sem ícone decorativo (tile com glyph genérico é amador).
 - **Movimento que demonstra, não enfeita.** Econômico e denso em interação: cada coisa entra de uma direção que faz sentido, pra mostrar o produto funcionando. Respeita `prefers-reduced-motion`.
-- **Favicon e cor do navegador seguem o produto.** Cada landing tem o próprio `app/<produto>/icon.svg`: **o mesmo logotipo** Facter, com o **fundo na cor primária do produto** e a marca no contraste (Truck e Facter azul, TechCare verde, Chef chocolate, Shop preto com a marca branca). O caramelo da Shop é só acento, não a cor da marca. E o `theme-color` (export `viewport` da página) segue o **fundo da landing aberta**, nunca o global. Onde já está: `facter-landing/app/shop/icon.svg` e o `viewport` em `app/shop/page.tsx`.
+- **Favicon e cor do navegador seguem o produto.** Cada landing tem o próprio `app/<produto>/icon.svg`: **o mesmo logotipo** Facter, com o **fundo na cor primária do produto** e a marca no contraste (Truck e Facter azul, TechCare verde, Chef chocolate, Shop preto com a marca branca). E o `theme-color` (export `viewport` da página) segue o **fundo da landing aberta**, nunca o global. Onde já está: `facter-landing/app/shop/icon.svg` e o `viewport` em `app/shop/page.tsx`.
 
 ---
 
