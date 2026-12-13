@@ -116,7 +116,7 @@ const marksLgd=(dec,saf)=>`<span><i class="bandk"></i>Chuva nas estradas interna
 const lgd2=(items,dec,saf)=>`<div class="lgd">${items.map((l,i)=>`<span><i class="${l[1]||S[i]}"></i>${l[0]}</span>`).join('')}${marksLgd(dec,saf)}</div>`;
 
 /* ---------- pillar summary and deep page builders ---------- */
-const attn=(rows,sub,st)=>`<div class="isl attn"><div class="ath"><h3>Precisa de atenção</h3><span class="sub">${sub}</span></div>${rows.map((r,i)=>attRow(r,st==='poucos'&&i>0)).join('')}</div>`;
+const attn=(rows,sub,st)=>`<div class="isl p attn"><div class="ath"><h3>Precisa de atenção</h3><span class="sub">${sub}</span></div>${rows.map((r,i)=>attRow(r,st==='poucos'&&i>0,ATTHOV&&i===0)).join('')}</div>`;
 const okstrip=items=>`<div class="okstrip">${I('check-circle','s16')}<span class="okl">Dentro da meta</span>${items.map(o=>`<span class="oki"><b>${o[0]}</b> ${o[1]}${I('caret-right','s12')}</span>`).join('<span class="dot">·</span>')}</div>`;
 let HOVQ=null;
 const qlist=(k)=>`<div class="isl qlist"><div class="ath"><h3>Para entender melhor</h3></div>${PIL(k).qs.map((q,i)=>`<div class="qrow ${HOVQ===k&&i===1?'hov':''}" data-goto="q-${k}-${q[0]}"><div class="qtx"><span class="qn">${q[1]}</span><b title="${q[2]}">${q[2]}</b></div>${I('caret-right','s16')}${HOVQ===k&&i===1?`<span class="annot">${I('cursor-click','s14')}Clicar abre a página</span>`:''}</div>`).join('')}</div>`;
@@ -134,7 +134,8 @@ const table=(head,rows,o={})=>`<table class="tbl ${o.cls||''}"><thead><tr>${head
 const more=t=>`<div class="tmore"><span>${t}</span><span class="lk">Ver todos${I('caret-right','s12')}</span></div>`;
 const act=(t,body,o={})=>`<div class="isl p"><div class="ch"><div class="cht"><h3>${t}</h3>${o.sub?`<span class="sub">${o.sub}</span>`:''}</div><div class="cha"><span class="tbl-l">${I('download-simple','s14')}Exportar planilha</span></div></div>${body}</div>`;
 /* attention row: impact in reais, the problem in one line with one muted detail, the action; same columns in every row */
-const attRow=(r,few)=>`<div class="att"><b class="aimp" title="Quanto pesa, em reais">${r.imp}</b><div class="atx"><b>${r.h}</b>${few?`<span class="tfew">${I('info','s14')}Pouco para concluir: 4 registros</span>`:`<span>${r.dt}</span>`}</div><div class="aact">${lk(r.a)}<span class="agir">${I('flag','s14')}Vamos agir</span></div></div>`;
+let AGIRALL=false,ATTHOV=false;
+const attRow=(r,few,hov)=>`<div class="att ${hov?'hov':''}"><div class="aval"><b class="aimp">${r.imp}</b>${few?`<span class="fewc" title="Só 4 registros no período; pode mudar com mais dados">${I('info','s12')}poucos dados</span>`:''}</div><div class="atx"><b title="${r.h}">${r.h}</b><span title="${r.dt}">${r.dt}</span></div><div class="aact">${hov||AGIRALL?`<span class="agir">${I('flag','s14')}Vamos agir</span>`:''}${lk(r.a)}</div></div>`;
 const WEEKS=['16/09','23/09','30/09','07/10','14/10','21/10','28/10','04/11','11/11','18/11','25/11','02/12'];
 const DISP_DATA=[[310,120,90,60],[290,140,80,70],[330,110,120,40],[300,130,100,90],[280,150,140,60],[320,120,130,80],[350,110,160,70],[300,140,150,90],[340,130,180,100],[360,120,170,110],[330,150,200,90],[370,130,210,120]];
 const mapSvg=()=>`<svg class="rd" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="f" d="M8 8 L30 6 L34 30 L12 34Z"/><path class="f" d="M60 62 L86 58 L90 86 L66 90Z"/><path d="M-5 60 C 20 56, 35 62, 50 50 S 80 30, 105 34" stroke-width="2.2"/><path d="M30 -5 C 34 20, 40 40, 46 60 S 60 95, 64 105" stroke-width="1.6"/><path d="M50 50 C 62 58, 74 66, 105 72" stroke-width="1.2"/></svg>`;
@@ -188,15 +189,15 @@ const ativosV=(sc)=>sc==='propria'?[
   {l:'Km entre falhas',v:'18.400',u:'km',few:'3 falhas',learn:'vale com 90 dias, faltam 67',d:'6% melhor que novembro',m:{t:'Meta 20 mil km',ok:0,p:92,g:100}},
   {l:'Passaram da hora de trocar',v:'23',u:'ativos',few:'1',learn:'vale com 6 meses de custo',d:'R$ 61 mil a mais por mês'}];
 const ATV_ATT=[
-  {imp:'R$ 61 mil',h:'23 ativos passaram da hora de trocar',dt:'A mais por mês contra um novo · 14 são cavalos de 2016 e 2017 da Rodo Norte',a:'Ver os 23'},
-  {imp:'R$ 58 mil',h:'7 rodotrens da Rota Verde parados esperando lona de freio',dt:'Mais de 3 dias em Água Clara · disponibilidade de 88,2% contra 94% combinado',a:'Ver os 7'},
-  {imp:'R$ 24 mil',h:'4 autorizações de trânsito do rodotrem vencem em 15 dias',dt:'Multa possível, todas da TransCerrado · 11 ativos com item de segurança vencido',a:'Ver os 11'},
+  {imp:'R$ 61 mil',h:'23 ativos passaram da hora de trocar',dt:'A mais por mês contra um novo · 14 são cavalos de 2016 e 2017 da Rodo Norte',a:'Ver os 23 ativos'},
+  {imp:'R$ 58 mil',h:'7 rodotrens da Rota Verde parados esperando lona de freio',dt:'Mais de 3 dias em Água Clara · disponibilidade de 88,2% contra 94% combinado',a:'Ver os 7 rodotrens'},
+  {imp:'R$ 24 mil',h:'4 autorizações de trânsito do rodotrem vencem em 15 dias',dt:'Multa possível, todas da TransCerrado · 11 ativos com item de segurança vencido',a:'Ver os 11 ativos'},
 ];
 const ativosStory=(sc)=>card('Disponibilidade mês a mês, própria e parceiros',`${lgd2(sc==='propria'?[['Própria']]:[['Própria'],['Parceiros']],1,1)}${lineM(M12,null,{w:1120,h:250,min:87,max:97,ticks:[87,89,91,93,95,97],fy:t=>t+'%',series:sc==='propria'?[{v:OWN12,c:'s1'}]:[{v:OWN12,c:'s1'},{v:PAR12,c:'s2'}],ref:93,refLabel:'Contrato: 93%',bands:[...RAIN,SAFRA],decs:[{at:5,l:'Lona de freio em estoque em Água Clara',y:42}],mark:10,markTip:sc==='propria'?'<b>Novembro</b><span>Própria 92,6%</span>':'<b>Novembro</b><span><i class="s1"></i>Própria 92,6%</span><span><i class="s2"></i>Parceiros 89,8%</span>'})}`,{sub:'Nos últimos 12 meses; a chuva derruba os parceiros mais que a própria',table:true});
 const AGE=[[34,88],[41,132],[30,118],[22,96],[11,58],[4,34]];
 const ativosR=(s)=>{if(s==='filtro')return ATV.dispf();const sc=s==='propria'?'propria':'tudo';const st=s==='propria'?'ok':s;
   return resumo(st,{k:'ativos',fb:fbar([['Últimos 30 dias',1],['Todas as unidades'],['Todos os tipos']],{scope:sc}),v:ativosV(sc),
-  att:sc==='propria'?[{imp:'R$ 9 mil',h:'4 cavalos passaram da hora de trocar',dt:'A mais por mês contra um novo · todos de 2016, em Ribas do Rio Pardo',a:'Ver os 4'}]:ATV_ATT,attSub:sc==='propria'?'1 ponto fora da meta':'3 pontos fora da meta, do que mais pesa',
+  att:sc==='propria'?[{imp:'R$ 9 mil',h:'4 cavalos passaram da hora de trocar',dt:'A mais por mês contra um novo · todos de 2016, em Ribas do Rio Pardo',a:'Ver os 4 cavalos'}]:ATV_ATT,attSub:sc==='propria'?'1 ponto fora da meta':'3 pontos fora da meta, do que mais pesa',
   story:ativosStory(sc),
   diag:[quadCard.replace('class="isl p "','class="isl p span2"'),card('Por tipo de ativo',table([['Tipo'],['Quantos','r'],['Disponibilidade','r'],['Custo de manutenção por km','r']],[
           ['Cavalos',sc==='propria'?'48':'218','92,1%','R$ 1,84'],['Carretas',sc==='propria'?'64':'342','91,0%','R$ 0,96'],['Dollies',sc==='propria'?'30':'108','96,4%','R$ 0,31'],['Pneus',sc==='propria'?'1.720':'7.940','<span class="mut">não se aplica</span>','R$ 0,021'],['Itens com série',sc==='propria'?'610':'2.340','<span class="mut">não se aplica</span>',lk('Ver garantia')]]),{sub:'Ativo é tudo o que tem identidade e vida no Truck',table:false,cls:'span2'})],
@@ -328,12 +329,12 @@ const PANES6=[[24,10,8,10],[30,12,9,10],[28,11,10,9],[33,13,9,11],[36,14,10,11],
 const effect=`<div class="isl p eff"><div class="effh"><span class="ib">${I('flag')}</span><div class="cht"><h3>A decisão funcionou?</h3><span class="sub">Marcada por Carla Mendes em 02/09: "preventiva de freio do rodotrem passa de 30 para 25 mil km"</span></div><span class="lk">Editar a marca${I('caret-right','s12')}</span></div>
   <div class="effg">${[['Panes de freio por 100 mil km','1,9','1,4','26% menos',1],['Custo de freio por km','R$ 0,31','R$ 0,34','10% mais, pelas trocas antecipadas',0],['Horas paradas por pane de freio','11 h','9 h','2 h menos',1]].map(r=>`<div class="ef"><span class="eb">${r[0]}</span><div class="efv"><span class="mut">60 dias antes</span><b>${r[1]}</b></div><div class="efv"><span class="mut">60 dias depois</span><b>${r[2]}</b></div>${st_(r[4]?'ok':'w',r[3])}</div>`).join('')}</div>
   <div class="nt">${I('cloud-rain')}<span>A chuva começou em outubro, no meio do período depois. Contra o mesmo período de 2025, as panes de freio caíram 31%: o efeito se mantém.</span></div></div>`;
-const prevR=(s)=>{const ef=s==='efeito';return resumo(ef?'ok':s,{k:'prev',
+const prevR=(s)=>{if(s==='hover'){ATTHOV=true;const h=prevR('ok');ATTHOV=false;return h;}const ef=s==='efeito';return resumo(ef?'ok':s,{k:'prev',
   v:[{l:'Panes evitáveis',v:'R$ 84 mil',few:'2 panes',learn:'vale com os planos e 30 dias de chamados',d:'31 panes, 38% de todas',m:{t:'Limite R$ 50 mil',ok:0}},
      {l:'Panes na estrada por 100 mil km',v:'4,8',few:'2 panes',d:'0,3 a mais que novembro'},
      {l:'Horas paradas por pane evitável',v:'9',u:'h',few:'2 panes',d:'da pane à liberação'}],
-  att:[{imp:'R$ 41 mil',h:'9 panes vieram de preventiva vencida',dt:'6 em rodotrens da Rota Verde adiados por "veículo em viagem" · limite do mês R$ 50 mil no total',a:'Ver os 9 chamados'},
-       {imp:'R$ 23 mil',h:'17 itens reprovados no checklist viraram pane',dt:'Ficaram sem OS por 9 dias ou mais · a mediana até o reparo é 6 dias',a:'Ver os 17'},
+  att:[{imp:'R$ 41 mil',h:'9 panes vieram de preventiva vencida',dt:'6 em rodotrens da Rota Verde, adiados por veículo em viagem',a:'Ver os 9 chamados'},
+       {imp:'R$ 23 mil',h:'17 itens reprovados no checklist viraram pane',dt:'Ficaram sem OS por 9 dias ou mais · a mediana até o reparo é 6 dias',a:'Ver os 17 itens'},
        {imp:'R$ 12 mil',h:'Preventivas adiadas voltaram a crescer na Rota Verde',dt:'8 adiamentos no mês · preventiva em dia de 79% contra a meta de 90%',a:'Ver os 8 adiamentos'}],attSub:'3 pontos fora da meta, do que mais pesa',
   story:(ef?effect:'')+card('Panes evitáveis em reais, pelo sinal que avisou antes',`${lgd2([['Preventiva vencida'],['Checklist sem OS'],['Retrabalho'],['Pneu no limite']],1)}${colsM(MONTHS,4,PANES6,{w:1120,h:250,step:20,max:100,fy:t=>'R$ '+t+' mil',hi:5,cap:50,capLabel:'Limite R$ 50 mil',bands:[{a:3,b:5,l:'Chuva'}],tip:(y,pl,cw,bw)=>`<foreignObject x="${pl+cw*5-236}" y="60" width="226" height="108"><div class="ttip"><b>Dezembro, R$ 84 mil</b><span><i class="s1"></i>Preventiva vencida R$ 41 mil</span><span><i class="s2"></i>Checklist sem OS R$ 19 mil</span><span><i class="s3"></i>Retrabalho R$ 12 mil</span><span><i class="s4"></i>Pneu no limite R$ 12 mil</span></div></foreignObject>`,decs:[{at:2,l:'Freio do rodotrem a cada 25 mil km',y:40}]})}`,{sub:'A preventiva vencida pesa mais a cada mês',table:true,right:ef?'':`<span class="lk">${I('flag','s14')}Marcar decisão</span>`}),
   ok:[['Planos','cobrem 94% dos componentes que mais quebram']],
@@ -591,7 +592,7 @@ const cel0=(s)=>{
   if(s==='loading') return `<div class="ph">${sk('100%',40,99)}${sk('100%',96,16)}${sk('100%',72,16)}${sk('100%',72,16)}</div>`;
   if(s==='erro') return `<div class="ph">${FX.empty({icon:'wifi-slash',title:'Sem conexão',hint:'Os números de 14:32 continuam aqui. Atualizam quando a conexão voltar.',action:'<span class="btn">Tentar de novo</span>'})}</div>`;
   if(s==='resumo'||s==='pilares'){const base=`<div class="ph">${pctx('ativos','resumo')}<div class="pscope">${SCOPE('tudo')}</div>${phoneTiles([{l:'Disponibilidade',v:'91,4%',m:'Abaixo do contrato de 93%',ok:0},{l:'Parados agora',v:'38 de 668',m:'12 há mais de 3 dias',ok:0}])}
-    <div class="pgl"><div class="pgh">Precisa de atenção</div>${ATV_ATT.map(r=>`<div class="patt"><b class="aimp">${r.imp}</b><b class="ph1">${r.h}</b><span class="mut">${r.dt}</span>${lk(r.a)}</div>`).join('')}</div>
+    <div class="pgl"><div class="pgh">Precisa de atenção</div>${ATV_ATT.map(r=>`<div class="patt"><b class="aimp">${r.imp}</b><b class="ph1">${r.h}</b><span class="mut">${r.dt}</span><div class="pact">${lk(r.a)}<span class="agir">${I('flag','s14')}Vamos agir</span></div></div>`).join('')}</div>
     <div class="pcov">${I('handshake','s14')}baseado em 7 de 9 transportadoras</div></div>`;
     if(s==='resumo') return base;
     return base.replace(/<\/div>$/,'')+`<div class="ovl bot"><div class="bsh"><i class="g"></i><div class="h"><h3>Pilares</h3></div><div class="b"><div class="pgr">${PILLARS.map(p=>`<span class="${p.k==='ativos'?'on':''}"><span class="ib">${I(p.i)}</span>${p.n}${p.off?'<i class="hs-dot"></i>':''}</span>`).join('')}<span><span class="ib">${I('database')}</span>Qualidade do dado</span><span><span class="ib">${I('target')}</span>Metas e alertas</span></div></div></div></div></div>`;}
@@ -672,7 +673,7 @@ const lightForm=(err)=>`<div class="fld"><label>O que foi decidido</label><div c
 const lightDlg=(err)=>DLG('Marcar decisão',lightForm(err),`<span class="btn grey">Cancelar</span><span class="btn ${err?'dis':''}">${I('flag','s14')}Marcar decisão</span>`,460);
 const agirPop=()=>`<div class="pop agirpop"><b class="ah">Vamos agir</b><span class="alink">${I('link-simple','s14')}9 panes vieram de preventiva vencida · R$ 41 mil</span><div class="inp foc">Trocar a lona de freio da Rota Verde<i class="caret"></i></div>${suggest(0)}<div class="aft"><span class="btn grey">Cancelar</span><span class="btn">${I('flag','s14')}Acompanhar</span></div></div>`;
 const dec=(s)=>{
-  if(s==='agir') return prevNoTip().replace('<span class="agir">','<span class="agir on">')+agirPop();
+  if(s==='agir'){ATTHOV=true;const h=prevNoTip().replace('<span class="agir">','<span class="agir on">');ATTHOV=false;return h+agirPop();}
   if(s==='marcar'||s==='erro') return prevNoTip()+lightDlg(s==='erro');
   if(s==='ajustar') return prevNoTip()+decDialog('ok');
   if(s==='pop') return decPop();

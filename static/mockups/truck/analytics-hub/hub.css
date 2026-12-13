@@ -625,3 +625,23 @@ section.sc{scroll-margin-top:24px}
 .qcr .cb,.qmr{cursor:pointer}
 .qrow{grid-template-columns:minmax(0,1fr) 20px}.qtx{display:flex;flex-direction:column;gap:2px;min-width:0}.qtx .qn{font-size:12.5px;color:hsl(var(--muted-foreground));white-space:nowrap}.qtx b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qrow.hov .qtx b{color:hsl(var(--primary))}
+
+/* attention list v4: aligned to the card padding, hairline rows, one visible action */
+.isl.p.attn{padding:18px 20px 4px}
+.attn .ath{display:flex;align-items:baseline;gap:12px;padding:0 0 4px}
+.attn .ath h3{font:600 16px Sora}.attn .ath .sub{font-size:14px;font-weight:400;color:hsl(var(--muted-foreground))}
+.attn .att{display:grid;grid-template-columns:112px minmax(0,1fr) auto;column-gap:24px;align-items:start;padding:16px 0;border-radius:0;background:none}
+.attn .ath+.att{margin-top:16px}
+.attn .att:hover{background:none}.attn .att+.att{border-top:1px solid hsl(var(--border)/.6)}
+.aval{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.attn .aval .aimp{font:600 20px/24px Sora;font-variant-numeric:tabular-nums;text-align:left;white-space:nowrap;color:hsl(var(--foreground))}
+.attn .atx{gap:4px;padding-top:2px}.attn .atx>b{font-size:15px;line-height:20px}.attn .atx>span{font-size:13.5px;max-width:880px}
+.attn .aact{flex-direction:row;align-items:center;gap:14px;padding-top:2px;justify-self:end;white-space:nowrap}
+.attn .aact .lk{line-height:20px}
+.attn .aact .agir{color:hsl(var(--muted-foreground));padding:0 8px;height:22px;border-radius:6px}
+.attn .att:hover .aact .agir,.attn .att.hov .aact .agir{display:inline-flex}
+.attn .att.hov .aact .agir{background:hsl(var(--muted)/.7)}
+.attn .aact .agir.on{background:hsl(var(--primary)/.08);color:hsl(var(--primary))}
+.fewc{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;background:hsl(var(--muted)/.8);font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.pact{display:flex;align-items:center;gap:16px;margin-top:4px}.pact .agir{color:hsl(var(--muted-foreground))}
+.attn .aval .aimp{display:block;min-width:0;align-items:initial}

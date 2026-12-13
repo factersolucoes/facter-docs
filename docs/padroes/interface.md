@@ -371,3 +371,13 @@ O que ficar de fora vai escrito no mockup, com o porquê.
 **Por quê:** na mesma lista branca, um plano pronto parece algo que ela cadastrou e esqueceu. A forma diferente diz a origem sem texto, e capas que deslizam são o padrão dos apps de treino profissionais.
 
 **Onde já está:** `viviny/src/components/movement/plan-covers.tsx`; mockup `facter-docs/static/mockups/viviny/movimento-redesenho/`.
+
+### Lista "precisa de atenção": valor, problema, ação
+
+**Quando:** uma lista curta de problemas para agir, ordenada pelo que mais pesa (resumos de painel, reunião semanal).
+
+**O que usar:** grade de 3 colunas alinhada ao padding do card: valor (112px, 20/600, números tabulares, cor do texto, na mesma linha de base do título da linha) · título do problema numa frase com uma linha de detalhe apagada (uma ideia só) · um link com substantivo e chevron, encostado na borda direita do conteúdo. Divisória de 1px entre linhas, padding vertical igual, linhas sem cara de cartão. Ação secundária ("Vamos agir") só no hover no notebook e sempre visível no toque. Pouco dado vira um chip apagado junto ao valor, com tooltip.
+
+**Por quê:** um número grande por linha e a ação no mesmo lugar deixam a lista legível de relance; ações repetidas em toda linha viram ruído.
+
+**Onde já está:** mockup `facter-docs/static/mockups/truck/analytics-hub/` (todos os resumos).

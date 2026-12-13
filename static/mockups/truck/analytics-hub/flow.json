@@ -230,6 +230,14 @@
       "hint": "O que avisa antes e o resultado, com a decisão marcada"
     },
     {
+      "id": "p0h",
+      "lane": "prev",
+      "label": "Passar o mouse numa linha",
+      "frame": "prev",
+      "state": "hover",
+      "hint": "Vamos agir aparece no hover"
+    },
+    {
       "id": "p0e",
       "lane": "prev",
       "label": "A decisão funcionou?",
@@ -1302,6 +1310,11 @@
       "from": "fq",
       "to": "cq1",
       "label": "Abrir"
+    },
+    {
+      "from": "p0h",
+      "to": "xA",
+      "label": "Vamos agir"
     }
   ],
   "notes": [
