@@ -50,9 +50,13 @@
 .ckc b{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;white-space:nowrap}
 .ckc small{font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap}
 .ckc.b b{color:hsl(var(--primary-ink))}.ckc.w b{color:hsl(var(--warning-ink))}.ckc.ok b{color:hsl(var(--success-ink))}.ckc.no b{color:hsl(var(--muted-foreground));font-weight:500}
+.ckp2{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:99px;background:hsl(var(--muted));color:hsl(var(--muted-foreground));font:600 12px Inter;white-space:nowrap}
+.ckp2.b{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.ckp2.ok{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
 .th{display:grid;grid-template-columns:minmax(0,1fr) 84px 164px 150px 120px 16px;gap:12px;padding:8px 14px;background:hsl(var(--muted)/.45);font:600 11px Inter;color:hsl(var(--muted-foreground));text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid hsl(var(--border))}
 .tipw{position:relative;display:inline-flex}
 .tipw .fx-tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;z-index:3}
+.ckp2+.fx-tip{left:auto;right:0;transform:none;white-space:normal;width:200px}
 
 /* phone */
 .phl{display:flex;flex-direction:column;gap:10px;padding-bottom:80px}
@@ -105,9 +109,9 @@
     </div>
   </section>
 
-  <section class="sc" id="k3"><h2><span class="tag">K3</span>Coluna do check-list</h2>
-    <p class="why">Uma coluna fixa entre o andamento e o tempo, preenchida em toda linha: "18/40 · em andamento", "concluído · 5 serviços", "2 sem decisão" ou "sem check-list". Dá para comparar as OS e ordenar pela coluna. Por outro lado, ocupa 120 px e repete "concluído" na maioria das linhas, que é justamente o que não pede ação. No celular vira uma linha a mais no cartão.</p>
-    <div class="states" data-for="k3"><button data-s="all" aria-pressed="true">Todas</button></div>
+  <section class="sc" id="k3"><h2><span class="tag">K3</span>Coluna do check-list · escolhido, com ajuste</h2>
+    <p class="why"><b>Ajustado em 12/12/2026:</b> a coluna mostra uma informação só, a situação do check-list da OS, num selo: <b>Não iniciado</b> (cinza), <b>Em andamento</b> (azul) ou <b>Concluído</b> (verde). Os detalhes (itens respondidos, última resposta, quantos viraram serviço) ficam na dica ao passar o mouse e na aba Checklists da OS. A coluna ordena pela situação. No celular, o mesmo selo vai para o pé do cartão.</p>
+    <div class="states" data-for="k3"><button data-s="all" aria-pressed="true">Todas</button><button data-s="tip" aria-pressed="false">Dica ao passar o mouse</button></div>
     <div class="devices">
       <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="600"><div data-render="k3" data-device="web"></div></fx-app></div>
       <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="k3" data-device="phone"></div></fx-app></div>
@@ -194,22 +198,22 @@ const renderK2 = (s, dev) => {
 };
 
 /* ---------- K3: a checklist column ---------- */
-const ckCell = (r) => {
-  const c = r.ck;
-  if (!c) return `<div class="ckc no"><b>sem check-list</b></div>`;
-  if (c.open && c.stale) return `<div class="ckc w"><b style="color:hsl(var(--danger-ink))">${I('list-checks', 's14')}${c.open[0]}/${c.open[1]}</b><small>parado há ${c.stale}</small></div>`;
-  if (c.open) return `<div class="ckc b"><b>${I('list-checks', 's14')}${c.open[0]}/${c.open[1]}</b><small>em andamento</small></div>`;
-  if (c.undecided) return `<div class="ckc w"><b>${I('list-checks', 's14')}${c.undecided} sem decisão</b><small>${c.done} viraram serviço</small></div>`;
-  return `<div class="ckc ok"><b>${I('check-circle', 's14')}concluído</b><small>${c.done} viraram serviço</small></div>`;
+const CK_STATE = {
+  none: ['', 'circle-notch', 'Não iniciado'],
+  open: ['b', 'circle-half', 'Em andamento'],
+  done: ['ok', 'check-circle', 'Concluído'],
 };
-const rowK3 = (r) => `<div class="brow k3 ${edge(r)}">
+const ckDetail = (r) => { const c = r.ck; if (!c) return 'Nenhum check-list nesta OS'; if (c.open) return `${c.open[0]} de ${c.open[1]} itens · última resposta há ${c.stale ? '1 dia' : '12 min'}`; return `Concluído em 09/12 · ${c.done} viraram serviço`; };
+const ckKey = (r) => (!r.ck ? 'none' : r.ck.open ? 'open' : 'done');
+const ckCell = (r, tip) => { const [tone, ic, label] = CK_STATE[ckKey(r)]; return tipped(`<span class="ckp2 ${tone}">${I(ic, 's14')}${label}</span>`, ckDetail(r), tip); };
+const rowK3 = (r, s) => `<div class="brow k3 ${edge(r)}">
   <div style="min-width:0"><div class="l1"><span class="vid">${I(r.set ? 'link-simple' : 'truck', 's16')}${ident(r)}</span><span class="tg">${r.kind}</span>${prio(r)}${block(r)}</div><div class="l2">${sub(r)}</div></div>
   <span class="os">${r.n}</span>
   <div class="rprog">${F.ring(r.svc[0], r.svc[1], 40)}<span class="rt"><b>${progTitle(r)}</b>${baseNote(r)}</span></div>
-  ${stage(r)}${ckCell(r)}${I('caret-right', 's16 car')}</div>`;
+  ${stage(r)}<div>${ckCell(r, s === 'tip' && r.n === 'FU-000015')}</div>${I('caret-right', 's16 car')}</div>`;
 const renderK3 = (s, dev) => {
-  if (dev === 'phone') return phoneList({ line: (r) => `<span class="v">${ckCell(r).replace('class="ckc', 'style="flex-direction:row;gap:8px;align-items:baseline" class="ckc')}</span>` });
-  return `<div class="pg">${tabsBar()}${searchBar()}<div class="scroll"><div class="blist"><div class="th"><span>Veículo</span><span>OS</span><span>Serviços</span><span style="text-align:right">Situação</span><span>Check-list ${I('caret-down', 's12')}</span><span></span></div>${ROWS.map(rowK3).join('')}</div></div></div>`;
+  if (dev === 'phone') return phoneList({ badge: (r) => ckCell(r) });
+  return `<div class="pg">${tabsBar()}${searchBar()}<div class="scroll"><div class="blist"><div class="th"><span>Veículo</span><span>OS</span><span>Serviços</span><span style="text-align:right">Situação</span><span>Check-list ${I('caret-down', 's12')}</span><span></span></div>${ROWS.map((r) => rowK3(r, s)).join('')}</div></div></div>`.replace('class="scroll"', `class="scroll" style="padding-top:${s === 'tip' ? 34 : 0}px"`).replace('<div class="blist">', '<div class="blist" style="overflow:visible">');
 };
 
 /* ---------- detail ---------- */
