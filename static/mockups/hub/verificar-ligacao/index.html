@@ -485,6 +485,30 @@ mark{background:hsl(50 100% 80%);border-radius:2px;padding:0 1px;color:inherit}
 .sml li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
 .sml .k{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-top:1px}
 .k-new{background:hsl(var(--primary-soft));color:hsl(240 6% 20%)}.k-keep{background:hsl(var(--muted));color:hsl(240 6% 32%)}.k-off{background:hsl(var(--warning-soft));color:hsl(var(--warning-text))}
+
+/* ligar a empresa em uso: troca visual */
+.swap{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:stretch;gap:0}
+.swap .co{border:1px solid hsl(var(--border));border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;background:hsl(var(--card));min-width:0}
+.swap .co.old{background:hsl(var(--muted)/.5);border-style:dashed}
+.swap .co.old .nm{text-decoration:line-through;color:hsl(var(--muted-foreground))}
+.swap .co.new{border-color:hsl(var(--success));box-shadow:0 0 0 3px hsl(var(--success-soft))}
+.swap .top{display:flex;gap:10px;align-items:center;min-width:0}
+.swap .nm{font-size:13.5px;font-weight:600;line-height:1.25}
+.swap .s{font-size:12px;color:hsl(var(--muted-foreground))}
+.swap .pill{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:99px;font-size:11.5px;font-weight:600}
+.swap .pill.out{background:hsl(var(--danger-soft));color:hsl(var(--danger-text))}
+.swap .pill.in{background:hsl(var(--success-soft));color:hsl(var(--success-text))}
+.swap .arr{display:grid;place-items:center;color:hsl(var(--muted-foreground))}
+.swap .arr span{width:26px;height:26px;border-radius:50%;background:hsl(var(--card));border:1px solid hsl(var(--border));display:grid;place-items:center;font-size:13px}
+.changes{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.changes li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.changes .ci{width:28px;height:28px;border-radius:8px;display:grid;place-items:center}
+.changes .ci.ok{background:hsl(var(--success-soft));color:hsl(var(--success-text))}
+.changes .ci.keep{background:hsl(var(--muted));color:hsl(240 6% 30%)}
+.changes .ci.out{background:hsl(var(--danger-soft));color:hsl(var(--danger-text))}
+.changes .t{font-size:14px;font-weight:600;line-height:1.35}
+.changes .s{font-size:13px;color:hsl(var(--muted-foreground));margin-top:1px}
+@media (max-width:520px){.swap{grid-template-columns:minmax(0,1fr)}.swap .arr{transform:rotate(90deg);height:30px}}
 </style>
 <style>
 :root{--primary:240 5.9% 10%;--primary-foreground:0 0% 98%;--primary-soft:240 26% 96.5%;--ring:240 5.9% 10%}
@@ -502,7 +526,7 @@ mark{background:hsl(50 100% 80%);border-radius:2px;padding:0 1px;color:inherit}
 <div class="doc">
   <div class="doc-head"><div>
     <h1>Verificar ligação</h1>
-    <p>Na empresa do Hub, cada produto ganha "Verificar": o Hub pergunta ao produto como está aquela conta e mostra a resposta. Serve para quando o "Visto por último" não bate com o que a cliente conta, sem ninguém abrir o banco. Exemplo com a Geninvan no TechCare.</p>
+    <p>Na empresa do Hub, cada produto ganha "Verificar": o Hub pergunta ao produto como está aquela conta e mostra a resposta. Serve para quando o "Visto por último" não bate com o que a cliente conta, sem ninguém abrir o banco. Exemplo com a GSTech no TechCare.</p>
   </div></div>
 
   <section class="sec">
@@ -548,15 +572,20 @@ mark{background:hsl(50 100% 80%);border-radius:2px;padding:0 1px;color:inherit}
 
   <section class="sec">
     <div class="sec-label"><span class="sec-num">3</span><h2 class="st2">Ligar a empresa em uso</h2></div>
-    <p class="sec-sub">Confirmação no padrão aprovado: a pergunta com o verbo e o objeto, a lista do que passa a valer, do que continua e do que sai, e o botão que repete o verbo.</p>
+    <p class="sec-sub">Confirmação no padrão aprovado: a pergunta com o verbo e o objeto, a troca desenhada (a cópia vazia sai, a empresa em uso entra), o que passa a valer, o que continua e o que sai, e o botão que repete o verbo.</p>
     <div class="frame indent"><div class="stage">
-      <div class="dx sm" role="alertdialog" aria-labelledby="c1">
-        <div class="dx-hd"><button class="dx-x" aria-label="Fechar"><i class="ic s18 i-x"></i></button><h2 id="c1">Ligar a Geninvan Climatização ao Hub?</h2></div>
-        <div class="dx-bd" style="gap:14px">
-          <ul class="facts">
-            <li class="new"><i class="ic s16 i-checkc"></i><span>Passa a valer o plano <b>Cortesia</b> para as 3 pessoas, e os acessos aparecem aqui</span></li>
-            <li class="keep"><i class="ic s16 i-checkc"></i><span>Continua tudo o que eles cadastraram: 124 clientes e 38 ordens de serviço</span></li>
-            <li class="out"><i class="ic s16 i-ban"></i><span>A cópia que o Hub criou ao liberar é apagada do TechCare: ninguém entrou e não tem nenhum cadastro</span></li>
+      <div class="dx md" role="alertdialog" aria-labelledby="c1">
+        <div class="dx-hd"><button class="dx-x" aria-label="Fechar"><i class="ic s18 i-x"></i></button><h2 id="c1">Ligar a GSTech ao Hub?</h2></div>
+        <div class="dx-bd" style="gap:20px">
+          <div class="swap">
+            <div class="co old"><div class="top"><span class="lgo lgo-e">GS</span><div style="min-width:0"><div class="nm">GSTech</div><div class="s">cópia criada ao liberar</div></div></div><span class="pill out"><i class="ic s14 i-ban"></i>sai do TechCare</span></div>
+            <div class="arr"><span>→</span></div>
+            <div class="co new"><div class="top"><span class="lgo lgo-c">GS</span><div style="min-width:0"><div class="nm">GSTech</div><div class="s">a que o Genivan usa</div></div></div><span class="pill in"><i class="ic s14 i-checkc"></i>ligada ao Hub</span></div>
+          </div>
+          <ul class="changes">
+            <li><span class="ci ok"><i class="ic s16 i-checkc"></i></span><div><div class="t">O plano Cortesia passa a valer para as 3 pessoas</div><div class="s">Os acessos delas aparecem aqui no Hub.</div></div></li>
+            <li><span class="ci keep"><i class="ic s16 i-checkc"></i></span><div><div class="t">Nada do que eles cadastraram muda</div><div class="s">124 clientes e 38 ordens de serviço continuam lá.</div></div></li>
+            <li><span class="ci out"><i class="ic s16 i-ban"></i></span><div><div class="t">A cópia vazia é apagada</div><div class="s">Ninguém entrou nela e ela não tem nenhum cadastro.</div></div></li>
           </ul>
         </div>
         <div class="dx-ft"><div class="acts"><button class="btn btn-outline">Cancelar</button><button class="btn btn-primary">Ligar</button></div></div>
@@ -570,8 +599,8 @@ const OK = 'i-checkc', WARN = 'i-warn', ERR = 'i-err';
 const STATES = {
   ok: {
     body: `<div class="dsec"><h3>No TechCare <span class="r">verificado agora</span></h3><ul class="ck">
-      ${ROW(OK, 'ok-i', 'Empresa encontrada', 'Geninvan · criada em 05/11/2026')}
-      ${ROW(OK, 'ok-i', 'Dono', 'Ivan Santos · ivan@geninvan.com.br')}
+      ${ROW(OK, 'ok-i', 'Empresa encontrada', 'GSTech · criada em 05/11/2026')}
+      ${ROW(OK, 'ok-i', 'Dono', 'Genivan · dono da GSTech')}
       ${ROW(OK, 'ok-i', '3 pessoas ativas', 'último login hoje, 10:42')}
       ${ROW(OK, 'ok-i', 'Plano em vigor: Cortesia', 'o TechCare perguntou ao Hub há 4 min')}
     </ul></div>`,
@@ -579,10 +608,10 @@ const STATES = {
   },
   other: {
     body: `<div class="dsec"><h3>No TechCare <span class="r">verificado agora</span></h3><ul class="ck">
-      ${ROW(WARN, 'warn-i', 'A empresa ligada é uma cópia vazia', 'Geninvan · criada pelo Hub ao liberar, em 05/11/2026 · nenhum login, nenhum cadastro')}
+      ${ROW(WARN, 'warn-i', 'A empresa ligada é uma cópia vazia', 'GSTech · criada pelo Hub ao liberar, em 05/11/2026 · nenhum login, nenhum cadastro')}
     </ul></div>
-    <div class="other"><div class="head"><i class="ic s16 i-warn"></i><span><b>O Ivan usa outra empresa no TechCare</b>, sem ligação com o Hub. O plano do Hub não vale para ela, e os acessos não aparecem aqui.</span></div>
-      <div class="cur"><span class="lgo lgo-c">GC</span><div><div class="nm">Geninvan Climatização</div><div class="s">3 pessoas · 124 clientes · 38 ordens de serviço</div></div><div class="rt"><b>hoje, 10:42</b>último login</div></div>
+    <div class="other"><div class="head"><i class="ic s16 i-warn"></i><span><b>O Genivan usa outra empresa no TechCare</b>, sem ligação com o Hub. O plano do Hub não vale para ela, e os acessos não aparecem aqui.</span></div>
+      <div class="cur"><span class="lgo lgo-c">GS</span><div><div class="nm">GSTech</div><div class="s">3 pessoas · 124 clientes · 38 ordens de serviço</div></div><div class="rt"><b>hoje, 10:42</b>último login</div></div>
     </div>`,
     foot: `<div class="conseq"><i class="ic s16 i-info"></i><span>Ligar passa o plano do Hub para a empresa em uso. Nada do que eles cadastraram muda.</span></div><div class="acts"><button class="btn btn-outline">Fechar</button><button class="btn btn-primary">Ligar a empresa em uso</button></div>`,
   },
@@ -607,7 +636,7 @@ let state = 'other';
 function render() {
   const s = STATES[state];
   document.getElementById('dlg').innerHTML = `<div class="dx md">
-    <div class="dx-hd"><h2>Ligação com o Facter TechCare</h2><p class="desc">O que o TechCare sabe sobre a Geninvan Teste E2E.</p><button class="dx-x" aria-label="Fechar"><i class="ic s18 i-x"></i></button></div>
+    <div class="dx-hd"><h2>Ligação com o Facter TechCare</h2><p class="desc">O que o TechCare sabe sobre a GSTech Teste E2E.</p><button class="dx-x" aria-label="Fechar"><i class="ic s18 i-x"></i></button></div>
     <div class="dx-bd">${s.body}</div>
     <div class="dx-ft">${s.foot}</div></div>`;
   document.querySelectorAll('#states button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === state));
