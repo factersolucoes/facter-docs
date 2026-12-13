@@ -3,16 +3,32 @@
   "mockup": "index.html",
   "lanes": [
     {
-      "id": "capa",
-      "title": "Capa e pilares"
+      "id": "ativos",
+      "title": "Ativos"
+    },
+    {
+      "id": "custo",
+      "title": "Custo"
+    },
+    {
+      "id": "ofi",
+      "title": "Oficina"
+    },
+    {
+      "id": "prev",
+      "title": "Prevenção"
+    },
+    {
+      "id": "pecas",
+      "title": "Peças e estoque"
+    },
+    {
+      "id": "parc",
+      "title": "Parceiros"
     },
     {
       "id": "drill",
-      "title": "Drill-down"
-    },
-    {
-      "id": "fichas",
-      "title": "Fichas"
+      "title": "Drill-down e fichas"
     },
     {
       "id": "ent",
@@ -20,7 +36,11 @@
     },
     {
       "id": "cfg",
-      "title": "Configurar e simular"
+      "title": "Configurar"
+    },
+    {
+      "id": "dec",
+      "title": "Decisões e efeito"
     },
     {
       "id": "cel",
@@ -33,182 +53,388 @@
   ],
   "frames": [
     {
-      "id": "c1",
-      "lane": "capa",
-      "label": "Capa",
-      "frame": "capa",
+      "id": "a0",
+      "lane": "ativos",
+      "label": "Carteira de ativos",
+      "frame": "ativos",
       "state": "ok",
-      "hint": "Projeção do mês, o que mudou e um sinal por pilar"
+      "hint": "O que avisa antes, o resultado, custo contra disponibilidade"
     },
     {
-      "id": "p1",
-      "lane": "capa",
-      "label": "Disponibilidade",
-      "frame": "disp",
-      "state": "ok",
-      "hint": "Horas paradas pelo motivo, mapa de panes, contrato"
+      "id": "a0p",
+      "lane": "ativos",
+      "label": "Só a própria",
+      "frame": "ativos",
+      "state": "propria"
     },
     {
-      "id": "p2",
-      "lane": "capa",
-      "label": "Custo",
+      "id": "a0f",
+      "lane": "ativos",
+      "label": "Clicou numa barra: filtra a página",
+      "frame": "ativos",
+      "state": "filtro"
+    },
+    {
+      "id": "aq1",
+      "lane": "ativos",
+      "label": "Quais ativos devo trocar?",
+      "frame": "atv",
+      "state": "trocar",
+      "hint": "23 passaram o custo de um novo"
+    },
+    {
+      "id": "aq2",
+      "lane": "ativos",
+      "label": "A frota está do tamanho certo?",
+      "frame": "atv",
+      "state": "tamanho",
+      "hint": "17 ociosos; falta reserva em Ribas do Rio Pardo"
+    },
+    {
+      "id": "aq3",
+      "lane": "ativos",
+      "label": "Onde a frota mais quebra?",
+      "frame": "atv",
+      "state": "quebra",
+      "hint": "Rodagem das carretas Randon, a cada 27 mil km"
+    },
+    {
+      "id": "aq4",
+      "lane": "ativos",
+      "label": "Como estão os pneus?",
+      "frame": "atv",
+      "state": "pneus",
+      "hint": "R$ 0,021 por km, dentro da meta; 11 carcaças perdidas"
+    },
+    {
+      "id": "aq5",
+      "lane": "ativos",
+      "label": "O que me expõe a multa ou acidente?",
+      "frame": "atv",
+      "state": "multa",
+      "hint": "4 autorizações do rodotrem vencem em 15 dias"
+    },
+    {
+      "id": "aqm",
+      "lane": "ativos",
+      "label": "Trocar de pergunta pelo trilho",
+      "frame": "atv",
+      "state": "menu"
+    },
+    {
+      "id": "c0",
+      "lane": "custo",
+      "label": "Resumo",
       "frame": "custo",
       "state": "ok",
-      "hint": "Custo por km pela idade: a hora de trocar"
+      "hint": "Previsão em faixa, ponte de novembro a dezembro, mesmo mês de 2025"
     },
     {
-      "id": "p3",
-      "lane": "capa",
-      "label": "Oficina",
+      "id": "c0s",
+      "lane": "custo",
+      "label": "Período selecionado",
+      "frame": "custo",
+      "state": "selecao"
+    },
+    {
+      "id": "cq1",
+      "lane": "custo",
+      "label": "Por que o custo mudou?",
+      "frame": "cst",
+      "state": "mudou",
+      "hint": "R$ 410 mil a mais que novembro, puxado por pneus e peças"
+    },
+    {
+      "id": "cq2",
+      "lane": "custo",
+      "label": "Onde está o dinheiro?",
+      "frame": "cst",
+      "state": "onde",
+      "hint": "Água Clara, Volvo FH 2017, freio; 12 ativos são metade"
+    },
+    {
+      "id": "cq3",
+      "lane": "custo",
+      "label": "Quanto perco esperando?",
+      "frame": "cst",
+      "state": "espera",
+      "hint": "R$ 312 mil no mês, metade esperando peça"
+    },
+    {
+      "id": "cq4",
+      "lane": "custo",
+      "label": "Estou deixando dinheiro na garantia?",
+      "frame": "cst",
+      "state": "garantia",
+      "hint": "R$ 18,4 mil em 14 itens sem acionamento"
+    },
+    {
+      "id": "cq5",
+      "lane": "custo",
+      "label": "Bate com o SAP?",
+      "frame": "cst",
+      "state": "sap",
+      "hint": "96,1%; 3 centros de custo não fecham"
+    },
+    {
+      "id": "o0",
+      "lane": "ofi",
+      "label": "Resumo",
       "frame": "ofi",
       "state": "ok",
-      "hint": "Para onde vai o tempo e a carga das próximas semanas"
+      "hint": "Faixa normal: só o que sai dela vira aviso"
     },
     {
-      "id": "p4",
-      "lane": "capa",
-      "label": "Prevenção",
+      "id": "oq1",
+      "lane": "ofi",
+      "label": "Onde o tempo se perde?",
+      "frame": "ofp",
+      "state": "tempo",
+      "hint": "Esperando peça, 24% do tempo da OS"
+    },
+    {
+      "id": "oq2",
+      "lane": "ofi",
+      "label": "A oficina dá conta das próximas semanas?",
+      "frame": "ofp",
+      "state": "carga",
+      "hint": "Faltam 70 horas na semana de 05/01"
+    },
+    {
+      "id": "oq3",
+      "lane": "ofi",
+      "label": "A equipe está bem distribuída?",
+      "frame": "ofp",
+      "state": "equipe",
+      "hint": "Turno da noite acima de 90%"
+    },
+    {
+      "id": "oq4",
+      "lane": "ofi",
+      "label": "Quem refaz serviço?",
+      "frame": "ofp",
+      "state": "retrab",
+      "hint": "Oficina Ribas, 8,4% de retrabalho"
+    },
+    {
+      "id": "p0",
+      "lane": "prev",
+      "label": "Resumo",
       "frame": "prev",
       "state": "ok",
-      "hint": "Pane evitável pelo sinal que avisou antes"
+      "hint": "O que avisa antes e o resultado, com a decisão marcada"
     },
     {
-      "id": "p5",
-      "lane": "capa",
-      "label": "Qualidade",
-      "frame": "qual",
+      "id": "p0e",
+      "lane": "prev",
+      "label": "A decisão funcionou?",
+      "frame": "prev",
+      "state": "efeito"
+    },
+    {
+      "id": "pq1",
+      "lane": "prev",
+      "label": "Quais panes dava para evitar?",
+      "frame": "pvp",
+      "state": "panes",
+      "hint": "R$ 84 mil em 31 panes no mês"
+    },
+    {
+      "id": "pq2",
+      "lane": "prev",
+      "label": "A preventiva está em dia?",
+      "frame": "pvp",
+      "state": "emdia",
+      "hint": "86%; Rota Verde com 79%"
+    },
+    {
+      "id": "pq3",
+      "lane": "prev",
+      "label": "O checklist está virando conserto?",
+      "frame": "pvp",
+      "state": "check",
+      "hint": "17 itens reprovados viraram pane"
+    },
+    {
+      "id": "pq4",
+      "lane": "prev",
+      "label": "Quem deve quebrar em seguida?",
+      "frame": "pvp",
+      "state": "risco",
+      "hint": "12 ativos com sinal aberto"
+    },
+    {
+      "id": "pq5",
+      "lane": "prev",
+      "label": "Falta plano para algum componente?",
+      "frame": "pvp",
+      "state": "planos",
+      "hint": "Cubo e rolamento em 14 carretas"
+    },
+    {
+      "id": "k0",
+      "lane": "pecas",
+      "label": "Resumo",
+      "frame": "pecas",
       "state": "ok",
-      "hint": "Falha que se repete e retrabalho por oficina"
+      "hint": "Compramos mais ou ficou mais caro"
     },
     {
-      "id": "p6",
-      "lane": "capa",
-      "label": "Pessoas",
-      "frame": "pes",
-      "state": "ok",
-      "hint": "Por turno e equipe, sem ranking"
+      "id": "kq1",
+      "lane": "pecas",
+      "label": "O que faltou e parou ativo?",
+      "frame": "pcp",
+      "state": "falta",
+      "hint": "18 faltas, R$ 156 mil de espera"
     },
     {
-      "id": "p7",
-      "lane": "capa",
-      "label": "Pneus e peças",
-      "frame": "pneu",
-      "state": "ok",
-      "hint": "Custo por km do pneu e a peça que vale ter"
+      "id": "kq2",
+      "lane": "pecas",
+      "label": "Que peça vale ter em estoque?",
+      "frame": "pcp",
+      "state": "vale",
+      "hint": "Lona de freio 4707 se paga em 9 dias"
     },
     {
-      "id": "p8",
-      "lane": "capa",
-      "label": "Parceiros",
+      "id": "kq3",
+      "lane": "pecas",
+      "label": "Tenho dinheiro parado?",
+      "frame": "pcp",
+      "state": "giro",
+      "hint": "R$ 214 mil sem saída há 180 dias"
+    },
+    {
+      "id": "kq4",
+      "lane": "pecas",
+      "label": "Estou pagando caro?",
+      "frame": "pcp",
+      "state": "preco",
+      "hint": "Lona da Fras-le subiu 11% em 3 meses"
+    },
+    {
+      "id": "kq5",
+      "lane": "pecas",
+      "label": "O kit do socorro está certo?",
+      "frame": "pcp",
+      "state": "kits",
+      "hint": "38% do kit de perda de força volta sem uso"
+    },
+    {
+      "id": "r0",
+      "lane": "parc",
+      "label": "Resumo",
       "frame": "parc",
       "state": "ok",
-      "hint": "Oficinas e prestadores com quatro números"
+      "hint": "Cada transportadora contra o próprio combinado"
     },
     {
-      "id": "p9",
-      "lane": "capa",
-      "label": "Parceiros · embarcador",
-      "frame": "parc",
-      "state": "emb",
-      "hint": "Cada transportadora no nível que concedeu"
+      "id": "rq1",
+      "lane": "parc",
+      "label": "Como estão as transportadoras?",
+      "frame": "pap",
+      "state": "transp",
+      "hint": "Rota Verde abaixo do combinado há 2 meses"
     },
     {
-      "id": "p10",
-      "lane": "capa",
-      "label": "Parceiros · ecossistema",
-      "frame": "parc",
+      "id": "rq2",
+      "lane": "parc",
+      "label": "Oficinas e recapadoras entregam o combinado?",
+      "frame": "pap",
+      "state": "oficinas",
+      "hint": "Oficina Ribas cobra 18% acima do padrão"
+    },
+    {
+      "id": "rq3",
+      "lane": "parc",
+      "label": "O socorro chega a tempo?",
+      "frame": "pap",
+      "state": "socorro",
+      "hint": "1 em cada 12 chamados passa de 3 horas"
+    },
+    {
+      "id": "rq4",
+      "lane": "parc",
+      "label": "Como estou contra empresas parecidas?",
+      "frame": "pap",
       "state": "eco",
-      "hint": "Você contra o grupo, sem número de outra empresa"
+      "hint": "Custo de manutenção 8% acima da mediana"
     },
     {
       "id": "d1",
       "lane": "drill",
-      "label": "As partes",
+      "label": "1 O número e as partes",
       "frame": "drill",
       "state": "comp",
-      "hint": "Cada parte com valor, contagem e 6 meses"
+      "hint": "Panes evitáveis, pelo sinal que avisou antes"
     },
     {
       "id": "d2",
       "lane": "drill",
-      "label": "Preventiva vencida",
+      "label": "2 Os registros da parte",
       "frame": "drill",
-      "state": "pv",
-      "hint": "Os chamados e os veículos para agendar"
+      "state": "pv"
     },
     {
       "id": "d3",
       "lane": "drill",
-      "label": "Checklist sem OS",
+      "label": "3 A ficha do ativo",
       "frame": "drill",
-      "state": "ck",
-      "hint": "Itens reprovados para abrir OS"
+      "state": "ficha",
+      "hint": "O trilho continua até a placa"
     },
     {
       "id": "d4",
       "lane": "drill",
-      "label": "Retrabalho",
+      "label": "O chamado",
       "frame": "drill",
-      "state": "rt",
-      "hint": "O serviço original de cada volta"
+      "state": "reg"
     },
     {
       "id": "d5",
       "lane": "drill",
-      "label": "Pneu no limite",
-      "frame": "drill",
-      "state": "pn",
-      "hint": "Os pneus para trocar"
-    },
-    {
-      "id": "d6",
-      "lane": "drill",
-      "label": "O chamado",
-      "frame": "drill",
-      "state": "reg",
-      "hint": "Sinal, linha do tempo e custo real"
-    },
-    {
-      "id": "d7",
-      "lane": "drill",
       "label": "Ver em Custo",
       "frame": "drill",
-      "state": "cross",
-      "hint": "O mesmo recorte em outro pilar"
+      "state": "cross"
     },
     {
       "id": "f1",
-      "lane": "fichas",
-      "label": "Veículo",
+      "lane": "drill",
+      "label": "Busca do topo",
       "frame": "ficha",
-      "state": "veiculo",
-      "hint": "A vida dele, tudo ligado"
+      "state": "busca"
     },
     {
       "id": "f2",
-      "lane": "fichas",
-      "label": "Componente",
+      "lane": "drill",
+      "label": "Ficha do ativo",
+      "frame": "ficha",
+      "state": "veiculo"
+    },
+    {
+      "id": "f3",
+      "lane": "drill",
+      "label": "Ficha do componente",
       "frame": "ficha",
       "state": "componente"
     },
     {
-      "id": "f3",
-      "lane": "fichas",
-      "label": "Peça",
+      "id": "f4",
+      "lane": "drill",
+      "label": "Ficha da peça",
       "frame": "ficha",
       "state": "peca"
     },
     {
-      "id": "f4",
-      "lane": "fichas",
-      "label": "Pneu",
+      "id": "f5",
+      "lane": "drill",
+      "label": "Ficha do pneu",
       "frame": "ficha",
       "state": "pneu"
     },
     {
-      "id": "f5",
-      "lane": "fichas",
-      "label": "Parceiro",
+      "id": "f6",
+      "lane": "drill",
+      "label": "Ficha do parceiro",
       "frame": "ficha",
       "state": "parceiro"
     },
@@ -217,52 +443,35 @@
       "lane": "ent",
       "label": "Por que este número?",
       "frame": "ent",
-      "state": "porque",
-      "hint": "A conta aberta, com o selo"
+      "state": "porque"
     },
     {
       "id": "e2",
       "lane": "ent",
-      "label": "O \"i\" de cada número",
+      "label": "Definição no \"i\"",
       "frame": "ent",
       "state": "info"
     },
     {
       "id": "e3",
       "lane": "ent",
-      "label": "Guia: passo 1",
+      "label": "Guia",
       "frame": "ent",
       "state": "guia1"
     },
     {
       "id": "e4",
       "lane": "ent",
-      "label": "Guia: passo 3",
-      "frame": "ent",
-      "state": "guia3"
-    },
-    {
-      "id": "e5",
-      "lane": "ent",
-      "label": "O que é cada coisa",
+      "label": "Glossário",
       "frame": "ent",
       "state": "glossario"
-    },
-    {
-      "id": "e6",
-      "lane": "ent",
-      "label": "Convite para o guia",
-      "frame": "ent",
-      "state": "nudge",
-      "hint": "Uma vez só, para quem chega"
     },
     {
       "id": "g1",
       "lane": "cfg",
       "label": "Qualidade do dado",
       "frame": "cfg",
-      "state": "dados",
-      "hint": "O que falta, por campo e base"
+      "state": "dados"
     },
     {
       "id": "g2",
@@ -274,267 +483,577 @@
     {
       "id": "g3",
       "lane": "cfg",
-      "label": "Novo alerta",
+      "label": "Alerta no WhatsApp",
       "frame": "cfg",
-      "state": "alerta"
-    },
-    {
-      "id": "g4",
-      "lane": "cfg",
-      "label": "Trocar ou manter",
-      "frame": "cfg",
-      "state": "sim"
+      "state": "whats"
     },
     {
       "id": "g5",
       "lane": "cfg",
-      "label": "Perguntar",
+      "label": "Exportar para o BI",
       "frame": "cfg",
-      "state": "ask",
-      "hint": "Responde citando os registros"
+      "state": "bi"
     },
     {
       "id": "g6",
       "lane": "cfg",
-      "label": "Pergunta recusada",
+      "label": "Simulador",
       "frame": "cfg",
-      "state": "asknao"
+      "state": "sim"
+    },
+    {
+      "id": "g7",
+      "lane": "cfg",
+      "label": "Perguntar",
+      "frame": "cfg",
+      "state": "ask"
+    },
+    {
+      "id": "x0",
+      "lane": "dec",
+      "label": "Marcar decisão",
+      "frame": "dec",
+      "state": "marcar",
+      "hint": "Abre de qualquer gráfico, com o indicador já escolhido"
+    },
+    {
+      "id": "x0v",
+      "lane": "dec",
+      "label": "Formulário vazio",
+      "frame": "dec",
+      "state": "vazio"
+    },
+    {
+      "id": "x0e",
+      "lane": "dec",
+      "label": "Erro no campo",
+      "frame": "dec",
+      "state": "erro"
+    },
+    {
+      "id": "x1",
+      "lane": "dec",
+      "label": "Clicou no número do gráfico",
+      "frame": "dec",
+      "state": "pop",
+      "hint": "Quem, quando, onde vale e o efeito"
+    },
+    {
+      "id": "x2",
+      "lane": "dec",
+      "label": "Melhorou",
+      "frame": "dec",
+      "state": "efeito",
+      "hint": "Antes e depois contra o mesmo período de 2025"
+    },
+    {
+      "id": "x3",
+      "lane": "dec",
+      "label": "Sem efeito claro",
+      "frame": "dec",
+      "state": "semefeito",
+      "hint": "A chuva subiu menos que em 2025, mas cabe na variação normal"
+    },
+    {
+      "id": "x4",
+      "lane": "dec",
+      "label": "Ainda é cedo",
+      "frame": "dec",
+      "state": "cedo"
+    },
+    {
+      "id": "x5",
+      "lane": "dec",
+      "label": "Todas as decisões",
+      "frame": "dec",
+      "state": "lista",
+      "hint": "Dentro de Metas e alertas, filtro por pilar"
+    },
+    {
+      "id": "x6",
+      "lane": "dec",
+      "label": "Nenhuma decisão marcada",
+      "frame": "dec",
+      "state": "listavazia"
     },
     {
       "id": "m1",
       "lane": "cel",
-      "label": "Capa no celular",
+      "label": "Resumo do pilar",
       "frame": "cel",
-      "state": "capa"
+      "state": "resumo"
     },
     {
       "id": "m2",
-      "lane": "cel",
-      "label": "Pilar no celular",
-      "frame": "cel",
-      "state": "pilar",
-      "hint": "Só o veredito e o que mudou"
-    },
-    {
-      "id": "m3",
-      "lane": "cel",
-      "label": "Abrir um número",
-      "frame": "cel",
-      "state": "dparts",
-      "hint": "As partes numa folha de baixo"
-    },
-    {
-      "id": "m4",
-      "lane": "cel",
-      "label": "Os registros",
-      "frame": "cel",
-      "state": "dlist",
-      "hint": "Segunda folha por cima, termina em agendar"
-    },
-    {
-      "id": "m5",
       "lane": "cel",
       "label": "Trocar de pilar",
       "frame": "cel",
       "state": "pilares"
     },
     {
+      "id": "m3",
+      "lane": "cel",
+      "label": "Abrir um número",
+      "frame": "cel",
+      "state": "dparts"
+    },
+    {
+      "id": "m4",
+      "lane": "cel",
+      "label": "Os registros",
+      "frame": "cel",
+      "state": "dlist"
+    },
+    {
+      "id": "m5",
+      "lane": "cel",
+      "label": "A ficha",
+      "frame": "cel",
+      "state": "dficha"
+    },
+    {
+      "id": "m6",
+      "lane": "cel",
+      "label": "Alerta no WhatsApp",
+      "frame": "cel",
+      "state": "whats"
+    },
+    {
+      "id": "m7",
+      "lane": "cel",
+      "label": "O alerta aberto",
+      "frame": "celFix"
+    },
+    {
       "id": "s1",
       "lane": "st",
       "label": "Carregando",
-      "frame": "custo",
+      "frame": "ativos",
       "state": "loading"
     },
     {
       "id": "s2",
       "lane": "st",
       "label": "Trocando filtro",
-      "frame": "custo",
+      "frame": "ativos",
       "state": "refetch"
     },
     {
       "id": "s3",
       "lane": "st",
-      "label": "Vazio que ensina",
-      "frame": "prev",
-      "state": "vazio"
+      "label": "Aprendendo",
+      "frame": "ativos",
+      "state": "aprendendo"
     },
     {
       "id": "s4",
       "lane": "st",
-      "label": "Poucos dados",
-      "frame": "capa",
-      "state": "poucos"
+      "label": "Vazio que ensina",
+      "frame": "ativos",
+      "state": "vazio"
     },
     {
       "id": "s5",
       "lane": "st",
-      "label": "Dado incompleto",
-      "frame": "custo",
-      "state": "incompleto"
+      "label": "Poucos dados",
+      "frame": "ativos",
+      "state": "poucos"
     },
     {
       "id": "s6",
+      "lane": "st",
+      "label": "Dado incompleto",
+      "frame": "ativos",
+      "state": "incompleto"
+    },
+    {
+      "id": "s7",
+      "lane": "st",
+      "label": "Parceiro sem conceder",
+      "frame": "ativos",
+      "state": "parcial"
+    },
+    {
+      "id": "s8",
       "lane": "st",
       "label": "Sem permissão",
       "frame": "custo",
       "state": "perm"
     },
     {
-      "id": "s7",
+      "id": "s9",
       "lane": "st",
       "label": "Erro",
-      "frame": "custo",
+      "frame": "ativos",
       "state": "erro"
     },
     {
-      "id": "s8",
-      "lane": "st",
-      "label": "Lista vazia",
-      "frame": "drill",
-      "state": "listavazia"
-    },
-    {
-      "id": "s9",
+      "id": "s10",
       "lane": "st",
       "label": "Lista longa",
       "frame": "drill",
       "state": "muitos"
     },
     {
-      "id": "s10",
+      "id": "s11",
       "lane": "st",
-      "label": "Ficha nova",
+      "label": "Parte vazia",
+      "frame": "drill",
+      "state": "listavazia"
+    },
+    {
+      "id": "s12",
+      "lane": "st",
+      "label": "Ativo novo",
       "frame": "ficha",
       "state": "novo"
     },
     {
-      "id": "s11",
-      "lane": "st",
-      "label": "Sem custo na ficha",
-      "frame": "ficha",
-      "state": "perm"
-    },
-    {
-      "id": "s12",
+      "id": "s13",
       "lane": "st",
       "label": "Simular sem configurar",
       "frame": "cfg",
       "state": "simsem"
     },
     {
-      "id": "s13",
+      "id": "s14",
+      "lane": "st",
+      "label": "Pergunta sem resposta",
+      "frame": "cfg",
+      "state": "asknao"
+    },
+    {
+      "id": "s15",
       "lane": "st",
       "label": "Celular sem conexão",
       "frame": "cel",
       "state": "erro"
+    },
+    {
+      "id": "m8",
+      "lane": "cel",
+      "label": "Marcar decisão",
+      "frame": "cel",
+      "state": "decisao"
+    },
+    {
+      "id": "m9",
+      "lane": "cel",
+      "label": "O efeito da decisão",
+      "frame": "cel",
+      "state": "efeito"
     }
   ],
   "arrows": [
     {
-      "from": "c1",
-      "to": "p4",
-      "label": "Abrir o pilar"
-    },
-    {
-      "from": "p2",
+      "from": "a0",
       "to": "f1",
-      "label": "Clicar no ponto"
+      "label": "Ctrl K"
     },
     {
-      "from": "p2",
-      "to": "e1",
-      "label": "Por que?"
+      "from": "f1",
+      "to": "f2",
+      "label": "Abrir o resultado"
     },
     {
-      "from": "e1",
-      "to": "g1",
-      "label": "Ver o que falta"
+      "from": "c0",
+      "to": "c0s",
+      "label": "Arrastar no gráfico"
     },
     {
-      "from": "p2",
-      "to": "g4",
-      "label": "Trocar ou manter"
-    },
-    {
-      "from": "g4",
-      "to": "s12"
-    },
-    {
-      "from": "c1",
-      "to": "m1"
-    },
-    {
-      "from": "m1",
-      "to": "m2"
-    },
-    {
-      "from": "g5",
-      "to": "p2",
-      "label": "Abrir em Custo"
-    },
-    {
-      "from": "p4",
+      "from": "p0",
       "to": "d1",
-      "label": "Clicar no número"
+      "label": "Abrir o número"
     },
     {
       "from": "d1",
       "to": "d2",
-      "label": "Clicar na parte"
+      "label": "Escolher a parte"
     },
     {
       "from": "d2",
-      "to": "d6",
-      "label": "Chamado 141"
+      "to": "d3",
+      "label": "Clicar na placa"
     },
     {
       "from": "d2",
-      "to": "d7",
+      "to": "d4",
+      "label": "Abrir o chamado"
+    },
+    {
+      "from": "d1",
+      "to": "d5",
       "label": "Ver em Custo"
     },
     {
-      "from": "d6",
-      "to": "f1",
-      "label": "Ficha do veículo"
+      "from": "c0",
+      "to": "e1",
+      "label": "Por que?"
     },
     {
-      "from": "m2",
-      "to": "m3"
+      "from": "g3",
+      "to": "m6",
+      "label": "Chega no celular"
+    },
+    {
+      "from": "m6",
+      "to": "m7",
+      "label": "Abrir no Truck"
     },
     {
       "from": "m3",
-      "to": "m4"
+      "to": "m4",
+      "label": "Escolher a parte"
+    },
+    {
+      "from": "m4",
+      "to": "m5",
+      "label": "Tocar na placa"
+    },
+    {
+      "from": "g2",
+      "to": "g3",
+      "label": "Canal"
+    },
+    {
+      "from": "a0",
+      "to": "aq1",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "a0",
+      "to": "aq2",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "a0",
+      "to": "aq3",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "a0",
+      "to": "aq4",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "a0",
+      "to": "aq5",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "c0",
+      "to": "cq1",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "c0",
+      "to": "cq2",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "c0",
+      "to": "cq3",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "c0",
+      "to": "cq4",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "c0",
+      "to": "cq5",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "o0",
+      "to": "oq1",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "o0",
+      "to": "oq2",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "o0",
+      "to": "oq3",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "o0",
+      "to": "oq4",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "p0",
+      "to": "pq1",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "p0",
+      "to": "pq2",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "p0",
+      "to": "pq3",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "p0",
+      "to": "pq4",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "p0",
+      "to": "pq5",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "k0",
+      "to": "kq1",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "k0",
+      "to": "kq2",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "k0",
+      "to": "kq3",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "k0",
+      "to": "kq4",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "k0",
+      "to": "kq5",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "r0",
+      "to": "rq1",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "r0",
+      "to": "rq2",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "r0",
+      "to": "rq3",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "r0",
+      "to": "rq4",
+      "label": "Para entender melhor"
+    },
+    {
+      "from": "a0",
+      "to": "a0f",
+      "label": "Clicar na barra"
+    },
+    {
+      "from": "aq1",
+      "to": "aqm",
+      "label": "Menu no trilho"
+    },
+    {
+      "from": "p0",
+      "to": "x0",
+      "label": "Marcar decisão"
+    },
+    {
+      "from": "x0",
+      "to": "x0e",
+      "label": "Data depois de hoje"
+    },
+    {
+      "from": "p0",
+      "to": "x1",
+      "label": "Clicar no número 1"
+    },
+    {
+      "from": "x1",
+      "to": "x2",
+      "label": "Ver o efeito"
+    },
+    {
+      "from": "x2",
+      "to": "x3",
+      "label": "Outro resultado"
+    },
+    {
+      "from": "x5",
+      "to": "x4",
+      "label": "Abrir a decisão"
+    },
+    {
+      "from": "g2",
+      "to": "x5",
+      "label": "Ver as decisões"
+    },
+    {
+      "from": "x5",
+      "to": "x6",
+      "label": "Sem decisões"
+    },
+    {
+      "from": "aq1",
+      "to": "f2",
+      "label": "Clicar no ponto"
+    },
+    {
+      "from": "cq2",
+      "to": "f2",
+      "label": "Clicar no ativo"
+    },
+    {
+      "from": "rq2",
+      "to": "f6",
+      "label": "Ficha"
+    },
+    {
+      "from": "x2",
+      "to": "p0e",
+      "label": "O efeito no resumo"
     }
   ],
   "notes": [
     {
-      "attach": "c1",
-      "text": "Cada aviso de \"O que mudou\" abre a lista de registros. Nunca repete o número do pilar."
+      "attach": "a0",
+      "text": "A ficha não é item de menu: abre de um registro, de um gráfico ou da busca do topo."
     },
     {
-      "attach": "d1",
-      "text": "As partes ficam à esquerda; a lista da parte escolhida abre ao lado e soma o valor dela."
+      "attach": "d3",
+      "text": "O trilho continua até a placa; voltar mantém os filtros."
     },
     {
-      "attach": "f1",
-      "text": "A ficha liga transportadora, base, conjunto, panes, preventiva e checklist do mesmo veículo."
+      "attach": "c0",
+      "text": "Sempre custo de manutenção. Por tonelada só com a tonelagem do SAP."
     },
     {
-      "attach": "e1",
-      "text": "Todo número abre a conta. Selo diz quanto dos registros está completo."
+      "attach": "o0",
+      "text": "Dentro da faixa normal é o vai e vem de toda semana; só o que sai dela vira aviso."
     },
     {
-      "attach": "g6",
-      "text": "Perguntar não liga pane a motorista, nem responde sem registro para citar."
+      "attach": "rq1",
+      "text": "Quem não concede aparece só no total, sem placa, com \"Pedir acesso\"."
     },
     {
-      "attach": "m2",
-      "text": "No celular, o veredito e o que mudou. Gráfico e diagnóstico ficam no notebook."
+      "attach": "aq1",
+      "text": "O menu mostra só os pilares. As perguntas ficam no fim do resumo e no trilho do topo."
     },
     {
-      "attach": "d2",
-      "text": "Termina no que dá para fazer: agendar, abrir OS, ver o serviço original ou programar a troca."
+      "attach": "x3",
+      "text": "Sem efeito claro também é resposta: a tela não força um veredito."
     }
   ]
 }
