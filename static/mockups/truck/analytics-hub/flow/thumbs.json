@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T19:08:16.754Z",
+  "generatedAt": "2026-12-13T19:16:04.651Z",
   "frames": {
     "c1": {
       "width": 1440,
@@ -47,19 +47,31 @@
     },
     "d1": {
       "width": 1440,
-      "height": 900
+      "height": 1000
     },
     "d2": {
       "width": 1440,
-      "height": 900
+      "height": 1000
     },
     "d3": {
       "width": 1440,
-      "height": 900
+      "height": 1000
     },
     "d4": {
       "width": 1440,
-      "height": 900
+      "height": 1000
+    },
+    "d5": {
+      "width": 1440,
+      "height": 1000
+    },
+    "d6": {
+      "width": 1440,
+      "height": 1000
+    },
+    "d7": {
+      "width": 1440,
+      "height": 1000
     },
     "f1": {
       "width": 1440,
@@ -145,6 +157,10 @@
       "width": 414,
       "height": 868
     },
+    "m5": {
+      "width": 414,
+      "height": 868
+    },
     "s1": {
       "width": 1440,
       "height": 1640
@@ -175,11 +191,11 @@
     },
     "s8": {
       "width": 1440,
-      "height": 900
+      "height": 1000
     },
     "s9": {
       "width": 1440,
-      "height": 900
+      "height": 1000
     },
     "s10": {
       "width": 1440,

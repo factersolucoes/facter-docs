@@ -92,10 +92,10 @@
   </section>
 
   <section class="sc" id="drill"><h2><span class="tag">D</span>Do número ao registro</h2>
-    <p class="why">Três níveis, sempre os mesmos: <b>o número abre a composição, a parte abre os registros, o registro abre o detalhe</b>. O trilho no topo mostra o caminho, os filtros vêm junto e a lista soma exatamente o número de onde veio. "Ver em Custo" abre o mesmo recorte em outro pilar.</p>
-    <div class="states" data-for="drill"><span class="sgl">Caminho</span><button data-s="comp" aria-pressed="true">1 Composição</button><button data-s="lista">2 Os registros</button><button data-s="reg">3 O chamado</button><button data-s="cross">Ver em Custo</button><span class="br"></span><span class="sgl">E se não der</span><button data-s="listavazia">Nenhum registro no recorte</button><button data-s="muitos">Lista longa</button></div>
+    <p class="why">Igual em todos os pilares: <b>as partes à esquerda, os registros da parte escolhida à direita e, embaixo, o que dá para fazer agora</b> (agendar, abrir OS, ver o serviço original, programar a troca). Cada parte traz a tendência de 6 meses. O trilho no topo mostra o caminho, os filtros vêm junto e a lista soma exatamente o número de onde veio. "Ver em Custo" abre o mesmo recorte em outro pilar.</p>
+    <div class="states" data-for="drill"><span class="sgl">Caminho</span><button data-s="comp" aria-pressed="true">1 As partes</button><button data-s="pv">2 Preventiva vencida</button><button data-s="ck">Checklist sem OS</button><button data-s="rt">Retrabalho</button><button data-s="pn">Pneu no limite</button><button data-s="reg">3 O chamado</button><button data-s="cross">Ver em Custo</button><span class="br"></span><span class="sgl">E se não der</span><button data-s="listavazia">Nenhum registro no recorte</button><button data-s="muitos">Lista longa</button></div>
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="drill" class="hub" data-hub="prev" device="web" section="none" console eyebrow="Prevenção" title="Panes evitáveis" width="1440" height="900"><div data-render="drill"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="drill" class="hub" data-hub="prev" device="web" section="none" console eyebrow="Prevenção" title="Panes evitáveis" width="1440" height="1000"><div data-render="drill"></div></fx-app></div></div>
   </section>
 
   <section class="sc" id="fichas"><h2><span class="tag">F</span>Fichas · tudo o que se liga a uma coisa</h2>
@@ -121,7 +121,7 @@
 
   <section class="sc" id="celular"><h2><span class="tag">M</span>Celular</h2>
     <p class="why">No celular, o hub é <b>veredito e avisos</b>: a capa, o veredito de cada pilar e a lista de registros. Gráfico grande fica no notebook. Tocar mostra o valor; o segundo toque abre o nível de baixo.</p>
-    <div class="states" data-for="cel"><span class="sgl">Tela</span><button data-s="capa" aria-pressed="true">Capa</button><button data-s="pilar">Um pilar</button><button data-s="lista">Os registros</button><button data-s="pilares">Trocar de pilar</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="erro">Sem conexão</button></div>
+    <div class="states" data-for="cel"><span class="sgl">Tela</span><button data-s="capa" aria-pressed="true">Capa</button><button data-s="pilar">Um pilar</button><button data-s="dparts">Abrir um número</button><button data-s="dlist">Os registros</button><button data-s="pilares">Trocar de pilar</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="erro">Sem conexão</button></div>
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
     <div class="devices">
       <div class="dv"><div class="devlabel">Celular · estado escolhido</div><fx-app search="Buscar veículo, peça, pneu ou parceiro" frame="cel" class="hub" data-hub="capa" device="phone" section="none" console eyebrow="Analytics" title="Capa"><div data-render="cel" data-device="phone"></div></fx-app></div>

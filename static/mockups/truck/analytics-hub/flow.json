@@ -123,29 +123,53 @@
     {
       "id": "d1",
       "lane": "drill",
-      "label": "Composição",
+      "label": "As partes",
       "frame": "drill",
       "state": "comp",
-      "hint": "As partes somam o número de cima"
+      "hint": "Cada parte com valor, contagem e 6 meses"
     },
     {
       "id": "d2",
       "lane": "drill",
-      "label": "Lista",
+      "label": "Preventiva vencida",
       "frame": "drill",
-      "state": "lista",
-      "hint": "Filtros herdados e breadcrumb"
+      "state": "pv",
+      "hint": "Os chamados e os veículos para agendar"
     },
     {
       "id": "d3",
       "lane": "drill",
-      "label": "Registro",
+      "label": "Checklist sem OS",
       "frame": "drill",
-      "state": "reg",
-      "hint": "Chamado com sinal, linha do tempo e custo real"
+      "state": "ck",
+      "hint": "Itens reprovados para abrir OS"
     },
     {
       "id": "d4",
+      "lane": "drill",
+      "label": "Retrabalho",
+      "frame": "drill",
+      "state": "rt",
+      "hint": "O serviço original de cada volta"
+    },
+    {
+      "id": "d5",
+      "lane": "drill",
+      "label": "Pneu no limite",
+      "frame": "drill",
+      "state": "pn",
+      "hint": "Os pneus para trocar"
+    },
+    {
+      "id": "d6",
+      "lane": "drill",
+      "label": "O chamado",
+      "frame": "drill",
+      "state": "reg",
+      "hint": "Sinal, linha do tempo e custo real"
+    },
+    {
+      "id": "d7",
       "lane": "drill",
       "label": "Ver em Custo",
       "frame": "drill",
@@ -294,12 +318,21 @@
     {
       "id": "m3",
       "lane": "cel",
-      "label": "Lista no celular",
+      "label": "Abrir um número",
       "frame": "cel",
-      "state": "lista"
+      "state": "dparts",
+      "hint": "As partes numa folha de baixo"
     },
     {
       "id": "m4",
+      "lane": "cel",
+      "label": "Os registros",
+      "frame": "cel",
+      "state": "dlist",
+      "hint": "Segunda folha por cima, termina em agendar"
+    },
+    {
+      "id": "m5",
       "lane": "cel",
       "label": "Trocar de pilar",
       "frame": "cel",
@@ -404,31 +437,6 @@
       "label": "Abrir o pilar"
     },
     {
-      "from": "p4",
-      "to": "d1",
-      "label": "Clicar no número"
-    },
-    {
-      "from": "d1",
-      "to": "d2",
-      "label": "Preventiva vencida"
-    },
-    {
-      "from": "d2",
-      "to": "d3",
-      "label": "Chamado 141"
-    },
-    {
-      "from": "d1",
-      "to": "d4",
-      "label": "Ver em Custo"
-    },
-    {
-      "from": "d3",
-      "to": "f1",
-      "label": "Ficha do veículo"
-    },
-    {
       "from": "p2",
       "to": "f1",
       "label": "Clicar no ponto"
@@ -461,13 +469,42 @@
       "to": "m2"
     },
     {
+      "from": "g5",
+      "to": "p2",
+      "label": "Abrir em Custo"
+    },
+    {
+      "from": "p4",
+      "to": "d1",
+      "label": "Clicar no número"
+    },
+    {
+      "from": "d1",
+      "to": "d2",
+      "label": "Clicar na parte"
+    },
+    {
+      "from": "d2",
+      "to": "d6",
+      "label": "Chamado 141"
+    },
+    {
+      "from": "d2",
+      "to": "d7",
+      "label": "Ver em Custo"
+    },
+    {
+      "from": "d6",
+      "to": "f1",
+      "label": "Ficha do veículo"
+    },
+    {
       "from": "m2",
       "to": "m3"
     },
     {
-      "from": "g5",
-      "to": "p2",
-      "label": "Abrir em Custo"
+      "from": "m3",
+      "to": "m4"
     }
   ],
   "notes": [
@@ -477,7 +514,7 @@
     },
     {
       "attach": "d1",
-      "text": "Composição, lista e registro sempre somam o número de cima."
+      "text": "As partes ficam à esquerda; a lista da parte escolhida abre ao lado e soma o valor dela."
     },
     {
       "attach": "f1",
@@ -494,6 +531,10 @@
     {
       "attach": "m2",
       "text": "No celular, o veredito e o que mudou. Gráfico e diagnóstico ficam no notebook."
+    },
+    {
+      "attach": "d2",
+      "text": "Termina no que dá para fazer: agendar, abrir OS, ver o serviço original ou programar a troca."
     }
   ]
 }
