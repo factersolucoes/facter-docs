@@ -295,6 +295,20 @@ Decididas em 13/12/2026. O nome técnico nunca aparece na tela; a pergunta que a
 - **Simuladores:** trocar o veículo agora ou daqui a 6 meses; terceirizar a oficina ou o socorro; estoque de segurança de uma peça; base nova de socorro no mapa.
 - **Perguntar em português** ("quanto gastei com freio nos rodotrens de Três Lagoas?"): a resposta sempre cita os registros de origem e o selo de confiança. Sem registro, sem resposta.
 
+### Decisões e efeito
+
+Marcar uma decisão e medir o efeito depois. Para funcionar no dia a dia, quase nunca depende de lembrar de marcar (decidido em 13/12/2026):
+
+| Momento | Como acontece |
+| --- | --- |
+| **A decisão é feita no Truck** (plano de preventiva publicado, troca de recapadora ou de prestador, kit do sintoma, limite de aprovação) | Logo depois de salvar: "Acompanhar o efeito nas panes de freio?" Um toque; o que, quando, onde e o número já vêm preenchidos |
+| **Na reunião, olhando um problema** | "Vamos agir" em cada linha de "Precisa de atenção" e em cada aviso: a decisão nasce ligada ao problema; uma linha para escrever |
+| **Decisão de fora do sistema** (contratar, treinar, mudar rota) | "Marcar decisão" no gráfico: dois campos (o que, desde quando); o resto sugerido |
+| **Esqueceram de marcar** | "Vimos mudanças que podem ter efeito", com a data de cada uma, para acompanhar depois |
+| **A volta** | No fim do prazo, o resultado chega no WhatsApp e no e-mail de segunda, com o link para o efeito |
+
+O efeito compara antes e depois contra o mesmo período do ano anterior (desconta chuva e safra) e diz: melhorou, sem efeito claro, piorou ou ainda é cedo, com os registros que levam à conclusão.
+
 ### Filtros, visões e exportação
 
 - Chips contextuais por pilar, com o "geral" em muted; período padrão de 30 dias no fuso da empresa.
