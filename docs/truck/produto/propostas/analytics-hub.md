@@ -295,6 +295,16 @@ Decididas em 13/12/2026. O nome técnico nunca aparece na tela; a pergunta que a
 - **Simuladores:** trocar o veículo agora ou daqui a 6 meses; terceirizar a oficina ou o socorro; estoque de segurança de uma peça; base nova de socorro no mapa.
 - **Perguntar em português** ("quanto gastei com freio nos rodotrens de Três Lagoas?"): a resposta sempre cita os registros de origem e o selo de confiança. Sem registro, sem resposta.
 
+### Aprofundar entre pilares, levando o contexto
+
+Decidido em 13/12/2026. A investigação atravessa pilares, e o contexto vai junto:
+
+- **O fim de cada página de dentro tem "Análises relacionadas":** 3 cartões que continuam a investigação, inclusive em outro pilar, cada um com o motivo ("ligado à alta de pneus").
+- **O filtro vai junto:** o destino abre filtrado como a origem, com "Vindo de…" e os chips que podem ser tirados, além de "Ver tudo".
+- **O trilho conta o caminho da investigação** ("Custo › Variação do custo › Pneus › Recapadora Três Lagoas"), e cada passo volta exatamente como estava.
+- **O filtro que não se aplica no destino aparece como tal,** nunca some calado.
+- **O estado mora no endereço:** copiar o link leva os filtros e o caminho; "Vamos agir" nasce com esse contexto.
+
 ### Decisões e efeito
 
 Marcar uma decisão e medir o efeito depois. Para funcionar no dia a dia, quase nunca depende de lembrar de marcar (decidido em 13/12/2026):
