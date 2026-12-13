@@ -311,13 +311,24 @@ function alm(s){
   else right=`<div class="isl det"><div class="dh"><div class="t"><h2>Anderson Brito</h2><p>Chamado 141 · perda de força · saiu às 09:44</p></div></div><div class="db">
     <div><div class="sh">O que aconteceu com o kit</div><div class="lst">
       <div class="li"><span class="ib s">${I('wrench')}</span><div class="tx"><b>Filtro de combustível</b><span class="s">Usado · entrou na OS 1058</span></div><span class="r">1 un</span></div>
-      <div class="li"><span class="ib w">${I('arrow-u-down-left')}</span><div class="tx"><b>Mangueira de combustível 1 m</b><span class="s">${s==='ok'?'Devolvida às 13:10':'Para devolver'}</span></div><span class="r">1 un</span></div>
+      <div class="li"><span class="ib w">${I('arrow-u-down-left')}</span><div class="tx"><b>Mangueira de combustível 1 m</b><span class="s">${s==='ok'?'Devolvida às 13:10':'Para devolver'}</span></div><span class="r">2 un</span></div>
       <div class="li"><span class="ib w">${I('arrow-u-down-left')}</span><div class="tx"><b>Bomba manual de escorva</b><span class="s">${s==='ok'?'Perda: carcaça trincada, registrada por Diego Ramos':s==='perda'?'Para devolver':'Para devolver'}</span></div><span class="r">1 un</span></div></div></div>
-    ${s==='ok'?`<div class="nt s">${I('check-circle')}<span><b>Conferido por Diego Ramos às 13:10.</b> 1 peça voltou ao estoque e 1 saiu como perda.</span></div>`:''}
+    ${s==='ok'?`<div class="nt s">${I('check-circle')}<span><b>Conferido por Diego Ramos às 13:10.</b> 2 voltaram ao estoque e 1 saiu como perda.</span></div>`:''}
   </div>${s==='ok'?'':`<div class="df"><span class="sp"></span><span class="btn">Conferir devolução</span></div>`}</div>`;
   let over='';
-  if(s==='conferir'||s==='perda') over=dlg({t:'Conferir a devolução de Anderson',p:'Chamado 141 · 2 peças',w:640,b:`${[['Mangueira de combustível 1 m','Chegou'],['Bomba manual de escorva',s==='perda'?'Danificada':'Chegou']].map(([n,v])=>`<div style="display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0"><b style="display:block;font-size:14.5px">${n}</b><span class="sm mut">1 un</span></div><span class="tg">${['Chegou','Danificada','Não voltou'].map(x=>`<span class="${x===v?'on':''}">${x}</span>`).join('')}</span></div>`).join('')}
-    ${s==='perda'?`<div class="fld"><label>O que houve com a bomba</label><div class="inp ta focus">Carcaça trincada, caiu do caminhão na estrada de terra</div></div><div class="nt w">${I('warning')}<span>Sai do estoque como perda, em seu nome, com este motivo.</span></div>`:''}`,f:`<span class="btn grey">Voltar</span><span class="btn">${s==='perda'?'Confirmar devolução e perda':'Confirmar devolução'}</span>`});
+  if(s==='conferir'||s==='perda'){
+    const lost=s==='perda';
+    const opt=(v)=>`<div class="chs">${[['Chegou','check-circle','s'],['Danificada','warning','w'],['Não voltou','x-circle','d']].map(([l,i,t])=>`<span class="${l===v?'on '+t:''}">${I(i,'s18')}${l}</span>`).join('')}</div>`;
+    const part=(o)=>`<div class="rt"><div class="rt-h"><span class="ib m">${I('package')}</span><div class="tx"><b>${o.n}</b><span class="s">${o.q} · ${o.v}</span></div>${o.step?`<div class="stp"><span>${I('minus','s14')}</span><b>${o.step}</b><span>${I('plus','s14')}</span></div>`:''}</div>${opt(o.st)}${o.more||''}</div>`;
+    const why=lost?`<div class="rt-why"><div class="rc">${['Trincada ou quebrada','Molhada ou suja','Faltando parte','Outro motivo'].map((x,i)=>`<span class="${i===0?'on':''}">${x}</span>`).join('')}</div><div class="inp ta focus">Caiu do caminhão na estrada de terra</div><div class="nt w">${I('warning')}<span>Sai do estoque como perda de <b>R$ 210,00</b>, registrada em seu nome.</span></div></div>`:'';
+    over=dlg({t:'Conferir a devolução',p:'Anderson Brito · Rota Sul · chamado 141',w:620,b:`
+      <div class="hero"><span class="ib lg">${I('warehouse','s20')}</span><div class="tx"><b>Voltam para o Almoxarifado Três Lagoas</b><span>Anderson usou o filtro de combustível. Confira o que sobrou.</span></div></div>
+      <div class="rt-l"><span class="sh">Peças para conferir</span><span class="lk">${I('check','s14')}Tudo chegou</span></div>
+      ${part({n:'Mangueira de combustível 1 m',q:'2 un',v:'R$ 32,00 cada',st:'Chegou',step:'2 de 2'})}
+      ${part({n:'Bomba manual de escorva',q:'1 un',v:'R$ 210,00',st:lost?'Danificada':'Chegou',more:why})}`,
+      cons:lost?'2 voltam ao estoque e 1 sai como perda':'As 3 unidades voltam ao estoque',
+      f:`<span class="btn grey">Voltar</span><span class="btn">${lost?'Confirmar com a perda':'Confirmar devolução'}</span>`});
+  }
   return ws(`<div class="sum"><div class="big"><b>9</b><span>peças de kit fora da base</span></div><div class="m"><span class="l">Para devolver</span><span class="v">4</span></div><div class="m"><span class="l">Há mais de 2 dias</span><span class="v late">2</span></div><div class="m"><span class="l">Perdas no mês</span><span class="v">R$ 210,00</span></div></div><div class="two wide" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)">${left}${right}</div>`,{h:1})+over;
 }
 
