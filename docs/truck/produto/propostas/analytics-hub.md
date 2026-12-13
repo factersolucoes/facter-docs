@@ -46,6 +46,112 @@ O que o gestor pede é o painel de custo. O que muda a operação são as pergun
 | 14 | **Em quais números dá para confiar:** quanto do dado está completo, por base e por pessoa | Nenhum concorrente mostra a qualidade do dado | Campos de cada OS, leitura de km, motivo de pausa |
 | 15 | **Como estou contra empresas parecidas** (mesma composição, operação e região) | No Brasil não existe; lá fora é PDF anual ou consultoria | Ecossistema, anônimo e com consentimento |
 
+## Tudo se liga: o nosso maior trunfo
+
+O que os concorrentes vendem em produtos separados, o Truck grava ligado, com chave e data. Mapeamos as 97 tabelas do v2, mais as 22 que vivem só em SQL (preventiva, portaria, agenda): **três nós carregam quase tudo, o veículo, o serviço da OS e quem fez**, e deles se chega a qualquer outro assunto. O socorro entra como mais uma fonte ligada aos mesmos nós.
+
+```mermaid
+flowchart LR
+  subgraph Ativos
+    V[Veículo] --- CJ[Conjunto e engate]
+    V --- KM[Leituras de km]
+    V --- BS[Base ao longo do tempo]
+    V --- TR[Transportadora ao longo do tempo]
+    V --- PT[Portaria]
+    V --- PA[Parada]
+  end
+  subgraph Socorro
+    CH[Chamado] --- KT[Kit levado e devolvido]
+    CH --- PR[Prestador]
+  end
+  subgraph Oficina
+    OS[OS] --- SV[Serviço]
+    SV --- CO[Componente e posição na roda]
+    SV --- SE[Sessões e pausas]
+    SV --- RT[Retrabalho]
+  end
+  subgraph Pessoas
+    SE --- PE[Pessoa]
+    PE --- CA[Cargo e custo por hora na data]
+    PE --- TU[Equipe, escala e turno]
+  end
+  subgraph Estoque
+    SV --- PD[Pedido de peça]
+    PD --- MV[Movimentação com custo congelado]
+    MV --- NF[Nota e fornecedor]
+    PN[Pneu, vida, recapagem e garantia] --- CO
+  end
+  subgraph Prevenção
+    PL[Plano e ciclo] --- SV
+    VI[Visita e capacidade do dia] --- OS
+  end
+  subgraph Checklist
+    RE[Item reprovado] --- SV
+  end
+  CH --- PA
+  PA --- OS
+  CH --- OS
+  V --- OS
+  KT --- MV
+```
+
+### O caminho que cada resposta percorre
+
+| Pergunta | Caminho no dado |
+| --- | --- |
+| Quanto custou a quebra de verdade | Chamado → parada → OS → sessões (custo da hora na data) + peças (custo congelado) + kit perdido + horas paradas |
+| O checklist avisou antes? | Item reprovado → serviço gerado (ou não) → mesmo componente → chamado de socorro dias depois |
+| A preventiva estava em dia na hora da pane? | Chamado → veículo → plano do veículo → ciclo em aberto e vencido → componente coberto |
+| Quanto custa esperar peça | Pausa "aguardando peça" → pedido de peça → aprovado e entregue → custo da hora parada |
+| Qual fornecedor encarece a frota | Nota → movimentação de entrada → mesma peça → saídas para serviços → veículos e transportadoras |
+| Quanto custa a carreta por km | Serviços da carreta ÷ km de cada engate (a carreta não tem hodômetro; o km vem do cavalo, por engate) |
+| A oficina cumpre o tempo do plano | Minutos estimados no plano → sessões reais no serviço da preventiva → custo da diferença |
+| A base que agenda e não recebe | Visitas planejadas → chegou, faltou ou remarcou → capacidade do dia ocupada |
+| O conserto do socorrista durou? | Chamado resolvido no local → componente → nova pane ou serviço no mesmo componente em 7 dias |
+| Quem mais recebe o veículo de outra base | Base do veículo na data → base onde a OS foi feita |
+
+### As fichas: tudo o que se liga a uma coisa, numa tela
+
+O drill-down chega aos registros; as fichas mostram tudo o que se liga a uma coisa. São o lugar onde a ligação vira decisão:
+
+| Ficha | O que reúne |
+| --- | --- |
+| **Veículo** | Custo por km na vida e no ano, por pneu, peça, mão de obra e socorro; panes e as evitáveis; preventiva; checklists; transportadoras e bases por onde passou; hora de trocar |
+| **Componente** | Em quais veículos e modelos falha, km entre falhas, peças e fornecedores envolvidos, retrabalho, quanto do socorro vem dele, se tem plano que o cubra |
+| **Peça** | Consumo por modelo e serviço, preço por fornecedor ao longo do tempo, faltas que pararam veículo, kits em que aparece, giro e dinheiro parado |
+| **Pneu** | Vidas, recapagens e quem recapou, km por vida, posição por posição, garantia, motivo do sucateamento |
+| **Fornecedor e parceiro** | Preço contra os outros, prazo, recapagem recusada, retrabalho, socorro na previsão, faturas contestadas |
+| **Base** | Tudo acima recortado pela base, contra as outras bases |
+
+Pessoa não tem ficha pública: o tempo de cada um aparece só para a gestão, com a permissão `productivity.view_individual`, e nunca em ranking.
+
+### O que já responde hoje e o que falta pouco
+
+**O banco já responde (29 perguntas):** custo por OS, por veículo e por transportadora no mês, custo por km do cavalo e da carreta, tempo produtivo e pausado por pessoa e turno, retrabalho por serviço e componente, checklist que virou serviço, itens que mais falham por modelo, parada por veículo, espera de peça contra o prazo do pedido, funil de aprovação de peça, consumo por modelo, kit contra o consumo real, preço por fornecedor, preventiva em dia, minutos do plano contra o real, visitas cumpridas por base, ocupação da oficina, tempo da portaria à OS, veículos de fora por base, qualidade da leitura de km, uso dos conjuntos por cavalo, recapagem por recapadora, garantia de pneu vencendo, OS de acompanhamento, intervalo desde o último serviço contra o plano, e base de origem contra a base que fez.
+
+**Falta uma peça pequena para responder (o que destrava):**
+
+| Peça que falta | Destrava |
+| --- | --- |
+| Movimento de pneu ligado à OS e ao km de entrada | Custo de pneu por OS e por veículo, km por vida do pneu |
+| Sulco medido em cada inspeção | Curva de desgaste por marca, posição e eixo |
+| Quem liberou a parada, e o motivo | Responsabilidade pelo tempo parado |
+| Hora de fim da OS e do serviço | Tempo na oficina sem varrer as transições |
+| Histórico do cargo da pessoa | Custo da hora certo quando alguém muda de cargo |
+| Ligação entre quem usa o app e a pessoa da folha | Quem abriu e aprovou, cruzado com quem executou |
+| Custo de serviço externo (fornecedor, nota, valor) | Custo da oficina terceira e do serviço de fora |
+| Total e linhas da nota | Conferência de nota contra o pedido |
+| Foto diária do vencimento da preventiva | Tendência da preventiva vencida ao longo do tempo |
+| Saída da portaria | Tempo de pátio |
+
+### Para a engenharia
+
+- **O hub lê o SQL, não as relações do Prisma.** O Prisma declara quase nenhuma relação, e 22 tabelas existem só em SQL; as chaves compostas `(id, org_id)` estão todas nas migrations.
+- **Faltam eventos:** estoque, pedidos de peça, checklists, status da OS, paradas e pessoas não publicam evento no outbox. As tabelas de agregação do hub precisam desses eventos (regra do repositório: indicador vem de agregação por evento).
+- **Unidades:** a quantidade da movimentação está na unidade do estoque, e o pedido pode estar por consumo, roda ou eixo. Normalizar antes de somar.
+- **Depósito consignado:** `host_org_id` diferente de `org_id`; o custo é de quem é dono do estoque (ADR-011).
+- **Texto livre onde devia ser escolha:** motivo do sucateamento, detalhe do evento do pneu, problema relatado e diagnóstico da OS. Virar lista onde o indicador depende disso.
+
 ## Os pilares
 
 Oito pilares e uma capa. Cada pilar responde uma pergunta de negócio; o nome é a pergunta resumida, não a área.
