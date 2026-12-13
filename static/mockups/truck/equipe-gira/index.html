@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipe que gira · três jeitos de montar · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%;position:relative}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.mut{color:hsl(var(--muted-foreground))}
+.grow{flex:1}
+
+.tr-page{padding:22px 26px;height:100%;overflow:auto;position:relative}
+.tr-ph .tr-page{padding:6px 2px}
+.tr-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tr-tools .act{margin-left:auto;display:flex;gap:8px}
+
+/* shift pills: the tone follows the start time (before 12:00 warning, before 18:00 primary, night dark) */
+.hp{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:99px;font:600 12px Inter;white-space:nowrap}
+.hp.m{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.hp.t{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.hp.n{background:hsl(var(--foreground)/.82);color:hsl(var(--background))}
+.hp.f{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.hp.a{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.seq{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.seq .ar{color:hsl(var(--muted-foreground));font-size:12px}
+
+/* table */
+.tb{border:1px solid hsl(var(--border));border-radius:12px;overflow:hidden;background:hsl(var(--card));position:relative}
+.trw{display:grid;align-items:center;gap:14px;padding:10px 16px;font-size:13.5px;min-height:60px}
+.trw+.trw{border-top:1px solid hsl(var(--border))}
+.trw.th{min-height:0;padding:9px 16px;background:hsl(var(--muted)/.45);font:600 11.5px Inter;color:hsl(var(--muted-foreground));text-transform:uppercase;letter-spacing:.04em}
+.trw b{font-weight:600;display:block}
+.trw small{display:block;font-size:12px;color:hsl(var(--muted-foreground));margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who{display:flex;align-items:center;gap:8px;min-width:0}.who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.dots{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:hsl(var(--muted-foreground))}
+.gA{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 120px 120px minmax(0,1.1fr) 64px 30px}
+.gH{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 150px minmax(0,1fr) 30px}
+.gB{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.1fr) 64px 30px}
+.bar{position:relative;height:6px;border-radius:99px;background:hsl(var(--muted));margin-top:6px;width:150px}
+.bar i{position:absolute;top:0;bottom:0;border-radius:99px;background:hsl(var(--primary))}
+.cyc{display:flex;gap:3px;margin-top:6px}.cyc i{width:22px;height:6px;border-radius:99px;background:hsl(var(--muted))}.cyc i.on{background:hsl(var(--primary))}
+
+/* dialog bits */
+.fx-dialog.w620{width:620px;max-width:calc(100% - 32px)}
+.fx-dialog.w720{width:720px;max-width:calc(100% - 32px)}
+.dlg-h{display:flex;align-items:center;gap:14px;padding-right:36px}
+.dlg-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:hsl(var(--primary));color:#fff;box-shadow:0 6px 14px -6px hsl(var(--primary)/.7);flex:none}
+.fx-dh.band{background:linear-gradient(hsl(var(--primary-soft)),hsl(var(--card)));border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.frm{display:flex;flex-direction:column;gap:14px}
+.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.r4{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center}
+.sec{font:600 13px Inter;margin-bottom:-6px}.sec span{font-weight:400;color:hsl(var(--muted-foreground))}
+.fx-input .cr{margin-left:auto;color:hsl(var(--muted-foreground))}
+.fx-input{display:flex;align-items:center}
+.box{border:1px solid hsl(var(--border));border-radius:12px;padding:12px 14px}
+.steps{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.step{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 10px;border-radius:9px;border:1px solid hsl(var(--input));background:hsl(var(--card));font:600 13px Inter}
+.step .n{font:600 11px Inter;color:hsl(var(--muted-foreground))}
+.step .x{color:hsl(var(--muted-foreground));display:grid;place-items:center}
+.add{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:9px;border:1px dashed hsl(var(--input));color:hsl(var(--primary));font:600 13px Inter}
+.inl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px}
+.inl .fx-input{min-width:0}
+.fx-sheet .r4{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-sheet .r4>b{grid-column:1/-1}
+
+/* rotation block variants */
+.steps.sm .step{height:28px;font-size:12.5px;padding:0 4px 0 9px;border-radius:8px}
+.steps.sm .add{height:28px;font-size:12.5px;padding:0 9px;border-radius:8px}
+.rg{display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px 14px;align-items:start}
+.rg>.l{font:500 13px Inter;color:hsl(var(--muted-foreground));padding-top:6px}
+.rg .h{font-size:12px;color:hsl(var(--muted-foreground));margin-top:5px}
+.rg .fx-seg.sm>span{height:28px}
+.fx-sheet .rg{grid-template-columns:minmax(0,1fr);gap:4px}.fx-sheet .rg>.l{padding-top:8px}
+.num-mini{display:inline-flex;align-items:center;gap:8px;margin-left:10px;font-size:13px}
+.num-mini span.b{display:inline-grid;place-items:center;width:44px;height:28px;border:1px solid hsl(var(--input));border-radius:8px;background:hsl(var(--card));font-weight:600}
+.sent{font-size:14px;line-height:2.3}
+.tok{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 6px 0 9px;margin:0 2px;border-radius:8px;border:1px solid hsl(var(--input));background:hsl(var(--card));font:600 13px Inter;vertical-align:middle;cursor:pointer}
+.tok .cr{color:hsl(var(--muted-foreground));display:grid;place-items:center}
+.tok.on{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.15)}
+.sent{position:relative}.pop.in{width:220px;left:330px;top:42px;line-height:1.4}.fx-sheet .pop.in{left:70px;top:76px}
+.step.now{border-color:hsl(var(--primary));background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.step .nb{font:700 10px Inter;background:hsl(var(--primary));color:hsl(var(--primary-foreground));border-radius:99px;padding:1px 6px;margin-left:2px}
+.blk-h{display:flex;align-items:center;gap:8px;font:600 13px Inter;margin-bottom:10px}
+
+/* preview strip */
+.pv{display:grid;gap:4px}
+.pv .hd,.pv .rw{display:grid;grid-template-columns:110px repeat(6,minmax(0,1fr));gap:4px;align-items:center}
+.pv .hd span{font:600 11px Inter;color:hsl(var(--muted-foreground));text-align:center}
+.pv .hd span:first-child{text-align:left}
+.pv .rw b{font:600 12.5px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell{height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:5px;font:600 11.5px Inter}
+.cell.m{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.cell.t{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.cell.n{background:hsl(var(--foreground)/.82);color:hsl(var(--background))}
+.cell.f{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.cell.a{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.cell.now{box-shadow:0 0 0 2px hsl(var(--card)),0 0 0 4px hsl(var(--primary))}
+.cell.edit{outline:2px dashed hsl(var(--primary));outline-offset:1px}
+.cov{display:flex;align-items:center;justify-content:center;gap:4px;height:26px;border-radius:7px;font:600 11px Inter}
+.cov.ok{color:hsl(var(--success-ink));background:hsl(var(--success-soft))}
+.cov.bad{color:hsl(var(--danger-ink));background:hsl(var(--danger-soft))}
+
+/* model C board */
+.board{border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));padding:14px 16px}
+.board .bh{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.board .bh b{font:700 14.5px Inter}
+.board .pv .hd,.board .pv .rw{grid-template-columns:200px repeat(6,minmax(0,1fr))}
+.board .cell{height:40px;font-size:12.5px}
+.rwho{display:flex;flex-direction:column;min-width:0}.rwho small{font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wk{display:flex;flex-direction:column;line-height:1.2}.wk em{font-style:normal;font-weight:400;color:hsl(var(--muted-foreground));font-size:10.5px}
+.wk.now{color:hsl(var(--primary-ink))}
+.fixed{margin-top:16px}
+.fixed h4{font:600 12px Inter;text-transform:uppercase;letter-spacing:.04em;color:hsl(var(--muted-foreground));margin-bottom:8px}
+.pop{position:absolute;z-index:6;width:270px;padding:6px;border-radius:12px;background:hsl(var(--card));border:1px solid hsl(var(--border));box-shadow:0 16px 40px -12px hsl(230 30% 10%/.35)}
+.pop .mo{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13.5px}.pop .mo.hl{background:hsl(var(--muted))}
+.wd{display:flex;gap:6px;flex-wrap:wrap}.wd span{display:inline-grid;place-items:center;min-width:42px;height:32px;padding:0 8px;border-radius:8px;border:1px solid hsl(var(--input));font:600 12.5px Inter;color:hsl(var(--muted-foreground))}.wd span.on{background:hsl(var(--primary));border-color:hsl(var(--primary));color:hsl(var(--primary-foreground))}
+.r4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.fx-sheet .r4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pop.sel{position:relative;width:auto;margin-top:-8px}
+.pop .lbl{font:600 11px Inter;color:hsl(var(--muted-foreground));padding:6px 10px 4px}
+
+/* phone cards */
+.pc{border:1px solid hsl(var(--border));border-radius:14px;background:hsl(var(--card));padding:12px 14px;margin-bottom:10px}
+.pc .t1{display:flex;align-items:center;gap:8px}.pc .t1 b{font:600 15px Inter;flex:1}
+.pc .t2{font-size:12.5px;color:hsl(var(--muted-foreground));margin-top:6px}
+.pc .t3{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px}
+.ph-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}.ph-h h3{font:700 18px Inter;flex:1}
+
+.note{font-size:13.5px;line-height:1.55;color:hsl(var(--foreground)/.85);max-width:980px;margin-top:14px}
+.note li{margin:5px 0 0 18px}
+.cmp{border-collapse:collapse;font-size:13px;margin-top:10px;width:100%;max-width:980px;background:hsl(var(--card))}
+.cmp th,.cmp td{padding:8px 10px;border:1px solid hsl(var(--border));text-align:left;vertical-align:top}
+.cmp th{background:hsl(var(--muted)/.5);font-weight:600}
+.rec{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:99px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font:700 11px Inter;margin-left:8px;vertical-align:middle}
+.bg{padding:22px 26px;opacity:.55}
+.tpl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fx-sheet .tpl{grid-template-columns:minmax(0,1fr)}
+.tc{border:1px solid hsl(var(--input));border-radius:12px;padding:11px 12px;background:hsl(var(--card));display:flex;flex-direction:column;gap:7px;cursor:pointer}
+.tc.on{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.15)}
+.tc b{font:600 13.5px Inter}.tc small{font-size:12px;color:hsl(var(--muted-foreground));line-height:1.35}
+.tc.blank{border-style:dashed;color:hsl(var(--primary));justify-content:center;align-items:center;flex-direction:row;font:600 13px Inter}
+.mini{display:flex;gap:3px}.mini i{flex:1;height:8px;border-radius:3px;background:hsl(var(--muted))}
+.mini i.m{background:hsl(var(--warning))}.mini i.t{background:hsl(var(--primary))}.mini i.n{background:hsl(var(--foreground)/.8)}.mini i.d{background:hsl(var(--primary))}.mini i.f{background:hsl(var(--muted))}
+.chosen{display:flex;align-items:center;gap:10px;font-size:13px}.chosen b{font-weight:600}.chosen a{margin-left:auto;color:hsl(var(--primary));font-weight:600}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fx-sheet .slots{grid-template-columns:minmax(0,1fr)}
+.sent2{font-size:14.5px;line-height:2.5}
+.sent2 .tok{height:30px}
+.tok.ph{color:hsl(var(--muted-foreground));border-style:dashed;font-weight:500}
+.tok.add{color:hsl(var(--primary));border-style:dashed}
+.brush{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.brush .hp{cursor:pointer}.brush .hp.sel{box-shadow:0 0 0 2px hsl(var(--card)),0 0 0 4px hsl(var(--primary))}
+.paint .pv .hd,.paint .pv .rw{grid-template-columns:60px repeat(8,minmax(0,1fr))}
+.paint .cell{height:44px;cursor:pointer}
+.fx-sheet .paint .pv .hd,.fx-sheet .paint .pv .rw{grid-template-columns:50px repeat(4,minmax(0,1fr))}
+.fx-sheet .pv .hd,.fx-sheet .pv .rw{grid-template-columns:70px repeat(6,minmax(0,1fr))}
+.fx-sheet .cell{font-size:10px}
+.cell.empty{background:transparent;border:1px dashed hsl(var(--input));color:hsl(var(--muted-foreground));font-weight:500}
+.cell.ghost{opacity:.45}
+.found{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;background:hsl(var(--success-soft));color:hsl(var(--success-ink));font:600 13px Inter}
+.found.wait{background:hsl(var(--muted));color:hsl(var(--muted-foreground));font-weight:500}
+.hint2{font-size:12px;color:hsl(var(--muted-foreground))}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Equipe que gira · três jeitos de montar</h1>
+    <p>Na “Nova equipe”, a escala <b>Gira</b> hoje abre com três linhas vazias (Sequência, Troca, Esta semana) e “Monte a sequência primeiro”: pede uma regra abstrata antes de mostrar no que ela dá. Os três modelos montam a <b>mesma regra</b> que o sistema já guarda (a ordem dos horários, de quanto em quanto troca e onde a equipe está agora), só que por caminhos mais fáceis de entender. Em todos, o <b>calendário das próximas semanas</b> aparece desde o primeiro clique, e o horário noturno, a folga e a troca por dia (12x36) cabem. Os exemplos usam a semana de 07/12/2026.</p>
+    <div class="meta"><span>Em escolha · 12/12/2026</span><span>Notebook e celular</span><span>Pessoas → Turnos → Nova equipe → Gira</span></div>
+  </div>
+  <nav class="tabs"><a href="#g1"><b>G1</b> Modelo pronto</a><a href="#g2"><b>G2</b> Em frase</a><a href="#g3"><b>G3</b> Pintar o calendário</a></nav>
+
+  <section class="sc" id="g1"><h2><span class="tag">G1</span>Começar por um modelo pronto <span class="rec">recomendado</span></h2>
+    <p class="why">Ao escolher <b>Gira</b>, aparecem os rodízios mais comuns da oficina, cada um com um desenho pequeno de como gira: <b>3 turnos, troca toda semana</b>; <b>2 turnos, troca toda semana</b>; <b>12x36</b>; <b>4x4</b>; <b>6x1</b>; e <b>Montar do zero</b>. Escolhido o modelo, sobra só preencher <b>qual horário é cada etapa</b> (os horários já cadastrados, com “Novo horário” no fim) e <b>onde a equipe está esta semana</b>. O calendário embaixo mostra as próximas seis semanas. “Trocar modelo” volta para os cartões. Montar do zero cai na tela de hoje, com o calendário.</p>
+    <div class="states" data-for="g1"><button data-s="pick" aria-pressed="true">Escolher o modelo</button><button data-s="fill" aria-pressed="false">3 turnos preenchido</button><button data-s="d12" aria-pressed="false">12x36</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="people" console eyebrow="Pessoas" title="Turnos" height="820"><div data-render="g1" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="people"><div data-render="g1" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="g2"><h2><span class="tag">G2</span>Montar em frase</h2>
+    <p class="why">A escala vira uma frase lida de cima para baixo, começando por <b>agora</b>: “Esta semana a equipe trabalha na <b>[Manhã]</b>. Na semana seguinte vai para a <b>[Tarde]</b>, depois para a <b>[Noite]</b>, e volta para a Manhã.” Cada caixinha é uma lista de horários (ou Folga); “+ mais uma” estica o rodízio. A troca é uma escolha só: toda semana, todo dia ou a cada N semanas. O calendário embaixo acompanha cada escolha. Não tem modelo pronto: quem nunca montou uma escala lê a frase e entende, mas precisa saber o que quer.</p>
+    <div class="states" data-for="g2"><button data-s="start" aria-pressed="true">Começo</button><button data-s="fill" aria-pressed="false">3 turnos preenchido</button><button data-s="d12" aria-pressed="false">12x36 (todo dia)</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="people" console eyebrow="Pessoas" title="Turnos" height="760"><div data-render="g2" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="people"><div data-render="g2" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="g3"><h2><span class="tag">G3</span>Pintar o calendário</h2>
+    <p class="why">Em vez de descrever a regra, a pessoa <b>pinta</b> as próximas semanas: escolhe o horário no “pincel” (Manhã, Tarde, Noite, Folga) e clica nas semanas. Quando o desenho se repete, o sistema reconhece a regra (“Repete a cada 3 semanas: Manhã → Tarde → Noite”) e completa o resto em cinza. Com “Por dia” a grade vira dias, para 12x36 e 4x4. É o jeito mais visual e o mais próximo da planilha que a oficina já usa, mas é o que dá mais trabalho no celular e o mais fácil de pintar algo que não se repete (aí o Salvar fica desligado e o aviso pede para completar uma volta).</p>
+    <div class="states" data-for="g3"><button data-s="empty" aria-pressed="true">Grade vazia</button><button data-s="half" aria-pressed="false">Pintando</button><button data-s="found" aria-pressed="false">Regra reconhecida</button><button data-s="day" aria-pressed="false">Por dia · 12x36</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="people" console eyebrow="Pessoas" title="Turnos" height="760"><div data-render="g3" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="people"><div data-render="g3" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+const caret = I('caret-down', 's14');
+const HOURS = { m: 'Manhã', t: 'Tarde', n: 'Noite', a: 'Dia', f: 'Folga' };
+const SUB = { m: '06:00–14:00', t: '14:00–22:00', n: '22:00–06:00', a: '07:00–19:00' };
+const WEEKS = ['07/12', '14/12', '21/12', '28/12', '04/01', '11/01'];
+const DAYS = ['sáb 12', 'dom 13', 'seg 14', 'ter 15', 'qua 16', 'qui 17', 'sex 18', 'sáb 19'];
+function input(label, value, o = {}) {
+  return `<div style="${o.w ? `width:${o.w}px` : ''}"><div class="fx-input ${o.state || ''}">${label ? `<label>${label}${o.req ? '<span style="color:hsl(var(--danger));margin-left:2px">*</span>' : ''}</label>` : ''}${value ? `<span class="val">${value}</span>` : `<span class="ph">${o.ph || ''}</span>`}${o.sel ? `<span class="cr">${caret}</span>` : ''}</div>${o.help ? `<div class="fx-help">${o.help}</div>` : ''}</div>`;
+}
+const pill = (k, o = {}) => `<span class="hp ${k === 'a' ? 't' : k} ${o.sel ? 'sel' : ''}">${HOURS[k]}</span>`;
+const dlg = (dev, body, ok) => {
+  const h = `<div class="fx-dh band"><div class="dlg-h"><span class="dlg-ic">${I('users-three', 's20')}</span><div><h3>Nova equipe</h3><p>As pessoas, o responsável e a escala que elas seguem</p></div></div><span class="fx-x">${I('x')}</span></div>`;
+  const buttons = F.btn('Cancelar', { variant: 'outline' }) + F.btn('Salvar', { icon: 'check', disabled: !ok });
+  return dev === 'phone'
+    ? `<div class="fx-overlay fx-bottom"><div class="fx-sheet"><i class="fx-grab"></i>${h}<div class="fx-db"><div class="frm">${body}</div></div><div class="fx-df">${buttons}</div></div></div>`
+    : `<div class="fx-overlay"><div class="fx-dialog w720">${h}<div class="fx-db"><div class="frm">${body}</div></div><div class="fx-df"><div class="fx-dfb">${buttons}</div></div></div></div>`;
+};
+const head = (name) => `<div class="r2">${input('Nome', name, { req: 1 })}${input('Responsável', '', { sel: 1, ph: 'Escolha alguém da Liderança' })}</div><div class="sec">Escala</div>${F.seg(['Fixa', 'Gira'], 'Gira')}`;
+const bgPage = () => `<div class="bg">${F.seg(['Equipes', 'Horários'], 'Equipes', { full: false })}</div>`;
+const shell = (dev, body, ok) => bgPage() + dlg(dev, body, ok);
+const preview = (name, cells, o = {}) => {
+  const cols = o.days ? DAYS.slice(0, 6) : WEEKS;
+  return `<div><div class="sec" style="margin-bottom:10px">${o.days ? 'Próximos dias' : 'Próximas semanas'}</div><div class="pv"><div class="hd"><span>${o.days ? 'Dia' : 'Semana de'}</span>${cols.map((d) => `<span>${d}</span>`).join('')}</div><div class="rw"><b>${name}</b>${cells.map((k, i) => k ? `<span class="cell ${k === 'a' ? 't' : k} ${i === 0 ? 'now' : ''}">${HOURS[k]}</span>` : `<span class="cell empty">—</span>`).join('')}</div></div></div>`;
+};
+const rot3 = (n) => Array.from({ length: n }, (_, i) => ['m', 't', 'n'][i % 3]);
+const alt = (n) => Array.from({ length: n }, (_, i) => (i % 2 ? 'f' : 'a'));
+
+/* ---------- G1 ---------- */
+const TPL = [
+  ['3 turnos, troca toda semana', 'Manhã → Tarde → Noite, uma semana em cada', ['m', 'm', 't', 't', 'n', 'n']],
+  ['2 turnos, troca toda semana', 'Manhã → Tarde, uma semana em cada', ['m', 'm', 't', 't', 'm', 'm']],
+  ['12x36', 'Trabalha um dia de 12 h, folga o seguinte', ['d', 'f', 'd', 'f', 'd', 'f']],
+  ['4x4', 'Quatro dias de trabalho, quatro de folga', ['d', 'd', 'd', 'd', 'f', 'f']],
+  ['6x1', 'Seis dias de trabalho, um de folga', ['d', 'd', 'd', 'd', 'd', 'f']],
+];
+const tplCard = ([t, s, mini], on) => `<div class="tc ${on ? 'on' : ''}"><b>${t}</b><div class="mini">${mini.map((k) => `<i class="${k}"></i>`).join('')}</div><small>${s}</small></div>`;
+const renderG1 = (s, dev) => {
+  if (s === 'pick') {
+    const body = `${head('Turno A')}<div><div class="sec" style="margin-bottom:10px">Como gira?</div><div class="tpl">${TPL.map((c) => tplCard(c)).join('')}<div class="tc blank">${I('plus', 's14')}Montar do zero</div></div></div>`;
+    return shell(dev, body, false);
+  }
+  if (s === 'fill') {
+    const body = `${head('Turno A')}<div class="box frm"><div class="chosen">${I('arrows-clockwise')}<b>3 turnos, troca toda semana</b><span class="mut">· vira na segunda, 00:00</span><a>Trocar modelo</a></div>
+      <div class="slots">${input('1º horário', 'Manhã · 06:00–14:00', { req: 1, sel: 1 })}${input('2º horário', 'Tarde · 14:00–22:00', { req: 1, sel: 1 })}${input('3º horário', 'Noite · 22:00–06:00', { req: 1, sel: 1 })}</div>
+      <div><div class="sec" style="margin-bottom:8px">Esta semana (07/12) a equipe está na</div>${F.seg(['Manhã', 'Tarde', 'Noite'], 'Manhã', { size: 'sm', full: false })}</div></div>
+      ${preview('Turno A', rot3(6))}`;
+    return shell(dev, body, true);
+  }
+  const body = `${head('Portaria 12x36')}<div class="box frm"><div class="chosen">${I('arrows-clockwise')}<b>12x36</b><span class="mut">· vira à meia-noite</span><a>Trocar modelo</a></div>
+    <div class="slots">${input('Horário do dia de trabalho', 'Dia · 07:00–19:00', { req: 1, sel: 1 })}</div>
+    <div><div class="sec" style="margin-bottom:8px">Hoje (sáb 12/12) a equipe</div>${F.seg(['Trabalha', 'Folga'], 'Trabalha', { size: 'sm', full: false })}</div></div>
+    ${preview('Portaria 12x36', alt(6), { days: 1 })}`;
+  return shell(dev, body, true);
+};
+
+/* ---------- G2 ---------- */
+const tok = (v, o = {}) => `<span class="tok ${o.ph ? 'ph' : ''} ${o.add ? 'add' : ''}">${o.add ? I('plus', 's14') : ''}${v}${o.add ? '' : `<span class="cr">${caret}</span>`}</span>`;
+const renderG2 = (s, dev) => {
+  const pace = (v) => `<div class="inl"><span class="mut" style="font-weight:500">Troca</span>${F.seg(['Toda semana', 'Todo dia', 'A cada…'], v, { size: 'sm', full: false })}</div>`;
+  if (s === 'start') {
+    const body = `${head('Turno A')}<div class="box frm">${pace('Toda semana')}<div class="sent2">Esta semana <span class="mut">(07/12)</span> a equipe trabalha na ${tok('escolha o horário', { ph: 1 })}.</div></div>${preview('Turno A', [null, null, null, null, null, null])}`;
+    return shell(dev, body, false);
+  }
+  if (s === 'fill') {
+    const body = `${head('Turno A')}<div class="box frm">${pace('Toda semana')}<div class="sent2">Esta semana <span class="mut">(07/12)</span> a equipe trabalha na ${tok('Manhã')}.<br>Na semana seguinte vai para a ${tok('Tarde')}, depois para a ${tok('Noite')} ${tok('mais uma', { add: 1 })}<br>e então volta para a Manhã.</div><div class="hint2">Vira na segunda, 00:00. Daqui em diante o sistema conta sozinho.</div></div>${preview('Turno A', rot3(6))}`;
+    return shell(dev, body, true);
+  }
+  const body = `${head('Portaria 12x36')}<div class="box frm">${pace('Todo dia')}<div class="sent2">Hoje <span class="mut">(sáb 12/12)</span> a equipe trabalha no ${tok('Dia · 07:00–19:00')}.<br>No dia seguinte fica de ${tok('Folga')} ${tok('mais um', { add: 1 })}<br>e então volta para o Dia.</div><div class="hint2">Vira à meia-noite.</div></div>${preview('Portaria 12x36', alt(6), { days: 1 })}`;
+  return shell(dev, body, true);
+};
+
+/* ---------- G3 ---------- */
+const renderG3 = (s, dev) => {
+  const day = s === 'day';
+  const cols = day ? DAYS : [...WEEKS, '18/01', '25/01'];
+  const n = dev === 'phone' ? 4 : 8;
+  const cells = {
+    empty: Array(8).fill(null),
+    half: ['m', 't', null, null, null, null, null, null],
+    found: ['m', 't', 'n', 'gm', 'gt', 'gn', 'gm', 'gt'],
+    day: ['a', 'f', 'ga', 'gf', 'ga', 'gf', 'ga', 'gf'],
+  }[s].slice(0, n);
+  const cell = (k) => {
+    if (!k) return `<span class="cell empty">${I('plus', 's14')}</span>`;
+    const ghost = k.startsWith('g');
+    const key = ghost ? k.slice(1) : k;
+    return `<span class="cell ${key === 'a' ? 't' : key} ${ghost ? 'ghost' : ''}">${HOURS[key]}</span>`;
+  };
+  const brushKeys = day ? ['a', 'f'] : ['m', 't', 'n', 'f'];
+  const sel = { empty: 'm', half: 'n', found: 'n', day: 'f' }[s];
+  const status = s === 'found' ? `<div class="found">${I('check-circle')}Repete a cada 3 semanas: Manhã → Tarde → Noite. Vira na segunda, 00:00.</div>`
+    : s === 'day' ? `<div class="found">${I('check-circle')}Repete a cada 2 dias: Dia → Folga (12x36). Vira à meia-noite.</div>`
+    : `<div class="found wait">${I('info')}Pinte as semanas até completar uma volta; o sistema reconhece a repetição e completa o resto.</div>`;
+  const body = `${head(day ? 'Portaria 12x36' : 'Turno A')}<div class="box frm paint">
+    <div class="inl"><span class="mut" style="font-weight:500">Grade</span>${F.seg(['Por semana', 'Por dia'], day ? 'Por dia' : 'Por semana', { size: 'sm', full: false })}<span class="grow"></span><span class="brush">Pincel ${brushKeys.map((k) => pill(k, { sel: k === sel })).join('')}</span></div>
+    <div class="pv"><div class="hd"><span></span>${cols.slice(0, n).map((d, i) => `<span>${i === 0 ? (day ? 'hoje' : 'esta') : ''} ${d}</span>`).join('')}</div><div class="rw"><b>${day ? 'Dia' : 'Semana'}</b>${cells.map(cell).join('')}</div></div>
+    ${status}</div>`;
+  return shell(dev, body, s === 'found' || s === 'day');
+};
+
+F.bind({ g1: renderG1, g2: renderG2, g3: renderG3 });
+</script>
+</body>
+</html>

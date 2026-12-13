@@ -196,6 +196,12 @@ Aprovado (12/12/2026): **Fixa com horário próprio** no modelo **F3** — os ca
 
 [Ver o mockup](/telas/truck/turnos-rodizio)
 
+### Equipe que gira · 3 jeitos de montar
+
+**Em escolha (12/12/2026).** A escala **Gira** da Nova equipe abria com Sequência, Troca e Esta semana vazias e "Monte a sequência primeiro": pedia a regra antes de mostrar no que ela dava. Os três montam a mesma regra que o sistema já guarda, com o calendário das próximas semanas desde o primeiro clique. **G1 · Modelo pronto** (recomendado: cartões com 3 turnos, 2 turnos, 12x36, 4x4, 6x1 e Montar do zero; depois só o horário de cada etapa e onde a equipe está esta semana); **G2 · Em frase** ("Esta semana a equipe trabalha na [Manhã]; na seguinte vai para a [Tarde]…"); **G3 · Pintar o calendário** (pincel de horários sobre as próximas semanas ou dias; o sistema reconhece a repetição).
+
+[Ver o mockup](/telas/truck/equipe-gira)
+
 ### Planejar turnos
 
 Aprovado em 17/10/2026. A evolução do organograma para um **workflow real**: a mesa onde o gestor e a equipe sentam pra **remanejar turno**. Tela de **console** — colunas por turno (ou por base, alterna na navbar), cards de pessoas que se **arrastam** entre as colunas, dá pra projetar numa TV na reunião. As mudanças ficam num **rascunho**: nada toca o sistema até o **Aplicar**; quem foi movido fica marcado e uma barra conta quantas mudanças esperam. O que faz valer é o **impacto ao vivo** por coluna — contagem e **custo/hora** com o *delta* da proposta (gated por `labor_rate.view`; adicional de noturno/feriado entra na 2.4) e a **cobertura** (poucos / sem responsável / ok). O **Aplicar** lista o que muda, mostra o efeito e roda as ações de verdade (cada uma um "Mudar turno" com `employee.assign` e concorrência) — conflito é avisado por pessoa, nunca sobrescreve calado; e cada aplicação **grava a movimentação** (quem, de→para, quando), pra próxima reunião já ver o que mudou. Reaproveita o board controlado do DS (`Kanban`, `onDragEnd`, `canDrop`) + Turnos + "Mudar turno"; o novo é o modo rascunho e o painel de impacto.
