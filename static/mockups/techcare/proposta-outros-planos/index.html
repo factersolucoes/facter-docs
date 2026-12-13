@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta · outros planos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:225 14% 92%;--ink-ui:240 10% 6%;--border-ui:240 5.9% 90%;--muted-ui:240 3.8% 46%}
+*{box-sizing:border-box}
+body{margin:0;background:hsl(var(--canvas));color:hsl(var(--ink-ui));font:14px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.doc{max-width:1560px;margin:0 auto;padding:28px 24px 64px}
+.doc-hd h1{font:600 22px Sora,Inter,sans-serif;letter-spacing:-.015em}
+.doc-hd p{margin-top:6px;color:hsl(var(--muted-ui));max-width:900px}
+.bar{display:flex;gap:10px;align-items:center;margin:18px 0 10px;flex-wrap:wrap}
+.bar small{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-ui));min-width:64px}
+.seg{display:inline-flex;background:#fff;border:1px solid hsl(var(--border-ui));border-radius:999px;padding:3px}
+.seg button{appearance:none;border:0;background:none;border-radius:999px;padding:6px 14px;font-weight:500;color:hsl(var(--muted-ui))}
+.seg button[aria-pressed=true]{background:hsl(var(--ink-ui));color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start;margin-top:14px}
+.notes{background:#fff;border:1px solid hsl(var(--border-ui));border-radius:14px;padding:18px;position:sticky;top:16px}
+.notes h3{font:600 15px Sora,Inter,sans-serif}
+.notes li,.notes p{color:hsl(240 6% 22%)}
+.notes ul{margin:8px 0 0;padding-left:18px}
+.notes li{margin:5px 0}
+.notes hr{border:0;border-top:1px solid hsl(var(--border-ui));margin:16px 0}
+.browser{background:#fff;border:1px solid hsl(var(--border-ui));border-radius:14px;overflow:hidden}
+.chrome{display:flex;align-items:center;gap:12px;height:40px;padding:0 14px;border-bottom:1px solid hsl(var(--border-ui));background:hsl(0 0% 98%)}
+.chrome i{width:10px;height:10px;border-radius:50%;background:hsl(var(--border-ui))}
+.chrome .url{flex:1;max-width:460px;margin:0 auto;height:24px;border-radius:7px;background:hsl(240 4.8% 95.9%);font-size:12px;color:hsl(var(--muted-ui));display:flex;align-items:center;padding:0 10px}
+.frame{max-height:calc(100vh - 210px);min-height:600px;overflow:auto}
+.phone-wrap{display:flex;justify-content:center;padding:28px 0;background:hsl(var(--canvas));border:0}
+.phone{width:390px;height:844px;border-radius:44px;border:10px solid hsl(var(--ink-ui));overflow:auto;background:#fff;scrollbar-width:none}
+.phone::-webkit-scrollbar{display:none}
+
+/* Página da proposta (mesmo visual de produção) */
+.pp{--ink:#17201b;--muted:#4a564f;--soft:#76807a;--line:#dfe3df;--brand:#16a34a;--brand-ink:#0f7a36;--brand-soft:#eef8f1;--att:#f5a623;background:#fff;color:var(--ink);font-size:14px;line-height:1.55}
+.sheet{max-width:1120px;margin:0 auto;padding:36px 40px 48px}
+.sec{margin-top:34px}
+.sec:first-child{margin-top:0}
+.sec h2{display:flex;gap:10px;align-items:center;font:700 19px Sora,Inter,sans-serif;letter-spacing:-.01em}
+.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--brand-soft);font:600 12px Inter;color:var(--brand-ink)}
+.lead{margin-top:6px;color:var(--muted)}
+.ic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#fff}
+.ok{background:var(--brand)}
+.ok::before{content:"✓"}
+.plus{background:var(--brand-soft);color:var(--brand-ink)}
+.plus::before{content:"+";font-size:13px}
+.gains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.gain{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.gain .ic{margin-top:1px}
+.gain b{display:block;font-weight:600}
+.gain p{margin:3px 0 0;color:var(--muted);font-size:13px}
+
+/* Quando precisarem de mais */
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+.ladder[data-n="1"]{grid-template-columns:minmax(0,1fr);max-width:420px}
+.ladder[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ladder{gap:12px;margin-top:14px;align-items:stretch}
+.step{position:relative;border:1px solid var(--line);border-radius:14px;padding:18px 16px 16px;display:flex;flex-direction:column}
+.step.mine{border:1.5px solid var(--brand);background:linear-gradient(180deg,var(--brand-soft),#fff 110px)}
+.flag{position:absolute;top:-11px;left:14px;height:22px;padding:0 9px;border-radius:99px;background:var(--brand);color:#fff;font-size:11px;font-weight:600;display:inline-flex;align-items:center}
+.step h3{font:700 16px Sora,Inter,sans-serif}
+.price{display:flex;align-items:baseline;gap:4px;margin-top:6px}
+.price b{font:800 24px/1 Sora,Inter,sans-serif;letter-spacing:-.02em}
+.price span{color:var(--muted);font-size:13px}
+.diff{margin-top:8px;align-self:flex-start}
+.diff b{display:inline-block;font-size:12.5px;font-weight:600;color:var(--ink);background:#f1f3f1;border-radius:99px;padding:2px 10px}
+.diff small{display:block;margin-top:3px;font-size:11.5px;color:var(--soft)}
+.base{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}
+.who{margin-top:2px;font-size:13px;color:var(--muted)}
+.carried{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.carried span{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 6px;border-radius:99px;background:#f5f7f4;border:1px solid var(--line);font-size:12.5px;font-weight:600}
+.carried .ic{width:14px;height:14px;font-size:8px}
+.base2{margin-top:12px;font-size:12.5px;color:var(--soft)}
+.feat{margin-top:12px}
+.feat > b{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.feat > b .ic{width:18px;height:18px}
+.feat .adds{margin-top:8px;gap:6px;padding-left:4px}
+.feat .adds li{align-items:center;font-size:13px;color:var(--muted)}
+.feat .adds .ic{width:14px;height:14px;font-size:8px;margin-top:0}
+.adds{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.adds li{display:flex;gap:10px;align-items:flex-start}
+.adds .ic{width:18px;height:18px;margin-top:1px}
+.adds b{display:block;font-weight:600;font-size:13.5px}
+.adds small{display:block;color:var(--muted);font-size:12.5px}
+.foot-line{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:12px;background:#f5f7f4;color:var(--muted);font-size:13px}
+.foot-line .ic{background:var(--brand-soft);color:var(--brand-ink)}
+.foot-line .ic::before{content:"↻";font-size:12px}
+.peek{margin-top:34px;opacity:.4}
+.pick-title{margin-top:10px;font-size:12px;font-weight:600;color:hsl(var(--muted-ui))}
+.pick{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 12px;border:1px solid hsl(var(--border-ui));border-radius:10px;cursor:pointer}
+.pick input{width:16px;height:16px;accent-color:hsl(var(--ink-ui))}
+.pick b{display:block;font-weight:600;font-size:13px}
+.pick small{display:block;color:hsl(var(--muted-ui));font-size:12px}
+.pick-hint,.pick-empty{margin-top:8px;font-size:12px;color:hsl(var(--muted-ui))}
+.peek .box{margin-top:12px;height:120px;border:1.5px solid var(--brand);border-radius:16px;background:linear-gradient(180deg,var(--brand-soft),#fff)}
+
+.m .sheet{padding:24px 18px 32px}
+.m .gains,.m .ladder{grid-template-columns:1fr}
+.m .ladder{gap:18px}
+</style>
+</head>
+<body>
+<div class="doc">
+  <div class="doc-hd">
+    <h1>Proposta · outros planos</h1>
+    <p>Uma seção nova no fim da proposta comercial, depois da aprovação: os outros planos que a Facter escolheu mostrar aparecem como o caminho para crescer, cada um com só o que acrescenta. A aprovação continua sendo do plano proposto. Exemplo com a COOPREIMP, proposta no plano Estoque. Marque e desmarque os planos no painel da direita.</p>
+  </div>
+  <div class="bar"><small>Proposta</small>
+    <div class="seg" id="plans">
+      <button data-v="estoque">No Estoque</button>
+      <button data-v="pro">No Estoque Pro</button>
+      <button data-v="completo">No Completo</button>
+    </div>
+  </div>
+  <div class="bar"><small>Tela</small>
+    <div class="seg" id="devs">
+      <button data-v="desktop">Notebook</button>
+      <button data-v="phone">Celular</button>
+    </div>
+  </div>
+  <div class="layout">
+    <div>
+      <div class="browser" id="desk">
+        <div class="chrome"><i></i><i></i><i></i><div class="url">hub.facter.com.br/proposta/…</div></div>
+        <div class="frame"><div class="pp" id="page"></div></div>
+      </div>
+      <div class="browser phone-wrap" id="mob" hidden><div class="phone pp m" id="phone"></div></div>
+    </div>
+    <aside class="notes">
+      <h3>No Hub, na nova proposta</h3>
+      <p class="pick-title">Outros planos na proposta</p>
+      <div id="picker"></div>
+      <p class="pick-hint">Só os planos acima do proposto. Marque os que fazem sentido para esta empresa.</p>
+      <hr>
+      <h3>Como funciona</h3>
+      <ul>
+        <li>A seção fica no fim da proposta, depois da aprovação: primeiro a pessoa lê e decide o plano dela.</li>
+        <li>O plano proposto não se repete. Cada cartão mostra o preço, quanto custa a mais por dia e só o que acrescenta ao anterior.</li>
+        <li>Sem nenhum plano marcado, a seção não aparece.</li>
+        <li>A aprovação continua sendo do plano proposto. Para outro plano, o cliente fala com a Facter e recebe uma proposta nova.</li>
+        <li>Os planos marcados e os preços ficam congelados na proposta, como o resto.</li>
+      </ul>
+      <p class="pick-hint">O Equipe ainda não existe no Hub de produção: o preço aqui é de exemplo.</p>
+    </aside>
+  </div>
+</div>
+
+<script>
+/* Cumulative features of each TechCare plan; what a card adds is the difference to the plan before it. */
+const F = {
+  estoque: { name: 'Estoque de peças', why: 'o saldo de cada peça, sempre certo' },
+  minimo: { name: 'Estoque mínimo', why: 'aviso do que está acabando, antes de faltar' },
+  fornec: { name: 'Fornecedores', why: 'com quem comprar e o último preço de cada peça' },
+  nota: { name: 'Entrada com nota', why: 'cada compra registrada com fornecedor e valor' },
+  orc: { name: 'Orçamento com link pro cliente', gains: [
+    'O cliente aprova pelo celular, sem baixar app',
+    'Fica gravado o que ele aprovou e quando',
+    'O preço é o que ele viu, mesmo que a tabela mude',
+    'Fim do "eu nunca autorizei isso"',
+  ]},
+  os: { name: 'Ordens de serviço', gains: [
+    'Cada serviço numerado sozinho, do pedido à entrega',
+    'O que entrou é conferido e sai conferido, com assinatura na tela',
+    'A peça usada baixa do estoque sozinha',
+    'Uma tela com o que atrasou, o que vence hoje e o que falta receber',
+  ]},
+  gar: { name: 'Garantia e retorno', gains: [
+    'A garantia nasce sozinha do orçamento aprovado',
+    'Prazo certo para cada peça e serviço',
+    'O cliente confere pelo código, sem ligar',
+    'Retorno com o histórico do serviço na mão',
+  ]},
+  tec: { name: 'Técnicos', gains: [
+    'Cada pessoa com o próprio acesso',
+    'Quem atende, quem conserta e quem decide, cada um com a sua tela',
+    'Você escolhe quem vê os valores',
+    'Cada serviço chega no técnico certo',
+    'Um quadro para ver onde cada serviço parou',
+  ]},
+};
+const PLANS = [
+  { key: 'estoque', name: 'Estoque', price: 79, has: ['estoque', 'minimo', 'fornec', 'nota'] },
+  { key: 'pro', name: 'Estoque Pro', price: 119, who: 'Para quando o cliente pede o preço antes do serviço', has: ['estoque', 'minimo', 'fornec', 'nota', 'orc'] },
+  { key: 'completo', name: 'Completo', price: 149, who: 'Para controlar cada serviço do começo ao fim', has: ['estoque', 'minimo', 'fornec', 'nota', 'orc', 'os', 'gar'] },
+  { key: 'equipe', name: 'Equipe', price: 249, who: 'Para quando mais gente trabalha junto', has: ['estoque', 'minimo', 'fornec', 'nota', 'orc', 'os', 'gar', 'tec'] },
+];
+let chosen = 'estoque', dev = 'desktop';
+let picked = new Set(['pro', 'completo', 'equipe']);
+const $ = s => document.querySelector(s);
+const brl = n => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+const short = n => 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+/** A month of difference seen as a day: 40 a month is about 1,33 a day. */
+const perDay = n => 'R$ ' + (Math.round((n / 30) * 100) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+
+function page() {
+  const idx = PLANS.findIndex(p => p.key === chosen);
+  const mine = PLANS[idx];
+  const shown = PLANS.slice(idx + 1).filter(p => picked.has(p.key));
+  const gains = mine.has.map(k => F[k]);
+  const cards = shown.map((p, k) => {
+    const prev = k === 0 ? mine : shown[k - 1];
+    const adds = p.has.filter(f => !prev.has.includes(f)).map(f => F[f]);
+    // What the plans in between already brought, beyond the proposed one, so a bigger plan never looks smaller.
+    const carried = prev.has.filter(f => !mine.has.includes(f)).map(f => F[f]);
+    return `<div class="step">
+      <h3>${p.name}</h3>
+      <p class="who">${p.who}</p>
+      <div class="price"><b>${brl(p.price)}</b><span>/mês</span></div>
+      <div class="diff"><b>+ ${perDay(p.price - mine.price)} por dia</b></div>
+      <div class="base">Tudo do ${mine.name}${carried.length ? ', mais:' : ', e mais:'}</div>
+      ${carried.length ? `<div class="carried">${carried.map(c => `<span><i class="ic ok"></i>${c.name}</span>`).join('')}</div><div class="base2">E ainda:</div>` : ''}
+      ${adds.map(a => `<div class="feat"><b><i class="ic plus"></i>${a.name}</b>
+        <ul class="adds">${a.gains.map(g => `<li><i class="ic ok"></i><span>${g}</span></li>`).join('')}</ul></div>`).join('')}
+    </div>`;
+  }).join('');
+  const more = shown.length === 0 ? '' : `
+    <section class="sec">
+      <h2><span class="num">6</span>Quando precisarem de mais</h2>
+      <p class="lead">O ${mine.name} cobre o que vocês precisam hoje. Se a cooperativa crescer, estes são os próximos passos.</p>
+      <div class="ladder" data-n="${Math.min(shown.length, 3)}">${cards}</div>
+      <div class="foot-line"><i class="ic"></i>Dá para mudar de plano quando quiserem, sem perder nada do que já foi cadastrado.</div>
+    </section>`;
+  return `<div class="sheet">
+    <section class="sec peek">
+      <h2><span class="num">2</span>O que vocês ganham</h2>
+      <div class="gains">${gains.slice(0, 2).map(a => `<div class="gain"><i class="ic ok"></i><div><b>${a.name}</b><p>${a.why}</p></div></div>`).join('')}</div>
+    </section>
+    <section class="sec peek">
+      <h2><span class="num">3</span>Modalidades e investimento</h2>
+      <h2 style="margin-top:12px"><span class="num">4</span>Condições</h2>
+      <h2 style="margin-top:12px"><span class="num">5</span>Aprovação</h2>
+      <div class="box"></div>
+    </section>
+    ${more}
+  </div>`;
+}
+
+function picker() {
+  const idx = PLANS.findIndex(p => p.key === chosen);
+  const above = PLANS.slice(idx + 1);
+  $('#picker').innerHTML = above.length === 0
+    ? '<p class="pick-empty">O plano proposto já é o mais completo. Não há outros planos para mostrar.</p>'
+    : above.map(p => `<label class="pick"><input type="checkbox" data-plan="${p.key}" ${picked.has(p.key) ? 'checked' : ''}><span><b>${p.name}</b><small>${brl(p.price)}/mês</small></span></label>`).join('');
+  document.querySelectorAll('#picker input').forEach(input => input.onchange = () => {
+    if (input.checked) picked.add(input.dataset.plan); else picked.delete(input.dataset.plan);
+    render();
+  });
+}
+
+function render() { $('#page').innerHTML = page(); $('#phone').innerHTML = page(); picker(); }
+function bind(id, get, set) {
+  const btns = document.querySelectorAll(`#${id} button`);
+  const sync = () => btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === get()));
+  btns.forEach(b => b.onclick = () => { set(b.dataset.v); sync(); render(); });
+  sync();
+}
+bind('plans', () => chosen, v => chosen = v);
+bind('devs', () => dev, v => { dev = v; $('#desk').hidden = v !== 'desktop'; $('#mob').hidden = v !== 'phone'; });
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferindo o plano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:240 10% 4%;--mf:240 4% 46%;--border:240 6% 90%;--muted:240 5% 96%;--bg:0 0% 99%;--green:142 72% 36%;--green-soft:142 60% 94%;--canvas:240 5% 93%;--amber:38 92% 45%;--amber-soft:40 95% 93%;--red:0 72% 45%;--red-soft:0 86% 96%}
+*{box-sizing:border-box}body{margin:0;background:hsl(var(--canvas));color:hsl(var(--fg));font:14px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}button{font:inherit;cursor:pointer}
+.doc{max-width:1480px;margin:0 auto;padding:28px 24px 64px}
+.doc h1{font:700 22px Sora}.doc .lead{color:hsl(var(--mf));margin-top:6px;max-width:980px}
+.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 12px;background:#fff;border:1px solid hsl(var(--border));border-radius:14px;padding:12px 14px}
+.ctl .play{height:36px;padding:0 14px;border-radius:9px;border:0;background:hsl(var(--fg));color:#fff;font-weight:600}
+.ctl input[type=range]{flex:1;min-width:200px;accent-color:hsl(var(--green))}
+.ctl .t{font:700 15px Inter;font-variant-numeric:tabular-nums;min-width:52px}
+.seg{display:inline-flex;background:hsl(var(--muted));border-radius:9px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:7px;padding:6px 11px;font-size:12.5px;font-weight:600;color:hsl(var(--mf))}
+.seg button[aria-pressed=true]{background:#fff;color:hsl(var(--fg))}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.notes{background:#fff;border:1px solid hsl(var(--border));border-radius:14px;padding:18px;position:sticky;top:16px}
+.notes h3{font:600 15px Sora}.notes ul{margin:8px 0 0;padding-left:18px}.notes li{margin:6px 0;color:hsl(240 6% 22%)}.notes hr{border:0;border-top:1px solid hsl(var(--border));margin:14px 0}
+.cap{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--mf));margin:18px 0 8px}
+/* app */
+.win{background:#fff;border:1px solid hsl(var(--border));border-radius:14px;overflow:hidden;position:relative}
+.app{display:grid;grid-template-columns:60px 1fr;grid-template-rows:64px 1fr;height:620px;position:relative}
+.logo{background:hsl(var(--green));display:grid;place-items:center;color:#fff}
+.logo svg{width:22px;height:30px}
+.top{display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid hsl(var(--border))}
+.top .crumb{color:hsl(var(--green));font-weight:600;display:flex;gap:6px;align-items:center}
+.top .search{margin:0 auto;width:380px;max-width:40%;height:40px;border:1px solid hsl(var(--border));border-radius:99px;display:flex;align-items:center;padding:0 16px;color:hsl(var(--mf));font-size:13.5px}
+.side{border-right:1px solid hsl(var(--border));display:flex;flex-direction:column;align-items:center;padding-top:10px;gap:8px}
+.side i{width:36px;height:36px;border-radius:9px;display:grid;place-items:center}
+.side i::before{content:"";width:16px;height:16px;border-radius:4px;border:1.6px solid hsl(var(--mf))}
+.side i.on{background:hsl(var(--green-soft))}.side i.on::before{border-color:hsl(var(--green))}
+.side i.sk::before{border:0;background:hsl(var(--muted));width:18px;height:18px}
+.main{padding:24px;overflow:hidden;position:relative}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hd h2{font:700 24px Inter;letter-spacing:-.01em}.hd p{color:hsl(var(--mf));margin-top:2px}
+.btn{height:40px;padding:0 16px;border-radius:9px;border:0;background:hsl(var(--green));color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn.wait{background:hsl(var(--muted));color:hsl(var(--mf))}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.col{border:1px solid hsl(var(--border));border-radius:12px;overflow:hidden}
+.col .ch{padding:12px 16px;border-bottom:1px solid hsl(var(--border));font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.row{padding:14px 16px;border-top:1px solid hsl(var(--border))}.row:first-of-type{border-top:0}
+/* skeleton */
+.sk{background:linear-gradient(90deg,hsl(var(--muted)) 0%,hsl(240 5% 98.5%) 40%,hsl(var(--muted)) 80%);background-size:300% 100%;animation:sh 1.6s ease-in-out infinite;border-radius:6px}
+@keyframes sh{from{background-position:100% 0}to{background-position:-100% 0}}
+.l{height:10px;margin-top:8px}.l.t{height:14px;margin-top:0}
+/* barra fina no topo */
+.tbar{position:absolute;top:0;left:0;right:0;height:3px;z-index:5;overflow:hidden}
+.tbar i{display:block;height:100%;background:hsl(var(--green));transition:width .4s ease}
+/* cartão de espera */
+.waitc{position:absolute;right:20px;bottom:20px;width:340px;background:#fff;border:1px solid hsl(var(--border));border-radius:14px;padding:14px 16px;z-index:6;box-shadow:0 18px 40px -18px rgba(0,0,0,.25);transition:opacity .3s,transform .3s}
+.waitc .t1{display:flex;align-items:center;gap:10px;font-weight:600}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid hsl(var(--green-soft));border-top-color:hsl(var(--green));animation:rot .9s linear infinite;flex:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+.waitc p{font-size:13px;color:hsl(var(--mf));margin-top:4px}
+.waitc .pb{height:4px;border-radius:99px;background:hsl(var(--muted));margin-top:10px;overflow:hidden}.waitc .pb i{display:block;height:100%;background:hsl(var(--green));border-radius:99px;transition:width .4s}
+.news{margin-top:12px;padding-top:12px;border-top:1px solid hsl(var(--border))}
+.news small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--green))}
+.news b{display:block;font-size:13px;margin-top:2px}.news span{font-size:12.5px;color:hsl(var(--mf))}
+.banner{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:10px;background:hsl(var(--amber-soft));color:hsl(28 85% 28%);font-size:13px;margin-top:16px}
+.banner button{margin-left:auto;border:1px solid hsl(38 80% 75%);background:#fff;border-radius:7px;height:30px;padding:0 10px;font-size:12.5px;font-weight:600;color:hsl(28 85% 28%)}
+.fade{animation:fd .35s ease}@keyframes fd{from{opacity:.2}to{opacity:1}}
+.chip{display:inline-flex;height:20px;padding:0 8px;border-radius:99px;font-size:11px;font-weight:600;align-items:center}
+/* login */
+.login{display:grid;grid-template-columns:1fr 1fr;height:420px}
+.login .l1{background:#0d0d0f;color:#fff;padding:60px 48px}
+.login .l1 h3{font:700 26px/1.15 Sora}
+.login .l2{display:grid;place-items:center;background:hsl(0 0% 98%)}
+.form{width:300px}.form h3{text-align:center;font:700 20px Inter}
+.inp{height:44px;border:1px solid hsl(var(--border));border-radius:8px;margin-top:12px;display:flex;align-items:center;padding:0 12px;background:#fff;font-size:13.5px}
+.inp.focus{border-color:hsl(var(--green));box-shadow:0 0 0 3px hsl(var(--green-soft))}
+.wake{position:absolute;right:14px;bottom:12px;font-size:11.5px;color:hsl(var(--mf));display:flex;gap:6px;align-items:center;background:#fff;border:1px dashed hsl(var(--border));border-radius:8px;padding:5px 9px}
+.wake i{width:7px;height:7px;border-radius:50%;background:hsl(var(--amber))}
+.felt{display:flex;gap:16px;flex-wrap:wrap;margin:-4px 0 12px;font-size:12.5px;color:hsl(var(--mf))}
+.felt b{color:hsl(var(--fg));font-variant-numeric:tabular-nums}
+.felt .hub{display:inline-flex;align-items:center;gap:6px}
+.felt .hub i{width:8px;height:8px;border-radius:50%;background:hsl(var(--amber))}
+.felt .hub i.ok{background:hsl(var(--green))}
+.caret{display:inline-block;width:1px;height:16px;background:hsl(var(--fg));margin-left:1px;animation:bl 1s steps(1) infinite;vertical-align:middle}@keyframes bl{50%{opacity:0}}
+.login{height:620px}
+@media (max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}.notes{position:static}}
+@media (max-width:720px){.app{grid-template-columns:1fr;grid-template-rows:56px 1fr;height:auto;min-height:620px}.side,.logo{display:none}.top .search{display:none}.cols{grid-template-columns:1fr}.waitc{left:12px;right:12px;width:auto;bottom:12px}.login{grid-template-columns:1fr;height:auto}.login .l1{display:none}.login .l2{padding:40px 16px}.doc{padding:16px}}
+</style>
+</head>
+<body>
+<div class="doc">
+  <h1>Conferindo o plano</h1>
+  <p class="lead">Quando a resposta guardada do plano vence, o TechCare não libera nada até o Hub confirmar. O Hub dorme no plano gratuito e leva até um minuto para acordar. Esta tela faz essa espera ser rara e parecer menor. Escolha se a pessoa vem do login ou já estava logada, e toque em "Simular" ou arraste a linha do tempo.</p>
+  <div class="cap">Simulação</div>
+  <div class="ctl"><button class="play" id="play">▶ Simular</button><div class="seg" id="en"><button data-e="login" aria-pressed="true">Vindo do login</button><button data-e="open">Já estava logado</button></div><div class="seg" id="sc"><button data-s="fast">Hub acordado</button><button data-s="slow" aria-pressed="true">Hub dormindo</button><button data-s="down">Hub fora do ar</button></div><input type="range" id="t" min="0" max="100" value="0" step="0.5"><span class="t" id="tl">0,0 s</span></div>
+  <div class="felt" id="felt"></div>
+  <div class="layout">
+    <div class="win" id="win"></div>
+    <aside class="notes" id="notes"></aside>
+  </div>
+</div>
+<script>
+const LOGO = '<svg viewBox="0 0 207 304"><path fill="currentColor" d="M25.8 196.9L15.5 183.7C-10.7 150.4.4 101.4 38.5 82.7L206.3.3v33.9c0 26-14.8 49.6-38.1 61L56.6 149.6c-8.1 4-15.2 9.7-20.6 17-5.4 7.3-10 17.3-9.7 29.9 3.7-2.9 7.7-5.5 12.2-7.7l167.8-82.4v33.9c0 26-14.8 49.6-38.2 61L56.6 255.7c-8.1 4-15.2 9.8-20.6 17-5.5 7.5-10.3 17.9-9.6 31L15.5 289.9c-23-29.3-17.2-70.7 10.3-93z"/></svg>';
+const SCN = { fast: { ready: 0.8 }, slow: { ready: 38 }, down: { ready: Infinity } };
+let scn = 'slow', entry = 'login', t = 0, timer = null;
+const CLICK = 12;
+const EMAIL = 'genivan@gstech.com.br';
+const $ = s => document.querySelector(s);
+const fmt = v => v.toFixed(1).replace('.', ',') + ' s';
+function msg(t) {
+  if (t < 3) return ['Abrindo o seu TechCare', ''];
+  if (t < 12) return ['Conferindo o seu plano', 'Só um instante.'];
+  if (t < 30) return ['Conferindo o seu plano', 'O servidor do plano estava parado e está ligando. Leva menos de um minuto.'];
+  if (t < 60) return ['Quase lá', 'Falta pouco para o servidor terminar de ligar.'];
+  return ['Ainda conferindo', 'Está demorando mais que o normal.'];
+}
+function progress(t, ready) {
+  if (t >= ready) return 100;
+  return Math.min(92, 100 * (1 - Math.exp(-t / 14)));
+}
+const skCol = n => `<div class="col"><div class="ch"><div class="sk l t" style="width:40%"></div></div>${Array.from({ length: n }, () => '<div class="row"><div class="sk l" style="width:28%;height:16px"></div><div class="sk l" style="width:78%"></div><div class="sk l" style="width:52%"></div></div>').join('')}</div>`;
+const realCol = (c, title, color, rows) => `<div class="col fade"><div class="ch" style="color:${color};border-left:3px solid ${color}">${title}</div>${rows.map(r => `<div class="row"><span class="chip" style="background:${r[0]};color:${r[1]}">${r[2]}</span><div style="font-weight:600;margin-top:4px">${r[3]}</div><div style="color:hsl(var(--mf));font-size:13px">${r[4]}</div></div>`).join('')}</div>`;
+function notes() {
+  const NOTE = {
+    fast: '<h3>Hub acordado</h3><ul><li>A confirmação leva menos de um segundo. A pessoa vê só o esqueleto piscar e a tela montar.</li><li>É o caso normal depois que o Hub passar a ficar acordado.</li></ul>',
+    slow: '<h3>Hub dormindo</h3><ul><li>Até ~1 s: o esqueleto da tela, com menu, data e o formato das colunas. Nada de tela branca girando.</li><li>Depois de 1 s: o cartão "Conferindo o seu plano" no canto, com barra que anda rápido no começo e devagar no fim.</li><li>Depois de 12 s: o cartão explica o motivo em palavras simples e mostra uma Novidade do TechCare para a espera ter conteúdo.</li><li>Na confirmação, o esqueleto vira a tela de verdade no mesmo lugar, sem pulo.</li></ul>',
+    down: '<h3>Hub fora do ar</h3><ul><li>Depois de 90 s sem resposta, o TechCare abre com o último plano confirmado e uma faixa avisando. Nunca libera tudo.</li><li>"Conferir de novo" tenta na hora; em segundo plano ele continua tentando.</li><li>A regra do bloqueio total (esperar até o Hub voltar) é a outra opção; decisão dela.</li></ul>',
+  };
+  $('#notes').innerHTML = NOTE[scn] + `<hr><h3>Para a espera quase nunca acontecer</h3><ul>
+    <li><b>Vindo do login:</b> a tela de login acorda o Hub assim que abre. Os ~12 s que a pessoa leva digitando e-mail e senha já são tempo de o Hub ligar; depois de "Entrar" sobra bem menos espera.</li>
+    <li>Com o TechCare aberto, ele confere o plano a cada 10 minutos em segundo plano. O Hub não dorme enquanto alguém usa.</li>
+    <li>Ao voltar para a aba depois de um tempo, o TechCare confere o plano antes de qualquer clique.</li>
+    <li>A espera fica só para o primeiro acesso depois de o Hub dormir. Com o Hub sempre acordado, some.</li></ul>`;
+}
+function loginView() {
+  const typed = Math.max(0, Math.min(EMAIL.length, Math.floor((t - 2) * 3.2)));
+  const pw = Math.max(0, Math.min(10, Math.floor((t - 8.5) * 4)));
+  const entering = t >= CLICK - 0.6;
+  return `<div class="login">
+    <div class="l1"><h3>A peça certa no estoque<br>na hora do serviço</h3><p style="color:#a1a1aa;margin-top:12px">Você vê o que está acabando e pede ao fornecedor antes de faltar.</p></div>
+    <div class="l2"><div class="form"><h3>Entrar</h3><p style="text-align:center;color:hsl(var(--mf));margin-top:4px">Informe suas credenciais para acessar o sistema</p>
+      <div class="inp ${t < 8.5 ? 'focus' : ''}">${EMAIL.slice(0, typed) || '<span style="color:hsl(var(--mf))">seu@email.com</span>'}${t >= 2 && t < 8.5 ? '<span class="caret"></span>' : ''}</div>
+      <div class="inp ${t >= 8.5 && !entering ? 'focus' : ''}">${'•'.repeat(pw) || '<span style="color:hsl(var(--mf))">Sua senha</span>'}${t >= 8.5 && !entering ? '<span class="caret"></span>' : ''}</div>
+      <button class="btn" style="width:100%;justify-content:center;margin-top:14px">${entering ? '<span class="spin" style="width:14px;height:14px;border-color:rgba(255,255,255,.35);border-top-color:#fff"></span> Entrando' : 'Entrar'}</button></div></div>
+  </div>`;
+}
+function render() {
+  notes();
+  const S = SCN[scn], ready = t >= S.ready, down = scn === 'down' && t >= 90;
+  const start = entry === 'login' ? CLICK : 0, tt = Math.max(0, t - start);
+  const p = progress(tt, Math.max(0.01, S.ready - start));
+  const [m1, m2] = msg(tt);
+  const showWait = !ready && tt >= 1.2 && !down;
+  const hubTxt = ready ? `<span class="hub"><i class="ok"></i>Hub acordado em ${fmt(Math.min(S.ready, 999))}</span>` : `<span class="hub"><i></i>Hub ${scn === 'down' ? 'sem resposta' : 'acordando'}, desde o segundo 0</span>`;
+  const felt = entry === 'login'
+    ? (t < CLICK ? `Digitando o login · a pessoa ainda não esperou nada` : `Espera que a pessoa sente depois de "Entrar": <b>${fmt(ready ? Math.max(0, S.ready - CLICK) : tt)}</b>${scn === 'slow' ? ' (sem o login, seria ' + fmt(S.ready) + ')' : ''}`)
+    : `Espera que a pessoa sente: <b>${fmt(ready ? S.ready : t)}</b>`;
+  document.getElementById('felt').innerHTML = `${hubTxt}<span>${felt}</span>`;
+  if (entry === 'login' && t < CLICK) { $('#win').innerHTML = loginView(); $('#tl').textContent = fmt(t); $('#t').value = t; return; }
+  const side = ready || down ? '<i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i>' : '<i class="on"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i><i class="sk"></i>';
+  const body = ready || down
+    ? `<div class="cols">${realCol(1, 'Com a gente · 4', 'hsl(142 72% 36%)', [['hsl(142 60% 94%)', 'hsl(142 70% 26%)', 'bancada', 'Springer Piso teto 36.000 BTU', 'Restaurante Madalosso'], ['hsl(240 5% 94%)', 'hsl(240 5% 34%)', 'diagnóstico', 'Philco PAC12000 12.000 BTU', 'Ricardo S.']])}${realCol(2, 'Com o cliente · 3', 'hsl(38 92% 45%)', [['hsl(0 86% 96%)', 'hsl(0 72% 40%)', 'não retirado', 'Samsung Digital Inverter', 'Marina Okuda'], ['hsl(0 86% 96%)', 'hsl(0 72% 40%)', 'sem resposta', 'Daikin Advance 12.000 BTU', 'Clínica Sorriso']])}${realCol(3, 'Com o fornecedor · 1', 'hsl(240 4% 46%)', [['hsl(40 95% 93%)', 'hsl(28 85% 30%)', 'peça', 'Midea AI Ecomaster', 'Gustavo A.']])}</div>`
+    : `<div class="cols">${skCol(3)}${skCol(3)}${skCol(2)}</div>`;
+  $('#win').innerHTML = `<div class="tbar"><i style="width:${ready || down ? 0 : p}%;opacity:${ready ? 0 : 1}"></i></div>
+    <div class="app"><div class="logo">${LOGO}</div>
+      <div class="top"><span class="crumb">⌂ Início</span><div class="search">Buscar ou começar algo…</div></div>
+      <aside class="side">${side}</aside>
+      <main class="main">
+        <div class="hd"><div><h2>Hoje</h2><p>Segunda-feira, 16 de novembro${ready || down ? ' · 8 aparelhos na assistência' : ''}</p></div>
+          <button class="btn ${ready || down ? '' : 'wait'}">${ready || down ? '+ Chegou um aparelho' : '<span class="spin" style="width:14px;height:14px"></span> Chegou um aparelho'}</button></div>
+        ${down ? '<div class="banner">⚠ Não conseguimos conferir o seu plano agora. Você está usando o último plano confirmado, de 13/11. <button>Conferir de novo</button></div>' : ''}
+        ${body}
+        ${showWait ? `<div class="waitc"><div class="t1"><span class="spin"></span>${m1}</div>${m2 ? `<p>${m2}</p>` : ''}<div class="pb"><i style="width:${p}%"></i></div>
+          ${t >= 12 ? '<div class="news"><small>Novidade no TechCare</small><b>Orçamento direto do balcão</b><span>Agora dá para fazer orçamento sem abrir uma ordem de serviço.</span></div>' : ''}</div>` : ''}
+      </main></div>`;
+  $('#tl').textContent = fmt(t);
+  $('#t').value = t;
+}
+function setEn(e) { entry = e; document.querySelectorAll('#en button').forEach(b => b.setAttribute('aria-pressed', b.dataset.e === e)); t = 0; render(); }
+document.querySelectorAll('#en button').forEach(b => b.onclick = () => setEn(b.dataset.e));
+function setScn(s) { scn = s; document.querySelectorAll('#sc button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === s)); t = 0; render(); }
+document.querySelectorAll('#sc button').forEach(b => b.onclick = () => setScn(b.dataset.s));
+$('#t').oninput = e => { t = +e.target.value; render(); };
+$('#play').onclick = () => {
+  clearInterval(timer); t = 0; render();
+  const base = entry === 'login' ? CLICK : 0; const end = scn === 'down' ? 95 : scn === 'fast' ? base + 3 : 42, speed = scn === 'down' ? 4 : 1;
+  timer = setInterval(() => { t = Math.min(end, t + 0.25 * speed); render(); if (t >= end) clearInterval(timer); }, 250);
+};
+render();
+</script>
+</body>
+</html>
