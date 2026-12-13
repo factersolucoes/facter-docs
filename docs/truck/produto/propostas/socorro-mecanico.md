@@ -145,26 +145,33 @@ Pelo princípio "dados primeiro": fato não gravado na hora não se recupera.
 
 Tempo para despachar, tempo para chegar (previsto e real), tempo para resolver, tempo parado total, parcela resolvida no local, custo por evento, panes por 100 mil km, sistema que mais falha, pane repetida, desempenho por prestador. Todos por tabela de agregação atualizada por evento.
 
-## Fatias propostas
+## Entrega completa
 
-| Fatia | O que entrega |
-| --- | --- |
-| **1. Torre e equipe própria** | A torre abre o chamado (veículo, local, sintoma), despacha a equipe própria, o socorrista marca os passos no celular, o chamado gera a OS, a linha do tempo e os tempos |
-| **2. Motorista** | O motorista abre pelo celular, inclusive sem sinal, e acompanha quem vem e quando |
-| **3. Socorro terceirizado e custo** | O prestador como organização, aprovação com teto, custo por item, fatura conferida |
-| **4. Rastreador e embarcador** | O alerta de pânico do rastreador abre o chamado; o embarcador vê os parados por transportadora |
+**Decidido em 13/12/2026:** o socorro entra completo, sem fatias. Motorista, torre, socorrista, socorro terceirizado com custo e aprovação, rastreador e embarcador chegam juntos. O socorro estava previsto para depois do lançamento ([limites conhecidos](../limites-conhecidos.md)); esta decisão o antecipa.
 
-O socorro estava previsto para depois do lançamento ([limites conhecidos](../limites-conhecidos.md)); a fatia 1 é a que cabe antes, se decidirmos antecipar.
+### Decisões tomadas pelo padrão recomendado (em revisão)
 
-## Decisões em aberto
+1. **Chamado e OS:** o chamado registra a parada e a linha do tempo; o trabalho do socorrista é uma OS da organização que executa, com sessões, peças e custo como qualquer outra OS.
+2. **Teto de aprovação:** configurável por organização e por prestador, em valor; sem teto, todo custo pede aprovação. Pode ser aprovado pelo celular.
+3. **Peças no carro de socorro:** cada veículo de socorro é um depósito; a peça usada sai dele para a OS.
+4. **Transbordo entra** como resultado do chamado, com quem autorizou. **Acidente e roubo ficam fora:** o chamado marca o tipo e avisa quem cuida, sem fluxo próprio.
 
-1. **Quem abre o chamado no lançamento:** só a torre e o gestor (fatia 1), ou o motorista desde o início?
-2. **Chamado e OS:** o chamado como registro do evento e o trabalho como OS (recomendado), ou tudo numa coisa só?
-3. **Socorro terceirizado:** no lançamento ou depois?
-4. **Teto de aprovação:** as operações da Suzano e da JSL já usam um? Por valor, por tipo de serviço?
-5. **Peças no carro de socorro** contam como um depósito do estoque?
-6. **Acidente, roubo e transbordo:** ficam fora deste módulo?
-7. **Quem entrevistar:** a torre da JSL, a manutenção florestal da Suzano e um prestador de socorro terceirizado, levando um contrato e uma fatura real.
+### Telas
+
+| Quem | Aparelho | Telas |
+| --- | --- | --- |
+| Motorista | Celular | Pedir socorro (3 perguntas, funciona sem sinal); acompanhar (quem vem, placa, foto, previsão); confirmar que voltou a rodar |
+| Torre de controle | Notebook | Fila de chamados com mapa; abrir chamado pelo telefone; detalhe do chamado (linha do tempo, triagem, despacho, custo, aprovação) |
+| Despachante do socorro | Notebook e celular | Fila de chamados de todos os clientes; equipes e veículos de socorro livres; aceitar ou recusar o pedido |
+| Socorrista | Celular | Meus chamados; ficha do veículo; a caminho, cheguei, resolvido ou precisa de guincho; fotos, peças, custo, pedir aprovação |
+| Gestor | Notebook e celular | Aprovar custo acima do teto; ver panes que se repetem |
+| Financeiro | Notebook | Conferir a fatura contra o aprovado, item por item |
+| Embarcador | Notebook | Veículos parados por transportadora e previsão de volta, no nível concedido |
+| Todos | Notebook | Indicadores do socorro; configurações (prestadores, teto, sintomas) |
+
+## Validação com o cliente
+
+Entrevistar a torre da JSL, a manutenção florestal da Suzano e um prestador de socorro terceirizado, levando um contrato e uma fatura real.
 
 ## O que ainda não sabemos (validar na entrevista)
 
