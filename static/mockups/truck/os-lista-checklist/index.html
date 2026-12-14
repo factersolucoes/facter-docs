@@ -50,13 +50,20 @@
 .ckc b{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;white-space:nowrap}
 .ckc small{font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap}
 .ckc.b b{color:hsl(var(--primary-ink))}.ckc.w b{color:hsl(var(--warning-ink))}.ckc.ok b{color:hsl(var(--success-ink))}.ckc.no b{color:hsl(var(--muted-foreground));font-weight:500}
+.ck1{display:inline-flex;align-items:center;gap:6px;font:500 12.5px Inter;color:hsl(var(--muted-foreground));white-space:nowrap}
+.ck1.b{color:hsl(var(--foreground));font-weight:600}.ck1.b svg{color:hsl(var(--primary))}
+.ck2{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.ck2 em{font:500 12px Inter;font-style:normal;color:hsl(var(--muted-foreground))}
+.ck2 i{display:block;width:56px;height:6px;border-radius:99px;background:hsl(var(--muted));overflow:hidden}.ck2 u{display:block;height:100%;background:hsl(var(--primary));border-radius:99px}
+.ck2.done u{background:hsl(var(--muted-foreground)/.55)}.ck2.none i{background:transparent;border:1.5px dashed hsl(var(--muted-foreground)/.45)}
+.ck2 small{font:600 12px Inter;color:hsl(var(--muted-foreground))}.ck2.open small{color:hsl(var(--foreground))}
+.ck3{display:inline-flex;align-items:center;gap:4px;color:hsl(var(--muted-foreground))}.ck3.open{color:hsl(var(--primary))}.ck3 small{font:600 12px Inter}.ck3.none{opacity:.55}
 .ckp2{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:99px;background:hsl(var(--muted));color:hsl(var(--muted-foreground));font:600 12px Inter;white-space:nowrap}
 .ckp2.b{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
 .ckp2.ok{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
 .th{display:grid;grid-template-columns:minmax(0,1fr) 84px 164px 150px 120px 16px;gap:12px;padding:8px 14px;background:hsl(var(--muted)/.45);font:600 11px Inter;color:hsl(var(--muted-foreground));text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid hsl(var(--border))}
 .tipw{position:relative;display:inline-flex}
 .tipw .fx-tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;z-index:3}
-.ckp2+.fx-tip{left:auto;right:0;transform:none;white-space:normal;width:200px}
+.brow .tipw .fx-tip{left:auto;right:0;transform:none;white-space:normal;width:220px}
 
 /* phone */
 .phl{display:flex;flex-direction:column;gap:10px;padding-bottom:80px}
@@ -109,9 +116,9 @@
     </div>
   </section>
 
-  <section class="sc" id="k3"><h2><span class="tag">K3</span>Coluna do check-list · escolhido, com ajuste</h2>
-    <p class="why"><b>Ajustado em 12/12/2026:</b> a coluna mostra uma informação só, a situação do check-list da OS, num selo: <b>Não iniciado</b> (cinza), <b>Em andamento</b> (azul) ou <b>Concluído</b> (verde). Os detalhes (itens respondidos, última resposta, quantos viraram serviço) ficam na dica ao passar o mouse e na aba Checklists da OS. A coluna ordena pela situação. No celular, o mesmo selo vai para o pé do cartão.</p>
-    <div class="states" data-for="k3"><button data-s="all" aria-pressed="true">Todas</button><button data-s="tip" aria-pressed="false">Dica ao passar o mouse</button></div>
+  <section class="sc" id="k3"><h2><span class="tag">K3</span>Coluna do check-list · três jeitos de escrever</h2>
+    <p class="why"><b>Revisto em 14/12/2026.</b> O selo verde "Concluído" parecia a OS concluída. A coluna continua com uma informação só (a fazer, em andamento ou feito), mas sem selo e sem cor de situação, para não competir com o status da OS. <b>C1 · Texto com prancheta</b> (recomendado): ícone de prancheta e uma palavra, cinza; só o andamento fica escuro, com "18 de 40". <b>C2 · Barrinha</b>: uma barra que enche conforme os itens são respondidos; tracejada quando não começou, cinza cheia quando feito. <b>C3 · Só ícone</b>: o mais compacto, mas o significado só aparece na dica. Nos três, a dica ao passar o mouse dá o detalhe e, no celular, a linha leva a palavra "Check-list" na frente.</p>
+    <div class="states" data-for="k3"><button data-s="c1" aria-pressed="true">C1 · Texto com prancheta</button><button data-s="c2" aria-pressed="false">C2 · Barrinha</button><button data-s="c3" aria-pressed="false">C3 · Só ícone (com dica)</button></div>
     <div class="devices">
       <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="600"><div data-render="k3" data-device="web"></div></fx-app></div>
       <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="k3" data-device="phone"></div></fx-app></div>
@@ -198,22 +205,23 @@ const renderK2 = (s, dev) => {
 };
 
 /* ---------- K3: a checklist column ---------- */
-const CK_STATE = {
-  none: ['', 'circle-notch', 'Não iniciado'],
-  open: ['b', 'circle-half', 'Em andamento'],
-  done: ['ok', 'check-circle', 'Concluído'],
-};
-const ckDetail = (r) => { const c = r.ck; if (!c) return 'Nenhum check-list nesta OS'; if (c.open) return `${c.open[0]} de ${c.open[1]} itens · última resposta há ${c.stale ? '1 dia' : '12 min'}`; return `Concluído em 09/12 · ${c.done} viraram serviço`; };
 const ckKey = (r) => (!r.ck ? 'none' : r.ck.open ? 'open' : 'done');
-const ckCell = (r, tip) => { const [tone, ic, label] = CK_STATE[ckKey(r)]; return tipped(`<span class="ckp2 ${tone}">${I(ic, 's14')}${label}</span>`, ckDetail(r), tip); };
+const ckDetail = (r) => { const c = r.ck; if (!c) return 'Check-list ainda não começou'; if (c.open) return `Check-list: ${c.open[0]} de ${c.open[1]} itens · última resposta há ${c.stale ? '1 dia' : '12 min'}`; return `Check-list feito em 09/12 · ${c.done} itens viraram serviço`; };
+const CK_TEXT = { none: ['clipboard-text', 'A fazer', ''], open: ['clipboard-text', '', 'b'], done: ['check-square', 'Feito', ''] };
+const ckC1 = (r, phone) => { const k = ckKey(r); const [ic, label, tone] = CK_TEXT[k]; const txt = k === 'open' ? `${r.ck.open[0]} de ${r.ck.open[1]}` : label; return `<span class="ck1 ${tone} ${k}">${I(ic, 's14')}${phone ? 'Check-list ' + txt.toLowerCase() : txt}</span>`; };
+const ckC2 = (r, phone) => { const k = ckKey(r); const pct = k === 'none' ? 0 : k === 'done' ? 100 : Math.round((r.ck.open[0] / r.ck.open[1]) * 100); const txt = k === 'open' ? `${r.ck.open[0]}/${r.ck.open[1]}` : k === 'done' ? 'feito' : 'a fazer'; return `<span class="ck2 ${k}">${phone ? '<em>Check-list</em>' : ''}<i><u style="width:${pct}%"></u></i><small>${txt}</small></span>`; };
+const C3_ICON = { none: 'clipboard-text', open: 'list-checks', done: 'check-square' };
+const ckC3 = (r) => { const k = ckKey(r); return `<span class="ck3 ${k}">${I(C3_ICON[k], 's16')}${k === 'open' ? `<small>${r.ck.open[0]}/${r.ck.open[1]}</small>` : ''}</span>`; };
+const CELL = { c1: ckC1, c2: ckC2, c3: ckC3 };
+const ckCell = (r, s, tip, phone) => tipped((CELL[s] ?? ckC1)(r, phone), ckDetail(r), tip);
 const rowK3 = (r, s) => `<div class="brow k3 ${edge(r)}">
   <div style="min-width:0"><div class="l1"><span class="vid">${I(r.set ? 'link-simple' : 'truck', 's16')}${ident(r)}</span><span class="tg">${r.kind}</span>${prio(r)}${block(r)}</div><div class="l2">${sub(r)}</div></div>
   <span class="os">${r.n}</span>
   <div class="rprog">${F.ring(r.svc[0], r.svc[1], 40)}<span class="rt"><b>${progTitle(r)}</b>${baseNote(r)}</span></div>
-  ${stage(r)}<div>${ckCell(r, s === 'tip' && r.n === 'FU-000015')}</div>${I('caret-right', 's16 car')}</div>`;
+  ${stage(r)}<div>${ckCell(r, s, s === 'c3' && r.n === 'FU-000015')}</div>${I('caret-right', 's16 car')}</div>`;
 const renderK3 = (s, dev) => {
-  if (dev === 'phone') return phoneList({ badge: (r) => ckCell(r) });
-  return `<div class="pg">${tabsBar()}${searchBar()}<div class="scroll"><div class="blist"><div class="th"><span>Veículo</span><span>OS</span><span>Serviços</span><span style="text-align:right">Situação</span><span>Check-list ${I('caret-down', 's12')}</span><span></span></div>${ROWS.map((r) => rowK3(r, s)).join('')}</div></div></div>`.replace('class="scroll"', `class="scroll" style="padding-top:${s === 'tip' ? 34 : 0}px"`).replace('<div class="blist">', '<div class="blist" style="overflow:visible">');
+  if (dev === 'phone') return phoneList({ badge: (r) => ckCell(r, s, false, true) });
+  return `<div class="pg">${tabsBar()}${searchBar()}<div class="scroll"><div class="blist"><div class="th"><span>Veículo</span><span>OS</span><span>Serviços</span><span style="text-align:right">Situação</span><span>Check-list ${I('caret-down', 's12')}</span><span></span></div>${ROWS.map((r) => rowK3(r, s)).join('')}</div></div></div>`.replace('class="scroll"', `class="scroll" style="padding-top:${s === 'c3' ? 34 : 0}px"`).replace('<div class="blist">', '<div class="blist" style="overflow:visible">');
 };
 
 /* ---------- detail ---------- */
