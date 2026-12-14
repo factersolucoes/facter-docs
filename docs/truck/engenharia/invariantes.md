@@ -130,6 +130,7 @@ Todo invariante tem teste de integração. Onde duas pessoas podem agir ao mesmo
 | STK-12 | Item serializado está em exatamente um lugar por vez (depósito ou posição num ativo) e nunca some: sai só por baixa registrada | Banco + domínio | ⬜ 2.7 |
 | STK-13 | Aprovar reserva a quantidade; a reserva nunca passa do saldo, e entregar baixa saldo e reserva juntos | Banco (CHECK + update condicional) | ⬜ 2.6 |
 | STK-14 | Toda entrada de compra tem nota fiscal, e a mesma nota do mesmo fornecedor não entra duas vezes | Banco (FK + unique) | ⬜ 2.5 |
+| STK-15 | Serviço que sai da OS (cancelado na OS, pelo check-list, na preventiva desfeita ou com o veículo que sai) cancela junto os pedidos de peça que ainda não saíram da prateleira (pendentes ou aprovados, soltando a reserva); com peça entregue e não devolvida, o serviço não sai (`SERVICE_HAS_PARTS_IN_USE`) | Domínio (estoque) + teste de integração | ✅ 14/12/2026 |
 
 ## Pneus (`TIR`)
 
