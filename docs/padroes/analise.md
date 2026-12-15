@@ -53,14 +53,14 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
 ## 4. Número grande (indicador)
 
 - **Anatomia fixa:**
-  - o nome curto, com a unidade ("Custo de manutenção por km"). O período fica no filtro do topo; o cartão só diz o período quando é outro, e por quê ("Custo no ano, contra o orçamento", "Previsão para dezembro, pelo ritmo dos últimos 30 dias");
+  - o nome curto, com a unidade ("Custo de manutenção por km"). O período fica no filtro do topo; o cartão só diz o período quando é outro, e por quê ("Custo no ano, contra o orçamento", "Previsão do custo de dezembro", com "Pela média dos últimos 30 dias" embaixo);
   - o número com a pílula de tendência na mesma linha ("R$ 3,12  ↑ 1% vs 2025"), contra os mesmos dias do ano anterior, com o valor de referência no tooltip ("1 a 13 de dezembro de 2025: R$ 3,09");
   - embaixo, o julgamento contra a meta, em tom ("4% acima da meta"). A meta julga, a pílula mostra a tendência;
   - minigráfico só quando a tela não tem um gráfico de tendência do mesmo número.
 - **Um destaque por área.** Os outros números ficam menores, numa linha compacta. Nunca 4 cartões iguais competindo.
 - **Número grande em peso leve,** com algarismos de largura fixa e sem centavos em valores grandes (mil, mi).
-- **A meta, quando ganha desenho, é uma barra que começa no zero:** o preenchimento vai até a meta em tinta neutra e o que passa dela fica depois da marca, no tom ("Meta R$ 3,00" na marca, "R$ 0,12 acima (4%)" no fim). Dentro da meta, o preenchimento para antes da marca, em sucesso ("R$ 0,03 abaixo (5%)"). Sem régua sem rótulo.
-- **Previsão se escreve como previsão:** "Previsão para o fim do mês: R$ 3,15", com o método embaixo ("Pelo ritmo dos últimos 30 dias"). Nunca "no ritmo, fecha em".
+- **A meta fica escrita abaixo do número, sem barra:** "4% acima da meta de R$ 3,00", no tom do julgamento. A barra que começa no zero foi testada no resumo do Custo e saiu (15/12/2026): numa escala do zero, 4% acima da meta vira um risco que ninguém vê, e o número que importa é justamente esse excesso.
+- **Previsão se escreve como previsão:** num cartão ao lado do número, "Previsão do custo de dezembro: R$ 4,48 a 4,76 mi", com o método embaixo ("Pela média dos últimos 30 dias"). Nunca "ritmo": a palavra não diz qual conta foi feita, e a trava do `check:mockups` barra.
 - **Sem ícone de informação em cada cartão.** O cartão inteiro é clicável. A definição aparece ao passar o mouse no nome, acima dele, nunca sobre o conteúdo do cartão.
 - **Número honesto:**
   - "estimado" quando for estimativa;

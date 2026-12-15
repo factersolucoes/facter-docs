@@ -139,6 +139,7 @@ function check(text) {
   for (const g of GENERIC_LINKS) if (new RegExp(`(^|[^a-zà-ú])${g}([^a-zà-ú]|$)`).test(low)) hits.push(`link genérico "${g}"`);
   for (const w of SYSTEM_WORDS) if (new RegExp(`(^|[^a-zà-ú])${w}([^a-zà-ú]|$)`).test(low)) hits.push(`palavra de sistema "${w}"`);
   if (/(^|[^a-zà-ú])puxad[oa]s?\b/.test(low)) hits.push('causa sem tamanho ("puxado por")');
+  if (/(^|[^a-zà-ú])ritmo([^a-zà-ú]|$)/.test(low)) hits.push('"ritmo" (dizer a média e o período)');
   for (const sentence of text.split(/(?<=[.!?])\s+/)) {
     const m = new RegExp(`^${PERIOD}\\b(.*?)\\b${VERBS}\\b`, 'i').exec(sentence.trim());
     if (m && !INDICATORS.some((n) => new RegExp(`(^|[^a-zà-ú])${n}([^a-zà-ú]|$)`, 'i').test(m[1]))) hits.push('número sem sujeito (período + verbo sem o indicador)');

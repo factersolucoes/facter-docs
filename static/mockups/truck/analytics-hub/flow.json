@@ -154,7 +154,7 @@
       "label": "Resumo",
       "frame": "custo",
       "state": "ok",
-      "hint": "Previsão em faixa, ponte de novembro a dezembro, mesmo mês de 2025"
+      "hint": "O que explica o mês, o número contra a meta com a previsão, o gráfico contra 2025"
     },
     {
       "id": "c0h",
@@ -978,15 +978,30 @@
     {
       "id": "ra1",
       "lane": "res2",
-      "label": "A · Fila de ação",
+      "label": "A · O modelo do resumo",
       "frame": "resA",
-      "hint": "Um número com meta e referência, uma lista Onde agir com valor por mês e situação"
+      "hint": "Resumo do mês no topo, número com pílula e meta, previsão ao lado, Precisa de atenção"
     },
     {
       "id": "ra2",
       "lane": "res2",
       "label": "A · Celular",
       "frame": "resAC"
+    },
+    {
+      "id": "raF",
+      "lane": "res2",
+      "label": "Resumo aberto",
+      "frame": "resA",
+      "state": "aberto",
+      "hint": "O que deixa dezembro acima da meta, em 3 partes"
+    },
+    {
+      "id": "raN",
+      "lane": "res2",
+      "label": "Nada novo",
+      "frame": "resA",
+      "state": "vazio"
     },
     {
       "id": "ra3",
@@ -1002,36 +1017,6 @@
       "label": "Período no celular",
       "frame": "resAC",
       "state": "periodo"
-    },
-    {
-      "id": "raA",
-      "lane": "res2",
-      "label": "A · Compacto",
-      "frame": "resA",
-      "state": "dirA",
-      "hint": "Número e julgamento, a previsão ao lado"
-    },
-    {
-      "id": "raB",
-      "lane": "res2",
-      "label": "B · Barra até a meta",
-      "frame": "resA",
-      "state": "dirB",
-      "hint": "A meta numa barra do zero, o excesso no tom"
-    },
-    {
-      "id": "raAc",
-      "lane": "res2",
-      "label": "A no celular",
-      "frame": "resAC",
-      "state": "dirA"
-    },
-    {
-      "id": "raBc",
-      "lane": "res2",
-      "label": "B no celular",
-      "frame": "resAC",
-      "state": "dirB"
     },
     {
       "id": "rb1",
@@ -2134,16 +2119,6 @@
       "from": "ra2",
       "to": "ra4",
       "label": "Trocar o período"
-    },
-    {
-      "from": "ra1",
-      "to": "raA",
-      "label": "Direção A"
-    },
-    {
-      "from": "ra1",
-      "to": "raB",
-      "label": "Direção B"
     }
   ],
   "notes": [

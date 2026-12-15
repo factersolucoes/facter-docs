@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analytics Hub</title>
 <link rel="stylesheet" href="../_kit/kit.css">
-<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="hub.css?v=318c1eb">
 </head>
 <body>
 <div class="page">
@@ -54,7 +54,7 @@
     <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="q-ativos-multa" class="hub" data-hub="ativos:multa" device="web" section="none" console eyebrow="Ativos" title="Conformidade" width="1440" height="2030"><div data-render="atv" data-state="multa"></div></fx-app></div></div>
   </section>
   <section class="sc" id="custo"><h2><span class="tag">2</span>Custo · resumo · onde está o dinheiro e o mês fecha no orçamento?</h2>
-    <p class="why">Sempre <b>custo de manutenção</b> por km, com esse nome, e por tonelada quando a tonelagem vem do SAP. A projeção do mês abre a tela como faixa. A <b>ponte</b> mostra o que levou de novembro a dezembro, degrau por degrau. O gráfico compara com o <b>mesmo mês do ano passado</b>, porque a chuva sobe o custo todo ano. Para parceiro, o custo é o valor cobrado. Para a própria, o custo interno completo.</p>
+    <p class="why">Sempre <b>custo de manutenção</b> por km, com esse nome, e por tonelada quando a tonelagem vem do SAP. A tela abre com o resumo do que explica o mês. O número traz a pílula contra os mesmos dias de 2025 e o julgamento contra a meta, com a previsão ao lado. O gráfico compara com o <b>mesmo mês do ano passado</b>, porque a chuva sobe o custo todo ano. Para parceiro, o custo é o valor cobrado. Para a própria, o custo interno completo.</p>
     <div class="states" data-for="custo"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Com dados</button><button data-s="qhover">Passar o mouse numa linha</button><button data-s="selecao">Período selecionado no gráfico</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="refetch">Trocando filtro</button><button data-s="aprendendo">Aprendendo</button><button data-s="vazio">Vazio que ensina</button><button data-s="poucos">Primeiro sinal</button><button data-s="incompleto">Dado incompleto</button><button data-s="parcial">Parceiro sem conceder</button><button data-s="perm">Sem permissão</button><button data-s="erro">Erro</button></div>
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
     <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="custo" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="1850"><div data-render="custo"></div></fx-app></div></div>
@@ -195,14 +195,14 @@
     <div class="states" data-for="decC"><span class="sgl">Celular</span><button data-s="agir" aria-pressed="true">Vamos agir</button><button data-s="retorno">O resultado no WhatsApp</button><button data-s="email">O e-mail de segunda</button><button data-s="efeito">O efeito, ao tocar</button></div>
     <div class="devices"><div class="dv "><div class="devlabel">Celular · estado escolhido</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="decC" class="hub" data-hub="prev:resumo" device="phone" section="none" console eyebrow="Prevenção" title="Resumo"><div data-render="decC" data-device="phone"></div></fx-app></div></div>
   </section>
-  <section class="sc" id="resumo2"><h2><span class="tag">R2</span>Resumo: duas direções, no Custo</h2>
-    <p class="why">O resumo atual conta a mesma história três vezes e põe lado a lado valores de natureza diferente. As duas direções abaixo partem do mesmo mês do Custo. A versão atual continua na seção 2, como referência.</p>
-    <h3 class="qh" id="res-a">A · Fila de ação</h3>
-    <div class="states" data-for="resA"><span class="sgl">Tela</span><button data-s="padrao" aria-pressed="true">Padrão</button><button data-s="hover">Mouse no número</button><button data-s="periodo">Período aberto</button><button data-s="dirA">Direção A · Compacto</button><button data-s="dirB">Direção B · Barra até a meta</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="resA" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="1300"><div data-render="resA"></div></fx-app></div></div>
-    <div class="states" data-for="resAC"><span class="sgl">Celular</span><button data-s="padrao" aria-pressed="true">Padrão</button><button data-s="periodo">Período aberto</button><button data-s="dirA">Direção A · Compacto</button><button data-s="dirB">Direção B · Barra até a meta</button></div>
+  <section class="sc" id="resumo2"><h2><span class="tag">R2</span>Resumo do Custo: o modelo e a história do mês</h2>
+    <p class="why">O resumo atual conta a mesma história três vezes e põe lado a lado valores de natureza diferente. O modelo A virou o resumo do Custo, na seção 2. A história do mês, em B, fica como referência.</p>
+    <h3 class="qh" id="res-a">A · O modelo do resumo</h3>
+    <div class="states" data-for="resA"><span class="sgl">Tela</span><button data-s="padrao" aria-pressed="true">Padrão</button><button data-s="aberto">Resumo aberto</button><button data-s="hover">Mouse no número</button><button data-s="ponto">Mouse na linha do insight</button><button data-s="periodo">Período aberto</button><button data-s="vazio">Nada novo</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="resA" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="1480"><div data-render="resA"></div></fx-app></div></div>
+    <div class="states" data-for="resAC"><span class="sgl">Celular</span><button data-s="padrao" aria-pressed="true">Padrão</button><button data-s="aberto">Resumo aberto</button><button data-s="periodo">Período aberto</button><button data-s="vazio">Nada novo</button></div>
     <div class="devices"><div class="dv "><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="resAC" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Custo" title="Resumo"><div data-render="resAC" data-state="padrao" data-device="phone"></div></fx-app></div></div>
-    <div class="why2"><div class="box" style="grid-column:1/-1"><h3>Para que serve</h3><ol><li><b>Para quem age toda semana:</b> abre, vê o que mudou desde a última vez e pega o próximo item.</li><li>Cada linha tem dono, situação e há quanto tempo está aberta. Valor sempre por mês, então a ordem é justa.</li><li>Perde a explicação do mês: não mostra de onde veio a alta como um todo.</li></ol></div></div>
+    <div class="why2"><div class="box" style="grid-column:1/-1"><h3>Para que serve</h3><ol><li><b>De cima para baixo:</b> o que explica o mês, o número contra a meta com a previsão ao lado, o gráfico contra 2025, o que precisa de atenção e uma linha com o resto.</li><li>A pílula compara com os mesmos dias de 2025. O julgamento abaixo do número compara com a meta.</li><li>A barra do zero até a meta ficou de fora: numa escala que começa no zero, 4% acima da meta quase não aparece.</li></ol></div></div>
     <h3 class="qh" id="res-k">O número grande, em cada estado</h3>
     <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="resK" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="560"><div data-render="resK"></div></fx-app></div></div>
     <h3 class="qh" id="res-b">B · A história do mês</h3>
@@ -252,6 +252,6 @@
   </section>
 </div>
 <script src="../_kit/kit.js"></script>
-<script src="hub.js"></script>
+<script src="hub.js?v=318c1eb"></script>
 </body>
 </html>
