@@ -311,3 +311,7 @@ html.navm .page{display:none}
 .flfull .flgrow .flbr i{flex:1;width:auto;max-width:none}
 .flfull .flgrow .flbr span{min-width:64px}
 .flfull td,.flfull td *{white-space:nowrap!important}
+/* each carrier's own contract: a short tick on its row, the legend glyph is a vertical dash */
+.flkt em.g.own{top:50%;bottom:auto;height:14px;transform:translateY(-50%);border-left:1px dashed hsl(var(--muted-foreground));cursor:help}
+.flk.dot .flkt em.g.own{top:50%;bottom:auto}
+.lgd i.gk.gkv{width:0!important;height:11px!important;border-top:0!important;border-left:1px dashed hsl(var(--muted-foreground))!important;margin:0 3px}
