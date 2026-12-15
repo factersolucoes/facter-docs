@@ -106,7 +106,7 @@
     {
       "id": "aq2",
       "lane": "ativos",
-      "label": "Tamanho da frota",
+      "label": "Utilização e tamanho da frota",
       "frame": "q-ativos-tamanho",
       "hint": "17 ociosos, e falta reserva em Ribas do Rio Pardo"
     },

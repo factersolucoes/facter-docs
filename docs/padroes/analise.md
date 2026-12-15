@@ -76,6 +76,8 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
   - quem não pode ver custo vê o cartão sem o valor, com o motivo.
 - **No celular,** o destaque fica em cima e os outros viram uma lista compacta.
 
+- **O número grande é o que o contrato ou a meta cobra.** A linha de números menores responde às outras perguntas do pilar, um cartão por pergunta, no máximo três (nos Ativos: utilização, confiabilidade e idade). O que só importa quando sai do normal (documentos) não ganha cartão: vira exceção quando pede decisão e entra na linha "Dentro da meta" quando está bem.
+
 ## 5. Comparações: qual usar
 
 | Comparação | Responde | Padrão para |
