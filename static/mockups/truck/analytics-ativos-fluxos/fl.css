@@ -492,3 +492,13 @@ html.navm .page{display:none}
 .flkt .cgm.up{margin-top:-34px}.flkt .cgm.up::before{top:20px;height:12px}
 .flkt .cgm .cgc{left:26px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important}
 .flkt .cgm>b{position:relative}
+/* notebook: annotations live in the chart and show only while the info is hovered, focused or pinned */
+.isl:not(.cgon) .cgm{display:none}
+.isl:not(.cgon) .cgdim .flkr,.isl:not(.cgon) .cgdim .flkx,.isl:not(.cgon) .brw.cgdim .brg,.isl:not(.cgon) .brw.cgdim .brc{opacity:1}
+.isl:not(.cgon) .cgdim .flkp{display:block}
+.flk.cgdim:not(.ph){padding-bottom:0}
+.flkr,.flkx,.brw .brg,.brw .brc{transition:opacity .15s}
+.cghint{display:none;font-size:13px;color:hsl(var(--muted-foreground));margin-right:4px}
+.cgon .cghint{display:inline}
+.isl.cgpin .cha .cgi{background:hsl(var(--muted));color:hsl(var(--primary))}
+.cha .cgi:focus-visible{outline:2px solid hsl(var(--primary));outline-offset:2px}
