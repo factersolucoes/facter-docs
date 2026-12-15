@@ -860,7 +860,7 @@ const rsCard=(open,o={})=>`<div class="rsw">${sgc({...RS,open,...o})}</div>`;
 const annFO=(x,y,w,t,cls='')=>`<foreignObject x="${x}" y="${y}" width="${w}" height="28"><div class="ann ${cls}">${SP}<span>${t}</span></div></foreignObject>`;
 const annChart=(o={})=>{const W=o.w||1120,H=o.h||260,pl=48,pb=26,pt=12,min=o.min??2.6,max=o.max??3.4,A=o.s26||C26;
   const x=i=>pl+(W-pl-12)*i/11,y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
-  const svg=lineM(o.cats||M12,null,{w:W,h:H,min,max,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',',')),series:[{v:A,c:'ac'},{v:o.s25||C25,c:'n2'}],ref:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refPos:o.refPos,bands:o.bands===false?[]:RAIN,every:o.every,brush:o.brush});
+  const svg=lineM(o.cats||M12,null,{w:W,h:H,min,max,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',',')),series:[{v:A,c:'ac'},{v:o.s25||C25,c:'n2'}],ref:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refPos:o.refPos,bands:o.bands===false?[]:RAIN,every:o.every,brush:o.brush,decs:o.decs});
   let a='';
   (o.pins||[]).forEach(p=>{const px=x(p.at),py=y(A[p.at]),lx=p.lx??px-p.w-16,ly=p.ly??pt+30;
     a+=`<line class="annl" x1="${px}" y1="${py-6}" x2="${lx+p.w}" y2="${ly+14}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`+annFO(lx,ly,p.w,p.t,'end'+(p.hl?' hl':''));});
@@ -868,7 +868,8 @@ const annChart=(o={})=>{const W=o.w||1120,H=o.h||260,pl=48,pb=26,pt=12,min=o.min
     a+=(s.nb?'':`<path class="anns" d="M${x0} ${yy-5}V${yy}H${x1}V${yy-5}"/>`)+annFO(s.lx??x1-s.w,yy-34,s.w,s.t,'end');});
   return svg.replace('</svg>',a+'</svg>');};
 const annLgd=`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class="n2"></i>2025</span><span><i class="bandk"></i>Chuva nas estradas internas</span><span class="lgi">${SP}O que explica a variação</span></div>`;
-const chartI=(hl)=>card('Custo de manutenção por km',annLgd+annChart({pins:[{at:10,w:230,t:'<b>64</b> pneus a mais na chuva',ly:44,hl}],spans:[{a:6,b:11,w:310,t:'Lona da Fras-le subiu 11% desde julho'}]}),{table:true});
+const DEC_RECAP={at:7,n:'1',l:'Trocamos de recapadora',left:1};
+const chartI=(hl)=>card('Custo de manutenção por km',annLgd+annChart({decs:[DEC_RECAP],pins:[{at:10,w:230,t:'<b>64</b> pneus a mais na chuva',ly:44,hl}],spans:[{a:6,b:11,w:310,t:'Lona da Fras-le subiu 11% desde julho'}]}),{table:true});
 
 /* exception card: the sentence leads, the cost sits inside it in bold, then what solves it, then the specific action */
 const EXC=[{tone:'n',ic:'d',i:'package',v:70,d:'+ R$ 70 mil',u:'em dezembro',t:'Falta lona de freio em Água Clara',c:'Rodotrens parados esperando a peça custaram <b>R$ 18 mil</b>',age:'há 6 semanas',a:'Ajustar o mínimo'},
@@ -911,8 +912,8 @@ const phChart=(t,svg,note)=>`<div class="isl p phc"><b class="ph3">${t}</b>${svg
 const CU={k:'custo',fb:FBM,fbSel:FBM.replace('1 a 13 de dezembro','Outubro a 13 de dezembro'),chip:['1–13 dez','1 a 13 de dezembro'],rs:RS,
   kpi:{...KM,j:null},j:['d','<span><b>4%</b> acima da meta de R$ 3,00</span>'],
   side:{n:'Previsão do custo de dezembro',v:'R$ 4,48 a 4,76 mi',s:'Pela média dos últimos 30 dias'},mrow:MROW,
-  chartW:s=>s==='tabela'?tabCard('Custo de manutenção por km',TAB_CU):card('Custo de manutenção por km',annLgd+annChart({brush:s==='selecao'?{a:9,b:11}:null,pins:[{at:10,w:230,t:'<b>64</b> pneus a mais na chuva',ly:44}],spans:[{a:6,b:11,w:310,t:'Lona da Fras-le subiu 11% desde julho'}]}),{sub:s==='selecao'?'Arraste no gráfico para ver só um período na página toda':'',table:true}),
-  chartP:s=>s==='tabela'?tabPh('Custo de manutenção por km',TAB_CU):phChart('Custo de manutenção por km',annChart({w:360,h:220,cats:M12.map(m=>m[0]),bands:false,refPos:'left',pins:[{at:10,w:210,t:'64 pneus a mais na chuva',lx:80,ly:20}]}),'Lona da Fras-le subiu 11% desde julho'),
+  chartW:s=>s==='tabela'?tabCard('Custo de manutenção por km',TAB_CU):card('Custo de manutenção por km',annLgd+annChart({decs:[DEC_RECAP],brush:s==='selecao'?{a:9,b:11}:null,pins:[{at:10,w:230,t:'<b>64</b> pneus a mais na chuva',ly:44}],spans:[{a:6,b:11,w:310,t:'Lona da Fras-le subiu 11% desde julho'}]}),{sub:s==='selecao'?'Arraste no gráfico para ver só um período na página toda':'',table:true}),
+  chartP:s=>s==='tabela'?tabPh('Custo de manutenção por km',TAB_CU):phChart('Custo de manutenção por km',annChart({w:360,h:220,cats:M12.map(m=>m[0]),bands:false,refPos:'left',decs:[{...DEC_RECAP,y:150,left:1}],pins:[{at:10,w:210,t:'64 pneus a mais na chuva',lx:80,ly:20}]}),'Lona da Fras-le subiu 11% desde julho'),
   gap:{v:170,l:'R$ 170 mil'},exc:EXC,quiet:['2 em andamento','3 centros de custo para conferir com o SAP','Dentro da meta: garantia e serviços de terceiros'],
   qskip:['onde','garantia','sap'],qfix:q=>q[0]==='espera'?[q[0],q[1],'R$ 312 mil de hora parada esperando peça no mês',q[3]]:q[0]==='mudou'?[q[0],q[1],'Socorro passou R$ 50 mil da meta, com 4 chamados a mais da Rota Verde',q[3]]:q,
   et:'O custo aparece quando as primeiras OS tiverem peças e horas',eh:'Peças, horas da equipe e o valor cobrado pelos parceiros',ea:'Configurar orçamento e hora parada',ei:'currency-circle-dollar'};
