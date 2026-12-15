@@ -1192,3 +1192,8 @@ fx-app.hub :is(h3,h4,b,span,p,div){text-wrap:pretty}
 .iln .low,.ann .low,.icp .low,.prov .low{font-style:normal;color:hsl(var(--warning-ink));font-weight:500}
 .fln .fcell{min-height:190px}
 a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underline-offset:3px}
+/* the open body never clips: fade only, so the footer action always shows */
+.sgc .sgb{animation:sgfade .2s ease-out;overflow:visible;max-height:none}@keyframes sgfade{from{opacity:0}to{opacity:1}}
+.ixft{display:flex;justify-content:flex-end;flex-wrap:nowrap;min-height:40px}.ixft>.ixfl{margin-left:auto;flex:none}
+.ph .ixft{flex-direction:row;align-items:center}
+@media (max-width:1300px){.ffx .fgrid{grid-template-columns:minmax(0,1fr)}.fln .fgrid,.fpl .fgrid,.fcd .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
