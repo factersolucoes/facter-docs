@@ -143,6 +143,7 @@ Por que p.p.: o hub é lido por gestão e financeiro, onde "p.p." é o padrão e
 - **O título diz a conclusão** ("Freio é 37% das peças e foi o que mais subiu"), nunca só o assunto. Um gráfico, uma ideia.
 - **Cor fixa por categoria em todo o produto** (no Truck: Peças azul, Mão de obra laranja, Pneus verde, Socorro amarelo). O que não é categoria (variação, ranking) usa cinza com um destaque só. Uma cor nunca muda de sentido entre dois gráficos da mesma tela, e a categoria nunca usa verde nem vermelho.
 - **Escala honesta:** barras de valores diferentes nunca com o mesmo comprimento, a não ser em barra de 100% com o percentual escrito.
+- **Barra sempre começa no zero.** Quando a diferença é pequena entre percentuais próximos (disponibilidade de 88% a 96% por transportadora), usar pontos numa escala comum: um ponto por linha, o ano passado como traço cinza, a meta tracejada, o destaque no tom de acento e o valor na ponta. Barra num eixo cortado faz 4 p.p. parecerem 4 vezes pior. Onde já está: Disponibilidade por transportadora, unidade e tipo, no mockup Ativos · fluxos de aprofundamento.
 - **Gráfico no tempo (o modelo aprovado):**
   - compara com o mesmo período do ano anterior;
   - épocas em faixas suaves com o nome dentro (chuva, safra);

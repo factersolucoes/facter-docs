@@ -135,3 +135,11 @@ html.navm .page{display:none}
 .nvb:hover:not(.on){background:hsl(var(--background)/.15)}
 @media (max-width:700px){.navw.phone .fx-device .fx-bezel{padding:0;background:none;border-radius:0;box-shadow:none}.navbar2{left:50%;transform:translateX(-50%);bottom:auto;top:6px;opacity:.85}}
 .flpt{justify-content:flex-start}.flpt .plt{margin:0;flex:none}
+/* dot plot: for small differences on an axis that does not start at zero */
+.flk.dot .flkt{background:none;height:20px}
+.flk.dot .flkt::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid hsl(var(--border))}
+.flk.dot .flkt em.ly{top:2px;bottom:2px}
+.flk.dot .flkt em.g{top:-2px;bottom:-2px}
+.fldot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:99px;background:hsl(var(--muted-foreground)/.6);box-shadow:0 0 0 2px hsl(var(--card))}
+.flkr.emph .fldot{background:hsl(var(--primary));width:14px;height:14px;margin:-7px 0 0 -7px}
+.lgd i.fldk{border-radius:99px!important}
