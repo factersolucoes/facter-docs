@@ -510,3 +510,8 @@ html.navm .page{display:none}
 .cgc>b{color:hsl(var(--foreground))!important;font-weight:600!important;font-size:13px!important}
 .cgc>span{color:hsl(var(--muted-foreground))!important;font-size:12px!important}
 .cgm{z-index:6}
+/* phone bridge: the marker sits just left of the bar, never on it */
+.brp .brt i{z-index:0}
+.brp .cgm{z-index:7}
+.brp .cgm.out{margin-left:-16px}
+.cgm>b{color:hsl(var(--primary-foreground,0 0% 100%))!important}
