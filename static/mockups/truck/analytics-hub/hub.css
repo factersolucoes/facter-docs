@@ -642,7 +642,7 @@ section.sc{scroll-margin-top:24px}
 .attn .att:hover .aact .agir,.attn .att.hov .aact .agir{display:inline-flex}
 .attn .att.hov .aact .agir{background:hsl(var(--muted)/.7)}
 .attn .aact .agir.on{background:hsl(var(--primary)/.08);color:hsl(var(--primary))}
-.fewc{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;background:hsl(var(--muted)/.8);font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.fewc{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;background:hsl(var(--warning-soft));font-size:11.5px;font-weight:500;color:hsl(var(--warning-ink));white-space:nowrap}
 .pact{display:flex;align-items:center;gap:16px;margin-top:4px}.pact .agir{color:hsl(var(--muted-foreground))}
 .attn .aval .aimp{display:block;min-width:0;align-items:initial}
 
