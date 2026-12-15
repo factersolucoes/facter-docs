@@ -110,6 +110,7 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
   - "Ver como tabela";
   - faixa da variação normal quando ajuda.
 - **Toda tela com dados oferece "Ver como tabela".** Clicar num gráfico filtra a página (com chip removível), e arrastar no tempo foca um período.
+- **Estrelinha = o que o sistema encontrou ou respondeu** (insight, anotação, Por que, Perguntar); nunca em estado, botão comum ou novidade. Ícone de dica ou aviso comum é outro (ⓘ).
 
 ## 8. Técnicas de análise
 
