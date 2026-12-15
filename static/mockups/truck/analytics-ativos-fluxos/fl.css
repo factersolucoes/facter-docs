@@ -239,3 +239,5 @@ html.navm .page{display:none}
 .chart .gr{stroke:hsl(var(--border)/.5);stroke-width:1}
 .chart .gr.b0{stroke:hsl(var(--border));stroke-width:1}
 .chart .yu{font:500 11px Inter;fill:hsl(var(--muted-foreground))}
+.flk .flku{align-self:end;font:500 11px Inter;color:hsl(var(--muted-foreground))}
+.flkuh{display:flex;justify-content:flex-end;padding:0 28px 2px 0;font:500 11px Inter;color:hsl(var(--muted-foreground))}
