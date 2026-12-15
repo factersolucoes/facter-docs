@@ -1,0 +1,238 @@
+{
+  "title": "Metas nos cadastros do Truck",
+  "mockup": "index.html",
+  "lanes": [
+    {
+      "id": "tr",
+      "title": "Transportadora"
+    },
+    {
+      "id": "of",
+      "title": "Oficina parceira"
+    },
+    {
+      "id": "tp",
+      "title": "Tipos de ativo"
+    },
+    {
+      "id": "bs",
+      "title": "Bases e boxes"
+    },
+    {
+      "id": "at",
+      "title": "Ficha do ativo"
+    }
+  ],
+  "frames": [
+    {
+      "id": "tr-ok",
+      "lane": "tr",
+      "label": "Com contrato",
+      "frame": "trW",
+      "state": "ok"
+    },
+    {
+      "id": "tr-hist",
+      "lane": "tr",
+      "label": "Histórico aberto",
+      "frame": "trW",
+      "state": "hist"
+    },
+    {
+      "id": "tr-edit",
+      "lane": "tr",
+      "label": "Editando",
+      "frame": "trW",
+      "state": "edit"
+    },
+    {
+      "id": "tr-saving",
+      "lane": "tr",
+      "label": "Salvando",
+      "frame": "trW",
+      "state": "saving"
+    },
+    {
+      "id": "tr-saved",
+      "lane": "tr",
+      "label": "Salvo",
+      "frame": "trW",
+      "state": "saved"
+    },
+    {
+      "id": "tr-sem",
+      "lane": "tr",
+      "label": "Sem contrato",
+      "frame": "trW",
+      "state": "sem"
+    },
+    {
+      "id": "tr-err",
+      "lane": "tr",
+      "label": "Data antes do contrato atual",
+      "frame": "trW",
+      "state": "err"
+    },
+    {
+      "id": "tr-perm",
+      "lane": "tr",
+      "label": "Só leitura",
+      "frame": "trW",
+      "state": "perm"
+    },
+    {
+      "id": "tr-p",
+      "lane": "tr",
+      "label": "Celular",
+      "frame": "trP",
+      "state": "edit"
+    },
+    {
+      "id": "of-ok",
+      "lane": "of",
+      "label": "Ficha",
+      "frame": "ofW",
+      "state": "ok"
+    },
+    {
+      "id": "of-edit",
+      "lane": "of",
+      "label": "Editando o contrato",
+      "frame": "ofW",
+      "state": "edit"
+    },
+    {
+      "id": "of-saved",
+      "lane": "of",
+      "label": "Salvo",
+      "frame": "ofW",
+      "state": "saved"
+    },
+    {
+      "id": "of-sem",
+      "lane": "of",
+      "label": "Sem contrato",
+      "frame": "ofW",
+      "state": "sem"
+    },
+    {
+      "id": "of-lista",
+      "lane": "of",
+      "label": "Lista",
+      "frame": "ofW",
+      "state": "lista"
+    },
+    {
+      "id": "of-nova",
+      "lane": "of",
+      "label": "Cadastrar",
+      "frame": "ofW",
+      "state": "nova"
+    },
+    {
+      "id": "of-p",
+      "lane": "of",
+      "label": "Celular",
+      "frame": "ofP",
+      "state": "ok"
+    },
+    {
+      "id": "tp-ok",
+      "lane": "tp",
+      "label": "Com valores",
+      "frame": "tpW",
+      "state": "ok"
+    },
+    {
+      "id": "tp-hist",
+      "lane": "tp",
+      "label": "Histórico aberto",
+      "frame": "tpW",
+      "state": "hist"
+    },
+    {
+      "id": "tp-edit",
+      "lane": "tp",
+      "label": "Editando a hora parada",
+      "frame": "tpW",
+      "state": "edit"
+    },
+    {
+      "id": "tp-vazio",
+      "lane": "tp",
+      "label": "Sem tipo de ativo",
+      "frame": "tpW",
+      "state": "vazio"
+    },
+    {
+      "id": "tp-p",
+      "lane": "tp",
+      "label": "Celular",
+      "frame": "tpP",
+      "state": "edit"
+    },
+    {
+      "id": "bs-ok",
+      "lane": "bs",
+      "label": "Com reserva",
+      "frame": "bsW",
+      "state": "ok"
+    },
+    {
+      "id": "bs-hist",
+      "lane": "bs",
+      "label": "Histórico aberto",
+      "frame": "bsW",
+      "state": "hist"
+    },
+    {
+      "id": "bs-edit",
+      "lane": "bs",
+      "label": "Editando a reserva",
+      "frame": "bsW",
+      "state": "edit"
+    },
+    {
+      "id": "bs-p",
+      "lane": "bs",
+      "label": "Celular",
+      "frame": "bsP",
+      "state": "edit"
+    },
+    {
+      "id": "at-ok",
+      "lane": "at",
+      "label": "Na reserva",
+      "frame": "atW",
+      "state": "ok"
+    },
+    {
+      "id": "at-hist",
+      "lane": "at",
+      "label": "Histórico aberto",
+      "frame": "atW",
+      "state": "hist"
+    },
+    {
+      "id": "at-edit",
+      "lane": "at",
+      "label": "Trocando a oficina",
+      "frame": "atW",
+      "state": "edit"
+    },
+    {
+      "id": "at-reserva",
+      "lane": "at",
+      "label": "Tirando da reserva",
+      "frame": "atW",
+      "state": "reserva"
+    },
+    {
+      "id": "at-p",
+      "lane": "at",
+      "label": "Celular",
+      "frame": "atP",
+      "state": "edit"
+    }
+  ]
+}

@@ -306,6 +306,18 @@ Até umas 8 palavras, a palavra que importa primeiro, sem repetir o título e se
 
 ---
 
+## Valor que pertence a um cadastro: mora no cadastro, o painel de configuração lista e edita o mesmo
+
+**Quando:** um valor que muda número é de um cadastro (o contrato da transportadora ou da oficina, o custo e a idade de renovação do tipo de ativo, a reserva planejada da base, a reserva e a oficina responsável do ativo) e também aparece num painel que junta as configurações (Metas e alertas).
+
+**Use:** o valor é guardado uma vez, no cadastro dono dele. A ficha do cadastro mostra e edita o valor com o mesmo padrão datado (no lugar, "Vale a partir de", histórico). O painel lista os mesmos valores, edita do mesmo jeito e o nome de cada linha é o link para o cadastro ("Abrir a ficha da Rota Verde"). A ficha leva de volta ao painel ("Ver em Metas e alertas"). A permissão para alterar é a mesma nos dois lugares. O que se marca em cada item (o ativo está na reserva, qual oficina responde por ele) fica só na ficha do item; o painel mostra o total e leva à lista.
+
+**Por quê:** quem cadastra a transportadora procura o contrato na ficha dela, e quem revisa as metas quer ver todas juntas. Dois lugares guardando o mesmo valor divergem; dois lugares mostrando o mesmo valor, não.
+
+**Onde já está:** mockup Metas nos cadastros do Truck (`static/mockups/truck/truck-metas-cadastros`) e Metas e alertas (`analytics-ativos-fluxos`, frame `flmetas`).
+
+---
+
 ## Onde cada coisa mora no menu do painel
 
 **Quando:** decidir em que grupo do menu entra uma tela nova, ou se uma regra vira página própria ou parte de Configurações.

@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-12-15T22:21:35.246Z",
+  "frames": {
+    "tr-ok": {
+      "width": 1440,
+      "height": 900
+    },
+    "tr-hist": {
+      "width": 1440,
+      "height": 900
+    },
+    "tr-edit": {
+      "width": 1440,
+      "height": 900
+    },
+    "tr-saving": {
+      "width": 1440,
+      "height": 900
+    },
+    "tr-saved": {
+      "width": 1440,
+      "height": 900
+    },
+    "tr-sem": {
+      "width": 1440,
+      "height": 900
+    },
+    "tr-err": {
+      "width": 1440,
+      "height": 900
+    },
+    "tr-perm": {
+      "width": 1440,
+      "height": 900
+    },
+    "tr-p": {
+      "width": 414,
+      "height": 1324
+    },
+    "of-ok": {
+      "width": 1440,
+      "height": 900
+    },
+    "of-edit": {
+      "width": 1440,
+      "height": 900
+    },
+    "of-saved": {
+      "width": 1440,
+      "height": 900
+    },
+    "of-sem": {
+      "width": 1440,
+      "height": 900
+    },
+    "of-lista": {
+      "width": 1440,
+      "height": 900
+    },
+    "of-nova": {
+      "width": 1440,
+      "height": 900
+    },
+    "of-p": {
+      "width": 414,
+      "height": 1324
+    },
+    "tp-ok": {
+      "width": 1440,
+      "height": 800
+    },
+    "tp-hist": {
+      "width": 1440,
+      "height": 800
+    },
+    "tp-edit": {
+      "width": 1440,
+      "height": 800
+    },
+    "tp-vazio": {
+      "width": 1440,
+      "height": 800
+    },
+    "tp-p": {
+      "width": 414,
+      "height": 1324
+    },
+    "bs-ok": {
+      "width": 1440,
+      "height": 700
+    },
+    "bs-hist": {
+      "width": 1440,
+      "height": 700
+    },
+    "bs-edit": {
+      "width": 1440,
+      "height": 700
+    },
+    "bs-p": {
+      "width": 414,
+      "height": 1324
+    },
+    "at-ok": {
+      "width": 1440,
+      "height": 900
+    },
+    "at-hist": {
+      "width": 1440,
+      "height": 900
+    },
+    "at-edit": {
+      "width": 1440,
+      "height": 900
+    },
+    "at-reserva": {
+      "width": 1440,
+      "height": 900
+    },
+    "at-p": {
+      "width": 414,
+      "height": 1324
+    }
+  }
+}
