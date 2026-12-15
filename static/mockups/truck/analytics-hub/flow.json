@@ -43,6 +43,10 @@
       "title": "Decisões e efeito"
     },
     {
+      "id": "res2",
+      "title": "Resumo: duas direções"
+    },
+    {
       "id": "rel",
       "title": "Relatórios"
     },
@@ -970,6 +974,32 @@
       "label": "Celular: o relatório",
       "frame": "relC",
       "state": "detalhe"
+    },
+    {
+      "id": "ra1",
+      "lane": "res2",
+      "label": "A · Fila de ação",
+      "frame": "resA",
+      "hint": "Um número com meta e referência, uma lista Onde agir com valor por mês e situação"
+    },
+    {
+      "id": "ra2",
+      "lane": "res2",
+      "label": "A · Celular",
+      "frame": "resAC"
+    },
+    {
+      "id": "rb1",
+      "lane": "res2",
+      "label": "B · A história do mês",
+      "frame": "resB",
+      "hint": "Uma frase, a ponte de novembro a dezembro e o que fazer em cada parte"
+    },
+    {
+      "id": "rb2",
+      "lane": "res2",
+      "label": "B · Celular",
+      "frame": "resBC"
     }
   ],
   "arrows": [
@@ -2017,6 +2047,26 @@
       "from": "rp0v",
       "to": "cq5",
       "label": "Ir para o Custo"
+    },
+    {
+      "from": "c0",
+      "to": "ra1",
+      "label": "Direção A"
+    },
+    {
+      "from": "c0",
+      "to": "rb1",
+      "label": "Direção B"
+    },
+    {
+      "from": "ra1",
+      "to": "ra2",
+      "label": "No celular"
+    },
+    {
+      "from": "rb1",
+      "to": "rb2",
+      "label": "No celular"
     }
   ],
   "notes": [
@@ -2071,6 +2121,10 @@
     {
       "attach": "rd1",
       "text": "Cada edição fica como foi enviada. Corrigir o mês gera uma edição nova, a antiga continua guardada."
+    },
+    {
+      "attach": "ra1",
+      "text": "A diferença com o SAP sai da lista: não é custo, vai para Conferir."
     }
   ]
 }
