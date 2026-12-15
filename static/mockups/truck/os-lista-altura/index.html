@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linhas da lista de OS com a mesma altura · três modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.pg{display:flex;flex-direction:column;gap:12px;height:100%;min-height:0}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grow{flex:1}
+.scroll{flex:1;min-height:0;overflow:auto}
+.os{font:700 13px Sora;color:hsl(var(--primary));font-variant-numeric:tabular-nums;white-space:nowrap}
+.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.whos{display:inline-flex}.whos .fx-ini{width:22px;height:22px;border-radius:6px;font-size:9.5px}.whos .fx-ini+.fx-ini{margin-left:-4px;box-shadow:0 0 0 2px hsl(var(--card))}
+
+.blist{border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));overflow:hidden}
+.blist.narrow{max-width:900px}
+.th,.brow{display:grid;grid-template-columns:minmax(0,1fr) 96px 180px 120px 120px 16px;gap:12px;padding:0 14px}
+.th{padding-top:8px;padding-bottom:8px;background:hsl(var(--muted)/.45);font:600 11px Inter;color:hsl(var(--muted-foreground));text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid hsl(var(--border))}
+.th>:nth-child(2),.th>:nth-child(4),.th>:nth-child(5){text-align:center}
+.brow{align-items:center;height:68px;border-top:1px solid hsl(var(--border))}
+.brow.old{height:auto;padding-top:12px;padding-bottom:12px}
+.brow:first-of-type{border-top:0}
+.brow>:nth-child(2),.brow>:nth-child(4),.brow>:nth-child(5){justify-self:center;text-align:center}
+.brow.e-d{box-shadow:inset 3px 0 0 0 hsl(var(--danger))}.brow.e-w{box-shadow:inset 3px 0 0 0 hsl(var(--warning))}
+.brow.full{background:hsl(var(--primary-soft)/.35)}
+.l1{display:flex;align-items:center;gap:8px;min-width:0;height:24px;overflow:hidden}
+.l1.wrap{flex-wrap:wrap;height:auto}
+.vid{display:inline-flex;align-items:center;gap:7px;flex:none;color:hsl(var(--muted-foreground))}.vid b{font:700 15px Sora;color:hsl(var(--foreground))}
+.l2{display:flex;align-items:center;gap:8px;height:22px;font-size:12.5px;color:hsl(var(--muted-foreground));margin-top:6px;min-width:0}
+.pl{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:99px;background:hsl(var(--muted));font:500 12px Inter;color:hsl(var(--foreground)/.8);white-space:nowrap;min-width:0}
+.pl.kind{flex:0 1 auto;max-width:180px;min-width:44px}.pl.kind span{overflow:hidden;text-overflow:ellipsis}
+.pl.pr{border-radius:6px;font-weight:600;flex:none}
+.pl.tn-w{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink));border-radius:6px;font-weight:600;flex:none}
+.pl.tn-d{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink));border-radius:6px;font-weight:600;flex:none}
+.pl.more{border-radius:6px;font-weight:600;flex:none;padding:0 7px}
+.boxc{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;border-radius:6px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font:600 12.5px Inter;white-space:nowrap;flex:0 1 auto;min-width:0;max-width:170px}
+.boxc span{overflow:hidden;text-overflow:ellipsis}
+.rprog{display:flex;align-items:center;gap:10px;min-width:0}
+.rprog .fx-ring b{font-size:10.5px}.rprog .fx-ring.long b{font-size:9px;letter-spacing:-.02em}
+.rt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rt b{font-size:12.5px;font-weight:600;white-space:nowrap}
+.rt small{font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap;display:flex;align-items:center;gap:6px}
+.st{display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
+.st small{font-size:11.5px;color:hsl(var(--muted-foreground));display:inline-flex;align-items:center;gap:4px;max-width:120px}
+.st small.wn{color:hsl(var(--warning-ink));font-weight:600}
+.st small span{overflow:hidden;text-overflow:ellipsis}
+.st b{font:700 15px Sora;font-variant-numeric:tabular-nums;color:hsl(var(--warning-ink))}.st b.d{color:hsl(var(--danger-ink))}.st b.q{color:hsl(var(--foreground)/.75)}
+.car{color:hsl(var(--muted-foreground)/.5)}
+.ck1{display:inline-flex;align-items:center;gap:6px;font:500 12.5px Inter;color:hsl(var(--muted-foreground));white-space:nowrap}
+.ck1.on{color:hsl(var(--foreground));font-weight:600}.ck1.on svg{color:hsl(var(--primary))}
+.tipw{position:relative;display:inline-flex;min-width:0}
+.tipw .fx-tip{position:absolute;left:0;bottom:calc(100% + 8px);white-space:nowrap;z-index:3}
+.note{font-size:12px;color:hsl(var(--muted-foreground));padding:8px 2px 0}
+.note b{color:hsl(var(--foreground))}
+
+/* phone: the same row stacked, as the app does under lg */
+.phl{display:flex;flex-direction:column;padding-bottom:80px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'main num' 'tags tags' 'where where' 'prog time' 'ck ck';gap:6px 12px;padding:12px 14px;border-top:1px solid hsl(var(--border));background:hsl(var(--card))}
+.prow.fixed{height:196px;align-content:start}
+.prow.e-d{box-shadow:inset 3px 0 0 0 hsl(var(--danger))}.prow.e-w{box-shadow:inset 3px 0 0 0 hsl(var(--warning))}
+.prow.full{background:hsl(var(--primary-soft)/.35)}
+.prow>.m{grid-area:main;min-width:0}.prow>.tg2{grid-area:tags;margin:0}.prow>.wh{grid-area:where;margin:0 0 4px}.prow>.os{grid-area:num;align-self:start;justify-self:end}.prow>.rprog{grid-area:prog}.prow>.pt{grid-area:time;justify-self:end;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.prow>.pt small{font-size:11.5px;color:hsl(var(--muted-foreground))}.prow>.pt small.wn{color:hsl(var(--warning-ink));font-weight:600}.prow>.pt b{font:700 15px Sora;color:hsl(var(--warning-ink))}.prow>.pt b.d{color:hsl(var(--danger-ink))}.prow>.pt b.q{color:hsl(var(--foreground)/.75)}
+.prow>.ckp{grid-area:ck}
+.prow .l2 .trunc{flex:1 1 0}
+.prow .l2{overflow:hidden}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.legend div{border:1px solid hsl(var(--border));border-radius:10px;padding:10px 12px;font-size:13px;background:hsl(var(--card))}
+.legend b{display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Linhas da lista de OS com a mesma altura · três modelos</h1>
+    <p>Hoje a altura da linha muda conforme o que ela leva. O <b>motivo da pausa</b> ("Fim de turno", "Esperando peça") entra na primeira linha, depois do tipo e da prioridade. Quando não cabe, quebra para uma linha só dele e a OS fica com três linhas. O <b>chip do box</b> é mais alto que o texto das placas, então a OS no box também fica um pouco mais alta. Nos três modelos, toda linha tem <b>duas linhas e 68 px</b>, sempre. Nada quebra, e o que é longo encurta com reticências e mostra tudo na dica. Cada modelo tem a lista de hoje, uma OS com <b>tudo no máximo</b> (destacada em azul: tipo longo, crítica, pausada esperando peça, box de nome longo, três placas, três mecânicos e check-list em andamento) e a mesma lista numa <b>tela estreita</b>.</p>
+    <div class="meta"><span>Em escolha · 15/12/2026</span><span>Notebook e celular</span><span>Menu → Ordens de serviço</span></div>
+  </div>
+  <nav class="tabs"><a href="#hoje">Hoje</a><a href="#a1"><b>A1</b> Pausa na situação</a><a href="#a2"><b>A2</b> Etiquetas embaixo</a><a href="#a3"><b>A3</b> Uma linha só, com +1</a></nav>
+
+  <section class="sc" id="hoje"><h2>Hoje · para comparar</h2>
+    <p class="why">A mesma lista como está no ar. A 22208, pausada, ganha uma terceira linha por causa do "Fim de turno", e a 22210, no box, fica alguns pixels mais alta que a 22209.</p>
+    <div class="states" data-for="hoje"><button data-s="all" aria-pressed="true">Lista de hoje</button><button data-s="full" aria-pressed="false">Preenchimento máximo</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="560"><div data-render="hoje" data-device="web"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="a1"><h2><span class="tag">A1</span>Pausa na coluna Situação · recomendado</h2>
+    <p class="why">O motivo da pausa sai da linha do veículo e vai para a coluna <b>Situação</b>, no lugar da palavra "pausada": "<b>Fim de turno</b>" com o ícone de pausa, em amarelo, e o tempo embaixo. É onde a pessoa já olha para saber se a OS anda e há quanto tempo está parada. A primeira linha fica só com o veículo, o tipo e a prioridade. O tipo é o único que encolhe, com dica. A segunda linha leva o box e as placas, com a mesma altura do chip, tenha box ou não. No celular, o motivo vai junto do tempo.</p>
+    <div class="states" data-for="a1"><button data-s="all" aria-pressed="true">Lista de hoje</button><button data-s="full" aria-pressed="false">Preenchimento máximo</button><button data-s="narrow" aria-pressed="false">Tela estreita</button><button data-s="tip" aria-pressed="false">Dica no texto cortado</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="560"><div data-render="a1" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="a1" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="a2"><h2><span class="tag">A2</span>Etiquetas da situação na segunda linha</h2>
+    <p class="why">A primeira linha diz <b>o que é</b> a OS: veículo, tipo e prioridade. A segunda diz <b>onde e como está</b>: box, motivo da pausa e placas, nessa ordem. As placas encolhem primeiro, com dica, para o box e a pausa ficarem sempre inteiros. A coluna Situação continua igual à de hoje. O ponto fraco é que, com box e pausa juntos, as placas quase somem na tela estreita.</p>
+    <div class="states" data-for="a2"><button data-s="all" aria-pressed="true">Lista de hoje</button><button data-s="full" aria-pressed="false">Preenchimento máximo</button><button data-s="narrow" aria-pressed="false">Tela estreita</button><button data-s="tip" aria-pressed="false">Dica no texto cortado</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="560"><div data-render="a2" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="a2" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="a3"><h2><span class="tag">A3</span>Tudo na primeira linha, o que sobra vira +1</h2>
+    <p class="why">A linha fica como a de hoje, com as etiquetas ao lado do veículo, mas nunca quebra. Primeiro o tipo encolhe. Se ainda não couber, as últimas etiquetas viram um "<b>+1</b>" e a dica mostra quais são. É a menor mudança, mas na tela estreita o motivo da pausa, que é justamente o que importa, pode ficar escondido no "+1".</p>
+    <div class="states" data-for="a3"><button data-s="all" aria-pressed="true">Lista de hoje</button><button data-s="full" aria-pressed="false">Preenchimento máximo</button><button data-s="narrow" aria-pressed="false">Tela estreita</button><button data-s="tip" aria-pressed="false">Dica no +1</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="560"><div data-render="a3" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="a3" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <div class="legend">
+    <div><b>A1 · Pausa na situação</b>Menos coisa na linha do veículo; o motivo fica junto do tempo parado.</div>
+    <div><b>A2 · Etiquetas embaixo</b>"O que é" em cima, "como está" embaixo; Situação igual.</div>
+    <div><b>A3 · Uma linha, +1</b>Igual à de hoje sem quebrar; pode esconder a pausa.</div>
+  </div>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+const STAGE = { queued: 'na fila', in_maintenance: 'em manutenção', paused: 'pausada' };
+const ROWS = [
+  { n: 'FU-000015', set: '22209', fronts: ['waiting', 'waiting', 'waiting'], plates: 'PTK4C34 · PTK5C35 · PTK6C36', kind: 'Funilaria', prio: 'medium', status: 'queued', stage: '4d 2h', svc: [0, 7], who: [], ck: null },
+  { n: 'OS-000014', set: '22210', fronts: ['working', 'working', 'working'], plates: 'PTK7C37 · PTK8C38 · PTK9C39', kind: 'Mecânica geral', prio: 'low', status: 'in_maintenance', stage: '17h 50min', box: 'Box 6 · Elétrica', svc: [0, 6], who: [], ck: null },
+  { n: 'OS-000012', set: '22208', fronts: ['paused', 'paused', 'paused'], plates: 'PTK1C31 · PTK2C32 · PTK3C33', kind: 'Mecânica geral', prio: 'low', status: 'paused', stage: '5d 0h', pause: ['pause-circle', 'Fim de turno'], svc: [0, 3], who: [], ck: null },
+  { n: 'OS-000011', set: '22207', fronts: ['waiting', 'waiting', 'waiting'], plates: 'PTK8B28 · PTK9B29 · PTK0C30', kind: 'Mecânica geral', prio: 'critical', status: 'queued', stage: '15d 2h', svc: [0, 3], who: [], ck: null },
+  { n: 'OS-000009', plate: 'DLY1J07', fleet: '812', kind: 'Freios', prio: 'high', status: 'in_maintenance', stage: '1h 25min', box: 'Box 7', svc: [1, 4], who: [['Ana Lima', 'busy'], ['Bruno Reis', 'busy']], ck: [18, 40] },
+];
+const FULL = { n: 'OS-000021', full: 1, set: '22231', fronts: ['paused', 'paused', 'paused'], plates: 'PTK2D41 · PTK3D42 · PTK4D43', kind: 'Mecânica geral e elétrica pesada', prio: 'critical', status: 'paused', stage: '15d 23h', box: 'Box 12 · Elétrica pesada', pause: ['package', 'Esperando peça'], svc: [12, 14], who: [['Carlos Souza', 'busy'], ['Ana Lima', 'busy'], ['Bruno Reis', 'busy']], ck: [18, 40] };
+const rowsFor = (s) => (s === 'full' || s === 'narrow' || s === 'tip' ? [FULL, ...ROWS] : ROWS);
+const edge = (r) => (r.prio === 'critical' ? 'e-d' : r.prio === 'high' ? 'e-w' : '');
+const PRIO = { critical: ['tn-d', 'Crítica', 1], high: ['tn-w', 'Alta', 1], medium: ['', 'Média'], low: ['', 'Baixa'] };
+const prio = (r) => { const [c, l, f] = PRIO[r.prio]; return `<span class="pl pr ${c}">${f ? I('flag', 's12', 1) : ''}${l}</span>`; };
+const tipped = (html, tip, show) => (show ? `<span class="tipw">${html}${F.tooltip(tip)}</span>` : html);
+const kind = (r, tip) => tipped(`<span class="pl kind"><span>${r.kind}</span></span>`, r.kind, tip && r.full);
+const ident = (r, w = 56) => `<span class="vid">${I(r.set ? 'link-simple' : 'truck', 's16')}${r.set ? `<b>${r.set}</b>${F.comp(r.fronts, w)}` : `<b>${r.plate}</b>`}</span>`;
+const pauseTag = (r) => (r.pause ? `<span class="pl tn-w">${I(r.pause[0], 's14')}${r.pause[1]}</span>` : '');
+const boxChip = (r) => (r.box ? `<span class="boxc">${I('garage', 's14')}<span>${r.box}</span></span>` : '');
+const detail = (r, tip) => tipped(`<span class="trunc">${r.set ? r.plates : `frota ${r.fleet}`}</span>`, r.set ? r.plates : '', tip && r.full);
+const whos = (r) => (r.who.length ? `<span class="whos">${r.who.map((w) => F.initials(w[0], w[1])).join('')}</span>` : '');
+const progTitle = (r) => (r.svc[0] ? 'serviços prontos' : 'nenhum pronto');
+const note = (r) => (r.who.length ? `<small>${whos(r)}trabalhando</small>` : `<small>${r.status === 'queued' ? 'esperando box' : 'ninguém agora'}</small>`);
+const ring = (r, size) => { const html = F.ring(r.svc[0], r.svc[1], size); return `${r.svc[0]}/${r.svc[1]}`.length > 4 ? html.replace('class="fx-ring', 'class="fx-ring long') : html; };
+const prog = (r, size = 40) => `<div class="rprog">${ring(r, size)}<span class="rt"><b>${progTitle(r)}</b>${note(r)}</span></div>`;
+const tone = (r) => (r.prio === 'critical' ? 'd' : r.prio === 'low' ? 'q' : '');
+const stage = (r) => `<div class="st"><small>${STAGE[r.status]}</small><b class="${tone(r)}">${r.stage}</b></div>`;
+const stagePause = (r) => `<div class="st">${r.pause ? `<small class="wn">${I(r.pause[0], 's12')}<span>${r.pause[1]}</span></small>` : `<small>${STAGE[r.status]}</small>`}<b class="${tone(r)}">${r.stage}</b></div>`;
+const ck = (r, phone) => (r.ck ? `<span class="ck1 on">${I('clipboard-text', 's14')}${phone ? 'Check-list ' : ''}${r.ck[0]} de ${r.ck[1]}</span>` : `<span class="ck1">${I('clipboard-text', 's14')}${phone ? 'Check-list a fazer' : 'A fazer'}</span>`);
+const head = () => `<div class="th"><span>Veículo</span><span>OS</span><span>Serviços</span><span>Situação</span><span>Check-list</span><span></span></div>`;
+const shell = (rows, s, line) => `<div class="pg"><div class="bar">${F.dtabs([['Todas', 7], ['Fila', 3], ['Em manutenção', 3], ['Pausadas', 1], ['Concluídas', 2]], 'Todas')}<span class="grow"></span>${F.btn('Abrir OS', { icon: 'plus' })}</div><div class="scroll" style="padding-top:${s === 'tip' ? 34 : 0}px"><div class="blist ${s === 'narrow' ? 'narrow' : ''}" style="overflow:visible">${head()}${rows.map((r) => line(r, s)).join('')}</div>${s === 'narrow' ? '<div class="note"><b>Tela estreita:</b> a lista com 900 px, o que sobra numa tela de 1024 px, a menor em que a lista aparece em colunas.</div>' : ''}</div></div>`;
+const row = (r, main, st, cls = '') => `<div class="brow ${cls} ${edge(r)} ${r.full ? 'full' : ''}"><div style="min-width:0">${main}</div><span class="os">${r.n}</span>${prog(r)}${st}<div>${ck(r)}</div>${I('caret-right', 's16 car')}</div>`;
+
+/* today */
+const rowToday = (r) => row(r, `<div class="l1 wrap">${ident(r)}<span class="pl kind" style="max-width:none"><span>${r.kind}</span></span>${prio(r)}${pauseTag(r)}</div><div class="l2" style="height:auto">${boxChip(r)}${detail(r)}</div>`, stage(r), 'old');
+const renderHoje = (s) => shell(rowsFor(s), s, rowToday);
+
+/* A1 */
+const mainA1 = (r, tip) => `<div class="l1">${ident(r)}${kind(r, tip)}${prio(r)}</div><div class="l2">${boxChip(r)}${detail(r)}</div>`;
+const phoneRow = (r, tags, where, time) => `<div class="prow fixed ${edge(r)} ${r.full ? 'full' : ''}"><div class="m"><div class="l1">${ident(r, 40)}</div></div><span class="os">${r.n}</span><div class="l2 tg2">${tags}</div><div class="l2 wh">${where}</div>${prog(r, 36)}<span class="pt">${time}</span><span class="ckp">${ck(r, 1)}</span></div>`;
+const phoneTime = (r, withPause) => `${withPause && r.pause ? `<small class="wn">${r.pause[1]}</small>` : `<small>${STAGE[r.status]}</small>`}<b class="${tone(r)}">${r.stage}</b>`;
+const phoneList = (rows) => `<div class="phl">${rows.join('')}</div><span class="fx-efab">${I('plus', 's20')}Abrir OS</span>`;
+const renderA1 = (s, dev) => {
+  if (dev === 'phone') return phoneList([FULL, ...ROWS].map((r) => phoneRow(r, `${kind(r)}${prio(r)}`, `${boxChip(r)}${detail(r)}`, phoneTime(r, true))));
+  return shell(rowsFor(s), s, (r) => row(r, mainA1(r, s === 'tip'), stagePause(r)));
+};
+
+/* A2 */
+const mainA2 = (r, tip) => `<div class="l1">${ident(r)}${kind(r)}${prio(r)}</div><div class="l2">${boxChip(r)}${pauseTag(r)}${detail(r, tip)}</div>`;
+const renderA2 = (s, dev) => {
+  if (dev === 'phone') return phoneList([FULL, ...ROWS].map((r) => phoneRow(r, `${kind(r)}${prio(r)}`, `${boxChip(r)}${pauseTag(r)}${detail(r)}`, phoneTime(r, false))));
+  return shell(rowsFor(s), s, (r) => row(r, mainA2(r, s === 'tip'), stage(r)));
+};
+
+/* A3: tags that do not fit fold into +1 */
+const tagsA3 = (r, s, phone) => {
+  const hidden = r.full && (phone || s === 'narrow' || s === 'tip') && r.pause;
+  return `${kind(r)}${prio(r)}${hidden ? tipped(`<span class="pl more">+1</span>`, r.pause[1], s === 'tip') : pauseTag(r)}`;
+};
+const mainA3 = (r, s) => `<div class="l1">${ident(r)}${tagsA3(r, s, false)}</div><div class="l2">${boxChip(r)}${detail(r)}</div>`;
+const renderA3 = (s, dev) => {
+  if (dev === 'phone') return phoneList([FULL, ...ROWS].map((r) => phoneRow(r, tagsA3(r, s, true), `${boxChip(r)}${detail(r)}`, phoneTime(r, false))));
+  return shell(rowsFor(s), s, (r) => row(r, mainA3(r, s), stage(r)));
+};
+F.bind({ hoje: renderHoje, a1: renderA1, a2: renderA2, a3: renderA3 });
+</script>
+</body>
+</html>
