@@ -1,0 +1,317 @@
+{
+  "title": "Ativos · fluxos de aprofundamento",
+  "mockup": "index.html",
+  "lanes": [
+    {
+      "id": "res",
+      "title": "Resumo, a entrada"
+    },
+    {
+      "id": "ana",
+      "title": "Páginas de análise"
+    },
+    {
+      "id": "rec",
+      "title": "Recorte"
+    },
+    {
+      "id": "fic",
+      "title": "Ficha e sistema"
+    },
+    {
+      "id": "pec",
+      "title": "Peças e estoque"
+    },
+    {
+      "id": "agir",
+      "title": "Vamos agir"
+    },
+    {
+      "id": "cel",
+      "title": "Celular"
+    },
+    {
+      "id": "st",
+      "title": "Estados"
+    }
+  ],
+  "frames": [
+    {
+      "id": "r0",
+      "lane": "res",
+      "label": "Resumo",
+      "frame": "flresW",
+      "state": "ok",
+      "hint": "Todo elemento com ponteiro abre a tela de destino"
+    },
+    {
+      "id": "r1",
+      "lane": "res",
+      "label": "Resumo do topo aberto",
+      "frame": "flresW",
+      "state": "aberto"
+    },
+    {
+      "id": "r2",
+      "lane": "res",
+      "label": "Clicou em novembro",
+      "frame": "flresW",
+      "state": "mes"
+    },
+    {
+      "id": "a1",
+      "lane": "ana",
+      "label": "Disponibilidade",
+      "frame": "fldispW",
+      "state": "ok",
+      "hint": "Ranking por transportadora com o contrato e 2025"
+    },
+    {
+      "id": "a1u",
+      "lane": "ana",
+      "label": "Por unidade",
+      "frame": "fldispW",
+      "state": "u"
+    },
+    {
+      "id": "a1t",
+      "lane": "ana",
+      "label": "Por tipo",
+      "frame": "fldispW",
+      "state": "tipo"
+    },
+    {
+      "id": "a2",
+      "lane": "ana",
+      "label": "Confiabilidade",
+      "frame": "flconfW",
+      "state": "ok"
+    },
+    {
+      "id": "a3",
+      "lane": "ana",
+      "label": "Idade e renovação",
+      "frame": "flidadeW",
+      "state": "ok"
+    },
+    {
+      "id": "a4",
+      "lane": "ana",
+      "label": "Utilização e tamanho da frota",
+      "frame": "fltamW",
+      "state": "ok"
+    },
+    {
+      "id": "c1",
+      "lane": "rec",
+      "label": "Rota Verde, parados por lona",
+      "frame": "flrecW",
+      "state": "ok",
+      "hint": "Chips saem com o x, cada linha abre a ficha"
+    },
+    {
+      "id": "c2",
+      "lane": "rec",
+      "label": "14 esperando peça",
+      "frame": "flrecW",
+      "state": "peca"
+    },
+    {
+      "id": "c3",
+      "lane": "rec",
+      "label": "Cavalos da Rodo Norte",
+      "frame": "flrecW",
+      "state": "cav"
+    },
+    {
+      "id": "c4",
+      "lane": "rec",
+      "label": "AETs que vencem",
+      "frame": "flrecW",
+      "state": "aet"
+    },
+    {
+      "id": "c5",
+      "lane": "rec",
+      "label": "Voltou da ficha",
+      "frame": "flrecW",
+      "state": "voltou"
+    },
+    {
+      "id": "h1",
+      "lane": "fic",
+      "label": "Ficha do SUZ4E21",
+      "frame": "flfichaW",
+      "state": "ok"
+    },
+    {
+      "id": "h2",
+      "lane": "fic",
+      "label": "Abrir no sistema",
+      "frame": "flfichaW",
+      "state": "sis"
+    },
+    {
+      "id": "p1",
+      "lane": "pec",
+      "label": "Vindo de Ativos",
+      "frame": "flpecasW",
+      "state": "ok",
+      "hint": "O filtro vai junto e Voltar devolve a lista"
+    },
+    {
+      "id": "p2",
+      "lane": "pec",
+      "label": "Tirou Lona de freio",
+      "frame": "flpecasW",
+      "state": "semlona"
+    },
+    {
+      "id": "p3",
+      "lane": "pec",
+      "label": "Tirou os dois filtros",
+      "frame": "flpecasW",
+      "state": "tudo"
+    },
+    {
+      "id": "g1",
+      "lane": "agir",
+      "label": "Diálogo",
+      "frame": "flagirW",
+      "state": "dlg"
+    },
+    {
+      "id": "g2",
+      "lane": "agir",
+      "label": "O resumo depois",
+      "frame": "flagirW",
+      "state": "feito"
+    },
+    {
+      "id": "g3",
+      "lane": "agir",
+      "label": "Em andamento",
+      "frame": "flagirW",
+      "state": "anda"
+    },
+    {
+      "id": "m-flresP",
+      "lane": "cel",
+      "label": "Resumo",
+      "frame": "flresP",
+      "state": "ok"
+    },
+    {
+      "id": "m-fldispP",
+      "lane": "cel",
+      "label": "Disponibilidade",
+      "frame": "fldispP",
+      "state": "ok"
+    },
+    {
+      "id": "m-flconfP",
+      "lane": "cel",
+      "label": "Confiabilidade",
+      "frame": "flconfP",
+      "state": "ok"
+    },
+    {
+      "id": "m-flidadeP",
+      "lane": "cel",
+      "label": "Idade e renovação",
+      "frame": "flidadeP",
+      "state": "ok"
+    },
+    {
+      "id": "m-fltamP",
+      "lane": "cel",
+      "label": "Utilização e tamanho",
+      "frame": "fltamP",
+      "state": "ok"
+    },
+    {
+      "id": "m-flrecP",
+      "lane": "cel",
+      "label": "Recorte",
+      "frame": "flrecP",
+      "state": "ok"
+    },
+    {
+      "id": "m-flfichaP",
+      "lane": "cel",
+      "label": "Ficha",
+      "frame": "flfichaP",
+      "state": "ok"
+    },
+    {
+      "id": "m-flpecasP",
+      "lane": "cel",
+      "label": "Peças e estoque",
+      "frame": "flpecasP",
+      "state": "ok"
+    },
+    {
+      "id": "m-flagirP",
+      "lane": "cel",
+      "label": "Vamos agir",
+      "frame": "flagirP",
+      "state": "dlg"
+    },
+    {
+      "id": "s-loading",
+      "lane": "st",
+      "label": "Carregando",
+      "frame": "fldispW",
+      "state": "loading"
+    },
+    {
+      "id": "s-vazio",
+      "lane": "st",
+      "label": "Vazio",
+      "frame": "fldispW",
+      "state": "vazio"
+    },
+    {
+      "id": "s-perm",
+      "lane": "st",
+      "label": "Sem permissão",
+      "frame": "fldispW",
+      "state": "perm"
+    },
+    {
+      "id": "s-erro",
+      "lane": "st",
+      "label": "Erro",
+      "frame": "fldispW",
+      "state": "erro"
+    },
+    {
+      "id": "s-primeiro",
+      "lane": "st",
+      "label": "Primeiro sinal",
+      "frame": "fldispW",
+      "state": "primeiro"
+    },
+    {
+      "id": "s-rv",
+      "lane": "st",
+      "label": "Recorte sem resultado",
+      "frame": "flrecW",
+      "state": "vazio"
+    },
+    {
+      "id": "s-fp",
+      "lane": "st",
+      "label": "Ficha sem permissão de custo",
+      "frame": "flfichaW",
+      "state": "perm"
+    },
+    {
+      "id": "s-fn",
+      "lane": "st",
+      "label": "Ficha de ativo novo",
+      "frame": "flfichaW",
+      "state": "primeiro"
+    }
+  ]
+}

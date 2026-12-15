@@ -1,0 +1,161 @@
+{
+  "generatedAt": "2026-12-15T18:35:17.851Z",
+  "frames": {
+    "r0": {
+      "width": 1440,
+      "height": 2050
+    },
+    "r1": {
+      "width": 1440,
+      "height": 2050
+    },
+    "r2": {
+      "width": 1440,
+      "height": 2050
+    },
+    "a1": {
+      "width": 1440,
+      "height": 1250
+    },
+    "a1u": {
+      "width": 1440,
+      "height": 1250
+    },
+    "a1t": {
+      "width": 1440,
+      "height": 1250
+    },
+    "a2": {
+      "width": 1440,
+      "height": 1750
+    },
+    "a3": {
+      "width": 1440,
+      "height": 1450
+    },
+    "a4": {
+      "width": 1440,
+      "height": 1900
+    },
+    "c1": {
+      "width": 1440,
+      "height": 1100
+    },
+    "c2": {
+      "width": 1440,
+      "height": 1100
+    },
+    "c3": {
+      "width": 1440,
+      "height": 1100
+    },
+    "c4": {
+      "width": 1440,
+      "height": 1100
+    },
+    "c5": {
+      "width": 1440,
+      "height": 1100
+    },
+    "h1": {
+      "width": 1440,
+      "height": 1450
+    },
+    "h2": {
+      "width": 1440,
+      "height": 1450
+    },
+    "p1": {
+      "width": 1440,
+      "height": 1450
+    },
+    "p2": {
+      "width": 1440,
+      "height": 1450
+    },
+    "p3": {
+      "width": 1440,
+      "height": 1450
+    },
+    "g1": {
+      "width": 1440,
+      "height": 1300
+    },
+    "g2": {
+      "width": 1440,
+      "height": 1300
+    },
+    "g3": {
+      "width": 1440,
+      "height": 1300
+    },
+    "m-flresP": {
+      "width": 414,
+      "height": 2324
+    },
+    "m-fldispP": {
+      "width": 414,
+      "height": 1524
+    },
+    "m-flconfP": {
+      "width": 414,
+      "height": 1924
+    },
+    "m-flidadeP": {
+      "width": 414,
+      "height": 1624
+    },
+    "m-fltamP": {
+      "width": 414,
+      "height": 2124
+    },
+    "m-flrecP": {
+      "width": 414,
+      "height": 1324
+    },
+    "m-flfichaP": {
+      "width": 414,
+      "height": 1724
+    },
+    "m-flpecasP": {
+      "width": 414,
+      "height": 1624
+    },
+    "m-flagirP": {
+      "width": 414,
+      "height": 1324
+    },
+    "s-loading": {
+      "width": 1440,
+      "height": 1250
+    },
+    "s-vazio": {
+      "width": 1440,
+      "height": 1250
+    },
+    "s-perm": {
+      "width": 1440,
+      "height": 1250
+    },
+    "s-erro": {
+      "width": 1440,
+      "height": 1250
+    },
+    "s-primeiro": {
+      "width": 1440,
+      "height": 1250
+    },
+    "s-rv": {
+      "width": 1440,
+      "height": 1100
+    },
+    "s-fp": {
+      "width": 1440,
+      "height": 1450
+    },
+    "s-fn": {
+      "width": 1440,
+      "height": 1450
+    }
+  }
+}
