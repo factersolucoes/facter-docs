@@ -222,6 +222,8 @@ Fora dos pilares, para todos: **Fichas** (ativo, componente, peça, pneu, parcei
 
 **Utilização da frota** é dias rodando sobre dias disponíveis ("78%", contra o mesmo período de 2025 em p.p.). **Ocioso** é o ativo disponível e sem rodar há mais de 7 dias ("17 ativos ociosos há mais de 7 dias"). Km por ativo sai do resumo e fica na página de Utilização, por unidade e por tipo. **Depende do movimento diário de cada ativo**, pela telemetria ou pelas viagens do SAP. A leitura manual de km na OS não basta, porque não diz em que dias o ativo rodou.
 
+**Idade e renovação** mostra a média de paradas corretivas por ativo, por faixa de idade, com um seletor de tipo: os tipos do seletor vêm da frota da empresa, com a idade de renovação de cada um em Metas e alertas.
+
 **Faltam dois cadastros:** valor e data de compra de cada veículo (para valor contábil, residual e o custo de substituir) e a criticidade de cada ativo (contrato ou rota).
 
 ## As definições

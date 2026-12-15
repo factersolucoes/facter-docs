@@ -254,3 +254,24 @@ html.navm .page{display:none}
 /* chart tooltip */
 .flttp{position:absolute;z-index:1000;max-width:300px;padding:8px 10px;border-radius:8px;background:hsl(var(--foreground));color:hsl(var(--background));font:500 12px/1.4 Inter;box-shadow:0 6px 18px hsl(0 0% 0%/.18);pointer-events:none}
 .chart [data-tip]{cursor:default}
+/* type picker candidates on the title row */
+.flpka{position:relative;display:inline-flex}
+.flsela{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:600;color:hsl(var(--foreground));cursor:pointer;box-shadow:inset 0 0 0 1px hsl(var(--border))}
+.flsela:hover{background:hsl(var(--muted)/.6)}
+.flmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:220px;padding:6px;border-radius:12px;background:hsl(var(--card));box-shadow:0 10px 30px hsl(0 0% 0%/.14),0 0 0 1px hsl(var(--border)/.6)}
+.flmi{display:grid;grid-template-columns:1fr auto 16px;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;font-size:13.5px;cursor:pointer}
+.flmi:hover{background:hsl(var(--muted)/.6)}.flmi.on{font-weight:600}.flmi .mut{font-size:12px;font-weight:400}.flmi .ic{color:hsl(var(--foreground))}
+.flttab{display:flex;align-items:flex-end;gap:18px;font-size:13.5px}
+.flttab span{display:inline-flex;align-items:baseline;gap:5px;padding-bottom:4px;border-bottom:2px solid transparent;color:hsl(var(--muted-foreground));cursor:pointer;white-space:nowrap}
+.flttab span.on{color:hsl(var(--foreground));font-weight:600;border-bottom-color:hsl(var(--foreground))}
+.flttab em{font-style:normal;font-size:11.5px;font-weight:500;color:hsl(var(--muted-foreground))}
+.flsch{display:flex;gap:6px}
+.flsch span{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;font-size:12.5px;font-weight:500;color:hsl(var(--muted-foreground));background:hsl(var(--card));box-shadow:inset 0 0 0 1px hsl(var(--border));cursor:pointer;white-space:nowrap}
+.flsch span.on{background:hsl(var(--muted));color:hsl(var(--foreground));font-weight:600;box-shadow:none}
+.flttab.ph,.flsch.ph{overflow-x:auto;scrollbar-width:none;margin:2px 0 10px}
+.flttab.ph{gap:16px;border-bottom:1px solid hsl(var(--border)/.6)}
+.flphh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.flphh .flmenu{min-width:200px}
+.flttab.ph,.flsch.ph{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-end;justify-content:flex-start}
+.flttab.ph span,.flsch.ph span{display:inline-flex!important;flex:none!important;width:auto!important;margin:0!important}
+.flmi{font-weight:400}.flmi.on{font-weight:600}.flphh>span:first-child{font:inherit}
