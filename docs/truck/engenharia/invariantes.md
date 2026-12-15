@@ -180,7 +180,16 @@ Pneus entram no lançamento (decidido em 26/09/2026). Os invariantes do ciclo de
 
 | Id | Invariante | Garantia | Situação |
 | --- | --- | --- | --- |
-| KPI-1 | Todo indicador tem definição escrita (fórmula, unidade, fuso, fonte) e teste com números conhecidos | Processo | ⬜ 4.1 |
-| KPI-2 | Indicador nunca mistura dados de organizações | Banco (RLS) + teste | ⬜ 4.1 |
+| KPI-1 | Todo indicador tem definição escrita (fórmula, unidade, fuso, fonte) e teste com números conhecidos | Processo + teste (frota conhecida em `facts.http.spec.ts`) | 🟡 fatos de Ativos na 4.1.4; definições em [indicadores de decisão](../produto/indicadores-de-decisao.md#definições-do-analytics-ativos) |
+| KPI-2 | Indicador nunca mistura dados de organizações | Banco (RLS forçado nas tabelas do analytics) + teste | 🟡 fatos de Ativos na 4.1.4 |
 | KPI-3 | Períodos são cortados no fuso da organização | Banco (`organizations.time_zone`, IANA, conferido por `is_valid_time_zone`) + domínio (`OrganizationCalendar`) + teste | 🟡 fuso por organização na migration 0095 (`organization-time-zone.spec.ts`); os cortes dos indicadores entram com 4.1 |
 | KPI-4 | Todo fato que um indicador lê sai como evento no outbox na mesma transação do comando que o grava; comando recusado não publica nada | Domínio (evento gravado pelo comando) + banco (`stock_movement.recorded` por gatilho) + teste por evento | ✅ 4.1.2: veículo, OS, serviço, sessão, parada e movimentação de estoque |
+| KPI-5 | Um dia de veículo recalculado pelo caminho incremental (eventos + drain) é igual ao mesmo dia reconstruído do zero; reaplicar um evento não muda nada | Domínio (o dia é sempre recalculado inteiro, nunca por incremento) + teste (`facts.http.spec.ts`: incremental = rebuild, evento reaplicado) | ✅ 4.1.4 |
+
+## Metas e atenção (`GOAL`, `ATT`)
+
+| Id | Invariante | Garantia | Situação |
+| --- | --- | --- | --- |
+| GOAL-1 | Meta, contrato e política têm vigência sem sobreposição por dono; mudar fecha um período e abre outro, com autor; nada é apagado | Banco (`daterange` + `exclude using gist`, só insert e fechamento) + teste | ⬜ 4.1.5 ([ADR-026](./adrs/adr-026-metas-contratos-e-politicas-com-vigencia.md)) |
+| GOAL-2 | Editar uma meta exige a versão lida; duas pessoas ao mesmo tempo: uma recebe 409 | Banco (update condicional por `version`) + teste de concorrência | ⬜ 4.1.5 |
+| ATT-1 | Item de atenção segue `new` → `in_progress` → sai; volta como `returned`; só sai depois de 3 dias seguidos com a condição resolvida | Domínio (ciclo) + banco (check de estado) + teste | ⬜ 4.1.12 |

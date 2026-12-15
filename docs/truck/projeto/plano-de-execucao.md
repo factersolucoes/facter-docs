@@ -110,7 +110,21 @@ Saída: metas de performance atingidas e nenhum achado crítico aberto.
 | ID | Task | Pronto quando | Status |
 | --- | --- | --- | --- |
 | 4.1 | Tabelas de agregação e os 13 [indicadores de decisão](../produto/indicadores-de-decisao.md) | Clique no número chega às ordens que o compõem | ⬜ |
+| 4.1.0 | Analytics Ativos, fatia 0: decisões | [ADR-025](../engenharia/adrs/adr-025-modelo-de-leitura-do-analytics.md) (modelo de leitura) e [ADR-026](../engenharia/adrs/adr-026-metas-contratos-e-politicas-com-vigencia.md) (metas com vigência); definições escritas em [indicadores de decisão](../produto/indicadores-de-decisao.md#definições-do-analytics-ativos); invariantes KPI-5, GOAL-1, GOAL-2 e ATT-1 | ✅ 15/12/2026 |
+| 4.1.1 | Analytics Ativos, fatia 1: kit do design system (cartão de número, barra de ranking, faixa de meta, cartão de insight) | Componentes no `@facter/ds-core` com estados e tema escuro | 🟡 feito localmente, publicar ao fim |
 | 4.1.2 | Analytics Ativos, fatia 2: fatos que faltavam | Histórico de status do veículo (AST-16), fuso por organização (KPI-3), o que a pausa por peça espera (WO-11), histórico do mínimo da peça (STK-16) e eventos completos de veículo, OS, serviço, sessão, parada e estoque no outbox (KPI-4) | ✅ 15/12/2026 (migrations 0095 a 0098) |
+| 4.1.3 | Fatia 3: oficinas e oficina responsável | Cadastro de oficinas e `vehicle_workshops` com vigência (AST-23); reserva do ativo com histórico | ⬜ |
+| 4.1.4 | Fatia 4: motor de fatos | `asset_day_facts`, `asset_day_failures`, `fleet_day_rollup`, `asset_current_state` ([schema](../engenharia/schema-v2/analytics.md)); portas de fatos em ativos, manutenção, estoque e preventiva; consumidor `analytics-facts`, jobs de drain e de relógio, `pnpm analytics:rebuild`; frota conhecida com números exatos, incremental = rebuild (KPI-5), isolamento e plano | ✅ 15/12/2026 (migration 0099) |
+| 4.1.5 | Fatia 5: Metas e alertas (API e tela) | Configurações da organização, contratos de parceiros, políticas por tipo de ativo e reserva por base com vigência (GOAL-1, GOAL-2), `indicator.goal_manage` | ⬜ |
+| 4.1.6 | Fatia 6: resumo de Ativos | Tela do mockup aprovado, todos os estados | ⬜ |
+| 4.1.7 | Fatia 7: Disponibilidade | Página de análise com recorte e regra da organização | ⬜ |
+| 4.1.8 | Fatia 8: Confiabilidade | Falhas por sistema, km entre falhas, quebras na estrada | ⬜ |
+| 4.1.9 | Fatia 9: Idade e renovação | Idade por tipo e política do tipo | ⬜ |
+| 4.1.10 | Fatia 10: Utilização e tamanho da frota | Km por ativo, ociosos, reserva | ⬜ |
+| 4.1.11 | Fatia 11: Ficha do ativo | Do número até a placa e o sistema | ⬜ |
+| 4.1.12 | Fatia 12: Precisa de atenção | Itens com ciclo novo, em andamento e voltou (ATT-1) | ⬜ |
+| 4.1.13 | Fatia 13: Peças · Faltas | Espera por peça a partir das pausas (WO-11) | ⬜ |
+| 4.1.14 | Fatia 14: endurecimento | Carga com 100 mil OS, p95 das leituras, revisão de cópia e acessos | ⬜ |
 | 4.2 | Telas de gestão no notebook: filtros por frota, veículo, transportadora e período, exportação CSV; detalhe da transportadora com custo por km, paradas e OS do período dela (decidido em 27/09/2026: só com os números, mockup nessa hora) | Nunca é a tela do tablet esticada | ⬜ |
 | 4.3 | Rateio completo com fechamento de período | Custo por veículo inclui o compartilhado; período fechado não muda | ⬜ |
 | 4.4 | Resumo semanal por e-mail para donos e chefias | Chega toda segunda com os números da semana | ⬜ |

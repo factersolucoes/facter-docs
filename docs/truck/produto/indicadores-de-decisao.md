@@ -68,6 +68,25 @@ Entrada direta para o schema v2. Nenhum indicador acima existe sem estes fatos, 
 | Turnos de cada mecânico, com intervalos e feriados | 11 | Cadastro de turnos |
 | Itens de checklist com conformidade | 13 | Na execução do checklist |
 
+## Definições do Analytics Ativos
+
+Escritas em 15/12/2026 para o pilar Ativos ([ADR-025](../engenharia/adrs/adr-025-modelo-de-leitura-do-analytics.md), [ADR-026](../engenharia/adrs/adr-026-metas-contratos-e-politicas-com-vigencia.md)). Valem para todas: **ativo é uma placa**; o dia é o da organização (`organizations.time_zone`, KPI-3) e todo instante é contado no minuto; a fonte é a tabela `asset_day_facts` (e `asset_day_failures`, `asset_current_state`), recalculada por inteiro a cada fato ([schema do analytics](../engenharia/schema-v2/analytics.md)). Número de um período = soma dos dias do período.
+
+| Indicador | Fórmula | Unidade | Corte no tempo | Fonte |
+| --- | --- | --- | --- | --- |
+| **Disponibilidade** | Regra padrão (sem as paradas planejadas): (minutos na frota − parado não planejado − preventiva planejada) ÷ (minutos na frota − preventiva planejada). Regra "todas as paradas", escolhida em Metas e alertas: (minutos na frota − parado total) ÷ minutos na frota. Parado não planejado = corretiva + esperando peça + na estrada | % (variação em p.p.) | Minuto a minuto, cortado na meia-noite local; o dia de hoje vai até o cálculo | `planned_min`, `downtime_*_min` |
+| **Parado** | Da parada registrada (quebra, acidente, checklist, chegada) até a liberação física; sem parada, da abertura da OS até a frente fechar ou a OS terminar. Uma OS e uma parada que se sobrepõem contam uma vez. Num conjunto, cada placa conta enquanto estava no conjunto e até sair da OS | minutos, horas | Idem | `vehicle_stoppages`, OS, frentes |
+| **Baldes do parado** | Cada minuto cai em um só balde, nesta ordem: **esperando peça** (OS pausada por `waiting_part`), **preventiva planejada**, **na estrada** (parada por quebra, acidente ou pneu antes de a OS abrir), **corretiva** (o resto) | minutos | Idem | `downtime_waiting_part_min`, `downtime_preventive_min`, `downtime_roadside_min`, `downtime_corrective_min` |
+| **Parada planejada** | A parada tem OS preventiva e nenhuma corretiva, não houve quebra (chegada agendada ou sem motivo) e uma visita de preventiva para a placa ou o conjunto foi criada **antes** de a parada começar, para até 7 dias de distância. Preventiva aberta quando o veículo chegou quebrado é corretiva | — | Dia em que a parada começou | `preventive_visits` |
+| **Falha** | 1 por (placa, OS corretiva, sistema), no dia em que a parada começou. Sistema = raiz da árvore de componentes; serviço sem componente vai para "sem componente". OS corretiva = corretiva, emergência ou preventiva de parada não planejada; serviço cancelado não conta. Quebra na estrada é contada à parte (`roadside_breakdowns`), uma por parada | falhas | Dia de início da parada | `asset_day_failures` |
+| **Km entre falhas** | Km do período ÷ falhas do período (sem falha: "sem falha no período", nunca infinito) | km | Período | `km`, `failures` |
+| **Km por ativo** | Leituras efetivas do odômetro ou hubodômetro (corrigida substitui a errada); o km entre duas leituras é dividido pelo tempo entre elas. Sem medidor, km do engate (trechos não estornados). `km_estimated` quando o dia recebeu parte de um intervalo maior que ele. Sem leitura que cubra o dia: sem km (nulo), nunca zero | km | Dia local | `km`, `km_estimated` |
+| **Idade** | Ano de referência − `manufacture_year`; sem ano de fabricação, "sem ano" à parte | anos | Retrato no fim do período | `manufacture_year` |
+| **Parados agora** | Onde cada placa está no momento do cálculo: na estrada (quebra sem OS), esperando OS (parada sem OS), na oficina, esperando peça, preventiva planejada, pronto para retirar (OS terminada, sem liberação), operando, fora da frota. "Desde" = quando a parada começou | placas | Agora (atualizado a cada 15 min e a cada fato) | `asset_current_state` |
+| **Reserva** | Placa marcada como reserva no dia (cadastro com histórico); sai do denominador da disponibilidade quando a regra for definida com a reserva | placas | Dia | `reserve` (nulo até o cadastro) |
+| **Ocioso** | Placa na frota, operando, que não rodou (`moved = false`) por N dias seguidos (N em Metas e alertas). Dia sem km conhecido não conta como parado nem como rodado | placas, dias | Dias seguidos até ontem | `moved`, `planned_min` |
+| **Tipo de ativo** | Cavalo, caminhão, dolly e reboque pelo tipo do veículo; semirreboque leva o tipo do conjunto em que estava (rodotrem, bitrem…), solto fica "carreta". Os tipos de conjunto vêm do cadastro | — | Retrato do dia | `asset_type` |
+
 ## Resumo semanal por e-mail
 
 Toda segunda-feira, para donos e chefias: custo da semana (1), disponibilidade (4), veículos que mais pararam (5), falhas recorrentes novas (6), tempo perdido por motivo (7) e retrabalho (10). Cada número leva à tela correspondente no sistema.

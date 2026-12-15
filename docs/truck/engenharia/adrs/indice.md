@@ -34,6 +34,8 @@ Toda decisão de arquitetura do Truck tem um ADR com número sequencial. Um ADR 
 | 022 | [Responder e entregar o pedido de peça peça a peça](./adr-022-responder-peca-a-peca.md) | Aceito (03/12/2026); implementado | Aqui |
 | 023 | [Kit de peças com nome próprio, ligado a serviços se quiser](./adr-023-kit-de-pecas-com-nome.md) | Aceito (05/12/2026); implementado | Aqui |
 | 024 | [Tipos de manutenção da oficina, no lugar dos cinco fixos](./adr-024-tipos-de-manutencao-da-oficina.md) | Aceito (10/12/2026); implementado | Aqui |
+| 025 | [Modelo de leitura do Analytics: tabelas próprias, portas de fatos e eventos](./adr-025-modelo-de-leitura-do-analytics.md) | Aceito (15/12/2026); motor de fatos na 4.1.4 | Aqui |
+| 026 | [Metas, contratos e políticas com vigência, no registro dono do valor](./adr-026-metas-contratos-e-politicas-com-vigencia.md) | Aceito (15/12/2026); a implementar na 4.1.5 | Aqui |
 
 Os ADRs 001–008 são decisões do v1. Os que o código cita como justificativa (003, 006, 007) importam para quem for portar comportamento. A lista acima veio de uma tabela no arquivo antigo da documentação; os arquivos 005, 007 e 008 não foram encontrados em nenhum repositório.
 

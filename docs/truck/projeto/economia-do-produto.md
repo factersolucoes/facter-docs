@@ -63,6 +63,16 @@ Fonte do R2: [developers.cloudflare.com/r2/pricing](https://developers.cloudflar
 
 **As fotos custam centavos desde que três regras valham:** compressão no aparelho antes do envio (a foto original de tablet tem de 3 a 8 MB, 20 a 50 vezes mais), armazenamento no R2 (no S3 a saída custa US$ 0,09/GB e passa a pesar quando gestores veem fotos o dia inteiro) e miniatura para as listas.
 
+### Analytics (motor de fatos, 4.1.4)
+
+O Analytics roda no worker que já existe (sem instância nova) e guarda uma linha por placa e dia. Estimativa com a Suzano nacional (~3.000 placas):
+
+| Item | Conta | Custo |
+| --- | --- | --- |
+| Armazenamento de `asset_day_facts` | ~3.000 placas × 365 dias ≈ 1,1 milhão de linhas/ano × ~250 B com índices ≈ 0,3 GB/ano; `fleet_day_rollup` e falhas somam menos de 10% disso | Dentro do Postgres da infra fixa nos primeiros anos; ~US$ 0,10/GB-mês quando o disco crescer |
+| Processamento do drain | Cada fato recalcula os dias que toca (algumas dezenas de dias de placa); o job de relógio recalcula a frota uma vez por dia e os parados a cada 15 min (~96 × parados/dia) | Cabe no worker de 1 CPU até ~10 mil placas; acima disso, um segundo worker (+US$ 25/mês) |
+| Reconstrução (`analytics:rebuild`) | Ao trocar a regra de disponibilidade: 3.000 placas × 365 dias em lotes de 775 dias de placa | Minutos, uma vez; sem custo extra |
+
 ## Quanto custa operar
 
 | Item | Valor | Fonte |
