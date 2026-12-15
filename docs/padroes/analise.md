@@ -42,13 +42,18 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
 - **A lista tem memória:** cada item mostra o estado (novo, em ação com a decisão ligada, voltou) e "desde quando". O que está dentro da meta vira uma linha só, no fim.
 - **"Vamos agir"** aparece ao passar o mouse e fica sempre visível no toque. Abre já ligado ao problema, com uma linha só para escrever.
 - **A base é sempre uma contagem com o nome do que é** ("212 OS", "9 notas", "4 chamados", nunca "registros"), sem "alta confiança": a contagem já diz. **Base pequena vira "Primeiro sinal · 9 notas"** em âmbar suave, ao lado do valor, e o tooltip completa "Pode mudar com mais notas", sem tomar o lugar do detalhe útil.
-- **Num cartão de problema, a frase vem primeiro:**
-  - o título diz o que acontece, com a palavra que carrega o sentido na frente ("Falta lona de freio em Água Clara");
-  - a linha seguinte diz quanto custa e por quê, com o valor em negrito dentro da frase ("Rodotrens parados esperando a peça custaram **R$ 156 mil** este mês");
-  - uma linha em cinza diz o que resolve ("8 jogos em estoque resolvem e se pagam em 9 dias");
-  - embaixo, há quanto tempo e a ação com o verbo específico ("Ajustar o mínimo"). "Vamos agir" fica como ícone secundário, para marcar a decisão.
+- **Cartão de exceção é triagem rápida:**
+  - o título dá nome ao problema, no tamanho do texto (15px), em semibold, numa linha só, com reticências e tooltip se não couber ("Falta lona de freio em Água Clara"). Não compete com o título da seção nem com o número principal;
+  - a linha de impacto é a âncora da leitura, com o número em negrito, na unidade do pilar ("Tiram **0,9 p.p.** da disponibilidade");
+  - embaixo, há quanto tempo e a ação com o verbo específico ("Ajustar o mínimo"). "Vamos agir" fica como ícone secundário, para marcar a decisão;
+  - chip do ícone pequeno (24px, ícone 14px), alinhado ao título. Os cartões da linha têm a mesma estrutura e a mesma altura.
   - Um número abre sozinho só quando o rótulo já diz o que ele é, como no cartão de indicador.
 - **Cartão de exceção:** fundo neutro quando é novo, âmbar suave quando voltou, sem borda. O chip do ícone leva o tom do julgamento (perigo quando já custa acima da meta). Nunca o tom do insight.
+
+**O resumo de um pilar responde quatro perguntas, nesta ordem:** estou cumprindo o contrato ou a meta? Por quê? O que eu faço? Onde eu aprofundo? O que não serve a nenhuma delas sai da tela (decidido em 15/12/2026, no resumo dos Ativos).
+- **As exceções falam na unidade do pilar** e os impactos somam a distância do número principal (nos Ativos, 0,9 + 0,7 = 1,6 p.p.). O que ainda vai acontecer diz quando ("Podem tirar 0,6 p.p. em janeiro"). O valor em R$ aparece ao passar o mouse.
+- **Cartão de exceção:** título curto, uma linha de impacto e o rodapé (há quanto tempo e a ação). Sem linha extra em cinza.
+- **"Para entender melhor" segue a história:** primeiro a página que explica o número principal, depois as causas, por último o contexto.
 
 ## 4. Número grande (indicador)
 
@@ -148,7 +153,7 @@ Por que p.p.: o hub é lido por gestão e financeiro, onde "p.p." é o padrão e
 - **Tamanho do insight, pelo alcance do que explica:**
   - **ponto** explica um número ou um ponto do gráfico: uma linha sob o número ou uma pílula no gráfico. Nunca abre no lugar. Clicar leva à página que explica (ex.: Variação do custo). A origem aparece ao passar o mouse, num balão claro;
   - **linha sob um número só quando diz o que o resumo da tela não diz.** Nunca no número principal quando o resumo explica esse mesmo número, e nunca empilhada com uma linha de julgamento colorida, a não ser que traga um fato novo. Ela vai para um número menor cuja causa não está no resumo ("Mão de obra por km" com "Hora extra caiu 18% com o turno da noite"). O número principal fica com nome, valor, tendência e uma linha de julgamento (decidido em 15/12/2026);
-  - **resumo da tela** é um só cartão no topo, abaixo dos filtros, fechado por padrão, abre pela seta. Aberto, um subtítulo diz o que se explica ("O que deixa dezembro R$ 170 mil acima da meta") e cada parte vem numa linha, da maior para a menor: barrinha do quanto explica, nome, valor em negrito alinhado e o motivo apagado. As linhas não são links: passar o mouse acende onde a parte mora na tela. Uma ação só, no rodapé, à direita, que diz a página aonde leva: "Ver a variação do custo" (na OS, "Ver o histórico da OS"). Abre e fecha só pela seta, sem rótulo. No celular, a barra fica acima do texto. Na OS ("O que esta OS diz"), um ponto de gravidade no lugar da barra. Abrir empurra o conteúdo, e a tela lembra se ficou aberto. Substitui a pílula de contagem na barra do topo e o cartão que abria em cada número;
+  - **resumo da tela** é um só cartão no topo, abaixo dos filtros, fechado por padrão, abre pela seta. Aberto, um subtítulo diz o que se explica só quando traz um fato que o título não tem ("O que deixa dezembro R$ 170 mil acima da meta" mostra o total em reais, e "O que deixa a frota 1,6 p.p. abaixo do contrato" repete o título e sai) e cada parte vem numa linha, da maior para a menor: barrinha do quanto explica, nome, valor em negrito alinhado e o motivo apagado. As linhas não são links: passar o mouse acende onde a parte mora na tela. Uma ação só, no rodapé, à direita, que diz a página aonde leva: "Ver a variação do custo" (na OS, "Ver o histórico da OS"). Abre e fecha só pela seta, sem rótulo. No celular, a barra fica acima do texto. Na OS ("O que esta OS diz"), um ponto de gravidade no lugar da barra. Abrir empurra o conteúdo, e a tela lembra se ficou aberto. Substitui a pílula de contagem na barra do topo e o cartão que abria em cada número;
   - **o insight nomeia o indicador e mantém uma comparação só do título à lista** ("O custo por km deve fechar dezembro 4% acima da meta" e, aberto, "O que deixa dezembro R$ 170 mil acima da meta"). A outra comparação, como contra o mês anterior, fica na página que explica;
   - **análise** responde uma pergunta inteira: uma página ou a resposta do Perguntar.
 - **Família do insight** (no DS, o componente `Insight` com `size`; a faixa reaproveita o `SuggestionCard`):
@@ -164,6 +169,10 @@ Por que p.p.: o hub é lido por gestão e financeiro, onde "p.p." é o padrão e
   - **tom próprio `insight`** (`--insight`, `--insight-soft`, `--insight-faint`, `--insight-ink`), violeta suave, aprovado com o mockup de insight em 15/12/2026. Serve só para insight, nunca para marca, link, sucesso, perigo, alerta ou cor de categoria. **A estrelinha tem uma cor só na tela inteira:** busca, Perguntar e todo insight;
   - sem link solto, sem painel "Por que" separado, sem pílula de contagem no topo e sem botão flutuante. O tooltip escuro fica só para o valor de um ponto do gráfico. Sem degradê.
 - **Veredito não é insight:** o cartão do efeito de uma decisão é o cartão de resultado, no tom do resultado (sucesso, perigo, neutro), sem violeta e sem estrelinha.
+
+- **Título do gráfico é a conclusão**, uma ideia só, com o nome do indicador ("Disponibilidade abaixo do contrato desde outubro, pior que na chuva de 2025"). Abaixo dele, só a legenda.
+- **Nunca descrever o que a tela já mostra.** Legenda, faixas, eixos, período do filtro e comparação já estão na tela. Uma linha que os repete ("Disponibilidade contra o mesmo mês de 2025", "1 a 13 de dezembro" com o filtro aberto) sai. Subtítulo ou linha de explicação só existe para um fato que não está visível (o total de R$ 170 mil que as barras somam, a base de 212 OS).
+- **Marca sem rótulo sai do gráfico.** Colchete, faixa ou traço só ficam se disserem o que marcam.
 
 ## 8. Técnicas de análise
 
@@ -234,6 +243,7 @@ O nome técnico nunca aparece na tela; aparece a pergunta que a técnica respond
 Valem as regras de [Copy](./copy.md), com atenção a estas:
 - **uma ideia por linha,** sem ponto e vírgula;
 - **subtítulo só quando ajuda a decidir.** Nunca para explicar o cálculo, repetir o título ou repetir o período que já está no filtro;
+- **nunca descrever o que a tela já mostra:** legenda, faixas, eixos, período do filtro e comparação já estão na tela. Linha de explicação só para um fato que não está visível;
 - **a causa num título diz o tamanho:** "quase tudo por pneus e peças", "metade por pneus". Quando as causas têm tamanho parecido, o título fica sem causa e a lista mostra. Nunca "puxado por";
 - **nada quebra palavra por palavra:** chip, filtro e valor ficam inteiros, e texto que não cabe ganha reticências e tooltip.
 

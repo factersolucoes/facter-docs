@@ -1314,3 +1314,15 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 .mcj.d .sx>.ic{color:hsl(var(--danger-ink))}.mcj.w .sx>.ic{color:hsl(var(--warning-ink))}.mcj.ok .sx>.ic{color:hsl(var(--success-ink))}.mcj.m .sx>.ic{color:hsl(var(--muted-foreground))}
 .mcj .sx b,.pmr .mcj .sx b{font-family:inherit;font-size:inherit;font-weight:600;letter-spacing:0}
 .mcj.d .sx,.mcj.w .sx,.mcj.ok .sx,.mcj.m .sx{color:hsl(var(--muted-foreground))}.mcj .sx b{color:hsl(var(--foreground))}
+
+/* exception card: quick triage; the title names the problem at body size, the impact line is the anchor */
+.exc{gap:6px;padding:14px 16px}
+.exc .exh{align-items:center;gap:8px}
+.exc .exh .ext{font:600 15px/1.35 Inter,system-ui,sans-serif;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exc .ech{width:24px;height:24px;border-radius:7px}.exc .ech .ic{width:14px;height:14px}
+.exc .exl{margin:2px 0 0}
+.exc .exf{margin-top:auto;padding-top:6px}
+.you2{align-items:stretch}
+.exl.tp{position:relative;width:max-content;max-width:100%;cursor:default}.exl.tp:hover .trtip{display:block}
+.exl.tp .trtip{left:calc(100% + 10px);bottom:auto;top:50%;transform:translateY(-50%)}.ph .exl.tp .trtip{left:auto;right:0;top:auto;bottom:calc(100% + 6px);transform:none}
+.exl.tp .trtip{left:calc(100% + 6px);padding:5px 9px;font-size:12px}
