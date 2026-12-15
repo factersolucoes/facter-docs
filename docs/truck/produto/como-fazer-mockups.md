@@ -107,5 +107,6 @@ Cada mockup carrega um status, na página (`MockupScreen status=`) e no parágra
 1. Escreve o HTML em `static/mockups/truck/<slug>/index.html` sobre o kit (`_kit/kit.css` e `_kit/kit.js`), com o notebook, o tablet e o celular desenhados.
 2. Cria a página `src/pages/telas/truck/<slug>.tsx` com o `MockupScreen`.
 3. Adiciona a entrada em `produto/mockups.mdx` (com status `Em revisão`).
-4. Manda o link `/telas/truck/<slug>` pra revisão.
-5. Aprovado: marca o status como `Aprovado em ...` na página e na galeria, e implementa fiel.
+4. Antes de mandar o link, roda `npm run check:mockups` e a lista da seção 12 de [Análise](../../padroes/analise.md) (indicador, período, comparação, partes que somam, mesmo número, link com destino). O gancho de pre-push roda a mesma trava quando o commit mexe em `static/mockups` (ativa com `npm install` ou `git config core.hooksPath .githooks`).
+5. Manda o link `/telas/truck/<slug>` pra revisão.
+6. Aprovado: marca o status como `Aprovado em ...` na página e na galeria, e implementa fiel.

@@ -133,7 +133,7 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
   | `cartao` | resposta do Perguntar, e-mail de segunda, celular | suave | padding 16, raio 16, ícone 16, gap 12 |
 
   - o mesmo em todos: a estrelinha alinhada à primeira linha do texto; um tom só, com o fundo crescendo com o tamanho; a conclusão em peso normal e só o número em negrito; a origem como o período e a base contada pelo nome do que é ("212 OS", "9 notas"); base pequena vira "Primeiro sinal" em âmbar suave; abrir e fechar em 200 ms (altura e opacidade); carregando em esqueleto no fundo fraco do tom; claro e escuro. Escala de espaço 4 · 8 · 12 · 16;
-  - **tom próprio `insight`** (`--insight`, `--insight-soft`, `--insight-faint`, `--insight-ink`), hoje violeta suave, com neutro e azul da marca em comparação. Serve só para insight, nunca para marca, link, sucesso, perigo, alerta ou cor de categoria. **A estrelinha tem uma cor só na tela inteira:** busca, Perguntar e todo insight;
+  - **tom próprio `insight`** (`--insight`, `--insight-soft`, `--insight-faint`, `--insight-ink`), violeta suave, aprovado com o mockup de insight em 15/12/2026. Serve só para insight, nunca para marca, link, sucesso, perigo, alerta ou cor de categoria. **A estrelinha tem uma cor só na tela inteira:** busca, Perguntar e todo insight;
   - sem link solto, sem painel "Por que" separado, sem pílula de contagem no topo e sem botão flutuante. O tooltip escuro fica só para o valor de um ponto do gráfico. Sem degradê.
 - **Veredito não é insight:** o cartão do efeito de uma decisão é o cartão de resultado, no tom do resultado (sucesso, perigo, neutro), sem violeta e sem estrelinha.
 
@@ -204,6 +204,7 @@ O nome técnico nunca aparece na tela; aparece a pergunta que a técnica respond
 Valem as regras de [Copy](./copy.md), com atenção a três:
 - **uma ideia por linha,** sem ponto e vírgula;
 - **subtítulo só quando ajuda a decidir.** Nunca para explicar o cálculo, repetir o título ou repetir o período que já está no filtro;
+- **a causa num título diz o tamanho:** "quase tudo por pneus e peças", "metade por pneus". Quando as causas têm tamanho parecido, o título fica sem causa e a lista mostra. Nunca "puxado por";
 - **nada quebra palavra por palavra:** chip, filtro e valor ficam inteiros, e texto que não cabe ganha reticências e tooltip.
 
 ## 12. Antes de mostrar uma tela de dados
@@ -218,4 +219,13 @@ Valem as regras de [Copy](./copy.md), com atenção a três:
    - cor com dois sentidos;
    - a mesma história repetida;
    - número sem referência.
-3. **Tela de que a pessoa não gostou** ganha duas direções em mockup antes de qualquer remendo.
+3. **Cada número e cada frase de dado responde:**
+   1. qual indicador, com sujeito explícito ("O custo por km deve fechar", nunca "Dezembro deve fechar");
+   2. qual período;
+   3. contra o quê (meta, mesmo período do ano anterior, mês anterior);
+   4. título e detalhe usam a mesma comparação, e a outra fica na página que explica;
+   5. as partes somam o todo, ou a sobra aparece como "Outros";
+   6. o mesmo número tem o mesmo valor em toda a tela;
+   7. o link diz o destino ("Ver a variação do custo", nunca "Ver mais" ou "Ver a análise completa").
+4. **Trava antes de subir:** `npm run check:mockups` (e o gancho de pre-push do `facter-docs`) recusa ponto e vírgula, travessão, link genérico, palavra de sistema ("registros", "poucos dados", "alta confiança"), "puxado por" e frase que começa pelo período sem o indicador. O resto da lista acima é revisão de quem desenha.
+5. **Tela de que a pessoa não gostou** ganha duas direções em mockup antes de qualquer remendo.
