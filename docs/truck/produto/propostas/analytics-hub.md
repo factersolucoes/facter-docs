@@ -5,6 +5,8 @@ sidebar_label: Analytics Hub
 
 # Analytics Hub: o gestor decide com o dado da frota inteira, e confia nele
 
+> As decisões de como mostrar dados (navegação, onde agir, número grande, comparações, cores de bom e ruim, gráficos, decisões e efeito, relatórios) viraram padrão para todos os produtos em [Análise e dados na tela](../../../padroes/analise.md).
+
 Em discussão desde 13/12/2026. Substitui a organização em 6 pilares de [julho](./analytics-pillars.mdx) (feita sobre o v1) e absorve a [gramática das telas](./analytics-pillars-telas.mdx). Base: os [13 indicadores de decisão](../indicadores-de-decisao.md), o [socorro no hub](./socorro-inteligencia.md), uma pesquisa sobre o analytics de 20 concorrentes (Fleetio, Samsara, Geotab, Motive, Decisiv, Trimble TMT, Fullbay, Uptake, Element, Sofit, Cobli, Prolog, Ticket Log, Sascar e outros) e as definições de indicador de manutenção da SMRP e do TMC/ATA. As fontes estão no fim.
 
 ## O mercado em uma frase
