@@ -130,6 +130,9 @@
 .chart{width:100%;height:auto;display:block;overflow:visible}
 .chart .gr{stroke:hsl(var(--border)/.5);stroke-width:1}.chart .gr.b0{stroke:hsl(var(--border));stroke-width:1}.chart .yu{font:500 11px Inter;fill:hsl(var(--muted-foreground))}
 .chart .ax{font:12px Inter;fill:hsl(var(--muted-foreground))}
+.chart .ax.tk{font:400 11px Inter,sans-serif;fill:hsl(var(--muted-foreground)/.7)}
+.ph .chart .ax.tk{font-size:10px}
+.flkax i{font-size:11px!important;font-weight:400;color:hsl(var(--muted-foreground)/.7)!important}
 .chart .gl{font:600 11px Inter;fill:hsl(var(--muted-foreground))}
 .chart .goal{stroke:hsl(var(--muted-foreground));stroke-width:1;stroke-dasharray:3 3}
 .chart rect.s1,.lgd i.s1,.ttip i.s1,.pt i.s1{fill:var(--s1);background:var(--s1)}
