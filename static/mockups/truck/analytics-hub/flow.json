@@ -239,7 +239,7 @@
     {
       "id": "cq2",
       "lane": "custo",
-      "label": "Onde está o dinheiro",
+      "label": "Custo por ativo",
       "frame": "q-custo-onde",
       "hint": "12 ativos somam metade do custo, 8 deles rodotrens de Água Clara"
     },
@@ -424,7 +424,7 @@
     {
       "id": "kq3",
       "lane": "pecas",
-      "label": "Dinheiro parado",
+      "label": "Estoque sem saída",
       "frame": "q-pecas-giro",
       "hint": "R$ 214 mil sem saída há 180 dias"
     },
