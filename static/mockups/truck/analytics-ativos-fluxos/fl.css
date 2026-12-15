@@ -284,3 +284,30 @@ html.navm .page{display:none}
 .chart .gl{font:600 11px Inter;fill:hsl(var(--muted-foreground))}
 .flkt em.g{border-left:1px dashed hsl(var(--muted-foreground))}
 .lgd .gk{border-top:1px dashed hsl(var(--muted-foreground))!important}
+/* a table inside a card fills the card: rows run edge to edge like the footer divider, the bar column takes what is left */
+.flfull,.flnat{width:calc(100% + 40px)!important;margin:0 -20px;table-layout:auto}
+.flfull th,.flfull td,.flnat th,.flnat td{white-space:nowrap;width:1%;padding-left:12px;padding-right:12px}
+.flfull th:first-child,.flfull td:first-child,.flnat th:first-child,.flnat td:first-child{padding-left:20px}
+.flfull th:last-child,.flfull td:last-child,.flnat th:last-child,.flnat td:last-child{padding-right:20px}
+.flfull .flgrow{width:auto}.flnat th:last-child,.flnat td:last-child{width:auto}
+.flfull td{vertical-align:middle;padding-top:10px;padding-bottom:10px}
+.flfull tr.flgh td{background:hsl(var(--muted)/.55);padding-top:7px;padding-bottom:7px;font-size:12.5px;cursor:default}
+.flfull tr.flgh b,.flpgh b{font-weight:600}.flfull tr.flgh span,.flpgh span{margin-left:6px;color:hsl(var(--muted-foreground));font-variant-numeric:tabular-nums}
+.flpv{font-weight:600;font-variant-numeric:tabular-nums;margin-right:8px}
+.flcbar{display:flex;align-items:center;gap:10px}.flcbar i{flex:1;height:6px;border-radius:3px;background:hsl(var(--muted))}
+.flcbar b{display:block;height:100%;border-radius:3px;background:hsl(var(--muted-foreground)/.55)}
+.flcbar>span{min-width:72px;text-align:right;font-variant-numeric:tabular-nums}
+.flpg{display:flex;flex-direction:column;align-items:stretch;align-self:stretch;margin:0 -20px;text-align:left}
+.flpgh{padding:7px 20px;background:hsl(var(--muted)/.55);font-size:12.5px}
+.flpg .flpr+.flpgh{margin-top:0}
+.flpg .flpr>.ic{grid-row:1/4}
+.flpg .flps{white-space:normal}
+.flpg .flcbar{margin-top:4px}
+.flfull td .mut{white-space:nowrap}
+.flcbar>em{font-style:normal;font-weight:400;font-size:13.5px;min-width:72px;text-align:right;font-variant-numeric:tabular-nums;color:hsl(var(--foreground))}
+.flpg .flcbar>em{font-size:12.5px;min-width:64px}
+.flpg .flpr{padding:12px 20px}
+.flfoot,.ph .flfoot{margin-left:-20px;margin-right:-20px}
+.flfull .flgrow .flbr i{flex:1;width:auto;max-width:none}
+.flfull .flgrow .flbr span{min-width:64px}
+.flfull td,.flfull td *{white-space:nowrap!important}

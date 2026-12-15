@@ -1123,21 +1123,21 @@ const confO=(r,dev)=>{const ph=dev==='phone';const W=ph?360:1120,H=ph?200:240;
 
 /* ---------- Idade e renovação ---------- */
 /* rodotrens above their renewal age (12 years): 3 Trans Ribas, 3 Própria */
-const ROD6=[['TRB1R12','Trans Ribas',2012,4,1.6],['TRB2R13','Trans Ribas',2013,4,1.4],['TRB3R14','Trans Ribas',2014,3,1.3],['SUZ9R12','Própria',2012,4,1.5],['SUZ8R13','Própria',2013,4,1.3],['SUZ7R14','Própria',2014,3,1.2]].map(x=>({pl:x[0],t:x[1],ano:x[2],par:x[3],cus:x[4],tipo:'Rodotrem'}));
+const ROD6=[['TRB1R12','Trans Ribas',2012,4,1.4],['TRB2R13','Trans Ribas',2013,4,1.3],['TRB4R13','Trans Ribas',2013,4,1.2],['TRB3R14','Trans Ribas',2014,3,1.1],['SUZ8R13','Própria',2013,3,1.1],['SUZ7R14','Própria',2014,3,0.9]].map(x=>({pl:x[0],t:x[1],ano:x[2],par:x[3],cus:x[4],tipo:'Rodotrem'}));
 const OLD=CAV.map(c=>({...c,tipo:'Cavalo'})).concat(ROD6);
 const TPL={Cavalo:'cavalos',Rodotrem:'rodotrens',Bitrem:'bitrens',Dolly:'dollies',Carreta:'carretas'};
 const avgPar=xs=>Math.round(xs.reduce((t,c)=>t+c.par,0)/xs.length*10)/10;
 const byT=xs=>{const m={};xs.forEach(c=>{m[c.t]=(m[c.t]||0)+1;});return Object.entries(m);};
 const young=(labels,vals,counts,split)=>labels.map((l,i)=>({l,v:vals[i],n:counts[i],sp:split(counts[i],i)}));
 const AGET=(()=>{
-  const cav=young(['0–1','1–2','2–3','3–4','4–5','5–6','6–7','7–8'],[3.6,4.0,4.4,4.8,5.3,5.6,6.4,7.1],[22,26,28,27,25,24,21,18],(n,i)=>[['Rodo Norte',[3,3,2,3,2,2,3,2][i]],['Rota Verde',[2,3,3,2,3,2,2,3][i]]]);
+  const cav=young(['0–1','1–2','2–3','3–4','4–5','5–6','6–7','7–8'],[3.6,4.0,4.4,4.8,5.3,5.6,6.4,7.1],[24,26,28,27,25,24,21,16],(n,i)=>[['Rodo Norte',[3,3,2,3,2,2,3,2][i]],['Rota Verde',[2,3,3,2,3,2,2,3][i]]]);
   const c89=OLD.filter(c=>c.tipo==='Cavalo'&&c.ano>=2017),c9=OLD.filter(c=>c.tipo==='Cavalo'&&c.ano<=2016);
   const L2=['0–2','2–4','4–6','6–8','8–10','10–12'],imp=(vals,counts)=>young(L2,vals,counts,n=>[['Própria',Math.round(n/3)]]);
   const r1214=ROD6.filter(c=>c.ano>=2013),r14=ROD6.filter(c=>c.ano<=2012);
   const old=(l,xs)=>({l,v:xs.length?avgPar(xs):0,n:xs.length,sp:byT(xs),old:1});
   return {
     Cavalo:{renew:8,max:10,ticks:[0,2,4,6,8,10],b:cav.concat([old('8–9',c89),old('9+',c9)])},
-    Rodotrem:{renew:12,max:5,ticks:[0,1,2,3,4,5],b:imp([1.5,1.7,2.0,2.3,2.6,3.0],[30,32,28,26,24,34]).concat([old('12–14',r1214),old('14+',r14)])},
+    Rodotrem:{renew:12,max:5,ticks:[0,1,2,3,4,5],b:imp([1.5,1.7,2.0,2.3,2.6,3.0],[34,34,30,26,22,28]).concat([old('12–14',r1214),old('14+',r14)])},
     Bitrem:{renew:12,max:5,ticks:[0,1,2,3,4,5],b:imp([1.4,1.6,1.9,2.2,2.5,2.9],[22,24,20,20,18,16]).concat([old('12–14',[]),old('14+',[])])},
     Dolly:{renew:12,max:5,ticks:[0,1,2,3,4,5],b:imp([1.2,1.4,1.6,1.8,2.1,2.4],[16,18,16,14,14,12]).concat([old('12–14',[]),old('14+',[])])},
     Carreta:{renew:12,max:5,ticks:[0,1,2,3,4,5],b:imp([1.5,1.8,2.0,2.4,2.7,3.1],[12,12,10,10,10,10]).concat([old('12–14',[]),old('14+',[])])}};})();
@@ -1161,8 +1161,17 @@ const ageChart=(ph,tp)=>{const T=AGET[tp],B=T.b,W=ph?360:1120,H=ph?240:290,pl=ph
 const typePick=(r,on)=>{const open=r.p.get('open'),go=tp=>nh(withP(r,{tp:tp===TOPTYPE?null:tp,open:null}));
   return `<span class="flpka"><span class="fc flselc" ${nh(withP(r,{open:open?null:'1'}))}>${on}${I('caret-down','s12')}</span>${open?`<div class="flmenu">${TYPES.map(tp=>{const n=aboveN(tp);return `<div class="flmi ${tp===on?'on':''}" ${go(tp)}><span>${tp}</span>${n?`<span class="mut">${n} acima</span>`:'<i></i>'}${tp===on?I('check','s14'):'<i></i>'}</div>`;}).join('')}</div>`:''}</span>`;};
 /* above the renewal age, by carrier and type */
+/* in-age average of corrective stops per type, from the age chart bands */
+const INAGE=tp=>{const ys=AGET[tp].b.filter(b=>!b.old);return Math.round(ys.reduce((a,b)=>a+b.v*b.n,0)/ys.reduce((a,b)=>a+b.n,0)*10)/10;};
 const OLDG=(()=>{const m=new Map();OLD.forEach(c=>{const k=c.t+'|'+c.tipo;if(!m.has(k))m.set(k,[]);m.get(k).push(c);});
-  return [...m].map(([k,xs])=>{const [t,tipo]=k.split('|'),anos=[...new Set(xs.map(c=>c.ano))].sort();return {t,tipo,n:xs.length,anos:anos.length===1?String(anos[0]):anos.length===2?`${anos[0]} e ${anos[1]}`:`${anos[0]} a ${anos[anos.length-1]}`,par:avgPar(xs),cus:Math.round(xs.reduce((a,c)=>a+c.cus,0))};}).sort((a,b)=>b.n-a.n);})();
+  return [...m].map(([k,xs])=>{const [t,tipo]=k.split('|'),anos=[...new Set(xs.map(c=>c.ano))].sort();return {t,tipo,n:xs.length,anos:anos.length===1?String(anos[0]):`${anos[0]} a ${anos[anos.length-1]}`,par:avgPar(xs),cus:Math.round(xs.reduce((a,c)=>a+c.cus,0))};}).sort((a,b)=>b.cus-a.cus);})();
+const OLDT=[...new Set(OLDG.map(g=>g.tipo))].map(tp=>({tp,n:OLD.filter(c=>c.tipo===tp).length,rows:OLDG.filter(g=>g.tipo===tp)}));
+const oldPct=g=>`+${Math.round((g.par/INAGE(g.tipo)-1)*100)}%`;
+const oldVs=(g,first)=>`<span class="mut">${oldPct(g)}${first?` vs ${TPL[g.tipo]} dentro da idade`:''}</span>`;
+const oldBar=g=>`<div class="flcbar"><i><b style="width:${Math.round(g.cus/Math.max(...OLDG.map(x=>x.cus))*100)}%"></b></i><em>R$ ${g.cus} mil</em></div>`;
+const oldTbl=()=>{const cols=[['Transportadora'],['Ativos','r'],['Anos de fabricação'],['Paradas corretivas'],['Custo a mais por mês','flgrow'],['','r flcar']];
+  return `<table class="tbl fltbl flfull"><thead><tr>${cols.map(c=>`<th class="${c[1]||''}">${c[0]}</th>`).join('')}</tr></thead><tbody>${OLDT.map(T=>`<tr class="flgh"><td colspan="${cols.length}"><b>${T.tp}</b><span>· ${T.n}</span></td></tr>${T.rows.map((g,i)=>`<tr class="clk" ${nv(`recorte?k=cav23&t=${g.t}`)}><td>${g.t}</td><td class="r">${g.n}</td><td>${g.anos}</td><td><b class="flpv">${PCT(g.par)}</b>${oldVs(g,i===0)}</td><td class="flgrow">${oldBar(g)}</td><td class="r flcar">${I('caret-right','s14')}</td></tr>`).join('')}`).join('')}</tbody></table>`;};
+const oldPh=()=>`<div class="flpg">${OLDT.map(T=>`<div class="flpgh"><b>${T.tp}</b><span>· ${T.n}</span></div>${T.rows.map((g,i)=>`<div class="flpr" ${nv(`recorte?k=cav23&t=${g.t}`)}><div class="flpt"><b>${g.t}</b><span>${g.n} ${TPL[g.tipo]} · ${g.anos}</span></div><div class="flps"><span class="flpv">${PCT(g.par)} paradas</span> ${oldVs(g,i===0)}</div><div class="flps">${oldBar(g)}</div>${I('caret-right','s16')}</div>`).join('')}`).join('')}</div>`;
 const OLDCUS=Math.round(OLD.reduce((a,c)=>a+c.cus,0));
 const idadeO=(r,dev)=>{const ph=dev==='phone',fixed=r.p.get('tipo'),tp=fixed||r.p.get('tp')||TOPTYPE;
   const cav=OLD.filter(c=>c.tipo==='Cavalo').length,rod=OLD.filter(c=>c.tipo==='Rodotrem').length;
@@ -1173,8 +1182,7 @@ const idadeO=(r,dev)=>{const ph=dev==='phone',fixed=r.p.get('tipo'),tp=fixed||r.
     {n:'Ativos acima da idade de renovação',v:String(OLD.length),u:'de 668',j:['d',`<span>Os ${cav} cavalos tiram <b>0,7 p.p.</b> da disponibilidade</span>`],def:'Idade de renovação de cada tipo, definida em Metas e alertas',alt:[]},
     {n:'Custo a mais desses ativos',v:'R$ '+OLDCUS,u:'mil por mês',j:['d','Contra a média dos mais novos do mesmo tipo'],def:'',alt:[]}],
   blocks:[{t:'Média de paradas corretivas por ativo no ano',right:pick,w:()=>ageChart(ph,tp),pt:titleP,p:()=>ageChart(1,tp)},
-    {t:'Ativos acima da idade por transportadora',foot:[`Ver os ${OLD.length} ativos`,nv('recorte?k=cav23')],w:()=>tblN([['Transportadora'],['Tipo'],['Ativos','r'],['Anos de fabricação'],['Média de paradas corretivas','r'],['Custo a mais por mês','r'],['','r']],OLDG.map(g=>({c:[g.t,g.tipo,String(g.n),g.anos,PCT(g.par),`R$ ${g.cus} mil`,I('caret-right','s14')],nav:`recorte?k=cav23&t=${g.t}`,cls:'clk'}))),
-      p:()=>plist(OLDG.map(g=>({a:`<b>${g.t}</b><span>${g.n} ${TPL[g.tipo]}</span>`,b:`<span class="mut">${g.anos} · R$ ${g.cus} mil por mês</span>`,nav:`recorte?k=cav23&t=${g.t}`})))}],
+    {t:'Ativos acima da idade por transportadora',foot:[`Ver os ${OLD.length} ativos`,nv('recorte?k=cav23')],w:oldTbl,p:oldPh}],
   rel:[['disp?by=tipo','Disponibilidade por tipo','Cavalos em 90,9%, abaixo do contrato','o efeito na disponibilidade','bars'],['conf','Confiabilidade','Freio dos rodotrens 2017 lidera as panes','falha que cresce com a idade','surv'],['tam','Utilização e tamanho da frota','17 ativos ociosos em 4 unidades','renovar sem crescer a frota','cap']],
   et:'A renovação aparece com a data de compra de cada ativo',eh:'Importe a carteira com o ano e a data de compra',ea:'Importar carteira',ei:'calendar-blank'};};
 
@@ -1192,7 +1200,7 @@ const tamO=(r,dev)=>{const ph=dev==='phone',by=r.p.get('by')||'u';const kset=by=
   k:[UTK,{n:'Km por ativo',v:'8.900',u:'km',tr:['down','3% vs 2025','1 a 13 de dezembro de 2025: 9.180 km','d'],j:['m','<span title="7.600 km contra 8.900 km da frota, 1 a 13 de dezembro">Km por ativo em Três Lagoas: 15% abaixo da frota</span>'],def:'Km rodados divididos pelos ativos da frota',alt:[]},
     {n:'Reserva',v:'12',u:'de 18 combinados',j:['d','<span>Falta em <b>2</b> unidades</span>'],def:'',alt:[]}],
   blocks:[{t:by==='tipo'?'Utilização por tipo':'Utilização por unidade',w:()=>`<div class="flcrow">${sg}${rankLgd(null,1)}</div>`+rank(prow,{min:55,max:95,ticks:[55,65,75,85,95],fy:v=>v+'%',ph}),p:()=>sg+rank(prow,{min:55,max:95,ticks:[],fy:v=>v+'%',ph:1})+rankLgd(null,1),table:!ph},
-    {t:'Ativos ociosos',sub:'Disponíveis e sem rodar há mais de 7 dias',foot:['Ver os 17 ativos ociosos',nv('recorte?k=ocio')],w:()=>recTbl({head:ociHead,noCaret:1},oc.map(o=>({...ociRow(o,Math.max(...OCIO.map(x=>x.d)),true),nav:`ficha?pl=${o.pl}`,cls:'clk'})),null),p:()=>plist(oc.map(o=>({...ociRow(o,Math.max(...OCIO.map(x=>x.d)),true),nav:`ficha?pl=${o.pl}`})))},
+    {t:'Ativos ociosos',sub:'Disponíveis e sem rodar há mais de 7 dias',foot:['Ver os 17 ativos ociosos',nv('recorte?k=ocio')],w:()=>recTbl({head:ociHead.map((h,i)=>i===1?[h[0],'flgrow',h[2]]:h),noCaret:1,full:1},oc.map(o=>({...ociRow(o,Math.max(...OCIO.map(x=>x.d)),true),nav:`ficha?pl=${o.pl}`,cls:'clk'})),null),p:()=>plist(oc.map(o=>({...ociRow(o,Math.max(...OCIO.map(x=>x.d)),true),nav:`ficha?pl=${o.pl}`})))},
     {t:by==='tipo'?'Km por ativo por tipo':'Km por ativo por unidade',w:()=>rankLgd()+rank(krow,{min:0,max:12000,ticks:[0,3000,6000,9000,12000],fy:fk,unit:'km',ph}),p:()=>rank(krow,{min:0,max:12000,ticks:[],fy:fk,unit:'km',ph:1})+rankLgd(),table:!ph},
     {t:'Reserva por unidade',w:()=>tblN([['Unidade'],['Ociosos','r'],['Reserva','r'],['Combinado','r'],['Situação']],RESV.map(x=>({c:[x[0],String(x[1]),String(x[2]),String(x[3]),x[2]>=x[3]?st_('ok','Completa'):x[2]===0?st_('d','Sem reserva'):st_('w',`Falta ${x[3]-x[2]}`)],cls:x[2]===0?'emph':''}))),p:()=>plist(RESV.map(x=>({a:`<b>${x[0]}</b><span>${x[2]} de ${x[3]}</span>`,b:x[2]>=x[3]?st_('ok','Completa'):x[2]===0?st_('d','Sem reserva'):st_('w',`Falta ${x[3]-x[2]}`)})))}],
   rel:[['idade','Idade e renovação','23 cavalos acima da idade de renovação','renovar sem crescer a frota','quad'],['disp?by=u','Disponibilidade por unidade','Água Clara é a unidade mais baixa','reserva que cobre parado','bars']],
@@ -1263,7 +1271,7 @@ const recNums=nums=>`<div class="fldv">${nums.map(n=>`<span><b>${n[0]}</b> ${n[1
 const recTbl=(o,rows,groups)=>{const head=o.head.concat(o.noCaret?[]:[['','r flcar',null]]);const cols='';
   const tr=x=>`<tr class="${x.cls||''}" ${nv(x.nav)}>${x.c.concat(o.noCaret?[]:[I('caret-right','s14')]).map((c,i)=>`<td class="${head[i][1]||''}">${c}</td>`).join('')}</tr>`;
   const body=groups?groups.map(g=>`<tr class="flgh"><td colspan="${head.length}"><b>${g.h}</b><span>${g.rows.length}</span></td></tr>${g.rows.map(tr).join('')}`).join(''):rows.map(tr).join('');
-  return `<table class="tbl fltbl flrt">${cols}<thead><tr>${head.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>`;};
+  return `<table class="tbl fltbl ${o.full?'flfull':'flrt'}">${cols}<thead><tr>${head.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>`;};
 const recAside=(a,ph)=>a?`<aside class="flas ${ph?'ph':''}"><b class="flast">${a.t}</b><p>${a.lead}</p><div class="flasr">${a.rows.map(x=>`<div><span>${x[0]}</span><span class="flasv">${x[1]}</span></div>`).join('')}</div>${a.note?`<span class="mut flasn">${a.note}</span>`:''}${a.rows2?`<span class="flass">${a.sub}</span><div class="flasr">${a.rows2.map(x=>`<div><span>${x[0]}</span><span class="flasv">${x[1]}</span></div>`).join('')}</div>`:''}<div class="flasa">${a.act}</div></aside>`:'';
 const recScreen=(r,dev,st)=>{const o=recO(r,dev,st),ph=dev==='phone',visited=st==='voltou'?'SUZ4E21':null,title=recTitle(r);
   const aside0=o.aside&&o.src.length&&st!=='vazio';
