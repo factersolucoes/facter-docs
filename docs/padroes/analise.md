@@ -164,6 +164,7 @@ Por que p.p.: o hub é lido por gestão e financeiro, onde "p.p." é o padrão e
   - "Ver como tabela";
   - faixa da variação normal quando ajuda.
 - **Toda tela com dados oferece "Ver como tabela".** Clicar num gráfico filtra a página (com chip removível), e arrastar no tempo foca um período.
+- **A tabela espelha o gráfico e troca no lugar.** "Ver como tabela" vira a tabela no mesmo cartão e o botão passa a "Ver como gráfico". No gráfico no tempo, uma linha por mês: Mês, os dois anos, Diferença (p.p. para porcentagem, % para valor, cor pelo significado e seta), a meta ou o contrato com alerta no mês fora dele e "O que aconteceu", com as faixas, decisões e pílulas do gráfico no mês em que começam. O mês aberto diz até que dia ("Dez · até o dia 13"). Números alinhados à direita com algarismos de mesma largura. "Baixar em Excel" no canto de cima, no padrão da seção 10. No celular, a tabela rola de lado com o Mês fixo. Onde já está: Disponibilidade da frota e Custo de manutenção por km, no mockup do hub.
 - **Estrelinha = o que o sistema encontrou ou respondeu** (insight, anotação, Perguntar); nunca em estado, botão comum ou novidade. Ícone de dica ou aviso comum é outro (ⓘ).
 - **Tamanho do insight, pelo alcance do que explica:**
   - **ponto** explica um número ou um ponto do gráfico: uma linha sob o número ou uma pílula no gráfico. Nunca abre no lugar. Clicar leva à página que explica (ex.: Variação do custo). A origem aparece ao passar o mouse, num balão claro;

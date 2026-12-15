@@ -634,7 +634,7 @@ const cel0=(s)=>{
   if(s==='loading') return `<div class="ph">${sk('100%',40,99)}${sk('100%',96,16)}${sk('100%',72,16)}${sk('100%',72,16)}</div>`;
   if(s==='erro') return `<div class="ph">${FX.empty({icon:'wifi-slash',title:'Sem conexão',hint:'Números de 14:32, atualizam quando a conexão voltar',action:'<span class="btn">Tentar de novo</span>'})}</div>`;
   if(s==='resaberto') return phM(AV,'aberto');
-  if(s==='attA'||s==='attB') return phM(AV,s);
+  if(s==='attA'||s==='attB'||s==='tabela') return phM(AV,s);
   if(s==='resumo'||s==='pilares'){const base=phM(AV,'padrao');
     if(s==='resumo') return base;
     return base.replace(/<\/div>$/,'')+`<div class="ovl bot"><div class="bsh"><i class="g"></i><div class="h"><h3>Pilares</h3></div><div class="b"><div class="pgr">${PILLARS.map(p=>`<span class="${p.k==='ativos'?'on':''}"><span class="ib">${I(p.i)}</span>${p.n}${p.off?'<i class="hs-dot"></i>':''}</span>`).join('')}<span><span class="ib">${I('database')}</span>Qualidade do dado</span><span><span class="ib">${I('target')}</span>Metas e alertas</span></div></div></div></div></div>`;}
@@ -903,7 +903,7 @@ const skM=fb=>ws(`${fb}<div class="sgc sk"><div class="sgh"><span class="sgi"></
 const pageM=(s,o)=>s==='loading'?skM(o.fb):['vazio','perm','erro'].includes(s)?page(s,null,o).replace(FB,o.fb):page(s,st=>sumM(o,st),o);
 const pmr=m=>`<div class="pmr"><span>${m.n}</span><b>${m.v}${m.u?(m.u==='%'?'':' ')+m.u:''}</b>${m.tr?trp(m.tr):''}<span class="mcj ${m.j[0]}">${st_(m.j[0],m.j[1])}</span></div>`;
 const phM=(o,s)=>s==='loading'?`<div class="ph">${sk('100%',40,99)}${sk('100%',64,16)}${sk('100%',150,16)}${sk('100%',90,16)}${sk('100%',200,16)}</div>`:s==='erro'?`<div class="ph">${FX.empty({icon:'wifi-slash',title:'Sem conexão',hint:'Números de 14:32, atualizam quando a conexão voltar',action:'<span class="btn">Tentar de novo</span>'})}</div>`:
-  `<div class="ph">${pctx(o.k,'resumo').replace(/<\/div>$/,`<span class="fc" title="${o.chip[1]}">${o.chip[0]}${I('caret-down','s12')}</span></div>`)}${heroX(o)}<div class="pml">${o.mrow.map(pmr).join('')}</div>${sgc({...o.rs,open:s==='aberto'})}${o.chartP()}<div class="pgh pgh2">Precisa de atenção</div><div class="phatt">${attBody(o,s,1)}</div>${quietL(o.quiet,1)}${pqs(o.k,o.qskip,o.qfix,o.qlist)}</div>`;
+  `<div class="ph">${pctx(o.k,'resumo').replace(/<\/div>$/,`<span class="fc" title="${o.chip[1]}">${o.chip[0]}${I('caret-down','s12')}</span></div>`)}${heroX(o)}<div class="pml">${o.mrow.map(pmr).join('')}</div>${sgc({...o.rs,open:s==='aberto'})}${o.chartP(s)}<div class="pgh pgh2">Precisa de atenção</div><div class="phatt">${attBody(o,s,1)}</div>${quietL(o.quiet,1)}${pqs(o.k,o.qskip,o.qfix,o.qlist)}</div>`;
 const pqs=(k,skip=[],fix=q=>q,list)=>`<div class="pqsec"><b class="pgh">Para entender melhor</b><div class="pqscroll">${(list||PIL(k).qs.filter(q=>!skip.includes(q[0])).map(fix)).map(q=>`<div class="qcard">${mini(MK[k][q[0]])}<span class="qn">${q[1]}</span><b title="${q[2]}">${q[2]}</b>${I('caret-right','s16')}</div>`).join('')}</div></div>`;
 const phChart=(t,svg,note)=>`<div class="isl p phc"><b class="ph3">${t}</b>${svg}${note?`<div class="annn">${SP}<span>${note}</span></div>`:''}</div>`;
 
@@ -911,8 +911,8 @@ const phChart=(t,svg,note)=>`<div class="isl p phc"><b class="ph3">${t}</b>${svg
 const CU={k:'custo',fb:FBM,fbSel:FBM.replace('1 a 13 de dezembro','Outubro a 13 de dezembro'),chip:['1–13 dez','1 a 13 de dezembro'],rs:RS,
   kpi:{...KM,j:null},j:['d','<span><b>4%</b> acima da meta de R$ 3,00</span>'],
   side:{n:'Previsão do custo de dezembro',v:'R$ 4,48 a 4,76 mi',s:'Pela média dos últimos 30 dias'},mrow:MROW,
-  chartW:s=>card('Custo de manutenção por km',annLgd+annChart({brush:s==='selecao'?{a:9,b:11}:null,pins:[{at:10,w:230,t:'<b>64</b> pneus a mais na chuva',ly:44}],spans:[{a:6,b:11,w:310,t:'Lona da Fras-le subiu 11% desde julho'}]}),{sub:s==='selecao'?'Arraste no gráfico para ver só um período na página toda':'',table:true}),
-  chartP:()=>phChart('Custo de manutenção por km',annChart({w:360,h:220,cats:M12.map(m=>m[0]),bands:false,refPos:'left',pins:[{at:10,w:210,t:'64 pneus a mais na chuva',lx:80,ly:20}]}),'Lona da Fras-le subiu 11% desde julho'),
+  chartW:s=>s==='tabela'?tabCard('Custo de manutenção por km',TAB_CU):card('Custo de manutenção por km',annLgd+annChart({brush:s==='selecao'?{a:9,b:11}:null,pins:[{at:10,w:230,t:'<b>64</b> pneus a mais na chuva',ly:44}],spans:[{a:6,b:11,w:310,t:'Lona da Fras-le subiu 11% desde julho'}]}),{sub:s==='selecao'?'Arraste no gráfico para ver só um período na página toda':'',table:true}),
+  chartP:s=>s==='tabela'?tabPh('Custo de manutenção por km',TAB_CU):phChart('Custo de manutenção por km',annChart({w:360,h:220,cats:M12.map(m=>m[0]),bands:false,refPos:'left',pins:[{at:10,w:210,t:'64 pneus a mais na chuva',lx:80,ly:20}]}),'Lona da Fras-le subiu 11% desde julho'),
   gap:{v:170,l:'R$ 170 mil'},exc:EXC,quiet:['2 em andamento','3 centros de custo para conferir com o SAP','Dentro da meta: garantia e serviços de terceiros'],
   qskip:['onde','garantia','sap'],qfix:q=>q[0]==='espera'?[q[0],q[1],'R$ 312 mil de hora parada esperando peça no mês',q[3]]:q[0]==='mudou'?[q[0],q[1],'Socorro passou R$ 50 mil da meta, com 4 chamados a mais da Rota Verde',q[3]]:q,
   et:'O custo aparece quando as primeiras OS tiverem peças e horas',eh:'Peças, horas da equipe e o valor cobrado pelos parceiros',ea:'Configurar orçamento e hora parada',ei:'currency-circle-dollar'};
@@ -920,6 +920,23 @@ const resA=s=>mk('custo','resumo')+sumM(CU,s==='vazio'?'nada':s)+(s==='periodo'?
 
 /* Ativos */
 const D26=[93.1,92.8,93.6,94.0,94.2,94.4,94.1,93.8,93.5,92.6,91.9,91.4],D25=[92.6,92.4,93.2,93.8,94.0,94.1,93.9,93.6,93.4,92.9,92.3,92.2],OWN25=[93.6,93.4,92.6,94.0,94.6,94.8,94.4,94.1,93.6,92.4,92.1,92.6];
+/* chart as a table, toggled in place: same months, 2026, 2025, difference, goal and what the chart marked */
+const fmtN=(v,d=1)=>v.toFixed(d).replace('.',',');
+const evc=e=>e[0]==='b'?`<span class="evc band">${e[1]}</span>`:e[0]==='d'?`<span class="evc dec">${I('flag','s12')}${e[1]}</span>`:`<span class="evc ins">${SP}${e[1]}</span>`;
+const yTab=(o,ph)=>{const rows=M12.map((m,i)=>{const a=o.a[i],b=o.b[i],[t,dir,tone]=o.diff(a,b),out=o.out(a);
+  return `<tr class="${i===11?'open':''}"><td class="mo">${i===11?`${m}<span class="mut sep"> · </span><span class="mut">até o dia 13</span>`:m}</td><td class="r">${o.f(a)}</td><td class="r mut">${o.f(b)}</td><td class="r"><span class="tdf ${tone}">${dir==='eq'?'<span class="treq">=</span>':I(TRI[dir],'s14')}${t}</span></td><td class="r ${out?'outg':''}"><span class="rg">${out?I('warning','s14'):''}${o.refT}</span></td><td><span class="evs">${(o.ev[i]||[]).map(evc).join('')}</span></td></tr>`;}).join('');
+  return `<div class="ytw ${ph?'ph':''}"><table class="tbl ytab"><thead><tr><th class="mo">Mês</th><th class="r">2026</th><th class="r">2025</th><th class="r">Diferença</th><th class="r">${o.refH}</th><th>O que aconteceu</th></tr></thead><tbody>${rows}</tbody></table></div>`;};
+const tabAct=`<span class="tbl-l xl">${I('download-simple','s14')}Baixar em Excel</span><span class="tbl-l">${I('chart-line','s14')}Ver como gráfico</span>`;
+const tabCard=(t,o)=>`<div class="isl p"><div class="ch"><div class="cht"><h3>${t}</h3></div><div class="cha tab2">${tabAct}</div></div>${yTab(o)}</div>`;
+const tabPh=(t,o)=>`<div class="isl p phc"><div class="pht"><b class="ph3">${t}</b><span class="tbl-l">${I('chart-line','s14')}Ver como gráfico</span></div>${yTab(o,1)}<span class="tbl-l xl phx">${I('download-simple','s14')}Baixar em Excel</span></div>`;
+const RAINM=[0,1,2,9,10,11];
+const evAdd=(base,extra)=>{const e={};M12.forEach((_,i)=>{const l=[];if(RAINM.includes(i))l.push(['b','Chuva']);(extra[i]||[]).forEach(x=>l.push(x));if(l.length)e[i]=l;});return e;};
+const TAB_AV={a:D26,b:D25,f:v=>fmtN(v)+'%',refH:'Contrato',refT:'93%',out:v=>v<93,
+  diff:(a,b)=>{const d=Math.round((a-b)*10)/10;return Math.abs(d)<0.05?['0 p.p.','eq','m']:[fmtN(Math.abs(d))+' p.p.',d>0?'up':'down',d>0?'ok':'d'];},
+  ev:evAdd(0,{9:[['i','Cavalos 2016–17 param o dobro']]})};
+const TAB_CU={a:C26,b:C25,f:v=>'R$ '+fmtN(v,2),refH:'Meta',refT:'R$ 3,00',out:v=>v>3,
+  diff:(a,b)=>{const d=Math.round((a/b-1)*1000)/10;return Math.abs(d)<0.05?['0%','eq','m']:[fmtN(Math.abs(d))+'%',d>0?'up':'down',d>0?'d':'ok'];},
+  ev:evAdd(0,{6:[['i','Lona da Fras-le subiu 11% desde julho']],7:[['d','Trocamos de recapadora']],10:[['i','64 pneus a mais na chuva']]})};
 const AV_FB=sc=>fbar([['1 a 13 de dezembro',1],['Todas as unidades'],['Todos os tipos']],{scope:sc});
 const avChart=(t,s26,s25,pin,span)=>card(t,`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class="n2"></i>2025</span><span><i class="bandk"></i>Chuva nas estradas internas</span><span class="lgi">${SP}O que explica a variação</span></div>`+annChart({min:88,max:96,ticks:[88,90,92,94,96],fy:t=>t+'%',s26,s25,ref:93,refLabel:'Contrato 93%',spanY:89,pins:pin?[{at:10,w:pin[1],t:pin[0],ly:24}]:[],spans:span?[{a:9,b:11,w:span[1],t:span[0],nb:1}]:[]}),{table:true});
 const avChartP=(t,s26,s25,pin,note)=>phChart(t,annChart({w:360,h:220,cats:M12.map(m=>m[0]),bands:false,refPos:'left',min:88,max:96,ticks:[88,90,92,94,96],fy:t=>t+'%',s26,s25,ref:93,refLabel:'Contrato 93%',pins:pin?[{at:10,w:230,t:pin,lx:60,ly:18}]:[]}),note);
@@ -932,8 +949,8 @@ const AV={k:'ativos',fb:AV_FB('tudo'),chip:['1–13 dez','1 a 13 de dezembro'],
   mrow:[{n:'Utilização da frota',v:'78',u:'%',tr:['down','3 p.p. vs 2025','3 pontos percentuais: era 81% de 1 a 13 de dezembro de 2025','d'],j:['w','<span><b>17</b> ativos ociosos há mais de 7 dias</span>'],def:'Dias rodando sobre dias disponíveis',alt:[]},
     {n:'Km entre falhas',v:'18.400',u:'km',tr:['up','6% vs 2025','1 a 13 de dezembro de 2025: 17.300 km','ok'],j:['d','<span><b>8%</b> abaixo da meta de 20 mil km</span>'],def:'Km rodados divididos pelas falhas do período',alt:[]},
     {n:'Idade média da frota',v:'6,1',u:'anos',tr:['up','5% vs 2025','13 de dezembro de 2025: 5,8 anos','d'],j:['m','Dentro da política de até 7 anos'],def:'Cavalos, carretas e dollies, pela data de compra',alt:[]}],
-  chartW:()=>avChart('Disponibilidade da frota',D26,D25,null,['Cavalos 2016–17 param o dobro',270]),
-  chartP:()=>avChartP('Disponibilidade da frota',D26,D25,null,'Cavalos 2016–17 param o dobro'),
+  chartW:s=>s==='tabela'?tabCard('Disponibilidade da frota',TAB_AV):avChart('Disponibilidade da frota',D26,D25,null,['Cavalos 2016–17 param o dobro',270]),
+  chartP:s=>s==='tabela'?tabPh('Disponibilidade da frota',TAB_AV):avChartP('Disponibilidade da frota',D26,D25,null,'Cavalos 2016–17 param o dobro'),
   exc:[{tone:'n',ic:'d',i:'calendar-blank',v:.7,d:'− 0,7 p.p.',u:'da disponibilidade',t:'23 cavalos acima da idade de renovação',c:'Tiram <b>0,7 p.p.</b> da disponibilidade',tip:'Custa R$ 61 mil por mês',age:'há 3 meses',a:'Ver os 23 cavalos'},
     {tone:'n',ic:'d',i:'package',v:.9,d:'− 0,9 p.p.',u:'da disponibilidade',t:'7 rodotrens da Rota Verde parados por lona',c:'Tiram <b>0,9 p.p.</b> da disponibilidade',tip:'Custa R$ 58 mil por mês',age:'há 2 semanas',a:'Ver os 7 rodotrens'},
     {tone:'n',ic:'w',i:'identification-card',v:.6,fut:1,d:'até − 0,6 p.p.',u:'em janeiro',t:'4 AETs vencem em 15 dias',c:'Podem tirar <b>0,6 p.p.</b> em janeiro',age:'há 2 dias',a:'Renovar as 4'}],

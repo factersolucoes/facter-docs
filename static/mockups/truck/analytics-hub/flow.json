@@ -92,6 +92,14 @@
       "state": "attB"
     },
     {
+      "id": "a0t",
+      "lane": "ativos",
+      "label": "Gráfico como tabela",
+      "frame": "ativos",
+      "state": "tabela",
+      "hint": "Mês, 2026, 2025, diferença, contrato e o que aconteceu"
+    },
+    {
       "id": "a0p",
       "lane": "ativos",
       "label": "Só a própria",
@@ -193,6 +201,13 @@
       "label": "Atenção B · principal e lista",
       "frame": "custo",
       "state": "attB"
+    },
+    {
+      "id": "c0t",
+      "lane": "custo",
+      "label": "Gráfico como tabela",
+      "frame": "custo",
+      "state": "tabela"
     },
     {
       "id": "c0h",
@@ -786,6 +801,13 @@
       "label": "Atenção B",
       "frame": "cel",
       "state": "attB"
+    },
+    {
+      "id": "m1t",
+      "lane": "cel",
+      "label": "Gráfico como tabela",
+      "frame": "cel",
+      "state": "tabela"
     },
     {
       "id": "m10",
