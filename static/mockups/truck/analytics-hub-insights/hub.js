@@ -905,7 +905,7 @@ const R={resA2,resA3,resA2C,resK,resA,resB,resAC,resBC,dec,decT,decC:(s)=>cel(s)
 
 /* ---------- support mockup: insight, exception and follow-up, for Custo in December ---------- */
 /* the insight mark: the sparkle in a small chip of the insight tone, the same everywhere */
-const SP=`<span class="isp">${I('sparkle','s12')}</span>`;
+const SP=`<span class="isp">${I('sparkle','s14')}</span>`;
 const KIND={ins:['kins','sparkle','Insight'],exc:['kexc','warning','Exceção'],acp:['kacp','flag','Acompanhamento']};
 const kd=k=>`<span class="kd ${KIND[k][0]}">${I(KIND[k][1],'s12')}${KIND[k][2]}</span>`;
 const AK=['exc','acp','exc','ins','acp'];
@@ -913,8 +913,8 @@ const listTag=()=>`<div class="isl p agl"><div class="ath"><h3>Onde agir</h3><sp
 const iHoje=()=>mk('custo','resumo')+ws(`${FBM}${heroA()}${listTag()}`);
 
 /* where an insight came from: period, how many records, how sure */
-const prov=(p)=>`<div class="prov"><span>${p.per}</span><span>${p.n}</span><span class="pvc ${p.low?'low':''}">${I(p.low?'warning':'check-circle','s12')}${p.low?'Poucos dados':'Alta confiança'}</span><span class="pl">Clique para ver os registros</span></div>`;
-const PV={pp:{per:'De 1 a 13 de dezembro, contra novembro',n:'212 OS e 64 pneus'},pn:{per:'Novembro de 2026',n:'64 pneus trocados a mais que em 2025'},fl:{per:'De setembro a dezembro',n:'9 notas da Fras-le',low:1}};
+const prov=(p)=>`<div class="prov"><b>${p.per}</b><span class="mut">${p.n} · ${p.low?'<em class="low">poucos dados</em>':'alta confiança'}</span>${lk('Ver os registros')}</div>`;
+const PV={pp:{per:'1 a 13 de dezembro, contra novembro',n:'212 OS e 64 pneus'},pn:{per:'Novembro de 2026',n:'64 pneus trocados a mais que em 2025'},fl:{per:'De setembro a dezembro',n:'9 notas da Fras-le',low:1}};
 const insLine=(hov)=>`<span class="mcj d">${st_('d','4% acima da meta')}</span><span class="nsl ${hov?'hov':''}">${SP}<span>Puxado por pneus e peças</span>${I('caret-right','s12')}${hov?prov(PV.pp):''}</span>`;
 const KMI={...KM,j:null};
 const cardI=(hero,hov)=>mcard(KMI,hero).replace(/(<div class="mcv">[^]*?<\/div>)/,`$1${insLine(hov)}`);
@@ -961,7 +961,7 @@ const iMarca=()=>mk('custo','resumo')+ws(`<div class="opt4">
   ${optCol('Anotação no gráfico',miniChart('Puxado por pneus e peças'))}
   ${optCol('Painel "Por que"',whyPanel)}
   ${optCol('Cartão, resposta do Perguntar',ansCard())}</div>
-  <div class="lowc">${optCol('Com poucos dados',`<div class="isl p lowr"><span class="nsl">${SP}<span>Lona da Fras-le subiu 11% em 3 meses</span>${I('caret-right','s12')}</span><span class="lowb" title="Só 9 notas no período">${I('warning','s12')}Poucos dados</span></div>`)}</div>`);
+  <div class="lowc">${optCol('Com poucos dados, ao passar o mouse',`<div class="isl p lowr"><span class="nsl hov">${SP}<span>Lona da Fras-le subiu 11% em 3 meses</span>${I('caret-right','s12')}${prov(PV.fl)}</span></div>`)}</div>`);
 const insCard=()=>insight({tone:'ins',t:'Pneus e peças explicam 83% da alta de dezembro',f:['Pneus + R$ 80 mil','Peças + R$ 70 mil'],v:'83%',a:'Ver a variação',m:'De 1 a 13 de dezembro · 212 OS · alta confiança'}).replace(/<span class="ich"><span[^>]*><\/span><\/span>/,`<span class="ich">${SP}</span>`);
 const iVer=()=>mk('custo','resumo')+ws(`<div class="opt2">${optCol('Insight · o sistema encontrou',insCard())}${optCol('Veredito · a decisão funcionou?',decIns('freio'))}</div><div class="opt2 sm2">${optCol('Veredito sem efeito claro',decIns('freioSem'))}${optCol('Veredito pior',decIns('rodizio'))}</div>`);
 const tomCell=(opt,dark)=>`<div class="tomc ${opt} ${dark?'drk':''}"><span class="optl">${dark?'Escuro':'Claro'}</span><span class="nsl">${SP}<span>Puxado por pneus e peças</span>${I('caret-right','s12')}</span><div class="ann">${SP}<span>64 pneus a mais na chuva</span></div>${insCard()}<div class="tomx"><span class="lk">Link comum${I('caret-right','s12')}</span><span class="cat"><i class="s1"></i>Peças</span><span class="cat"><i class="s3"></i>Pneus</span>${st_('ok','Dentro da meta')}</div></div>`;

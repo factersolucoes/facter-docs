@@ -999,3 +999,15 @@ fx-app.hub :is(h3,h4,b,span,p,div){text-wrap:pretty}
 .ask2 .ins3,.opt4 .ins3{grid-template-columns:28px minmax(0,1fr);align-items:start}.ask2 .ins3 .irt,.opt4 .ins3 .irt{grid-column:2;align-items:flex-start;text-align:left}.ask2 .ins3 .ime{white-space:normal}
 .ann span{white-space:nowrap}
 .exc.hov{box-shadow:var(--lift)}
+
+/* the mark is the sparkle alone, in the insight ink; no filled square */
+.isp,.lgd .lgi .isp{width:auto;height:auto;border-radius:0;background:none;color:hsl(var(--insight-ink));display:inline-flex}
+.ann{padding:0 10px 0 8px}
+.annn{padding:5px 10px 5px 8px}
+.nsl:hover>span:not(.isp),.nsl.hov>span:not(.isp){text-decoration:none}
+.nsl:hover>.ic,.nsl.hov>.ic{color:hsl(var(--foreground))}
+/* provenance: a light popover; the dark tooltip stays for chart values */
+.prov{background:hsl(var(--popover));color:hsl(var(--foreground));box-shadow:0 1px 2px hsl(233 30% 20%/.06),0 12px 32px -12px hsl(233 40% 25%/.28);border-radius:14px;padding:12px 14px;gap:4px;min-width:0;width:max-content;max-width:340px;white-space:nowrap;font-size:13px}
+.prov b{font-weight:600}.prov .mut{font-size:12.5px}.prov .low{font-style:normal;color:hsl(var(--warning-ink));font-weight:600}.prov .lk{margin-top:4px;font-size:12.5px}
+.lowc{max-width:none}.lowr{padding-bottom:16px}
+.lowc{max-width:560px}

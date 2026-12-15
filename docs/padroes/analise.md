@@ -120,9 +120,9 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
 - **Estrelinha = o que o sistema encontrou ou respondeu** (insight, anotação, Por que, Perguntar); nunca em estado, botão comum ou novidade. Ícone de dica ou aviso comum é outro (ⓘ).
 - **Assinatura do insight** (insight = o que o sistema encontrou):
   - **tom próprio `insight`,** violeta suave (`--insight`, `--insight-soft`, `--insight-ink`), que vira token do `@facter/ds-core`. Serve só para insight: nunca para marca, link, sucesso, perigo, alerta ou cor de categoria;
-  - **a estrelinha sempre num chip pequeno** desse tom, do mesmo tamanho em todo lugar;
+  - **a estrelinha sozinha,** na cor `--insight-ink`, do tamanho do texto, sem quadrado preenchido atrás. Na anotação do gráfico, ela vai dentro da pílula violeta bem suave;
   - **quatro formatos com a mesma marca:** frase sob o número; anotação no gráfico (pílula suave, linha fina até o ponto); cabeçalho do painel "Por que"; cartão (resposta do Perguntar, fundo violeta suave, sem borda);
-  - **ao passar o mouse, a origem:** período, quantos registros e a confiança ("212 OS · alta confiança", "poucos dados"). Clicar abre os registros;
+  - **ao passar o mouse, a origem num popover claro** (superfície de cartão, sombra suave, sem borda, sem ícones, numa linha cada): o período ("1 a 13 de dezembro, contra novembro"); em cinza, quantos registros e a confiança ("212 OS e 64 pneus · alta confiança", com "poucos dados" em âmbar); e "Ver os registros". O texto do insight não ganha sublinhado, só a seta. O tooltip escuro fica só para o valor de um ponto do gráfico;
   - sem degradê.
 - **Veredito não é insight:** o cartão do efeito de uma decisão tem a mesma forma, no tom do resultado (sucesso, perigo, neutro), sem violeta e sem estrelinha.
 
