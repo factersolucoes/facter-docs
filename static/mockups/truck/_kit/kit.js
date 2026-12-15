@@ -329,7 +329,7 @@ const q=new URLSearchParams(location.search), wanted=q.get('frame');
 if(!wanted) return;
 const root=document.documentElement;root.classList.add('fx-frame-mode');
 const css=document.createElement('style');
-css.textContent=`html.fx-frame-mode,html.fx-frame-mode body{background:transparent!important;margin:0!important;padding:0!important;min-width:0!important;overflow:hidden}
+css.textContent=`html.fx-frame-mode,html.fx-frame-mode body{background:transparent!important;margin:0!important;padding:0!important;min-width:0!important;overflow:${window.parent!==window?'hidden':'auto'}}
 html.fx-frame-mode:not(.fx-frame-ready) body{visibility:hidden}
 .fx-fm-off{display:none!important}
 .fx-fm-path{margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;max-width:none!important;min-width:0!important;width:max-content!important;display:block!important;gap:0!important;zoom:1!important}
