@@ -150,3 +150,16 @@ html.navm .page{display:none}
 .flpinp .isp{flex:none}
 .flk.ph .flkl{white-space:normal}
 .flins .sgh{cursor:default}
+/* insight pill of a ranking row: its own line under the row, never over a mark */
+.flkp{display:grid;grid-template-columns:170px minmax(0,1fr) 84px 18px;gap:12px;margin:-4px 0 4px;padding:0 6px}
+.flkpw{grid-column:2;position:relative;display:flex;align-items:flex-start;padding-left:var(--x);min-width:0}
+.flkld{position:absolute;left:var(--x);top:-6px;width:0;height:12px;border-left:1px solid hsl(var(--insight)/.6)}
+.flkpw .ann{margin-left:-6px;margin-top:6px;cursor:pointer;max-width:100%}
+.flkpw .ann:hover{background:hsl(var(--insight)/.22)}
+.flk.ph .flkp{grid-template-columns:minmax(0,1fr);padding:0 4px;margin:-2px 0 6px}
+.flk.ph .flkpw{grid-column:1;padding-left:0}
+.flk.ph .flkld{display:none}
+.flk.ph .flkpw .ann{margin:0;height:24px;font-size:12px}
+.flkld{left:var(--l)}
+.flkpw .ann{max-width:none;white-space:nowrap;flex:none}
+.flk.ph .flkpw .ann{max-width:100%;flex:0 1 auto}
