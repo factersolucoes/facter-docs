@@ -77,6 +77,21 @@
       "hint": "Todas as causas dos 1,6 p.p., mesmo a chuva"
     },
     {
+      "id": "a0a",
+      "lane": "ativos",
+      "label": "Atenção A · impacto como âncora",
+      "frame": "ativos",
+      "state": "attA",
+      "hint": "Ordem pelo impacto, barra na escala dos 1,6 p.p."
+    },
+    {
+      "id": "a0b",
+      "lane": "ativos",
+      "label": "Atenção B · principal e lista",
+      "frame": "ativos",
+      "state": "attB"
+    },
+    {
       "id": "a0p",
       "lane": "ativos",
       "label": "Só a própria",
@@ -163,6 +178,21 @@
       "frame": "custo",
       "state": "ok",
       "hint": "O que explica o mês, o número contra a meta com a previsão, o gráfico contra 2025"
+    },
+    {
+      "id": "c0a",
+      "lane": "ativos",
+      "label": "Atenção A · impacto como âncora",
+      "frame": "custo",
+      "state": "attA",
+      "hint": "Barra na escala dos R$ 170 mil"
+    },
+    {
+      "id": "c0b",
+      "lane": "ativos",
+      "label": "Atenção B · principal e lista",
+      "frame": "custo",
+      "state": "attB"
     },
     {
       "id": "c0h",
@@ -742,6 +772,20 @@
       "label": "O que explica, aberto",
       "frame": "cel",
       "state": "resaberto"
+    },
+    {
+      "id": "m1a",
+      "lane": "cel",
+      "label": "Atenção A",
+      "frame": "cel",
+      "state": "attA"
+    },
+    {
+      "id": "m1b",
+      "lane": "cel",
+      "label": "Atenção B",
+      "frame": "cel",
+      "state": "attB"
     },
     {
       "id": "m10",

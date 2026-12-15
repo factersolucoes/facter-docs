@@ -634,6 +634,7 @@ const cel0=(s)=>{
   if(s==='loading') return `<div class="ph">${sk('100%',40,99)}${sk('100%',96,16)}${sk('100%',72,16)}${sk('100%',72,16)}</div>`;
   if(s==='erro') return `<div class="ph">${FX.empty({icon:'wifi-slash',title:'Sem conexão',hint:'Números de 14:32, atualizam quando a conexão voltar',action:'<span class="btn">Tentar de novo</span>'})}</div>`;
   if(s==='resaberto') return phM(AV,'aberto');
+  if(s==='attA'||s==='attB') return phM(AV,s);
   if(s==='resumo'||s==='pilares'){const base=phM(AV,'padrao');
     if(s==='resumo') return base;
     return base.replace(/<\/div>$/,'')+`<div class="ovl bot"><div class="bsh"><i class="g"></i><div class="h"><h3>Pilares</h3></div><div class="b"><div class="pgr">${PILLARS.map(p=>`<span class="${p.k==='ativos'?'on':''}"><span class="ib">${I(p.i)}</span>${p.n}${p.off?'<i class="hs-dot"></i>':''}</span>`).join('')}<span><span class="ib">${I('database')}</span>Qualidade do dado</span><span><span class="ib">${I('target')}</span>Metas e alertas</span></div></div></div></div></div>`;}
@@ -870,8 +871,8 @@ const annLgd=`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class
 const chartI=(hl)=>card('O custo por km passa da meta desde outubro, como na chuva de 2025',annLgd+annChart({pins:[{at:10,w:230,t:'<b>64</b> pneus a mais na chuva',ly:44,hl}],spans:[{a:6,b:11,w:310,t:'Lona da Fras-le subiu 11% em 6 meses'}]}),{table:true});
 
 /* exception card: the sentence leads, the cost sits inside it in bold, then what solves it, then the specific action */
-const EXC=[{tone:'n',ic:'d',i:'package',t:'Falta lona de freio em Água Clara',c:'Rodotrens parados esperando a peça custaram <b>R$ 156 mil</b>',age:'há 6 semanas',a:'Ajustar o mínimo'},
-  {tone:'w',ic:'w',i:'arrows-clockwise',t:'Pneu recapado pela Ribas voltou a durar menos que o padrão',c:'Custa <b>R$ 14 mil</b> a mais por mês',tip:'Rodou menos de 30 mil km, o normal é 45 mil',age:'há 5 semanas',a:'Ver os pneus'}];
+const EXC=[{tone:'n',ic:'d',i:'package',v:70,d:'+ R$ 70 mil',u:'em dezembro',t:'Falta lona de freio em Água Clara',c:'Rodotrens parados esperando a peça custaram <b>R$ 156 mil</b>',age:'há 6 semanas',a:'Ajustar o mínimo'},
+  {tone:'w',ic:'w',i:'arrows-clockwise',v:14,d:'+ R$ 14 mil',u:'em dezembro',t:'Pneu recapado pela Ribas voltou a durar menos que o padrão',c:'Custa <b>R$ 14 mil</b> a mais por mês',tip:'Rodou menos de 30 mil km, o normal é 45 mil',age:'há 5 semanas',a:'Ver os pneus'}];
 const exc=(c,o={})=>`<div class="exc ${c.tone} ${o.hov?'hov':''} ${o.hl?'hl':''}"><div class="exh"><span class="ech ${c.ic}">${I(c.i,'s16')}</span><b class="ext" title="${c.t}">${c.t}</b></div><p class="exl ${c.tip?'tp':''}">${c.c}${c.tip?`<span class="trtip">${c.tip}</span>`:''}</p>${c.s?`<p class="exs">${c.s}</p>`:''}<div class="exf"><span class="mut">${c.age}</span><span class="exa"><span class="exg ${o.tap?'tap':''}" title="Vamos agir: marcar uma decisão">${I('flag','s14')}</span>${lk(c.a)}</span></div></div>`;
 const quiet=(n=2,hi)=>`<div class="youl"><span class="lk ${hi?'hi':''}">${n} em andamento${I('caret-right','s12')}</span><span class="dot">·</span><span class="lk">3 centros de custo para conferir com o SAP${I('caret-right','s12')}</span><span class="dot">·</span><span class="lk">Dentro da meta: garantia e serviços de terceiros${I('caret-right','s12')}</span></div>`;
 const YOUE=`<div class="youe">${I('check-circle','s18')}<div class="yet"><b>Nada novo precisa de atenção esta semana</b><span class="mut">Avisamos aqui quando algo sair da meta sem ninguém cuidando</span></div></div>`;
@@ -886,13 +887,23 @@ const sideM=o=>{const d=o.side,t=d.bar?d.bar.reduce((a,b)=>a+b[1],0):0;return `<
 const heroX=(o,x={})=>mcard({...o.kpi,sp:null,j:o.j},1,x.mh).replace(/^<div class="mc ([^"]*)"/,'<div class="mc hx $1"').replace(/<\/div>$/,sideM(o)+'</div>');
 const quietL=(xs,ph)=>`<div class="youl ${ph?'ph':''}">${xs.map(x=>`<span class="lk">${x}${I('caret-right','s12')}</span>`).join(ph?'':'<span class="dot">·</span>')}</div>`;
 const qcM=(o)=>{const P=PIL(o.k),orig=P.qs;P.qs=o.qlist||orig.filter(q=>!o.qskip.includes(q[0])).map(o.qfix||(q=>q));const h=qcards(o.k,HOVQ===o.k);P.qs=orig;return h;};
-const attM=(o,s)=>`<div class="yous"><div class="ath"><h3>Precisa de atenção</h3></div>${s==='nada'?YOUE:`<div class="you2 ${o.exc.length===2?'two':''}">${o.exc.map(c=>exc(c)).join('')}</div>`}${quietL(o.quiet)}</div>`;
+
+/* attention directions under review: A anchors on the impact, B leads with the largest and lists the rest */
+const exSort=o=>[...o.exc].sort((a,b)=>(a.fut?1:0)-(b.fut?1:0)||b.v-a.v);
+const ibar=(c,g)=>`<span class="ibar ${c.fut?'fut':''}" title="${c.d} de ${g.l}"><i style="width:${Math.min(100,c.v/g.v*100).toFixed(1)}%"></i></span>`;
+const eimp=(c)=>`<div class="eim"><b class="eimp">${c.d}</b>${c.u?`<span class="mut">${c.u}</span>`:''}</div>`;
+const exAct=(c,show)=>`<span class="exa"><span class="exg ${show?'on':''}" title="Vamos agir: marcar uma decisão">${I('flag','s14')}</span>${lk(c.a)}</span>`;
+const excA=(c,g)=>`<div class="exc ${c.tone} ea ${c.fut?'fut':''}"><div class="exh"><span class="ech ${c.ic}">${I(c.i,'s16')}</span><b class="ext" title="${c.t}">${c.t}</b></div>${eimp(c)}${ibar(c,g)}<div class="exf"><span class="mut">${c.age}</span>${exAct(c)}</div></div>`;
+const attA=o=>`<div class="you2 ${o.exc.length===2?'two':''}">${exSort(o).map(c=>excA(c,o.gap)).join('')}</div>`;
+const attB=o=>{const [m,...r]=exSort(o);return `<div class="exm ${m.fut?'fut':''}"><div class="exmt"><div class="exh"><span class="ech ${m.ic}">${I(m.i,'s16')}</span><b class="ext" title="${m.t}">${m.t}</b></div><span class="mut">${m.age}</span></div><div class="exmi">${eimp(m)}<div class="ibw">${ibar(m,o.gap)}<span class="cap">de ${o.gap.l}</span></div></div>${exAct(m,1)}</div>${r.length?`<div class="exrs">${r.map(c=>`<div class="exr ${c.fut?'fut':''}"><span class="ech ${c.ic}">${I(c.i,'s14')}</span><b class="ext" title="${c.t}">${c.t}</b><b class="eimp">${c.d}${c.fut?` <span class="mut">${c.u}</span>`:''}</b>${ibar(c,o.gap)}${exAct(c)}</div>`).join('')}</div>`:''}`;};
+const attBody=(o,s,ph)=>s==='nada'?YOUE:s==='attA'?attA(o):s==='attB'?attB(o):ph?o.exc.map(c=>exc(c)).join(''):`<div class="you2 ${o.exc.length===2?'two':''}">${o.exc.map(c=>exc(c)).join('')}</div>`;
+const attM=(o,s)=>`<div class="yous"><div class="ath"><h3>Precisa de atenção</h3></div>${attBody(o,s)}${quietL(o.quiet)}</div>`;
 const sumM=(o,s)=>ws(`${s==='selecao'&&o.fbSel?o.fbSel:o.fb}<i class="ntm"></i><div class="mhero one">${heroX(o,{mh:s==='hover'})}</div><div class="mrow2 ${o.mrow.length===2?'two':''}">${o.mrow.map(m=>mcard(m)).join('')}</div>${sgc({...o.rs,open:s==='aberto'})}${o.chartW(s)}${attM(o,s)}${qcM(o)}`);
 const skM=fb=>ws(`${fb}<div class="sgc sk"><div class="sgh"><span class="sgi"></span><div class="sgt"><i class="skv" style="width:55%"></i><i class="skv sm" style="width:25%"></i></div></div></div><div class="mhero">${mcard0({n:'',sk:1},1)}<div class="mproj">${sk(150,14)}${sk(220,30)}${sk(170,12)}</div></div><div class="mrow2">${[0,1,2].map(()=>mcard0({n:'',sk:1})).join('')}</div><div class="isl p">${sk(380,18)}<div style="height:16px"></div>${sk('100%',250,12)}</div><div class="you2 two">${[0,1].map(()=>`<div class="exc">${sk('60%',18)}${sk('85%',14)}${sk('45%',12)}</div>`).join('')}</div>`);
 const pageM=(s,o)=>s==='loading'?skM(o.fb):['vazio','perm','erro'].includes(s)?page(s,null,o).replace(FB,o.fb):page(s,st=>sumM(o,st),o);
 const pmr=m=>`<div class="pmr"><span>${m.n}</span><b>${m.v}${m.u?(m.u==='%'?'':' ')+m.u:''}</b>${m.tr?trp(m.tr):''}<span class="mcj ${m.j[0]}">${st_(m.j[0],m.j[1])}</span></div>`;
 const phM=(o,s)=>s==='loading'?`<div class="ph">${sk('100%',40,99)}${sk('100%',64,16)}${sk('100%',150,16)}${sk('100%',90,16)}${sk('100%',200,16)}</div>`:s==='erro'?`<div class="ph">${FX.empty({icon:'wifi-slash',title:'Sem conexão',hint:'Números de 14:32, atualizam quando a conexão voltar',action:'<span class="btn">Tentar de novo</span>'})}</div>`:
-  `<div class="ph">${pctx(o.k,'resumo').replace(/<\/div>$/,`<span class="fc" title="${o.chip[1]}">${o.chip[0]}${I('caret-down','s12')}</span></div>`)}${heroX(o)}<div class="pml">${o.mrow.map(pmr).join('')}</div>${sgc({...o.rs,open:s==='aberto'})}${o.chartP()}<div class="pgh pgh2">Precisa de atenção</div>${s==='nada'?YOUE:o.exc.map(c=>exc(c)).join('')}${quietL(o.quiet,1)}${pqs(o.k,o.qskip,o.qfix,o.qlist)}</div>`;
+  `<div class="ph">${pctx(o.k,'resumo').replace(/<\/div>$/,`<span class="fc" title="${o.chip[1]}">${o.chip[0]}${I('caret-down','s12')}</span></div>`)}${heroX(o)}<div class="pml">${o.mrow.map(pmr).join('')}</div>${sgc({...o.rs,open:s==='aberto'})}${o.chartP()}<div class="pgh pgh2">Precisa de atenção</div><div class="phatt">${attBody(o,s,1)}</div>${quietL(o.quiet,1)}${pqs(o.k,o.qskip,o.qfix,o.qlist)}</div>`;
 const pqs=(k,skip=[],fix=q=>q,list)=>`<div class="pqsec"><b class="pgh">Para entender melhor</b><div class="pqscroll">${(list||PIL(k).qs.filter(q=>!skip.includes(q[0])).map(fix)).map(q=>`<div class="qcard">${mini(MK[k][q[0]])}<span class="qn">${q[1]}</span><b title="${q[2]}">${q[2]}</b>${I('caret-right','s16')}</div>`).join('')}</div></div>`;
 const phChart=(t,svg,note)=>`<div class="isl p phc"><b class="ph3">${t}</b>${svg}${note?`<div class="annn">${SP}<span>${note}</span></div>`:''}</div>`;
 
@@ -902,7 +913,7 @@ const CU={k:'custo',fb:FBM,fbSel:FBM.replace('1 a 13 de dezembro','Outubro a 13 
   side:{n:'Previsão do custo de dezembro',v:'R$ 4,48 a 4,76 mi',s:'Pela média dos últimos 30 dias'},mrow:MROW,
   chartW:s=>card('O custo por km passa da meta desde outubro, como na chuva de 2025',annLgd+annChart({brush:s==='selecao'?{a:9,b:11}:null,pins:[{at:10,w:230,t:'<b>64</b> pneus a mais na chuva',ly:44}],spans:[{a:6,b:11,w:310,t:'Lona da Fras-le subiu 11% em 6 meses'}]}),{sub:s==='selecao'?'Arraste no gráfico para ver só um período na página toda':'',table:true}),
   chartP:()=>phChart('Custo por km acima da meta desde outubro',annChart({w:360,h:220,cats:M12.map(m=>m[0]),bands:false,refPos:'left',pins:[{at:10,w:210,t:'64 pneus a mais na chuva',lx:80,ly:20}]}),'Lona da Fras-le subiu 11% em 6 meses'),
-  exc:EXC,quiet:['2 em andamento','3 centros de custo para conferir com o SAP','Dentro da meta: garantia e serviços de terceiros'],
+  gap:{v:170,l:'R$ 170 mil'},exc:EXC,quiet:['2 em andamento','3 centros de custo para conferir com o SAP','Dentro da meta: garantia e serviços de terceiros'],
   qskip:['onde','garantia','sap'],qfix:q=>q[0]==='espera'?[q[0],q[1],'R$ 312 mil de hora parada esperando peça no mês',q[3]]:q[0]==='mudou'?[q[0],q[1],'Socorro passou R$ 50 mil da meta, com 4 chamados a mais da Rota Verde',q[3]]:q,
   et:'O custo aparece quando as primeiras OS tiverem peças e horas',eh:'Peças, horas da equipe e o valor cobrado pelos parceiros',ea:'Configurar orçamento e hora parada',ei:'currency-circle-dollar'};
 const resA=s=>mk('custo','resumo')+sumM(CU,s==='vazio'?'nada':s)+(s==='periodo'?`<div class="pop perp" style="left:250px;top:116px">${perBody()}</div>`:'');
@@ -923,10 +934,10 @@ const AV={k:'ativos',fb:AV_FB('tudo'),chip:['1–13 dez','1 a 13 de dezembro'],
     {n:'Idade média da frota',v:'6,1',u:'anos',tr:['up','5% vs 2025','13 de dezembro de 2025: 5,8 anos','d'],j:['m','Dentro da política de até 7 anos'],def:'Cavalos, carretas e dollies, pela data de compra',alt:[]}],
   chartW:()=>avChart('Disponibilidade abaixo do contrato desde outubro, pior que na chuva de 2025',D26,D25,null,['Cavalos 2016–17 param o dobro',270]),
   chartP:()=>avChartP('Disponibilidade abaixo do contrato desde outubro',D26,D25,null,'Cavalos 2016–17 param o dobro'),
-  exc:[{tone:'n',ic:'d',i:'calendar-blank',t:'23 cavalos acima da idade de renovação',c:'Tiram <b>0,7 p.p.</b> da disponibilidade',tip:'Custa R$ 61 mil por mês',age:'há 3 meses',a:'Ver os 23'},
-    {tone:'n',ic:'d',i:'package',t:'7 rodotrens da Rota Verde parados por lona',c:'Tiram <b>0,9 p.p.</b> da disponibilidade',tip:'Custa R$ 58 mil por mês',age:'há 2 semanas',a:'Ver os 7'},
-    {tone:'n',ic:'w',i:'identification-card',t:'4 AETs vencem em 15 dias',c:'Podem tirar <b>0,6 p.p.</b> em janeiro',age:'há 2 dias',a:'Renovar as 4'}],
-  quiet:['2 em andamento','Dentro da meta: conjuntos, pneus e documentos'],
+  exc:[{tone:'n',ic:'d',i:'calendar-blank',v:.7,d:'− 0,7 p.p.',u:'da disponibilidade',t:'23 cavalos acima da idade de renovação',c:'Tiram <b>0,7 p.p.</b> da disponibilidade',tip:'Custa R$ 61 mil por mês',age:'há 3 meses',a:'Ver os 23'},
+    {tone:'n',ic:'d',i:'package',v:.9,d:'− 0,9 p.p.',u:'da disponibilidade',t:'7 rodotrens da Rota Verde parados por lona',c:'Tiram <b>0,9 p.p.</b> da disponibilidade',tip:'Custa R$ 58 mil por mês',age:'há 2 semanas',a:'Ver os 7'},
+    {tone:'n',ic:'w',i:'identification-card',v:.6,fut:1,d:'até − 0,6 p.p.',u:'em janeiro',t:'4 AETs vencem em 15 dias',c:'Podem tirar <b>0,6 p.p.</b> em janeiro',age:'há 2 dias',a:'Renovar as 4'}],
+  gap:{v:1.6,l:'1,6 p.p.'},quiet:['2 em andamento','Dentro da meta: conjuntos, pneus e documentos'],
   qlist:[['disp','Disponibilidade por transportadora','Rota Verde em 88,2%, a mais baixa da frota'],['trocar','Idade e renovação','Cavalos de 2016 e 2017 param o dobro dos mais novos'],['quebra','Confiabilidade','Freio dos rodotrens 2017 lidera as panes'],['tamanho','Utilização e tamanho da frota','17 ativos ociosos em 4 unidades']],
   qskip:['trocar','multa'],
   et:'A carteira aparece quando houver ativos cadastrados',eh:'Cadastre os veículos ou importe a carteira',ea:'Cadastrar ativos',ei:'truck'};
@@ -940,7 +951,7 @@ const AVP={...AV,fb:AV_FB('propria'),
     {...AV.mrow[1],v:'21.300',tr:['up','9% vs 2025','1 a 13 de dezembro de 2025: 19.500 km','ok'],j:['ok','<span><b>7%</b> acima da meta de 20 mil km</span>']},
     {...AV.mrow[2],v:'5,4',tr:['up','4% vs 2025','13 de dezembro de 2025: 5,2 anos','d']}],
   chartW:()=>avChart('Disponibilidade da própria caiu menos na chuva que em 2025',OWN12,OWN25,['Lona em estoque desde junho',230]),
-  exc:[{tone:'n',ic:'d',i:'calendar-blank',t:'4 cavalos acima da idade de renovação',c:'Tiram <b>0,5 p.p.</b> da disponibilidade',tip:'Custa R$ 9 mil por mês',age:'há 3 meses',a:'Ver os 4'}],
+  exc:[{tone:'n',ic:'d',i:'calendar-blank',v:.5,d:'− 0,5 p.p.',u:'da disponibilidade',t:'4 cavalos acima da idade de renovação',c:'Tiram <b>0,5 p.p.</b> da disponibilidade',tip:'Custa R$ 9 mil por mês',age:'há 3 meses',a:'Ver os 4'}],
   quiet:['1 em andamento','Dentro da meta: conjuntos, pneus e documentos']};
 const BR=[{l:'Pneus',d:'+ R$ 80 mil',up:1,c:'28 pneus a mais na chuva, 8 da Recauchutadora Ribas',acts:[{t:'Pneu da Recauchutadora Ribas volta antes de 30 mil km',st:'voltou',sd:'Resolvido em 10/10, voltou em novembro',a:'Ver os pneus'}]},
   {l:'Peças',d:'+ R$ 70 mil',up:1,c:'Lona de freio comprada às pressas, com o ativo parado',acts:[{t:'Lona de freio falta em Água Clara',st:'novo',sd:'Ninguém pegou ainda',a:'Ajustar o mínimo'},{t:'Lona da Fras-le subiu 11% em 6 meses',st:'novo',sd:'Ninguém pegou ainda',a:'Ver as notas'}]},
