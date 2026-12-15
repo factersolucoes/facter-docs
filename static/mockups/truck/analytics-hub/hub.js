@@ -193,14 +193,14 @@ const table=(head,rows,o={})=>`<table class="tbl ${o.cls||''}"><thead><tr>${head
 /* ranking of one measure: label, bar on one zero-based scale, value with the secondary value muted */
 /* how to read an unfamiliar chart type: one text per type for the whole product, never the conclusion (same as the flows page) */
 /* how to read: the info sits in the card header; hover or focus shows numbered callouts on the real chart, a click pins them */
-const CHART_GUIDES={ponte:{n:'a ponte',ann:v=>[`Referência: ${v.ref}`,v.step,`Total: ${v.tot}`],foot:v=>`Os degraus somam a diferença: ${v.diff}.`},
-  pontos:{n:'o gráfico de pontos',ann:v=>[`${v.who} em 2026: ${v.now}`,`Em 2025: ${v.ly}`].concat(v.ref?[v.ref]:[]),foot:()=>'Quanto mais à direita, melhor.'}};
+const CHART_GUIDES={ponte:{n:'a ponte',ann:v=>[{role:'Referência',detail:v.ref},{role:'Quanto cada grupo muda',detail:v.step},{role:'Total',detail:v.tot}],foot:v=>`Somando os grupos, o custo fica ${v.diff}.`},
+  pontos:{n:'o gráfico de pontos',ann:v=>[{role:'2026',detail:`${v.who}, ${v.now}`},{role:'2025',detail:v.ly}].concat(v.ref?[v.ref]:[]),foot:()=>'Quanto mais à direita, melhor.'}};
 const cgIcon=k=>`<span class="cgi" tabindex="0" role="button" aria-label="Como ler ${CHART_GUIDES[k].n}">${I('info','s16')}</span>`;
-const cgMark=(m,x,y,side)=>`<span class="cgm ${side||'dn'}" style="left:${x}%;${y!=null?`top:${y}%`:''}"><b>${m.n}</b><span class="cgc">${m.t}</span></span>`;
+const cgMark=(m,x,y,side)=>`<span class="cgm ${side||'dn'}" style="left:${x}%;${y!=null?`top:${y}%`:''}"><b>${m.n}</b><span class="cgc"><b>${m.t.role}</b><span>${m.t.detail}</span></span></span>`;
 const cgMarks=(k,v)=>CHART_GUIDES[k].ann(v).map((t,i)=>({n:i+1,t}));
-const CG_PROJ={ref:'novembro, R$ 4,21 mi',at:'Pneus',step:'Pneus somam R$ 180 mil',tot:'dezembro provável, R$ 4,62 mi',diff:'+ R$ 410 mil'},CG_DAYS={ref:'1 a 13 de novembro, R$ 1,86 mi',at:'Pneus',step:'Pneus somam R$ 80 mil',tot:'1 a 13 de dezembro, R$ 2,04 mi',diff:'+ R$ 180 mil'};
+const CG_PROJ={ref:'novembro, R$ 4,21 mi',at:'Pneus',step:'Pneus somam R$ 180 mil ao custo',tot:'dezembro provável, R$ 4,62 mi',diff:'R$ 410 mil acima de novembro'},CG_DAYS={ref:'1 a 13 de novembro, R$ 1,86 mi',at:'Pneus',step:'Pneus somam R$ 80 mil ao custo',tot:'1 a 13 de dezembro, R$ 2,04 mi',diff:'R$ 180 mil acima dos mesmos dias de novembro'};
 const cgCard=(t,k,v,body,o={})=>card(t,body,{...o,right:`${o.right||''}<span class="cghint">${CHART_GUIDES[k].foot(v)}</span>${cgIcon(k)}`,cls:`cgcard ${o.cls||''}`});
-const CG_RV={who:'Rota Verde',now:'88,2%',ly:'91,6%',ref:'Contrato dela: 94%'};
+const CG_RV={who:'Rota Verde',now:'88,2%',ly:'91,6%',ref:{role:'Contrato',detail:'dela, 94%'}};
 const blist=(rows,o={})=>{const mx=o.max||Math.max(...rows.map(r=>r.v));return `<div class="bl">${rows.map(r=>`<div class="blr ${r.emph?'emph':''} ${r.nav?'clk':''}"><span class="bll">${r.l}</span><span class="blt"><span class="btk"><i style="width:${(r.v/mx*100).toFixed(1)}%"></i></span></span><span class="blv">${r.d}${r.s?`<span class="mut"> · ${r.s}</span>`:''}</span>${r.nav?I('caret-right','s14'):'<span></span>'}</div>`).join('')}</div>`;};
 const more=t=>`<div class="tmore"><span class="lk">${t}${I('caret-right','s12')}</span></div>`;
 const act=(t,body,o={})=>`<div class="isl p"><div class="ch"><div class="cht"><h3>${t}</h3>${o.sub?`<span class="sub">${o.sub}</span>`:''}</div><div class="cha"><span class="tbl-l">${I('download-simple','s14')}Exportar planilha</span></div></div>${body}</div>`;
