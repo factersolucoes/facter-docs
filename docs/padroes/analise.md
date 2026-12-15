@@ -117,18 +117,19 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
   - "Ver como tabela";
   - faixa da variação normal quando ajuda.
 - **Toda tela com dados oferece "Ver como tabela".** Clicar num gráfico filtra a página (com chip removível), e arrastar no tempo foca um período.
-- **Estrelinha = o que o sistema encontrou ou respondeu** (insight, anotação, Por que, Perguntar); nunca em estado, botão comum ou novidade. Ícone de dica ou aviso comum é outro (ⓘ).
+- **Estrelinha = o que o sistema encontrou ou respondeu** (insight, anotação, Perguntar); nunca em estado, botão comum ou novidade. Ícone de dica ou aviso comum é outro (ⓘ).
 - **Assinatura do insight** (insight = o que o sistema encontrou):
   - **tom próprio `insight`,** violeta suave (`--insight`, `--insight-soft`, `--insight-ink`), que vira token do `@facter/ds-core`. Serve só para insight: nunca para marca, link, sucesso, perigo, alerta ou cor de categoria;
-  - **a estrelinha sozinha,** na cor `--insight-ink`, do tamanho do texto, sem quadrado preenchido atrás. Na anotação do gráfico, ela vai dentro da pílula violeta bem suave;
-  - **quatro formatos com a mesma marca:** frase sob o número; anotação no gráfico (pílula suave, linha fina até o ponto); cabeçalho do painel "Por que"; cartão (resposta do Perguntar, fundo violeta suave, sem borda);
-  - **ao passar o mouse, a origem num popover claro** (superfície de cartão, sombra suave, sem borda, sem ícones, numa linha cada): o período ("1 a 13 de dezembro, contra novembro"); em cinza, quantos registros e a confiança ("212 OS e 64 pneus · alta confiança", com "poucos dados" em âmbar); e "Ver os registros". O texto do insight não ganha sublinhado, só a seta. O tooltip escuro fica só para o valor de um ponto do gráfico;
+  - **nos ponteiros (legenda, pílula do gráfico, pílula do topo), a estrelinha sozinha,** na cor `--insight-ink`, do tamanho do texto, sem quadrado preenchido atrás;
+  - **o componente do insight é o `SuggestionCard` do DS com `tone="insight"`,** sem componente novo: fundo violeta suave, borda suave em baixa opacidade, chip com a estrelinha, o título com a conclusão, o subtítulo com a origem (período e quantos registros, "poucos dados" em âmbar quando for o caso), "Ver detalhes" e a seta que gira. Abre no lugar, com as partes e "Ver os registros". No indicador, fica dentro do cartão do número, logo abaixo do julgamento;
+  - **a anotação no gráfico continua uma pílula suave** com a estrelinha e uma linha fina até o ponto. Clicar abre o `SuggestionCard` dela logo abaixo do gráfico;
+  - **sem link solto ("✦ texto ›") e sem painel "Por que" separado.** O tooltip escuro fica só para o valor de um ponto do gráfico;
   - sem degradê.
 - **Expandir e reunir** (evolução dos insights do v1, sem azul e sem lâmpada):
-  - **o insight abre no lugar,** em toda tela: a seta gira e o cartão cresce com suavidade, mostrando as partes com valor e "Ver os registros". Substitui o painel "Por que" separado;
-  - **uma pílula na barra do topo reúne os insights da tela** ("✦ 3 insights nesta página", "✦ 3 insights nesta OS"), em violeta suave. Abre um painel claro com cada insight, onde ele mora e a origem. Clicar leva até ele e o destaca por um instante. No celular, a pílula mostra só a contagem e abre como folha de baixo;
+  - **o insight abre no lugar,** em toda tela: é o próprio `SuggestionCard`;
+  - **uma pílula na barra do topo reúne os insights da tela** ("✦ 3 insights nesta página", "✦ 3 insights nesta OS"), em violeta suave. Abre um painel claro com um `SuggestionCard` fechado por insight. Clicar leva até ele e o destaca por um instante. No celular, a pílula mostra só a contagem e abre como folha de baixo;
   - **sem botão flutuante,** nem em tela de operação.
-- **Veredito não é insight:** o cartão do efeito de uma decisão tem a mesma forma, no tom do resultado (sucesso, perigo, neutro), sem violeta e sem estrelinha.
+- **Veredito não é insight:** o cartão do efeito de uma decisão é o cartão de resultado, no tom do resultado (sucesso, perigo, neutro), sem violeta e sem estrelinha.
 
 ## 8. Técnicas de análise
 
@@ -161,7 +162,7 @@ O nome técnico nunca aparece na tela; aparece a pergunta que a técnica respond
   - **quando esqueceram,** "Vimos mudanças que podem ter efeito", para acompanhar depois.
 - **A marca numerada aparece em todo gráfico do número afetado.**
 - **O efeito compara o antes e o depois contra o mesmo período do ano anterior** e conclui: melhorou, sem efeito claro, piorou ou ainda é cedo.
-- **O resultado vem num cartão de veredito** (a forma do cartão de insight, no tom do resultado, sem violeta e sem estrelinha):
+- **O resultado vem num cartão de veredito** (no tom do resultado, sem violeta e sem estrelinha):
   - um ícone no tom do resultado;
   - a conclusão como título;
   - dois fatos;

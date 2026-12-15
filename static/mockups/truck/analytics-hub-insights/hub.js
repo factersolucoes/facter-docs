@@ -904,7 +904,7 @@ const resA2C=s=>mk('custo','resumo')+`<div class="ph">${pctx('custo','resumo')}$
 const R={resA2,resA3,resA2C,resK,resA,resB,resAC,resBC,dec,decT,decC:(s)=>cel(s),rel,relSave:(s)=>rel(s),relDet:(s)=>rel(s),relCopy:(s)=>rel(s),relC,ativos:ativosR,atv,custo:custoR,cst,ofi:ofiR,ofp,prev:prevR,pvp,pecas:pecasR,pcp,parc:parcR,pap,drill,ficha,ent,cfg,cel,celFix};
 
 /* ---------- support mockup: insight, exception and follow-up, for Custo in December ---------- */
-/* the insight mark: the sparkle in a small chip of the insight tone, the same everywhere */
+/* the insight mark on pointers (legend, chart pill): the sparkle alone in the insight ink */
 const SP=`<span class="isp">${I('sparkle','s14')}</span>`;
 const KIND={ins:['kins','sparkle','Insight'],exc:['kexc','warning','Exceção'],acp:['kacp','flag','Acompanhamento']};
 const kd=k=>`<span class="kd ${KIND[k][0]}">${I(KIND[k][1],'s12')}${KIND[k][2]}</span>`;
@@ -912,15 +912,16 @@ const AK=['exc','acp','exc','ins','acp'];
 const listTag=()=>`<div class="isl p agl"><div class="ath"><h3>Onde agir</h3><span class="sub">Do que mais custa</span></div><div class="agr agh"><span>Por mês</span><span>O que acontece</span><span>Situação</span><span></span></div>${AGIR.map((r,i)=>agirRow(r).replace('<div class="agm">',`<div class="agm">${kd(AK[i])}`)).join('')}</div>${confLine}${okLine}`;
 const iHoje=()=>mk('custo','resumo')+ws(`${FBM}${heroA()}${listTag()}`);
 
-/* where an insight came from: period, how many records, how sure */
-const prov=(p)=>`<div class="prov"><b>${p.per}</b><span class="mut">${p.n} · ${p.low?'<em class="low">poucos dados</em>':'alta confiança'}</span>${lk('Ver os registros')}</div>`;
-const PV={pp:{per:'1 a 13 de dezembro, contra novembro',n:'212 OS e 64 pneus'},pn:{per:'Novembro de 2026',n:'64 pneus trocados a mais que em 2025'},fl:{per:'De setembro a dezembro',n:'9 notas da Fras-le',low:1}};
-const insLine=(hov)=>`<span class="mcj d">${st_('d','4% acima da meta')}</span><span class="nsl ${hov?'hov':''}">${SP}<span>Puxado por pneus e peças</span>${I('caret-right','s12')}${hov?prov(PV.pp):''}</span>`;
+/* the insight is the DS SuggestionCard with tone="insight": header row (chip, title, subtitle, label, chevron), content opens in place */
+const sgc=(o)=>`<div class="sgc ${o.open?'open':''} ${o.hl?'hl':''} ${o.cls||''}"><div class="sgh ${o.hov?'hov':''}"><span class="sgi">${I('sparkle','s16')}</span><div class="sgt"><b title="${o.t}">${o.t}</b><span title="${o.s.replace(/<[^>]+>/g,'')}">${o.s}</span></div><span class="sgl">${o.open?'Ocultar':(o.lbl||'Ver detalhes')}</span>${I('caret-right','s14')}</div>${o.open?`<div class="sgb"><div class="sgls">${o.rows.map(r=>`<div class="sgr"><span>${r[0]}</span><b class="${r[1][0]==='+'?'up':''}">${r[1]}</b><span class="mut" title="${r[2]}">${r[2]}</span></div>`).join('')}</div><div class="sgf">${lk(o.foot||'Ver os registros')}</div></div>`:''}</div>`;
+const PP={t:'Pneus e peças explicam 83% da alta',s:'1 a 13 de dezembro, contra novembro · 212 OS',rows:[['Pneus','+ R$ 80 mil','28 pneus a mais na chuva'],['Peças','+ R$ 70 mil','Lona comprada às pressas'],['Socorro','+ R$ 50 mil','4 chamados a mais'],['Mão de obra','− R$ 30 mil','Menos hora extra']]};
+const PN={t:'64 pneus a mais na chuva',s:'Novembro de 2026, contra novembro de 2025 · 380 trocas',rows:[['Rodotrens','+ 41 pneus','Estradas internas de Três Lagoas'],['Bitrens','+ 23 pneus','Estradas internas de Água Clara']]};
+const PF={t:'Lona da Fras-le subiu 11% em 3 meses',s:'Setembro a dezembro · 9 notas · <em class="low">poucos dados</em>',rows:[['Setembro','R$ 412','por jogo'],['Dezembro','R$ 458','por jogo']],foot:'Ver as notas'};
 const KMI={...KM,j:null};
-const cardI=(hero,hov)=>mcard(KMI,hero).replace(/(<div class="mcv">[^]*?<\/div>)/,`$1${insLine(hov)}`);
-const heroI=()=>`<div class="mhero">${cardI(1)}<div class="mproj"><span class="mcn">Dezembro deve fechar entre</span><b>R$ 4,48 e 4,76 mi</b><span class="mcs">Pelo ritmo dos últimos 30 dias</span></div></div><div class="mrow2">${MROW.map(m=>mcard(m)).join('')}</div>`;
+const cardI=(hero,open)=>mcard(KMI,hero).replace(/(<div class="mcv">[^]*?<\/div>)/,`$1<span class="mcj d">${st_('d','4% acima da meta')}</span>`).replace(`<span class="mcs">${KM.s}</span>`,`<span class="mcs">${KM.s}</span>${sgc({...PP,open,cls:'inmc'})}`);
+const heroI=(open)=>`<div class="mhero">${cardI(1,open)}<div class="mproj"><span class="mcn">Dezembro deve fechar entre</span><b>R$ 4,48 e 4,76 mi</b><span class="mcs">Pelo ritmo dos últimos 30 dias</span></div></div><div class="mrow2">${MROW.map(m=>mcard(m)).join('')}</div>`;
 
-/* chart notes drawn on the series: a pinned point with its explanation, and a span under the months it covers */
+/* chart pointers: a soft pill on the point; clicking it opens its SuggestionCard under the chart */
 const annFO=(x,y,w,t,cls='')=>`<foreignObject x="${x}" y="${y}" width="${w}" height="28"><div class="ann ${cls}">${SP}<span>${t}</span></div></foreignObject>`;
 const annChart=(o={})=>{const W=o.w||1120,H=o.h||260,pl=48,pb=26,pt=12,min=2.6,max=3.4;
   const x=i=>pl+(W-pl-12)*i/11,y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
@@ -932,7 +933,7 @@ const annChart=(o={})=>{const W=o.w||1120,H=o.h||260,pl=48,pb=26,pt=12,min=2.6,m
     a+=`<path class="anns" d="M${x0} ${yy-5}V${yy}H${x1}V${yy-5}"/>`+annFO(s.lx??x1-s.w,yy-34,s.w,s.t,'end');});
   return svg.replace('</svg>',a+'</svg>');};
 const annLgd=`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class="n2"></i>2025</span><span><i class="bandk"></i>Chuva nas estradas internas</span><span class="lgi">${SP}O que explica a variação</span></div>`;
-const chartI=()=>card('Acima da meta desde outubro, como na chuva de 2025',annLgd+annChart({pins:[{at:10,w:230,t:'64 pneus a mais na chuva',ly:44}],spans:[{a:8,b:11,w:310,t:'Lona da Fras-le subiu 11% em 3 meses'}]}),{sub:'Custo de manutenção por km, contra o mesmo mês de 2025',table:true});
+const chartI=(hl)=>card('Acima da meta desde outubro, como na chuva de 2025',annLgd+annChart({pins:[{at:10,w:230,t:'64 pneus a mais na chuva',ly:44,hl}],spans:[{a:8,b:11,w:310,t:'Lona da Fras-le subiu 11% em 3 meses'}]})+(hl?`<div class="undc">${sgc({...PN,open:1,hl:1})}</div>`:''),{sub:'Custo de manutenção por km, contra o mesmo mês de 2025',table:true});
 
 /* exception card: the sentence leads, the cost sits inside it in bold, then what solves it, then the specific action */
 const EXC=[{tone:'n',ic:'d',i:'package',t:'Falta lona de freio em Água Clara',c:'Rodotrens parados esperando a peça custaram <b>R$ 156 mil</b> este mês',s:'8 jogos em estoque resolvem e se pagam em 9 dias',age:'há 6 semanas',a:'Ajustar o mínimo'},
@@ -944,27 +945,20 @@ const you2=(empty)=>`<div class="yous"><div class="ath"><h3>Precisa de você</h3
 const iSep=()=>mk('custo','resumo')+ws(`${FBM}${heroI()}${chartI()}${you2()}${QC2(['onde','garantia','sap'])}`);
 const iVazio=()=>mk('custo','resumo')+ws(`${FBM}${heroI()}${chartI()}${you2(1)}${QC2(['onde','garantia','sap'])}`);
 
-/* three places for the same explanation */
-const WHY=[['Pneus','+ R$ 80 mil','28 pneus a mais na chuva'],['Peças','+ R$ 70 mil','Lona de freio comprada às pressas'],['Socorro','+ R$ 50 mil','4 chamados a mais da Rota Verde'],['Mão de obra','− R$ 30 mil','Menos hora extra']];
-const whyPanel=`<div class="whyp"><div class="whh">${SP}<b class="wht">Por que está 4% acima da meta</b></div><div class="whb"><span class="mut">De 1 a 13 de dezembro, contra novembro</span>${WHY.map(w=>`<div class="whr"><span>${w[0]}</span><b class="${w[1][0]==='+'?'up':''}">${w[1]}</b><span class="mut" title="${w[2]}">${w[2]}</span></div>`).join('')}${lk('Ver a variação completa')}</div></div>`;
+/* two places for the same explanation */
 const optCol=(l,body)=>`<div class="optc"><span class="optl">${l}</span>${body}</div>`;
-const miniChart=(t)=>card('Acima da meta desde outubro',`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class="n2"></i>2025</span></div>`+annChart({w:320,h:230,cats:M12.map(m=>m[0]),bands:false,refPos:'left',pins:[{at:11,w:230,t,lx:30,ly:24}]}));
-const iOpc=()=>mk('custo','resumo')+ws(`<div class="opt3">
-  ${optCol('A · Frase sob o número',cardI(0))}
-  ${optCol('B · Anotação no gráfico',miniChart('Puxado por pneus e peças'))}
-  ${optCol('C · Painel ao clicar no número',`<div class="optc3">${mcard({...KM,j:['d','4% acima da meta']},0).replace('<b>R$ 3,12</b>','<b class="tapn">R$ 3,12</b>')}${whyPanel}</div>`)}</div>`);
+const miniChart=(t,hl)=>card('Acima da meta desde outubro',`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class="n2"></i>2025</span></div>`+annChart({w:560,h:230,cats:M12,bands:false,refPos:'left',pins:[{at:11,w:230,t,lx:250,ly:24,hl}]})+(hl?`<div class="undc">${sgc({...PP,open:1,hl:1})}</div>`:''));
+const iOpc=()=>mk('custo','resumo')+ws(`<div class="opt2">
+  ${optCol('A · No cartão do número',cardI(0,1))}
+  ${optCol('B · Anotação no gráfico, clicada',miniChart('Pneus e peças explicam 83%',1))}</div>`);
 
-/* the insight signature: four formats, one mark; insight against verdict; two candidate tones */
-const ansCard=()=>`<div class="ask2"><div class="q">${I('sparkle','s14')}<span>Por que o custo subiu em dezembro?</span></div>${insight({tone:'ins',t:'Pneus e peças explicam 83% da alta de dezembro',f:['Pneus + R$ 80 mil','Peças + R$ 70 mil'],a:'Ver a variação',m:'De 1 a 13 de dezembro · 212 OS · alta confiança'}).replace(/<span class="ich"><span[^>]*><\/span><\/span>/,`<span class="ich">${SP}</span>`)}</div>`;
-const iMarca=()=>mk('custo','resumo')+ws(`<div class="opt4">
-  ${optCol('Frase sob o número, ao passar o mouse',cardI(0,1))}
-  ${optCol('Anotação no gráfico',miniChart('Puxado por pneus e peças'))}
-  ${optCol('Painel "Por que"',whyPanel)}
-  ${optCol('Cartão, resposta do Perguntar',ansCard())}</div>
-  <div class="lowc">${optCol('Com poucos dados, ao passar o mouse',`<div class="isl p lowr"><span class="nsl hov">${SP}<span>Lona da Fras-le subiu 11% em 3 meses</span>${I('caret-right','s12')}${prov(PV.fl)}</span></div>`)}</div>`);
-const insCard=()=>insight({tone:'ins',t:'Pneus e peças explicam 83% da alta de dezembro',f:['Pneus + R$ 80 mil','Peças + R$ 70 mil'],v:'83%',a:'Ver a variação',m:'De 1 a 13 de dezembro · 212 OS · alta confiança'}).replace(/<span class="ich"><span[^>]*><\/span><\/span>/,`<span class="ich">${SP}</span>`);
-const iVer=()=>mk('custo','resumo')+ws(`<div class="opt2">${optCol('Insight · o sistema encontrou',insCard())}${optCol('Veredito · a decisão funcionou?',decIns('freio'))}</div><div class="opt2 sm2">${optCol('Veredito sem efeito claro',decIns('freioSem'))}${optCol('Veredito pior',decIns('rodizio'))}</div>`);
-const tomCell=(opt,dark)=>`<div class="tomc ${opt} ${dark?'drk':''}"><span class="optl">${dark?'Escuro':'Claro'}</span><span class="nsl">${SP}<span>Puxado por pneus e peças</span>${I('caret-right','s12')}</span><div class="ann">${SP}<span>64 pneus a mais na chuva</span></div>${insCard()}<div class="tomx"><span class="lk">Link comum${I('caret-right','s12')}</span><span class="cat"><i class="s1"></i>Peças</span><span class="cat"><i class="s3"></i>Pneus</span>${st_('ok','Dentro da meta')}</div></div>`;
+/* the insight signature: the SuggestionCard in the insight tone; insight against verdict; two candidate tones */
+const iMarca=()=>mk('custo','resumo')+ws(`<div class="opt3">
+  ${optCol('Fechado',sgc(PP)+`<span class="optl sp">Ao passar o mouse</span>`+sgc({...PP,hov:1})+`<span class="optl sp">Com poucos dados</span>`+sgc(PF))}
+  ${optCol('Aberto',sgc({...PP,open:1}))}
+  ${optCol('Resposta do Perguntar',`<div class="ask2"><div class="q">${I('sparkle','s14')}<span>Por que o custo subiu em dezembro?</span></div>${sgc({...PP,open:1})}</div>`)}</div>`);
+const iVer=()=>mk('custo','resumo')+ws(`<div class="opt2">${optCol('Insight · o sistema encontrou',sgc({...PP,open:1}))}${optCol('Veredito · a decisão funcionou?',decIns('freio'))}</div><div class="opt2 sm2">${optCol('Veredito sem efeito claro',decIns('freioSem'))}${optCol('Veredito pior',decIns('rodizio'))}</div>`);
+const tomCell=(opt,dark)=>`<div class="tomc ${opt} ${dark?'drk':''}"><span class="optl">${dark?'Escuro':'Claro'}</span>${sgc(PP)}${sgc(PN)}<div class="ann">${SP}<span>64 pneus a mais na chuva</span></div><div class="tomx"><span class="lk">Link comum${I('caret-right','s12')}</span><span class="cat"><i class="s1"></i>Peças</span><span class="cat"><i class="s3"></i>Pneus</span>${st_('ok','Dentro da meta')}</div></div>`;
 const iTom=()=>mk('custo','resumo')+ws(`<div class="tomg">${[['tomA','A · Violeta azulado'],['tomB','B · Violeta rosado']].map(([o,l])=>`<div class="tomo"><b class="tomh">${l}</b><div class="tomp">${tomCell(o,0)}${tomCell(o,1)}</div></div>`).join('')}</div>`);
 
 /* the life of an exception, on the phone */
@@ -977,31 +971,22 @@ const iVida=s=>{
 const quietPh=(n,hi)=>`<div class="youl ph"><span class="lk ${hi?'hi':''}">${n} em andamento${I('caret-right','s12')}</span><span class="lk">3 centros de custo para conferir com o SAP${I('caret-right','s12')}</span><span class="lk">Dentro da meta: garantia e serviços de fora${I('caret-right','s12')}</span></div>`;
 
 /* section 2 on the phone */
-const iCel=s=>mk('custo','resumo')+`<div class="ph">${pctx('custo','resumo')}${mcard({...KMI,sp:null},1).replace(/(<div class="mcv">[^]*?<\/div>)/,`$1${insLine()}`)}<div class="isl p phc"><b class="ph3">Acima da meta desde outubro</b>${annChart({w:360,h:220,cats:M12.map(m=>m[0]),bands:false,refPos:'left',pins:[{at:10,w:210,t:'64 pneus a mais na chuva',lx:80,ly:20}]})}<div class="annn">${SP}<span>Lona da Fras-le subiu 11% em 3 meses</span></div></div><div class="pgh pgh2">Precisa de você</div>${s==='vazio'?YOUE:EXC.map(c=>exc(c)).join('')}${quietPh(2)}</div>`;
-Object.assign(R,{iHoje,iSep,iVazio,iOpc,iVida,iCel,iMarca,iVer,iTom});
+const iCel=s=>mk('custo','resumo')+`<div class="ph">${pctx('custo','resumo')}${cardI(1).replace(/<div class="mcg">[^]*?<\/span><\/div>/,'')}<div class="isl p phc"><b class="ph3">Acima da meta desde outubro</b>${annChart({w:360,h:220,cats:M12.map(m=>m[0]),bands:false,refPos:'left',pins:[{at:10,w:210,t:'64 pneus a mais na chuva',lx:80,ly:20}]})}<div class="annn">${SP}<span>Lona da Fras-le subiu 11% em 3 meses</span></div></div><div class="pgh pgh2">Precisa de você</div>${s==='vazio'?YOUE:EXC.map(c=>exc(c)).join('')}${quietPh(2)}</div>`;
 
-/* ---------- 8: expand in place, gather per page, float on operational screens ---------- */
-const XP=[['Pneus','+ R$ 80 mil','28 pneus a mais na chuva'],['Peças','+ R$ 70 mil','Lona de freio comprada às pressas'],['Socorro','+ R$ 50 mil','4 chamados a mais da Rota Verde'],['Mão de obra','− R$ 30 mil','Menos hora extra que em novembro']];
-const xpList=`<div class="xpl">${XP.map(r=>`<div class="xpr"><span>${r[0]}</span><b class="${r[1][0]==='+'?'up':''}">${r[1]}</b><span class="mut" title="${r[2]}">${r[2]}</span></div>`).join('')}<span class="xpf"><span class="mut">1 a 13 de dezembro, contra novembro · 212 OS</span>${lk('Ver os registros')}</span></div>`;
-const xpLine=open=>`<span class="mcj d">${st_('d','4% acima da meta')}</span><span class="nsl xp ${open?'open':''}">${SP}<span>Puxado por pneus e peças</span>${I('caret-right','s12')}</span>${open?xpList:''}`;
-const iExp=s=>{const open=s==='aberto';return mk('custo','resumo')+ws(`${FBM}<div class="mhero">${mcard(KMI,1).replace(/(<div class="mcv">[^]*?<\/div>)/,`$1${xpLine(open)}`)}<div class="mproj"><span class="mcn">Dezembro deve fechar entre</span><b>R$ 4,48 e 4,76 mi</b><span class="mcs">Pelo ritmo dos últimos 30 dias</span></div></div><div class="mrow2">${MROW.map(m=>mcard(m)).join('')}</div>`);};
-
-const PAGEI=[{t:'Puxado por pneus e peças',w:'No custo por km',p:'1 a 13 de dezembro · 212 OS e 64 pneus · alta confiança'},
-  {t:'64 pneus a mais na chuva',w:'No gráfico, em novembro',p:'Novembro de 2026 · 64 pneus trocados · alta confiança'},
-  {t:'Lona da Fras-le subiu 11% em 3 meses',w:'No gráfico, de setembro a dezembro',p:'9 notas da Fras-le · <em class="low">poucos dados</em>'}];
+/* ---------- 8: expand in place, gather per screen ---------- */
+const iExp=s=>mk('custo','resumo')+ws(`${FBM}${heroI(s==='aberto')}`);
 const tbp=(open,l='3 insights nesta página',cls='')=>`<span class="tbp ${cls} ${open?'on':''}">${SP}${l}${I('caret-down','s12')}</span>`;
-const iList=(items,o={})=>`<div class="ilst">${items.map((x,i)=>`<div class="ili ${o.hov===i?'hov':''}">${SP}<div class="ilt"><b title="${x.t}">${x.t}</b>${x.w?`<span class="ilw">${x.w}</span>`:''}<span class="mut">${x.p}</span></div>${I('caret-right','s12')}</div>`).join('')}</div>`;
-const chartHL=hl=>card('Acima da meta desde outubro, como na chuva de 2025',annLgd+annChart({pins:[{at:10,w:230,t:'64 pneus a mais na chuva',ly:44,hl}],spans:[{a:8,b:11,w:310,t:'Lona da Fras-le subiu 11% em 3 meses'}]}),{sub:'Custo de manutenção por km, contra o mesmo mês de 2025',table:true});
-const iPag=s=>mk('custo','resumo')+ws(`${tbp(s==='aberto')}${FBM}${heroI()}${chartHL(s==='destaque')}`)+(s==='aberto'?`<div class="pop ipan">${iList(PAGEI,{hov:1})}</div>`:'');
-
-const OSI=[{t:'Parada há 2 dias esperando peça',p:'Desde 13/12 às 9h10 · pedido de peça 1180'},{t:'Mesmo defeito voltou em 40 dias',p:'OS 4655, de 05/11 · freio do eixo 2'},{t:'Mão de obra 30% acima do padrão do serviço',p:'12 h contra 9 h em 48 OS iguais · alta confiança'}];
+const iPag=s=>mk('custo','resumo')+ws(`${tbp(s==='aberto')}${FBM}${s==='destaque'?'':heroI()}${chartI(s==='destaque')}`)+(s==='aberto'?`<div class="pop ipan">${sgc({...PP,open:1})}${sgc(PN)}${sgc(PF)}</div>`:'');
+const OSI=[{t:'Parada há 2 dias esperando peça',s:'Desde 13/12 às 9h10 · pedido de peça 1180',rows:[['Pedido 1180','13/12, 9h12','Jogo de lona de freio'],['Compra','Aguardando','Sem fornecedor escolhido']],foot:'Ver o pedido'},
+  {t:'Mesmo defeito voltou em 40 dias',s:'OS 4655, de 05/11 · freio do eixo 2',rows:[]},
+  {t:'Mão de obra 30% acima do padrão',s:'12 h contra 9 h em 48 OS iguais · alta confiança',rows:[]}];
 const osBody=ph=>`<div class="osh isl p"><div class="osr"><span class="plt2">SUZ4E21</span><b>Volvo FH 540 · Rodotrem</b>${st_('w','Esperando peça')}</div><div class="osm">${[['Entrada','13/12, 9h10'],['Box','3'],['Responsável','Paulo Souza'],['Km na entrada','412.380']].slice(0,ph?3:4).map(f=>`<span><em>${f[0]}</em><b>${f[1]}</b></span>`).join('')}</div></div>
   <div class="isl p"><b class="osst">Serviços</b>${[['Freio, trocar lona do eixo 2','w','Pausado, esperando peça'],['Revisão da suspensão','ok','Concluído'],['Troca de óleo e filtros','ok','Concluído']].map(r=>`<div class="osv"><span>${r[0]}</span>${st_(r[1],r[2])}</div>`).join('')}</div>
   <div class="isl p"><b class="osst">Peças</b><div class="osv"><span>Jogo de lona de freio · pedido 1180</span><span class="mut">Aguardando compra</span></div></div>`;
-const osPanel=`<div class="pop ipan ospan">${iList(OSI)}</div>`;
-const iOS=s=>`${tbp(s==='aberto','3 insights nesta OS')}<div class="osw">${osBody()}</div>`+(s==='aberto'?osPanel:'');
-const iOSC=s=>`${tbp(s==='aberto','3',' sm')}<div class="ph">${osBody(1)}</div>`+(s==='aberto'?`<div class="ovl bot"><div class="bsh front"><i class="g"></i><div class="h iph">${SP}<h3>3 insights nesta OS</h3></div><div class="b">${iList(OSI)}</div></div></div>`:'');
-Object.assign(R,{iExp,iPag,iOS,iOSC});
+const osList=()=>OSI.map((x,i)=>sgc({...x,open:i===0})).join('');
+const iOS=s=>`${tbp(s==='aberto','3 insights nesta OS')}<div class="osw">${osBody()}</div>`+(s==='aberto'?`<div class="pop ipan ospan">${osList()}</div>`:'');
+const iOSC=s=>`${tbp(s==='aberto','3',' sm')}<div class="ph">${osBody(1)}</div>`+(s==='aberto'?`<div class="ovl bot"><div class="bsh front"><i class="g"></i><div class="h iph">${SP}<h3>3 insights nesta OS</h3></div><div class="b sgst">${osList()}</div></div></div>`:'');
+Object.assign(R,{iHoje,iSep,iVazio,iOpc,iVida,iCel,iMarca,iVer,iTom,iExp,iPag,iOS,iOSC});
 /* the page insights pill lives in the top bar, next to the guide button */
 new MutationObserver(()=>{document.querySelectorAll('fx-app').forEach(a=>{const src=a.querySelector('.fx-body .tbp'),r=a.querySelector('.fx-right');if(src&&r){r.querySelectorAll(':scope>.tbp').forEach(o=>o.remove());r.insertAdjacentElement('afterbegin',src);}});}).observe(document.documentElement,{childList:true,subtree:true});
 [['atv','ativos'],['cst','custo'],['ofp','ofi'],['pvp','prev'],['pcp','pecas'],['pap','parc']].forEach(([f,k])=>R[f]=withMenu(k,R[f]));

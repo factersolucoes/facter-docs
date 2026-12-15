@@ -48,14 +48,14 @@
       "lane": "sep",
       "label": "Cada coisa no seu lugar",
       "frame": "iSep",
-      "hint": "Frase sob o número, notas no gráfico, só exceções sem dono"
+      "hint": "Cartão de sugestão no número, notas no gráfico, só exceções sem dono"
     },
     {
       "id": "o3",
       "lane": "onde",
-      "label": "Três lugares para o insight",
+      "label": "Dois lugares para o insight",
       "frame": "iOpc",
-      "hint": "Frase, anotação no gráfico, painel ao clicar"
+      "hint": "No cartão do número e na anotação do gráfico, o mesmo cartão de sugestão"
     },
     {
       "id": "v1",
@@ -104,9 +104,9 @@
     {
       "id": "m7",
       "lane": "marca",
-      "label": "Quatro formatos, a mesma marca",
+      "label": "O cartão de sugestão no tom do insight",
       "frame": "iMarca",
-      "hint": "Frase, anotação, painel Por que e cartão, com a origem ao passar o mouse"
+      "hint": "Fechado, ao passar o mouse, com poucos dados, aberto e no Perguntar"
     },
     {
       "id": "m7v",
@@ -145,7 +145,7 @@
     {
       "id": "x4",
       "lane": "reunir",
-      "label": "Clicou: destaca no gráfico",
+      "label": "Clicou na anotação",
       "frame": "iPag",
       "state": "destaque"
     },
