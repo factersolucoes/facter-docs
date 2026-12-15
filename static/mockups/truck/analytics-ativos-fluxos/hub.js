@@ -64,7 +64,7 @@ const cols=(cats,series,data,o={})=>{
   const tot=data.map(d=>d.reduce((a,b)=>a+b,0)),max=o.max||Math.ceil(Math.max(...tot,o.cap||0)/ (o.step||10))*(o.step||10);
   const y=v=>pt+(H-pt-pb)*(1-v/max);
   const ticks=[0,.25,.5,.75,1].map(f=>max*f);
-  let g=ticks.map(t=>`<line class="gr" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${o.fy?o.fy(t):t}</text>`).join('');
+  let g=ticks.map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${o.fy?o.fy(t):t}</text>`).join('');
   data.forEach((d,i)=>{let acc=0;const x=pl+cw*i+(cw-bw)/2;d.forEach((v,j)=>{if(!v)return;const y0=y(acc),y1=y(acc+v);const top=j===d.length-1||d.slice(j+1).every(z=>!z);g+=`<rect class="${o.cls?o.cls[j]:N[j]} ${o.hi===i?'hi':''}" x="${x}" y="${y1+ (acc?1:0)}" width="${bw}" height="${Math.max(0,y0-y1-(acc?1:0))}" rx="${top?4:0}"/>`;acc+=v;});
     g+=`<text class="ax" x="${x+bw/2}" y="${H-8}" text-anchor="middle">${cats[i]}</text>`;});
   if(o.cap!=null) g+=`<line class="goal" x1="${pl}" x2="${W}" y1="${y(o.cap)}" y2="${y(o.cap)}"/><text class="gl" x="${pl+cw}" y="${y(o.cap)-6}" text-anchor="middle">${o.capLabel}</text>`;
@@ -74,7 +74,7 @@ const cols=(cats,series,data,o={})=>{
 const line=(cats,vals,o={})=>{
   const W=o.w||720,H=o.h||220,pl=48,pb=26,pt=12,min=o.min??0,max=o.max;
   const x=i=>pl+(W-pl-12)*i/(cats.length-1),y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
-  let g=o.ticks.map(t=>`<line class="gr" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${o.fy?o.fy(t):t}</text>`).join('');
+  let g=o.ticks.map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${o.fy?o.fy(t):t}</text>`).join('');
   cats.forEach((c,i)=>{if(i%(o.every||1)===0)g+=`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle">${c}</text>`;});
   if(o.band) g+=`<rect class="band" x="${pl}" width="${W-pl}" y="${y(o.band[1])}" height="${y(o.band[0])-y(o.band[1])}"/>`;
   (o.series||[{v:vals,c:'ac'}]).forEach(s=>{g+=`<path class="ln ${s.c}" d="${s.v.map((v,i)=>v==null?'':`${i&&s.v[i-1]!=null?'L':'M'}${x(i)} ${y(v)}`).join(' ')}"/>`;if(s.dash)g=g.replace(/class="ln s2"/,'class="ln s2 dash"');});
@@ -196,7 +196,7 @@ const DISP_DATA=[[310,120,90,60],[290,140,80,70],[330,110,120,40],[300,130,100,9
 const mapSvg=()=>`<svg class="rd" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="f" d="M8 8 L30 6 L34 30 L12 34Z"/><path class="f" d="M60 62 L86 58 L90 86 L66 90Z"/><path d="M-5 60 C 20 56, 35 62, 50 50 S 80 30, 105 34" stroke-width="2.2"/><path d="M30 -5 C 34 20, 40 40, 46 60 S 60 95, 64 105" stroke-width="1.6"/><path d="M50 50 C 62 58, 74 66, 105 72" stroke-width="1.2"/></svg>`;
 const scatter=()=>{const W=1120,H=280,pl=56,pb=28,pt=12,x=a=>pl+(W-pl-16)*a/14,y=v=>pt+(H-pt-pb)*(1-(v-1.5)/3);
   const pts=[[1,1.9],[1.5,2.1],[2,2.0],[2.5,2.3],[3,2.2],[3.4,2.5],[4,2.4],[4.5,2.7],[5,2.6],[5.5,2.9],[6,2.8],[6.4,3.1],[7,3.0],[7.3,3.3],[8,3.4],[8.5,3.2],[9,3.7],[9.3,3.9],[9.8,3.6],[10.5,4.1],[11,3.8],[11.6,4.3],[12.4,4.2],[13,4.4],[3.8,2.2],[6.8,2.7],[2.2,2.4],[5.2,3.0],[7.8,2.9],[10.2,3.5]];
-  let g=[1.5,2.5,3.5,4.5].map(t=>`<line class="gr" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">R$ ${t.toFixed(2).replace('.',',')}</text>`).join('');
+  let g=[1.5,2.5,3.5,4.5].map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">R$ ${t.toFixed(2).replace('.',',')}</text>`).join('');
   [0,2,4,6,8,10,12,14].forEach(a=>g+=`<text class="ax" x="${x(a)}" y="${H-8}" text-anchor="middle">${a} anos</text>`);
   g+=`<line class="goal" x1="${pl}" x2="${W}" y1="${y(3.3)}" y2="${y(3.3)}"/><text class="gl" x="${W-4}" y="${y(3.3)-6}" text-anchor="end">Custo por km de um novo, com a parcela: R$ 3,30</text>`;
   pts.forEach(p=>g+=`<circle class="sc ${p[1]>3.3?'hot':''}" cx="${x(p[0])}" cy="${y(p[1])}" r="${p[1]>3.3?6:5}"/>`);
@@ -207,7 +207,7 @@ const shiftRow=(n,vals)=>`<div class="shr"><span class="shn">${n}</span>${vals.m
 /* ---------- analysis techniques, one per place ---------- */
 /* bridge: from last month to this month, each step opens its records */
 const bridge=(o)=>{const W=o.w||1120,H=o.h||250,pl=64,pb=34,pt=16,n=o.steps.length+2,cw=(W-pl)/n,bw=Math.min(64,cw*.5);
-  const y=v=>pt+(H-pt-pb)*(1-(v-o.min)/(o.max-o.min));let g=o.ticks.map(t=>`<line class="gr" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${o.fy(t)}</text>`).join('');
+  const y=v=>pt+(H-pt-pb)*(1-(v-o.min)/(o.max-o.min));let g=o.ticks.map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${o.fy(t)}</text>`).join('');
   const bar=(i,a,b,cls,lab,val)=>{const x=pl+cw*i+(cw-bw)/2,t=Math.min(y(a),y(b)),h=Math.abs(y(a)-y(b));g+=`<rect class="${cls}" x="${x}" y="${t}" width="${bw}" height="${Math.max(2,h)}" rx="3"/><text class="ax" x="${x+bw/2}" y="${H-12}" text-anchor="middle">${lab}</text><text class="bv" x="${x+bw/2}" y="${t-6}" text-anchor="middle">${val}</text>`;return x;};
   bar(0,o.min,o.from,'wf-tot',o.fromL,o.fromV);let acc=o.from;
   o.steps.forEach((s,i)=>{const x=bar(i+1,acc,acc+s[1],s[1]>0?'wf-up':'wf-dn',s[0],(s[1]>0?'+ ':'− ')+s[2]);g+=`<line class="wf-c" x1="${x-(cw-bw)/2-bw/2+bw}" x2="${x}" y1="${y(acc)}" y2="${y(acc)}"/>`;acc+=s[1];});
@@ -443,7 +443,7 @@ const PAR={
 /* ---------- technique placements inside the deep pages ---------- */
 const scatterQ=()=>{const W=1120,H=300,pl=56,pb=30,pt=14,x=v=>pl+(W-pl-16)*(v-80)/20,y=v=>pt+(H-pt-pb)*(1-(v-1.5)/3);
   const pts=[[97,2.1],[96,2.4],[95.5,2.2],[94,2.6],[93.5,2.9],[96.5,2.7],[92,3.0],[95,3.1],[91,2.5],[90,3.3],[97.5,2.0],[93,2.3],[94.5,2.8],[89,2.9],[88,3.6],[86,3.9],[84,4.2],[87,4.0],[85,3.7],[91.5,3.8],[98,2.5],[92.5,2.6],[96,3.2],[90.5,2.7],[83,4.3],[88.5,3.1],[94,3.5],[89.5,2.4],[97,2.9],[95,2.5],[89.5,3.5],[92,3.45]];
-  let g=[2,3,4].map(t=>`<line class="gr" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">R$ ${t},00</text>`).join('');
+  let g=[2,3,4].map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">R$ ${t},00</text>`).join('');
   [80,85,90,95,100].forEach(a=>g+=`<text class="ax" x="${x(a)}" y="${H-8}" text-anchor="middle">${a}%</text>`);
   g+=`<rect class="qhot" x="${pl}" y="${pt}" width="${x(93)-pl}" height="${y(3.3)-pt}"/><line class="goal" x1="${x(93)}" x2="${x(93)}" y1="${pt}" y2="${H-pb}"/><line class="goal" x1="${pl}" x2="${W}" y1="${y(3.3)}" y2="${y(3.3)}"/>`;
   g+=`<text class="ql" x="${pl+10}" y="${pt+18}">Caro e parado: 9 ativos</text><text class="ql m" x="${W-10}" y="${pt+18}" text-anchor="end">Caro e rodando</text><text class="ql m" x="${pl+10}" y="${H-pb-10}">Barato e parado</text><text class="ql m" x="${W-10}" y="${H-pb-10}" text-anchor="end">Barato e rodando: o ideal</text>`;
@@ -1129,12 +1129,12 @@ const ageBand=l=>l==='9+'?'Cavalos com 9 anos ou mais':(([a,b])=>`Cavalos de ${a
 const ageFull=l=>l==='0–1'?'Até 1 ano':l==='9+'?'9 anos ou mais':l.replace('–',' a ')+' anos';
 const ageTip=b=>{const o=b.n-b.rn-b.rv,parts=[['Rodo Norte',b.rn],['Rota Verde',b.rv],['outras',o]].filter(x=>x[1]>0).map(x=>`${x[0]} ${x[1]}`).join(', ');
   return `${ageBand(b.l)}: ${PCT(b.v)} paradas corretivas em média, de 1º de janeiro a 13 de dezembro · ${b.n} cavalos (${parts})`;};
-const ageChart=ph=>{const W=ph?360:1120,H=ph?230:280,pl=ph?28:40,pb=28,pt=26,n=AGEB.length,bw=(W-pl-8)/n,max=10,y=v=>pt+(H-pt-pb)*(1-v/max);
-  let g=[0,5,10].map(t=>`<line class="gr" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${t}</text>`).join('');
+const ageChart=ph=>{const W=ph?360:1120,H=ph?240:290,pl=ph?28:40,pb=28,pt=36,n=AGEB.length,bw=(W-pl-8)/n,max=10,y=v=>pt+(H-pt-pb)*(1-v/max);
+  let g=[0,2,4,6,8,10].map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${t}</text>`).join('');
   AGEB.forEach((b,i)=>{const x=pl+i*bw,w=bw*(ph?.66:.56),cx=x+bw/2;
     g+=`<g class="flab ${b.old?'old':''}"><title>${ageTip(b)}</title><rect x="${(cx-w/2).toFixed(1)}" y="${y(b.v).toFixed(1)}" width="${w.toFixed(1)}" height="${(y(0)-y(b.v)).toFixed(1)}" rx="3"/><text class="flabv" x="${cx.toFixed(1)}" y="${(y(b.v)-6).toFixed(1)}" text-anchor="middle">${PCT(b.v)}</text><text class="ax" x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle">${ph?b.l:ageFull(b.l)}</text></g>`;});
   const lx=pl+8*bw;
-  g+=`<text class="ax" x="${pl-8}" y="${pt-10}" text-anchor="start" dx="${ph?-20:-30}">paradas</text>`;
+  g+=`<text class="yu" x="${pl-22}" y="${pt-16}">paradas</text>`;
   g+=`<line class="goal" x1="${lx}" x2="${lx}" y1="${pt-18}" y2="${H-pb}"/><text class="gl" x="${lx-6}" y="${pt-8}" text-anchor="end">Renovar aos 8 anos</text>`;
   return `<svg class="chart flage" viewBox="0 0 ${W} ${H}">${g}</svg>${ph?'<div class="flaxl"><span>anos</span></div>':''}`;};
 const ageTbl=()=>tblN([['Idade'],['Cavalos','r'],['Média de paradas corretivas','r']],AGEB.map(b=>({c:[ageFull(b.l),String(b.n),PCT(b.v)],cls:b.old?'emph':''})));
