@@ -466,6 +466,20 @@
       "hint": "Cada transportadora contra o próprio contrato"
     },
     {
+      "id": "pcg",
+      "lane": "parc",
+      "label": "Como ler, aberto",
+      "frame": "parc",
+      "state": "comoler"
+    },
+    {
+      "id": "pcf",
+      "lane": "parc",
+      "label": "Como ler, primeira vez",
+      "frame": "parc",
+      "state": "primeira"
+    },
+    {
       "id": "rq1",
       "lane": "parc",
       "label": "Transportadoras",

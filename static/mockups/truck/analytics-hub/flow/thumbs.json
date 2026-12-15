@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T20:59:06.928Z",
+  "generatedAt": "2026-12-15T21:09:46.327Z",
   "frames": {
     "a0": {
       "width": 1440,
@@ -226,6 +226,14 @@
       "height": 697
     },
     "r0": {
+      "width": 1440,
+      "height": 1474
+    },
+    "pcg": {
+      "width": 1440,
+      "height": 1474
+    },
+    "pcf": {
       "width": 1440,
       "height": 1474
     },
