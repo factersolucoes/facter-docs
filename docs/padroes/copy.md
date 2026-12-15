@@ -17,6 +17,7 @@ A voz do Facter em qualquer texto de tela, e-mail, PDF ou landing. O detalhe com
 - **Na língua de quem lê.** A palavra do balcão/pátio, nunca a do código. Veja o vocabulário de cada produto antes de inventar.
 - **Caixa só no início** (e nomes próprios), em tudo: títulos, botões, abas.
 - **Sem gíria na tela.** Rótulo e seção usam a palavra comum ("Feito", "Não fiz"), nunca "Já rolou" ou "Não rolou". Gíria pode entrar no que a pessoa publica (compartilháveis), nunca na interface. Já está no Viviny (Hoje e a pergunta da semana).
+- **Uma ideia por linha.** Subtítulo, descrição, detalhe e tooltip levam uma frase curta só. Nada de duas ideias costuradas por ponto e vírgula ("Este mês; tonelada pela importação do SAP") nem duas frases no mesmo subtítulo: se as duas importam, são duas linhas; se não, fica a que ajuda a decidir. Já no Analytics Hub (precisa de atenção, cartões, gráficos).
 - **Ponto final** só em frase completa de corpo. Rótulo, botão e título **sem ponto**.
 
 ## Cara de IA — proibido
