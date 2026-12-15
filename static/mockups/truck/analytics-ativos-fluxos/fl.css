@@ -502,3 +502,11 @@ html.navm .page{display:none}
 .cgon .cghint{display:inline}
 .isl.cgpin .cha .cgi{background:hsl(var(--muted));color:hsl(var(--primary))}
 .cha .cgi:focus-visible{outline:2px solid hsl(var(--primary));outline-offset:2px}
+/* callout hierarchy: the role leads, the value from this chart follows */
+.cgc{display:flex;flex-direction:column;gap:1px;padding:6px 10px!important}
+.cgc>b{font:600 13px/1.3 Inter,sans-serif;color:hsl(var(--foreground))}
+.cgc>span{font:400 12px/1.35 Inter,sans-serif;color:hsl(var(--muted-foreground))}
+.cgc{text-align:left;align-items:flex-start}
+.cgc>b{color:hsl(var(--foreground))!important;font-weight:600!important;font-size:13px!important}
+.cgc>span{color:hsl(var(--muted-foreground))!important;font-size:12px!important}
+.cgm{z-index:6}
