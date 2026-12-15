@@ -275,3 +275,6 @@ html.navm .page{display:none}
 .flttab.ph,.flsch.ph{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-end;justify-content:flex-start}
 .flttab.ph span,.flsch.ph span{display:inline-flex!important;flex:none!important;width:auto!important;margin:0!important}
 .flmi{font-weight:400}.flmi.on{font-weight:600}.flphh>span:first-child{font:inherit}
+.flselc{cursor:pointer;color:hsl(var(--foreground))}
+.ch .cha .flpka{margin-left:auto}
+.flpka,.flpka *{font-family:Inter,sans-serif}
