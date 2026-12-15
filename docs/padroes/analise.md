@@ -118,17 +118,22 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
   - faixa da variação normal quando ajuda.
 - **Toda tela com dados oferece "Ver como tabela".** Clicar num gráfico filtra a página (com chip removível), e arrastar no tempo foca um período.
 - **Estrelinha = o que o sistema encontrou ou respondeu** (insight, anotação, Perguntar); nunca em estado, botão comum ou novidade. Ícone de dica ou aviso comum é outro (ⓘ).
-- **Assinatura do insight** (insight = o que o sistema encontrou):
-  - **tom próprio `insight`,** violeta suave (`--insight`, `--insight-soft`, `--insight-ink`), que vira token do `@facter/ds-core`. Serve só para insight: nunca para marca, link, sucesso, perigo, alerta ou cor de categoria;
-  - **nos ponteiros (legenda, pílula do gráfico, pílula do topo), a estrelinha sozinha,** na cor `--insight-ink`, do tamanho do texto, sem quadrado preenchido atrás;
-  - **o componente do insight é o `SuggestionCard` do DS com `tone="insight"`,** sem componente novo: fundo violeta suave, borda suave em baixa opacidade, chip com a estrelinha, o título com a conclusão, o subtítulo com a origem (período e quantos registros, "poucos dados" em âmbar quando for o caso), "Ver detalhes" e a seta que gira. Abre no lugar, com as partes e "Ver os registros". No indicador, fica dentro do cartão do número, logo abaixo do julgamento;
-  - **a anotação no gráfico continua uma pílula suave** com a estrelinha e uma linha fina até o ponto. Clicar abre o `SuggestionCard` dela logo abaixo do gráfico;
-  - **sem link solto ("✦ texto ›") e sem painel "Por que" separado.** O tooltip escuro fica só para o valor de um ponto do gráfico;
-  - sem degradê.
-- **Expandir e reunir** (evolução dos insights do v1, sem azul e sem lâmpada):
-  - **o insight abre no lugar,** em toda tela: é o próprio `SuggestionCard`;
-  - **uma pílula na barra do topo reúne os insights da tela** ("✦ 3 insights nesta página", "✦ 3 insights nesta OS"), em violeta suave. Abre um painel claro com um `SuggestionCard` fechado por insight. Clicar leva até ele e o destaca por um instante. No celular, a pílula mostra só a contagem e abre como folha de baixo;
-  - **sem botão flutuante,** nem em tela de operação.
+- **Tamanho do insight, pelo alcance do que explica:**
+  - **ponto** explica um número ou um ponto do gráfico: uma linha sob o número ou uma pílula no gráfico. Nunca abre no lugar. Clicar leva à página que explica (ex.: Variação do custo). A origem aparece ao passar o mouse, num balão claro;
+  - **resumo da tela** é um só cartão no topo, abaixo dos filtros, fechado por padrão ("Ver o resumo"). Aberto, até 3 pontos de uma linha, cada um com o link para onde ele mora na tela. Na OS, "O que esta OS diz". Substitui a pílula de contagem na barra do topo e o cartão que abria em cada número;
+  - **análise** responde uma pergunta inteira: uma página ou a resposta do Perguntar.
+- **Família do insight** (no DS, o componente `Insight` com `size`; a faixa reaproveita o `SuggestionCard`):
+
+  | Tamanho | Onde | Fundo | Medidas |
+  | --- | --- | --- | --- |
+  | `linha` | sob um número | nenhum | ícone 14, gap 8, texto 14/20 |
+  | `pilula` | anotação no gráfico, com linha fina até o ponto | fraco | altura 28, padding 0 12, raio 999 |
+  | `faixa` | resumo da tela, fechado por padrão | suave | padding 12 16, raio 12, chip 32 (raio 8), ícone 16, gap 12 |
+  | `cartao` | resposta do Perguntar, e-mail de segunda, celular | suave | padding 16, raio 16, ícone 16, gap 12 |
+
+  - o mesmo em todos: a estrelinha alinhada à primeira linha do texto; um tom só, com o fundo crescendo com o tamanho; a conclusão em peso normal e só o número em negrito; a origem como período · registros · confiança ("poucos dados" em âmbar); abrir e fechar em 200 ms (altura e opacidade); carregando em esqueleto no fundo fraco do tom; claro e escuro. Escala de espaço 4 · 8 · 12 · 16;
+  - **tom próprio `insight`** (`--insight`, `--insight-soft`, `--insight-faint`, `--insight-ink`), hoje violeta suave, com neutro e azul da marca em comparação. Serve só para insight, nunca para marca, link, sucesso, perigo, alerta ou cor de categoria. **A estrelinha tem uma cor só na tela inteira:** busca, Perguntar e todo insight;
+  - sem link solto, sem painel "Por que" separado, sem pílula de contagem no topo e sem botão flutuante. O tooltip escuro fica só para o valor de um ponto do gráfico. Sem degradê.
 - **Veredito não é insight:** o cartão do efeito de uma decisão é o cartão de resultado, no tom do resultado (sucesso, perigo, neutro), sem violeta e sem estrelinha.
 
 ## 8. Técnicas de análise

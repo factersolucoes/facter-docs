@@ -3,6 +3,14 @@
   "mockup": "index.html",
   "lanes": [
     {
+      "id": "tam",
+      "title": "T · Tamanhos do insight"
+    },
+    {
+      "id": "cor",
+      "title": "C · Cor do insight"
+    },
+    {
       "id": "hoje",
       "title": "1 · Hoje"
     },
@@ -29,13 +37,66 @@
     {
       "id": "marca",
       "title": "7 · A marca do insight"
-    },
-    {
-      "id": "reunir",
-      "title": "8 · Expandir e reunir"
     }
   ],
   "frames": [
+    {
+      "id": "t1",
+      "lane": "tam",
+      "label": "Os tamanhos juntos",
+      "frame": "iTam",
+      "state": "fechado",
+      "hint": "Resumo da tela fechado no topo, linha sob o número, pílulas no gráfico"
+    },
+    {
+      "id": "t2",
+      "lane": "tam",
+      "label": "Resumo da tela aberto",
+      "frame": "iTam",
+      "state": "aberto"
+    },
+    {
+      "id": "t3",
+      "lane": "tam",
+      "label": "Mouse na linha do número",
+      "frame": "iTam",
+      "state": "hover"
+    },
+    {
+      "id": "t4",
+      "lane": "tam",
+      "label": "O que esta OS diz",
+      "frame": "iOS",
+      "state": "aberto"
+    },
+    {
+      "id": "t5",
+      "lane": "tam",
+      "label": "Na OS, no celular",
+      "frame": "iOSC",
+      "state": "aberto"
+    },
+    {
+      "id": "cv",
+      "lane": "cor",
+      "label": "Violeta suave",
+      "frame": "iCorV",
+      "hint": "Reconhecível, pede um tom novo no DS"
+    },
+    {
+      "id": "cn",
+      "lane": "cor",
+      "label": "Neutro",
+      "frame": "iCorN",
+      "hint": "Calmo, menos distinto"
+    },
+    {
+      "id": "cb",
+      "lane": "cor",
+      "label": "Azul da marca",
+      "frame": "iCorB",
+      "hint": "Familiar, confunde com link e seleção"
+    },
     {
       "id": "h1",
       "lane": "hoje",
@@ -48,14 +109,14 @@
       "lane": "sep",
       "label": "Cada coisa no seu lugar",
       "frame": "iSep",
-      "hint": "Cartão de sugestão no número, notas no gráfico, só exceções sem dono"
+      "hint": "Resumo da tela no topo, ponto no número e no gráfico, só exceções sem dono"
     },
     {
       "id": "o3",
       "lane": "onde",
-      "label": "Dois lugares para o insight",
+      "label": "Onde o ponto aparece",
       "frame": "iOpc",
-      "hint": "No cartão do número e na anotação do gráfico, o mesmo cartão de sugestão"
+      "hint": "Linha sob o número e pílula no gráfico, levando à página que explica"
     },
     {
       "id": "v1",
@@ -104,9 +165,9 @@
     {
       "id": "m7",
       "lane": "marca",
-      "label": "O cartão de sugestão no tom do insight",
+      "label": "Os tamanhos lado a lado",
       "frame": "iMarca",
-      "hint": "Fechado, ao passar o mouse, com poucos dados, aberto e no Perguntar"
+      "hint": "Ponto, resumo da tela e análise"
     },
     {
       "id": "m7v",
@@ -119,49 +180,6 @@
       "lane": "marca",
       "label": "Tom do insight: duas opções",
       "frame": "iTom"
-    },
-    {
-      "id": "x1",
-      "lane": "reunir",
-      "label": "Abre no lugar, fechado",
-      "frame": "iExp",
-      "state": "fechado"
-    },
-    {
-      "id": "x2",
-      "lane": "reunir",
-      "label": "Abre no lugar, aberto",
-      "frame": "iExp",
-      "state": "aberto",
-      "hint": "Substitui o painel Por que separado"
-    },
-    {
-      "id": "x3",
-      "lane": "reunir",
-      "label": "Pílula no topo, aberta",
-      "frame": "iPag",
-      "state": "aberto"
-    },
-    {
-      "id": "x4",
-      "lane": "reunir",
-      "label": "Clicou na anotação",
-      "frame": "iPag",
-      "state": "destaque"
-    },
-    {
-      "id": "x5",
-      "lane": "reunir",
-      "label": "OS: pílula no topo",
-      "frame": "iOS",
-      "state": "aberto"
-    },
-    {
-      "id": "x6",
-      "lane": "reunir",
-      "label": "OS no celular: folha de baixo",
-      "frame": "iOSC",
-      "state": "aberto"
     }
   ],
   "arrows": [
@@ -226,24 +244,29 @@
       "label": "Qual violeta"
     },
     {
-      "from": "x1",
-      "to": "x2",
-      "label": "Clicar"
+      "from": "t1",
+      "to": "t2",
+      "label": "Ver o resumo"
     },
     {
-      "from": "x3",
-      "to": "x4",
-      "label": "Clicar num insight"
+      "from": "t1",
+      "to": "t3",
+      "label": "Passar o mouse"
     },
     {
-      "from": "x3",
-      "to": "x5",
-      "label": "Mesmo padrão na OS"
+      "from": "t2",
+      "to": "t4",
+      "label": "Na OS"
     },
     {
-      "from": "x5",
-      "to": "x6",
+      "from": "t4",
+      "to": "t5",
       "label": "No celular"
+    },
+    {
+      "from": "t1",
+      "to": "s2",
+      "label": "O resumo inteiro"
     }
   ],
   "notes": [

@@ -12,7 +12,7 @@
     <h1>Insight, exceção e acompanhamento</h1>
     <p>Apoio para decidir o papel de cada item do resumo do Analytics Hub. O exemplo é o <b>Custo de dezembro</b>, com os mesmos números do hub. Hoje a lista "Onde agir" junta três coisas que pedem respostas diferentes, e por isso cresce. Aqui cada uma ganha o seu lugar.</p>
     <div class="meta"><span>Em revisão · 15/12/2026</span><span>Notebook 1440 e celular 390</span><span>Apoio, fora do hub</span></div>
-    <nav class="toc"><a href="#hoje"><b>1</b>Hoje</a><a href="#separado"><b>2</b>Separado</a><a href="#onde"><b>3</b>Onde o insight aparece</a><a href="#vida"><b>4</b>A vida de uma exceção</a><a href="#vazio"><b>5</b>Quando não há nada</a><a href="#celular"><b>6</b>No celular</a><a href="#marca"><b>7</b>A marca do insight</a><a href="#reunir"><b>8</b>Expandir e reunir</a></nav>
+    <nav class="toc"><a href="#tamanhos"><b>T</b>Tamanhos</a><a href="#familia"><b>F</b>A família</a><a href="#cor"><b>C</b>Cor</a><a href="#hoje"><b>1</b>Hoje</a><a href="#separado"><b>2</b>Separado</a><a href="#onde"><b>3</b>Onde o insight aparece</a><a href="#vida"><b>4</b>A vida de uma exceção</a><a href="#vazio"><b>5</b>Quando não há nada</a><a href="#celular"><b>6</b>No celular</a><a href="#marca"><b>7</b>A marca do insight</a></nav>
   </div>
 
   <div class="why2 three">
@@ -20,6 +20,39 @@
     <div class="box"><h3>Exceção</h3><div class="kinds"><div><span class="mut">Responde</span><b>O que saiu do normal e precisa de alguém?</b></div><div><span class="mut">Tem dono?</span><span>Ainda não. Quando alguém assume, sai da lista.</span></div><div><span class="mut">Onde mora</span><span>Em "Precisa de você".</span></div></div></div>
     <div class="box"><h3>Acompanhamento</h3><div class="kinds"><div><span class="mut">Responde</span><b>Está funcionando?</b></div><div><span class="mut">Tem dono?</span><span>Sim, quem assumiu.</span></div><div><span class="mut">Onde mora</span><span>Em Decisões e efeito, com uma linha no resumo.</span></div></div></div>
   </div>
+
+  <section class="sc" id="tamanhos"><h2><span class="tag">T</span>Tamanhos do insight</h2>
+    <p class="why">O insight tem três tamanhos, pelo alcance do que explica. Um cartão que abre em cada número poluiria a tela: abrir fica para o que é maior, como o resumo da tela inteira.</p>
+    <div class="why2 three">
+      <div class="box"><h3>Ponto</h3><p>Explica um número ou um ponto. Uma linha sob o número ou uma pílula no gráfico. Não abre no lugar: clicar leva à página que explica, como Variação do custo. A origem aparece ao passar o mouse.</p></div>
+      <div class="box"><h3>Resumo da tela</h3><p>Um só cartão no topo, abaixo dos filtros, fechado. Aberto, até 3 pontos, cada um com o link para onde ele mora na tela. Na OS, "O que esta OS diz".</p></div>
+      <div class="box"><h3>Análise</h3><p>Uma pergunta inteira. Vira uma página ou a resposta do Perguntar.</p></div>
+    </div>
+    <h3 class="qh">Os tamanhos juntos no resumo do Custo</h3>
+    <div class="states" data-for="iTam"><span class="sgl">Tela</span><button data-s="fechado" aria-pressed="true">Resumo fechado</button><button data-s="aberto">Resumo aberto</button><button data-s="hover">Mouse na linha do número</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iTam" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="1220"><div data-render="iTam" data-state="fechado"></div></fx-app></div></div>
+    <h3 class="qh">Na OS: "O que esta OS diz"</h3>
+    <div class="states" data-for="iOS"><span class="sgl">Notebook</span><button data-s="fechado" aria-pressed="true">Fechado</button><button data-s="aberto">Aberto</button></div>
+    <div class="states" data-for="iOSC"><span class="sgl">Celular</span><button data-s="fechado">Fechado</button><button data-s="aberto" aria-pressed="true">Aberto</button></div>
+    <div class="devices"><div class="dv"><div class="devlabel">Notebook · 1280</div><fx-app frame="iOS" device="web" section="os" console eyebrow="Ordens de serviço" title="OS 4812" width="1280" height="720"><div data-render="iOS" data-state="fechado"></div></fx-app></div>
+      <div class="dv"><div class="devlabel">Celular</div><fx-app frame="iOSC" device="phone" section="os" console eyebrow="Ordens de serviço" title="OS 4812"><div data-render="iOSC" data-state="aberto" data-device="phone"></div></fx-app></div></div>
+    <p class="decide"><b>Para decidir</b>Ponto, resumo da tela e análise, cada um no seu tamanho?</p>
+  </section>
+
+  <section class="sc" id="familia"><h2><span class="tag">F</span>A família do insight</h2>
+    <p class="why">Um padrão só, em quatro tamanhos. No design system vira o componente <code>Insight</code> com <code>size</code>: linha, pílula, faixa e cartão. A faixa reaproveita o SuggestionCard.</p>
+    <div class="fam" data-famsheet></div>
+  </section>
+
+  <section class="sc" id="cor"><h2><span class="tag">C</span>Cor do insight</h2>
+    <p class="why">A mesma tela em três cores. Em cada opção a estrelinha tem uma cor só na tela inteira: na busca, no Perguntar e em todo insight. Abaixo de cada tela, um recorte no tema claro e outro no escuro.</p>
+    <div class="corg">
+      <div class="corc"><b>1 · Violeta suave</b><div class="dv"><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iCorV" class="hub cV" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="1060"><div data-render="iCorV"></div></fx-app></div><div class="ccw" data-corcrop="cV"></div><p class="corn">Fácil de reconhecer como o que o sistema encontrou. Pede um tom novo no design system.</p></div>
+      <div class="corc"><b>2 · Neutro</b><div class="dv"><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iCorN" class="hub cN" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="1060"><div data-render="iCorN"></div></fx-app></div><div class="ccw" data-corcrop="cN"></div><p class="corn">Mais calmo e sem cor nova. Fica menos distinto e some ao lado do resto da tela.</p></div>
+      <div class="corc"><b>3 · Azul da marca</b><div class="dv"><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iCorB" class="hub cB" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="1060"><div data-render="iCorB"></div></fx-app></div><div class="ccw" data-corcrop="cB"></div><p class="corn">Familiar, como o cartão de sugestão do Truck. Confunde com link e com o que está selecionado.</p></div>
+    </div>
+    <p class="decide"><b>Para decidir</b>Violeta, neutro ou azul para a estrelinha e o insight?</p>
+  </section>
 
   <section class="sc" id="hoje"><h2><span class="tag">1</span>Hoje · a lista mistura os três</h2>
     <p class="why">A lista "Onde agir" da direção A, como está. Cada linha leva a marca do que ela é. Das cinco, só duas pedem alguém: o resto explica o número ou já tem dono.</p>
@@ -34,19 +67,19 @@
   </section>
 
   <section class="sc" id="separado"><h2><span class="tag">2</span>Separado · cada coisa no seu lugar</h2>
-    <p class="why">O mesmo resumo com a separação. <b>Insight</b> fica junto do que explica: um cartão de sugestão fechado dentro do cartão do número, e as notas no gráfico. <b>Precisa de você</b> mostra só as exceções sem dono. O que já tem dono, a conferência e o que está na meta viram uma linha.</p>
+    <p class="why">O mesmo resumo com a separação. O <b>resumo da tela</b> fica no topo, fechado. A linha sob o número e as pílulas no gráfico explicam um ponto e levam à página que explica. <b>Precisa de você</b> mostra só as exceções sem dono. O que já tem dono, a conferência e o que está na meta viram uma linha.</p>
     <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iSep" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="1480"><div data-render="iSep"></div></fx-app></div></div>
     <p class="decide"><b>Para decidir</b>O resumo mostra só as exceções sem dono, com o resto numa linha?</p>
   </section>
 
-  <section class="sc" id="onde"><h2><span class="tag">3</span>Onde o insight pode aparecer</h2>
-    <p class="why">A mesma explicação em dois lugares. O insight é o cartão de sugestão do design system (SuggestionCard), no tom violeta do insight: fechado mostra a conclusão e a origem, e abre ali mesmo com as partes.</p>
+  <section class="sc" id="onde"><h2><span class="tag">3</span>Onde o ponto aparece</h2>
+    <p class="why">O ponto explica um número ou um ponto do gráfico. Nunca abre no lugar: clicar leva à página que explica. Ao passar o mouse, mostra de onde veio.</p>
     <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iOpc" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="780"><div data-render="iOpc"></div></fx-app></div></div>
     <div class="why2">
-      <div class="box"><h3>A · No cartão do número</h3><p>Quando a explicação é do número. Fica fechado e abre no lugar com as partes e o valor de cada uma.</p></div>
-      <div class="box"><h3>B · Anotação no gráfico</h3><p>Quando a causa tem data, como um mês de chuva ou um preço que subiu. A pílula marca o ponto e abre o cartão logo abaixo do gráfico.</p></div>
+      <div class="box"><h3>A · Linha sob o número</h3><p>Quando a explicação é do número. Uma linha, sem fundo.</p></div>
+      <div class="box"><h3>B · Pílula no gráfico</h3><p>Quando a causa tem data, como um mês de chuva ou um preço que subiu. A pílula marca o ponto e leva à página que explica.</p></div>
     </div>
-    <p class="decide"><b>Para decidir</b>No cartão do número e na anotação do gráfico, sempre com o mesmo cartão?</p>
+    <p class="decide"><b>Para decidir</b>A linha sob o número e a pílula no gráfico, as duas levando à página que explica?</p>
   </section>
 
   <section class="sc" id="vida"><h2><span class="tag">4</span>A vida de uma exceção</h2>
@@ -73,8 +106,8 @@
     <p class="decide"><b>Para decidir</b>No celular, a nota do gráfico pode ficar abaixo dele?</p>
   </section>
   <section class="sc" id="marca"><h2><span class="tag">7</span>A marca do insight</h2>
-    <p class="why">O insight é o <b>SuggestionCard</b> do design system com o tom <b>insight</b>, um violeta suave que não serve para mais nada: nem marca, nem link, nem sucesso, perigo ou alerta, nem as cores de categoria. No DS isso vira <code>tone="insight"</code> no SuggestionCard, sem componente novo. O título diz a conclusão. O subtítulo diz de onde veio: o período, quantos registros e, quando falta dado, "poucos dados".</p>
-    <h3 class="qh">O cartão de sugestão no tom do insight</h3>
+    <p class="why">O insight tem um tom só dele, um violeta suave que não serve para mais nada: nem marca, nem link, nem sucesso, perigo ou alerta, nem as cores de categoria. O ponto é uma linha ou uma pílula. O resumo da tela é o SuggestionCard com <code>tone="insight"</code>. A análise responde uma pergunta inteira.</p>
+    <h3 class="qh">Os tamanhos lado a lado</h3>
     <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iMarca" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="700"><div data-render="iMarca"></div></fx-app></div></div>
     <h3 class="qh">Insight × veredito</h3>
     <p class="why">O cartão de efeito de uma decisão é um veredito: o cartão de resultado, no tom do resultado, sem violeta e sem estrelinha.</p>
@@ -83,24 +116,6 @@
     <p class="why">Ao lado de um link comum, das cores de Peças e Pneus e do verde de "dentro da meta", para ver se o violeta se distingue de todos, no claro e no escuro. Vira token do <b>@facter/ds-core</b>.</p>
     <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iTom" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="640"><div data-render="iTom"></div></fx-app></div></div>
     <p class="decide"><b>Para decidir</b>Qual violeta vira o tom do insight, A ou B?</p>
-  </section>
-  <section class="sc" id="reunir"><h2><span class="tag">8</span>Expandir e reunir</h2>
-    <p class="why">A evolução dos insights do v1, agora com a marca violeta e sem a lâmpada. Dois jeitos: o insight abre no lugar, e uma pílula no topo reúne os da tela.</p>
-    <h3 class="qh">1 · O insight abre no lugar</h3>
-    <p class="why">O cartão de sugestão dentro do cartão do número: a seta gira e o conteúdo abre com suavidade, mostrando as partes e "Ver os registros". Substitui o painel "Por que" separado.</p>
-    <div class="states" data-for="iExp"><span class="sgl">Tela</span><button data-s="fechado" aria-pressed="true">Fechado</button><button data-s="aberto">Aberto</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iExp" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="620"><div data-render="iExp" data-state="fechado"></div></fx-app></div></div>
-    <h3 class="qh">2 · Os insights da página, na barra do topo</h3>
-    <p class="why">Cada insight da tela é um cartão de sugestão fechado, e um deles está aberto. Clicar na pílula de uma anotação abre o cartão dela logo abaixo do gráfico, destacado por um instante.</p>
-    <div class="states" data-for="iPag"><span class="sgl">Tela</span><button data-s="fechado" aria-pressed="true">Fechado</button><button data-s="aberto">Aberto</button><button data-s="destaque">Clicou na anotação</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iPag" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="940"><div data-render="iPag" data-state="fechado"></div></fx-app></div></div>
-    <h3 class="qh">3 · Tela de operação: a mesma pílula no topo</h3>
-    <p class="why">Na OS, sem gráfico, o mesmo padrão do item 2: "3 insights nesta OS" na barra do topo. No celular, a pílula mostra só a contagem e abre como folha de baixo.</p>
-    <div class="states" data-for="iOS"><span class="sgl">Notebook</span><button data-s="fechado" aria-pressed="true">Fechado</button><button data-s="aberto">Aberto</button></div>
-    <div class="states" data-for="iOSC"><span class="sgl">Celular</span><button data-s="fechado" aria-pressed="true">Fechado</button><button data-s="aberto">Aberto</button></div>
-    <div class="devices"><div class="dv"><div class="devlabel">Notebook · 1280</div><fx-app frame="iOS" device="web" section="os" console eyebrow="Ordens de serviço" title="OS 4812" width="1280" height="720"><div data-render="iOS" data-state="fechado"></div></fx-app></div>
-      <div class="dv"><div class="devlabel">Celular</div><fx-app frame="iOSC" device="phone" section="os" console eyebrow="Ordens de serviço" title="OS 4812"><div data-render="iOSC" data-state="fechado" data-device="phone"></div></fx-app></div></div>
-    <p class="decide"><b>Para decidir</b>Abrir no lugar em todo lugar e a pílula do topo para reunir os insights de qualquer tela, sem botão flutuante?</p>
   </section>
 </div>
 <script src="../_kit/kit.js"></script>
