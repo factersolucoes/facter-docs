@@ -516,3 +516,8 @@ html.navm .page{display:none}
 .brp .cgm.out{margin-left:-16px}
 .cgm>b{color:hsl(var(--primary-foreground,0 0% 100%))!important}
 .flkax i{white-space:nowrap}
+/* axis numbers recede: smaller and lighter than category labels */
+.chart .ax.tk{font:400 11px Inter,sans-serif;fill:hsl(var(--muted-foreground)/.7)}
+.flkax i{font-size:11px!important;font-weight:400;color:hsl(var(--muted-foreground)/.7)!important}
+.ph .chart .ax.tk{font-size:10px}
+.ph .flkax i{font-size:10px!important}

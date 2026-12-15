@@ -72,13 +72,13 @@ const cols=(cats,series,data,o={})=>{
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${g}</svg>`;};
 /* line with optional reference line */
 /* notebook: tick labels start at the card's content edge and the plot starts 10px after the widest one */
-const axW=labels=>Math.ceil(Math.max(...labels.map(s=>String(s).length))*7.1);
+const axW=labels=>Math.ceil(Math.max(...labels.map(s=>String(s).length))*6.5);
 const linePl=o=>(o.w||720)<600?48:axW(o.ticks.map(t=>o.fy?o.fy(t):t))+10;
 const line=(cats,vals,o={})=>{
   const W=o.w||720,H=o.h||220,pl=linePl(o),nb=W>=600,pb=26,pt=12,min=o.min??0,max=o.max;
   const x=i=>pl+(W-pl-12)*i/(cats.length-1),y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
-  let g=o.ticks.map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${nb?0:pl-8}" y="${y(t)+4}" text-anchor="${nb?'start':'end'}">${o.fy?o.fy(t):t}</text>`).join('');
-  cats.forEach((c,i)=>{if(i%(o.every||1)===0)g+=`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle">${c}</text>`;});
+  let g=o.ticks.map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax tk" x="${nb?0:pl-8}" y="${y(t)+4}" text-anchor="${nb?'start':'end'}">${o.fy?o.fy(t):t}</text>`).join('');
+  cats.forEach((c,i)=>{if(i%(o.every||1)===0)g+=`<text class="ax tk" x="${x(i)}" y="${H-8}" text-anchor="middle">${c}</text>`;});
   if(o.band) g+=`<rect class="band" x="${pl}" width="${W-pl}" y="${y(o.band[1])}" height="${y(o.band[0])-y(o.band[1])}"/>`;
   (o.series||[{v:vals,c:'ac'}]).forEach(s=>{g+=`<path class="ln ${s.c}" d="${s.v.map((v,i)=>v==null?'':`${i&&s.v[i-1]!=null?'L':'M'}${x(i)} ${y(v)}`).join(' ')}"/>`;if(s.dash)g=g.replace(/class="ln s2"/,'class="ln s2 dash"');});
   if(o.ref) g+=`<line class="goal" x1="${pl}" x2="${W}" y1="${y(o.ref)}" y2="${y(o.ref)}"/><text class="gl" x="${(o.refPos==='left')?pl+6:W-4}" y="${y(o.ref)-(o.refDy||6)}" text-anchor="${(o.refPos==='left')?'start':'end'}">${o.refLabel}</text>`;
@@ -1174,7 +1174,7 @@ const kBridge=(ph,r)=>{const C=r?cgState(r):{},ann=!ph||C.k==='ponte'?cgMarks('p
     const tot=(t,n)=>`<div class="brr tot ${mk(n)?'cgk':''}" data-tip="${t.tip}"><span class="brl">${t.l}</span><span class="brt"><i style="left:0;width:${x(t.v)}%"></i><s></s>${mk(n)?cgMark(mk(n),x(t.v)/2,null,'dn'):''}</span><b>${F1k(t.v)} mil</b></div>`;
     return `<div class="chart brp ${ann?'cgdim':''}"><div class="bru">mil km · eixo a partir de 15</div>${tot(meta,1)}${st.map((s,k)=>`<div class="brr ${cls(s)} ${s.link?'clk':''} ${k===0&&mk(2)?'cgk':''}" ${s.link?nv(s.link):''} data-tip="${kTip(s)}"><span class="brl">${s.l}</span><span class="brt"><i style="left:${x(Math.min(s.a,s.b))}%;width:${Math.abs(x(s.b)-x(s.a)).toFixed(1)}%"></i>${k===0&&mk(2)?cgMark(mk(2),x(Math.min(s.a,s.b)),null,'dn out'):''}</span><b>${kSg(s.v)}</b></div>`).join('')}${tot(frota,3)}</div>`;}
   const W=1120,H=290,pl=axW(['21 mil km'])+10,pb=40,pt=26,lo=15,hi=21,y=v=>pt+(H-pt-pb)*(1-(v/1000-lo)/(hi-lo)),n=st.length+2,bw=(W-pl-8)/n,bwi=bw*.56,cx=i=>pl+bw*i+bw/2;
-  let g=[15,16,17,18,19,20,21].map(t=>`<line class="gr${t===lo?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t*1000)}" y2="${y(t*1000)}"/><text class="ax" x="0" y="${y(t*1000)+4}">${t} mil km</text>`).join('');
+  let g=[15,16,17,18,19,20,21].map(t=>`<line class="gr${t===lo?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t*1000)}" y2="${y(t*1000)}"/><text class="ax tk" x="0" y="${y(t*1000)+4}">${t} mil km</text>`).join('');
   const brk=xc=>`<path class="brk" d="M${xc-bwi/2-3} ${y(15400)+4} l${bwi/4+1.5} -5 l${bwi/4+1.5} 5 l${bwi/4+1.5} -5 l${bwi/4+1.5} 5"/>`;
   const totBar=(t,i,c)=>`<g class="brg ${c} ${ann?'cgk':''}" data-tip="${t.tip}"><rect x="${cx(i)-bwi/2}" y="${y(t.v)}" width="${bwi}" height="${y(15000)-y(t.v)}" rx="3"/>${brk(cx(i))}<text class="brv" x="${cx(i)}" y="${y(t.v)-7}" text-anchor="middle">${F1k(t.v)} mil km</text><text class="ax" x="${cx(i)}" y="${H-20}" text-anchor="middle">${t.l}</text></g>`;
   g+=totBar(meta,0,'tot meta');
@@ -1232,7 +1232,7 @@ const ageBand=(tp,l)=>{const P=TPL[tp][0].toUpperCase()+TPL[tp].slice(1);if(l.en
 const ageTip=(tp,b)=>{const named=b.sp.filter(x=>x[1]>0),rest=b.n-named.reduce((a,x)=>a+x[1],0),parts=named.map(x=>`${x[0]} ${x[1]}`).concat(rest>0?[`outras ${rest}`]:[]).join(', ');
   return `${ageBand(tp,b.l)}: ${PCT(b.v)} paradas corretivas em média, de 1º de janeiro a 13 de dezembro · ${b.n} ${TPL[tp]} (${parts})`;};
 const ageChart=(ph,tp)=>{const T=AGET[tp],B=T.b,W=ph?360:1120,H=ph?240:290,pl=ph?28:axW(T.ticks.map(t=>`${t} paradas`))+10,pb=28,pt=36,n=B.length,bw=(W-pl-8)/n,y=v=>pt+(H-pt-pb)*(1-v/T.max);
-  let g=T.ticks.map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${ph?pl-8:0}" y="${y(t)+4}" text-anchor="${ph?'end':'start'}">${ph?t:`${t} ${t===1?'parada':'paradas'}`}</text>`).join('');
+  let g=T.ticks.map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax tk" x="${ph?pl-8:0}" y="${y(t)+4}" text-anchor="${ph?'end':'start'}">${ph?t:`${t} ${t===1?'parada':'paradas'}`}</text>`).join('');
   B.forEach((b,i)=>{const cx=pl+i*bw+bw/2,w=bw*(ph?.66:.56);
     g+=`<g class="flab ${b.old?'old':''}" ${b.n?`data-tip="${ageTip(tp,b)}"`:''}>${b.n?`<rect x="${(cx-w/2).toFixed(1)}" y="${y(b.v).toFixed(1)}" width="${w.toFixed(1)}" height="${(y(0)-y(b.v)).toFixed(1)}" rx="3"/><text class="flabv" x="${cx.toFixed(1)}" y="${(y(b.v)-6).toFixed(1)}" text-anchor="middle">${PCT(b.v)}</text>`:''}${!b.n&&!ph?`<text class="ax" x="${cx.toFixed(1)}" y="${(y(0)-8).toFixed(1)}" text-anchor="middle">nenhum</text>`:''}<text class="ax" x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle">${ph?b.l:ageFull(b.l)}</text></g>`;});
   const lx=pl+B.findIndex(b=>b.old)*bw;
