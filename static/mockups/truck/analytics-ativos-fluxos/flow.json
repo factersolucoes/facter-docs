@@ -27,6 +27,10 @@
       "title": "Vamos agir"
     },
     {
+      "id": "metas",
+      "title": "Metas e alertas"
+    },
+    {
       "id": "cel",
       "title": "Celular"
     },
@@ -327,6 +331,93 @@
       "label": "Ficha de ativo novo",
       "frame": "flfichaW",
       "state": "primeiro"
+    },
+    {
+      "id": "mt0",
+      "lane": "metas",
+      "label": "Metas e alertas",
+      "frame": "flmetasW",
+      "state": "ok",
+      "hint": "Cada valor com a data e quem mudou"
+    },
+    {
+      "id": "mt1",
+      "lane": "metas",
+      "label": "Histórico aberto",
+      "frame": "flmetasW",
+      "state": "hist"
+    },
+    {
+      "id": "mt2",
+      "lane": "metas",
+      "label": "Editando a meta geral",
+      "frame": "flmetasW",
+      "state": "edit",
+      "hint": "Edita no lugar, com a data de início"
+    },
+    {
+      "id": "mt3",
+      "lane": "metas",
+      "label": "Fora da faixa",
+      "frame": "flmetasW",
+      "state": "err"
+    },
+    {
+      "id": "mt4",
+      "lane": "metas",
+      "label": "Data antes da meta atual",
+      "frame": "flmetasW",
+      "state": "date"
+    },
+    {
+      "id": "mt5",
+      "lane": "metas",
+      "label": "Outra pessoa mudou",
+      "frame": "flmetasW",
+      "state": "conflict"
+    },
+    {
+      "id": "mt6",
+      "lane": "metas",
+      "label": "Salvo",
+      "frame": "flmetasW",
+      "state": "saved"
+    },
+    {
+      "id": "mt7",
+      "lane": "metas",
+      "label": "Mudar o cálculo",
+      "frame": "flmetasW",
+      "state": "calc",
+      "hint": "Mostra o efeito antes de refazer o histórico"
+    },
+    {
+      "id": "mt8",
+      "lane": "metas",
+      "label": "Nada configurado",
+      "frame": "flmetasW",
+      "state": "vazio"
+    },
+    {
+      "id": "mt9",
+      "lane": "metas",
+      "label": "Sem tipo de ativo",
+      "frame": "flmetasW",
+      "state": "semtipo"
+    },
+    {
+      "id": "mt10",
+      "lane": "metas",
+      "label": "Só leitura",
+      "frame": "flmetasW",
+      "state": "perm"
+    },
+    {
+      "id": "mtp",
+      "lane": "metas",
+      "label": "Celular, editando",
+      "frame": "flmetasP",
+      "state": "edit"
     }
   ]
 }

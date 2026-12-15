@@ -173,6 +173,7 @@ A proposta [Detalhe da OS, repensado por papel](./propostas/detalhe-da-os-por-pa
 | Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Por | Lei |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `indicator.view` | Ver indicadores de decisão | E | E | B | B | — | — | B | — | — | E | — | — | E |
+| `indicator.goal_manage` | Alterar metas, contratos, custos por tipo, reserva e alertas do Analytics | E | E | — | — | — | — | — | — | — | — | — | — | — |
 | `allocation.view` | Ver rateio | E | E | — | — | — | — | — | — | — | E | — | — | E |
 | `allocation.close` | Fechar e reabrir mês de rateio | E | — | — | — | — | — | — | — | — | E | — | — | — |
 | `data.export` | Exportar CSV de fatos e indicadores | E | E | — | — | — | — | — | — | — | E | — | — | E |

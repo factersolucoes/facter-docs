@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T21:32:04.181Z",
+  "generatedAt": "2026-12-15T22:01:05.712Z",
   "frames": {
     "r0": {
       "width": 1440,
@@ -164,6 +164,54 @@
     "s-fn": {
       "width": 1440,
       "height": 1450
+    },
+    "mt0": {
+      "width": 1440,
+      "height": 2600
+    },
+    "mt1": {
+      "width": 1440,
+      "height": 2600
+    },
+    "mt2": {
+      "width": 1440,
+      "height": 2600
+    },
+    "mt3": {
+      "width": 1440,
+      "height": 2600
+    },
+    "mt4": {
+      "width": 1440,
+      "height": 2600
+    },
+    "mt5": {
+      "width": 1440,
+      "height": 2600
+    },
+    "mt6": {
+      "width": 1440,
+      "height": 2600
+    },
+    "mt7": {
+      "width": 1440,
+      "height": 2600
+    },
+    "mt8": {
+      "width": 1440,
+      "height": 2600
+    },
+    "mt9": {
+      "width": 1440,
+      "height": 2600
+    },
+    "mt10": {
+      "width": 1440,
+      "height": 2600
+    },
+    "mtp": {
+      "width": 414,
+      "height": 1524
     }
   }
 }

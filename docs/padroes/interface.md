@@ -294,6 +294,18 @@ Até umas 8 palavras, a palavra que importa primeiro, sem repetir o título e se
 
 ---
 
+## Configuração que muda número: cada valor datado, salvo no lugar
+
+**Quando:** uma configuração muda o que as telas calculam ou comparam (meta, contrato, custo por hora, idade de renovação, reserva).
+
+**Use:** edição no lugar, como no Jira, uma de cada vez: o valor vira campo com "Vale a partir de" (hoje, por padrão) e Salvar ao lado. Cada valor mostra "Vale desde 01/03/2026 · alterado por Ana Souza" e um histórico que abre na própria linha. Salvar fecha o período anterior, que fica no histórico. A data de início nunca volta antes do valor atual. O que refaz o passado (como o jeito de calcular) pede confirmação num diálogo que mostra o efeito no número. Quem salva depois de outra pessoa vê o valor dela e escolhe. Sem a permissão, a tela é só leitura e diz quem pode alterar. Aqui não vale a `FloatingBar` de salvar tudo: cada valor tem a própria data.
+
+**Por quê:** número de análise sem data recalcula o passado em silêncio. A meta de 2025 tem de continuar a de 2025, e quem lê um gráfico antigo precisa saber qual régua valia.
+
+**Onde já está:** mockup Metas e alertas, em Ativos · fluxos (`static/mockups/truck/analytics-ativos-fluxos`, frame `flmetas`).
+
+---
+
 ## Onde cada coisa mora no menu do painel
 
 **Quando:** decidir em que grupo do menu entra uma tela nova, ou se uma regra vira página própria ou parte de Configurações.

@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ativos · fluxos de aprofundamento</title>
 <link rel="stylesheet" href="../_kit/kit.css">
-<link rel="stylesheet" href="hub.css?v=fl12">
-<link rel="stylesheet" href="fl.css?v=fl12">
+<link rel="stylesheet" href="hub.css?v=fl13">
+<link rel="stylesheet" href="fl.css?v=fl13">
 </head>
 <body>
 <div class="page">
@@ -14,7 +14,7 @@
     <p>Do resumo de Ativos até o ativo e o sistema, em cinco níveis: <b>Resumo</b>, <b>página de análise</b>, <b>recorte</b> (a lista), <b>ficha do ativo</b> e <b>sistema</b>. Cada saída do resumo leva ao lugar que a explica, o caminho fica no trilho e os filtros vão junto. Os números batem com o resumo: 91,4% contra o contrato de 93%, 668 ativos, 38 parados (17 em corretiva, 14 esperando peça e 7 em pane), Rota Verde tirando 0,9 p.p. e cavalos 0,7 p.p.</p>
     <div class="navcta"><a href="index.html?nav=1#resumo" target="_blank">Navegar no protótipo</a><a class="g" href="index.html?nav=1&amp;dev=phone#resumo" target="_blank">Navegar no celular</a></div>
     <div class="meta"><span>Em revisão · 15/12/2026</span><span>Notebook 1440 e celular 390</span><span>Só tokens do tema Truck, claro e escuro</span></div>
-    <nav class="toc"><a href="#mapa"><b>M</b>Mapa</a><a href="#resumo"><b>R</b>Ativos</a><a href="#disp"><b>1</b>Disponibilidade</a><a href="#conf"><b>2</b>Confiabilidade</a><a href="#idade"><b>3</b>Idade e renovação</a><a href="#tam"><b>4</b>Utilização e tamanho da frota</a><a href="#recorte"><b>5</b>Recorte</a><a href="#ficha"><b>6</b>Ficha do ativo</a><a href="#pecas"><b>7</b>Peças e estoque, vindo de Ativos</a><a href="#agir"><b>8</b>Vamos agir</a></nav>
+    <nav class="toc"><a href="#mapa"><b>M</b>Mapa</a><a href="#resumo"><b>R</b>Ativos</a><a href="#disp"><b>1</b>Disponibilidade</a><a href="#conf"><b>2</b>Confiabilidade</a><a href="#idade"><b>3</b>Idade e renovação</a><a href="#tam"><b>4</b>Utilização e tamanho da frota</a><a href="#recorte"><b>5</b>Recorte</a><a href="#ficha"><b>6</b>Ficha do ativo</a><a href="#pecas"><b>7</b>Peças e estoque, vindo de Ativos</a><a href="#metas"><b>9</b>Metas e alertas</a><a href="#agir"><b>8</b>Vamos agir</a></nav>
   </div>
 
   <section class="sc" id="mapa"><h2><span class="tag">M</span>Mapa do aprofundamento</h2>
@@ -62,6 +62,11 @@
     <div class="states" data-for="flpecas"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Vindo de Ativos</button><button data-s="semlona" aria-pressed="false">Tirou Lona de freio</button><button data-s="tudo" aria-pressed="false">Tirou os dois filtros</button><button data-s="voltou" aria-pressed="false">Voltou para Ativos</button></div>
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="flpecasW" class="hub" data-hub="ativos:pecas" device="web" section="none" console eyebrow="Analytics" title="Peças e estoque" width="1440" height="1450"><div data-render="flpecas"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="flpecasP" class="hub" data-hub="ativos:pecas" device="phone" section="none" console eyebrow="Analytics" title="Peças e estoque" height="1600"><div data-render="flpecas" data-device="phone"></div></fx-app></div></div>
   </section>
+  <section class="sc" id="metas"><h2><span class="tag">9</span>Metas e alertas</h2>
+    <p class="why">Onde a empresa define a meta geral, o contrato de cada parceiro, a meta de km entre falhas, a renovação e os custos por tipo, a reserva por unidade e os alertas. Cada valor vale a partir de uma data e guarda o histórico. Mudar o valor fecha o período anterior. Só quem tem a permissão de gerenciar metas altera. <a href="index.html?nav=1#metas" target="_blank">Abrir no protótipo</a></p>
+    <div class="states" data-for="flmetas"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Com valores</button><button data-s="hist" aria-pressed="false">Histórico aberto</button><button data-s="edit" aria-pressed="false">Editando a meta geral</button><button data-s="saving" aria-pressed="false">Salvando</button><button data-s="saved" aria-pressed="false">Salvo</button><button data-s="calc" aria-pressed="false">Mudar o cálculo</button><span class="br"></span><span class="sgl">E se não der</span><button data-s="err" aria-pressed="false">Fora da faixa</button><button data-s="date" aria-pressed="false">Data antes da meta atual</button><button data-s="conflict" aria-pressed="false">Outra pessoa mudou</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading" aria-pressed="false">Carregando</button><button data-s="vazio" aria-pressed="false">Nada configurado</button><button data-s="semtipo" aria-pressed="false">Sem tipo de ativo</button><button data-s="perm" aria-pressed="false">Só leitura</button><button data-s="erro" aria-pressed="false">Erro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="flmetasW" class="hub" data-hub="ativos:metas" device="web" section="none" console eyebrow="Analytics" title="Metas e alertas" width="1440" height="2600"><div data-render="flmetas"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="flmetasP" class="hub" data-hub="ativos:metas" device="phone" section="none" console eyebrow="Analytics" title="Metas e alertas" height="1500"><div data-render="flmetas" data-device="phone"></div></fx-app></div></div>
+  </section>
   <section class="sc" id="agir"><h2><span class="tag">8</span>Vamos agir</h2>
     <p class="why">Quem cuida, o que fazer e o que acompanhar. Ao salvar, o cartão sai de Precisa de atenção e entra em andamento, onde o efeito é medido no prazo. <a href="index.html?nav=1#recorte?t=Rota%20Verde&m=lona&agir=1" target="_blank">Abrir no protótipo</a></p>
     <div class="states" data-for="flagir"><span class="sgl">Tela</span><button data-s="dlg" aria-pressed="true">Diálogo</button><button data-s="feito" aria-pressed="false">O resumo depois</button><button data-s="anda" aria-pressed="false">Em andamento</button></div>
@@ -75,11 +80,16 @@
       <li><b>Um recorte só</b> para toda lista de ativos. Sem título no corpo: o filtro vira chip neutro que sai com o x, a contagem aparece uma vez só, o que se repete vira grupo e cada coluna ajuda a decidir.</li>
       <li><b>Sair do pilar leva o filtro junto.</b> A tela de destino diz de onde veio ("Vindo de Ativos · Rota Verde") e oferece voltar.</li>
       <li><b>Vamos agir</b> está no cartão e no recorte. Ao salvar, o cartão sai de Precisa de atenção e soma em andamento: o resumo passa de 2 para 3 em andamento.</li>
+      <li><b>Metas e alertas: cada valor vale a partir de uma data.</b> Salvar fecha o período anterior, que fica no histórico com quem mudou. A data de início nunca volta antes do valor atual, para não reescrever número já mostrado.</li>
+      <li><b>Só o cálculo da disponibilidade refaz o passado,</b> e por isso pede confirmação num diálogo que mostra o efeito no número antes de mudar.</li>
+      <li><b>Duas pessoas editando a mesma meta:</b> quem salva depois vê o valor da outra e escolhe entre manter o dela ou salvar o seu.</li>
+      <li><b>Os tipos de ativo vêm do cadastro.</b> Sem nenhum ativo, a seção diz como começar. Hora parada e custo para manter são opcionais: sem eles, as telas escondem o custo daquele tipo.</li>
+      <li><b>Só quem tem a permissão de gerenciar metas altera</b> (Administrador e Gestor). Os outros veem os mesmos valores, sem edição, e quem pode alterar.</li>
       <li><b>Abrir no sistema</b> é a única saída do Analytics para o Truck, na ficha e em cada OS.</li>
     </ol></div></div>
   </section>
 </div>
 <script src="../_kit/kit.js"></script>
-<script src="hub.js?v=fl12"></script>
+<script src="hub.js?v=fl13"></script>
 </body>
 </html>
