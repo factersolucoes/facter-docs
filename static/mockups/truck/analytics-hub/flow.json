@@ -43,6 +43,10 @@
       "title": "Decisões e efeito"
     },
     {
+      "id": "rel",
+      "title": "Relatórios"
+    },
+    {
       "id": "cel",
       "title": "Celular"
     },
@@ -317,6 +321,22 @@
       "frame": "pecas",
       "state": "ok",
       "hint": "Compramos mais ou ficou mais caro"
+    },
+    {
+      "id": "kvh",
+      "lane": "pecas",
+      "label": "Peça que vale ter: a conta",
+      "frame": "pecas",
+      "state": "vhover",
+      "hint": "Faltas, horas paradas e o preço do mínimo"
+    },
+    {
+      "id": "kvp",
+      "lane": "pecas",
+      "label": "Ajustar o mínimo",
+      "frame": "pecas",
+      "state": "vpop",
+      "hint": "Mínimo sugerido e acompanhar o efeito"
     },
     {
       "id": "kq1",
@@ -842,6 +862,114 @@
       "label": "Celular sem conexão",
       "frame": "cel",
       "state": "erro"
+    },
+    {
+      "id": "mvale",
+      "lane": "cel",
+      "label": "Peças que vale ter",
+      "frame": "cel",
+      "state": "vale"
+    },
+    {
+      "id": "rp0",
+      "lane": "rel",
+      "label": "Catálogo",
+      "frame": "rel",
+      "state": "catalogo",
+      "hint": "Agrupado por quem recebe"
+    },
+    {
+      "id": "rp0v",
+      "lane": "rel",
+      "label": "Nenhum relatório",
+      "frame": "rel",
+      "state": "vazio"
+    },
+    {
+      "id": "rp0l",
+      "lane": "rel",
+      "label": "Carregando",
+      "frame": "rel",
+      "state": "loading"
+    },
+    {
+      "id": "rp0e",
+      "lane": "rel",
+      "label": "Erro",
+      "frame": "rel",
+      "state": "erro"
+    },
+    {
+      "id": "rp0p",
+      "lane": "rel",
+      "label": "Sem permissão",
+      "frame": "rel",
+      "state": "perm"
+    },
+    {
+      "id": "rs1",
+      "lane": "rel",
+      "label": "Salvar como relatório",
+      "frame": "relSave",
+      "state": "salvar",
+      "hint": "Leva os filtros e o caminho da página"
+    },
+    {
+      "id": "rs0",
+      "lane": "rel",
+      "label": "Ainda vazio",
+      "frame": "relSave",
+      "state": "salvarvazio"
+    },
+    {
+      "id": "rs2",
+      "lane": "rel",
+      "label": "Salvo",
+      "frame": "relSave",
+      "state": "salvo"
+    },
+    {
+      "id": "rd1",
+      "lane": "rel",
+      "label": "O relatório",
+      "frame": "relDet",
+      "state": "detalhe",
+      "hint": "Prévia do PDF e as edições guardadas"
+    },
+    {
+      "id": "rd2",
+      "lane": "rel",
+      "label": "Enviado agora",
+      "frame": "relDet",
+      "state": "enviado"
+    },
+    {
+      "id": "rc1",
+      "lane": "rel",
+      "label": "Quem recebe sem custo",
+      "frame": "relCopy",
+      "state": "semcusto"
+    },
+    {
+      "id": "rc2",
+      "lane": "rel",
+      "label": "A cópia dele",
+      "frame": "relCopy",
+      "state": "copia"
+    },
+    {
+      "id": "rm1",
+      "lane": "rel",
+      "label": "Celular: catálogo",
+      "frame": "relC",
+      "state": "catalogo"
+    },
+    {
+      "id": "rm2",
+      "lane": "rel",
+      "label": "Celular: o relatório",
+      "frame": "relC",
+      "state": "detalhe"
     }
   ],
   "arrows": [
@@ -1814,6 +1942,81 @@
       "from": "asel",
       "to": "actx",
       "label": "Voltar um passo"
+    },
+    {
+      "from": "k0",
+      "to": "kvh",
+      "label": "Passar o mouse na linha"
+    },
+    {
+      "from": "kvh",
+      "to": "f4",
+      "label": "Clicar na linha"
+    },
+    {
+      "from": "k0",
+      "to": "kvp",
+      "label": "Ajustar o mínimo"
+    },
+    {
+      "from": "kq2",
+      "to": "kvp",
+      "label": "Ajustar o mínimo"
+    },
+    {
+      "from": "kvp",
+      "to": "xT2",
+      "label": "Acompanhar o efeito"
+    },
+    {
+      "from": "cq5",
+      "to": "rs1",
+      "label": "Salvar como relatório"
+    },
+    {
+      "from": "rs0",
+      "to": "rs1",
+      "label": "Preencher"
+    },
+    {
+      "from": "rs1",
+      "to": "rs2",
+      "label": "Salvar relatório"
+    },
+    {
+      "from": "rs2",
+      "to": "rp0",
+      "label": "Ver em Relatórios"
+    },
+    {
+      "from": "rp0",
+      "to": "rd1",
+      "label": "Abrir"
+    },
+    {
+      "from": "rd1",
+      "to": "rd2",
+      "label": "Enviar agora"
+    },
+    {
+      "from": "rp0",
+      "to": "rc1",
+      "label": "Abrir"
+    },
+    {
+      "from": "rc1",
+      "to": "rc2",
+      "label": "Ver a cópia dele"
+    },
+    {
+      "from": "rm1",
+      "to": "rm2",
+      "label": "Tocar"
+    },
+    {
+      "from": "rp0v",
+      "to": "cq5",
+      "label": "Ir para o Custo"
     }
   ],
   "notes": [
@@ -1856,6 +2059,18 @@
     {
       "attach": "actx",
       "text": "Os filtros vão junto ao cruzar de pilar; cada passo do trilho volta com o estado exato, e o voltar do navegador também. Vamos agir daqui já vem com unidade, modelo e indicador."
+    },
+    {
+      "attach": "rp0",
+      "text": "Documento de um registro fica na tela dele: Baixar histórico na ficha do veículo e Imprimir OS na própria OS."
+    },
+    {
+      "attach": "f2",
+      "text": "Aqui entra Baixar histórico, o documento do veículo. Fica fora de Relatórios."
+    },
+    {
+      "attach": "rd1",
+      "text": "Cada edição fica como foi enviada. Corrigir o mês gera uma edição nova, a antiga continua guardada."
     }
   ]
 }
