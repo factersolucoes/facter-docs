@@ -305,6 +305,22 @@ Decidido em 13/12/2026. A investigação atravessa pilares, e o contexto vai jun
 - **O filtro que não se aplica no destino aparece como tal,** nunca some calado.
 - **O estado mora no endereço:** copiar o link leva os filtros e o caminho; "Vamos agir" nasce com esse contexto.
 
+### Comparações: qual usar em cada número
+
+Decidido em 15/12/2026. Cada comparação responde uma pergunta; a errada engana.
+
+| Comparação | Responde | Padrão para |
+| --- | --- | --- |
+| Contra a meta | Está bom ou ruim? | Todo indicador com meta (a principal) |
+| Mesmo mês do ano passado | Melhorou de verdade? | O que tem época: custo por km, panes, disponibilidade (por km ou por veículo, nunca total) |
+| Mês passado | Mudou agora? | O que anda rápido e não tem época: fila, aprovação, peças abaixo do mínimo |
+| Faixa normal (12 meses) | Isso é fora do comum? | Números pequenos que oscilam: retrabalho, panes por semana |
+| Acumulado no ano | Como está o ano? | Orçamento, diretoria, fechamento |
+| Contra os pares | Quem está fora da curva? | Unidades, transportadoras, mesmo modelo e rota |
+| Projeção com faixa | Como vai fechar? | Mês em andamento; nos 5 primeiros dias, "ainda é cedo" |
+
+Cuidados: uma comparação principal por número no cartão (as outras no tooltip e na página); mês incompleto compara os mesmos dias; base pequena em número absoluto ("3 panes a mais"), nunca "+150%"; cor pelo bom ou ruim do indicador, não pelo sinal; tendência só com 6 pontos ou mais.
+
 ### Relatórios
 
 Decidido em 15/12/2026. Analytics serve para entender e decidir; relatório serve para prestar contas, cobrar e comprovar. Os dois usam o mesmo motor (tabelas de agregação e as mesmas definições), então nunca há dois números diferentes para a mesma coisa.
