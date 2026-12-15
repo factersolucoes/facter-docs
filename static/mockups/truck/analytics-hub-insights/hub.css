@@ -1375,3 +1375,4 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 .blr.emph .btk i{background:hsl(var(--primary))}
 .blv{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.blv .mut{font-weight:400;white-space:pre}
 .blr>.ic{color:hsl(var(--muted-foreground))}
+.chart .brkb{stroke:hsl(var(--card));stroke-width:3;fill:none}.chart .brka{stroke:hsl(var(--muted-foreground));stroke-width:1.2;fill:none}

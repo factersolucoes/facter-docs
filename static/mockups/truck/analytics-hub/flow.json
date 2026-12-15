@@ -243,7 +243,7 @@
       "lane": "custo",
       "label": "Variação do custo",
       "frame": "q-custo-mudou",
-      "hint": "Pneus e peças explicam 83% da alta de dezembro"
+      "hint": "Variação do custo contra novembro, pela projeção do mês"
     },
     {
       "id": "cqm",

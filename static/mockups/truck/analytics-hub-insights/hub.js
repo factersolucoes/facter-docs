@@ -212,12 +212,15 @@ const DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 const shiftRow=(n,vals)=>`<div class="shr"><span class="shn">${n}</span>${vals.map((v,i)=>`<span class="shc"><span class="sht"><i style="height:${v}%"></i></span><span class="shv">${v}%</span></span>`).join('')}</div>`;
 /* ---------- analysis techniques, one per place ---------- */
 /* bridge: from last month to this month, each step opens its records */
-const bridge=(o)=>{const W=o.w||1120,H=o.h||250,pl=64,pb=34,pt=16,n=o.steps.length+2,cw=(W-pl)/n,bw=Math.min(64,cw*.5);
-  const y=v=>pt+(H-pt-pb)*(1-(v-o.min)/(o.max-o.min));let g=o.ticks.map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${o.fy(t)}</text>`).join('');
+/* totals start at zero: when the scale starts above it, the totals run to the zero line through a visible axis break */
+const bridge=(o)=>{const W=o.w||1120,H=o.h||250,pl=64,pb=34,pt=16,n=o.steps.length+2,cw=(W-pl)/n,bw=Math.min(64,cw*.5),zb=o.min>0?28:0,yb=H-pb;
+  const y=v=>pt+(H-pt-pb-zb)*(1-(v-o.min)/(o.max-o.min));let g=o.ticks.map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${o.fy(t)}</text>`).join('');
   const bar=(i,a,b,cls,lab,val)=>{const x=pl+cw*i+(cw-bw)/2,t=Math.min(y(a),y(b)),h=Math.abs(y(a)-y(b));g+=`<rect class="${cls}" x="${x}" y="${t}" width="${bw}" height="${Math.max(2,h)}" rx="3"/><text class="ax" x="${x+bw/2}" y="${H-12}" text-anchor="middle">${lab}</text><text class="bv" x="${x+bw/2}" y="${t-6}" text-anchor="middle">${val}</text>`;return x;};
-  bar(0,o.min,o.from,'wf-tot',o.fromL,o.fromV);let acc=o.from;
+  const tot=(i,v,lab,val)=>{const x=pl+cw*i+(cw-bw)/2,t=y(v),m=yb-zb/2;g+=`<rect class="wf-tot" x="${x}" y="${t}" width="${bw}" height="${yb-t}" rx="3"/><text class="ax" x="${x+bw/2}" y="${H-12}" text-anchor="middle">${lab}</text><text class="bv" x="${x+bw/2}" y="${t-6}" text-anchor="middle">${val}</text>`+(zb?`<path class="brkb" d="M${x-2} ${m+1} L${x+bw+2} ${m-7} M${x-2} ${m+8} L${x+bw+2} ${m}"/>`:'');};
+  if(zb) g+=`<line class="gr b0" x1="${pl}" x2="${W}" y1="${yb}" y2="${yb}"/><text class="ax" x="${pl-8}" y="${yb+4}" text-anchor="end">R$ 0</text><path class="brka" d="M${pl-4} ${yb-zb/2+2} l8 -6 M${pl-4} ${yb-zb/2+8} l8 -6"/>`;
+  tot(0,o.from,o.fromL,o.fromV);let acc=o.from;
   o.steps.forEach((s,i)=>{const x=bar(i+1,acc,acc+s[1],s[1]>0?'wf-up':'wf-dn',s[0],(s[1]>0?'+ ':'− ')+s[2]);g+=`<line class="wf-c" x1="${x-(cw-bw)/2-bw/2+bw}" x2="${x}" y1="${y(acc)}" y2="${y(acc)}"/>`;acc+=s[1];});
-  bar(n-1,o.min,acc,'wf-tot',o.toL,o.toV);
+  tot(n-1,acc,o.toL,o.toV);
   return `<svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg>`;};
 /* decomposition tree: the heaviest branch opens level by level */
 const dtree=(levels)=>`<div class="dtree">${levels.map((lv,li)=>`<div class="dtc"><span class="eb">${lv.t}</span>${lv.n.map(nd=>`<div class="dtn ${nd[2]?'on':''}"><div class="dtl"><span>${nd[0]}</span><b>${nd[1]}</b></div><span class="dtb"><i style="width:${nd[3]}%"></i></span></div>`).join('')}${lv.more?`<span class="mut sm">${lv.more}</span>`:''}</div>${li<levels.length-1?`<span class="dta">${I('caret-right','s16')}</span>`:''}`).join('')}</div>`;
