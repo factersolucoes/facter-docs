@@ -234,3 +234,4 @@ html.navm .page{display:none}
 .flfoot{display:flex;justify-content:center;margin:12px -16px -4px;padding-top:12px;border-top:1px solid hsl(var(--border)/.7)}
 .ph .flfoot{margin:10px -14px -4px}
 .flnat{width:auto}.flnat th,.flnat td{white-space:nowrap;padding-right:28px}.flnat th:last-child,.flnat td:last-child{padding-right:8px}
+.lgd i.ac.fldk{background:hsl(var(--muted-foreground)/.6)!important;fill:hsl(var(--muted-foreground)/.6)!important}
