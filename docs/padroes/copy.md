@@ -19,6 +19,7 @@ A voz do Facter em qualquer texto de tela, e-mail, PDF ou landing. O detalhe com
 - **Caixa só no início** (e nomes próprios), em tudo: títulos, botões, abas.
 - **Sem gíria na tela.** Rótulo e seção usam a palavra comum ("Feito", "Não fiz"), nunca "Já rolou" ou "Não rolou". Gíria pode entrar no que a pessoa publica (compartilháveis), nunca na interface. Já está no Viviny (Hoje e a pergunta da semana).
 - **Uma ideia por linha.** Subtítulo, descrição, detalhe e tooltip levam uma frase curta só. Nada de duas ideias costuradas por ponto e vírgula ("Este mês; tonelada pela importação do SAP") nem duas frases no mesmo subtítulo: se as duas importam, são duas linhas; se não, fica a que ajuda a decidir. Já no Analytics Hub e no Truck, onde `translations.spec.ts` falha com `;` em texto de tela.
+- **Quando o escopo importa, "todos os ativos", nunca "a frota".** "A frota" pode ser lida como a de uma transportadora ou um conjunto só: comparação e total dizem "que a média de todos os ativos", e a meta do conjunto é "Meta geral". "Frota" fica só quando o filtro diz de quem ("frota da Rota Verde", "frota própria"). Já no Analytics, Ativos · fluxos.
 - **Ponto final** só em frase completa de corpo. Rótulo, botão e título **sem ponto**.
 
 ## Cara de IA — proibido
