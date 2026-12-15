@@ -140,7 +140,11 @@ Por que p.p.: o hub é lido por gestão e financeiro, onde "p.p." é o padrão e
   - **"Por que mudou?"** → ponte, ou "compramos mais ou ficou mais caro".
   - **"Quanto custa por unidade?"** → número, sem gráfico.
   - **"Como evolui?"** → linha no tempo.
-- **O título diz a conclusão** ("Freio é 37% das peças e foi o que mais subiu"), nunca só o assunto. Um gráfico, uma ideia.
+- **O título responde "e daí?"** com o que o gráfico sozinho não mostra: a causa, a consequência ou a comparação com os pares ("SUZ4E21 piora desde abril, com 4 paradas, 2 delas por lona de freio").
+  - **Nunca narra as linhas** ("cai desde junho, enquanto a frota ficou perto do contrato"): elas já estão na tela.
+  - **Sem nada além das linhas,** o título é só o nome do indicador ("Disponibilidade do SUZ4E21").
+  - **Toda afirmação do título bate com os pontos do gráfico:** o mês em que começa, o valor e a contagem.
+  - Um gráfico, uma ideia, e abaixo do título só a legenda. Onde já está: todos os gráficos do mockup Ativos · fluxos de aprofundamento.
 - **Cor fixa por categoria em todo o produto** (no Truck: Peças azul, Mão de obra laranja, Pneus verde, Socorro amarelo). O que não é categoria (variação, ranking) usa cinza com um destaque só. Uma cor nunca muda de sentido entre dois gráficos da mesma tela, e a categoria nunca usa verde nem vermelho.
 - **Escala honesta:** barras de valores diferentes nunca com o mesmo comprimento, a não ser em barra de 100% com o percentual escrito.
 - **Barra sempre começa no zero.** Quando a diferença é pequena entre percentuais próximos (disponibilidade de 88% a 96% por transportadora), usar pontos numa escala comum: um ponto por linha, o ano passado como traço cinza, a meta tracejada, o destaque no tom de acento e o valor na ponta. Barra num eixo cortado faz 4 p.p. parecerem 4 vezes pior. Onde já está: Disponibilidade por transportadora, unidade e tipo, no mockup Ativos · fluxos de aprofundamento.
@@ -174,7 +178,6 @@ Por que p.p.: o hub é lido por gestão e financeiro, onde "p.p." é o padrão e
   - sem link solto, sem painel "Por que" separado, sem pílula de contagem no topo e sem botão flutuante. O tooltip escuro fica só para o valor de um ponto do gráfico. Sem degradê.
 - **Veredito não é insight:** o cartão do efeito de uma decisão é o cartão de resultado, no tom do resultado (sucesso, perigo, neutro), sem violeta e sem estrelinha.
 
-- **Título do gráfico é a conclusão**, uma ideia só, com o nome do indicador ("Disponibilidade abaixo do contrato desde outubro, pior que na chuva de 2025"). Abaixo dele, só a legenda.
 - **Nunca descrever o que a tela já mostra.** Legenda, faixas, eixos, período do filtro e comparação já estão na tela. Uma linha que os repete ("Disponibilidade contra o mesmo mês de 2025", "1 a 13 de dezembro" com o filtro aberto) sai. Subtítulo ou linha de explicação só existe para um fato que não está visível (o total de R$ 170 mil que as barras somam, a base de 212 OS).
 - **Marca sem rótulo sai do gráfico.** Colchete, faixa ou traço só ficam se disserem o que marcam.
 

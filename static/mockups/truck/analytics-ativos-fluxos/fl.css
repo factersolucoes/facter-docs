@@ -79,7 +79,7 @@
 /* available versus used */
 .fldu{display:flex;flex-direction:column;gap:6px}
 .fldr{display:grid;grid-template-columns:170px minmax(0,1fr) 110px;gap:12px;align-items:center;padding:4px 6px}
-.ph .fldr{grid-template-columns:96px minmax(0,1fr) 88px;gap:8px}
+.ph .fldr{grid-template-columns:90px minmax(0,1fr) 104px;gap:8px}
 .fldr.emph .flkl{font-weight:600}
 .fldt{position:relative;height:14px;border-radius:4px;background:hsl(var(--muted)/.4)}
 .fldt i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
