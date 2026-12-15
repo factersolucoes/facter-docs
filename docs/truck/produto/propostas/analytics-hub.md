@@ -282,7 +282,9 @@ Todo número abre **a composição**, cada parte abre **a lista de registros** q
 ### Metas, alertas e rotina
 
 - Metas da empresa por indicador, como banda no gráfico e barra no veredito.
-- **Contrato de cada transportadora, configurado em Metas e alertas:** a disponibilidade mínima e a multa ou desconto de cada contrato (Rota Verde 94%, Trans Ribas 93%, Expresso Pantanal 92%). "Abaixo do contrato" sempre compara a transportadora com o contrato dela. No gráfico por transportadora, cada linha tem a marca do próprio contrato.
+- **Contrato de cada parceiro, configurado em Metas e alertas:** transportadora, oficina, recapadora e socorro, cada um com os próprios compromissos: disponibilidade mínima quando se aplica, prazo de reparo, retrabalho e multa ou desconto (Rota Verde 94%, Trans Ribas 92%, Vale das Carretas 93%). "Abaixo do contrato" sempre compara o parceiro com o contrato dele. No gráfico por parceiro, cada linha tem a marca do próprio contrato.
+- **Disponibilidade da oficina é a disponibilidade dos ativos do contrato de manutenção dela:** conta toda parada desses ativos, seja qual for a causa. A explicação ao lado mostra quanto das horas paradas foi dentro das OS da oficina ("das 3.160 horas paradas, 2.280 foram em OS da Oficina Ribas").
+- **O Truck grava desde o primeiro dia qual oficina responde pela manutenção de cada ativo e desde quando,** como histórico, sem sobrescrever. Sem isso a disponibilidade por oficina não se reconstrói depois.
 - **A meta da frota é outra coisa:** o alvo interno da Suzano (93%) para a frota inteira, com o rótulo "Meta da frota 93%" e só onde aparece o total da frota.
 - **Alertas por desvio, além de vencimento:** custo por km do veículo acima do p75 do grupo, CPK de uma marca de pneu piorando, projeção do mês passando o orçamento. Cada alerta com limite e destinatário configuráveis.
 - E-mail de segunda e relatório do mês em PDF para a diretoria e para o embarcador, no nível concedido.

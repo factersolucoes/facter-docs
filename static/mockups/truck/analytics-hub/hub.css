@@ -130,8 +130,8 @@
 .chart{width:100%;height:auto;display:block;overflow:visible}
 .chart .gr{stroke:hsl(var(--border)/.5);stroke-width:1}.chart .gr.b0{stroke:hsl(var(--border));stroke-width:1}.chart .yu{font:500 11px Inter;fill:hsl(var(--muted-foreground))}
 .chart .ax{font:12px Inter;fill:hsl(var(--muted-foreground))}
-.chart .gl{font:600 12px Inter;fill:hsl(var(--foreground))}
-.chart .goal{stroke:hsl(var(--foreground));stroke-width:1.5;stroke-dasharray:5 4}
+.chart .gl{font:600 11px Inter;fill:hsl(var(--muted-foreground))}
+.chart .goal{stroke:hsl(var(--muted-foreground));stroke-width:1;stroke-dasharray:3 3}
 .chart rect.s1,.lgd i.s1,.ttip i.s1,.pt i.s1{fill:var(--s1);background:var(--s1)}
 .chart rect.s2,.lgd i.s2,.ttip i.s2,.pt i.s2{fill:var(--s2);background:var(--s2)}
 .chart rect.s3,.lgd i.s3,.ttip i.s3{fill:var(--s3);background:var(--s3)}
@@ -1400,3 +1400,7 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 .flk .flku{align-self:end;font:500 11px Inter;color:hsl(var(--muted-foreground))}
 .flkt em.c{border-left:2px dashed hsl(var(--foreground)/.55);top:-2px;bottom:-2px}
 .lgd .ck{width:0!important;height:12px!important;border-left:2px dashed hsl(var(--foreground)/.55);background:none!important;border-radius:0!important}
+.dsp.tp{position:relative;cursor:default;border-bottom:1px dotted hsl(var(--muted-foreground)/.6)}.dsp.tp:hover .trtip{display:block}.dsp.tp .trtip{left:auto;right:0;text-align:left}
+.flkt em.g.own{top:50%;bottom:auto;height:14px;transform:translateY(-50%);border-left:1px dashed hsl(var(--muted-foreground));cursor:help}
+.flk.dot .flkt em.g.own{top:50%;bottom:auto}
+.lgd .ck{border-left:1px dashed hsl(var(--muted-foreground))!important}
