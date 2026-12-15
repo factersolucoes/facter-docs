@@ -143,3 +143,10 @@ html.navm .page{display:none}
 .fldot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:99px;background:hsl(var(--muted-foreground)/.6);box-shadow:0 0 0 2px hsl(var(--card))}
 .flkr.emph .fldot{background:hsl(var(--primary));width:14px;height:14px;margin:-7px 0 0 -7px}
 .lgd i.fldk{border-radius:99px!important}
+/* insight pill on a ranking row, and the screen insight strip */
+.flkt .flpin{position:absolute;top:50%;transform:translateY(-50%);z-index:2;cursor:pointer;box-shadow:0 0 0 2px hsl(var(--card))}
+.flkt .flpin:hover{background:hsl(var(--insight)/.22)}
+.flpinp{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:11.5px;font-weight:500;color:hsl(var(--insight-ink));white-space:normal;line-height:1.3}
+.flpinp .isp{flex:none}
+.flk.ph .flkl{white-space:normal}
+.flins .sgh{cursor:default}
