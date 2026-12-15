@@ -1369,3 +1369,32 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 .ytw.ph td.mo{white-space:normal}
 
 .sheet-r .f.ctr,.fx-side-sheet .f.ctr{justify-content:center}
+
+/* availability by carrier: dot plot shared with the flows page */
+.lgd .lyk{width:3px!important;height:12px!important;border-radius:2px;background:hsl(var(--muted-foreground)/.7)!important}
+.lgd .gk{width:14px!important;height:0!important;border-top:2px dashed hsl(var(--foreground)/.55);background:none!important;border-radius:0!important}
+.flk{display:flex;flex-direction:column;gap:2px}
+.flkx,.flkr{display:grid;grid-template-columns:170px minmax(0,1fr) 64px 4px;align-items:center;gap:12px}
+.flk.ph .flkr{grid-template-columns:104px minmax(0,1fr) 54px 14px;gap:8px}
+.flkax{position:relative;height:16px}.flkax i{position:absolute;transform:translateX(-50%);font-style:normal;font-size:11.5px;color:hsl(var(--muted-foreground))}
+.flkr{padding:7px 6px;border-radius:10px}
+.flkr.clk{cursor:pointer}.flkr.clk:hover{background:hsl(var(--muted)/.55)}
+.flkl{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flk.ph .flkl{font-size:13px}
+.flkr.emph .flkl{font-weight:600}
+.flkt{position:relative;height:14px;border-radius:4px;background:hsl(var(--muted)/.5)}
+.flkt>i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:hsl(var(--primary)/.45)}
+.flkr.emph .flkt>i{background:hsl(var(--primary))}
+.flkt em{position:absolute;top:-4px;bottom:-4px;width:0}
+.flkt em.ly{border-left:3px solid hsl(var(--muted-foreground)/.7);margin-left:-1.5px;top:-2px;bottom:-2px;border-radius:2px}
+.flkt em.g{border-left:2px dashed hsl(var(--foreground)/.55)}
+.flkv{font:600 13.5px Sora,sans-serif;text-align:right;white-space:nowrap}
+.flk.dot .flkt{background:none;height:20px}
+.flk.dot .flkt::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid hsl(var(--border))}
+.flk.dot .flkt em.ly{top:2px;bottom:2px}
+.flk.dot .flkt em.g{top:-2px;bottom:-2px}
+.fldot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:99px;background:hsl(var(--muted-foreground)/.6);box-shadow:0 0 0 2px hsl(var(--card))}
+.flkr.emph .fldot{background:hsl(var(--primary));width:14px;height:14px;margin:-7px 0 0 -7px}
+.lgd i.fldk{border-radius:99px!important}
+.lgd i.ac.fldk{background:hsl(var(--muted-foreground)/.6)!important;fill:hsl(var(--muted-foreground)/.6)!important}
+.flk .flku{align-self:end;font:500 11px Inter;color:hsl(var(--muted-foreground))}

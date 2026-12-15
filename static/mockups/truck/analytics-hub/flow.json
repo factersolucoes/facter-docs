@@ -463,14 +463,14 @@
       "label": "Resumo",
       "frame": "parc",
       "state": "ok",
-      "hint": "Cada transportadora contra o próprio combinado"
+      "hint": "Cada transportadora contra o próprio contrato"
     },
     {
       "id": "rq1",
       "lane": "parc",
       "label": "Transportadoras",
       "frame": "q-parc-transp",
-      "hint": "Rota Verde abaixo do combinado há 2 meses"
+      "hint": "Rota Verde abaixo do contrato há 2 meses"
     },
     {
       "id": "rqm",
