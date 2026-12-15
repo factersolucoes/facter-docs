@@ -39,6 +39,14 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
 - **Uma ação primária por tela, a concreta.** Quando o quadro ao lado traz a ação que resolve ("Pedir lona no Truck", "Realocar os 4 para Ribas"), ela é o único botão cheio. "Vamos agir", que só registra quem cuida e o que acompanhar, fica contornado. Onde já está: Ativos · fluxos, recorte da lona. Botão cheio nunca serve para "ver todos".
 - **O "ver todos" de um cartão é um rodapé dentro do cartão:** linha fina, link centralizado que diz o destino ("Ver os 23 cavalos ›", "Ver os 17 ativos ociosos ›"). Nunca botão solto abaixo do cartão, nem link no cabeçalho. Onde já está: Ativos · fluxos, Idade e renovação, Utilização e Disponibilidade.
 - **Tabela dentro de cartão ocupa o cartão inteiro:** as linhas vão de borda a borda e os divisores se alinham com o do rodapé. Com poucas colunas, a coluna de barra (custo, dias, contagem) fica com a largura que sobra, numa escala só para todas as linhas. Agrupe por tipo com a contagem no cabeçalho do grupo ("Cavalo · 23") em vez de repetir o tipo numa coluna. A comparação aparece por extenso na primeira linha do grupo ("+64% vs cavalos dentro da idade") e só o número nas outras. No celular, um cartão por grupo, com uma linha por item. Onde já está: Ativos · fluxos, Idade e renovação e Utilização.
+- **Tabela fácil de ler, os seis pontos:**
+  1. Tabela cujo trabalho é ordenar uma medida vira lista de barras: rótulo, barra numa escala só que começa no zero e valor, com o valor secundário apagado depois dele ("9.800 km · 18 de freio"). Coluna só de números fica para quando a pessoa procura um valor.
+  2. Ocupa a largura do cartão, colunas na largura natural, sem vão morto, divisores alinhados com o do rodapé.
+  3. Linhas que não se comparam (cavalo e rodotrem, transportadora e oficina) vão em grupos, cada grupo com a sua referência.
+  4. A referência que a pessoa usa para julgar (meta, contrato, média do mesmo tipo) aparece como marca tracejada em cinza escuro nas barras ou como um "vs …" apagado, uma vez por grupo.
+  5. Nenhuma linha em negrito sem motivo. O destaque é a barra na cor primária da linha de que a tela fala, e as outras ficam neutras.
+  6. Valor igual em todas as linhas sai da tabela (o filtro já diz), contagem não se repete, e o "ver todos" é o rodapé centralizado.
+  Onde já está: Ativos · fluxos, Km entre falhas por modelo e ano, Reserva por unidade, Faltas no período, Ativos ociosos e Ativos acima da idade.
 - **Gráfico que troca de contexto por uma dimensão usa um chip de seleção na linha do título,** igual aos chips do filtro do topo ("Cavalo ⌄"), à direita do título. O menu lista as opções que a empresa tem, com a contagem que importa em cinza à direita ("23 acima") e a marca na ativa; a contagem mora no menu, não no chip. A cor de alerta fica nos dados. Dentro do cartão, o chip tem borda de 1px (a borda do tema, sem sombra), com a mesma altura e o mesmo raio dos chips do topo, e o hover em fundo cinza: no cartão branco some o contraste da faixa de filtros. No celular, o mesmo chip ao lado do título. Se o filtro do topo já escolheu a dimensão, o chip some. Onde já está: Ativos · fluxos, Idade e renovação.
 - **Linha de uma altura só:** a placa e o tipo na mesma linha, o tipo em cinza depois da placa.
 
@@ -283,6 +291,7 @@ Valem as regras de [Copy](./copy.md), com atenção a estas:
    - cor com dois sentidos;
    - a mesma história repetida;
    - número sem referência.
+   - tabela que não passa nos seis pontos do §2 (ordenar uma medida sem barra, vão morto, tipos misturados sem grupo, sem a referência, negrito sem motivo, valor repetido em toda linha).
 3. **Cada número e cada frase de dado responde:**
    1. qual indicador, com sujeito explícito ("O custo por km deve fechar", nunca "Dezembro deve fechar");
    2. qual período;

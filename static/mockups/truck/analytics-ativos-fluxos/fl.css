@@ -297,16 +297,16 @@ html.navm .page{display:none}
 .flcbar{display:flex;align-items:center;gap:10px}.flcbar i{flex:1;height:6px;border-radius:3px;background:hsl(var(--muted))}
 .flcbar b{display:block;height:100%;border-radius:3px;background:hsl(var(--muted-foreground)/.55)}
 .flcbar>span{min-width:72px;text-align:right;font-variant-numeric:tabular-nums}
-.flpg{display:flex;flex-direction:column;align-items:stretch;align-self:stretch;margin:0 -20px;text-align:left}
+.flpgx{display:flex;flex-direction:column;align-items:stretch;align-self:stretch;margin:0 -20px;text-align:left}
 .flpgh{padding:7px 20px;background:hsl(var(--muted)/.55);font-size:12.5px}
-.flpg .flpr+.flpgh{margin-top:0}
-.flpg .flpr>.ic{grid-row:1/4}
-.flpg .flps{white-space:normal}
-.flpg .flcbar{margin-top:4px}
+.flpgx .flpr+.flpgh{margin-top:0}
+.flpgx .flpr>.ic{grid-row:1/4}
+.flpgx .flps{white-space:normal}
+.flpgx .flcbar{margin-top:4px}
 .flfull td .mut{white-space:nowrap}
 .flcbar>em{font-style:normal;font-weight:400;font-size:13.5px;min-width:72px;text-align:right;font-variant-numeric:tabular-nums;color:hsl(var(--foreground))}
-.flpg .flcbar>em{font-size:12.5px;min-width:64px}
-.flpg .flpr{padding:12px 20px}
+.flpgx .flcbar>em{font-size:12.5px;min-width:64px}
+.flpgx .flpr{padding:12px 20px}
 .flfoot,.ph .flfoot{margin-left:-20px;margin-right:-20px}
 .flfull .flgrow .flbr i{flex:1;width:auto;max-width:none}
 .flfull .flgrow .flbr span{min-width:64px}
@@ -315,3 +315,12 @@ html.navm .page{display:none}
 .flkt em.g.own{top:50%;bottom:auto;height:14px;transform:translateY(-50%);border-left:1px dashed hsl(var(--muted-foreground));cursor:help}
 .flk.dot .flkt em.g.own{top:50%;bottom:auto}
 .lgd i.gk.gkv{width:0!important;height:11px!important;border-top:0!important;border-left:1px dashed hsl(var(--muted-foreground))!important;margin:0 3px}
+/* ranked bar lists: wide value column holds the value and a muted secondary; groups with a quiet header */
+.flk.wide .flkx,.flk.wide .flkr{grid-template-columns:170px minmax(0,1fr) 190px 18px}
+.flk.ph.wide .flkr{grid-template-columns:96px minmax(0,1fr) 76px 14px}
+.flks{display:inline;margin-left:8px;font:400 12.5px Inter,sans-serif;color:hsl(var(--muted-foreground))}
+.flk.ph .flks{display:block;margin:1px 0 0;font-size:11.5px}
+.flgrh{display:flex;align-items:baseline;gap:8px;margin:12px 0 2px;padding:0 6px;font-size:12.5px}
+.flgrh b{font-weight:600}.flgrh span{color:hsl(var(--muted-foreground))}
+/* the accent bar is the row the screen talks about; the others stay neutral */
+.flk:not(.dot) .flkr:not(.emph) .flkt>i{background:hsl(var(--muted-foreground)/.35)}
