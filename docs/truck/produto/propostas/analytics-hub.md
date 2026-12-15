@@ -218,7 +218,9 @@ Fora dos pilares, para todos: **Fichas** (ativo, componente, peça, pneu, parcei
 | **Itens rastreados** | Baterias e componentes com série | Troca dentro da garantia sem acionamento |
 | **Criticidade** | Quais ativos mais doem quando param (contrato, rota, sem reserva) | Onde a preventiva deve ser mais rígida |
 
-**O resumo dos Ativos responde se a frota está pronta, usada, confiável, em dia e bem montada.** O número grande é a disponibilidade (pronta). A linha de números menores traz utilização (km por ativo no mês, com os ociosos), confiabilidade (km entre falhas) e idade média. Documentos (AET, tacógrafo) e conjuntos só aparecem quando pedem decisão, como exceção ("4 AETs vencem em 15 dias"), e, quando estão bem, na linha "Dentro da meta: conjuntos, pneus e documentos" (decidido em 15/12/2026).
+**O resumo dos Ativos responde se a frota está pronta, usada, confiável, em dia e bem montada.** O número grande é a disponibilidade (pronta). A linha de números menores traz utilização, confiabilidade (km entre falhas) e idade média. Documentos (AET, tacógrafo) e conjuntos só aparecem quando pedem decisão, como exceção ("4 AETs vencem em 15 dias"), e, quando estão bem, na linha "Dentro da meta: conjuntos, pneus e documentos" (decidido em 15/12/2026).
+
+**Utilização da frota** é dias rodando sobre dias disponíveis ("78%", contra o mesmo período de 2025 em p.p.). **Ocioso** é o ativo disponível e sem rodar há mais de 7 dias ("17 ativos ociosos há mais de 7 dias"). Km por ativo sai do resumo e fica na página de Utilização, por unidade e por tipo. **Depende do movimento diário de cada ativo**, pela telemetria ou pelas viagens do SAP. A leitura manual de km na OS não basta, porque não diz em que dias o ativo rodou.
 
 **Faltam dois cadastros:** valor e data de compra de cada veículo (para valor contábil, residual e o custo de substituir) e a criticidade de cada ativo (contrato ou rota).
 
