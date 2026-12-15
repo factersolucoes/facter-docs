@@ -63,10 +63,10 @@
     {
       "id": "a0",
       "lane": "ativos",
-      "label": "Carteira de ativos",
+      "label": "Resumo",
       "frame": "ativos",
       "state": "ok",
-      "hint": "O que avisa antes, o resultado, custo contra disponibilidade"
+      "hint": "O que explica a disponibilidade, o número contra o contrato, parados agora, o gráfico contra 2025"
     },
     {
       "id": "a0p",
@@ -170,6 +170,20 @@
       "label": "Período selecionado",
       "frame": "custo",
       "state": "selecao"
+    },
+    {
+      "id": "c0l",
+      "lane": "custo",
+      "label": "Carregando",
+      "frame": "custo",
+      "state": "loading"
+    },
+    {
+      "id": "c0e",
+      "lane": "custo",
+      "label": "Erro",
+      "frame": "custo",
+      "state": "erro"
     },
     {
       "id": "cq1",

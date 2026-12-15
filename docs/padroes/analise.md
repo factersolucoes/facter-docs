@@ -54,10 +54,12 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
 
 - **Anatomia fixa:**
   - o nome curto, com a unidade ("Custo de manutenção por km"). O período fica no filtro do topo; o cartão só diz o período quando é outro, e por quê ("Custo no ano, contra o orçamento", "Previsão do custo de dezembro", com "Pela média dos últimos 30 dias" embaixo);
-  - o número com a pílula de tendência na mesma linha ("R$ 3,12  ↑ 1% vs 2025"), contra os mesmos dias do ano anterior, com o valor de referência no tooltip ("1 a 13 de dezembro de 2025: R$ 3,09");
-  - embaixo, o julgamento contra a meta, em tom ("4% acima da meta"). A meta julga, a pílula mostra a tendência;
+  - o número com a tendência na mesma linha, sem fundo e sem pílula: o ícone de tendência e a variação no tom do que ela significa, e "vs 2025" menor, em cinza ("R$ 3,12  ↗ 1% vs 2025"). Compara com os mesmos dias do ano anterior. Ao passar o mouse, um balão claro acima mostra a base ("1 a 13 de dezembro de 2025: R$ 3,09"), sem cobrir o conteúdo e sem texto de destino;
+  - embaixo, o julgamento contra a meta, em tom ("4% acima da meta de R$ 3,00"). A meta julga, a tendência mostra para onde vai;
+  - número e unidade nunca se separam em duas linhas ("91,4%").
   - minigráfico só quando a tela não tem um gráfico de tendência do mesmo número.
 - **Um destaque por área.** Os outros números ficam menores, numa linha compacta. Nunca 4 cartões iguais competindo.
+- **Um número grande por linha.** O número principal ocupa a linha inteira, num cartão só. O que o explica fica dentro dele, à direita, em tamanho secundário: no Custo, a previsão do mês; nos Ativos, os parados agora com a barra por motivo e o valor ao lado de cada nome. Nada de segundo cartão com outro número grande ao lado, nem cartão meio vazio (decidido em 15/12/2026).
 - **Número grande em peso leve,** com algarismos de largura fixa e sem centavos em valores grandes (mil, mi).
 - **A meta fica escrita abaixo do número, sem barra:** "4% acima da meta de R$ 3,00", no tom do julgamento. A barra que começa no zero foi testada no resumo do Custo e saiu (15/12/2026): numa escala do zero, 4% acima da meta vira um risco que ninguém vê, e o número que importa é justamente esse excesso.
 - **Previsão se escreve como previsão:** num cartão ao lado do número, "Previsão do custo de dezembro: R$ 4,48 a 4,76 mi", com o método embaixo ("Pela média dos últimos 30 dias"). Nunca "ritmo": a palavra não diz qual conta foi feita, e a trava do `check:mockups` barra.
@@ -81,9 +83,9 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
 | Contra os pares | Quem está fora da curva? | Unidades, transportadoras, mesmo modelo e rota |
 | Projeção com faixa | Como vai fechar? | Mês em andamento; nos 5 primeiros dias, "ainda é cedo" |
 
-**O filtro do topo define o período, e só ele** ("1 a 13 de dezembro"; no celular "1–13 dez", com o texto inteiro ao tocar). Cada elemento escolhe a própria comparação pela pergunta dele e diz onde está: a pílula do número contra o ano anterior, o julgamento contra a meta, o gráfico de ano contra ano no subtítulo, o ranking contra os pares; item de estoque ou de atenção não compara. **Quando a comparação é o ano passado, são os mesmos dias** (1 a 13 de dezembro de 2025), nunca o mês fechado.
+**O filtro do topo define o período, e só ele** ("1 a 13 de dezembro"; no celular "1–13 dez", com o texto inteiro ao tocar). Cada elemento escolhe a própria comparação pela pergunta dele e diz onde está: a tendência do número contra o ano anterior, o julgamento contra a meta, o gráfico de ano contra ano no subtítulo, o ranking contra os pares; item de estoque ou de atenção não compara. **Quando a comparação é o ano passado, são os mesmos dias** (1 a 13 de dezembro de 2025), nunca o mês fechado.
 
-| Período no filtro | O que a tela mostra | A pílula compara com |
+| Período no filtro | O que a tela mostra | A tendência compara com |
 | --- | --- | --- |
 | Este mês, até hoje | 1 a 13 de dezembro | 1 a 13 de dezembro de 2025 |
 | Mês passado | Novembro inteiro | Novembro de 2025 inteiro |
@@ -91,13 +93,24 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
 | Este ano, até hoje | 1º de janeiro a 13 de dezembro | O mesmo trecho de 2025 |
 | Últimos 12 meses | 14/12/2025 a 13/12/2026 | Os 12 meses anteriores |
 
-A pílula fica curta ("↑ 1% vs 2025"), o filtro guarda o período inteiro, e mês aberto nunca se compara com mês fechado.
+A tendência fica curta ("↗ 1% vs 2025"), o filtro guarda o período inteiro, e mês aberto nunca se compara com mês fechado.
+
+**Como escrever a variação.** A pergunta que decide é uma só: **o número já é uma porcentagem?** Vale para a tendência e para o julgamento contra a meta.
+
+| O indicador é | A variação se escreve | Ao passar o mouse |
+| --- | --- | --- |
+| Uma porcentagem: disponibilidade, preventiva em dia, retrabalho, OS no prazo | Em p.p.: "↘ 0,8 p.p. vs 2025", "1,6 p.p. abaixo do contrato de 93%" | Por extenso: "0,8 ponto percentual: era 92,2% em 2025" ("2 pontos percentuais" a partir de 2) |
+| Um valor: R$ por km, km, horas, dias, anos | Em %: "↗ 1% vs 2025", "4% acima da meta de R$ 3,00" | A base: "1 a 13 de dezembro de 2025: R$ 3,09" |
+| Uma contagem pequena (base abaixo de 20) | Na própria unidade: "↗ 3 a mais vs 2025", nunca "+75%" | "4 em 2025, 7 agora" |
+| Um total grande em dinheiro | Em %: "↗ 3% vs 2025" | Os dois valores: "R$ 49,1 mi contra R$ 47,7 mi em 2025" |
+
+Por que p.p.: o hub é lido por gestão e financeiro, onde "p.p." é o padrão e cabe na linha curta. O balão escreve por extenso para quem não conhece a sigla (decidido em 15/12/2026).
 
 **Cuidados:**
 - uma comparação principal por número, e as outras no tooltip ou na página;
 - nunca dois percentuais que se contradizem lado a lado;
 - mês incompleto se compara com os mesmos dias do outro mês;
-- base pequena aparece em número absoluto ("3 panes a mais"), nunca "+150%".
+- base pequena aparece em número absoluto ("3 a mais"), nunca "+150%".
 
 ## 6. Bom e ruim: cor de tom
 
@@ -108,7 +121,8 @@ A pílula fica curta ("↑ 1% vs 2025"), o filtro guarda o período inteiro, e m
 - **Verde e vermelho só onde há julgamento:** a variação, o marcador, o ícone, o trecho que passou da meta. O número, a barra inteira e o fundo continuam neutros.
 - **Âmbar é "chegando perto"** (95% da meta, prazo em 7 dias). Dentro da variação normal, **sem cor**.
 - **Nunca só a cor:** sempre ícone e texto junto.
-- **A pílula de tendência só ganha cor quando a mudança é relevante,** fora da variação normal do indicador (a faixa dos últimos 12 meses). Dentro dela, a pílula fica cinza ("↑ 1% vs 2025"). Com cor, o tom segue a direção do indicador: custo que sobe é perigo, custo que cai é sucesso. Nunca dois vermelhos no mesmo cartão para a mesma notícia.
+- **Um texto colorido por cartão: a tendência.** A linha de julgamento pinta só o ícone (perigo, sucesso ou neutro). O texto fica em cinza, e o número que importa fica na cor normal, em negrito, para ser lido primeiro ("**1,6 p.p.** abaixo do contrato de 93%", "Abaixo da meta de **R$ 0,65**").
+- **A tendência sempre tem o tom do que significa,** qualquer que seja o tamanho: disponibilidade que cai é perigo, custo que cai é sucesso, sem mudança fica cinza com "=". O tom vem da direção boa do indicador, nunca do sentido da seta. Ícone de tendência e texto, sem fundo (decidido em 15/12/2026, no lugar da pílula cinza que só ganhava cor fora da variação normal).
 
 ## 7. Gráficos
 
@@ -133,6 +147,7 @@ A pílula fica curta ("↑ 1% vs 2025"), o filtro guarda o período inteiro, e m
 - **Estrelinha = o que o sistema encontrou ou respondeu** (insight, anotação, Perguntar); nunca em estado, botão comum ou novidade. Ícone de dica ou aviso comum é outro (ⓘ).
 - **Tamanho do insight, pelo alcance do que explica:**
   - **ponto** explica um número ou um ponto do gráfico: uma linha sob o número ou uma pílula no gráfico. Nunca abre no lugar. Clicar leva à página que explica (ex.: Variação do custo). A origem aparece ao passar o mouse, num balão claro;
+  - **linha sob um número só quando diz o que o resumo da tela não diz.** Nunca no número principal quando o resumo explica esse mesmo número, e nunca empilhada com uma linha de julgamento colorida, a não ser que traga um fato novo. Ela vai para um número menor cuja causa não está no resumo ("Mão de obra por km" com "Hora extra caiu 18% com o turno da noite"). O número principal fica com nome, valor, tendência e uma linha de julgamento (decidido em 15/12/2026);
   - **resumo da tela** é um só cartão no topo, abaixo dos filtros, fechado por padrão, abre pela seta. Aberto, um subtítulo diz o que se explica ("O que deixa dezembro R$ 170 mil acima da meta") e cada parte vem numa linha, da maior para a menor: barrinha do quanto explica, nome, valor em negrito alinhado e o motivo apagado. As linhas não são links: passar o mouse acende onde a parte mora na tela. Uma ação só, no rodapé, à direita, que diz a página aonde leva: "Ver a variação do custo" (na OS, "Ver o histórico da OS"). Abre e fecha só pela seta, sem rótulo. No celular, a barra fica acima do texto. Na OS ("O que esta OS diz"), um ponto de gravidade no lugar da barra. Abrir empurra o conteúdo, e a tela lembra se ficou aberto. Substitui a pílula de contagem na barra do topo e o cartão que abria em cada número;
   - **o insight nomeia o indicador e mantém uma comparação só do título à lista** ("O custo por km deve fechar dezembro 4% acima da meta" e, aberto, "O que deixa dezembro R$ 170 mil acima da meta"). A outra comparação, como contra o mês anterior, fica na página que explica;
   - **análise** responde uma pergunta inteira: uma página ou a resposta do Perguntar.
@@ -214,7 +229,9 @@ O nome técnico nunca aparece na tela; aparece a pergunta que a técnica respond
 
 ## 11. Texto em tela de dados
 
-Valem as regras de [Copy](./copy.md), com atenção a três:
+**Quem lê:** o hub de análise é lido por gestores, coordenadores e financeiro, nunca pelo pátio. O texto usa o vocabulário de gestão que eles leem todo dia: p.p., orçamento, centro de custo, contrato, variação, previsão, km entre falhas. O vocabulário do pátio fica nas telas de operação. Continuam proibidos o jargão de sistema (registros, ids, códigos de status), duas ideias numa linha e número sem indicador, período ou comparação. Frase vaga ou coloquial, que um gestor não usaria num relatório ("o que puxa", "dinheiro parado"), vira o termo preciso.
+
+Valem as regras de [Copy](./copy.md), com atenção a estas:
 - **uma ideia por linha,** sem ponto e vírgula;
 - **subtítulo só quando ajuda a decidir.** Nunca para explicar o cálculo, repetir o título ou repetir o período que já está no filtro;
 - **a causa num título diz o tamanho:** "quase tudo por pneus e peças", "metade por pneus". Quando as causas têm tamanho parecido, o título fica sem causa e a lista mostra. Nunca "puxado por";

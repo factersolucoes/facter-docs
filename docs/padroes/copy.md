@@ -15,6 +15,7 @@ A voz do Facter em qualquer texto de tela, e-mail, PDF ou landing. O detalhe com
 - **Benefício, não mecanismo.** Fale o que a pessoa **ganha** ("nenhuma peça some"), não como o sistema faz ("baixa automática de estoque na conclusão").
 - **A palavra que carrega o sentido vem primeiro.** "Placa já cadastrada", não "Já existe um cadastro com essa placa". As pessoas leem as duas primeiras palavras.
 - **Na língua de quem lê.** A palavra do balcão/pátio, nunca a do código. Veja o vocabulário de cada produto antes de inventar.
+- **O registro segue quem lê.** Tela de operação usa a palavra do pátio. Tela de gestão e análise usa o vocabulário de gestão (p.p., orçamento, centro de custo, variação), sem jargão de sistema. Ver [Análise, seção 11](./analise.md).
 - **Caixa só no início** (e nomes próprios), em tudo: títulos, botões, abas.
 - **Sem gíria na tela.** Rótulo e seção usam a palavra comum ("Feito", "Não fiz"), nunca "Já rolou" ou "Não rolou". Gíria pode entrar no que a pessoa publica (compartilháveis), nunca na interface. Já está no Viviny (Hoje e a pergunta da semana).
 - **Uma ideia por linha.** Subtítulo, descrição, detalhe e tooltip levam uma frase curta só. Nada de duas ideias costuradas por ponto e vírgula ("Este mês; tonelada pela importação do SAP") nem duas frases no mesmo subtítulo: se as duas importam, são duas linhas; se não, fica a que ajuda a decidir. Já no Analytics Hub e no Truck, onde `translations.spec.ts` falha com `;` em texto de tela.

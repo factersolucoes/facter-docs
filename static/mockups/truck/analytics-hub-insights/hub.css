@@ -1264,3 +1264,53 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 .ph .mc.hero.hB2{display:flex;flex-direction:column;gap:6px}.ph .mc.hero.hB2 .gbar{margin-top:12px}
 .mc .gbar{margin-top:10px}
 .gbl{width:max-content;white-space:nowrap}.mhero .mc.hero.hB2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.hB2 .mcv{flex-wrap:nowrap}
+
+/* trend vs last year: icon and delta in the tone of what it means, the comparison muted, the base in a light popover above */
+.trd{position:relative;display:inline-flex;align-items:center;gap:5px;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;white-space:nowrap;align-self:center;cursor:default}
+.trd b{font-weight:600}.trd .trv{font-size:12.5px;color:hsl(var(--muted-foreground))}.trd .treq{font-weight:600;width:16px;text-align:center}
+.trd.d{color:hsl(var(--danger-ink))}.trd.ok{color:hsl(var(--success-ink))}.trd.m{color:hsl(var(--muted-foreground))}
+
+.trtip{display:none;position:absolute;left:0;bottom:calc(100% + 6px);padding:6px 10px;border-radius:10px;background:hsl(var(--card));color:hsl(var(--foreground));font-size:12.5px;font-weight:500;box-shadow:0 6px 20px hsl(0 0% 0%/.12);white-space:nowrap;z-index:6;pointer-events:none}
+.trd:hover .trtip{display:block}
+.pmr .trd{grid-column:2;justify-self:end}
+.mvn{display:inline-flex;align-items:baseline;white-space:nowrap}
+.mcv .trd b,.pmr .trd b{font:600 14px/20px Inter,system-ui,sans-serif;letter-spacing:0;color:inherit}
+.mvn{gap:4px}
+.trd{font-size:14px;gap:4px}.trd .trv{font-size:12px;font-weight:400;margin-left:2px}.trd>.ic{width:14px;height:14px}
+.mvn{gap:2px}.mcv .mvn .u{font:300 17px/1 Sora;color:inherit}.mc.hero .mcv .mvn .u{font-size:30px}.mrow2 .mcv .mvn .u{font-size:14px}.ph .mc.hero .mcv .mvn .u{font-size:23px}
+.mcv{column-gap:12px}
+.mhero .mc.hero:not(:has(.mcg)){grid-template-columns:minmax(0,1fr)}
+.mc.hero .mcv .trd b,.ph .mc.hero .mcv .trd b,.mrow2 .mcv .trd b{font:600 14px/20px Inter,system-ui,sans-serif;letter-spacing:0}
+.trtip{width:max-content;max-width:none;white-space:nowrap}
+
+.mcn{position:relative}.mdef{display:none;position:absolute;left:0;bottom:calc(100% + 6px);width:max-content;max-width:320px;padding:8px 12px;border-radius:10px;background:hsl(var(--card));color:hsl(var(--foreground));font-size:12.5px;font-weight:400;line-height:1.4;white-space:normal;box-shadow:0 6px 20px hsl(0 0% 0%/.12);z-index:6;pointer-events:none}
+.mcn:hover .mdef{display:block}
+.mpx{display:flex;flex-direction:column;gap:6px;margin-top:8px;padding-top:10px;border-top:1px solid hsl(var(--border)/.6);font-size:13px}.mpx div{display:flex;justify-content:space-between;gap:12px}.mpx span{color:hsl(var(--muted-foreground))}.mpx b{font:600 13px Inter,system-ui,sans-serif}
+.mproj .mcj{font-size:13px}
+
+.mhero.m2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mrow2 .mc>.iln{margin-top:4px}
+
+/* one big number per row: the hero takes the row, what explains it sits inside at a secondary size */
+.mhero.one{grid-template-columns:minmax(0,1fr)}
+.mhero .mc.hero.hx{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:center}
+.mc.hero.hx>:not(.hxr):not(.mct){grid-column:1}
+.mc.hero.hx>.hxr{grid-column:2;grid-row:1/span 4;align-self:center}
+.hxr{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hxr .hxv{font:400 20px/1.2 Sora;white-space:nowrap}
+.hxb{display:flex;gap:3px;height:10px;margin-top:6px;border-radius:999px;overflow:hidden}
+.hxb i{display:block;height:100%}
+.hxb .s0,.hxl i.s0{background:hsl(var(--foreground)/.5)}.hxb .s1,.hxl i.s1{background:hsl(var(--foreground)/.3)}.hxb .s2,.hxl i.s2{background:hsl(var(--foreground)/.16)}
+.hxb .ac,.hxl i.ac{background:hsl(var(--primary))}
+.hxl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:hsl(var(--muted-foreground))}
+.hxl span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.hxl b{color:hsl(var(--foreground));font-weight:600}
+.hxl i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.ph .mc.hero.hx{display:flex;flex-direction:column;align-items:stretch}
+.ph .mc.hero.hx>.hxr{margin-top:12px}
+
+/* the judgment colors only its icon; the trend is the one colored text in the card */
+.mcj.d .sx,.mcj.w .sx,.mcj.ok .sx,.mcj.m .sx{color:hsl(var(--foreground));font-weight:400}
+.mcj .sx b{font-weight:600}
+.mcj.d .sx>.ic{color:hsl(var(--danger-ink))}.mcj.w .sx>.ic{color:hsl(var(--warning-ink))}.mcj.ok .sx>.ic{color:hsl(var(--success-ink))}.mcj.m .sx>.ic{color:hsl(var(--muted-foreground))}
+.mcj .sx b,.pmr .mcj .sx b{font-family:inherit;font-size:inherit;font-weight:600;letter-spacing:0}
+.mcj.d .sx,.mcj.w .sx,.mcj.ok .sx,.mcj.m .sx{color:hsl(var(--muted-foreground))}.mcj .sx b{color:hsl(var(--foreground))}
