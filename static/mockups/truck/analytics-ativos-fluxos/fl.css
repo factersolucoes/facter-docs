@@ -278,3 +278,4 @@ html.navm .page{display:none}
 .flselc{cursor:pointer;color:hsl(var(--foreground))}
 .ch .cha .flpka{margin-left:auto}
 .flpka,.flpka *{font-family:Inter,sans-serif}
+.isl .fc.flselc{box-shadow:inset 0 0 0 1px hsl(var(--border));background:hsl(var(--card))}.isl .fc.flselc:hover{background:hsl(var(--muted))}
