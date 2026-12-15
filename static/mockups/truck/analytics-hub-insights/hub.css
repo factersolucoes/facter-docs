@@ -1147,3 +1147,5 @@ fx-app.hub :is(h3,h4,b,span,p,div){text-wrap:pretty}
 .ph .sgp{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 16px}
 .mkc.nb{padding-bottom:16px;gap:12px}.mkc .mut{font-size:13px}
 .sgpt{min-width:0}.ph .sgpt{white-space:normal;text-wrap:pretty}
+.tomg{grid-template-columns:minmax(0,1fr);gap:20px}
+.tomc>.ann{align-self:flex-start}

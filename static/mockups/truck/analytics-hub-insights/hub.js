@@ -1043,3 +1043,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 setTimeout(decorate,50);
 let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{decorate();busy=false;});}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+/* the operation frames belong to the carrier of this story */
+const orgFix=()=>document.querySelectorAll('.fx-org').forEach(o=>{const n=o.querySelector('.fx-orgn'),i=o.querySelector('.fx-orgi');if(n&&n.textContent==='Transportadora Demo'){n.textContent='TransLeste';if(i)i.textContent='TL';}});
+orgFix();new MutationObserver(orgFix).observe(document.body,{childList:true,subtree:true});
