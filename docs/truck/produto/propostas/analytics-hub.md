@@ -305,6 +305,20 @@ Decidido em 13/12/2026. A investigação atravessa pilares, e o contexto vai jun
 - **O filtro que não se aplica no destino aparece como tal,** nunca some calado.
 - **O estado mora no endereço:** copiar o link leva os filtros e o caminho; "Vamos agir" nasce com esse contexto.
 
+### Relatórios
+
+Decidido em 15/12/2026. Analytics serve para entender e decidir; relatório serve para prestar contas, cobrar e comprovar. Os dois usam o mesmo motor (tabelas de agregação e as mesmas definições), então nunca há dois números diferentes para a mesma coisa.
+
+| Tipo | Onde fica |
+| --- | --- |
+| **Relatório de gestão** fixo e recorrente: custo do mês por unidade, disponibilidade por transportadora, conciliação com o SAP, medição do parceiro, pacote para a diretoria | **No hub**, item "Relatórios" abaixo dos pilares, ao lado de Metas e alertas |
+| **Documento de um registro**: OS impressa, histórico do veículo, extrato de pneus do veículo | Na tela do próprio registro ("Imprimir OS", "Baixar histórico") |
+| **Dado cru** para o BI | Exportação, para quem tem permissão |
+
+Em Relatórios: um catálogo de formatos fixos (o que traz, para quem, de quanto em quanto tempo), qualquer página do hub salva como relatório com os filtros dela, envio agendado por e-mail e histórico do que foi enviado (o PDF de cada mês fica guardado como foi). As permissões são as mesmas do hub (`cost.view`, `billing.view`); quem recebe por e-mail vê só o que a permissão dele deixa.
+
+**Perguntar à Suzano e aos parceiros antes de fechar o catálogo:** que relatórios tiram hoje, para quem mandam, com que frequência, em que formato (PDF, Excel, apresentação), e quais números a controladoria exige com assinatura ou trava do mês.
+
 ### Decisões e efeito
 
 Marcar uma decisão e medir o efeito depois. Para funcionar no dia a dia, quase nunca depende de lembrar de marcar (decidido em 13/12/2026):
