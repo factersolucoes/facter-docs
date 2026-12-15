@@ -206,7 +206,7 @@
 .tbl tr+tr td{border-top:1px solid hsl(var(--border)/.55)}
 .tbl .r{text-align:right;font-variant-numeric:tabular-nums}
 .tbl td .mut{font-size:12.5px}
-.tmore{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:13px;color:hsl(var(--muted-foreground))}
+.tmore{display:flex;justify-content:center;margin-top:4px;padding-top:12px;border-top:1px solid hsl(var(--border)/.6)}
 
 /* drill */
 .crumb{display:flex;align-items:center;gap:6px;font-size:13.5px;color:hsl(var(--muted-foreground))}
@@ -358,7 +358,7 @@
 .rcol{display:flex;flex-direction:column;gap:18px;min-width:0}
 .rpan{padding:6px 0}.rpan .lh{display:flex;align-items:flex-start;gap:10px;padding:12px 20px}.rpan .lh .sp{flex:1}
 .rpan.pick{min-height:330px;display:flex}.rpan.pick .fx-empty{flex:1}
-.rfoot{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 10px}.rfoot .sumline{margin:0}
+.rfoot{display:flex;align-items:center;justify-content:center;padding:12px 20px 14px;border-top:1px solid hsl(var(--border)/.6)}.rfoot .sumline{margin:0}
 .actb{padding:16px 20px;display:flex;flex-direction:column;gap:4px}
 .actb .ah{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
 .ar{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 0;font-size:13.5px}
@@ -1367,3 +1367,5 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 .ph .ytw.ph .ytab td,.ph .ytw.ph .ytab th{padding-right:20px}
 .ytw.ph td.mo .sep{display:none}.ytw.ph td.mo .mut:last-child{display:block;font-size:12px;font-weight:400}
 .ytw.ph td.mo{white-space:normal}
+
+.sheet-r .f.ctr,.fx-side-sheet .f.ctr{justify-content:center}
