@@ -56,6 +56,22 @@
       "state": "aberto"
     },
     {
+      "id": "t2p",
+      "lane": "tam",
+      "label": "Mouse em Pneus",
+      "frame": "iTam",
+      "state": "hpneus",
+      "hint": "Acende a pílula no gráfico"
+    },
+    {
+      "id": "t2l",
+      "lane": "tam",
+      "label": "Mouse em Peças",
+      "frame": "iTam",
+      "state": "hlona",
+      "hint": "Acende o cartão em Precisa de você"
+    },
+    {
       "id": "t3",
       "lane": "tam",
       "label": "Mouse na linha do número",
@@ -74,6 +90,13 @@
       "lane": "tam",
       "label": "Na OS, no celular",
       "frame": "iOSC",
+      "state": "aberto"
+    },
+    {
+      "id": "t6",
+      "lane": "tam",
+      "label": "Resumo aberto no celular",
+      "frame": "iCel",
       "state": "aberto"
     },
     {
@@ -267,6 +290,21 @@
       "from": "t1",
       "to": "s2",
       "label": "O resumo inteiro"
+    },
+    {
+      "from": "t2",
+      "to": "t2p",
+      "label": "Mouse em Pneus"
+    },
+    {
+      "from": "t2",
+      "to": "t2l",
+      "label": "Mouse em Peças"
+    },
+    {
+      "from": "t5",
+      "to": "t6",
+      "label": "No Custo"
     }
   ],
   "notes": [

@@ -25,12 +25,12 @@
     <p class="why">O insight tem três tamanhos, pelo alcance do que explica. Um cartão que abre em cada número poluiria a tela: abrir fica para o que é maior, como o resumo da tela inteira.</p>
     <div class="why2 three">
       <div class="box"><h3>Ponto</h3><p>Explica um número ou um ponto. Uma linha sob o número ou uma pílula no gráfico. Não abre no lugar: clicar leva à página que explica, como Variação do custo. A origem aparece ao passar o mouse.</p></div>
-      <div class="box"><h3>Resumo da tela</h3><p>Um só cartão no topo, abaixo dos filtros, fechado. Aberto, até 3 pontos, cada um com o link para onde ele mora na tela. Na OS, "O que esta OS diz".</p></div>
+      <div class="box"><h3>Resumo da tela</h3><p>Um só cartão no topo, abaixo dos filtros, fechado. Aberto, mostra o que explica o número, do maior para o menor, e quanto cada parte pesa. A linha inteira leva até onde ela mora na tela, e passar o mouse acende esse lugar. Abrir empurra o conteúdo, e a tela lembra se ficou aberto. Na OS, "O que esta OS diz".</p></div>
       <div class="box"><h3>Análise</h3><p>Uma pergunta inteira. Vira uma página ou a resposta do Perguntar.</p></div>
     </div>
     <h3 class="qh">Os tamanhos juntos no resumo do Custo</h3>
-    <div class="states" data-for="iTam"><span class="sgl">Tela</span><button data-s="fechado" aria-pressed="true">Resumo fechado</button><button data-s="aberto">Resumo aberto</button><button data-s="hover">Mouse na linha do número</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iTam" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="1220"><div data-render="iTam" data-state="fechado"></div></fx-app></div></div>
+    <div class="states" data-for="iTam"><span class="sgl">Tela</span><button data-s="fechado" aria-pressed="true">Resumo fechado</button><button data-s="aberto">Resumo aberto</button><button data-s="hpneus">Mouse em Pneus</button><button data-s="hlona">Mouse em Peças</button><button data-s="hover">Mouse na linha do número</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iTam" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="1600"><div data-render="iTam" data-state="fechado"></div></fx-app></div></div>
     <h3 class="qh">Na OS: "O que esta OS diz"</h3>
     <div class="states" data-for="iOS"><span class="sgl">Notebook</span><button data-s="fechado" aria-pressed="true">Fechado</button><button data-s="aberto">Aberto</button></div>
     <div class="states" data-for="iOSC"><span class="sgl">Celular</span><button data-s="fechado">Fechado</button><button data-s="aberto" aria-pressed="true">Aberto</button></div>
@@ -101,7 +101,7 @@
 
   <section class="sc" id="celular"><h2><span class="tag">6</span>No celular</h2>
     <p class="why">O resumo separado no celular. A nota da Fras-le sai do gráfico e fica logo abaixo dele.</p>
-    <div class="states" data-for="iCel"><span class="sgl">Tela</span><button data-s="padrao" aria-pressed="true">Com exceções</button><button data-s="vazio">Nada novo</button></div>
+    <div class="states" data-for="iCel"><span class="sgl">Tela</span><button data-s="padrao" aria-pressed="true">Com exceções</button><button data-s="vazio">Nada novo</button><button data-s="aberto">Resumo aberto</button></div>
     <div class="devices"><div class="dv"><div class="devlabel">Celular</div><fx-app frame="iCel" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Custo" title="Resumo"><div data-render="iCel" data-device="phone"></div></fx-app></div></div>
     <p class="decide"><b>Para decidir</b>No celular, a nota do gráfico pode ficar abaixo dele?</p>
   </section>

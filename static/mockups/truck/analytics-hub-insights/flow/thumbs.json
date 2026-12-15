@@ -1,23 +1,35 @@
 {
-  "generatedAt": "2026-12-15T16:25:45.589Z",
+  "generatedAt": "2026-12-15T16:29:46.702Z",
   "frames": {
     "t1": {
       "width": 1440,
-      "height": 1220
+      "height": 1600
     },
     "t2": {
       "width": 1440,
-      "height": 1220
+      "height": 1600
+    },
+    "t2p": {
+      "width": 1440,
+      "height": 1600
+    },
+    "t2l": {
+      "width": 1440,
+      "height": 1600
     },
     "t3": {
       "width": 1440,
-      "height": 1220
+      "height": 1600
     },
     "t4": {
       "width": 1280,
       "height": 720
     },
     "t5": {
+      "width": 414,
+      "height": 868
+    },
+    "t6": {
       "width": 414,
       "height": 868
     },
