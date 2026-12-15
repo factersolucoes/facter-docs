@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Peças da OS em linhas enxutas · três modelos · mockups</title>
+<title>Peças da OS em linhas enxutas · P1 aprovado · mockups</title>
 <link rel="stylesheet" href="../_kit/kit.css">
 <style>
 .dv.full{flex:1 1 100%;min-width:0;max-width:100%}
@@ -93,7 +93,7 @@
   <div class="lead">
     <h1>Peças da OS em linhas enxutas · três modelos</h1>
     <p>Hoje cada peça aberta dentro do serviço ocupa umas 72 px e repete o nome do serviço, que já está logo acima. Na aba Peças, o serviço também aparece em toda linha. Nos três modelos, o serviço aparece uma vez só: no cabeçalho do serviço, ou como título do grupo na aba Peças. As linhas ficam entre 30 e 40 px.</p>
-    <div class="meta"><span>Em escolha · 15/12/2026</span><span>Notebook e celular</span><span>OS → Serviços → Peças, e OS → Peças</span></div>
+    <div class="meta"><span>Aprovado P1 · 15/12/2026</span><span>Notebook e celular</span><span>OS → Serviços → Peças, e OS → Peças</span></div>
   </div>
   <nav class="tabs"><a href="#hoje">Hoje</a><a href="#p1"><b>P1</b> Uma linha por peça</a><a href="#p2"><b>P2</b> Quantidade na frente</a><a href="#p3"><b>P3</b> Fichas</a></nav>
 
@@ -104,8 +104,8 @@
     </div>
   </section>
 
-  <section class="sc" id="p1"><h2><span class="tag">P1</span>Uma linha por peça · recomendado</h2>
-    <p class="why">Cada peça numa linha de 40 px: nome e código, quantidade, depósito e situação sempre na mesma coluna. As peças ficam recuadas sob o serviço, com um fio que as liga a ele. Na aba Peças, o serviço vira o título do grupo.</p>
+  <section class="sc" id="p1"><h2><span class="tag">P1</span>Uma linha por peça · aprovado</h2>
+    <p class="why">Cada peça numa linha de 40 px: o NI na frente do nome, quantidade, depósito e situação sempre na mesma coluna. As peças ficam recuadas sob o serviço, com um fio que as liga a ele. Na aba Peças, o serviço vira o título do grupo.</p>
     <div class="states" data-for="p1"><button data-s="svc" aria-pressed="true">Dentro do serviço</button><button data-s="tab" aria-pressed="false">Aba Peças</button></div>
     <div class="devices">
       <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014 · Mecânica" title="22210" height="560"><div data-render="p1" data-device="web"></div></fx-app></div>
@@ -167,10 +167,10 @@ const renderHoje = () => {
 };
 
 /* P1 */
-const p1Row = ([n, sku, q, s]) => `<div class="p1"><div class="nm"><b>${n}</b><small>${sku}</small></div><div class="qty">${q}<small>un</small></div><div class="dep">${I('warehouse', 's14')}<span class="trunc">${DEPOT}</span></div><div class="sx">${pill(s)}</div></div>`;
+const p1Row = ([n, sku, q, s]) => `<div class="p1"><div class="nm"><small>NI ${sku}</small><b>${n}</b></div><div class="qty">${q}<small>un</small></div><div class="dep">${I('warehouse', 's14')}<span class="trunc">${DEPOT}</span></div><div class="sx">${pill(s)}</div></div>`;
 const groupHead = ([icon, name, where, list]) => `<div class="gh">${I(icon, 's14 mut')}<b>${name}</b><span class="mut">· ${where}</span><span class="ct">${list.length} ${list.length === 1 ? 'peça' : 'peças'}</span></div>`;
 const tab = (rowFn, wrap = (list) => list.map(rowFn).join('')) => `<div class="pg"><div class="card tabbed">${GROUPS.map((g) => `${groupHead(g)}${wrap(g[3])}`).join('')}</div></div>`;
-const pp1 = ([n, sku, q, s]) => `<div class="pp1"><b>${n}</b>${pill(s)}<small>${q} un · ${sku} · ${DEPOT}</small></div>`;
+const pp1 = ([n, sku, q, s]) => `<div class="pp1"><b>${n}</b>${pill(s)}<small>NI ${sku} · ${q} un · ${DEPOT}</small></div>`;
 const phoneSvc = (inner) => `<div class="ph"><div class="card"><div class="phsvc"><b>Reposicionar fueiro</b><small>PTK5C35 · Posição 2 · Esquerdo</small></div>${inner}</div></div>`;
 const phoneTab = (rowFn, wrap = (list) => list.map(rowFn).join('')) => `<div class="ph">${GROUPS.map((g) => `<div class="card">${groupHead(g)}${wrap(g[3])}</div>`).join('')}</div>`;
 const renderP1 = (s, dev) => {
