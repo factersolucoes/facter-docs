@@ -457,3 +457,38 @@ html.navm .page{display:none}
 .flsgl b{font-weight:600;color:hsl(var(--foreground))}
 .flsgt{font:600 10.5px/14px Inter,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:clip;padding:0 4px}
 .brk3 .flsgt,.brk4 .flsgt,.brk5 .flsgt{color:hsl(var(--foreground))}
+/* how to read, annotated on the real chart */
+.cha .cgi{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:999px;color:hsl(var(--muted-foreground));cursor:pointer;margin-left:6px}
+.cgi:hover,.cgi.on{background:hsl(var(--muted));color:hsl(var(--foreground))}
+.cgi.on{color:hsl(var(--primary))}
+.ph3.cgrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ph3.cgrow .cgi{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:999px;color:hsl(var(--muted-foreground));flex:none}
+.cgdim .flkr:not(.cgk),.brp.cgdim .brr:not(.cgk){opacity:.3}
+.cgdim .flkx{opacity:.5}
+.cgdim .flkp{display:none}
+.flk.cgdim{padding-bottom:46px}
+.brw.cgdim .brg:not(.cgk),.brw.cgdim .brc{opacity:.22}
+.brp.cgdim{padding-bottom:40px}
+.cgwrap{position:relative}
+.cgm{position:absolute;z-index:5;transform:translate(-50%,-50%);top:50%}
+.cgm>b{display:flex;width:20px;height:20px;align-items:center;justify-content:center;border-radius:999px;background:hsl(var(--primary));color:hsl(var(--primary-foreground,0 0% 100%));font:700 11px Inter,sans-serif;box-shadow:0 0 0 3px hsl(var(--card))}
+.cgc{position:absolute;white-space:nowrap;padding:6px 10px;border-radius:10px;background:hsl(var(--card));box-shadow:0 0 0 1px hsl(var(--primary)/.35),0 10px 24px -10px rgb(0 0 0/.25);font:500 12.5px Inter,sans-serif;color:hsl(var(--foreground))}
+.cgm.dn .cgc{top:26px;left:50%;transform:translateX(-50%)}
+.cgm.up .cgc{bottom:26px;left:50%;transform:translateX(-50%)}
+.cgm.rt .cgc{left:28px;top:50%;transform:translateY(-50%)}
+.cgm.lt .cgc{right:28px;top:50%;transform:translateY(-50%)}
+.ph .cgm .cgc,.flk.ph .cgc{white-space:normal;width:max-content;max-width:220px}
+.flk.ph .cgm.dn .cgc{left:0;transform:translateX(-30%)}
+.cgft{display:flex;align-items:center;gap:12px;margin:14px -20px -4px;padding:12px 20px 0;border-top:1px solid hsl(var(--border)/.7);font-size:13.5px}
+.cgft>span:first-child{flex:1}
+.cgstep{font-size:12.5px}
+.cgc{width:max-content!important;white-space:nowrap!important}
+.ph .cgc,.flk.ph .cgc,.brp .cgc{white-space:normal!important;max-width:220px}
+.flk.cgdim:not(.ph){padding-bottom:64px}
+/* on a row, the badge sits beside the mark with a short leader, so the dot and ticks stay visible */
+.flkt .cgm{top:50%;transform:translate(-50%,0)}
+.flkt .cgm::before{content:'';position:absolute;left:50%;width:1px;background:hsl(var(--primary)/.6)}
+.flkt .cgm.dn{margin-top:14px}.flkt .cgm.dn::before{top:-12px;height:12px}
+.flkt .cgm.up{margin-top:-34px}.flkt .cgm.up::before{top:20px;height:12px}
+.flkt .cgm .cgc{left:26px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important}
+.flkt .cgm>b{position:relative}
