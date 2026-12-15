@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="pt-BR" data-icons="local">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pausa esperando peça · mockup</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:hsl(var(--muted-foreground))}
+.mut{color:hsl(var(--muted-foreground))}
+.num{font-variant-numeric:tabular-nums}
+
+/* OS detail, as the app draws it today (work-order-strip + services panel) */
+.os{display:flex;flex-direction:column;gap:12px;min-height:100%}
+.strip{display:flex;align-items:center;gap:14px;border:1px solid hsl(var(--warning)/.3);background:hsl(var(--warning-soft)/.5);border-radius:12px;padding:12px 16px}
+.strip.run{border-color:hsl(var(--primary)/.25);background:hsl(var(--primary-soft)/.45)}
+.strip .pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;background:hsl(var(--warning-soft));color:hsl(var(--warning-ink));font:600 13px Inter;white-space:nowrap}
+.strip.run .pill{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.strip .pill i{width:7px;height:7px;border-radius:99px;background:currentColor}
+.strip .kpi{display:flex;flex-direction:column;gap:1px;font-size:12px;color:hsl(var(--muted-foreground))}
+.strip .kpi b{font:700 14px Inter;color:hsl(var(--foreground))}
+.strip .end{margin-left:auto;display:flex;gap:8px}
+.tabsr{display:flex;gap:4px;border-bottom:1px solid hsl(var(--border));overflow-x:auto}
+.tabsr span{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;font:500 13.5px Inter;color:hsl(var(--muted-foreground));white-space:nowrap;border-bottom:2px solid transparent}
+.tabsr span.on{color:hsl(var(--foreground));font-weight:600;border-color:hsl(var(--primary))}
+.tabsr i{font-style:normal;border-radius:99px;padding:0 7px;font:600 11.5px Inter;background:hsl(var(--muted))}
+
+.svc{overflow:hidden;border-radius:14px;border:1px solid hsl(var(--border)/.6);background:hsl(var(--card));box-shadow:0 1px 2px hsl(233 30% 20%/.06)}
+.svc-h{position:relative;display:flex;align-items:center;gap:12px;padding:14px 18px 14px 22px}
+.svc-h:before{content:"";position:absolute;left:0;top:14px;bottom:13px;width:4px;border-radius:0 4px 4px 0;background:hsl(var(--primary))}
+.svc-h h2{font:700 15px Inter;letter-spacing:-.01em}
+.svc-h small{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.sr{position:relative;border-top:1px solid hsl(var(--border)/.6)}
+.sr-m{display:grid;grid-template-columns:minmax(0,1fr) 150px 90px auto;gap:16px;align-items:center;min-height:72px;padding:14px 18px}
+.sr-n{min-width:0}
+.sr-n b{display:block;font:500 14.5px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-n .pl{display:block;font-size:12px;color:hsl(var(--muted-foreground));margin-top:2px}
+.sr .tag{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:5px;border-radius:0 0 0 10px;padding:4px 10px;font:500 11px Inter}
+.tag.run{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.tag.wait{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.tag.done{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.tag.todo{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0}
+.who .av{display:grid;place-items:center;width:28px;height:28px;border-radius:99px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font:700 10.5px Inter;flex:none}
+.who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{text-align:right;font:700 15px Inter;font-variant-numeric:tabular-nums}
+.tm small{display:block;font:400 11.5px Inter;color:hsl(var(--muted-foreground))}
+.acts{display:flex;gap:8px;justify-content:flex-end;padding-top:6px}
+
+/* the waiting line under the service name */
+.wl{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;color:hsl(var(--warning-ink));max-width:100%;border-radius:8px;padding:3px 6px 3px 4px;margin-left:-4px}
+.wl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl .more{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;background:hsl(var(--warning-soft));font:600 11.5px Inter}
+.wl.ok{color:hsl(var(--success-ink))}.wl.bad{color:hsl(var(--danger-ink))}.wl.mt{color:hsl(var(--muted-foreground))}
+.wl .ic{flex:none}
+.wl.tap{background:hsl(var(--warning-soft)/.5)}
+
+/* arrival nudge: a band under the row, the whole width */
+.nudge{display:flex;align-items:center;gap:12px;padding:12px 18px;background:hsl(var(--success-soft)/.7);border-top:1px solid hsl(var(--success)/.25)}
+.nudge.warn{background:hsl(var(--warning-soft)/.6);border-top-color:hsl(var(--warning)/.25)}
+.nudge.bad{background:hsl(var(--danger-soft)/.6);border-top-color:hsl(var(--danger)/.25)}
+.nudge.mt{background:hsl(var(--muted)/.6);border-top-color:hsl(var(--border))}
+.nudge .t{flex:1;min-width:0}
+.nudge .t b{display:block;font:600 14px Inter}
+.nudge .t small{display:block;font-size:12.5px;color:hsl(var(--muted-foreground));margin-top:1px}
+.nudge .fx-btn{height:44px}
+
+/* linked parts list (expanded under the row and inside the dialog) */
+.lk{display:flex;flex-direction:column}
+.lk-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px;padding:8px 18px;border-top:1px solid hsl(var(--border)/.6);background:hsl(var(--muted)/.25)}
+.lk-r .nm b{display:block;font:500 14px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk-r .nm small{display:block;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.lk-r.off .nm b{color:hsl(var(--muted-foreground));font-weight:400}
+
+/* dialog bits */
+.wk{display:flex;align-items:center;gap:11px;border-radius:12px;border:1px solid hsl(var(--warning)/.35);background:hsl(var(--warning-soft));padding:11px 13px}
+.wk i{width:9px;height:9px;border-radius:99px;background:hsl(var(--warning));box-shadow:0 0 0 4px hsl(var(--warning)/.25);flex:none}
+.wk b{display:block;font:600 14px Inter}.wk small{display:block;font-size:12.5px;color:hsl(var(--warning-ink))}
+.wk .t{margin-left:auto;font:700 17px Inter;color:hsl(var(--warning-ink));font-variant-numeric:tabular-nums}
+.sec{display:flex;flex-direction:column;gap:10px}
+.sec-h{display:flex;align-items:baseline;gap:8px}
+.sec-h h4{font:600 13.5px Inter}
+.sec-h small{margin-left:auto;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.cl{display:flex;flex-direction:column;gap:6px;max-height:228px;overflow:hidden;position:relative}
+.cl.fade:after{content:"";position:absolute;left:0;right:0;bottom:0;height:28px;background:linear-gradient(transparent,hsl(var(--card)))}
+.ch{display:grid;grid-template-columns:36px minmax(0,1fr) 22px;gap:12px;align-items:center;min-height:52px;padding:7px 12px;border:1px solid hsl(var(--border));border-radius:12px}
+.ch .ib{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.ch b{display:flex;align-items:center;gap:8px;font:500 14px Inter}
+.ch small{display:block;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.ch .rd{width:20px;height:20px;border-radius:99px;border:2px solid hsl(var(--border))}
+.ch.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft)/.55)}
+.ch.on .ib{background:hsl(var(--primary-soft));color:hsl(var(--primary))}
+.ch.on .rd{border:6px solid hsl(var(--primary))}
+.pl-tag{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:6px;background:hsl(var(--success-soft));color:hsl(var(--success-ink));font:600 11.5px Inter}
+.wp{display:flex;flex-direction:column;border:1px solid hsl(var(--border));border-radius:12px;overflow:hidden}
+.wp-r{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:58px;padding:6px 12px 6px 4px;border-top:1px solid hsl(var(--border)/.7)}
+.wp-r:first-child{border-top:0}
+.cb{display:grid;place-items:center;width:44px;height:44px}
+.cb i{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:2px solid hsl(var(--input));color:#fff}
+.cb.on i{background:hsl(var(--primary));border-color:hsl(var(--primary))}
+.wp-r .nm b{display:block;font:500 14px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wp-r .nm small{display:block;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.wp-r.off .nm b{color:hsl(var(--muted-foreground));font-weight:400}
+.wp-r.off .fx-badge{opacity:.55}
+.wp-empty{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px;border:1px dashed hsl(var(--border));border-radius:12px}
+.wp-empty b{font:600 14px Inter}.wp-empty small{font-size:13px;color:hsl(var(--muted-foreground))}
+.hint{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.fx-df .fx-btn{height:44px}
+
+/* builder (existing "Pedir peças" screen, simplified) */
+.bld{display:flex;flex-direction:column;gap:12px;height:100%}
+.bld-top{display:flex;align-items:center;gap:10px;font-size:13px;color:hsl(var(--muted-foreground))}
+.bld-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;flex:1;min-height:0}
+.col{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.col-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid hsl(var(--border)/.7)}
+.col-h h3{font:700 14.5px Sora;flex:1}
+.col-b{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px}
+.prow{display:flex;align-items:center;gap:10px;border:1px solid hsl(var(--border));border-radius:12px;padding:9px 10px;min-height:56px}
+.prow .nm{flex:1;min-width:0}.prow .nm b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prow .nm small{font-size:12px;color:hsl(var(--muted-foreground))}
+.add{width:40px;height:40px;border-radius:10px;border:1px solid hsl(var(--border));display:grid;place-items:center;color:hsl(var(--primary));flex:none}
+.add.on{background:hsl(var(--primary));color:#fff;border-color:hsl(var(--primary))}
+.col-f{padding:12px 14px;border-top:1px solid hsl(var(--border)/.7)}
+.col-f .fx-btn{width:100%;height:44px}
+
+.toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:hsl(var(--foreground));color:hsl(var(--background));border-radius:12px;padding:11px 16px;font:500 14px Inter;box-shadow:0 14px 30px -12px rgb(0 0 0/.45);white-space:nowrap;z-index:30}
+.toast u{text-decoration:none;font-weight:600;color:hsl(var(--primary-soft))}
+.qchip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;background:hsl(var(--muted));color:hsl(var(--foreground)/.75);font:600 11.5px Inter;margin-left:8px;vertical-align:middle}
+
+/* notebook: pauses card in the History tab */
+.nb{display:flex;flex-direction:column;gap:12px}
+.pz{overflow:hidden;border-radius:14px;border:1px solid hsl(var(--border)/.6);background:hsl(var(--card))}
+.pz-h{position:relative;display:flex;align-items:baseline;gap:10px;padding:14px 18px 12px 22px}
+.pz-h:before{content:"";position:absolute;left:0;top:14px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:hsl(var(--primary))}
+.pz-h h2{font:700 15px Inter}.pz-h small{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.pz-h .sum{margin-left:auto;display:flex;gap:18px}
+.pz-h .sum span{font-size:12px;color:hsl(var(--muted-foreground))}.pz-h .sum b{font:700 14px Inter;color:hsl(var(--foreground));margin-left:6px;font-variant-numeric:tabular-nums}
+.pg{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(0,1fr) 130px 130px 96px;gap:14px;align-items:center;padding:10px 18px}
+.pg.th{background:hsl(var(--muted)/.35);border-top:1px solid hsl(var(--border)/.6);border-bottom:1px solid hsl(var(--border)/.6);font:600 11px Inter;letter-spacing:.04em;text-transform:uppercase;color:hsl(var(--muted-foreground));padding-top:8px;padding-bottom:8px}
+.pg.th .r,.pg .r{text-align:right}
+.pg.row{border-top:1px solid hsl(var(--border)/.6);font-size:13px;min-height:52px}
+.pg.row:first-of-type{border-top:0}
+.pg .nm b{display:block;font:500 13.5px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg .nm small{display:block;font-size:12px;color:hsl(var(--muted-foreground))}
+.pg .car{color:hsl(var(--muted-foreground))}
+.pg .dur{font:700 14px Inter;font-variant-numeric:tabular-nums}
+.pg .dur.warn{color:hsl(var(--warning-ink))}
+.pg.child{background:hsl(var(--muted)/.22);border-top:1px solid hsl(var(--border)/.4);font-size:12.5px;min-height:44px}
+.pg.child .nm{padding-left:14px;position:relative}
+.pg.child .nm:before{content:"";position:absolute;left:0;top:50%;width:8px;height:1px;background:hsl(var(--border))}
+.pg.child .dur{font:600 13px Inter}
+.sk-row{display:flex;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid hsl(var(--border)/.6)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Pausa esperando peça</h1>
+    <p>Hoje a OS grava o motivo <b>Esperando peça</b> e tem os pedidos de peça, mas nada diz por qual peça o serviço parou. Com a ligação, a pausa leva junto os itens pedidos que ainda não chegaram. O mecânico não preenche nada a mais: escolhe o motivo e pausa, como já faz. Se quiser, tira um item da lista. Quando a peça chega, o serviço avisa e retoma com um toque. Na gestão, isso vira "2 ativos parados esperando lona em Água Clara" e o tempo parado por peça.</p>
+    <div class="meta"><span>Em revisão · 15/12/2026</span><span>Tablet (operação) e notebook (detalhe da OS)</span><span>OS → Serviços → Pausar</span></div>
+  </div>
+  <nav class="tabs"><a href="#pausar"><b>1</b> Pausar</a><a href="#sem-pedido"><b>2</b> Sem peça pedida</a><a href="#pausado"><b>3</b> Pausado e chegou</a><a href="#parcial"><b>4</b> Chegou uma de duas</a><a href="#notebook"><b>5</b> Notebook</a><a href="#ese">E se não der?</a><a href="#decisoes">Decisões</a></nav>
+
+  <section class="sc" id="pausar"><h2><span class="tag">1</span>Pausar · Esperando peça</h2>
+    <p class="why">É o diálogo de hoje com um bloco a mais. Ao escolher <b>Esperando peça</b>, aparece <b>Esperando por</b> com os itens pedidos para este serviço que ainda não foram entregues, já marcados. Caso comum: <b>Esperando peça</b> e <b>Pausar</b>, dois toques. Desmarcar um item é opcional. Os outros motivos não mostram o bloco.</p>
+    <div class="states" data-for="pausar"><button data-s="ok" aria-pressed="true">Duas peças marcadas</button><button data-s="ajustado" aria-pressed="false">Uma desmarcada</button><button data-s="outro" aria-pressed="false">Outro motivo</button><button data-s="carregando" aria-pressed="false">Carregando pedidos</button><button data-s="erro" aria-pressed="false">Pedidos não carregaram</button></div>
+    <div class="devices">
+      <div class="dv full"><div class="devlabel">Tablet deitado</div><fx-app frame="pausar-tablet" device="tablet-l" section="os" console eyebrow="OS-001042 · Base Água Clara" title="RTF6K38"><div data-render="pausar" data-device="tablet"></div></fx-app></div>
+      <div class="dv"><div class="devlabel">Tablet em pé</div><fx-app frame="pausar-tablet-pe" device="tablet-p" section="os" console eyebrow="OS-001042 · Base Água Clara" title="RTF6K38"><div data-render="pausar" data-device="tablet-p"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="sem-pedido"><h2><span class="tag">2</span>Nenhuma peça pedida ainda</h2>
+    <p class="why">Se o serviço não tem pedido em aberto, o bloco vira o convite para pedir. O botão principal <b>Pausar e pedir peça</b> pausa na hora (o relógio para quando o mecânico parou) e abre a tela de pedir peças que já existe, com o serviço escolhido. O que for pedido ali entra na espera sozinho. <b>Só pausar</b> fica ao lado para quem vai pedir no balcão. O serviço mostra "Peça ainda não pedida" até alguém pedir.</p>
+    <div class="states" data-for="sem"><button data-s="dialogo" aria-pressed="true">Diálogo</button><button data-s="pedir" aria-pressed="false">Pedir peças, já pausado</button><button data-s="so-pausou" aria-pressed="false">Só pausou</button></div>
+    <div class="devices">
+      <div class="dv full"><div class="devlabel">Tablet deitado</div><fx-app frame="sem-pedido-tablet" device="tablet-l" section="os" console eyebrow="OS-001042 · Base Água Clara" title="RTF6K38"><div data-render="sem" data-device="tablet"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="pausado"><h2><span class="tag">3</span>Pausado, e a peça chegou</h2>
+    <p class="why">Na linha do serviço, a espera diz a peça e há quanto tempo foi pedida. Quando o almoxarifado entrega (ou separa) a peça, a linha ganha a faixa <b>Lona de freio chegou</b> com <b>Retomar</b>: um toque, sem diálogo, abre a sessão de quem pausou. Com mais de um mecânico, o toque é de quem está com o tablet.</p>
+    <div class="states" data-for="pausado"><button data-s="esperando" aria-pressed="true">Esperando</button><button data-s="separada" aria-pressed="false">Separada no almoxarifado</button><button data-s="chegou" aria-pressed="false">Chegou</button><button data-s="retomado" aria-pressed="false">Retomado</button></div>
+    <div class="devices">
+      <div class="dv full"><div class="devlabel">Tablet deitado</div><fx-app frame="pausado-tablet" device="tablet-l" section="os" console eyebrow="OS-001042 · Base Água Clara" title="RTF6K38"><div data-render="pausado" data-device="tablet"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="parcial"><h2><span class="tag">4</span>Chegou uma de duas</h2>
+    <p class="why">A espera continua pelo que falta. A linha diz o que chegou e o que falta. Um toque na espera abre os itens ligados. <b>Retomar</b> fica disponível em contorno, para quem consegue adiantar com o que chegou.</p>
+    <div class="states" data-for="parcial"><button data-s="parcial" aria-pressed="true">Uma chegou</button><button data-s="aberto" aria-pressed="false">Itens abertos</button></div>
+    <div class="devices">
+      <div class="dv full"><div class="devlabel">Tablet deitado</div><fx-app frame="parcial-tablet" device="tablet-l" section="os" console eyebrow="OS-001042 · Base Água Clara" title="RTF6K38"><div data-render="parcial" data-device="tablet"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="notebook"><h2><span class="tag">5</span>Notebook · pausas da OS</h2>
+    <p class="why">Na aba Histórico do detalhe da OS, um cartão <b>Pausas</b>: cada pausa com serviço, motivo, início, fim e quanto ficou parada. Pausa por peça abre as peças ligadas, com quanto tempo cada uma foi esperada (da pausa até a entrega). As esperas de peças correm juntas, por isso não se somam: o total é o da pausa.</p>
+    <div class="states" data-for="notebook"><button data-s="historico" aria-pressed="true">Retomada</button><button data-s="aberta" aria-pressed="false">Ainda pausada</button><button data-s="vazio" aria-pressed="false">Sem pausas</button><button data-s="carregando" aria-pressed="false">Carregando</button><button data-s="erro" aria-pressed="false">Erro</button></div>
+    <div class="devices">
+      <div class="dv full"><div class="devlabel">Notebook</div><fx-app frame="notebook" device="web" section="os" console eyebrow="OS-001042 · Base Água Clara" title="RTF6K38" height="900" width="1440"><div data-render="notebook" data-device="web"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="ese"><h2><span class="tag">?</span>E se não der?</h2>
+    <p class="why">Cada caso fala na linha do serviço e leva ao que resolve. <b>Recusada</b> ou <b>cancelada</b>: a espera continua e oferece pedir de novo. <b>Entregue para outra OS</b>: não conta como chegou. <b>Sem sinal</b>: a pausa entra na fila do tablet com a lista que estava na tela. <b>Dois mecânicos ao mesmo tempo</b>: o segundo vê quem pausou e o motivo.</p>
+    <div class="states" data-for="ese"><button data-s="recusada" aria-pressed="true">Peça recusada</button><button data-s="outra-os" aria-pressed="false">Entregue para outra OS</button><button data-s="offline" aria-pressed="false">Sem sinal · diálogo</button><button data-s="offline-fila" aria-pressed="false">Sem sinal · na fila</button><button data-s="conflito" aria-pressed="false">Já pausado por outro</button></div>
+    <div class="devices">
+      <div class="dv full"><div class="devlabel">Tablet deitado</div><fx-app frame="ese-tablet" device="tablet-l" section="os" console eyebrow="OS-001042 · Base Água Clara" title="RTF6K38"><div data-render="ese" data-device="tablet"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="decisoes"><h2>Decisões para o backend</h2>
+    <div class="why">
+      <p><b>O que liga:</b> ao pausar um serviço com Esperando peça, os itens de pedido daquele serviço que não foram entregues, recusados nem cancelados. Pausa da OS inteira liga os itens de todos os serviços abertos. Item desmarcado no diálogo vai junto no comando como exceção.</p>
+      <p><b>Pedido depois da pausa:</b> item pedido para um serviço já pausado por peça entra na pausa aberta.</p>
+      <p><b>Tempo por peça:</b> do início da pausa (ou do pedido, se veio depois) até a entrega. Termina na retomada se a peça ainda não chegou.</p>
+      <p><b>Situações do item:</b> hoje o pedido tem Pendente, Aprovada, Entregue, Recusada e Cancelada. <b>Comprando</b> e <b>Separada</b> pedem situação nova no pedido. Sem elas, a linha mostra Esperando aprovação, Aprovada e Entregue.</p>
+      <p><b>Sem sinal:</b> o tablet manda a lista que mostrou. Item entregue entre a pausa e o envio não liga.</p>
+    </div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const ICONS=new URL('icons/',location.href.split('?')[0].replace(/[^/]*$/,'')).href;
+const I=(n,c='s16',f,st='')=>`<span class="ic ${c}" style="--i:url(${ICONS}${n}${f?'-fill':''}.svg);${st}"></span>`;
+const B=(label,o={})=>{const {icon,...rest}=o;return FX.btn(icon?I(icon)+label:label,rest);};
+const N=(tone,icon,text,action='')=>`<div class="fx-notice ${tone}">${I(icon)}<span>${text}</span>${action}</div>`;
+
+/* ---------- data ---------- */
+const LONA={name:'Lona de freio 4707',qty:'8 un',st:['warning','Comprando'],ago:'pedida há 2 dias'};
+const KIT={name:'Kit reparo da válvula relé',qty:'1 un',st:['muted','Esperando aprovação'],ago:'pedido há 1 dia'};
+
+/* ---------- OS detail around the services ---------- */
+function strip(paused,dev){
+  const narrow=dev==='tablet-p';
+  return `<div class="strip ${paused?'':'run'}"><span class="pill"><i></i>${paused?'Pausada':'Em manutenção'}</span>
+    <div class="kpi"><span>Progresso</span><b>1 de 3 serviços</b></div>
+    ${narrow?'':'<div class="kpi"><span>Parado há</span><b>2d 6h</b></div>'}
+    <div class="end">${B(paused?'Retomar OS':'Pausar OS',{variant:'outline',icon:paused?'play':'pause'})}</div></div>`;
+}
+const tabs=()=>`<div class="tabsr"><span>Visão geral</span><span class="on">Serviços <i>3</i></span><span>Peças <i>3</i></span><span>Checklist</span><span>Histórico</span></div>`;
+function row(o){
+  return `<div class="sr"><span class="tag ${o.tag[0]}">${I(o.tag[2]||'circle','s12')}${o.tag[1]}</span>
+    <div class="sr-m"><div class="sr-n"><b title="${o.name}">${o.name}</b>${o.wait||`<span class="pl">${o.place}</span>`}</div>
+    <div class="who">${o.who?`<span class="av">${o.who.split(' ').map(w=>w[0]).join('')}</span><span>${o.who}</span>`:'<span class="mut">Sem mecânico</span>'}</div>
+    <div class="tm">${o.time}<small>trabalhadas</small></div>
+    <div class="acts">${o.acts||''}</div></div>${o.after||''}</div>`;
+}
+const svcHead=()=>`<div class="svc-h"><h2>Serviços</h2><small>3 serviços</small></div>`;
+const OTHER=[
+  row({name:'Regular freio do 2º eixo',place:'Box 3 · cavalo',tag:['run','Em execução','play'],who:'Ana Lima',time:'1h 10min',acts:B('Pausar',{variant:'outline',icon:'pause'})}),
+  row({name:'Trocar lâmpada da lanterna traseira',place:'Box 3 · cavalo',tag:['done','Concluído','check'],who:'Ana Lima',time:'25min'}),
+];
+function osPage(dev,mainRow,extra=''){
+  return `<div class="os">${strip(false,dev)}${tabs()}<div class="svc">${svcHead()}${mainRow}${OTHER.join('')}</div>${extra}</div>`;
+}
+function osRunning(dev,mainRow){
+  return `<div class="os">${strip(false,dev)}${tabs()}<div class="svc">${svcHead()}${mainRow}${OTHER.join('')}</div></div>`;
+}
+const runningRow=()=>row({name:'Revisar freio do 1º eixo',place:'Box 3 · cavalo',tag:['run','Em execução','play'],who:'Carlos Souza',time:'1h 32min',acts:B('Pausar',{variant:'outline',icon:'pause'})});
+
+/* ---------- pause dialog ---------- */
+const REASONS=[['Esperando peça','Esperando chegar ou separar a peça','package'],['Serviço externo','Parte foi para uma oficina terceira','storefront'],['Sem box','O veículo saiu do box','garage'],['Sem pessoal','Sem pessoal disponível agora','users'],['Fim de turno','Retoma no próximo turno','moon',1],['Refeição','Almoço','fork-knife',1]];
+function reasons(on){
+  return `<div class="cl fade">${REASONS.map(([t,d,i,pl])=>`<div class="ch ${t===on?'on':''}"><span class="ib">${I(i,'s20')}</span><span><b>${t}${pl?'<span class="pl-tag">planejada</span>':''}</b><small>${d}</small></span><span class="rd"></span></div>`).join('')}</div>`;
+}
+function partRow(p,on=true){
+  return `<div class="wp-r ${on?'':'off'}"><span class="cb ${on?'on':''}"><i>${on?I('check','s14'):''}</i></span><span class="nm"><b title="${p.name}">${p.name}</b><small>${p.qty} · ${p.ago}</small></span>${FX.badge(p.st[1],{variant:p.st[0],shape:'label'})}</div>`;
+}
+function waitBlock(s){
+  if(s==='carregando') return `<div class="sec"><div class="sec-h"><h4>Esperando por</h4></div><div class="wp">${[0,1].map(()=>`<div class="wp-r"><span class="cb">${FX.sk(22,22,6)}</span><span class="nm">${FX.sk('70%',14)}<div style="height:6px"></div>${FX.sk('40%',11)}</span>${FX.sk(90,22,6)}</div>`).join('')}</div></div>`;
+  if(s==='erro') return `<div class="sec"><div class="sec-h"><h4>Esperando por</h4></div>${N('danger','warning-circle','Não conseguimos mostrar os pedidos agora',B('Tentar de novo',{variant:'link',size:'sm'}))}<p class="hint">Os pedidos em aberto entram na pausa mesmo assim.</p></div>`;
+  if(s==='vazio') return `<div class="sec"><div class="sec-h"><h4>Esperando por</h4></div><div class="wp-empty"><b>Nenhuma peça pedida para este serviço</b><small>Peça agora e ela entra na espera.</small></div></div>`;
+  const off=s==='ajustado';
+  return `<div class="sec"><div class="sec-h"><h4>Esperando por</h4><small>${off?'1 peça':'2 peças'}</small></div><div class="wp">${partRow(LONA)}${partRow(KIT,!off)}</div></div>`;
+}
+function pauseDialog(s,dev,o={}){
+  const reason=s==='outro'?'Sem pessoal':'Esperando peça';
+  const body=`${o.top||''}<div class="wk"><i></i><span><b>Carlos Souza · trabalhando</b><small>em andamento · desde 08:40</small></span><span class="t">1h 32min</span></div>
+    <div class="sec"><div class="sec-h"><h4>Por que está pausando</h4></div>${reasons(reason)}</div>
+    ${reason==='Esperando peça'?waitBlock(s):''}`;
+  const foot=o.foot||`<div class="fx-dfb">${B('Cancelar',{variant:'outline'})}${B('Pausar',{action:1,icon:'pause'})}</div>`;
+  const d=FX.dialog({eyebrow:'Ordem de serviço · OS-001042',title:'Pausar o serviço',body,consequence:'Fecha a sessão de Carlos Souza (1h 32min)',consequenceIcon:'info',foot,size:dev==='tablet-p'?'':'lg'});
+  return d;
+}
+
+/* ---------- renderers ---------- */
+function rPausar(s,dev){return osRunning(dev,runningRow())+pauseDialog(s,dev);}
+
+function rSem(s,dev){
+  if(s==='dialogo'){
+    const foot=`<div class="fx-dfb">${B('Cancelar',{variant:'outline'})}${B('Só pausar',{variant:'outline'})}${B('Pausar e pedir peça',{action:1,icon:'package'})}</div>`;
+    return osRunning(dev,runningRow())+pauseDialog('vazio',dev,{foot});
+  }
+  if(s==='pedir'){
+    return `<div class="bld"><div class="bld-top">${I('arrow-left')}<b style="color:hsl(var(--foreground))">Pedir peças</b><span>·</span><span>Revisar freio do 1º eixo</span></div>
+      ${N('warning','pause-circle','Serviço pausado esperando peça')}
+      <div class="bld-body"><div class="col"><div class="col-h"><h3>Peças</h3></div><div class="col-b">${FX.search('Lona, pastilha, NI',{value:'lona'})}
+        <div class="prow"><span class="nm"><b>Lona de freio 4707</b><small>NI 10233 · 14 no estoque</small></span><span class="add on">${I('check')}</span></div>
+        <div class="prow"><span class="nm"><b>Lona de freio 4515</b><small>NI 10231 · 6 no estoque</small></span><span class="add">${I('plus')}</span></div>
+        <div class="prow"><span class="nm"><b>Rebite da lona 8x16</b><small>NI 10410 · 420 no estoque</small></span><span class="add">${I('plus')}</span></div></div></div>
+      <div class="col"><div class="col-h"><h3>Pedido</h3><small class="mut">1 peça</small></div><div class="col-b"><div class="prow"><span class="nm"><b>Lona de freio 4707</b><small>Revisar freio do 1º eixo</small></span><b class="num">8 un</b></div></div><div class="col-f">${B('Pedir 1 peça',{action:1})}</div></div></div></div>`;
+  }
+  const wait=`<span class="wl mt">${I('package','s14')}<span>Peça ainda não pedida</span></span>`;
+  return osPage(dev,row({name:'Revisar freio do 1º eixo',wait,tag:['wait','Esperando peça','pause'],who:'Carlos Souza',time:'1h 32min',acts:B('Pedir peça',{variant:'outline',icon:'package'})}));
+}
+
+function pausedRow(o){
+  return row({name:'Revisar freio do 1º eixo',wait:o.wait,tag:['wait','Esperando peça','pause'],who:'Carlos Souza',time:'1h 32min',acts:o.acts??B('Retomar',{variant:'outline',icon:'play'}),after:o.after});
+}
+function rPausado(s,dev){
+  if(s==='retomado'){
+    return osRunning(dev,row({name:'Revisar freio do 1º eixo',place:'Box 3 · cavalo',tag:['run','Em execução','play'],who:'Carlos Souza',time:'1h 32min',acts:B('Pausar',{variant:'outline',icon:'pause'})}))+`<div class="toast">${I('check-circle','s16',1)}Revisar freio do 1º eixo retomado <u>Desfazer</u></div>`;
+  }
+  if(s==='esperando') return osPage(dev,pausedRow({wait:`<span class="wl">${I('package','s14')}<span>Esperando lona de freio · pedida há 2 dias</span></span>`}));
+  if(s==='separada') return osPage(dev,pausedRow({acts:'',wait:`<span class="pl">Box 3 · cavalo</span>`,
+    after:`<div class="nudge">${I('hand-grabbing','s20',0,'color:hsl(var(--success-ink))')}<span class="t"><b>Lona de freio separada no almoxarifado</b><small>Separada às 09:40 por Marcos Prado</small></span>${B('Retomar',{icon:'play',size:'lg'})}</div>`}));
+  return osPage(dev,pausedRow({acts:'',wait:`<span class="pl">Box 3 · cavalo</span>`,
+    after:`<div class="nudge">${I('check-circle-fill','s20',0,'color:hsl(var(--success-ink))')}<span class="t"><b>Lona de freio chegou</b><small>Entregue às 09:40 por Marcos Prado</small></span>${B('Retomar',{icon:'play',size:'lg'})}</div>`}));
+}
+
+function linkedRows(list){
+  return `<div class="lk">${list.map(p=>`<div class="lk-r ${p.done?'off':''}">${I(p.done?'check-circle':'package','s20')}<span class="nm"><b>${p.name}</b><small>${p.qty} · ${p.line}</small></span>${FX.badge(p.st[1],{variant:p.st[0],shape:'label'})}</div>`).join('')}</div>`;
+}
+function rParcial(s,dev){
+  const wait=`<span class="wl ${s==='aberto'?'tap':''}">${I('package','s14')}<span>Esperando kit reparo da válvula relé · pedido há 1 dia</span><span class="more">1 de 2 chegou</span>${I(s==='aberto'?'caret-up':'caret-down','s12')}</span>`;
+  const after=s==='aberto'
+    ?linkedRows([{name:'Lona de freio 4707',qty:'8 un',line:'entregue hoje às 09:40',st:['success','Entregue'],done:1},{name:'Kit reparo da válvula relé',qty:'1 un',line:'pedido há 1 dia',st:['warning','Comprando']}])
+    :`<div class="nudge warn">${I('check-circle','s20',0,'color:hsl(var(--warning-ink))')}<span class="t"><b>Lona de freio chegou</b><small>Falta o kit reparo da válvula relé</small></span>${B('Retomar',{variant:'outline',icon:'play',size:'lg'})}</div>`;
+  return osPage(dev,pausedRow({wait,acts:s==='aberto'?undefined:'',after}));
+}
+
+function rEse(s,dev){
+  if(s==='recusada') return osPage(dev,pausedRow({acts:'',wait:`<span class="wl bad">${I('x-circle','s14')}<span>Lona de freio recusada</span></span>`,
+    after:`<div class="nudge bad">${I('x-circle','s20',0,'color:hsl(var(--danger-ink))')}<span class="t"><b>Lona de freio 4707 recusada</b><small>Recusada por Marcos Prado há 10min</small></span>${B('Retomar',{variant:'outline',icon:'play',size:'lg'})}${B('Pedir outra',{icon:'package',size:'lg'})}</div>`}));
+  if(s==='outra-os') return osPage(dev,pausedRow({acts:'',wait:`<span class="wl">${I('package','s14')}<span>Esperando lona de freio · pedida há 2 dias</span></span>`,
+    after:`<div class="nudge mt">${I('arrow-square-out','s20',0,'color:hsl(var(--muted-foreground))')}<span class="t"><b>Lona de freio entregue para a OS-001050</b><small>Esta OS continua esperando a lona</small></span>${B('Ver OS-001050',{variant:'ghost',size:'lg'})}${B('Pedir de novo',{icon:'package',size:'lg'})}</div>`}));
+  if(s==='offline') return osRunning(dev,runningRow())+pauseDialog('ok',dev,{offline:1,top:N('warning','wifi-slash','Sem sinal. A pausa vai quando o sinal voltar')});
+  if(s==='offline-fila') return osPage(dev,pausedRow({acts:'',wait:`<span class="wl">${I('package','s14')}<span>Esperando lona de freio · pedida há 2 dias</span><span class="more">+1 peça</span></span>`,
+    after:`<div class="nudge mt">${I('cloud-arrow-up','s20',0,'color:hsl(var(--muted-foreground))')}<span class="t"><b>Pausa na fila do tablet</b><small>Pausado às 10:12 · vai quando o sinal voltar</small></span></div>`}));
+  const top=`<div class="fx-notice warning">${I('warning-circle')}<span><b style="color:hsl(var(--foreground))">Ana Lima pausou este serviço às 10:12</b><br><span style="color:hsl(var(--foreground)/.8)">Esperando lona de freio</span></span></div>`;
+  const foot=`<div class="fx-dfb">${B('Ver o serviço',{action:1})}</div>`;
+  return osRunning(dev,runningRow())+FX.dialog({eyebrow:'Ordem de serviço · OS-001042',title:'Pausar o serviço',body:top,foot,size:'sm'});
+}
+
+/* ---------- notebook ---------- */
+function nbStrip(open){return `<div class="strip run"><span class="pill"><i></i>Em manutenção</span><div class="kpi"><span>Progresso</span><b>1 de 3 serviços</b></div><div class="kpi"><span>Parado há</span><b>3d 2h</b></div><div class="kpi"><span>Mão de obra</span><b>3h 07min</b></div><div class="end">${B('Pausar OS',{variant:'outline',icon:'pause'})}</div></div>`;}
+const nbTabs=()=>`<div class="tabsr"><span>Visão geral</span><span>Serviços <i>3</i></span><span>Peças <i>3</i></span><span>Checklist</span><span class="on">Histórico</span></div>`;
+function pzRow(o){return `<div class="pg row"><span class="car">${o.parts?I('caret-down','s14'):''}</span><span class="nm"><b>${o.svc}</b><small>${o.who}</small></span><span>${`<span class="fx-badge ${o.tone||'muted'} label">${o.icon?I(o.icon,'s14'):''}${o.reason}</span>`}</span><span class="num">${o.from}</span><span class="num ${o.to==='Pausada'?'mut':''}">${o.to}</span><span class="dur r ${o.warn?'warn':''}">${o.dur}<small class="mut" style="display:block;font:400 11px Inter">parado</small></span></div>`+(o.parts||[]).map(p=>`<div class="pg child"><span></span><span class="nm"><b>${p[0]}</b><small>${p[1]}</small></span><span>${FX.badge(p[2][1],{variant:p[2][0],shape:'label'})}</span><span class="num mut">${p[3]}</span><span class="num mut">${p[4]}</span><span class="dur r">${p[5]}<small class="mut" style="display:block;font:400 11px Inter">esperando a peça</small></span></div>`).join('');}
+function rNotebook(s){
+  const open=s==='aberta';
+  const head=(sum)=>`<div class="pz-h"><h2>Pausas</h2><small>${sum}</small>${s==='historico'||open?`<div class="sum"><span>Parado por peça<b>${open?'2d 4h':'1d 22h'}</b></span><span>Outros motivos<b>1h 05min</b></span></div>`:''}</div>`;
+  const th=`<div class="pg th"><span></span><span>Serviço e peça</span><span>Motivo</span><span>Início</span><span>Fim</span><span class="r">Tempo</span></div>`;
+  let rows='';
+  if(s==='carregando') rows=[0,1,2].map(()=>`<div class="sk-row">${FX.sk(20,14)}${FX.sk('32%',14)}${FX.sk('14%',22,6)}${FX.sk(90,14)}${FX.sk(90,14)}${FX.sk(60,14)}</div>`).join('');
+  else if(s==='erro') rows=`<div style="padding:16px 18px">${N('danger','warning-circle','Não conseguimos carregar as pausas. Tente de novo em alguns segundos',B('Tentar de novo',{variant:'link',size:'sm'}))}</div>`;
+  else if(s==='vazio') rows=FX.empty({icon:'clock',title:'Nenhuma pausa nesta OS',hint:'Quando um serviço pausar, o motivo e o tempo parado aparecem aqui.'});
+  else rows=th+pzRow({svc:'Revisar freio do 1º eixo',who:'Carlos Souza',reason:'Esperando peça',tone:'warning',icon:'package',from:'12/12 10:12',to:open?'Pausada':'14/12 08:40',dur:open?'2d 4h':'1d 22h',warn:1,
+      parts:[['Lona de freio 4707 · 8 un','Pedido 12/12 09:50',['success','Entregue'],'12/12 10:12','14/12 06:10','1d 20h'],
+             ['Kit reparo da válvula relé · 1 un',open?'Pedido 13/12 07:30':'Pedido 13/12 07:30',open?['warning','Comprando']:['success','Entregue'],'13/12 07:30',open?'Esperando':'14/12 08:15',open?'1d 7h':'1d 1h']]})
+    +pzRow({svc:'Regular freio do 2º eixo',who:'Ana Lima',reason:'Refeição',from:'12/12 12:00',to:'12/12 13:05',dur:'1h 05min'});
+  const sum=s==='vazio'||s==='carregando'||s==='erro'?'':'2 pausas';
+  const feed=`<div class="pz"><div class="pz-h"><h2>Mudanças da OS</h2></div><div style="padding:4px 18px 14px;font-size:13px;display:flex;flex-direction:column;gap:8px">
+    ${open?'':'<div><span class="mut num">14/12 08:40</span> · <b>Carlos Souza</b> retomou Revisar freio do 1º eixo</div><div><span class="mut num">14/12 08:15</span> · Kit reparo da válvula relé entregue por Marcos Prado</div>'}
+    <div><span class="mut num">14/12 06:10</span> · Lona de freio 4707 entregue por Marcos Prado</div>
+    <div><span class="mut num">12/12 10:12</span> · <b>Carlos Souza</b> pausou Revisar freio do 1º eixo: Esperando peça</div></div></div>`;
+  return `<div class="nb">${nbStrip(open)}${nbTabs()}<div class="pz">${head(sum)}${rows}</div>${s==='historico'||open?feed:''}</div>`;
+}
+
+FX.bind({pausar:rPausar,sem:rSem,pausado:rPausado,parcial:rParcial,ese:rEse,notebook:rNotebook});
+</script>
+</body>
+</html>

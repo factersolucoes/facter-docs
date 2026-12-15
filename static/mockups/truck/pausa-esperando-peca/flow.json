@@ -1,0 +1,283 @@
+{
+  "title": "Pausa esperando peça",
+  "mockup": "index.html",
+  "lanes": [
+    {
+      "id": "main",
+      "title": "Caminho principal"
+    },
+    {
+      "id": "parcial",
+      "title": "Chegou uma de duas"
+    },
+    {
+      "id": "sem",
+      "title": "Sem peça pedida"
+    },
+    {
+      "id": "fallback",
+      "title": "E se não der?"
+    },
+    {
+      "id": "states",
+      "title": "Estados do diálogo"
+    },
+    {
+      "id": "notebook",
+      "title": "Notebook"
+    }
+  ],
+  "frames": [
+    {
+      "id": "p1",
+      "lane": "main",
+      "label": "1 · Pausar com as peças",
+      "frame": "pausar-tablet",
+      "state": "ok",
+      "hint": "Esperando peça e Pausar: dois toques"
+    },
+    {
+      "id": "p1b",
+      "lane": "main",
+      "label": "1 · Tirar um item",
+      "frame": "pausar-tablet",
+      "state": "ajustado",
+      "hint": "Opcional"
+    },
+    {
+      "id": "p3",
+      "lane": "main",
+      "label": "3 · Esperando a lona",
+      "frame": "pausado-tablet",
+      "state": "esperando",
+      "hint": "A peça e há quanto tempo foi pedida"
+    },
+    {
+      "id": "p3s",
+      "lane": "main",
+      "label": "3 · Separada",
+      "frame": "pausado-tablet",
+      "state": "separada",
+      "hint": "Almoxarifado separou"
+    },
+    {
+      "id": "p3c",
+      "lane": "main",
+      "label": "3 · A lona chegou",
+      "frame": "pausado-tablet",
+      "state": "chegou",
+      "hint": "Retomar em um toque"
+    },
+    {
+      "id": "p3r",
+      "lane": "main",
+      "label": "3 · Retomado",
+      "frame": "pausado-tablet",
+      "state": "retomado",
+      "hint": "Sessão de volta, com desfazer"
+    },
+    {
+      "id": "p4",
+      "lane": "parcial",
+      "label": "4 · Chegou uma de duas",
+      "frame": "parcial-tablet",
+      "state": "parcial",
+      "hint": "Espera continua pelo kit"
+    },
+    {
+      "id": "p4b",
+      "lane": "parcial",
+      "label": "4 · Itens ligados",
+      "frame": "parcial-tablet",
+      "state": "aberto",
+      "hint": "Um toque na espera abre a lista"
+    },
+    {
+      "id": "p2",
+      "lane": "sem",
+      "label": "2 · Nada pedido ainda",
+      "frame": "sem-pedido-tablet",
+      "state": "dialogo",
+      "hint": "Pausar e pedir peça ou só pausar"
+    },
+    {
+      "id": "p2b",
+      "lane": "sem",
+      "label": "2 · Pedir peças",
+      "frame": "sem-pedido-tablet",
+      "state": "pedir",
+      "hint": "Tela que já existe, já pausado"
+    },
+    {
+      "id": "p2c",
+      "lane": "sem",
+      "label": "2 · Só pausou",
+      "frame": "sem-pedido-tablet",
+      "state": "so-pausou",
+      "hint": "Peça ainda não pedida"
+    },
+    {
+      "id": "e1",
+      "lane": "fallback",
+      "label": "Peça recusada",
+      "frame": "ese-tablet",
+      "state": "recusada",
+      "hint": "Pedir outra ou retomar"
+    },
+    {
+      "id": "e2",
+      "lane": "fallback",
+      "label": "Entregue para outra OS",
+      "frame": "ese-tablet",
+      "state": "outra-os",
+      "hint": "Não conta como chegou"
+    },
+    {
+      "id": "e3",
+      "lane": "fallback",
+      "label": "Sem sinal · diálogo",
+      "frame": "ese-tablet",
+      "state": "offline",
+      "hint": "Lista do cache"
+    },
+    {
+      "id": "e4",
+      "lane": "fallback",
+      "label": "Sem sinal · na fila",
+      "frame": "ese-tablet",
+      "state": "offline-fila",
+      "hint": "Vai quando o sinal voltar"
+    },
+    {
+      "id": "e5",
+      "lane": "fallback",
+      "label": "Já pausado por outro",
+      "frame": "ese-tablet",
+      "state": "conflito",
+      "hint": "Quem pausou e por quê"
+    },
+    {
+      "id": "s0",
+      "lane": "states",
+      "label": "Outro motivo",
+      "frame": "pausar-tablet",
+      "state": "outro",
+      "hint": "Sem o bloco de peças"
+    },
+    {
+      "id": "s1",
+      "lane": "states",
+      "label": "Carregando pedidos",
+      "frame": "pausar-tablet",
+      "state": "carregando",
+      "hint": "Skeleton"
+    },
+    {
+      "id": "s2",
+      "lane": "states",
+      "label": "Pedidos não carregaram",
+      "frame": "pausar-tablet",
+      "state": "erro",
+      "hint": "Pausar continua liberado"
+    },
+    {
+      "id": "s3",
+      "lane": "states",
+      "label": "Tablet em pé",
+      "frame": "pausar-tablet-pe",
+      "state": "ok",
+      "hint": "Mesmo diálogo"
+    },
+    {
+      "id": "n1",
+      "lane": "notebook",
+      "label": "5 · Pausas da OS",
+      "frame": "notebook",
+      "state": "historico",
+      "hint": "Peças ligadas e quanto cada uma foi esperada"
+    },
+    {
+      "id": "n2",
+      "lane": "notebook",
+      "label": "5 · Ainda pausada",
+      "frame": "notebook",
+      "state": "aberta",
+      "hint": "Espera correndo"
+    },
+    {
+      "id": "n3",
+      "lane": "notebook",
+      "label": "5 · Sem pausas",
+      "frame": "notebook",
+      "state": "vazio",
+      "hint": "Vazio"
+    },
+    {
+      "id": "n4",
+      "lane": "notebook",
+      "label": "5 · Carregando",
+      "frame": "notebook",
+      "state": "carregando",
+      "hint": "Skeleton"
+    },
+    {
+      "id": "n5",
+      "lane": "notebook",
+      "label": "5 · Erro",
+      "frame": "notebook",
+      "state": "erro",
+      "hint": "Tentar de novo"
+    }
+  ],
+  "arrows": [
+    {
+      "from": "p1",
+      "to": "p3",
+      "label": "Pausar"
+    },
+    {
+      "from": "p3",
+      "to": "p3s",
+      "label": "Almoxarifado separa"
+    },
+    {
+      "from": "p3s",
+      "to": "p3c",
+      "label": "Entrega"
+    },
+    {
+      "from": "p3c",
+      "to": "p3r",
+      "label": "Retomar"
+    },
+    {
+      "from": "p4",
+      "to": "p4b",
+      "label": "Toque na espera"
+    },
+    {
+      "from": "p2",
+      "to": "p2b",
+      "label": "Pausar e pedir peça"
+    },
+    {
+      "from": "p2",
+      "to": "p2c",
+      "label": "Só pausar"
+    }
+  ],
+  "notes": [
+    {
+      "attach": "p1",
+      "text": "Itens do serviço ainda não entregues, já marcados"
+    },
+    {
+      "attach": "p2",
+      "text": "Pausa primeiro: o relógio para quando o mecânico parou"
+    },
+    {
+      "attach": "n1",
+      "text": "Esperas de peças correm juntas e não se somam"
+    }
+  ]
+}
