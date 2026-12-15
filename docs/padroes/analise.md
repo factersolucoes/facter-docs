@@ -117,6 +117,7 @@ Por que p.p.: o hub é lido por gestão e financeiro, onde "p.p." é o padrão e
 - uma comparação principal por número, e as outras no tooltip ou na página;
 - nunca dois percentuais que se contradizem lado a lado;
 - mês incompleto se compara com os mesmos dias do outro mês;
+- o balão da tendência diz a base com o mesmo recorte: indicador de período com os mesmos dias ("1 a 13 de dezembro de 2025: 17.300 km"), indicador de posição (idade, tamanho da frota) com a data ("13 de dezembro de 2025: 5,8 anos"). Nunca só "Dezembro de 2025" nem "em 2025";
 - base pequena aparece em número absoluto ("3 a mais"), nunca "+150%".
 
 ## 6. Bom e ruim: cor de tom
