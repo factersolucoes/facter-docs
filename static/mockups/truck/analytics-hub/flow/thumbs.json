@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T21:04:54.906Z",
+  "generatedAt": "2026-12-15T14:49:52.347Z",
   "frames": {
     "a0": {
       "width": 1440,
@@ -150,6 +150,14 @@
       "height": 684
     },
     "k0": {
+      "width": 1440,
+      "height": 1346
+    },
+    "kvh": {
+      "width": 1440,
+      "height": 1346
+    },
+    "kvp": {
       "width": 1440,
       "height": 1346
     },
@@ -446,6 +454,66 @@
       "height": 1100
     },
     "s15": {
+      "width": 414,
+      "height": 868
+    },
+    "mvale": {
+      "width": 414,
+      "height": 868
+    },
+    "rp0": {
+      "width": 1440,
+      "height": 1200
+    },
+    "rp0v": {
+      "width": 1440,
+      "height": 1200
+    },
+    "rp0l": {
+      "width": 1440,
+      "height": 1200
+    },
+    "rp0e": {
+      "width": 1440,
+      "height": 1200
+    },
+    "rp0p": {
+      "width": 1440,
+      "height": 1200
+    },
+    "rs1": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rs0": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rs2": {
+      "width": 1440,
+      "height": 1000
+    },
+    "rd1": {
+      "width": 1440,
+      "height": 1080
+    },
+    "rd2": {
+      "width": 1440,
+      "height": 1080
+    },
+    "rc1": {
+      "width": 1440,
+      "height": 1080
+    },
+    "rc2": {
+      "width": 1440,
+      "height": 1080
+    },
+    "rm1": {
+      "width": 414,
+      "height": 868
+    },
+    "rm2": {
       "width": 414,
       "height": 868
     }
