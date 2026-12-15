@@ -1126,17 +1126,18 @@ const AGEB=(()=>{const b89=CAV.filter(c=>c.ano>=2017),b9=CAV.filter(c=>c.ano<=20
   const young=[['0–1',3.6,22,3,2],['1–2',4.0,26,3,3],['2–3',4.4,28,2,3],['3–4',4.8,27,3,2],['4–5',5.3,25,2,3],['5–6',5.6,24,2,2],['6–7',6.4,21,3,2],['7–8',7.1,18,2,3]].map(x=>({l:x[0],v:x[1],n:x[2],rn:x[3],rv:x[4]}));
   return young.concat([{l:'8–9',v:avg(b89),n:b89.length,rn:cnt(b89,'Rodo Norte'),rv:cnt(b89,'Rota Verde'),old:1},{l:'9+',v:avg(b9),n:b9.length,rn:cnt(b9,'Rodo Norte'),rv:cnt(b9,'Rota Verde'),old:1}]);})();
 const ageBand=l=>l==='9+'?'Cavalos com 9 anos ou mais':(([a,b])=>`Cavalos de ${a} a ${b} ${b==='1'?'ano':'anos'}`)(l.split('–'));
+const ageFull=l=>l==='0–1'?'Até 1 ano':l==='9+'?'9 anos ou mais':l.replace('–',' a ')+' anos';
 const ageTip=b=>{const o=b.n-b.rn-b.rv,parts=[['Rodo Norte',b.rn],['Rota Verde',b.rv],['outras',o]].filter(x=>x[1]>0).map(x=>`${x[0]} ${x[1]}`).join(', ');
   return `${ageBand(b.l)}: ${PCT(b.v)} paradas corretivas em média, de 1º de janeiro a 13 de dezembro · ${b.n} cavalos (${parts})`;};
 const ageChart=ph=>{const W=ph?360:1120,H=ph?230:280,pl=ph?28:40,pb=28,pt=26,n=AGEB.length,bw=(W-pl-8)/n,max=10,y=v=>pt+(H-pt-pb)*(1-v/max);
   let g=[0,5,10].map(t=>`<line class="gr" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${t}</text>`).join('');
   AGEB.forEach((b,i)=>{const x=pl+i*bw,w=bw*(ph?.66:.56),cx=x+bw/2;
-    g+=`<g class="flab ${b.old?'old':''}"><title>${ageTip(b)}</title><rect x="${(cx-w/2).toFixed(1)}" y="${y(b.v).toFixed(1)}" width="${w.toFixed(1)}" height="${(y(0)-y(b.v)).toFixed(1)}" rx="3"/><text class="flabv" x="${cx.toFixed(1)}" y="${(y(b.v)-6).toFixed(1)}" text-anchor="middle">${PCT(b.v)}</text><text class="ax" x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle">${b.l}</text></g>`;});
+    g+=`<g class="flab ${b.old?'old':''}"><title>${ageTip(b)}</title><rect x="${(cx-w/2).toFixed(1)}" y="${y(b.v).toFixed(1)}" width="${w.toFixed(1)}" height="${(y(0)-y(b.v)).toFixed(1)}" rx="3"/><text class="flabv" x="${cx.toFixed(1)}" y="${(y(b.v)-6).toFixed(1)}" text-anchor="middle">${PCT(b.v)}</text><text class="ax" x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle">${ph?b.l:ageFull(b.l)}</text></g>`;});
   const lx=pl+8*bw;
   g+=`<text class="ax" x="${pl-8}" y="${pt-10}" text-anchor="start" dx="${ph?-20:-30}">paradas</text>`;
   g+=`<line class="goal" x1="${lx}" x2="${lx}" y1="${pt-18}" y2="${H-pb}"/><text class="gl" x="${lx-6}" y="${pt-8}" text-anchor="end">Renovar aos 8 anos</text>`;
-  return `<svg class="chart flage" viewBox="0 0 ${W} ${H}">${g}</svg><div class="flaxl"><span title="Só manutenção corretiva">Idade do cavalo, em anos</span></div>`;};
-const ageTbl=()=>tbl([['Idade'],['Cavalos','r'],['Média de paradas corretivas','r']],AGEB.map(b=>({c:[b.l+' anos',String(b.n),PCT(b.v)],cls:b.old?'emph':''})));
+  return `<svg class="chart flage" viewBox="0 0 ${W} ${H}">${g}</svg>${ph?'<div class="flaxl"><span>anos</span></div>':''}`;};
+const ageTbl=()=>tblN([['Idade'],['Cavalos','r'],['Média de paradas corretivas','r']],AGEB.map(b=>({c:[ageFull(b.l),String(b.n),PCT(b.v)],cls:b.old?'emph':''})));
 const idadeO=(r,dev)=>{const ph=dev==='phone',tab=r.p.get('tab')==='age';return {c:['23 cavalos passaram da idade de renovação e param 70% mais que os outros','14 deles são da Rodo Norte, de 2016 e 2017'],
   k:[{n:'Idade média da frota',v:'6,1',u:'anos',tr:['up','5% vs 2025','Dezembro de 2025: 5,8 anos','d'],j:['m','Dentro da política de até 7 anos'],def:'Cavalos, carretas e dollies, pela data de compra',alt:[]},
     {n:'Cavalos acima da idade de renovação',v:'23',u:'de 214',j:['d','<span>Tiram <b>0,7 p.p.</b> da disponibilidade</span>'],def:'',alt:[]},

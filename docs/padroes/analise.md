@@ -156,6 +156,7 @@ Por que p.p.: o hub é lido por gestão e financeiro, onde "p.p." é o padrão e
   - Nunca narra as linhas. Abaixo do título só a legenda. Onde já está: todos os gráficos do mockup Ativos · fluxos de aprofundamento.
 - **Cor fixa por categoria em todo o produto** (no Truck: Peças azul, Mão de obra laranja, Pneus verde, Socorro amarelo). O que não é categoria (variação, ranking) usa cinza com um destaque só. Uma cor nunca muda de sentido entre dois gráficos da mesma tela, e a categoria nunca usa verde nem vermelho.
 - **Escala honesta:** barras de valores diferentes nunca com o mesmo comprimento, a não ser em barra de 100% com o percentual escrito.
+- **O rótulo do eixo leva a unidade quando cabe** ("Até 1 ano", "1 a 2 anos", "9 anos ou mais"), e aí não há legenda de eixo. A legenda curta ("anos") só entra quando o rótulo precisa ser curto, como no celular ("1–2"). Rótulo sem unidade ("0–1") não diz o quê. A tabela do gráfico usa o rótulo completo. Onde já está: Ativos · fluxos, Idade e renovação.
 - **Barra sempre começa no zero.** Quando a diferença é pequena entre percentuais próximos (disponibilidade de 88% a 96% por transportadora), usar pontos numa escala comum: um ponto por linha, o ano passado como traço cinza, a meta tracejada, o destaque no tom de acento e o valor na ponta. Barra num eixo cortado faz 4 p.p. parecerem 4 vezes pior. Onde já está: Disponibilidade por transportadora, unidade e tipo, no mockup Ativos · fluxos de aprofundamento.
 - **Gráfico no tempo (o modelo aprovado):**
   - compara com o mesmo período do ano anterior;
