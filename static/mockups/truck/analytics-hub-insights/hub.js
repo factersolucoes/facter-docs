@@ -918,7 +918,7 @@ const PP={t:'Pneus e peças explicam 83% da alta',s:'1 a 13 de dezembro, contra 
 const PN={t:'64 pneus a mais na chuva',s:'Novembro de 2026, contra novembro de 2025 · 380 trocas',rows:[['Rodotrens','+ 41 pneus','Estradas internas de Três Lagoas'],['Bitrens','+ 23 pneus','Estradas internas de Água Clara']]};
 const PF={t:'Lona da Fras-le subiu 11% em 3 meses',s:'Setembro a dezembro · 9 notas · <em class="low">poucos dados</em>',rows:[['Setembro','R$ 412','por jogo'],['Dezembro','R$ 458','por jogo']],foot:'Ver as notas'};
 const KMI={...KM,j:null};
-const cardI=(hero,open)=>mcard(KMI,hero).replace(/(<div class="mcv">[^]*?<\/div>)/,`$1<span class="mcj d">${st_('d','4% acima da meta')}</span>`).replace(`<span class="mcs">${KM.s}</span>`,`<span class="mcs">${KM.s}</span>${sgc({...PP,open,cls:'inmc'})}`);
+const cardI=(hero,open)=>mcard(KMI,hero).replace(/(<div class="mcv">[^]*?<\/div>)/,`$1<span class="mcj d">${st_('d','4% acima da meta')}</span>`).replace(/<\/div>$/,`${sgc({...PP,open,cls:'inmc'})}</div>`);
 const heroI=(open)=>`<div class="mhero">${cardI(1,open)}<div class="mproj"><span class="mcn">Dezembro deve fechar entre</span><b>R$ 4,48 e 4,76 mi</b><span class="mcs">Pelo ritmo dos últimos 30 dias</span></div></div><div class="mrow2">${MROW.map(m=>mcard(m)).join('')}</div>`;
 
 /* chart pointers: a soft pill on the point; clicking it opens its SuggestionCard under the chart */
@@ -942,8 +942,9 @@ const exc=(c,o={})=>`<div class="exc ${c.tone} ${o.hov?'hov':''}"><div class="ex
 const quiet=(n=2,hi)=>`<div class="youl"><span class="lk ${hi?'hi':''}">${n} em andamento${I('caret-right','s12')}</span><span class="dot">·</span><span class="lk">3 centros de custo para conferir com o SAP${I('caret-right','s12')}</span><span class="dot">·</span><span class="lk">Dentro da meta: garantia e serviços de fora${I('caret-right','s12')}</span></div>`;
 const YOUE=`<div class="youe">${I('check-circle','s18')}<div class="yet"><b>Nada novo precisa de você esta semana</b><span class="mut">Avisamos aqui quando algo sair da meta sem ninguém cuidando</span></div></div>`;
 const you2=(empty)=>`<div class="yous"><div class="ath"><h3>Precisa de você</h3></div>${empty?YOUE:`<div class="you2 two">${exc(EXC[0],{hov:1})}${exc(EXC[1])}</div>`}${quiet()}</div>`;
-const iSep=()=>mk('custo','resumo')+ws(`${FBM}${heroI()}${chartI()}${you2()}${QC2(['onde','garantia','sap'])}`);
-const iVazio=()=>mk('custo','resumo')+ws(`${FBM}${heroI()}${chartI()}${you2(1)}${QC2(['onde','garantia','sap'])}`);
+const QCI=(skip)=>QC2(skip).replaceAll('Pneus e peças explicam 83% da alta de dezembro','Socorro subiu R$ 50 mil, 4 chamados a mais da Rota Verde');
+const iSep=()=>mk('custo','resumo')+ws(`${FBM}${heroI()}${chartI()}${you2()}${QCI(['onde','garantia','sap'])}`);
+const iVazio=()=>mk('custo','resumo')+ws(`${FBM}${heroI()}${chartI()}${you2(1)}${QCI(['onde','garantia','sap'])}`);
 
 /* two places for the same explanation */
 const optCol=(l,body)=>`<div class="optc"><span class="optl">${l}</span>${body}</div>`;
