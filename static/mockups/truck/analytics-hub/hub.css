@@ -128,7 +128,7 @@
 
 /* charts */
 .chart{width:100%;height:auto;display:block;overflow:visible}
-.chart .gr{stroke:hsl(var(--border));stroke-width:1}
+.chart .gr{stroke:hsl(var(--border)/.5);stroke-width:1}.chart .gr.b0{stroke:hsl(var(--border));stroke-width:1}.chart .yu{font:500 11px Inter;fill:hsl(var(--muted-foreground))}
 .chart .ax{font:12px Inter;fill:hsl(var(--muted-foreground))}
 .chart .gl{font:600 12px Inter;fill:hsl(var(--foreground))}
 .chart .goal{stroke:hsl(var(--foreground));stroke-width:1.5;stroke-dasharray:5 4}
