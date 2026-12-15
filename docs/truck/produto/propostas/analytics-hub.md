@@ -239,6 +239,16 @@ Cada indicador tem definição escrita, teste com números conhecidos e corte no
 | **Benchmark do ecossistema** | Mediana das empresas do mesmo grupo (composição, operação, região), com pelo menos 5 empresas; nunca o número de outra empresa |
 | **Selo de confiança** | Percentual dos registros que entram no número com todos os campos que ele precisa (ex.: "baseado em 92% das OS com km válido") |
 
+**Direção de cada indicador.** A direção boa mora na definição do indicador, num lugar só. A tela pergunta ao indicador e não decide a cor sozinha ([Análise e dados na tela, seção 6](../../../padroes/analise.md)).
+
+| Direção | Indicadores |
+| --- | --- |
+| Quanto menor, melhor | Custo por km, custo da espera, panes, retrabalho, garantia perdida, tempo na oficina |
+| Quanto maior, melhor | Disponibilidade, preventiva em dia, checklist tratado, km entre falhas, fecha com o SAP |
+| Dentro da faixa | Estoque (pouco falta, muito é dinheiro parado), carga da oficina (abaixo de 70% fica ociosa, acima de 100% atrasa) |
+
+**O gráfico segue a pergunta** e o título diz a conclusão, com cor fixa só para as categorias de custo ([seção 7](../../../padroes/analise.md)).
+
 ## A experiência
 
 Vale para todas as telas do hub. O [socorro no hub](./socorro-inteligencia.md#a-experiência) aplica o mesmo molde.

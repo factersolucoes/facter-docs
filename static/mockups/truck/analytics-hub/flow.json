@@ -1000,6 +1000,13 @@
       "lane": "res2",
       "label": "B · Celular",
       "frame": "resBC"
+    },
+    {
+      "id": "rk1",
+      "lane": "res2",
+      "label": "O número grande, em cada estado",
+      "frame": "resK",
+      "hint": "Padrão, estimado, mês em andamento, dado atrasado, sem permissão, carregando"
     }
   ],
   "arrows": [
@@ -2067,6 +2074,11 @@
       "from": "rb1",
       "to": "rb2",
       "label": "No celular"
+    },
+    {
+      "from": "ra1",
+      "to": "rk1",
+      "label": "Estados do número"
     }
   ],
   "notes": [
@@ -2125,6 +2137,10 @@
     {
       "attach": "ra1",
       "text": "A diferença com o SAP sai da lista: não é custo, vai para Conferir."
+    },
+    {
+      "attach": "c0",
+      "text": "Direção boa de cada indicador. Menor é melhor: custo, espera, panes, retrabalho, garantia perdida. Maior é melhor: disponibilidade, preventiva em dia, checklist tratado. Dentro da faixa: estoque e carga da oficina."
     }
   ]
 }

@@ -404,6 +404,8 @@ O que ficar de fora vai escrito no mockup, com o porquê.
 
 ## Linha de detalhe numa lista densa: uma ideia, numa linha
 
+Ver também [Análise e dados na tela](./analise.md), seção 11.
+
 **Quando:** a linha de baixo de um item (detalhe de "precisa de atenção", legenda de indicador, meta de cartão) tem espaço para um só fato.
 
 **O que usar:** um fato só, o que ajuda a decidir; o segundo vai para a tela de destino. Nada de juntar dois com "·" ou ";". Nome que não cabe corta com reticências e tooltip; filtro, chip e valor nunca quebram linha (`white-space: nowrap`), o grupo de filtros quebra inteiro. Em notebook de 1280 e no celular, a linha continua uma só: no celular, a coluna extra (sparkline) sai antes de o nome cortar.
