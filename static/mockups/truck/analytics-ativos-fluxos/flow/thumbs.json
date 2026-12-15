@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T19:24:46.541Z",
+  "generatedAt": "2026-12-15T19:35:10.267Z",
   "frames": {
     "r0": {
       "width": 1440,
@@ -37,6 +37,10 @@
       "width": 1440,
       "height": 1900
     },
+    "c0": {
+      "width": 1440,
+      "height": 1100
+    },
     "c1": {
       "width": 1440,
       "height": 1100
@@ -46,6 +50,10 @@
       "height": 1100
     },
     "c3": {
+      "width": 1440,
+      "height": 1100
+    },
+    "c3b": {
       "width": 1440,
       "height": 1100
     },

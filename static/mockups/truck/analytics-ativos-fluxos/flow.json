@@ -102,12 +102,20 @@
       "state": "ok"
     },
     {
+      "id": "c0",
+      "lane": "rec",
+      "label": "Ociosos",
+      "frame": "flrecW",
+      "state": "ocio",
+      "hint": "O chip diz o que é a lista, os números ajudam a decidir"
+    },
+    {
       "id": "c1",
       "lane": "rec",
       "label": "Rota Verde, parados por lona",
       "frame": "flrecW",
       "state": "ok",
-      "hint": "Chips saem com o x, cada linha abre a ficha"
+      "hint": "Agrupada pelo que se repete, colunas para decidir"
     },
     {
       "id": "c2",
@@ -122,6 +130,13 @@
       "label": "Cavalos da Rodo Norte",
       "frame": "flrecW",
       "state": "cav"
+    },
+    {
+      "id": "c3b",
+      "lane": "rec",
+      "label": "Rodotrens 2017 com falha de freio",
+      "frame": "flrecW",
+      "state": "rv17"
     },
     {
       "id": "c4",

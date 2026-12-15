@@ -30,6 +30,10 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
   - filtro que não se aplica no destino aparece como tal ("transportadora não se aplica aqui"), nunca some calado.
 - **O estado mora no endereço:** o link copiado abre a mesma análise, com os filtros e o caminho.
 - **A opção geral** ("Tudo", "Todas as unidades") não vira chip removível. Só o filtro de verdade vira chip, em tom suave.
+- **O recorte (a lista atrás de um número) não tem título no corpo.** O nome fica no trilho e na barra do topo. O que a lista é vira um chip neutro na barra de filtros ("Ociosos ⓘ", com a definição no hover), que sai com o x. Faixa violeta é de insight, nunca de filtro. Onde já está: Ativos · fluxos, recorte.
+- **A contagem aparece uma vez só.** Em cima, numa linha pequena, dois ou três números para decidir ("17 ociosos · R$ 80 mil por mês para manter · 4 faltam em Ribas do Rio Pardo"). Nada de repetir no cabeçalho da tabela nem no chip.
+- **O que se repete em toda linha vira grupo ou sai.** Unidade, transportadora ou motivo repetidos viram o cabeçalho do grupo, com a contagem. O que o chip já diz (tipo, ano, motivo) não volta na linha.
+- **Cada coluna serve à decisão da lista, não aos atributos do ativo.** Ociosos: dias sem rodar, custo para manter e a ação sugerida ("Realocar para Ribas ›"). Parados por lona: dias parado, chegada da lona e custo da espera. Ordem pelo que pesa mais, colunas com largura justa, sem vão entre elas.
 
 ## 3. Onde agir
 
