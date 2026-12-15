@@ -1049,13 +1049,16 @@ const WAIT_PER_DAY=156/110;
 /* ---------- route labels, breadcrumb and context ---------- */
 const recLabel=(r,short)=>{const k=r.p.get('k');if(k==='cav23')return r.p.get('t')?`Cavalos acima da idade · ${r.p.get('t')}`:'Cavalos acima da idade';if(k==='rv17')return 'Rodotrens 2017 com falha de freio';if(k==='aet')return 'AETs que vencem em 15 dias';if(k==='ocio')return r.p.get('u')?`Ociosos · ${r.p.get('u')}`:'Ativos ociosos';
   const t=r.p.get('t'),m=r.p.get('m');if(t&&m)return short?t:`${t} · ${MOT[m].toLowerCase()}`;if(t)return `${t} · parados agora`;if(m)return MOT[m];return 'Parados agora';};
+const recTitle=r=>{const k=r.p.get('k');if(k==='ocio')return 'Ativos ociosos';if(k==='cav23')return 'Cavalos acima da idade';if(k==='rv17')return 'Rodotrens 2017 com falha de freio';if(k==='aet')return 'AETs que vencem em 15 dias';const m=r.p.get('m');return m?MOT[m]:'Parados agora';};
 const LBL={resumo:()=>'Ativos',disp:()=>'Disponibilidade',conf:()=>'Confiabilidade',idade:()=>'Idade e renovação',tam:()=>'Utilização e tamanho da frota',recorte:(r,prev)=>recLabel(r,prev&&prev.s==='disp'),ficha:r=>r.p.get('pl')||'SUZ4E21',pecas:()=>'Faltas',sistema:()=>'No Truck',andamento:()=>'Em andamento'};
 const labelOf=(r,prev)=>(LBL[r.s]||(()=>r.s))(r,prev);
 const chainOf=r=>{const out=[];let c=r,n=0;while(c&&n<8){out.unshift(c);const f=c.p.get('from');c=f?parseR(f):null;n++;}if(out[0].s!=='resumo')out.unshift(R0('resumo'));return out;};
-const flCrumb=r=>{const ch=chainOf(r);return `<div class="qcr pathcr">${ch.map((c,i)=>i<ch.length-1?`<span class="cb" ${nh(c.raw)}>${labelOf(c,ch[i-1])}</span>${I('caret-right','s12')}`:`<span class="qcur"><b>${labelOf(c,ch[i-1])}</b></span>`).join('')}${r.s==='pecas'?`<span class="pillar-tag">Peças e estoque</span>`:''}</div>`;};
+const flCrumb=(r,noCur)=>{const ch=chainOf(r);return `<div class="qcr pathcr">${ch.map((c,i)=>i<ch.length-1?`<span class="cb" ${nh(c.raw)}>${labelOf(c,ch[i-1])}</span>${noCur&&i===ch.length-2?'':I('caret-right','s12')}`:noCur?'':`<span class="qcur"><b>${labelOf(c,ch[i-1])}</b></span>`).join('')}${r.s==='pecas'?`<span class="pillar-tag">Peças e estoque</span>`:''}</div>`;};
 const parentOf=r=>{const ch=chainOf(r);return ch.length>1?ch[ch.length-2]:null;};
 const flBack=r=>{const p=parentOf(r);if(!p)return '';const ch=chainOf(r);return `<div class="flb" ${nh(p.raw)}>${I('caret-left','s16')}<span>${labelOf(p,ch[ch.length-3])}</span></div>`;};
 const flCtx=(from,chips)=>`<div class="ctxbar flctx">${from?`<span class="cfrom">${I('arrow-u-up-left','s14')}Vindo de <b>${from}</b></span>`:''}${chips.map(c=>c[1]==null?`<span class="cchip fixed">${c[0]}</span>`:`<span class="cchip">${c[0]}<span class="cx" ${nh(c[1])} title="Tirar este filtro">${I('x','s12')}</span></span>`).join('')}</div>`;
+const flTitle=(t,ph)=>`<h1 class="flh1 ${ph?'ph':''}">${t}</h1>`;
+const titleOf=(r,o)=>o.title||labelOf(r,parentOf(r));
 const fbA=(u,t,per)=>fbar([[per||'1 a 13 de dezembro',1],[u||'Todas as unidades',!!u],[t||'Todos os tipos',!!t]],{scope:'tudo'});
 
 /* ---------- shared page frame: conclusion, a few numbers, one main chart, related pages ---------- */
@@ -1065,11 +1068,11 @@ const FIRST=`<div class="nt p few">${I('hourglass-medium')}<span><b>Primeiro sin
 const relW=rel=>rel&&rel.length?`<div class="relsec"><div class="ath"><h3>Análises relacionadas</h3></div><div class="relc">${rel.map(x=>`<div class="rcard" ${nv(x[0])}>${mini(x[4]||'bars')}<span class="qn">${x[1]}</span><b title="${x[2]}">${x[2]}</b><span class="rwhy">${I('link-simple','s12')}${x[3]}</span>${I('caret-right','s16')}</div>`).join('')}</div></div>`:'';
 const relP=rel=>rel&&rel.length?`<div class="pqsec"><b class="pgh">Análises relacionadas</b><div class="pqscroll">${rel.map(x=>`<div class="qcard" ${nv(x[0])}>${mini(x[4]||'bars')}<span class="qn">${x[1]}</span><b title="${x[2]}">${x[2]}</b>${I('caret-right','s16')}</div>`).join('')}</div></div>`:'';
 const flIns=(c,ph)=>`<div class="sgc flins"><div class="sgh"><span class="sgi">${I('sparkle','s16')}</span><div class="sgt"><b>${c[0]}</b>${c[1]?`<span>${c[1]}</span>`:''}</div></div></div>`;
-const pageW=(o,r,st)=>{const head=`${o.fb||fbA()}${flCrumb(r)}${o.ctx||''}`;
+const pageW=(o,r,st)=>{const head=`${o.fb||fbA()}${o.noTitle?flCrumb(r):`<div class="flhd">${flCrumb(r,1)}${flTitle(titleOf(r,o))}</div>`}${o.ctx||''}`;
   if(st==='loading')return flSk(head);
   if(['vazio','perm','erro'].includes(st))return ws(`${head}<div class="isl tall">${flEmpty(st,o)}</div>`);
   return ws(`${head}${o.top||''}${st==='primeiro'?FIRST:''}${o.k?`<div class="mrow2 ${o.k.length===2?'two':''} ${o.k.length===4?'fl4':''}">${o.k.map(m=>mcard(m)).join('')}</div>`:''}${flIns(o.c)}${(o.blocks||[]).map(b=>b.raw?b.w():card(b.t,b.w(),{sub:b.sub,right:b.right,table:b.table})).join('')}${o.acts?`<div class="fl-acts">${o.acts}</div>`:''}${relW(o.rel)}`);};
-const pageP=(o,r,st)=>{const head=`${flBack(r)}${o.ctx||''}`;
+const pageP=(o,r,st)=>{const head=`${flBack(r)}${o.noTitle?'':flTitle(titleOf(r,o),1)}${o.ctx||''}`;
   if(st==='loading')return `<div class="ph">${head}${sk('80%',22)}${sk('100%',64,16)}${sk('100%',200,16)}${sk('100%',120,16)}</div>`;
   if(['vazio','perm','erro'].includes(st))return `<div class="ph">${head}${flEmpty(st,o)}</div>`;
   return `<div class="ph">${head}${o.top||''}${st==='primeiro'?FIRST:''}${o.k?`<div class="pml">${o.k.map(pmr).join('')}</div>`:''}${flIns(o.c,1)}${(o.blocks||[]).map(b=>b.raw?(b.p||b.w)():`<div class="isl p phc"><b class="ph3">${b.pt||b.t}</b>${(b.p||b.w)()}</div>`).join('')}${o.acts?`<div class="fl-acts ph">${o.actsP||o.acts}</div>`:''}${relP(o.rel)}</div>`;};
@@ -1146,7 +1149,7 @@ const tamO=(r,dev)=>{const ph=dev==='phone',by=r.p.get('by')||'u';const kset=by=
   const sg=seg([['u',withP(r,{by:null}),'Unidade'],['tipo',withP(r,{by:'tipo'}),'Tipo']],by);
   const fk=v=>v.toLocaleString('pt-BR'),oc=OCIO.slice(0,5);
   return {c:['Três Lagoas tem 7 dos 17 ociosos','Mandar 4 de Três Lagoas completa a reserva de Ribas do Rio Pardo sem comprar'],
-  k:[UTK,{n:'Km por ativo',v:'8.900',u:'km',tr:['down','3% vs 2025','1 a 13 de dezembro de 2025: 9.180 km','d'],j:['m','Km por ativo em Três Lagoas: 7.600, 1.300 abaixo da frota'],def:'Km rodados divididos pelos ativos da frota',alt:[]},
+  k:[UTK,{n:'Km por ativo',v:'8.900',u:'km',tr:['down','3% vs 2025','1 a 13 de dezembro de 2025: 9.180 km','d'],j:['m','<span title="7.600 km contra 8.900 km da frota, 1 a 13 de dezembro">Km por ativo em Três Lagoas: 15% abaixo da frota</span>'],def:'Km rodados divididos pelos ativos da frota',alt:[]},
     {n:'Reserva',v:'12',u:'de 18 combinados',j:['d','<span>Falta em <b>2</b> unidades</span>'],def:'',alt:[]}],
   blocks:[{t:by==='tipo'?'Utilização por tipo':'Utilização por unidade',w:()=>`<div class="flcrow">${sg}${rankLgd(null,1)}</div>`+rank(prow,{min:55,max:95,ticks:[55,65,75,85,95],fy:v=>v+'%',ph}),p:()=>sg+rank(prow,{min:55,max:95,ticks:[],fy:v=>v+'%',ph:1})+rankLgd(null,1),table:!ph},
     {t:'Ativos ociosos',sub:'Disponíveis e sem rodar há mais de 7 dias',right:nlk('Ver os 17 ativos ociosos',nv('recorte?k=ocio')),w:()=>recTbl({head:ociHead,noCaret:1},oc.map(o=>({...ociRow(o,Math.max(...OCIO.map(x=>x.d)),true),nav:`ficha?pl=${o.pl}`,cls:'clk'})),null),p:()=>plist(oc.map(o=>({...ociRow(o,Math.max(...OCIO.map(x=>x.d)),true),nav:`ficha?pl=${o.pl}`})))+`<div class="fl-acts ph">${nbtn('Ver os 17 ativos ociosos',nv('recorte?k=ocio'),{grey:1})}</div>`},
@@ -1161,17 +1164,27 @@ const OCOST={Cavalo:7.2,Rodotrem:5.8,Bitrem:4.4,Dolly:1.6};
 const RIBAS_SHORT=4;
 const MOVE=new Set(OCIO.filter(o=>o.u==='Três Lagoas'&&o.tipo!=='Dolly').sort((a,b)=>b.d-a.d).slice(0,RIBAS_SHORT).map(o=>o.pl));
 const LONA_DUE={SUZ4E21:'18/12',RVD4A21:'18/12',RVD7C02:'18/12'};
-const recAt=(pl,sub)=>`<div class="flat2">${plt(pl)}${sub?`<span class="mut">${sub}</span>`:''}</div>`;
+const recAt=(pl,sub)=>`<span class="flat1">${plt(pl)}${sub?`<span class="mut">${sub}</span>`:''}</span>`;
 const recBar=(txt,v,max)=>`<div class="flbr"><span>${txt}</span><i><b style="width:${Math.max(4,Math.round(v/max*100))}%"></b></i></div>`;
 const grpBy=(rows,key)=>{const m=new Map();rows.forEach(x=>{const g=key(x);if(!m.has(g))m.set(g,[]);m.get(g).push(x);});return [...m].map(([h,rs])=>({h,rows:rs})).sort((a,b)=>b.rows.length-a.rows.length);};
 const ociAct=o=>MOVE.has(o.pl)?`<span class="lk" ${nv('sistema?o=mover&pl='+o.pl)}>Realocar para Ribas${I('caret-right','s12')}</span>`:`<span class="lk flmlk">Ver a ficha${I('caret-right','s12')}</span>`;
 const ociHead=[['Ativo','',170],['Sem rodar há','',240],['Custo para manter por mês','r',190],['Ação sugerida','',null]];
 const ociRow=(o,max,withU)=>({pl:o.pl,c:[recAt(o.pl,withU?`${o.tipo} · ${o.u}`:o.tipo),recBar(`${o.d} dias`,o.d,max),`R$ ${F1(OCOST[o.tipo])} mil`,ociAct(o)],a:`${plt(o.pl)}<span class="mut">${o.tipo}${withU?' · '+o.u:''}</span>`,b:`<span class="mut">${o.d} dias sem rodar · R$ ${F1(OCOST[o.tipo])} mil por mês</span>${MOVE.has(o.pl)?`<span class="lk" ${nv('sistema?o=mover&pl='+o.pl)}>Realocar para Ribas${I('caret-right','s12')}</span>`:''}`});
+const plural=(n,t)=>n===1?t:t.replace(/m$/,'n')+'s';
+const ociAside=()=>{const mv=OCIO.filter(o=>MOVE.has(o.pl));const by=grpBy(mv,o=>o.tipo);
+  return {t:'Onde falta',lead:`<b>Ribas do Rio Pardo</b> precisa de ${RIBAS_SHORT} na reserva`,
+    rows:by.map(g=>[`${g.rows.length} ${plural(g.rows.length,g.h.toLowerCase())}`,g.rows.map(o=>`<span ${nv('ficha?pl='+o.pl)}>${plt(o.pl)}</span>`).join('')]),
+    note:'Todos ociosos em Três Lagoas',act:nbtn(`Realocar os ${RIBAS_SHORT} para Ribas`,nv('sistema?o=mover4'),{ic:'arrows-left-right',sm:1})};};
+const LONA_SUP=[['Freios Sul','7 dias'],['Distribuidora Campo Grande','3 dias']];
+const lonaAside=rows=>{const on=rows.filter(x=>LONA_DUE[x.pl]).length,off=rows.length-on;
+  return {t:'Pedidos de lona',lead:'Lona de freio 4707 para Água Clara',
+    rows:[[`Freios Sul`,`<span>${on} ${plural(on,'rodotrem')} · chega 18/12</span>`],['Sem pedido',`<span class="flaw">${off} ${plural(off,'rodotrem')}</span>`]],
+    sub:'Prazo de entrega por fornecedor',rows2:LONA_SUP,act:nbtn('Pedir lona no Truck',nv('sistema?o=pedido'),{ic:'arrow-square-out',sm:1})};};
 const recO=(r,dev,st)=>{const k=r.p.get('k'),pr=parentOf(r),up=(pr||R0('resumo')).raw;
   if(k==='ocio'){const u=r.p.get('u');const rows=OCIO.filter(o=>!u||o.u===u);const max=Math.max(...OCIO.map(o=>o.d));const cost=rows.reduce((a,o)=>a+OCOST[o.tipo],0);
     return {chips:[['Ociosos',up,'Disponíveis e sem rodar há mais de 7 dias']].concat(u?[[u,withP(r,{u:null})]]:[]),
       nums:[[String(rows.length),'ociosos'],[`R$ ${Math.round(cost)} mil`,'por mês para manter'],[String(RIBAS_SHORT),'faltam em Ribas do Rio Pardo']],
-      head:ociHead,act:null,group:u?null:o=>o.u,src:rows,row:o=>ociRow(o,max,false),noCaret:1,
+      head:ociHead,act:null,group:u?null:o=>o.u,src:rows,row:o=>ociRow(o,max,false),noCaret:1,aside:ociAside(),
       empty:{t:'Nenhum ativo ocioso agora',h:'Tire um filtro para ver as outras unidades'}};}
   if(k==='cav23'){const t=r.p.get('t');const rows=CAV.filter(c=>!t||c.t===t).sort((a,b)=>b.cus-a.cus);const tot=rows.reduce((a,c)=>a+c.cus,0);const max=Math.max(...CAV.map(c=>c.par));
     return {chips:[['Cavalos acima da idade',up,'Cavalos com 8 anos ou mais, a idade de renovação da frota']].concat(t?[[t,withP(r,{t:null})]]:[]),
@@ -1205,14 +1218,15 @@ const recO=(r,dev,st)=>{const k=r.p.get('k'),pr=parentOf(r),up=(pr||R0('resumo')
     head:[['Ativo','',200],['Parado há','',220]].concat([[lona?'Lona':m==='peca'?'Peça':'Motivo','',lona?150:230]]).concat([['OS','',90],['Custo da espera','r',150]]),
     group:!m?x=>MOT[x.m]:!t?x=>x.t:null,src:rows,
     row:x=>({pl:x.pl,c:[recAt(x.pl,`${x.tipo} ${x.ano}${t||m?'':' · '+x.t}`),recBar(`${x.dias} ${x.dias===1?'dia':'dias'}`,x.dias,max),lona?due(x):m==='peca'?x.mot.replace(/^Esperando /,'').replace(/^./,c=>c.toUpperCase()):x.mot,os(x),`R$ ${F1(wait(x))} mil`],a:`${plt(x.pl)}<span class="mut">${x.tipo} ${x.ano}${t||m?'':' · '+x.t}</span>`,b:`<span class="mut">${x.dias} ${x.dias===1?'dia':'dias'} parado · ${lona?(LONA_DUE[x.pl]?'lona chega '+LONA_DUE[x.pl]:'sem pedido de lona'):x.mot.toLowerCase()}</span>`}),
-    act:t==='Rota Verde'&&lona?'Vamos agir':null,cause:t==='Rota Verde'&&lona,empty:{t:`Nenhum ativo ${t?'da '+t+' ':''}${m?MOT[m].toLowerCase():'parado'} agora`,h:'Tire um filtro para ver os outros parados'}};};
+    act:t==='Rota Verde'&&lona?'Vamos agir':null,cause:t==='Rota Verde'&&lona,aside:lona&&rows.length?lonaAside(rows):null,empty:{t:`Nenhum ativo ${t?'da '+t+' ':''}${m?MOT[m].toLowerCase():'parado'} agora`,h:'Tire um filtro para ver os outros parados'}};};
 const recChips=chips=>chips.map(c=>`<span class="flfc">${c[2]?`<span class="fltip" data-tip="${c[2]}">${c[0]}${I('info','s14')}</span>`:`<span>${c[0]}</span>`}<span class="cx" ${nh(c[1])} title="Tirar este filtro">${I('x','s12')}</span></span>`).join('');
 const recNums=nums=>`<div class="fldv">${nums.map(n=>`<span><b>${n[0]}</b> ${n[1]}</span>`).join('<i></i>')}</div>`;
-const recTbl=(o,rows,groups)=>{const head=o.head.concat(o.noCaret?[]:[['','r',null]]);const cols=`<colgroup>${head.map(h=>h[2]?`<col style="width:${h[2]}px">`:'<col>').join('')}</colgroup>`;
+const recTbl=(o,rows,groups)=>{const head=o.head.concat(o.noCaret?[]:[['','r flcar',null]]);const cols='';
   const tr=x=>`<tr class="${x.cls||''}" ${nv(x.nav)}>${x.c.concat(o.noCaret?[]:[I('caret-right','s14')]).map((c,i)=>`<td class="${head[i][1]||''}">${c}</td>`).join('')}</tr>`;
   const body=groups?groups.map(g=>`<tr class="flgh"><td colspan="${head.length}"><b>${g.h}</b><span>${g.rows.length}</span></td></tr>${g.rows.map(tr).join('')}`).join(''):rows.map(tr).join('');
   return `<table class="tbl fltbl flrt">${cols}<thead><tr>${head.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>`;};
-const recScreen=(r,dev,st)=>{const o=recO(r,dev,st),ph=dev==='phone',visited=st==='voltou'?'SUZ4E21':null;
+const recAside=(a,ph)=>a?`<aside class="flas ${ph?'ph':''}"><b class="flast">${a.t}</b><p>${a.lead}</p><div class="flasr">${a.rows.map(x=>`<div><span>${x[0]}</span><span class="flasv">${x[1]}</span></div>`).join('')}</div>${a.note?`<span class="mut flasn">${a.note}</span>`:''}${a.rows2?`<span class="flass">${a.sub}</span><div class="flasr">${a.rows2.map(x=>`<div><span>${x[0]}</span><span class="flasv">${x[1]}</span></div>`).join('')}</div>`:''}<div class="flasa">${a.act}</div></aside>`:'';
+const recScreen=(r,dev,st)=>{const o=recO(r,dev,st),ph=dev==='phone',visited=st==='voltou'?'SUZ4E21':null,title=recTitle(r);
   const agir=o.act?nbtn(o.act,nh(withP(r,{agir:'1'})),{ic:'flag',sm:1}):'';
   const cause=o.cause?nlk('Por que falta lona',nv('pecas?t=Rota Verde&lona=1')):'';
   const fix=x=>{const y=o.row(x);return {...y,nav:y.go||`ficha?pl=${y.pl}`,cls:`clk ${visited===y.pl?'flseen':''}`};};
@@ -1220,15 +1234,18 @@ const recScreen=(r,dev,st)=>{const o=recO(r,dev,st),ph=dev==='phone',visited=st=
   const groups=o.group&&!empty?grpBy(o.src,o.group).map(g=>({h:g.h,rows:g.rows.map(fix)})):null;
   const chips=recChips(o.chips);
   const exp=`<span class="tbl-l">${I('download-simple','s14')}Exportar planilha</span>`;
-  if(ph){const head=`${flBack(r)}<div class="flfcs">${chips}</div>`;if(st==='loading')return `<div class="ph">${head}${sk('80%',16)}${[0,1,2,3,4].map(()=>sk('100%',58,14)).join('')}</div>`;if(st==='erro'||st==='perm')return `<div class="ph">${head}${flEmpty(st,{})}</div>`;
+  const aside=empty?null:o.aside;
+  if(ph){const head=`${flBack(r)}${flTitle(title,1)}<div class="flfcs">${chips}</div>`;if(st==='loading')return `<div class="ph">${head}${sk('80%',16)}${[0,1,2,3,4].map(()=>sk('100%',58,14)).join('')}</div>`;if(st==='erro'||st==='perm')return `<div class="ph">${head}${flEmpty(st,{})}</div>`;
     if(empty)return `<div class="ph">${head}${FX.empty({icon:'magnifying-glass',title:o.empty?o.empty.t:'Nada nesta lista agora',hint:o.empty?o.empty.h:''})}</div>`;
     const pl=groups?groups.map(g=>`<div class="flpg"><b>${g.h}</b><span>${g.rows.length}</span></div>${plist(g.rows)}`).join(''):plist(rows);
-    return `<div class="ph">${head}${recNums(o.nums)}${pl}${o.act?`<div class="fl-acts ph">${nbtn(o.act,nh(withP(r,{agir:'1'})),{ic:'flag'})}${cause}</div>`:''}</div>`;}
-  const fb=fbA(null,null,'Agora').replace('</div><div class="fr">',`<i class="flsep"></i>${chips}</div><div class="fr">`);const head=`${fb}${flCrumb(r)}`;
-  if(st==='loading')return ws(`${head}<div class="fldn">${sk('36%',18)}</div><div class="isl p">${[0,1,2,3,4,5].map(()=>`<div style="padding:10px 0">${sk('100%',22)}</div>`).join('')}</div>`);
-  if(st==='erro'||st==='perm')return ws(`${head}<div class="isl tall">${flEmpty(st,{})}</div>`);
-  if(empty)return ws(`${head}<div class="isl tall">${FX.empty({icon:'magnifying-glass',title:o.empty?o.empty.t:'Nada nesta lista agora',hint:o.empty?o.empty.h:'',canvas:1})}</div>`);
-  return ws(`${head}<div class="fldn">${recNums(o.nums)}<div class="flra">${cause}${o.acts2||''}${agir}${exp}</div></div><div class="isl p flrc">${recTbl(o,rows,groups)}</div>`);};
+    return `<div class="ph">${head}${recNums(o.nums)}${recAside(aside,1)}${pl}${o.act?`<div class="fl-acts ph">${nbtn(o.act,nh(withP(r,{agir:'1'})),{ic:'flag'})}${cause}</div>`:''}</div>`;}
+  const fb=fbA(null,null,'Agora').replace('</div><div class="fr">',`<i class="flsep"></i>${chips}</div><div class="fr">`);
+  const top=`${flCrumb(r,1)}${flTitle(title)}`;
+  const wrap=(inner,side)=>ws(`${fb}<div class="flrg ${side?'':'solo'}"><div class="flrm">${top}${inner}</div>${side?`<div class="flrs">${side}</div>`:''}</div>`);
+  if(st==='loading')return wrap(`<div class="fldn">${sk('60%',18)}</div><div class="isl p">${[0,1,2,3,4,5].map(()=>`<div style="padding:10px 0">${sk('100%',22)}</div>`).join('')}</div>`);
+  if(st==='erro'||st==='perm')return wrap(`<div class="isl tall">${flEmpty(st,{})}</div>`);
+  if(empty)return wrap(`<div class="isl tall">${FX.empty({icon:'magnifying-glass',title:o.empty?o.empty.t:'Nada nesta lista agora',hint:o.empty?o.empty.h:'',canvas:1})}</div>`);
+  return wrap(`<div class="fldn">${recNums(o.nums)}<div class="flra">${cause}${o.acts2||''}${agir}${exp}</div></div><div class="isl p flrc">${recTbl(o,rows,groups)}</div>`,recAside(aside));};
 
 /* ---------- Ficha do ativo ---------- */
 const SUZ12=[95.1,94.2,92.8,93.6,91.0,88.4,87.2,85.0,83.1,79.4,74.6,61.5];
@@ -1244,7 +1261,7 @@ const fichaScreen=(r,dev,st)=>{const pl=r.p.get('pl')||'SUZ4E21',ph=dev==='phone
     k,blocks:[{t:`Disponibilidade do ${pl}`,w:()=>`<div class="lgd"><span><i class="ac"></i>${pl}</span><span><i class="n2"></i>Frota</span></div>`+ch,p:()=>`<div class="lgd"><span><i class="ac"></i>${pl}</span><span><i class="n2"></i>Frota</span></div>`+ch,table:!ph},{t:'Paradas no ano',w:()=>tl}],
     rel:[['pecas?t=Rota Verde&lona=1','Faltas · Peças e estoque','Lona de freio faltou 6 vezes em Água Clara','o motivo desta parada','bars'],['conf','Confiabilidade','Freio dos rodotrens 2017 lidera as panes','o modelo deste rodotrem','surv']]};
   if(st==='primeiro'){o.c=['TRK5A10 roda há 3 semanas','Disponibilidade e paradas aparecem desde o primeiro dia, custo por km com 30 dias'];o.k=[k[0],k[1]];o.blocks=[];}
-  return ph?pageP(o,r,st==='perm'?'ok':st):pageW({...o,fb:''},r,st==='perm'?'ok':st);};
+  return ph?pageP({...o,noTitle:1},r,st==='perm'?'ok':st):pageW({...o,fb:'',noTitle:1},r,st==='perm'?'ok':st);};
 
 /* ---------- Handoff to Peças e estoque: the filter goes along and back returns to the same state ---------- */
 const pecasScreen=(r,dev,st)=>{const ph=dev==='phone',t=r.p.get('t'),lona=r.p.get('lona');
@@ -1276,7 +1293,7 @@ const andaScreen=(r,dev)=>{const acted=r.p.get('acted')||ACTED;const rows=acted?
   const list=`<div class="flan">${rows.map(x=>`<div class="flar ${x.neu?'neu':''}"><div class="flat"><b>${x.t}</b><span class="mut">${x.kpi}</span></div><div class="flaw"><span>${x.who}</span><span class="mut">${x.since}</span></div>${x.neu?`<span class="stc p">${I('sparkle','s14')}Novo</span>`:`<span class="stc w">${I('clock','s14')}Acompanhando</span>`}</div>`).join('')}</div>`;
   return ph?`<div class="ph">${flBack(r)}<div class="pha"><b class="phh">${rows.length} em andamento em Ativos</b><span class="mut">O efeito aparece em Decisões e efeito no prazo de cada uma</span></div>${list}</div>`:ws(`${fbA()}${flCrumb(r)}<div class="fl-conc"><b>${rows.length} em andamento em Ativos</b><span>O efeito aparece em Decisões e efeito no prazo de cada uma</span></div><div class="isl p">${list}</div>`);};
 const sysScreen=(r,dev)=>{const pl=r.p.get('pl'),os=r.p.get('os'),o=r.p.get('o');const back=parentOf(r);
-  const t=o==='aet'?`Abre a renovação da AET ${r.p.get('c')} no Truck`:o==='min'?'Abre o mínimo da lona de freio em Água Clara no Truck':o==='sim'?'Abre a simulação de troca no Truck':o==='mover'?`Abre a transferência do ${pl} para Ribas do Rio Pardo no Truck`:os?`Abre a OS ${os} no Truck`:`Abre o detalhe do ${pl} no Truck`;
+  const t=o==='aet'?`Abre a renovação da AET ${r.p.get('c')} no Truck`:o==='min'?'Abre o mínimo da lona de freio em Água Clara no Truck':o==='sim'?'Abre a simulação de troca no Truck':o==='mover'?`Abre a transferência do ${pl} para Ribas do Rio Pardo no Truck`:o==='mover4'?'Abre a transferência dos 4 ativos para Ribas do Rio Pardo no Truck':o==='pedido'?'Abre o pedido de lona de freio para Água Clara no Truck':os?`Abre a OS ${os} no Truck`:`Abre o detalhe do ${pl} no Truck`;
   const e=FX.empty({icon:'arrow-square-out',title:t,hint:'Fora do Analytics. No produto, a tela do Truck abre no lugar desta',action:back?`<span class="btn grey" ${nh(back.raw)}>${I('arrow-left','s14')}Voltar</span>`:'',canvas:1});
   return dev==='phone'?`<div class="ph">${flBack(r)}${e}</div>`:ws(`${flCrumb(r)}<div class="isl tall">${e}</div>`);};
 
@@ -1323,7 +1340,8 @@ const wireRes=(root,r)=>{const set=(el,a,v)=>{if(el&&!el.hasAttribute('data-hash
 /* ---------- one entry for every screen ---------- */
 const SCREENS={resumo:resScreen,disp:(r,d,s)=>(d==='phone'?pageP:pageW)(dispO(r,d),r,s),conf:(r,d,s)=>(d==='phone'?pageP:pageW)(confO(r,d),r,s),idade:(r,d,s)=>(d==='phone'?pageP:pageW)(idadeO(r,d),r,s),tam:(r,d,s)=>(d==='phone'?pageP:pageW)(tamO(r,d),r,s),
   recorte:(r,d,s)=>recScreen(r,d,s)+(r.p.get('agir')?agirDlg(r.p.get('k')==='cav23'||r.p.get('k')==='aet'?r.p.get('k'):'rv',withP(r,{agir:null}),d):''),ficha:fichaScreen,pecas:pecasScreen,andamento:andaScreen,sistema:sysScreen};
-const MKS={resumo:()=>'',disp:()=>mkf('ativos','disp','Disponibilidade'),conf:()=>mk('ativos','quebra'),idade:()=>mkf('ativos','trocar','Idade e renovação'),tam:()=>mk('ativos','tamanho'),recorte:r=>mkf('ativos','recorte',recLabel(r)),ficha:r=>mkf('ativos','ficha',r.p.get('pl')||'SUZ4E21'),pecas:()=>mkf('pecas','falta','Faltas'),andamento:()=>mkx('metas','Analytics','Em andamento'),sistema:r=>mkf('ativos','sis',r.p.get('pl')||'Truck')};
+const mkA=(k,p)=>`<i class="hubon" hidden data-k="${k}" data-p="${p}" data-e="Analytics" data-t="${PIL(k).n}"></i>`;
+const MKS={resumo:()=>mkA('ativos','resumo'),disp:()=>mkA('ativos','disp'),conf:()=>mkA('ativos','quebra'),idade:()=>mkA('ativos','trocar'),tam:()=>mkA('ativos','tamanho'),recorte:()=>mkA('ativos','recorte'),ficha:()=>mkA('ativos','ficha'),pecas:()=>mkA('pecas','falta'),andamento:()=>mkA('metas',''),sistema:()=>mkA('ativos','sis')};
 const screen=(raw,dev,st)=>{const r=typeof raw==='string'?R0(raw):raw;const fn=SCREENS[r.s]||SCREENS.resumo;return (MKS[r.s]||MKS.resumo)(r)+fn(r,dev,st);};
 /* docs frames: a fixed route per state; the route chain gives the breadcrumb */
 const CH_RV='recorte?t=Rota Verde&m=lona&from='+encodeURIComponent('disp');
@@ -1352,7 +1370,7 @@ if(NAVQ.has('nav')){
   const build=()=>{document.querySelector('.navw')?.remove();dev=devOf();
     const w=document.createElement('div');w.className='navw '+dev;
     const W=Math.max(1100,Math.min(1600,innerWidth)),H=innerHeight;
-    w.innerHTML=`<fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="nav" class="hub" data-hub="ativos:resumo" device="${dev}" section="none" console eyebrow="Ativos" title="Resumo" ${dev==='web'?`width="${W}" height="${H}"`:''}><div id="navbody"></div></fx-app><div class="navbar2"><span class="nvb ${dev==='web'?'on':''}" data-dev="web">Notebook</span><span class="nvb ${dev==='phone'?'on':''}" data-dev="phone">Celular</span><a class="nvb" href="index.html">${I('squares-four','s14')}Ver as telas</a></div>`;
+    w.innerHTML=`<fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="nav" class="hub" data-hub="ativos:resumo" device="${dev}" section="none" console eyebrow="Analytics" title="Ativos" ${dev==='web'?`width="${W}" height="${H}"`:''}><div id="navbody"></div></fx-app><div class="navbar2"><span class="nvb ${dev==='web'?'on':''}" data-dev="web">Notebook</span><span class="nvb ${dev==='phone'?'on':''}" data-dev="phone">Celular</span><a class="nvb" href="index.html">${I('squares-four','s14')}Ver as telas</a></div>`;
     document.body.appendChild(w);
     requestAnimationFrame(()=>{const d=w.querySelector('.fx-device');if(d&&dev==='phone'){const z=Math.min(1,(innerHeight-24)/d.offsetHeight,(innerWidth-8)/d.offsetWidth);d.style.zoom=z.toFixed(3);}draw();});};
   const draw=()=>{const host=document.getElementById('navbody');if(!host)return;const r=parseR(location.hash);const ac=r.p.get('acted');if(ac)ACTED=ac;

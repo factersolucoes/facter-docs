@@ -192,3 +192,34 @@ html.navm .page{display:none}
 .flrt td{padding-top:8px;padding-bottom:8px}
 .flrt th:last-child,.flrt td:last-child{padding-left:24px}
 .ph .fldv{flex-direction:column;align-items:flex-start;gap:2px}.ph .fldv i{display:none}
+/* analytics pages: the title lives in the body */
+.flh1{font:600 22px/1.25 Sora;letter-spacing:-.01em;margin:4px 0 12px;color:hsl(var(--foreground))}
+.flh1.ph{font-size:20px;margin:2px 2px 10px}
+.pathcr:empty{display:none}
+/* recorte: table hugs its content, the aside serves the decision */
+.flrg{display:grid;grid-template-columns:minmax(0,max-content) 320px;gap:24px;align-items:start;justify-content:start}
+.flrg.solo{grid-template-columns:minmax(0,880px);justify-content:center}
+.flrm{min-width:0;max-width:880px}
+.flrg .flrc{width:max-content;max-width:100%;overflow-x:auto}
+.flrt{table-layout:auto;width:auto}
+.flrt td,.flrt th{white-space:nowrap;padding-left:12px;padding-right:12px}
+.flrt th:last-child,.flrt td:last-child{padding-left:20px}
+.flrt td.flcar{padding-left:8px}
+.flbr i{flex:none;width:96px}
+.flat1{display:inline-flex;align-items:center;gap:8px}.flat1 .mut{font-size:13px}
+.flrs{position:sticky;top:12px;margin-top:38px}
+.flas{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;background:hsl(var(--card));border:1px solid hsl(var(--border)/.7)}
+.flas .flast{font:600 15px Sora}
+.flas p{margin:0;font-size:13.5px;color:hsl(var(--muted-foreground))}.flas p b{color:hsl(var(--foreground));font-weight:600}
+.flasr{display:flex;flex-direction:column}
+.flasr>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid hsl(var(--border)/.6);font-size:13px}
+.flasv{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.flasv [data-nav]{cursor:pointer}
+.flasn{font-size:12px}
+.flass{font-size:12px;font-weight:600;color:hsl(var(--muted-foreground));margin-top:4px}
+.flaw{color:hsl(var(--warning-ink));font-weight:600}
+.flasa .btn{width:100%;justify-content:center}
+.flas.ph{margin:0 0 12px;padding:14px}
+.flrg{grid-template-columns:fit-content(880px) 320px}.flrg.solo{grid-template-columns:fit-content(880px)}
+.flrm>.fldn{width:0;min-width:100%}
+.flh1.ph{margin-bottom:6px}.ph .flh1+.flfcs{margin-top:0}
+.flhd{display:flex;flex-direction:column;gap:6px}.flhd .flh1{margin:0}
