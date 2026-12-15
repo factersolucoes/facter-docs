@@ -927,7 +927,7 @@ const annChart=(o={})=>{const W=o.w||1120,H=o.h||260,pl=48,pb=26,pt=12,min=2.6,m
   const svg=lineM(o.cats||M12,null,{w:W,h:H,min,max,ticks:[2.6,2.8,3.0,3.2],fy:t=>'R$ '+t.toFixed(2).replace('.',','),series:[{v:C26,c:'ac'},{v:C25,c:'n2'}],ref:3,refLabel:'Meta R$ 3,00',refPos:o.refPos,bands:o.bands===false?[]:RAIN,every:o.every});
   let a='';
   (o.pins||[]).forEach(p=>{const px=x(p.at),py=y(C26[p.at]),lx=p.lx??px-p.w-16,ly=p.ly??pt+30;
-    a+=`<line class="annl" x1="${px}" y1="${py-6}" x2="${lx+p.w}" y2="${ly+14}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`+annFO(lx,ly,p.w,p.t,'end');});
+    a+=`<line class="annl" x1="${px}" y1="${py-6}" x2="${lx+p.w}" y2="${ly+14}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`+annFO(lx,ly,p.w,p.t,'end'+(p.hl?' hl':''));});
   (o.spans||[]).forEach(s=>{const x0=x(s.a),x1=x(s.b),yy=y(2.7);
     a+=`<path class="anns" d="M${x0} ${yy-5}V${yy}H${x1}V${yy-5}"/>`+annFO(s.lx??x1-s.w,yy-34,s.w,s.t,'end');});
   return svg.replace('</svg>',a+'</svg>');};
@@ -979,6 +979,31 @@ const quietPh=(n,hi)=>`<div class="youl ph"><span class="lk ${hi?'hi':''}">${n} 
 /* section 2 on the phone */
 const iCel=s=>mk('custo','resumo')+`<div class="ph">${pctx('custo','resumo')}${mcard({...KMI,sp:null},1).replace(/(<div class="mcv">[^]*?<\/div>)/,`$1${insLine()}`)}<div class="isl p phc"><b class="ph3">Acima da meta desde outubro</b>${annChart({w:360,h:220,cats:M12.map(m=>m[0]),bands:false,refPos:'left',pins:[{at:10,w:210,t:'64 pneus a mais na chuva',lx:80,ly:20}]})}<div class="annn">${SP}<span>Lona da Fras-le subiu 11% em 3 meses</span></div></div><div class="pgh pgh2">Precisa de você</div>${s==='vazio'?YOUE:EXC.map(c=>exc(c)).join('')}${quietPh(2)}</div>`;
 Object.assign(R,{iHoje,iSep,iVazio,iOpc,iVida,iCel,iMarca,iVer,iTom});
+
+/* ---------- 8: expand in place, gather per page, float on operational screens ---------- */
+const XP=[['Pneus','+ R$ 80 mil','28 pneus a mais na chuva'],['Peças','+ R$ 70 mil','Lona de freio comprada às pressas'],['Socorro','+ R$ 50 mil','4 chamados a mais da Rota Verde'],['Mão de obra','− R$ 30 mil','Menos hora extra que em novembro']];
+const xpList=`<div class="xpl">${XP.map(r=>`<div class="xpr"><span>${r[0]}</span><b class="${r[1][0]==='+'?'up':''}">${r[1]}</b><span class="mut" title="${r[2]}">${r[2]}</span></div>`).join('')}<span class="xpf"><span class="mut">1 a 13 de dezembro, contra novembro · 212 OS</span>${lk('Ver os registros')}</span></div>`;
+const xpLine=open=>`<span class="mcj d">${st_('d','4% acima da meta')}</span><span class="nsl xp ${open?'open':''}">${SP}<span>Puxado por pneus e peças</span>${I('caret-right','s12')}</span>${open?xpList:''}`;
+const iExp=s=>{const open=s==='aberto';return mk('custo','resumo')+ws(`${FBM}<div class="mhero">${mcard(KMI,1).replace(/(<div class="mcv">[^]*?<\/div>)/,`$1${xpLine(open)}`)}<div class="mproj"><span class="mcn">Dezembro deve fechar entre</span><b>R$ 4,48 e 4,76 mi</b><span class="mcs">Pelo ritmo dos últimos 30 dias</span></div></div><div class="mrow2">${MROW.map(m=>mcard(m)).join('')}</div>`);};
+
+const PAGEI=[{t:'Puxado por pneus e peças',w:'No custo por km',p:'1 a 13 de dezembro · 212 OS e 64 pneus · alta confiança'},
+  {t:'64 pneus a mais na chuva',w:'No gráfico, em novembro',p:'Novembro de 2026 · 64 pneus trocados · alta confiança'},
+  {t:'Lona da Fras-le subiu 11% em 3 meses',w:'No gráfico, de setembro a dezembro',p:'9 notas da Fras-le · <em class="low">poucos dados</em>'}];
+const tbp=(open,l='3 insights nesta página',cls='')=>`<span class="tbp ${cls} ${open?'on':''}">${SP}${l}${I('caret-down','s12')}</span>`;
+const iList=(items,o={})=>`<div class="ilst">${items.map((x,i)=>`<div class="ili ${o.hov===i?'hov':''}">${SP}<div class="ilt"><b title="${x.t}">${x.t}</b>${x.w?`<span class="ilw">${x.w}</span>`:''}<span class="mut">${x.p}</span></div>${I('caret-right','s12')}</div>`).join('')}</div>`;
+const chartHL=hl=>card('Acima da meta desde outubro, como na chuva de 2025',annLgd+annChart({pins:[{at:10,w:230,t:'64 pneus a mais na chuva',ly:44,hl}],spans:[{a:8,b:11,w:310,t:'Lona da Fras-le subiu 11% em 3 meses'}]}),{sub:'Custo de manutenção por km, contra o mesmo mês de 2025',table:true});
+const iPag=s=>mk('custo','resumo')+ws(`${tbp(s==='aberto')}${FBM}${heroI()}${chartHL(s==='destaque')}`)+(s==='aberto'?`<div class="pop ipan">${iList(PAGEI,{hov:1})}</div>`:'');
+
+const OSI=[{t:'Parada há 2 dias esperando peça',p:'Desde 13/12 às 9h10 · pedido de peça 1180'},{t:'Mesmo defeito voltou em 40 dias',p:'OS 4655, de 05/11 · freio do eixo 2'},{t:'Mão de obra 30% acima do padrão do serviço',p:'12 h contra 9 h em 48 OS iguais · alta confiança'}];
+const osBody=ph=>`<div class="osh isl p"><div class="osr"><span class="plt2">SUZ4E21</span><b>Volvo FH 540 · Rodotrem</b>${st_('w','Esperando peça')}</div><div class="osm">${[['Entrada','13/12, 9h10'],['Box','3'],['Responsável','Paulo Souza'],['Km na entrada','412.380']].slice(0,ph?3:4).map(f=>`<span><em>${f[0]}</em><b>${f[1]}</b></span>`).join('')}</div></div>
+  <div class="isl p"><b class="osst">Serviços</b>${[['Freio, trocar lona do eixo 2','w','Pausado, esperando peça'],['Revisão da suspensão','ok','Concluído'],['Troca de óleo e filtros','ok','Concluído']].map(r=>`<div class="osv"><span>${r[0]}</span>${st_(r[1],r[2])}</div>`).join('')}</div>
+  <div class="isl p"><b class="osst">Peças</b><div class="osv"><span>Jogo de lona de freio · pedido 1180</span><span class="mut">Aguardando compra</span></div></div>`;
+const osPanel=`<div class="pop ipan ospan">${iList(OSI)}</div>`;
+const iOS=s=>`${tbp(s==='aberto','3 insights nesta OS')}<div class="osw">${osBody()}</div>`+(s==='aberto'?osPanel:'');
+const iOSC=s=>`${tbp(s==='aberto','3',' sm')}<div class="ph">${osBody(1)}</div>`+(s==='aberto'?`<div class="ovl bot"><div class="bsh front"><i class="g"></i><div class="h iph">${SP}<h3>3 insights nesta OS</h3></div><div class="b">${iList(OSI)}</div></div></div>`:'');
+Object.assign(R,{iExp,iPag,iOS,iOSC});
+/* the page insights pill lives in the top bar, next to the guide button */
+new MutationObserver(()=>{document.querySelectorAll('fx-app').forEach(a=>{const src=a.querySelector('.fx-body .tbp'),r=a.querySelector('.fx-right');if(src&&r){r.querySelectorAll(':scope>.tbp').forEach(o=>o.remove());r.insertAdjacentElement('afterbegin',src);}});}).observe(document.documentElement,{childList:true,subtree:true});
 [['atv','ativos'],['cst','custo'],['ofp','ofi'],['pvp','prev'],['pcp','pecas'],['pap','parc']].forEach(([f,k])=>R[f]=withMenu(k,R[f]));
 Object.keys(R).forEach(k=>R[k]=mark(R[k]));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(!g)return;const t=document.getElementById(g.dataset.goto);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});

@@ -12,7 +12,7 @@
     <h1>Insight, exceção e acompanhamento</h1>
     <p>Apoio para decidir o papel de cada item do resumo do Analytics Hub. O exemplo é o <b>Custo de dezembro</b>, com os mesmos números do hub. Hoje a lista "Onde agir" junta três coisas que pedem respostas diferentes, e por isso cresce. Aqui cada uma ganha o seu lugar.</p>
     <div class="meta"><span>Em revisão · 15/12/2026</span><span>Notebook 1440 e celular 390</span><span>Apoio, fora do hub</span></div>
-    <nav class="toc"><a href="#hoje"><b>1</b>Hoje</a><a href="#separado"><b>2</b>Separado</a><a href="#onde"><b>3</b>Onde o insight aparece</a><a href="#vida"><b>4</b>A vida de uma exceção</a><a href="#vazio"><b>5</b>Quando não há nada</a><a href="#celular"><b>6</b>No celular</a><a href="#marca"><b>7</b>A marca do insight</a></nav>
+    <nav class="toc"><a href="#hoje"><b>1</b>Hoje</a><a href="#separado"><b>2</b>Separado</a><a href="#onde"><b>3</b>Onde o insight aparece</a><a href="#vida"><b>4</b>A vida de uma exceção</a><a href="#vazio"><b>5</b>Quando não há nada</a><a href="#celular"><b>6</b>No celular</a><a href="#marca"><b>7</b>A marca do insight</a><a href="#reunir"><b>8</b>Expandir e reunir</a></nav>
   </div>
 
   <div class="why2 three">
@@ -84,6 +84,24 @@
     <p class="why">Ao lado de um link comum, das cores de Peças e Pneus e do verde de "dentro da meta", para ver se o violeta se distingue de todos, no claro e no escuro. Vira token do <b>@facter/ds-core</b>.</p>
     <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iTom" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="640"><div data-render="iTom"></div></fx-app></div></div>
     <p class="decide"><b>Para decidir</b>Qual violeta vira o tom do insight, A ou B?</p>
+  </section>
+  <section class="sc" id="reunir"><h2><span class="tag">8</span>Expandir e reunir</h2>
+    <p class="why">A evolução dos insights do v1, agora com a marca violeta e sem a lâmpada. Dois jeitos: o insight abre no lugar, e uma pílula no topo reúne os da tela.</p>
+    <h3 class="qh">1 · O insight abre no lugar</h3>
+    <p class="why">A seta gira e o cartão cresce com suavidade, mostrando as partes e "Ver os registros". Substitui o painel "Por que" separado.</p>
+    <div class="states" data-for="iExp"><span class="sgl">Tela</span><button data-s="fechado" aria-pressed="true">Fechado</button><button data-s="aberto">Aberto</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iExp" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="620"><div data-render="iExp" data-state="fechado"></div></fx-app></div></div>
+    <h3 class="qh">2 · Os insights da página, na barra do topo</h3>
+    <p class="why">Clicar num insight leva até ele e o destaca por um instante.</p>
+    <div class="states" data-for="iPag"><span class="sgl">Tela</span><button data-s="fechado" aria-pressed="true">Fechado</button><button data-s="aberto">Aberto</button><button data-s="destaque">Clicou: destaca no gráfico</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iPag" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="940"><div data-render="iPag" data-state="fechado"></div></fx-app></div></div>
+    <h3 class="qh">3 · Tela de operação: a mesma pílula no topo</h3>
+    <p class="why">Na OS, sem gráfico, o mesmo padrão do item 2: "3 insights nesta OS" na barra do topo. No celular, a pílula mostra só a contagem e abre como folha de baixo.</p>
+    <div class="states" data-for="iOS"><span class="sgl">Notebook</span><button data-s="fechado" aria-pressed="true">Fechado</button><button data-s="aberto">Aberto</button></div>
+    <div class="states" data-for="iOSC"><span class="sgl">Celular</span><button data-s="fechado" aria-pressed="true">Fechado</button><button data-s="aberto">Aberto</button></div>
+    <div class="devices"><div class="dv"><div class="devlabel">Notebook · 1280</div><fx-app frame="iOS" device="web" section="os" console eyebrow="Ordens de serviço" title="OS 4812" width="1280" height="720"><div data-render="iOS" data-state="fechado"></div></fx-app></div>
+      <div class="dv"><div class="devlabel">Celular</div><fx-app frame="iOSC" device="phone" section="os" console eyebrow="Ordens de serviço" title="OS 4812"><div data-render="iOSC" data-state="fechado" data-device="phone"></div></fx-app></div></div>
+    <p class="decide"><b>Para decidir</b>Abrir no lugar em todo lugar e a pílula do topo para reunir os insights de qualquer tela, sem botão flutuante?</p>
   </section>
 </div>
 <script src="../_kit/kit.js"></script>

@@ -29,6 +29,10 @@
     {
       "id": "marca",
       "title": "7 · A marca do insight"
+    },
+    {
+      "id": "reunir",
+      "title": "8 · Expandir e reunir"
     }
   ],
   "frames": [
@@ -115,6 +119,49 @@
       "lane": "marca",
       "label": "Tom do insight: duas opções",
       "frame": "iTom"
+    },
+    {
+      "id": "x1",
+      "lane": "reunir",
+      "label": "Abre no lugar, fechado",
+      "frame": "iExp",
+      "state": "fechado"
+    },
+    {
+      "id": "x2",
+      "lane": "reunir",
+      "label": "Abre no lugar, aberto",
+      "frame": "iExp",
+      "state": "aberto",
+      "hint": "Substitui o painel Por que separado"
+    },
+    {
+      "id": "x3",
+      "lane": "reunir",
+      "label": "Pílula no topo, aberta",
+      "frame": "iPag",
+      "state": "aberto"
+    },
+    {
+      "id": "x4",
+      "lane": "reunir",
+      "label": "Clicou: destaca no gráfico",
+      "frame": "iPag",
+      "state": "destaque"
+    },
+    {
+      "id": "x5",
+      "lane": "reunir",
+      "label": "OS: pílula no topo",
+      "frame": "iOS",
+      "state": "aberto"
+    },
+    {
+      "id": "x6",
+      "lane": "reunir",
+      "label": "OS no celular: folha de baixo",
+      "frame": "iOSC",
+      "state": "aberto"
     }
   ],
   "arrows": [
@@ -177,6 +224,26 @@
       "from": "m7",
       "to": "m7t",
       "label": "Qual violeta"
+    },
+    {
+      "from": "x1",
+      "to": "x2",
+      "label": "Clicar"
+    },
+    {
+      "from": "x3",
+      "to": "x4",
+      "label": "Clicar num insight"
+    },
+    {
+      "from": "x3",
+      "to": "x5",
+      "label": "Mesmo padrão na OS"
+    },
+    {
+      "from": "x5",
+      "to": "x6",
+      "label": "No celular"
     }
   ],
   "notes": [
