@@ -63,7 +63,7 @@
 .prow.fixed{height:196px;align-content:start}
 .prow.e-d{box-shadow:inset 3px 0 0 0 hsl(var(--danger))}.prow.e-w{box-shadow:inset 3px 0 0 0 hsl(var(--warning))}
 .prow.full{background:hsl(var(--primary-soft)/.35)}
-.prow>.m{grid-area:main;min-width:0}.prow>.tg2{grid-area:tags;margin:0}.prow>.wh{grid-area:where;margin:0 0 4px}.prow>.os{grid-area:num;align-self:start;justify-self:end}.prow>.rprog{grid-area:prog}.prow>.pt{grid-area:time;justify-self:end;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.prow>.m{grid-area:main;min-width:0}.prow>.tg2{grid-area:tags;margin:0}.prow>.wh{grid-area:where;margin:0 0 4px}.prow>.os{grid-area:num;align-self:start;justify-self:end}.prow>.rprog{grid-area:prog}.prow>.pt{grid-area:time;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}
 .prow>.pt small{font-size:11.5px;color:hsl(var(--muted-foreground))}.prow>.pt small.wn{color:hsl(var(--warning-ink));font-weight:600}.prow>.pt b{font:700 15px Sora;color:hsl(var(--warning-ink))}.prow>.pt b.d{color:hsl(var(--danger-ink))}.prow>.pt b.q{color:hsl(var(--foreground)/.75)}
 .prow>.ckp{grid-area:ck}
 .prow .l2 .trunc{flex:1 1 0}
@@ -78,7 +78,7 @@
   <div class="lead">
     <h1>Linhas da lista de OS com a mesma altura · três modelos</h1>
     <p>Hoje a altura da linha muda conforme o que ela leva. O <b>motivo da pausa</b> ("Fim de turno", "Esperando peça") entra na primeira linha, depois do tipo e da prioridade. Quando não cabe, quebra para uma linha só dele e a OS fica com três linhas. O <b>chip do box</b> é mais alto que o texto das placas, então a OS no box também fica um pouco mais alta. Nos três modelos, toda linha tem <b>duas linhas e 68 px</b>, sempre. Nada quebra, e o que é longo encurta com reticências e mostra tudo na dica. Cada modelo tem a lista de hoje, uma OS com <b>tudo no máximo</b> (destacada em azul: tipo longo, crítica, pausada esperando peça, box de nome longo, três placas, três mecânicos e check-list em andamento) e a mesma lista numa <b>tela estreita</b>.</p>
-    <div class="meta"><span>Em escolha · 15/12/2026</span><span>Notebook e celular</span><span>Menu → Ordens de serviço</span></div>
+    <div class="meta"><span>Aprovado A1 e implementado · 15/12/2026</span><span>Notebook e celular</span><span>Menu → Ordens de serviço</span></div>
   </div>
   <nav class="tabs"><a href="#hoje">Hoje</a><a href="#a1"><b>A1</b> Pausa na situação</a><a href="#a2"><b>A2</b> Etiquetas embaixo</a><a href="#a3"><b>A3</b> Uma linha só, com +1</a></nav>
 
@@ -90,8 +90,8 @@
     </div>
   </section>
 
-  <section class="sc" id="a1"><h2><span class="tag">A1</span>Pausa na coluna Situação · recomendado</h2>
-    <p class="why">O motivo da pausa sai da linha do veículo e vai para a coluna <b>Situação</b>, no lugar da palavra "pausada": "<b>Fim de turno</b>" com o ícone de pausa, em amarelo, e o tempo embaixo. É onde a pessoa já olha para saber se a OS anda e há quanto tempo está parada. A primeira linha fica só com o veículo, o tipo e a prioridade. O tipo é o único que encolhe, com dica. A segunda linha leva o box e as placas, com a mesma altura do chip, tenha box ou não. No celular, o motivo vai junto do tempo.</p>
+  <section class="sc" id="a1"><h2><span class="tag">A1</span>Pausa na coluna Situação · aprovado, implementado</h2>
+    <p class="why">O motivo da pausa sai da linha do veículo e vai para a coluna <b>Situação</b>, no lugar da palavra "pausada": "<b>Fim de turno</b>" com o ícone de pausa, em amarelo, e o tempo embaixo. É onde a pessoa já olha para saber se a OS anda e há quanto tempo está parada. A primeira linha fica só com o veículo, o tipo e a prioridade. O tipo é o único que encolhe, com dica. A segunda linha leva o box e as placas, com a mesma altura do chip, tenha box ou não. No celular, o motivo fica em cima do tempo, como no notebook.</p>
     <div class="states" data-for="a1"><button data-s="all" aria-pressed="true">Lista de hoje</button><button data-s="full" aria-pressed="false">Preenchimento máximo</button><button data-s="narrow" aria-pressed="false">Tela estreita</button><button data-s="tip" aria-pressed="false">Dica no texto cortado</button></div>
     <div class="devices">
       <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="Oficina" title="Ordens de serviço" height="560"><div data-render="a1" data-device="web"></div></fx-app></div>
