@@ -66,7 +66,15 @@
       "label": "Resumo",
       "frame": "ativos",
       "state": "ok",
-      "hint": "O que explica a disponibilidade, o número contra o contrato, parados agora, o gráfico contra 2025"
+      "hint": "Os números contra o contrato, o que explica a distância, o gráfico contra 2025 e o que pede decisão"
+    },
+    {
+      "id": "a0o",
+      "lane": "ativos",
+      "label": "O que explica, aberto",
+      "frame": "ativos",
+      "state": "aberto",
+      "hint": "Todas as causas dos 1,6 p.p., mesmo a chuva"
     },
     {
       "id": "a0p",
@@ -727,6 +735,13 @@
       "label": "Resumo do pilar",
       "frame": "cel",
       "state": "resumo"
+    },
+    {
+      "id": "m1o",
+      "lane": "cel",
+      "label": "O que explica, aberto",
+      "frame": "cel",
+      "state": "resaberto"
     },
     {
       "id": "m10",
