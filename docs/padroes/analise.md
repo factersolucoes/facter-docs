@@ -42,6 +42,13 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
 - **A lista tem memória:** cada item mostra o estado (novo, em ação com a decisão ligada, voltou) e "desde quando". O que está dentro da meta vira uma linha só, no fim.
 - **"Vamos agir"** aparece ao passar o mouse e fica sempre visível no toque. Abre já ligado ao problema, com uma linha só para escrever.
 - **Pouco dado vira um selo** ("poucos dados", com tooltip) ao lado do valor, sem tomar o lugar do detalhe útil.
+- **Num cartão de problema, a frase vem primeiro:**
+  - o título diz o que acontece, com a palavra que carrega o sentido na frente ("Falta lona de freio em Água Clara");
+  - a linha seguinte diz quanto custa e por quê, com o valor em negrito dentro da frase ("Rodotrens parados esperando a peça custaram **R$ 156 mil** este mês");
+  - uma linha em cinza diz o que resolve ("8 jogos em estoque resolvem e se pagam em 9 dias");
+  - embaixo, há quanto tempo e a ação com o verbo específico ("Ajustar o mínimo"). "Vamos agir" fica como ícone secundário, para marcar a decisão.
+  - Um número abre sozinho só quando o rótulo já diz o que ele é, como no cartão de indicador.
+- **Cartão de exceção:** fundo neutro quando é novo, âmbar suave quando voltou, sem borda. O chip do ícone leva o tom do julgamento (perigo quando já custa acima da meta). Nunca o tom do insight.
 
 ## 4. Número grande (indicador)
 
@@ -111,6 +118,13 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
   - faixa da variação normal quando ajuda.
 - **Toda tela com dados oferece "Ver como tabela".** Clicar num gráfico filtra a página (com chip removível), e arrastar no tempo foca um período.
 - **Estrelinha = o que o sistema encontrou ou respondeu** (insight, anotação, Por que, Perguntar); nunca em estado, botão comum ou novidade. Ícone de dica ou aviso comum é outro (ⓘ).
+- **Assinatura do insight** (insight = o que o sistema encontrou):
+  - **tom próprio `insight`,** violeta suave (`--insight`, `--insight-soft`, `--insight-ink`), que vira token do `@facter/ds-core`. Serve só para insight: nunca para marca, link, sucesso, perigo, alerta ou cor de categoria;
+  - **a estrelinha sempre num chip pequeno** desse tom, do mesmo tamanho em todo lugar;
+  - **quatro formatos com a mesma marca:** frase sob o número; anotação no gráfico (pílula suave, linha fina até o ponto); cabeçalho do painel "Por que"; cartão (resposta do Perguntar, fundo violeta suave, sem borda);
+  - **ao passar o mouse, a origem:** período, quantos registros e a confiança ("212 OS · alta confiança", "poucos dados"). Clicar abre os registros;
+  - sem degradê.
+- **Veredito não é insight:** o cartão do efeito de uma decisão tem a mesma forma, no tom do resultado (sucesso, perigo, neutro), sem violeta e sem estrelinha.
 
 ## 8. Técnicas de análise
 
@@ -143,7 +157,7 @@ O nome técnico nunca aparece na tela; aparece a pergunta que a técnica respond
   - **quando esqueceram,** "Vimos mudanças que podem ter efeito", para acompanhar depois.
 - **A marca numerada aparece em todo gráfico do número afetado.**
 - **O efeito compara o antes e o depois contra o mesmo período do ano anterior** e conclui: melhorou, sem efeito claro, piorou ou ainda é cedo.
-- **O resultado vem num cartão de insight:**
+- **O resultado vem num cartão de veredito** (a forma do cartão de insight, no tom do resultado, sem violeta e sem estrelinha):
   - um ícone no tom do resultado;
   - a conclusão como título;
   - dois fatos;

@@ -12,7 +12,7 @@
     <h1>Insight, exceção e acompanhamento</h1>
     <p>Apoio para decidir o papel de cada item do resumo do Analytics Hub. O exemplo é o <b>Custo de dezembro</b>, com os mesmos números do hub. Hoje a lista "Onde agir" junta três coisas que pedem respostas diferentes, e por isso cresce. Aqui cada uma ganha o seu lugar.</p>
     <div class="meta"><span>Em revisão · 15/12/2026</span><span>Notebook 1440 e celular 390</span><span>Apoio, fora do hub</span></div>
-    <nav class="toc"><a href="#hoje"><b>1</b>Hoje</a><a href="#separado"><b>2</b>Separado</a><a href="#onde"><b>3</b>Onde o insight aparece</a><a href="#vida"><b>4</b>A vida de uma exceção</a><a href="#vazio"><b>5</b>Quando não há nada</a><a href="#celular"><b>6</b>No celular</a></nav>
+    <nav class="toc"><a href="#hoje"><b>1</b>Hoje</a><a href="#separado"><b>2</b>Separado</a><a href="#onde"><b>3</b>Onde o insight aparece</a><a href="#vida"><b>4</b>A vida de uma exceção</a><a href="#vazio"><b>5</b>Quando não há nada</a><a href="#celular"><b>6</b>No celular</a><a href="#marca"><b>7</b>A marca do insight</a></nav>
   </div>
 
   <div class="why2 three">
@@ -72,6 +72,18 @@
     <div class="states" data-for="iCel"><span class="sgl">Tela</span><button data-s="padrao" aria-pressed="true">Com exceções</button><button data-s="vazio">Nada novo</button></div>
     <div class="devices"><div class="dv"><div class="devlabel">Celular</div><fx-app frame="iCel" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Custo" title="Resumo"><div data-render="iCel" data-device="phone"></div></fx-app></div></div>
     <p class="decide"><b>Para decidir</b>No celular, a nota do gráfico pode ficar abaixo dele?</p>
+  </section>
+  <section class="sc" id="marca"><h2><span class="tag">7</span>A marca do insight</h2>
+    <p class="why">O insight ganha um tom só dele, um violeta suave que não serve para mais nada: nem marca, nem link, nem sucesso, perigo ou alerta, nem as cores de categoria. A estrelinha vai sempre num chip pequeno desse tom, do mesmo tamanho. Ao passar o mouse, o insight diz de onde veio: o período, quantos registros e a confiança. Clicar abre os registros.</p>
+    <h3 class="qh">Quatro formatos, a mesma marca</h3>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iMarca" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="620"><div data-render="iMarca"></div></fx-app></div></div>
+    <h3 class="qh">Insight × veredito</h3>
+    <p class="why">O cartão de efeito de uma decisão é um veredito: a mesma forma, no tom do resultado, sem violeta e sem estrelinha.</p>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iVer" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="560"><div data-render="iVer"></div></fx-app></div></div>
+    <h3 class="qh">Tom do insight: duas opções</h3>
+    <p class="why">Ao lado de um link comum, das cores de Peças e Pneus e do verde de "dentro da meta", para ver se o violeta se distingue de todos, no claro e no escuro. Vira token do <b>@facter/ds-core</b>.</p>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="iTom" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Custo" title="Resumo" width="1440" height="640"><div data-render="iTom"></div></fx-app></div></div>
+    <p class="decide"><b>Para decidir</b>Qual violeta vira o tom do insight, A ou B?</p>
   </section>
 </div>
 <script src="../_kit/kit.js"></script>

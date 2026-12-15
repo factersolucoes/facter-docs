@@ -904,60 +904,81 @@ const resA2C=s=>mk('custo','resumo')+`<div class="ph">${pctx('custo','resumo')}$
 const R={resA2,resA3,resA2C,resK,resA,resB,resAC,resBC,dec,decT,decC:(s)=>cel(s),rel,relSave:(s)=>rel(s),relDet:(s)=>rel(s),relCopy:(s)=>rel(s),relC,ativos:ativosR,atv,custo:custoR,cst,ofi:ofiR,ofp,prev:prevR,pvp,pecas:pecasR,pcp,parc:parcR,pap,drill,ficha,ent,cfg,cel,celFix};
 
 /* ---------- support mockup: insight, exception and follow-up, for Custo in December ---------- */
+/* the insight mark: the sparkle in a small chip of the insight tone, the same everywhere */
+const SP=`<span class="isp">${I('sparkle','s12')}</span>`;
 const KIND={ins:['kins','sparkle','Insight'],exc:['kexc','warning','Exceção'],acp:['kacp','flag','Acompanhamento']};
 const kd=k=>`<span class="kd ${KIND[k][0]}">${I(KIND[k][1],'s12')}${KIND[k][2]}</span>`;
 const AK=['exc','acp','exc','ins','acp'];
 const listTag=()=>`<div class="isl p agl"><div class="ath"><h3>Onde agir</h3><span class="sub">Do que mais custa</span></div><div class="agr agh"><span>Por mês</span><span>O que acontece</span><span>Situação</span><span></span></div>${AGIR.map((r,i)=>agirRow(r).replace('<div class="agm">',`<div class="agm">${kd(AK[i])}`)).join('')}</div>${confLine}${okLine}`;
 const iHoje=()=>mk('custo','resumo')+ws(`${FBM}${heroA()}${listTag()}`);
 
-const insLine=`<span class="mcj d">${st_('d','4% acima da meta')}</span><span class="nsl" title="Ver de onde veio a diferença">${I('sparkle','s14')}<span>Puxado por pneus e peças</span>${I('caret-right','s12')}</span>`;
+/* where an insight came from: period, how many records, how sure */
+const prov=(p)=>`<div class="prov"><span>${p.per}</span><span>${p.n}</span><span class="pvc ${p.low?'low':''}">${I(p.low?'warning':'check-circle','s12')}${p.low?'Poucos dados':'Alta confiança'}</span><span class="pl">Clique para ver os registros</span></div>`;
+const PV={pp:{per:'De 1 a 13 de dezembro, contra novembro',n:'212 OS e 64 pneus'},pn:{per:'Novembro de 2026',n:'64 pneus trocados a mais que em 2025'},fl:{per:'De setembro a dezembro',n:'9 notas da Fras-le',low:1}};
+const insLine=(hov)=>`<span class="mcj d">${st_('d','4% acima da meta')}</span><span class="nsl ${hov?'hov':''}">${SP}<span>Puxado por pneus e peças</span>${I('caret-right','s12')}${hov?prov(PV.pp):''}</span>`;
 const KMI={...KM,j:null};
-const cardI=(hero,extra='')=>mcard(KMI,hero).replace(/(<div class="mcv">[^]*?<\/div>)/,`$1${insLine}${extra}`);
+const cardI=(hero,hov)=>mcard(KMI,hero).replace(/(<div class="mcv">[^]*?<\/div>)/,`$1${insLine(hov)}`);
 const heroI=()=>`<div class="mhero">${cardI(1)}<div class="mproj"><span class="mcn">Dezembro deve fechar entre</span><b>R$ 4,48 e 4,76 mi</b><span class="mcs">Pelo ritmo dos últimos 30 dias</span></div></div><div class="mrow2">${MROW.map(m=>mcard(m)).join('')}</div>`;
 
 /* chart notes drawn on the series: a pinned point with its explanation, and a span under the months it covers */
-const annFO=(x,y,w,t,cls='')=>`<foreignObject x="${x}" y="${y}" width="${w}" height="28"><div class="ann ${cls}">${I('sparkle','s14')}<span>${t}</span></div></foreignObject>`;
+const annFO=(x,y,w,t,cls='')=>`<foreignObject x="${x}" y="${y}" width="${w}" height="28"><div class="ann ${cls}">${SP}<span>${t}</span></div></foreignObject>`;
 const annChart=(o={})=>{const W=o.w||1120,H=o.h||260,pl=48,pb=26,pt=12,min=2.6,max=3.4;
   const x=i=>pl+(W-pl-12)*i/11,y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
   const svg=lineM(o.cats||M12,null,{w:W,h:H,min,max,ticks:[2.6,2.8,3.0,3.2],fy:t=>'R$ '+t.toFixed(2).replace('.',','),series:[{v:C26,c:'ac'},{v:C25,c:'n2'}],ref:3,refLabel:'Meta R$ 3,00',refPos:o.refPos,bands:o.bands===false?[]:RAIN,every:o.every});
   let a='';
   (o.pins||[]).forEach(p=>{const px=x(p.at),py=y(C26[p.at]),lx=p.lx??px-p.w-16,ly=p.ly??pt+30;
-    a+=`<line class="annl" x1="${px}" y1="${py-6}" x2="${lx+p.w}" y2="${ly+14}"/><circle class="annp" cx="${px}" cy="${py}" r="6"/>`+annFO(lx,ly,p.w,p.t,'end');});
+    a+=`<line class="annl" x1="${px}" y1="${py-6}" x2="${lx+p.w}" y2="${ly+14}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`+annFO(lx,ly,p.w,p.t,'end');});
   (o.spans||[]).forEach(s=>{const x0=x(s.a),x1=x(s.b),yy=y(2.7);
     a+=`<path class="anns" d="M${x0} ${yy-5}V${yy}H${x1}V${yy-5}"/>`+annFO(s.lx??x1-s.w,yy-34,s.w,s.t,'end');});
   return svg.replace('</svg>',a+'</svg>');};
-const annLgd=`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class="n2"></i>2025</span><span><i class="bandk"></i>Chuva nas estradas internas</span><span class="lgi">${I('sparkle','s14')}O que explica a variação</span></div>`;
-const chartI=()=>card('Acima da meta desde outubro, como na chuva de 2025',annLgd+annChart({pins:[{at:10,w:220,t:'64 pneus a mais na chuva',ly:44}],spans:[{a:8,b:11,w:300,t:'Lona da Fras-le subiu 11% em 3 meses'}]}),{sub:'Custo de manutenção por km, contra o mesmo mês de 2025',table:true});
+const annLgd=`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class="n2"></i>2025</span><span><i class="bandk"></i>Chuva nas estradas internas</span><span class="lgi">${SP}O que explica a variação</span></div>`;
+const chartI=()=>card('Acima da meta desde outubro, como na chuva de 2025',annLgd+annChart({pins:[{at:10,w:230,t:'64 pneus a mais na chuva',ly:44}],spans:[{a:8,b:11,w:310,t:'Lona da Fras-le subiu 11% em 3 meses'}]}),{sub:'Custo de manutenção por km, contra o mesmo mês de 2025',table:true});
 
-const NY2=[NYOU[0],NYOU[1]];
+/* exception card: the sentence leads, the cost sits inside it in bold, then what solves it, then the specific action */
+const EXC=[{tone:'n',ic:'d',i:'package',t:'Falta lona de freio em Água Clara',c:'Rodotrens parados esperando a peça custaram <b>R$ 156 mil</b> este mês',s:'8 jogos em estoque resolvem e se pagam em 9 dias',age:'há 6 semanas',a:'Ajustar o mínimo'},
+  {tone:'w',ic:'w',i:'arrows-clockwise',t:'Pneu recapado pela Ribas voltou a durar pouco',c:'Roda menos de 30 mil km, o normal é 45 mil. Custa cerca de <b>R$ 14 mil</b> por mês',s:'Resolvido em 10/10, voltou em novembro',age:'há 5 semanas',a:'Ver os pneus'}];
+const exc=(c,o={})=>`<div class="exc ${c.tone} ${o.hov?'hov':''}"><div class="exh"><span class="ech ${c.ic}">${I(c.i,'s16')}</span><b class="ext" title="${c.t}">${c.t}</b></div><p class="exl">${c.c}</p><p class="exs">${c.s}</p><div class="exf"><span class="mut">${c.age}</span><span class="exa"><span class="exg ${o.tap?'tap':''}" title="Vamos agir: marcar uma decisão">${I('flag','s14')}</span>${lk(c.a)}</span></div></div>`;
 const quiet=(n=2,hi)=>`<div class="youl"><span class="lk ${hi?'hi':''}">${n} em andamento${I('caret-right','s12')}</span><span class="dot">·</span><span class="lk">3 centros de custo para conferir com o SAP${I('caret-right','s12')}</span><span class="dot">·</span><span class="lk">Dentro da meta: garantia e serviços de fora${I('caret-right','s12')}</span></div>`;
 const YOUE=`<div class="youe">${I('check-circle','s18')}<div class="yet"><b>Nada novo precisa de você esta semana</b><span class="mut">Avisamos aqui quando algo sair da meta sem ninguém cuidando</span></div></div>`;
-const you2=(empty)=>`<div class="yous"><div class="ath"><h3>Precisa de você</h3></div>${empty?YOUE:`<div class="you2 two">${NY2.map(c=>nyc(c)).join('')}</div>`}${quiet()}</div>`;
+const you2=(empty)=>`<div class="yous"><div class="ath"><h3>Precisa de você</h3></div>${empty?YOUE:`<div class="you2 two">${exc(EXC[0],{hov:1})}${exc(EXC[1])}</div>`}${quiet()}</div>`;
 const iSep=()=>mk('custo','resumo')+ws(`${FBM}${heroI()}${chartI()}${you2()}${QC2(['onde','garantia','sap'])}`);
 const iVazio=()=>mk('custo','resumo')+ws(`${FBM}${heroI()}${chartI()}${you2(1)}${QC2(['onde','garantia','sap'])}`);
 
 /* three places for the same explanation */
 const WHY=[['Pneus','+ R$ 80 mil','28 pneus a mais na chuva'],['Peças','+ R$ 70 mil','Lona de freio comprada às pressas'],['Socorro','+ R$ 50 mil','4 chamados a mais da Rota Verde'],['Mão de obra','− R$ 30 mil','Menos hora extra']];
-const whyPanel=`<div class="whyp"><b class="wht">${I('sparkle','s16')}Por que está 4% acima da meta</b><span class="mut">De 1 a 13 de dezembro, contra novembro</span>${WHY.map(w=>`<div class="whr"><span>${w[0]}</span><b class="${w[1][0]==='+'?'up':''}">${w[1]}</b><span class="mut" title="${w[2]}">${w[2]}</span></div>`).join('')}${lk('Ver a variação completa')}</div>`;
+const whyPanel=`<div class="whyp"><div class="whh">${SP}<b class="wht">Por que está 4% acima da meta</b></div><div class="whb"><span class="mut">De 1 a 13 de dezembro, contra novembro</span>${WHY.map(w=>`<div class="whr"><span>${w[0]}</span><b class="${w[1][0]==='+'?'up':''}">${w[1]}</b><span class="mut" title="${w[2]}">${w[2]}</span></div>`).join('')}${lk('Ver a variação completa')}</div></div>`;
 const optCol=(l,body)=>`<div class="optc"><span class="optl">${l}</span>${body}</div>`;
+const miniChart=(t)=>card('Acima da meta desde outubro',`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class="n2"></i>2025</span></div>`+annChart({w:320,h:230,cats:M12.map(m=>m[0]),bands:false,refPos:'left',pins:[{at:11,w:230,t,lx:30,ly:24}]}));
 const iOpc=()=>mk('custo','resumo')+ws(`<div class="opt3">
   ${optCol('A · Frase sob o número',cardI(0))}
-  ${optCol('B · Anotação no gráfico',card('Acima da meta desde outubro',`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class="n2"></i>2025</span></div>`+annChart({w:420,h:240,cats:M12.map(m=>m[0]),bands:false,refPos:'left',pins:[{at:11,w:200,t:'Puxado por pneus e peças',lx:170,ly:26}]})))}
+  ${optCol('B · Anotação no gráfico',miniChart('Puxado por pneus e peças'))}
   ${optCol('C · Painel ao clicar no número',`<div class="optc3">${mcard({...KM,j:['d','4% acima da meta']},0).replace('<b>R$ 3,12</b>','<b class="tapn">R$ 3,12</b>')}${whyPanel}</div>`)}</div>`);
+
+/* the insight signature: four formats, one mark; insight against verdict; two candidate tones */
+const ansCard=()=>`<div class="ask2"><div class="q">${I('sparkle','s14')}<span>Por que o custo subiu em dezembro?</span></div>${insight({tone:'ins',t:'Pneus e peças explicam 83% da alta de dezembro',f:['Pneus + R$ 80 mil','Peças + R$ 70 mil'],a:'Ver a variação',m:'De 1 a 13 de dezembro · 212 OS · alta confiança'}).replace(/<span class="ich"><span[^>]*><\/span><\/span>/,`<span class="ich">${SP}</span>`)}</div>`;
+const iMarca=()=>mk('custo','resumo')+ws(`<div class="opt4">
+  ${optCol('Frase sob o número, ao passar o mouse',cardI(0,1))}
+  ${optCol('Anotação no gráfico',miniChart('Puxado por pneus e peças'))}
+  ${optCol('Painel "Por que"',whyPanel)}
+  ${optCol('Cartão, resposta do Perguntar',ansCard())}</div>
+  <div class="lowc">${optCol('Com poucos dados',`<div class="isl p lowr"><span class="nsl">${SP}<span>Lona da Fras-le subiu 11% em 3 meses</span>${I('caret-right','s12')}</span><span class="lowb" title="Só 9 notas no período">${I('warning','s12')}Poucos dados</span></div>`)}</div>`);
+const insCard=()=>insight({tone:'ins',t:'Pneus e peças explicam 83% da alta de dezembro',f:['Pneus + R$ 80 mil','Peças + R$ 70 mil'],v:'83%',a:'Ver a variação',m:'De 1 a 13 de dezembro · 212 OS · alta confiança'}).replace(/<span class="ich"><span[^>]*><\/span><\/span>/,`<span class="ich">${SP}</span>`);
+const iVer=()=>mk('custo','resumo')+ws(`<div class="opt2">${optCol('Insight · o sistema encontrou',insCard())}${optCol('Veredito · a decisão funcionou?',decIns('freio'))}</div><div class="opt2 sm2">${optCol('Veredito sem efeito claro',decIns('freioSem'))}${optCol('Veredito pior',decIns('rodizio'))}</div>`);
+const tomCell=(opt,dark)=>`<div class="tomc ${opt} ${dark?'drk':''}"><span class="optl">${dark?'Escuro':'Claro'}</span><span class="nsl">${SP}<span>Puxado por pneus e peças</span>${I('caret-right','s12')}</span><div class="ann">${SP}<span>64 pneus a mais na chuva</span></div>${insCard()}<div class="tomx"><span class="lk">Link comum${I('caret-right','s12')}</span><span class="cat"><i class="s1"></i>Peças</span><span class="cat"><i class="s3"></i>Pneus</span>${st_('ok','Dentro da meta')}</div></div>`;
+const iTom=()=>mk('custo','resumo')+ws(`<div class="tomg">${[['tomA','A · Violeta azulado'],['tomB','B · Violeta rosado']].map(([o,l])=>`<div class="tomo"><b class="tomh">${l}</b><div class="tomp">${tomCell(o,0)}${tomCell(o,1)}</div></div>`).join('')}</div>`);
 
 /* the life of an exception, on the phone */
 const phHead=()=>`${pctx('custo','resumo')}${cardI(1)}`;
-const nycTap=c=>nyc(c).replace('<span class="agir">','<span class="agir tap">');
 const iVida=s=>{
-  if(s==='1') return mk('custo','resumo')+`<div class="ph">${phHead()}<div class="pgh pgh2">Precisa de você</div>${nycTap(NY2[0])}${nyc(NY2[1])}${quietPh(2)}</div>`;
-  if(s==='2') return mk('custo','resumo')+`<div class="ph">${phHead()}<div class="pgh pgh2">Precisa de você</div>${nyc(NY2[0])}${nyc(NY2[1])}<div class="ovl bot"><div class="bsh front"><i class="g"></i><div class="h"><h3>Vamos agir</h3></div><div class="b pform"><span class="alink">${I('link-simple','s14')}Lona de freio falta em Água Clara · R$ 156 mil por mês</span><div class="inp foc">Subir o mínimo de lona em Água Clara<i class="caret"></i></div><div class="sugg"><span class="mut">Vamos acompanhar</span><span class="sgv">Espera por lona de freio · Água Clara · resultado em 6 semanas</span><span class="lk sm">Ajustar${I('caret-down','s12')}</span></div><div class="pacts"><span class="btn">${I('flag','s14')}Acompanhar</span><span class="btn grey">Cancelar</span></div></div></div></div></div>`;
-  if(s==='3') return mk('custo','resumo')+`<div class="ph">${phHead()}<div class="pgh pgh2">Precisa de você</div>${nyc(NY2[1])}${quietPh(3,1)}</div>`;
-  return mkx('metas','Metas e alertas','Decisões e efeito')+`<div class="ph"><span class="mut phd">Fevereiro de 2027</span>${insight({tone:'ok',i:'check-circle',t:'Reduziu a espera por lona',f:['Espera de 31 h para 9 h por OS','De 29 h para 27 h no mesmo período de 2026'],v:'−69% contra 2026',a:'Ver o efeito',m:'Subir o mínimo de lona em Água Clara · desde 16/12/2026',cls:'big'})}${decIns('freio')}${decIns('orc')}</div>`;};
+  if(s==='1') return mk('custo','resumo')+`<div class="ph">${phHead()}<div class="pgh pgh2">Precisa de você</div>${exc(EXC[0],{tap:1})}${exc(EXC[1])}${quietPh(2)}</div>`;
+  if(s==='2') return mk('custo','resumo')+`<div class="ph">${phHead()}<div class="pgh pgh2">Precisa de você</div>${exc(EXC[0])}${exc(EXC[1])}<div class="ovl bot"><div class="bsh front"><i class="g"></i><div class="h"><h3>Vamos agir</h3></div><div class="b pform"><span class="alink">${I('link-simple','s14')}Falta lona de freio em Água Clara · R$ 156 mil este mês</span><div class="inp foc">Subir o mínimo de lona em Água Clara<i class="caret"></i></div><div class="sugg"><span class="mut">Vamos acompanhar</span><span class="sgv">Espera por lona de freio · Água Clara · resultado em 6 semanas</span><span class="lk sm">Ajustar${I('caret-down','s12')}</span></div><div class="pacts"><span class="btn">${I('flag','s14')}Acompanhar</span><span class="btn grey">Cancelar</span></div></div></div></div></div>`;
+  if(s==='3') return mk('custo','resumo')+`<div class="ph">${phHead()}<div class="pgh pgh2">Precisa de você</div>${exc(EXC[1])}${quietPh(3,1)}</div>`;
+  return mkx('metas','Metas e alertas','Decisões e efeito')+`<div class="ph"><span class="mut phd">Fevereiro de 2027</span>${insight({tone:'ok',i:'arrow-down',t:'Reduziu a espera por lona',f:['Espera de 31 h para 9 h por OS','De 29 h para 27 h no mesmo período de 2026'],v:'−69% contra 2026',a:'Ver o efeito',m:'Subir o mínimo de lona em Água Clara · desde 16/12/2026',cls:'big'})}${decIns('freio')}${decIns('orc')}</div>`;};
 const quietPh=(n,hi)=>`<div class="youl ph"><span class="lk ${hi?'hi':''}">${n} em andamento${I('caret-right','s12')}</span><span class="lk">3 centros de custo para conferir com o SAP${I('caret-right','s12')}</span><span class="lk">Dentro da meta: garantia e serviços de fora${I('caret-right','s12')}</span></div>`;
 
 /* section 2 on the phone */
-const iCel=s=>mk('custo','resumo')+`<div class="ph">${pctx('custo','resumo')}${mcard({...KMI,sp:null},1).replace(/(<div class="mcv">[^]*?<\/div>)/,`$1${insLine}`)}<div class="isl p phc"><b class="ph3">Acima da meta desde outubro</b>${annChart({w:360,h:220,cats:M12.map(m=>m[0]),bands:false,refPos:'left',pins:[{at:10,w:200,t:'64 pneus a mais na chuva',lx:90,ly:20}]})}<div class="annn">${I('sparkle','s14')}<span>Lona da Fras-le subiu 11% em 3 meses</span></div></div><div class="pgh pgh2">Precisa de você</div>${s==='vazio'?YOUE:NY2.map(c=>nyc(c)).join('')}${quietPh(2)}</div>`;
-Object.assign(R,{iHoje,iSep,iVazio,iOpc,iVida,iCel});
+const iCel=s=>mk('custo','resumo')+`<div class="ph">${pctx('custo','resumo')}${mcard({...KMI,sp:null},1).replace(/(<div class="mcv">[^]*?<\/div>)/,`$1${insLine()}`)}<div class="isl p phc"><b class="ph3">Acima da meta desde outubro</b>${annChart({w:360,h:220,cats:M12.map(m=>m[0]),bands:false,refPos:'left',pins:[{at:10,w:210,t:'64 pneus a mais na chuva',lx:80,ly:20}]})}<div class="annn">${SP}<span>Lona da Fras-le subiu 11% em 3 meses</span></div></div><div class="pgh pgh2">Precisa de você</div>${s==='vazio'?YOUE:EXC.map(c=>exc(c)).join('')}${quietPh(2)}</div>`;
+Object.assign(R,{iHoje,iSep,iVazio,iOpc,iVida,iCel,iMarca,iVer,iTom});
 [['atv','ativos'],['cst','custo'],['ofp','ofi'],['pvp','prev'],['pcp','pecas'],['pap','parc']].forEach(([f,k])=>R[f]=withMenu(k,R[f]));
 Object.keys(R).forEach(k=>R[k]=mark(R[k]));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(!g)return;const t=document.getElementById(g.dataset.goto);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});

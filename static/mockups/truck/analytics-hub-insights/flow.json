@@ -25,6 +25,10 @@
     {
       "id": "cel",
       "title": "6 · No celular"
+    },
+    {
+      "id": "marca",
+      "title": "7 · A marca do insight"
     }
   ],
   "frames": [
@@ -92,6 +96,25 @@
       "label": "No celular, nada novo",
       "frame": "iCel",
       "state": "vazio"
+    },
+    {
+      "id": "m7",
+      "lane": "marca",
+      "label": "Quatro formatos, a mesma marca",
+      "frame": "iMarca",
+      "hint": "Frase, anotação, painel Por que e cartão, com a origem ao passar o mouse"
+    },
+    {
+      "id": "m7v",
+      "lane": "marca",
+      "label": "Insight × veredito",
+      "frame": "iVer"
+    },
+    {
+      "id": "m7t",
+      "lane": "marca",
+      "label": "Tom do insight: duas opções",
+      "frame": "iTom"
     }
   ],
   "arrows": [
@@ -139,6 +162,21 @@
       "from": "c6",
       "to": "c6v",
       "label": "Sem exceções"
+    },
+    {
+      "from": "o3",
+      "to": "m7",
+      "label": "A marca"
+    },
+    {
+      "from": "m7",
+      "to": "m7v",
+      "label": "Não é insight"
+    },
+    {
+      "from": "m7",
+      "to": "m7t",
+      "label": "Qual violeta"
     }
   ],
   "notes": [

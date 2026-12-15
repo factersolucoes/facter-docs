@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T15:41:52.885Z",
+  "generatedAt": "2026-12-15T15:47:04.482Z",
   "frames": {
     "h1": {
       "width": 1440,
@@ -40,6 +40,18 @@
     "c6v": {
       "width": 414,
       "height": 868
+    },
+    "m7": {
+      "width": 1440,
+      "height": 620
+    },
+    "m7v": {
+      "width": 1440,
+      "height": 560
+    },
+    "m7t": {
+      "width": 1440,
+      "height": 640
     }
   }
 }
