@@ -279,3 +279,8 @@ html.navm .page{display:none}
 .ch .cha .flpka{margin-left:auto}
 .flpka,.flpka *{font-family:Inter,sans-serif}
 .isl .fc.flselc{box-shadow:inset 0 0 0 1px hsl(var(--border));background:hsl(var(--card))}.isl .fc.flselc:hover{background:hsl(var(--muted))}
+/* reference lines (renewal age, contract, goal, threshold): neutral dark gray, thin, short dash */
+.chart .goal{stroke:hsl(var(--muted-foreground));stroke-width:1;stroke-dasharray:3 3}
+.chart .gl{font:600 11px Inter;fill:hsl(var(--muted-foreground))}
+.flkt em.g{border-left:1px dashed hsl(var(--muted-foreground))}
+.lgd .gk{border-top:1px dashed hsl(var(--muted-foreground))!important}
