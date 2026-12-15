@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-15T15:34:47.929Z",
+  "frames": {
+    "h1": {
+      "width": 1440,
+      "height": 1270
+    },
+    "s2": {
+      "width": 1440,
+      "height": 1420
+    },
+    "o3": {
+      "width": 1440,
+      "height": 640
+    },
+    "v1": {
+      "width": 414,
+      "height": 868
+    },
+    "v2": {
+      "width": 414,
+      "height": 868
+    },
+    "v3": {
+      "width": 414,
+      "height": 868
+    },
+    "v4": {
+      "width": 414,
+      "height": 868
+    },
+    "e5": {
+      "width": 1440,
+      "height": 1360
+    },
+    "c6": {
+      "width": 414,
+      "height": 868
+    },
+    "c6v": {
+      "width": 414,
+      "height": 868
+    }
+  }
+}

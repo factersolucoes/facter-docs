@@ -1,0 +1,154 @@
+{
+  "title": "Insight, exceção e acompanhamento",
+  "mockup": "index.html",
+  "lanes": [
+    {
+      "id": "hoje",
+      "title": "1 · Hoje"
+    },
+    {
+      "id": "sep",
+      "title": "2 · Separado"
+    },
+    {
+      "id": "onde",
+      "title": "3 · Onde o insight aparece"
+    },
+    {
+      "id": "vida",
+      "title": "4 · A vida de uma exceção"
+    },
+    {
+      "id": "vazio",
+      "title": "5 · Quando não há nada"
+    },
+    {
+      "id": "cel",
+      "title": "6 · No celular"
+    }
+  ],
+  "frames": [
+    {
+      "id": "h1",
+      "lane": "hoje",
+      "label": "A lista mistura os três",
+      "frame": "iHoje",
+      "hint": "Cada linha marcada: exceção, acompanhamento ou insight"
+    },
+    {
+      "id": "s2",
+      "lane": "sep",
+      "label": "Cada coisa no seu lugar",
+      "frame": "iSep",
+      "hint": "Frase sob o número, notas no gráfico, só exceções sem dono"
+    },
+    {
+      "id": "o3",
+      "lane": "onde",
+      "label": "Três lugares para o insight",
+      "frame": "iOpc",
+      "hint": "Frase, anotação no gráfico, painel ao clicar"
+    },
+    {
+      "id": "v1",
+      "lane": "vida",
+      "label": "Aparece em Precisa de você",
+      "frame": "iVida1"
+    },
+    {
+      "id": "v2",
+      "lane": "vida",
+      "label": "Vamos agir, uma linha",
+      "frame": "iVida2"
+    },
+    {
+      "id": "v3",
+      "lane": "vida",
+      "label": "Sai da lista, vira andamento",
+      "frame": "iVida3"
+    },
+    {
+      "id": "v4",
+      "lane": "vida",
+      "label": "O resultado em Decisões e efeito",
+      "frame": "iVida4"
+    },
+    {
+      "id": "e5",
+      "lane": "vazio",
+      "label": "Nada novo precisa de você",
+      "frame": "iVazio"
+    },
+    {
+      "id": "c6",
+      "lane": "cel",
+      "label": "No celular",
+      "frame": "iCel",
+      "state": "padrao"
+    },
+    {
+      "id": "c6v",
+      "lane": "cel",
+      "label": "No celular, nada novo",
+      "frame": "iCel",
+      "state": "vazio"
+    }
+  ],
+  "arrows": [
+    {
+      "from": "h1",
+      "to": "s2",
+      "label": "Separar"
+    },
+    {
+      "from": "s2",
+      "to": "o3",
+      "label": "Onde mora o insight"
+    },
+    {
+      "from": "s2",
+      "to": "v1",
+      "label": "Uma exceção"
+    },
+    {
+      "from": "v1",
+      "to": "v2",
+      "label": "Vamos agir"
+    },
+    {
+      "from": "v2",
+      "to": "v3",
+      "label": "Acompanhar"
+    },
+    {
+      "from": "v3",
+      "to": "v4",
+      "label": "Semanas depois"
+    },
+    {
+      "from": "s2",
+      "to": "e5",
+      "label": "Sem exceções"
+    },
+    {
+      "from": "s2",
+      "to": "c6",
+      "label": "No celular"
+    },
+    {
+      "from": "c6",
+      "to": "c6v",
+      "label": "Sem exceções"
+    }
+  ],
+  "notes": [
+    {
+      "attach": "s2",
+      "text": "Insight não tem dono nem situação: fica junto do número ou do gráfico que explica."
+    },
+    {
+      "attach": "v3",
+      "text": "Quem assume tira a exceção da lista. Ela vira uma linha \"em andamento\" e o resultado aparece em Decisões e efeito."
+    }
+  ]
+}
