@@ -53,15 +53,15 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
 ## 4. Número grande (indicador)
 
 - **Anatomia fixa:**
-  - o nome curto, com unidade e período claros ("R$ 312 mil esperando peça este mês");
-  - o número;
-  - o julgamento em tom ("4% acima da meta", com ícone);
-  - a segunda comparação em cinza;
-  - o minigráfico de 12 meses com a linha da meta, se tiver 6 pontos ou mais.
+  - o nome curto, com a unidade ("Custo de manutenção por km"). O período fica no filtro do topo; o cartão só diz o período quando é outro, e por quê ("Custo no ano, contra o orçamento", "Previsão para dezembro, pelo ritmo dos últimos 30 dias");
+  - o número com a pílula de tendência na mesma linha ("R$ 3,12  ↑ 1% vs 2025"), contra os mesmos dias do ano anterior, com o valor de referência no tooltip ("1 a 13 de dezembro de 2025: R$ 3,09");
+  - embaixo, o julgamento contra a meta, em tom ("4% acima da meta"). A meta julga, a pílula mostra a tendência;
+  - minigráfico só quando a tela não tem um gráfico de tendência do mesmo número.
 - **Um destaque por área.** Os outros números ficam menores, numa linha compacta. Nunca 4 cartões iguais competindo.
 - **Número grande em peso leve,** com algarismos de largura fixa e sem centavos em valores grandes (mil, mi).
-- **Gráfico de bala no lugar de barra de progresso:** uma régua com a faixa boa, o marcador da meta e o ponto atual. Barra que enche sugere que mais é melhor.
-- **Sem ícone de informação em cada cartão.** O cartão inteiro é clicável, e o tooltip mostra as outras comparações e a definição.
+- **A meta, quando ganha desenho, é uma barra que começa no zero:** o preenchimento vai até a meta em tinta neutra e o que passa dela fica depois da marca, no tom ("Meta R$ 3,00" na marca, "R$ 0,12 acima (4%)" no fim). Dentro da meta, o preenchimento para antes da marca, em sucesso ("R$ 0,03 abaixo (5%)"). Sem régua sem rótulo.
+- **Previsão se escreve como previsão:** "Previsão para o fim do mês: R$ 3,15", com o método embaixo ("Pelo ritmo dos últimos 30 dias"). Nunca "no ritmo, fecha em".
+- **Sem ícone de informação em cada cartão.** O cartão inteiro é clicável. A definição aparece ao passar o mouse no nome, acima dele, nunca sobre o conteúdo do cartão.
 - **Número honesto:**
   - "estimado" quando for estimativa;
   - mês em andamento mostra a projeção em faixa;
@@ -81,6 +81,18 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
 | Contra os pares | Quem está fora da curva? | Unidades, transportadoras, mesmo modelo e rota |
 | Projeção com faixa | Como vai fechar? | Mês em andamento; nos 5 primeiros dias, "ainda é cedo" |
 
+**O filtro do topo define o período, e só ele** ("1 a 13 de dezembro"; no celular "1–13 dez", com o texto inteiro ao tocar). Cada elemento escolhe a própria comparação pela pergunta dele e diz onde está: a pílula do número contra o ano anterior, o julgamento contra a meta, o gráfico de ano contra ano no subtítulo, o ranking contra os pares; item de estoque ou de atenção não compara. **Quando a comparação é o ano passado, são os mesmos dias** (1 a 13 de dezembro de 2025), nunca o mês fechado.
+
+| Período no filtro | O que a tela mostra | A pílula compara com |
+| --- | --- | --- |
+| Este mês, até hoje | 1 a 13 de dezembro | 1 a 13 de dezembro de 2025 |
+| Mês passado | Novembro inteiro | Novembro de 2025 inteiro |
+| Últimos 30 dias | 14/11 a 13/12 | Os mesmos dias de 2025 |
+| Este ano, até hoje | 1º de janeiro a 13 de dezembro | O mesmo trecho de 2025 |
+| Últimos 12 meses | 14/12/2025 a 13/12/2026 | Os 12 meses anteriores |
+
+A pílula fica curta ("↑ 1% vs 2025"), o filtro guarda o período inteiro, e mês aberto nunca se compara com mês fechado.
+
 **Cuidados:**
 - uma comparação principal por número, e as outras no tooltip ou na página;
 - nunca dois percentuais que se contradizem lado a lado;
@@ -96,6 +108,7 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
 - **Verde e vermelho só onde há julgamento:** a variação, o marcador, o ícone, o trecho que passou da meta. O número, a barra inteira e o fundo continuam neutros.
 - **Âmbar é "chegando perto"** (95% da meta, prazo em 7 dias). Dentro da variação normal, **sem cor**.
 - **Nunca só a cor:** sempre ícone e texto junto.
+- **A pílula de tendência só ganha cor quando a mudança é relevante,** fora da variação normal do indicador (a faixa dos últimos 12 meses). Dentro dela, a pílula fica cinza ("↑ 1% vs 2025"). Com cor, o tom segue a direção do indicador: custo que sobe é perigo, custo que cai é sucesso. Nunca dois vermelhos no mesmo cartão para a mesma notícia.
 
 ## 7. Gráficos
 

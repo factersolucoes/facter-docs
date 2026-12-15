@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T15:17:16.984Z",
+  "generatedAt": "2026-12-15T17:01:40.353Z",
   "frames": {
     "a0": {
       "width": 1440,
@@ -522,6 +522,30 @@
       "height": 1300
     },
     "ra2": {
+      "width": 414,
+      "height": 868
+    },
+    "ra3": {
+      "width": 1440,
+      "height": 1100
+    },
+    "ra4": {
+      "width": 1440,
+      "height": 1100
+    },
+    "raA": {
+      "width": 1440,
+      "height": 1300
+    },
+    "raB": {
+      "width": 1440,
+      "height": 1300
+    },
+    "raAc": {
+      "width": 414,
+      "height": 868
+    },
+    "raBc": {
       "width": 414,
       "height": 868
     },

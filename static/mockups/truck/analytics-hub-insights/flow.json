@@ -69,7 +69,7 @@
       "label": "Mouse em Peças",
       "frame": "iTam",
       "state": "hlona",
-      "hint": "Acende o cartão em Precisa de você"
+      "hint": "Acende o cartão em Precisa de atenção"
     },
     {
       "id": "t3",
@@ -144,7 +144,7 @@
     {
       "id": "v1",
       "lane": "vida",
-      "label": "Aparece em Precisa de você",
+      "label": "Aparece em Precisa de atenção",
       "frame": "iVida1"
     },
     {
@@ -168,7 +168,7 @@
     {
       "id": "e5",
       "lane": "vazio",
-      "label": "Nada novo precisa de você",
+      "label": "Nada novo precisa de atenção",
       "frame": "iVazio"
     },
     {

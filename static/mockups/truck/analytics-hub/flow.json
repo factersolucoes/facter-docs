@@ -989,6 +989,51 @@
       "frame": "resAC"
     },
     {
+      "id": "ra3",
+      "lane": "res2",
+      "label": "Período aberto",
+      "frame": "resA",
+      "state": "periodo",
+      "hint": "Só o período, cada parte diz a sua comparação"
+    },
+    {
+      "id": "ra4",
+      "lane": "res2",
+      "label": "Período no celular",
+      "frame": "resAC",
+      "state": "periodo"
+    },
+    {
+      "id": "raA",
+      "lane": "res2",
+      "label": "A · Compacto",
+      "frame": "resA",
+      "state": "dirA",
+      "hint": "Número e julgamento, a previsão ao lado"
+    },
+    {
+      "id": "raB",
+      "lane": "res2",
+      "label": "B · Barra até a meta",
+      "frame": "resA",
+      "state": "dirB",
+      "hint": "A meta numa barra do zero, o excesso no tom"
+    },
+    {
+      "id": "raAc",
+      "lane": "res2",
+      "label": "A no celular",
+      "frame": "resAC",
+      "state": "dirA"
+    },
+    {
+      "id": "raBc",
+      "lane": "res2",
+      "label": "B no celular",
+      "frame": "resAC",
+      "state": "dirB"
+    },
+    {
       "id": "rb1",
       "lane": "res2",
       "label": "B · A história do mês",
@@ -2079,6 +2124,26 @@
       "from": "ra1",
       "to": "rk1",
       "label": "Estados do número"
+    },
+    {
+      "from": "ra1",
+      "to": "ra3",
+      "label": "Trocar o período"
+    },
+    {
+      "from": "ra2",
+      "to": "ra4",
+      "label": "Trocar o período"
+    },
+    {
+      "from": "ra1",
+      "to": "raA",
+      "label": "Direção A"
+    },
+    {
+      "from": "ra1",
+      "to": "raB",
+      "label": "Direção B"
     }
   ],
   "notes": [
