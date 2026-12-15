@@ -133,6 +133,10 @@ create index on work_order_forecasts (work_order_id, set_at desc);
 
 O status só muda por comando (WO-1). Toda mudança grava uma linha em `work_order_transitions` na mesma transação. Não existe coluna de "início da pausa" ou "fim da pausa": as durações saem das transições.
 
+**Pausa esperando peça.** `POST /work-orders/:id/pause` aceita `awaitedPartRequestItemIds` (opcional, só com `waiting_part`). Sem a lista, a pausa espera todos os itens da OS ainda a entregar (requisição aberta, item pendente ou aprovado sem entrega completa); lista vazia é pausa sem item pedido ainda. Item de outra OS ou já resolvido dá `WORK_ORDER_PAUSE_WAIT_ITEM_INVALID`; lista em outro motivo, `WORK_ORDER_PAUSE_WAIT_NOT_WAITING_PART`.
+
+**Eventos de fato (outbox, mesma transação do comando; KPI-4):** `work_order.opened` (tipo, base, veículos, conjunto, prioridade, parada), `work_order.status_changed` (de/para, `transitionId`, `pauseReason`, `awaitedPartRequestItemIds`, box), `work_order.front_closed` (veículo, `done` ou saída com OS de continuação), `work_order_service.created` (tipo de serviço, componente, veículo, tipo da OS, ciclo preventivo), `work_order_service.completed` (com componente e tipo da OS), `work_session.closed` (executor, início, fim, motivo, custo congelado), `stoppage.recorded` e `stoppage.released`.
+
 ```sql
 create table work_order_transitions (
   id              uuid primary key,
@@ -146,6 +150,16 @@ create table work_order_transitions (
   actor_id        uuid not null references actors(id)
 );
 create index on work_order_transitions (work_order_id, occurred_at);
+create table work_order_pause_waits (          -- só insert (WO-11, migration 0097): o que a pausa por peça espera
+  id                    uuid primary key,
+  org_id                uuid not null references organizations(id),
+  work_order_id         uuid not null,
+  transition_id         uuid not null,         -- FK (transition_id, work_order_id, org_id): a pausa desta OS
+  part_request_item_id  uuid not null,         -- FK (part_request_item_id, org_id); item da mesma OS (gatilho)
+  unique (transition_id, part_request_item_id)
+);
+create index on work_order_pause_waits (org_id, work_order_id, transition_id);
+create index on work_order_pause_waits (org_id, part_request_item_id);
 
 create table work_order_vehicles (             -- o que está na OS: veículo avulso ou conjunto
   id              uuid primary key,
@@ -398,6 +412,10 @@ create index on work_order_forecasts (work_order_id, set_at desc);
 
 O status só muda por comando (WO-1). Toda mudança grava uma linha em `work_order_transitions` na mesma transação. Não existe coluna de "início da pausa" ou "fim da pausa": as durações saem das transições.
 
+**Pausa esperando peça.** `POST /work-orders/:id/pause` aceita `awaitedPartRequestItemIds` (opcional, só com `waiting_part`). Sem a lista, a pausa espera todos os itens da OS ainda a entregar (requisição aberta, item pendente ou aprovado sem entrega completa); lista vazia é pausa sem item pedido ainda. Item de outra OS ou já resolvido dá `WORK_ORDER_PAUSE_WAIT_ITEM_INVALID`; lista em outro motivo, `WORK_ORDER_PAUSE_WAIT_NOT_WAITING_PART`.
+
+**Eventos de fato (outbox, mesma transação do comando; KPI-4):** `work_order.opened` (tipo, base, veículos, conjunto, prioridade, parada), `work_order.status_changed` (de/para, `transitionId`, `pauseReason`, `awaitedPartRequestItemIds`, box), `work_order.front_closed` (veículo, `done` ou saída com OS de continuação), `work_order_service.created` (tipo de serviço, componente, veículo, tipo da OS, ciclo preventivo), `work_order_service.completed` (com componente e tipo da OS), `work_session.closed` (executor, início, fim, motivo, custo congelado), `stoppage.recorded` e `stoppage.released`.
+
 ```sql
 create table work_order_transitions (
   id              uuid primary key,
@@ -411,6 +429,16 @@ create table work_order_transitions (
   actor_id        uuid not null references actors(id)
 );
 create index on work_order_transitions (work_order_id, occurred_at);
+create table work_order_pause_waits (          -- só insert (WO-11, migration 0097): o que a pausa por peça espera
+  id                    uuid primary key,
+  org_id                uuid not null references organizations(id),
+  work_order_id         uuid not null,
+  transition_id         uuid not null,         -- FK (transition_id, work_order_id, org_id): a pausa desta OS
+  part_request_item_id  uuid not null,         -- FK (part_request_item_id, org_id); item da mesma OS (gatilho)
+  unique (transition_id, part_request_item_id)
+);
+create index on work_order_pause_waits (org_id, work_order_id, transition_id);
+create index on work_order_pause_waits (org_id, part_request_item_id);
 
 create table work_order_vehicles (             -- o que está na OS: veículo avulso ou conjunto
   id              uuid primary key,

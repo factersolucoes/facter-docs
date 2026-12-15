@@ -43,7 +43,7 @@ create table organizations (
   asset_kinds_serviced text[] not null default '{}',    -- oficina: power_unit, semi_trailer…
   locale           text not null default 'pt-BR',
   currency         char(3) not null default 'BRL',
-  timezone         text not null default 'America/Sao_Paulo',
+  time_zone        text not null default 'America/Sao_Paulo' check (is_valid_time_zone(time_zone)),  -- IANA; o dia da organização (0095)
   plan_id          uuid references plans(id),
   is_demo          boolean not null default false,       -- organização de demonstração para o cliente
   created_at       timestamptz not null default now(),
@@ -51,6 +51,8 @@ create table organizations (
   unique (country, tax_id)
 );
 ```
+
+**Fuso da organização (KPI-3).** Todo "hoje" e todo corte de dia lido por organização usa `organizations.time_zone` (`OrganizationCalendar` na API, subconsulta no SQL); nenhum fuso fixo no código. Só o agendador global do worker tem fuso próprio, porque não é lido por organização.
 
 `organizations` tem RLS: cada organização lê a si mesma (`app.org_id`) e o usuário lê as organizações das quais é membro ativo (`app.user_id`, política `member_read`), que é o que o login precisa para listar as empresas.
 

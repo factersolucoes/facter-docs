@@ -47,19 +47,27 @@ create table vehicles (
   check (kind not in ('power_unit','rigid_truck') or has_odometer)   -- AST-13
 );
 
-create table vehicle_status_transitions (      -- quando e por quem o veículo foi inativado, vendido, sucateado, reativado
+create table vehicle_status_transitions (      -- só insert (AST-16, migration 0096)
   id            uuid primary key,
   org_id        uuid not null references organizations(id),
-  vehicle_id    uuid not null references vehicles(id),
-  from_status   text not null,
+  vehicle_id    uuid not null,                  -- FK (vehicle_id, org_id)
+  from_status   text,                           -- null só na primeira linha: o cadastro (unique parcial por veículo)
   to_status     text not null,
-  reason        text,
+  origin        text not null default 'command' check (origin in ('command','backfill')),
   occurred_at   timestamptz not null default now(),
-  actor_id      uuid not null references actors(id)
+  actor_id      uuid not null references actors(id),
+  check (from_status is distinct from to_status)
 );
+create index on vehicle_status_transitions (org_id, vehicle_id, occurred_at, id);
+create index on vehicle_status_transitions (org_id, occurred_at, id);
+-- gatilho adiado em vehicles: mudar status sem a linha da transição (occurred_at = now()) é recusado no commit
 create unique index on vehicles (org_id, plate) where plate is not null and deleted_at is null;   -- AST-1
 create unique index on vehicles (org_id, chassis) where chassis is not null and deleted_at is null;
 ```
+
+**Histórico de status (AST-16).** Cadastrar grava `null → active`; inativar, reativar, vender ou sucatear grava a transição na mesma transação. Backfill da migration 0096 (ator de sistema, `origin = 'backfill'`): `null → active` na data de cadastro de cada veículo e, para quem já não estava ativo, `active → status atual` na hora da migration, porque a data real da mudança antiga não foi gravada.
+
+**Eventos de fato (outbox, mesma transação do comando):** `vehicle.registered`, `vehicle.edited` (campos que mudaram, de/para), `vehicle.status_changed` (com `transitionId`), `vehicle.operator_changed`, `vehicle.base_changed` e `trailer_set.slot_changed` (quem saiu e quem entrou na posição). Comando recusado não publica nada (KPI-4).
 
 ## Eixos e posições de roda
 

@@ -71,7 +71,7 @@ Todo invariante tem teste de integração. Onde duas pessoas podem agir ao mesmo
 | AST-13 | Unidade tratora e caminhão sempre têm hodômetro; implemento só quando tem hodômetro de cubo | Domínio: o cadastro cria o hodômetro na mesma transação, o registro de km cria o que faltar, e implemento só aceita hodômetro de cubo (sem coluna `has_odometer`: o medidor instalado é o fato) | ✅ 2.12, `meter-readings.http.spec.ts`; falta a verificação diária (2.16) |
 | AST-14 | Todo veículo tem placa, exceto o dolly; placa só no formato antigo ou Mercosul | Domínio | ✅ `vehicle.spec.ts`, `vehicles.http.spec.ts` |
 | AST-15 | Todo engate tem exatamente uma tratora: cadastrada na organização ou de fora (placa) | Banco (CHECK) | ⬜ 1.11 |
-| AST-16 | Toda mudança de status do veículo (inativo, vendido, sucateado, reativado) fica registrada com quando e quem | Domínio (único caminho de escrita) | ⬜ 1.11 |
+| AST-16 | Toda mudança de status do veículo (inativo, vendido, sucateado, reativado) fica registrada com quando e quem | Banco: `vehicle_status_transitions` só recebe insert, e uma mudança de `vehicles.status` sem a linha da transição é recusada no commit (gatilho adiado) | ✅ migration 0096, `vehicle-status-transitions.constraints.spec.ts`, `vehicle-facts.http.spec.ts` |
 | AST-17 | Leitura nunca muda nem some; correção é leitura nova no mesmo medidor, uma por leitura; leitura a conferir não move o km até ser confirmada | Banco (gatilho sem update/delete, FK composta da correção, unique parcial) + domínio (`effectiveReading`, view `meter_readings_effective`) | ✅ 2.12, `meter-readings.constraints.spec.ts`, `meter-readings.http.spec.ts` |
 | AST-18 | Uma leitura a conferir recebe no máximo uma revisão | Banco (unique + gatilho: só leitura a conferir) + domínio (trava do medidor) | ✅ 2.12, dois gestores ao mesmo tempo: um 200, outro 409 |
 | AST-21 | Um veículo tem no máximo uma base de casa por vez; a troca fecha o período e abre outro, nada é reescrito | Banco (exclude, gatilho que só fecha o período) + domínio | ✅ `vehicle-bases.http.spec.ts` |
@@ -92,6 +92,7 @@ Todo invariante tem teste de integração. Onde duas pessoas podem agir ao mesmo
 | WO-8 | Duas mudanças concorrentes na mesma ordem: uma vence, a outra recebe 409 | Banco (versão), caso de PLT-9 | ⬜ 2.3 |
 | WO-9 | O custo da ordem é a soma dos seus lançamentos de custo; nunca é editado direto | Modelo (derivado) | ⬜ 2.6 |
 | WO-10 | O tempo parado do veículo começa quando ele parou (`vehicle_stoppages.stopped_at`), não quando a OS foi aberta, e termina na liberação | Modelo | ⬜ 2.3 |
+| WO-11 | Pausa esperando peça aponta só itens de requisição da mesma OS, cada item uma vez; pausa por outro motivo não espera item; a espera não muda nem some | Banco (FK composta, unique, gatilhos `pause_wait_fits` e de imutabilidade) + domínio (item ainda a entregar) | ✅ migration 0097, `work-order-pause-waits.constraints.spec.ts`, `work-order-facts.http.spec.ts` |
 
 ## Serviço e executores (`SVC`)
 
@@ -131,6 +132,7 @@ Todo invariante tem teste de integração. Onde duas pessoas podem agir ao mesmo
 | STK-13 | Aprovar reserva a quantidade; a reserva nunca passa do saldo, e entregar baixa saldo e reserva juntos | Banco (CHECK + update condicional) | ⬜ 2.6 |
 | STK-14 | Toda entrada de compra tem nota fiscal, e a mesma nota do mesmo fornecedor não entra duas vezes | Banco (FK + unique) | ⬜ 2.5 |
 | STK-15 | Peça pedida segue o serviço: serviço que sai da OS (cancelado na OS, pelo check-list, na preventiva desfeita ou com o veículo que sai cancelando o pendente) cancela os pedidos que ainda não saíram da prateleira (pendentes ou aprovados, soltando a reserva); OS cancelada faz o mesmo com todos os seus pedidos. Com peça entregue e não devolvida, nem o serviço sai (`SERVICE_HAS_PARTS_IN_USE`) nem a OS cancela (`WORK_ORDER_HAS_PARTS_IN_USE`). Veículo que sai levando o pendente para uma OS nova leva junto os pedidos ainda em pé, cada um para o serviço recriado, com o registro da mudança em `part_request_rebinds` | Domínio (estoque) + teste de integração | ✅ 14/12/2026 |
+| STK-16 | O mínimo de cada peça tem histórico (de quanto, para quanto, quando, quem); mudar `parts.minimum_qty` sem a linha do histórico é recusado no commit, e o histórico não muda | Banco (gatilho adiado + imutabilidade) | ✅ migration 0098, `stock-facts.http.spec.ts` |
 
 ## Pneus (`TIR`)
 
@@ -180,4 +182,5 @@ Pneus entram no lançamento (decidido em 26/09/2026). Os invariantes do ciclo de
 | --- | --- | --- | --- |
 | KPI-1 | Todo indicador tem definição escrita (fórmula, unidade, fuso, fonte) e teste com números conhecidos | Processo | ⬜ 4.1 |
 | KPI-2 | Indicador nunca mistura dados de organizações | Banco (RLS) + teste | ⬜ 4.1 |
-| KPI-3 | Períodos são cortados no fuso da organização | Domínio + teste | ⬜ 4.1 |
+| KPI-3 | Períodos são cortados no fuso da organização | Banco (`organizations.time_zone`, IANA, conferido por `is_valid_time_zone`) + domínio (`OrganizationCalendar`) + teste | 🟡 fuso por organização na migration 0095 (`organization-time-zone.spec.ts`); os cortes dos indicadores entram com 4.1 |
+| KPI-4 | Todo fato que um indicador lê sai como evento no outbox na mesma transação do comando que o grava; comando recusado não publica nada | Domínio (evento gravado pelo comando) + banco (`stock_movement.recorded` por gatilho) + teste por evento | ✅ 4.1.2: veículo, OS, serviço, sessão, parada e movimentação de estoque |

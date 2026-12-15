@@ -89,6 +89,27 @@ No v1, `Part` misturava catálogo e item físico (número de série na mesma lin
 
 **Leitura sensível (PLT-13).** `cost_price` só sai da API para quem tem `cost.view`; o **valor de estoque** (`GET /parts/summary`) só para quem tem `stock.value_view`. Sem a permissão, o campo vem nulo.
 
+**Histórico do mínimo (STK-16, migration 0098).**
+
+```sql
+create table part_minimum_changes (            -- só insert
+  id          uuid primary key,
+  org_id      uuid not null references organizations(id),
+  part_id     uuid not null,                   -- FK (part_id, org_id)
+  old_qty     numeric(14,4) check (old_qty >= 0),
+  new_qty     numeric(14,4) check (new_qty >= 0),
+  origin      text not null default 'command' check (origin in ('command','backfill')),
+  changed_at  timestamptz not null default now(),
+  actor_id    uuid not null references actors(id),
+  check (old_qty is distinct from new_qty)
+);
+create index on part_minimum_changes (org_id, part_id, changed_at, id);
+create index on part_minimum_changes (org_id, changed_at, id);
+-- gatilho adiado em parts: mudar minimum_qty sem a linha do histórico é recusado no commit
+```
+
+Cadastrar peça com mínimo grava a primeira linha; editar o mínimo grava outra. Backfill: o mínimo atual de cada peça, na data de cadastro dela, pelo ator de sistema.
+
 ## Depósitos e saldo
 
 ```sql
@@ -165,6 +186,8 @@ create table stock_movements (                 -- só insert
 );
 create index on stock_movements (org_id, consumed_at);
 ```
+
+**Evento `stock_movement.recorded` (KPI-4, migration 0098).** Nasce no banco, por gatilho de instrução em `stock_movements`, na mesma transação da movimentação: os cinco caminhos que escrevem no livro (entrada, ajuste, transferência, entrega, devolução) publicam sem poder esquecer. Leva tipo, quantidade e custo como texto, moeda, nota, item da requisição e, quando a peça foi para uma OS, `workOrderId`, `workOrderServiceId` e `vehicleId`.
 
 **Aprovar reserva, entregar baixa, e nada acontece duas vezes:**
 

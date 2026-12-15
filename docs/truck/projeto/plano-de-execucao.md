@@ -110,6 +110,7 @@ Saída: metas de performance atingidas e nenhum achado crítico aberto.
 | ID | Task | Pronto quando | Status |
 | --- | --- | --- | --- |
 | 4.1 | Tabelas de agregação e os 13 [indicadores de decisão](../produto/indicadores-de-decisao.md) | Clique no número chega às ordens que o compõem | ⬜ |
+| 4.1.2 | Analytics Ativos, fatia 2: fatos que faltavam | Histórico de status do veículo (AST-16), fuso por organização (KPI-3), o que a pausa por peça espera (WO-11), histórico do mínimo da peça (STK-16) e eventos completos de veículo, OS, serviço, sessão, parada e estoque no outbox (KPI-4) | ✅ 15/12/2026 (migrations 0095 a 0098) |
 | 4.2 | Telas de gestão no notebook: filtros por frota, veículo, transportadora e período, exportação CSV; detalhe da transportadora com custo por km, paradas e OS do período dela (decidido em 27/09/2026: só com os números, mockup nessa hora) | Nunca é a tela do tablet esticada | ⬜ |
 | 4.3 | Rateio completo com fechamento de período | Custo por veículo inclui o compartilhado; período fechado não muda | ⬜ |
 | 4.4 | Resumo semanal por e-mail para donos e chefias | Chega toda segunda com os números da semana | ⬜ |
