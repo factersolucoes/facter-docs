@@ -970,7 +970,7 @@ const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
 const nv=t=>`data-nav="${esc(t)}"`;
 const nh=t=>`data-hash="${esc(t)}"`;
 const nlk=(t,attr,ic)=>`<span class="lk" ${attr}>${ic?I(ic,'s14'):''}${t}${I('caret-right','s12')}</span>`;
-const nbtn=(t,attr,o={})=>`<span class="btn ${o.grey?'grey':''} ${o.sm?'sm':''}" ${attr}>${o.ic?I(o.ic,'s14'):''}${t}</span>`;
+const nbtn=(t,attr,o={})=>`<span class="btn ${o.grey?'grey':''} ${o.out?'flout':''} ${o.sm?'sm':''}" ${attr}>${o.ic?I(o.ic,'s14'):''}${t}</span>`;
 const R0=s=>parseR(s);
 
 /* ---------- data ---------- */
@@ -1175,11 +1175,10 @@ const ociAside=()=>{const mv=OCIO.filter(o=>MOVE.has(o.pl));const by=grpBy(mv,o=
   return {t:'Onde falta',lead:`<b>Ribas do Rio Pardo</b> precisa de ${RIBAS_SHORT} na reserva`,
     rows:by.map(g=>[`${g.rows.length} ${plural(g.rows.length,g.h.toLowerCase())}`,g.rows.map(o=>`<span ${nv('ficha?pl='+o.pl)}>${plt(o.pl)}</span>`).join('')]),
     note:'Todos ociosos em Três Lagoas',act:nbtn(`Realocar os ${RIBAS_SHORT} para Ribas`,nv('sistema?o=mover4'),{ic:'arrows-left-right',sm:1})};};
-const LONA_SUP=[['Freios Sul','7 dias'],['Distribuidora Campo Grande','3 dias']];
 const lonaAside=rows=>{const on=rows.filter(x=>LONA_DUE[x.pl]).length,off=rows.length-on;
   return {t:'Pedidos de lona',lead:'Lona de freio 4707 para Água Clara',
-    rows:[[`Freios Sul`,`<span>${on} ${plural(on,'rodotrem')} · chega 18/12</span>`],['Sem pedido',`<span class="flaw">${off} ${plural(off,'rodotrem')}</span>`]],
-    sub:'Prazo de entrega por fornecedor',rows2:LONA_SUP,act:nbtn('Pedir lona no Truck',nv('sistema?o=pedido'),{ic:'arrow-square-out',sm:1})};};
+    rows:[['Freios Sul',`<span>${on} ${plural(on,'rodotrem')} · chega 18/12 (7 dias)</span>`],['Distribuidora Campo Grande','<span>3 dias</span>'],['Sem pedido',`<span class="flaw">${off} ${plural(off,'rodotrem')}</span>`]],
+    act:nbtn('Pedir lona no Truck',nv('sistema?o=pedido'),{ic:'arrow-square-out',sm:1})};};
 const recO=(r,dev,st)=>{const k=r.p.get('k'),pr=parentOf(r),up=(pr||R0('resumo')).raw;
   if(k==='ocio'){const u=r.p.get('u');const rows=OCIO.filter(o=>!u||o.u===u);const max=Math.max(...OCIO.map(o=>o.d));const cost=rows.reduce((a,o)=>a+OCOST[o.tipo],0);
     return {chips:[['Ociosos',up,'Disponíveis e sem rodar há mais de 7 dias']].concat(u?[[u,withP(r,{u:null})]]:[]),
@@ -1227,7 +1226,8 @@ const recTbl=(o,rows,groups)=>{const head=o.head.concat(o.noCaret?[]:[['','r flc
   return `<table class="tbl fltbl flrt">${cols}<thead><tr>${head.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>`;};
 const recAside=(a,ph)=>a?`<aside class="flas ${ph?'ph':''}"><b class="flast">${a.t}</b><p>${a.lead}</p><div class="flasr">${a.rows.map(x=>`<div><span>${x[0]}</span><span class="flasv">${x[1]}</span></div>`).join('')}</div>${a.note?`<span class="mut flasn">${a.note}</span>`:''}${a.rows2?`<span class="flass">${a.sub}</span><div class="flasr">${a.rows2.map(x=>`<div><span>${x[0]}</span><span class="flasv">${x[1]}</span></div>`).join('')}</div>`:''}<div class="flasa">${a.act}</div></aside>`:'';
 const recScreen=(r,dev,st)=>{const o=recO(r,dev,st),ph=dev==='phone',visited=st==='voltou'?'SUZ4E21':null,title=recTitle(r);
-  const agir=o.act?nbtn(o.act,nh(withP(r,{agir:'1'})),{ic:'flag',sm:1}):'';
+  const aside0=o.aside&&o.src.length&&st!=='vazio';
+  const agir=o.act?nbtn(o.act,nh(withP(r,{agir:'1'})),{ic:'flag',sm:1,out:aside0}):'';
   const cause=o.cause?nlk('Por que falta lona',nv('pecas?t=Rota Verde&lona=1')):'';
   const fix=x=>{const y=o.row(x);return {...y,nav:y.go||`ficha?pl=${y.pl}`,cls:`clk ${visited===y.pl?'flseen':''}`};};
   const rows=st==='vazio'?[]:o.src.map(fix);const empty=!rows.length;
@@ -1238,7 +1238,7 @@ const recScreen=(r,dev,st)=>{const o=recO(r,dev,st),ph=dev==='phone',visited=st=
   if(ph){const head=`${flBack(r)}${flTitle(title,1)}<div class="flfcs">${chips}</div>`;if(st==='loading')return `<div class="ph">${head}${sk('80%',16)}${[0,1,2,3,4].map(()=>sk('100%',58,14)).join('')}</div>`;if(st==='erro'||st==='perm')return `<div class="ph">${head}${flEmpty(st,{})}</div>`;
     if(empty)return `<div class="ph">${head}${FX.empty({icon:'magnifying-glass',title:o.empty?o.empty.t:'Nada nesta lista agora',hint:o.empty?o.empty.h:''})}</div>`;
     const pl=groups?groups.map(g=>`<div class="flpg"><b>${g.h}</b><span>${g.rows.length}</span></div>${plist(g.rows)}`).join(''):plist(rows);
-    return `<div class="ph">${head}${recNums(o.nums)}${recAside(aside,1)}${pl}${o.act?`<div class="fl-acts ph">${nbtn(o.act,nh(withP(r,{agir:'1'})),{ic:'flag'})}${cause}</div>`:''}</div>`;}
+    return `<div class="ph">${head}${recNums(o.nums)}${recAside(aside,1)}${pl}${o.act?`<div class="fl-acts ph">${nbtn(o.act,nh(withP(r,{agir:'1'})),{ic:'flag',out:aside0})}${cause}</div>`:''}</div>`;}
   const fb=fbA(null,null,'Agora').replace('</div><div class="fr">',`<i class="flsep"></i>${chips}</div><div class="fr">`);
   const top=`${flCrumb(r,1)}${flTitle(title)}`;
   const wrap=(inner,side)=>ws(`${fb}<div class="flrg ${side?'':'solo'}"><div class="flrm">${top}${inner}</div>${side?`<div class="flrs">${side}</div>`:''}</div>`);

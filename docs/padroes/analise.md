@@ -36,6 +36,7 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
 - **O que se repete em toda linha vira grupo ou sai.** Unidade, transportadora ou motivo repetidos viram o cabeçalho do grupo, com a contagem. O que o chip já diz (tipo, ano, motivo) não volta na linha.
 - **Cada coluna serve à decisão da lista, não aos atributos do ativo.** Ociosos: dias sem rodar, custo para manter e a ação sugerida ("Realocar para Ribas ›"). Parados por lona: dias parado, chegada da lona e custo da espera. Ordem pelo que pesa mais, colunas com largura justa, sem vão entre elas.
 - **A tabela abraça o conteúdo** (largura natural, até uns 880px), e a coluna da direita (320px, fixa ao rolar) leva um quadro que serve à decisão: nos ociosos, "Onde falta", com o que Ribas do Rio Pardo precisa e quais ociosos cobrem, e uma ação ("Realocar os 4 para Ribas"). Na lona, "Pedidos de lona" com o prazo por fornecedor. Sem um fato de decisão, não há quadro: a tabela fica centrada na largura de leitura, sem esticar. No celular o quadro vem antes da lista, compacto.
+- **Uma ação primária por tela, a concreta.** Quando o quadro ao lado traz a ação que resolve ("Pedir lona no Truck", "Realocar os 4 para Ribas"), ela é o único botão cheio. "Vamos agir", que só registra quem cuida e o que acompanhar, fica contornado. Onde já está: Ativos · fluxos, recorte da lona.
 - **Linha de uma altura só:** a placa e o tipo na mesma linha, o tipo em cinza depois da placa.
 
 ## 3. Onde agir
