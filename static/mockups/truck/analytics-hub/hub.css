@@ -1404,3 +1404,15 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 .flkt em.g.own{top:50%;bottom:auto;height:14px;transform:translateY(-50%);border-left:1px dashed hsl(var(--muted-foreground));cursor:help}
 .flk.dot .flkt em.g.own{top:50%;bottom:auto}
 .lgd .ck{border-left:1px dashed hsl(var(--muted-foreground))!important}
+/* ranking as a bar list: one grid so the bars share a scale and line up */
+.bl{display:grid;grid-template-columns:minmax(0,max-content) minmax(90px,1fr) max-content 14px}
+.blr{display:contents}
+.blr>*{display:flex;align-items:center;min-height:42px;padding-right:16px;border-top:1px solid hsl(var(--border)/.6)}.blr>:last-child{padding-right:0}
+.blr:first-child>*{border-top:0}
+.blr.clk{cursor:pointer}
+.bll{gap:8px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.btk{position:relative;flex:1;height:10px;border-radius:4px;background:hsl(var(--muted)/.6)}
+.btk i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:hsl(var(--muted-foreground)/.4)}
+.blr.emph .btk i{background:hsl(var(--primary))}
+.blv{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.blv .mut{font-weight:400;white-space:pre}
+.blr>.ic{color:hsl(var(--muted-foreground))}
