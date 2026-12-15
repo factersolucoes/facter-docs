@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peças da OS em linhas enxutas · três modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.pg{display:flex;flex-direction:column;gap:12px;height:100%;min-height:0;overflow:auto}
+.grow{flex:1}
+.mut{color:hsl(var(--muted-foreground))}
+.trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.card{border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));overflow:hidden}
+
+/* service row (as on the Serviços tab) */
+.svc{display:grid;grid-template-columns:minmax(0,1fr) 130px 130px 190px;gap:14px;align-items:center;padding:12px 16px}
+.svc b{display:block;font:600 14.5px Inter}.svc small{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.plate{font:700 12px ui-monospace,monospace}
+.pbtn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid hsl(var(--border));border-radius:8px;font:600 13px Inter}
+.who{display:flex;align-items:center;gap:8px;font-size:13.5px}
+
+/* today */
+.th{display:grid;gap:14px;padding:8px 16px;background:hsl(var(--muted)/.45);font:600 10.5px Inter;color:hsl(var(--muted-foreground));text-transform:uppercase;letter-spacing:.04em;border-top:1px solid hsl(var(--border));border-bottom:1px solid hsl(var(--border))}
+.old{position:relative;display:grid;gap:14px;align-items:center;padding:14px 16px;border-top:1px solid hsl(var(--border)/.6)}
+.old:first-of-type{border-top:0}
+.old b{display:block;font:500 14.5px Inter}
+.old .sub{display:flex;gap:6px;margin-top:3px;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.old .sv{color:hsl(var(--primary));font-weight:500;display:inline-flex;gap:4px;align-items:center}
+.corner{position:absolute;right:0;top:0;border-bottom-left-radius:10px;padding:3px 10px;font:500 11px Inter;display:inline-flex;gap:5px;align-items:center}
+.cols-old{grid-template-columns:minmax(0,1fr) 84px 184px}
+
+/* tones */
+.t-pending{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.t-approved{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.t-delivered{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.t-rejected{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))}
+.d-pending{background:hsl(var(--muted-foreground))}.d-approved{background:hsl(var(--primary))}.d-delivered{background:hsl(var(--success))}.d-rejected{background:hsl(var(--danger))}
+.pst{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:99px;font:600 11.5px Inter;white-space:nowrap}
+.sd{display:inline-block;width:7px;height:7px;border-radius:9px;flex:none}
+
+/* P1 one line */
+.p1{display:grid;grid-template-columns:minmax(0,1fr) 64px 170px 116px;gap:14px;align-items:center;height:40px;padding:0 16px 0 44px;border-top:1px solid hsl(var(--border)/.6);font-size:13.5px}
+.p1 .nm{display:flex;align-items:baseline;gap:8px;min-width:0}
+.p1 .nm b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p1 .nm small{font-size:12px;color:hsl(var(--muted-foreground));flex:none}
+.qty{font-weight:700;font-variant-numeric:tabular-nums}.qty small{font-weight:400;font-size:11.5px;color:hsl(var(--muted-foreground));margin-left:2px}
+.dep{display:flex;gap:5px;align-items:center;color:hsl(var(--muted-foreground));font-size:12.5px;min-width:0}
+.p1 .sx{justify-self:end}
+.inner{background:hsl(var(--muted)/.25);border-top:1px solid hsl(var(--border));position:relative}
+.inner::before{content:'';position:absolute;left:26px;top:0;bottom:20px;border-left:2px solid hsl(var(--primary)/.35)}
+.add{display:flex;align-items:center;gap:6px;height:36px;padding-left:44px;font:600 13px Inter;color:hsl(var(--primary));border-top:1px solid hsl(var(--border)/.6)}
+
+/* P2 quantity first, depot once */
+.p2h{display:flex;align-items:center;gap:8px;height:34px;padding:0 16px 0 44px;font-size:12px;color:hsl(var(--muted-foreground));border-top:1px solid hsl(var(--border)/.6)}
+.p2{display:grid;grid-template-columns:44px minmax(0,1fr) 120px;gap:10px;align-items:center;height:36px;padding:0 16px 0 44px;font-size:13.5px}
+.p2 .q{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.p2 .q small{font-weight:400;font-size:11px;color:hsl(var(--muted-foreground))}
+.p2 .nm{display:flex;gap:8px;align-items:baseline;min-width:0}.p2 .nm b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.p2 .nm small{font-size:12px;color:hsl(var(--muted-foreground));flex:none}
+.p2 .sx{display:flex;align-items:center;gap:6px;justify-self:end;font-size:12.5px;font-weight:500}
+
+/* P3 chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 12px 44px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px;border:1px solid hsl(var(--border));border-radius:8px;background:hsl(var(--card));font-size:13px;max-width:280px}
+.chip b{font-weight:700;font-variant-numeric:tabular-nums;flex:none}
+.chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* parts tab group header */
+.gh{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;background:hsl(var(--muted)/.45);border-top:1px solid hsl(var(--border));font-size:13px}
+.gh:first-child{border-top:0}
+.gh b{font:600 13.5px Inter}
+.gh .ct{margin-left:auto;font-size:12px;color:hsl(var(--muted-foreground))}
+.tabbed .p1,.tabbed .p2,.tabbed .p2h,.tabbed .add{padding-left:16px}.tabbed .chips{padding-left:16px}
+.tabbed .p1:first-of-type{border-top:0}
+
+/* phone */
+.ph{display:flex;flex-direction:column;gap:10px;padding:12px;height:100%;overflow:auto}
+.phsvc{padding:12px 14px}.phsvc b{font:600 14.5px Inter;display:block}.phsvc small{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.pp1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 14px;border-top:1px solid hsl(var(--border)/.6);font-size:13.5px}
+.pp1 b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp1 small{grid-column:1;font-size:12px;color:hsl(var(--muted-foreground))}
+.pp1 .pst{grid-row:1 / span 2;grid-column:2}
+.ph .gh{padding:0 12px}.ph .gh .mut{display:none}.ph .gh b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.ph .gh .ct{flex:none}
+.ph .p2,.ph .p2h{grid-template-columns:40px minmax(0,1fr) auto;padding:0 12px}.ph .p2 .nm small{display:none}.ph .chips{padding:10px 12px}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.legend div{border:1px solid hsl(var(--border));border-radius:10px;padding:10px 12px;font-size:13px;background:hsl(var(--card))}
+.legend b{display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Peças da OS em linhas enxutas · três modelos</h1>
+    <p>Hoje cada peça aberta dentro do serviço ocupa umas 72 px e repete o nome do serviço, que já está logo acima. Na aba Peças, o serviço também aparece em toda linha. Nos três modelos, o serviço aparece uma vez só: no cabeçalho do serviço, ou como título do grupo na aba Peças. As linhas ficam entre 30 e 40 px.</p>
+    <div class="meta"><span>Em escolha · 15/12/2026</span><span>Notebook e celular</span><span>OS → Serviços → Peças, e OS → Peças</span></div>
+  </div>
+  <nav class="tabs"><a href="#hoje">Hoje</a><a href="#p1"><b>P1</b> Uma linha por peça</a><a href="#p2"><b>P2</b> Quantidade na frente</a><a href="#p3"><b>P3</b> Fichas</a></nav>
+
+  <section class="sc" id="hoje"><h2>Hoje · para comparar</h2>
+    <p class="why">Quatro peças de um serviço ocupam quase 300 px, e "Reposicionar fueiro" aparece cinco vezes.</p>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014 · Mecânica" title="22210" height="560"><div data-render="hoje" data-device="web"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="p1"><h2><span class="tag">P1</span>Uma linha por peça · recomendado</h2>
+    <p class="why">Cada peça numa linha de 40 px: nome e código, quantidade, depósito e situação sempre na mesma coluna. As peças ficam recuadas sob o serviço, com um fio que as liga a ele. Na aba Peças, o serviço vira o título do grupo.</p>
+    <div class="states" data-for="p1"><button data-s="svc" aria-pressed="true">Dentro do serviço</button><button data-s="tab" aria-pressed="false">Aba Peças</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014 · Mecânica" title="22210" height="560"><div data-render="p1" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="p1" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="p2"><h2><span class="tag">P2</span>Quantidade na frente, depósito uma vez</h2>
+    <p class="why">"2 un Câmara de ar inferior", como se lê na requisição, em linhas de 36 px. O depósito aparece uma vez no topo quando todas as peças vêm do mesmo lugar. A situação vira um ponto colorido com o texto.</p>
+    <div class="states" data-for="p2"><button data-s="svc" aria-pressed="true">Dentro do serviço</button><button data-s="tab" aria-pressed="false">Aba Peças</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014 · Mecânica" title="22210" height="560"><div data-render="p2" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="p2" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="p3"><h2><span class="tag">P3</span>Fichas</h2>
+    <p class="why">Cada peça vira uma ficha "1× Câmara de ar inferior" com a cor da situação, lado a lado. É o mais curto, mas código e depósito só aparecem ao passar o mouse.</p>
+    <div class="states" data-for="p3"><button data-s="svc" aria-pressed="true">Dentro do serviço</button><button data-s="tab" aria-pressed="false">Aba Peças</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014 · Mecânica" title="22210" height="560"><div data-render="p3" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="p3" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <div class="legend">
+    <div><b>P1 · Uma linha por peça</b>Tudo visível, cada coisa na sua coluna, 40 px por peça.</div>
+    <div><b>P2 · Quantidade na frente</b>Lê como a requisição, 36 px, depósito uma vez.</div>
+    <div><b>P3 · Fichas</b>O mais curto, detalhes só ao passar o mouse.</div>
+  </div>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+const ST = { pending: ['Pendente', 'clock'], approved: ['Aprovada', 'check'], delivered: ['Entregue', 'check-circle'], rejected: ['Recusada', 'x'] };
+const PARTS = [
+  ['Câmara de ar inferior', 'SP-00066', 1, 'delivered'],
+  ['Câmara de ar 3/4"', 'SP-00106', 1, 'approved'],
+  ['Câmara de ar inferior', 'SP-00146', 2, 'pending'],
+  ['Câmara de freio tipo 30 Scania R450', 'SP-00291', 1, 'pending'],
+];
+const OTHER = [['Lona de freio 4516', 'SP-00412', 4, 'delivered'], ['Rebite de lona', 'SP-00413', 32, 'delivered']];
+const GENERAL = [['Graxa EP2', 'SP-00701', 1, 'delivered']];
+const DEPOT = 'Depósito Mucuri';
+const GROUPS = [
+  ['wrench', 'Reposicionar fueiro', 'PTK5C35 · 2º reboque', PARTS],
+  ['wrench', 'Substituir lona de freio', 'PTK4C34 · 1º reboque', OTHER],
+  ['arrows-split', 'Consumo geral', 'rateio da OS', GENERAL],
+];
+const pill = (s) => `<span class="pst t-${s}">${I(ST[s][1], 's12')}${ST[s][0]}</span>`;
+const svcRow = () => `<div class="svc"><div><b>Reposicionar fueiro</b><small>Posição 2 · Esquerdo</small></div><div><span class="plate">PTK5C35</span><br><small>2º reboque</small></div><div><span class="pbtn">${I('package', 's14')}Peças 4 ${I('caret-up', 's12')}</span></div><div class="who">${F.initials('André Luiz Fogaça', 'busy')}André Luiz Fogaça</div></div>`;
+const addLine = () => `<div class="add">${I('plus', 's14')}Solicitar peça</div>`;
+
+/* today */
+const renderHoje = () => {
+  const rows = PARTS.map(([n, sku, q, s]) => `<div class="old cols-old"><span class="corner t-${s}">${I(ST[s][1], 's12')}${ST[s][0]}</span><div><b>${n}</b><div class="sub">${sku}<span class="sv">${I('wrench', 's12')}Reposicionar fueiro</span></div></div><div class="qty">${q}<small>un</small></div><div class="dep">${I('warehouse', 's14')}${DEPOT}</div></div>`).join('');
+  return `<div class="pg"><div class="card">${svcRow()}<div class="th cols-old"><span>Peça</span><span>Qtd.</span><span>Depósito</span></div>${rows}</div></div>`;
+};
+
+/* P1 */
+const p1Row = ([n, sku, q, s]) => `<div class="p1"><div class="nm"><b>${n}</b><small>${sku}</small></div><div class="qty">${q}<small>un</small></div><div class="dep">${I('warehouse', 's14')}<span class="trunc">${DEPOT}</span></div><div class="sx">${pill(s)}</div></div>`;
+const groupHead = ([icon, name, where, list]) => `<div class="gh">${I(icon, 's14 mut')}<b>${name}</b><span class="mut">· ${where}</span><span class="ct">${list.length} ${list.length === 1 ? 'peça' : 'peças'}</span></div>`;
+const tab = (rowFn, wrap = (list) => list.map(rowFn).join('')) => `<div class="pg"><div class="card tabbed">${GROUPS.map((g) => `${groupHead(g)}${wrap(g[3])}`).join('')}</div></div>`;
+const pp1 = ([n, sku, q, s]) => `<div class="pp1"><b>${n}</b>${pill(s)}<small>${q} un · ${sku} · ${DEPOT}</small></div>`;
+const phoneSvc = (inner) => `<div class="ph"><div class="card"><div class="phsvc"><b>Reposicionar fueiro</b><small>PTK5C35 · Posição 2 · Esquerdo</small></div>${inner}</div></div>`;
+const phoneTab = (rowFn, wrap = (list) => list.map(rowFn).join('')) => `<div class="ph">${GROUPS.map((g) => `<div class="card">${groupHead(g)}${wrap(g[3])}</div>`).join('')}</div>`;
+const renderP1 = (s, dev) => {
+  if (dev === 'phone') return s === 'tab' ? phoneTab(pp1) : phoneSvc(PARTS.map(pp1).join(''));
+  if (s === 'tab') return tab(p1Row);
+  return `<div class="pg"><div class="card">${svcRow()}<div class="inner">${PARTS.map(p1Row).join('')}${addLine()}</div></div></div>`;
+};
+
+/* P2 */
+const p2Row = ([n, sku, q, s]) => `<div class="p2"><span class="q">${q} <small>un</small></span><span class="nm"><b>${n}</b><small>${sku}</small></span><span class="sx"><i class="sd d-${s}"></i>${ST[s][0]}</span></div>`;
+const p2Head = () => `<div class="p2h">${I('warehouse', 's14')}Tudo do ${DEPOT}</div>`;
+const renderP2 = (s, dev) => {
+  if (dev === 'phone') return s === 'tab' ? phoneTab(p2Row) : phoneSvc(`${p2Head()}${PARTS.map(p2Row).join('')}`);
+  if (s === 'tab') return tab(p2Row, (list) => list.map(p2Row).join(''));
+  return `<div class="pg"><div class="card">${svcRow()}<div class="inner">${p2Head()}${PARTS.map(p2Row).join('')}${addLine()}</div></div></div>`;
+};
+
+/* P3 */
+const chip = ([n, sku, q, s]) => `<span class="chip"><i class="sd d-${s}"></i><b>${q}×</b><span>${n}</span></span>`;
+const chips = (list) => `<div class="chips">${list.map(chip).join('')}<span class="chip" style="color:hsl(var(--primary));font-weight:600">${I('plus', 's14')}Solicitar peça</span></div>`;
+const renderP3 = (s, dev) => {
+  if (dev === 'phone') return s === 'tab' ? phoneTab(null, chips) : phoneSvc(chips(PARTS));
+  if (s === 'tab') return tab(null, chips);
+  return `<div class="pg"><div class="card">${svcRow()}<div class="inner">${chips(PARTS)}</div></div></div>`;
+};
+
+F.bind({ hoje: renderHoje, p1: renderP1, p2: renderP2, p3: renderP3 });
+</script>
+</body>
+</html>
