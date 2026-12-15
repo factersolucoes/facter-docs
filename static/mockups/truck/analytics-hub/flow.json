@@ -470,7 +470,8 @@
       "lane": "parc",
       "label": "Como ler, aberto",
       "frame": "parc",
-      "state": "comoler"
+      "state": "comoler",
+      "hint": "O ⓘ marca no próprio gráfico a Rota Verde, 2025 e o contrato"
     },
     {
       "id": "pcf",
