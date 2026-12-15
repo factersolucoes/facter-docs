@@ -1121,14 +1121,35 @@ const dispO=(r,dev)=>{const by=r.p.get('by')||'t',ph=dev==='phone';
 const SYS=[['Freio',44,35],['Pneu e rodagem',30,31],['Suspensão',22,20],['Elétrica',19,21],['Motor',15,16],['Outros',12,13]];
 const KEF26=[19.8,19.5,19.9,20.6,21.0,21.2,20.8,20.4,20.1,19.2,18.7,18.4],KEF25=[18.6,18.4,18.9,19.4,19.8,20.0,19.6,19.2,18.8,17.9,17.5,17.3];
 /* km between failures by model year, grouped by kind: name, km, brake failures, link */
-const MODY=[['Cavalo',[['Cavalo 2016',12900,6],['Cavalo 2017',13600,5],['Cavalo 2020',22100,3],['Cavalo 2022',27400,1],['Outros cavalos',25800,2]]],['Rodotrem',[['Rodotrem 2017',9800,18,'recorte?k=rv17'],['Rodotrem 2019',14200,7],['Outros rodotrens',21300,2]]]];
+/* name, km between failures, brake failures, link, all failures (km run = km between failures x failures) */
+const MODY=[['Cavalo',[['Cavalo 2016',12900,6,null,12],['Cavalo 2017',13600,5,null,11],['Cavalo 2020',22100,3,null,18],['Cavalo 2022',27400,1,null,12],['Outros cavalos',25800,2,null,27]]],['Rodotrem',[['Rodotrem 2017',9800,18,'recorte?k=rv17',28],['Rodotrem 2019',14200,7,null,16],['Outros rodotrens',21300,2,null,18]]]];
 const grank=(groups,o)=>(o.ph?'':rank([],o))+groups.map(g=>`<div class="flgrh"><b>${g.h}</b>${g.note?`<span>${g.note}</span>`:''}</div>`+rank(g.rows,{...o,noAx:1})).join('');
-/* distance to a goal: bars diverge from the goal line, below in warning, above neutral, the subject in danger */
-const KGOAL=20000,KSPAN=12000,F1k=v=>(Math.round(v/100)/10).toLocaleString('pt-BR',{minimumFractionDigits:1});
-const kefRank=ph=>{const span=ph?KSPAN*1.5:KSPAN;const row=x=>{const d=x[1]-KGOAL,w=(Math.abs(d)/span*50).toFixed(1),lo=d<0,sg=lo?'−':'+';
-    const tip=`${x[0]}: ${x[1].toLocaleString('pt-BR')} km entre falhas, ${F1k(Math.abs(d))} mil km ${lo?'abaixo':'acima'} da meta · ${x[2]} falhas de freio`;
-    return `<div class="dvr ${x[3]?'clk subj':''} ${lo?'lo':'hi'}" ${x[3]?nv(x[3]):''} data-tip="${tip}"><span class="dvl">${x[0]}</span><span class="dvt"><i style="${lo?`right:50%`:`left:50%`};width:${w}%"></i><em style="${lo?`right:calc(50% + ${w}% + 6px)`:`left:calc(50% + ${w}% + 6px)`}">${sg}${F1k(Math.abs(d))} mil</em></span><span class="dvv">${x[1].toLocaleString('pt-BR')} km · ${x[2]} de freio</span>${x[3]?I('caret-right','s14'):'<span></span>'}</div>`;};
-  return `<div class="dv ${ph?'ph':''}"><div class="dvr dvh"><span></span><span class="dvt"><em class="l">abaixo da meta ◀</em><b>Meta 20 mil km</b><em class="r">▶ acima da meta</em></span><span></span><span></span></div>${MODY.map(([h,xs])=>`<div class="flgrh"><b>${h}</b><span>${xs.reduce((a,x)=>a+x[2],0)} falhas de freio</span></div>${xs.map(row).join('')}`).join('')}</div>`;};
+/* who explains the gap: a bridge from the goal to the fleet; each step is a model's weighted share of the gap */
+const KGOAL=20000,F1k=v=>(Math.round(v/100)/10).toLocaleString('pt-BR',{minimumFractionDigits:1});
+const kAgg=xs=>{const km=xs.reduce((a,x)=>a+x[1]*x[4],0),f=xs.reduce((a,x)=>a+x[4],0);return {kef:km/f,f,br:xs.reduce((a,x)=>a+x[2],0)};};
+const KALL=MODY.flatMap(g=>g[1]),KFLEET=kAgg(KALL);
+const kStep=(l,names,short)=>{const xs=KALL.filter(x=>names.includes(x[0])),a=kAgg(xs);return {l,short,xs,v:xs.reduce((t,x)=>t+x[4]/KFLEET.f*(x[1]-KGOAL),0),...a};};
+const KSTEPS=[kStep('Rodotrem 2017',['Rodotrem 2017'],'Rod. 2017'),kStep('Rodotrem 2019',['Rodotrem 2019'],'Rod. 2019'),kStep('Cavalo 2016',['Cavalo 2016'],'Cav. 2016'),kStep('Cavalo 2017',['Cavalo 2017'],'Cav. 2017'),kStep('Cavalos 2020 e 2022',['Cavalo 2020','Cavalo 2022'],'Cav. 2020 e 22'),kStep('Outros cavalos',['Outros cavalos'],'Outros cav.'),kStep('Outros rodotrens',['Outros rodotrens'],'Outros rod.')];
+const kSg=v=>(v<0?'−':'+')+F1k(Math.abs(v));
+const kTip=s=>{const one=s.xs.length===1?s.xs[0]:null;return `${s.l}: ${(one?one[1]:Math.round(s.kef/100)*100).toLocaleString('pt-BR')} km entre falhas, ${s.br} ${s.br===1?'falha':'falhas'} de freio · ${s.v<0?'tira':'soma'} ${F1k(Math.abs(s.v))} mil km ${s.v<0?'da':'à'} frota`;};
+const kBridge=ph=>{let run=KGOAL;const st=KSTEPS.map(s=>{const a=run;run+=s.v;return {...s,a,b:run,link:s.l==='Rodotrem 2017'?'recorte?k=rv17':null};});
+  const meta={l:'Meta',v:KGOAL,tot:1,tip:'Meta: 20 mil km entre falhas, definida em Metas e alertas'},frota={l:'Frota',v:KFLEET.kef,tot:1,tip:`Frota: ${(Math.round(KFLEET.kef/100)*100).toLocaleString('pt-BR')} km entre falhas, ${KFLEET.f} falhas no período`};
+  const cls=s=>s.l==='Rodotrem 2017'?'subj':s.v<0?'lo':'hi';
+  if(ph){const lo=15000,hi=21000,x=v=>((v-lo)/(hi-lo)*100).toFixed(1);
+    const tot=t=>`<div class="brr tot" data-tip="${t.tip}"><span class="brl">${t.l}</span><span class="brt"><i style="left:0;width:${x(t.v)}%"></i><s></s></span><b>${F1k(t.v)} mil</b></div>`;
+    return `<div class="chart brp"><div class="bru">mil km · eixo a partir de 15</div>${tot(meta)}${st.map(s=>`<div class="brr ${cls(s)} ${s.link?'clk':''}" ${s.link?nv(s.link):''} data-tip="${kTip(s)}"><span class="brl">${s.l}</span><span class="brt"><i style="left:${x(Math.min(s.a,s.b))}%;width:${Math.abs(x(s.b)-x(s.a)).toFixed(1)}%"></i></span><b>${kSg(s.v)}</b></div>`).join('')}${tot(frota)}</div>`;}
+  const W=1120,H=290,pl=48,pb=40,pt=26,lo=15,hi=21,y=v=>pt+(H-pt-pb)*(1-(v/1000-lo)/(hi-lo)),n=st.length+2,bw=(W-pl-8)/n,bwi=bw*.56,cx=i=>pl+bw*i+bw/2;
+  let g=[15,16,17,18,19,20,21].map(t=>`<line class="gr${t===lo?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t*1000)}" y2="${y(t*1000)}"/><text class="ax" x="${pl-8}" y="${y(t*1000)+4}" text-anchor="end">${t}</text>`).join('');
+  g+=`<text class="yu" x="${pl-22}" y="${pt-12}">mil km</text>`;
+  const brk=xc=>`<path class="brk" d="M${xc-bwi/2-3} ${y(15400)+4} l${bwi/4+1.5} -5 l${bwi/4+1.5} 5 l${bwi/4+1.5} -5 l${bwi/4+1.5} 5"/>`;
+  const totBar=(t,i,c)=>`<g class="brg ${c}" data-tip="${t.tip}"><rect x="${cx(i)-bwi/2}" y="${y(t.v)}" width="${bwi}" height="${y(15000)-y(t.v)}" rx="3"/>${brk(cx(i))}<text class="brv" x="${cx(i)}" y="${y(t.v)-7}" text-anchor="middle">${F1k(t.v)} mil</text><text class="ax" x="${cx(i)}" y="${H-20}" text-anchor="middle">${t.l}</text></g>`;
+  g+=totBar(meta,0,'tot meta');
+  st.forEach((s,k)=>{const i=k+1,top=Math.max(s.a,s.b),bot=Math.min(s.a,s.b);
+    g+=`<line class="brc" x1="${cx(i-1)+bwi/2}" x2="${cx(i)-bwi/2}" y1="${y(s.a)}" y2="${y(s.a)}"/>`;
+    g+=`<g class="brg ${cls(s)} ${s.link?'clk':''}" ${s.link?nv(s.link):''} data-tip="${kTip(s)}"><rect x="${cx(i)-bwi/2}" y="${y(top)}" width="${bwi}" height="${Math.max(2,y(bot)-y(top))}" rx="3"/><text class="brv" x="${cx(i)}" y="${s.v<0?y(bot)+15:y(top)-7}" text-anchor="middle">${kSg(s.v)}</text>${s.short.includes(' e ')?`<text class="ax" x="${cx(i)}" y="${H-20}" text-anchor="middle">${s.l.split(' e ')[0]}</text><text class="ax" x="${cx(i)}" y="${H-6}" text-anchor="middle">e ${s.l.split(' e ')[1]}</text>`:`<text class="ax" x="${cx(i)}" y="${H-20}" text-anchor="middle">${s.l}</text>`}</g>`;});
+  g+=`<line class="brc" x1="${cx(n-2)+bwi/2}" x2="${cx(n-1)-bwi/2}" y1="${y(st[st.length-1].b)}" y2="${y(st[st.length-1].b)}"/>`;
+  g+=totBar(frota,n-1,'tot frota');
+  return `<svg class="chart brw" viewBox="0 0 ${W} ${H}">${g}</svg>`;};
 const confO=(r,dev)=>{const ph=dev==='phone';const W=ph?360:1120,H=ph?200:240;
   let ch=pinLine(lineM(ph?M12.map(m=>m[0]):M12,null,{w:W,h:H,min:16,max:22,ticks:[16,18,20,22],fy:t=>String(t),series:[{v:KEF26,c:'ac'},{v:KEF25,c:'n2'}],ref:20,refLabel:'Meta 20 mil km',refPos:null,refDy:ph?14:6,bands:ph?[]:RAIN}),{w:W,h:H,n:12,min:16,max:22,at:11,v:KEF26[11],pw:ph?200:300,t:ph?'Freio: 9 falhas a mais':'Freio: 9 falhas a mais que em 2025',ly:ph?146:180});ch=withUnit(ch,'mil km');
   return {c:['Os rodotrens 2017 rodam metade da meta entre uma falha e outra','A lona de freio que falta em Água Clara é a deles'],
@@ -1137,7 +1158,7 @@ const confO=(r,dev)=>{const ph=dev==='phone';const W=ph?360:1120,H=ph?200:240;
       {n:'Falhas de freio',v:'44',tr:['up','26% vs 2025','1 a 13 de dezembro de 2025: 35','d'],j:['d','<span><b>18</b> em rodotrens 2017</span>'],def:'',alt:[]}],
     blocks:[{t:'Km entre falhas',w:()=>lgd2([['2026','ac'],['2025','n2']])+ch,p:()=>ch,table:!ph},
       {t:'Falhas por sistema',w:()=>rankLgd()+rank(SYS.map(x=>({l:x[0],v:x[1],ly:x[2],d:String(x[1]),emph:x[0]==='Freio',nav:x[0]==='Freio'?'recorte?k=rv17':null,pill:x[0]==='Freio'?['18 das 44 em rodotrens 2017','1 a 13 de dezembro · 44 OS de freio','recorte?k=rv17']:null})),{min:0,max:50,ticks:[0,10,20,30,40,50],fy:v=>String(v),unit:'falhas',ph}),table:!ph},
-      {t:'Km entre falhas por modelo e ano',w:()=>kefRank(0),p:()=>kefRank(1)}],
+      {t:'Km entre falhas, da meta à frota',w:()=>kBridge(0),p:()=>kBridge(1)}],
     rel:[['recorte?k=rv17','Rodotrens 2017 com falha de freio','11 rodotrens, 5 deles parados agora','a lista para agir','none'],['pecas?t=Rota Verde&lona=1','Faltas · Peças e estoque','Lona de freio faltou 6 vezes em Água Clara','a peça da falha de freio','fall'],['disp','Disponibilidade','Rota Verde em 88,2%, a mais baixa da frota','o efeito das falhas','dotplot']],
     et:'O km entre falhas aparece com 90 dias de km lido ou 20 falhas',eh:'Enquanto isso, a disponibilidade já vale',ei:'wrench'};};
 
