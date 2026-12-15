@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visão geral da OS · três modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.mut{color:hsl(var(--muted-foreground))}
+.grow{flex:1}
+.pg{display:flex;flex-direction:column;gap:12px}
+.card{border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));padding:14px 16px;min-width:0}
+.card h4{font:700 14px Sora;margin:0;display:flex;align-items:center;gap:8px}
+.card .hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cap{font:600 11px Inter;text-transform:uppercase;letter-spacing:.04em;color:hsl(var(--muted-foreground))}
+
+/* top: the approved strip, simplified */
+.strip{border:1px solid hsl(var(--primary)/.25);border-radius:12px;background:hsl(var(--primary-soft)/.45);display:flex;align-items:center;gap:16px;padding:12px 16px}
+.strip .pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font:600 13px Inter;white-space:nowrap}
+.strip .pill i{width:7px;height:7px;border-radius:99px;background:currentColor}
+.strip.done{background:hsl(var(--success-soft)/.5);border-color:hsl(var(--success)/.3)}.strip.done .pill{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.strip.queue{background:hsl(var(--warning-soft)/.5);border-color:hsl(var(--warning)/.3)}.strip.queue .pill{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.kpi{display:flex;flex-direction:column;gap:2px;font-size:12px;color:hsl(var(--muted-foreground))}.kpi b{font:700 14px Inter;color:hsl(var(--foreground))}
+.tabsr{display:flex;gap:4px;border-bottom:1px solid hsl(var(--border));overflow-x:auto}
+.tabsr span{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;font:500 13.5px Inter;color:hsl(var(--muted-foreground));white-space:nowrap;border-bottom:2px solid transparent}
+.tabsr span.on{color:hsl(var(--foreground));font-weight:600;border-color:hsl(var(--primary))}
+.tabsr i{font-style:normal;border-radius:99px;padding:0 7px;font:600 11.5px Inter;background:hsl(var(--muted))}
+
+/* shared bits */
+.row{display:flex;align-items:center;gap:10px;min-width:0}
+.ln{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid hsl(var(--border)/.7);font-size:13px;min-width:0}
+.ln:first-of-type{border-top:0}
+.ln .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln small{font-size:12px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:6px;font:600 11.5px Inter;white-space:nowrap;flex:none}
+.st.run{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.st.todo{background:hsl(var(--muted));color:hsl(var(--foreground)/.7)}
+.st.warn{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.st.bad{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))}
+.st.ok{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.lnk{font:600 12.5px Inter;color:hsl(var(--primary));white-space:nowrap}
+.grp{display:flex;align-items:center;gap:8px;margin:12px 0 2px;font:600 12.5px Inter}
+.grp:first-child{margin-top:0}
+.grp .n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;font:700 11px Inter;background:hsl(var(--muted))}
+.grp .n.warn{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}.grp .n.bad{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;font-size:13px}
+.facts>span{color:hsl(var(--muted-foreground));white-space:nowrap}
+.facts>b{font-weight:500;min-width:0}
+.quote{border-left:3px solid hsl(var(--border));padding:2px 0 2px 10px;font-size:13px;color:hsl(var(--foreground)/.85);font-style:italic;margin:0 0 10px}
+.whos{display:inline-flex}.whos .fx-ini{width:24px;height:24px;border-radius:7px;font-size:10px}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card))}
+.nums>div{padding:12px 14px;border-left:1px solid hsl(var(--border));display:flex;flex-direction:column;gap:3px;min-width:0}
+.nums>div:first-child{border-left:0}
+.nums span{font-size:12px;color:hsl(var(--muted-foreground))}
+.nums b{font:700 18px Sora;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nums b.warn{color:hsl(var(--warning-ink))}.nums b.bad{color:hsl(var(--danger-ink))}
+.nums small{font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ready{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:hsl(var(--success-soft)/.6);border:1px solid hsl(var(--success)/.3)}
+.ready b{font:700 15px Sora;color:hsl(var(--success-ink))}
+.bar{height:6px;border-radius:99px;background:hsl(var(--muted));overflow:hidden;flex:1}.bar u{display:block;height:100%;background:hsl(var(--primary));border-radius:99px}
+.bar.ok u{background:hsl(var(--success))}
+.soon{font-size:12px;color:hsl(var(--muted-foreground));border:1px dashed hsl(var(--border));border-radius:10px;padding:10px 12px}
+.new{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;background:hsl(var(--warning-soft));color:hsl(var(--warning-ink));font:600 10.5px Inter;margin-left:6px}
+
+/* V1 */
+.v1{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}
+.v1 .side{display:flex;flex-direction:column;gap:12px}
+/* V2 */
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tile{border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile span{font-size:12px;color:hsl(var(--muted-foreground))}
+.tile b{font:700 20px Sora;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile b.warn{color:hsl(var(--warning-ink))}.tile b.bad{color:hsl(var(--danger-ink))}
+.tile small{font-size:11.5px;color:hsl(var(--muted-foreground))}
+.v2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.front{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid hsl(var(--border)/.7);font-size:13px}
+.front:first-of-type{border-top:0}
+.front .pl{font:700 12px ui-monospace,monospace;background:hsl(var(--muted));border-radius:5px;padding:2px 6px;flex:none}
+.feed{display:flex;flex-direction:column}
+.ev{display:grid;grid-template-columns:44px 16px minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;font-size:13px}
+.ev time{font-size:12px;color:hsl(var(--muted-foreground));text-align:right;padding-top:1px}
+.ev i{width:9px;height:9px;border-radius:99px;margin-top:5px;background:hsl(var(--muted-foreground)/.5)}
+.ev i.run{background:hsl(var(--primary))}.ev i.warn{background:hsl(var(--warning))}.ev i.ok{background:hsl(var(--success))}
+/* V3 */
+.v3{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;align-items:start}
+.flow{position:relative;padding-left:26px}
+.flow:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:hsl(var(--border))}
+.step{position:relative;padding:0 0 16px}
+.step:last-child{padding-bottom:0}
+.step>.dot{position:absolute;left:-26px;top:1px;width:20px;height:20px;border-radius:99px;display:grid;place-items:center;background:hsl(var(--card));border:2px solid hsl(var(--border));color:hsl(var(--muted-foreground))}
+.step.ok>.dot{border-color:hsl(var(--success));color:hsl(var(--success))}
+.step.now>.dot{border-color:hsl(var(--primary));background:hsl(var(--primary));color:#fff}
+.step.todo>.dot{border-style:dashed}
+.step h5{margin:0 0 4px;font:600 13.5px Inter;display:flex;align-items:center;gap:8px}
+.step h5 small{font:500 12px Inter;color:hsl(var(--muted-foreground))}
+.step p{margin:0;font-size:13px;color:hsl(var(--foreground)/.8)}
+.step .box{border:1px solid hsl(var(--border));border-radius:10px;padding:6px 12px;margin-top:6px;background:hsl(var(--card))}
+.rail{display:flex;flex-direction:column;gap:10px}
+.rail .kv{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;padding:6px 0;border-top:1px solid hsl(var(--border)/.7)}
+.rail .kv:first-of-type{border-top:0}
+.rail .kv b{font:700 14px Sora;font-variant-numeric:tabular-nums}
+
+/* phone */
+.ph{display:flex;flex-direction:column;gap:10px;padding-bottom:20px}
+.ph .card{padding:12px 14px}
+.ph .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ph .nums>div{border-left:0;border-top:1px solid hsl(var(--border))}.ph .nums>div:nth-child(-n+2){border-top:0}.ph .nums>div:nth-child(even){border-left:1px solid hsl(var(--border))}
+.ph .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.phstrip{border:1px solid hsl(var(--primary)/.25);border-radius:12px;background:hsl(var(--primary-soft)/.45);padding:10px 12px;display:flex;align-items:center;gap:10px}
+/* points table */
+.pts{width:100%;border-collapse:collapse;font-size:13px;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:12px;overflow:hidden}
+.pts th{text-align:left;font:600 11px Inter;text-transform:uppercase;letter-spacing:.04em;color:hsl(var(--muted-foreground));background:hsl(var(--muted)/.45);padding:8px 12px}
+.pts td{padding:9px 12px;border-top:1px solid hsl(var(--border));vertical-align:top}
+.pts td:first-child{font-weight:600;white-space:nowrap}
+.have{color:hsl(var(--success-ink));font-weight:600;white-space:nowrap}.need{color:hsl(var(--warning-ink));font-weight:600;white-space:nowrap}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.legend div{border:1px solid hsl(var(--border));border-radius:10px;padding:10px 12px;font-size:13px;background:hsl(var(--card))}
+.legend b{display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Visão geral da OS · três modelos</h1>
+    <p>Hoje a aba Visão geral repete o que já está no topo (serviços e progresso), mostra "Em breve" em metade dos números e lista os serviços abertos que travam a liberação. O que o gerente precisa ao abrir uma OS é outra coisa: <b>o que falta para liberar o veículo</b> (serviço, peça e check-list), <b>por que ele entrou</b> (relato do motorista, parada, km) e <b>quanto já custou e trabalhou</b>. Quase tudo isso a OS já tem. A seção <b>Pontos levantados</b>, no fim, separa o que já existe do que precisa de dado novo. Os três modelos usam a mesma OS: o rodotrem 22209, em manutenção, com 7 serviços em três frentes, duas peças pendentes e uma falha do check-list sem decisão. Cada um tem também a OS <b>pronta para liberar</b> e a OS <b>ainda na fila</b>.</p>
+    <div class="meta"><span>Em escolha · 15/12/2026</span><span>Notebook e celular</span><span>OS → aba Visão geral</span></div>
+  </div>
+  <nav class="tabs"><a href="#v1"><b>V1</b> O que falta para liberar</a><a href="#v2"><b>V2</b> Números primeiro</a><a href="#v3"><b>V3</b> A história da OS</a><a href="#pontos">Pontos levantados</a></nav>
+
+  <section class="sc" id="v1"><h2><span class="tag">V1</span>O que falta para liberar · recomendado</h2>
+    <p class="why">A aba responde primeiro <b>"o que segura este veículo"</b>. O cartão grande junta, em grupos, tudo o que trava a liberação: serviços abertos (com a frente e quem está nele), peças que ainda não chegaram (para aprovar ou para entregar) e falhas do check-list sem decisão. Cada linha leva à ação. Quando não sobra nada, o cartão vira <b>"Pronta para liberar"</b> com o botão Concluir OS. Ao lado ficam a <b>Entrada</b> (relato, parada, km, origem) e <b>Quem está na OS agora</b>. Embaixo, a faixa de números: tempo parado, horas, mão de obra, peças e total. Custo só aparece para quem pode ver custo.</p>
+    <div class="states" data-for="v1"><button data-s="work" aria-pressed="true">Em manutenção</button><button data-s="ready" aria-pressed="false">Pronta para liberar</button><button data-s="queue" aria-pressed="false">Na fila</button><button data-s="nocost" aria-pressed="false">Sem permissão de custo</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="FU-000015 · Funilaria" title="22209" height="900"><div data-render="v1" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="v1" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="v2"><h2><span class="tag">V2</span>Números primeiro</h2>
+    <p class="why">Cinco números grandes no alto: tempo parado, serviços prontos, horas trabalhadas, peças entregues e custo até agora. Embaixo, à esquerda, o andamento de cada frente com a barra. À direita, a Entrada e a <b>Atividade recente</b>: os últimos acontecimentos da OS (começou, pausou, peça aprovada, serviço concluído). É bom para comparar uma OS com outra, mas o que trava a liberação fica espalhado entre a frente, a peça e o check-list.</p>
+    <div class="states" data-for="v2"><button data-s="work" aria-pressed="true">Em manutenção</button><button data-s="ready" aria-pressed="false">Pronta para liberar</button><button data-s="queue" aria-pressed="false">Na fila</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="FU-000015 · Funilaria" title="22209" height="900"><div data-render="v2" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="v2" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="v3"><h2><span class="tag">V3</span>A história da OS</h2>
+    <p class="why">A aba conta a OS em etapas, de cima para baixo: <b>parada</b> → <b>entrada no pátio</b> → <b>check-list</b> → <b>serviços</b> → <b>peças</b> → <b>liberação</b>. Cada etapa mostra o que aconteceu e, na etapa atual, o que falta. Os números ficam numa coluna à direita. É a leitura mais natural para quem chega sem contexto (o cliente, um supervisor de outro turno), mas ocupa mais altura e o que trava a liberação fica no meio da história.</p>
+    <div class="states" data-for="v3"><button data-s="work" aria-pressed="true">Em manutenção</button><button data-s="ready" aria-pressed="false">Pronta para liberar</button><button data-s="queue" aria-pressed="false">Na fila</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="FU-000015 · Funilaria" title="22209" height="980"><div data-render="v3" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="v3" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="pontos"><h2>Pontos levantados · vale para os três</h2>
+    <p class="why">O que a Visão geral pode mostrar e de onde vem. <span class="have">Já existe</span> quer dizer que a OS já traz o dado e só falta a tela. <span class="need">Dado novo</span> quer dizer que precisa gravar ou calcular algo antes. Esses itens aparecem nos modelos com a etiqueta <span class="new">dado novo</span>.</p>
+    <table class="pts">
+      <thead><tr><th>Ponto</th><th>Para quê</th><th>De onde vem</th></tr></thead>
+      <tbody>
+        <tr><td>O que trava a liberação</td><td>Serviços abertos por frente, peças que não chegaram (para aprovar ou entregar) e falhas do check-list sem decisão, num lugar só, cada um com a ação.</td><td class="have">Já existe · serviços, peças e resumo do check-list</td></tr>
+        <tr><td>Relato e diagnóstico</td><td>O que o motorista contou e o que a oficina achou. Hoje não aparece em lugar nenhum do detalhe.</td><td class="have">Já existe · relato e diagnóstico da OS</td></tr>
+        <tr><td>Parada</td><td>Motivo (quebra, acidente, check-list, pneu), onde o veículo parou e há quanto tempo está parado. É o número de disponibilidade.</td><td class="have">Já existe · parada da OS</td></tr>
+        <tr><td>Entrada</td><td>Km de entrada, cavalo que trouxe, transportadora, origem (manual, check-list, preventiva) e a OS de onde veio, se for continuação.</td><td class="have">Já existe · leitura de entrada, origem e OS de origem</td></tr>
+        <tr><td>Quem está na OS agora</td><td>As pessoas trabalhando, em qual serviço e desde quando.</td><td class="have">Já existe · designações ativas</td></tr>
+        <tr><td>Horas trabalhadas</td><td>Soma das sessões de trabalho de todos os serviços.</td><td class="have">Já existe · minutos trabalhados por serviço</td></tr>
+        <tr><td>Custo até agora</td><td>Mão de obra (horas × valor da hora) mais peças entregues pelo custo congelado. Só para quem pode ver custo.</td><td class="have">Já existe · custo de mão de obra e custo das peças</td></tr>
+        <tr><td>Atividade recente</td><td>Os últimos acontecimentos: mudanças de situação e pausas. Peças e sessões entram quando a aba Timeline existir.</td><td class="have">Em parte · transições da OS</td></tr>
+        <tr><td>Retorno</td><td>Se o veículo voltou com o mesmo problema há pouco tempo (mesmo componente nos últimos 30 dias). É o indicador de retrabalho.</td><td class="need">Dado novo · vínculo de retorno</td></tr>
+        <tr><td>Observações e fotos</td><td>Anotações da oficina e fotos do dano, para o cliente e para a próxima pessoa.</td><td class="need">Dado novo · observações da OS</td></tr>
+        <tr><td>Previsão de liberação</td><td>Quando o veículo deve sair. Hoje ninguém informa e o sistema não estima.</td><td class="need">Dado novo · previsão informada</td></tr>
+        <tr><td>Serviços externos</td><td>Serviço feito fora (retífica, tapeçaria), com fornecedor, nota e valor.</td><td class="need">Dado novo · módulo de serviço externo</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="legend">
+    <div><b>V1 · O que falta para liberar</b>A aba responde o que segura o veículo; entrada e números ao lado.</div>
+    <div><b>V2 · Números primeiro</b>Indicadores grandes, andamento por frente e atividade recente.</div>
+    <div><b>V3 · A história da OS</b>Da parada à liberação em etapas; números numa coluna.</div>
+  </div>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+const OPEN = [
+  ['Substituir lona de freio', 'PTK4C34', 'run', 'Em execução', [['André Lima', 'busy']], '1h 10min'],
+  ['Substituir kit da válvula niveladora', 'PTK4C34', 'warn', 'Esperando peça', [], ''],
+  ['Conferir folga de roda', 'PTK5C35', 'run', 'Em execução', [['Josué Santos', 'busy']], '25min'],
+  ['Conferir folga de roda', 'PTK6C36', 'todo', 'A fazer', [], ''],
+  ['Soldar travessa do assoalho', 'PTK5C35', 'todo', 'A fazer', [], ''],
+];
+const PARTS = [['Lona de freio 4707', '8 un', 'warn', 'Para aprovar', 'Aprovar'], ['Kit reparo válvula niveladora', '1 un', 'run', 'Aprovada · a entregar', 'Entregar']];
+const st = (tone, label) => `<span class="st ${tone}">${label}</span>`;
+const whos = (list) => (list.length ? `<span class="whos">${list.map(([n, s]) => F.initials(n, s)).join('')}</span>` : '');
+const plate = (p) => `<small style="font-family:ui-monospace,monospace">${p}</small>`;
+const STATE = {
+  work: { pill: 'Em manutenção há 6h 40min', cls: '', ring: [2, 7], open: OPEN, parts: PARTS, ck: 1, people: [['André Lima', 'Substituir lona de freio', '1h 10min'], ['Josué Santos', 'Conferir folga de roda', '25min']], nums: ['2d 4h', '6h 40min', 'R$ 412,50', 'R$ 1.280,00', 'R$ 1.692,50'] },
+  ready: { pill: 'Em manutenção há 11h 05min', cls: '', ring: [7, 7], open: [], parts: [], ck: 0, people: [], nums: ['2d 9h', '11h 05min', 'R$ 693,00', 'R$ 2.140,00', 'R$ 2.833,00'] },
+  queue: { pill: 'Na fila há 4h 50min', cls: 'queue', ring: [0, 7], open: OPEN.map((o) => [o[0], o[1], 'todo', 'A fazer', [], '']), parts: [], ck: 0, people: [], nums: ['4h 50min', '—', '—', '—', '—'] },
+};
+STATE.nocost = { ...STATE.work, nocost: 1 };
+const strip = (s) => `<div class="strip ${s.cls}"><span class="pill"><i></i>${s.pill}</span>${F.ring(s.ring[0], s.ring[1], 44)}<span class="kpi">Progresso<b>${s.ring[0]} de ${s.ring[1]} serviços</b></span><span class="grow"></span>${F.btn(s.cls === 'queue' ? 'Iniciar' : 'Pausar', { icon: s.cls === 'queue' ? 'play' : 'pause', variant: s.cls === 'queue' ? 'default' : 'outline' })}</div>`;
+const tabs = (s) => `<div class="tabsr"><span class="on">${I('file-text')}Visão geral</span><span>${I('wrench')}Serviços<i>${s.ring[0]}/${s.ring[1]}</i></span><span>${I('package')}Peças<i>${s.parts.length || ''}</i></span><span>${I('list-checks')}Checklist</span><span>${I('clock-counter-clockwise')}Histórico</span></div>`;
+const header = (s) => `${strip(s)}${tabs(s)}`;
+const svcLine = ([name, pl, tone, label, who, since]) => `<div class="ln">${plate(pl)}<span class="t">${name}</span>${whos(who)}${since ? `<small>${since}</small>` : ''}${st(tone, label)}</div>`;
+const partLine = ([name, qty, tone, label, act]) => `<div class="ln">${I('package', 's14 mut')}<span class="t">${name} <small>· ${qty}</small></span>${st(tone, label)}<span class="lnk">${act}</span></div>`;
+const ckLine = () => `<div class="ln">${I('list-checks', 's14 mut')}<span class="t">Lanterna traseira quebrada <small>· PTK6C36 · CK-000123</small></span>${st('bad', 'Sem decisão')}<span class="lnk">Decidir</span></div>`;
+const entry = (compact) => `<div class="card"><div class="hd"><h4>${I('sign-in')}Entrada</h4></div>
+  <p class="quote">"Puxando para a direita ao frear e barulho na roda traseira."</p>
+  <div class="facts"><span>Parada</span><b>Quebra · BR-277 km 104 · 13/12, 08:20</b><span>Km de entrada</span><b>285.400 · cavalo RTB7F30</b><span>Origem</span><b>Check-list CK-000123</b><span>Transportadora</span><b>JSL</b>${compact ? '' : '<span>Diagnóstico</span><b>Lona gasta no 2º eixo e folga no cubo</b>'}</div></div>`;
+const peopleCard = (s) => `<div class="card"><div class="hd"><h4>${I('users')}Na OS agora</h4></div>${s.people.length ? s.people.map(([n, svc, since]) => `<div class="ln">${F.initials(n, 'busy')}<span class="t"><b style="font-weight:600">${n}</b> <small>· ${svc}</small></span><small>há ${since}</small></div>`).join('') : '<span class="mut" style="font-size:13px">Ninguém trabalhando agora</span>'}</div>`;
+const NUMS = [['Parado há', 'desde a quebra'], ['Horas trabalhadas', 'em 7 serviços'], ['Mão de obra', 'horas × valor da hora'], ['Peças', 'entregues, custo congelado'], ['Custo até agora', 'mão de obra + peças']];
+const nums = (s) => `<div class="nums">${NUMS.map(([l, h], i) => {
+  const hidden = s.nocost && i >= 2;
+  return `<div><span>${l}</span><b class="${i === 0 ? 'warn' : ''}">${hidden ? '<span class="mut" style="font:500 13px Inter">sem permissão</span>' : s.nums[i]}</b><small>${h}</small></div>`;
+}).join('')}</div>`;
+const extras = () => `<div class="soon">${I('clock-counter-clockwise', 's14')} Retorno <span class="new">dado novo</span> · Observações e fotos <span class="new">dado novo</span> · Previsão de liberação <span class="new">dado novo</span></div>`;
+
+/* V1 */
+const blockers = (s) => {
+  if (!s.open.length && !s.parts.length && !s.ck) return `<div class="ready">${I('check-circle', 's24')}<span class="grow"><b>Pronta para liberar</b><span class="mut" style="display:block;font-size:13px">7 serviços concluídos, peças entregues e check-list decidido.</span></span>${F.btn('Concluir OS', { icon: 'check' })}</div>`;
+  const groups = [];
+  if (s.open.length) groups.push(`<div class="grp"><span class="n">${s.open.length}</span>Serviços abertos<span class="grow"></span><span class="lnk">Ver serviços</span></div>${s.open.map(svcLine).join('')}`);
+  if (s.parts.length) groups.push(`<div class="grp"><span class="n warn">${s.parts.length}</span>Peças que não chegaram<span class="grow"></span><span class="lnk">Ver peças</span></div>${s.parts.map(partLine).join('')}`);
+  if (s.ck) groups.push(`<div class="grp"><span class="n bad">${s.ck}</span>Falha do check-list sem decisão</div>${ckLine()}`);
+  return `<div class="card"><div class="hd"><h4>${I('lock-simple')}O que falta para liberar</h4><span class="grow"></span><small class="mut">${s.open.length + s.parts.length + s.ck} pendências</small></div>${groups.join('<div style="height:4px"></div>')}</div>`;
+};
+const renderV1 = (k, dev) => {
+  const s = STATE[k];
+  if (dev === 'phone') return `<div class="ph"><div class="phstrip ${s.cls}">${F.ring(s.ring[0], s.ring[1], 40)}<span class="kpi">${s.pill}<b>${s.ring[0]} de ${s.ring[1]} serviços</b></span></div>${blockers(s).replace(/<small style="font-family:ui-monospace,monospace">[^<]*<\/small>/g, '')}${nums(s)}${entry(true)}${peopleCard(s)}</div>`;
+  return `<div class="pg">${header(s)}<div class="v1">${blockers(s)}<div class="side">${entry()}${peopleCard(s)}</div></div>${nums(s)}${extras()}</div>`;
+};
+
+/* V2 */
+const TILES = (s) => [['Parado há', s.nums[0], 'warn', 'desde a quebra, 13/12'], ['Serviços prontos', `${s.ring[0]} de ${s.ring[1]}`, '', `${s.open.length} abertos`], ['Horas', s.nums[1], '', 'trabalhadas'], ['Peças', s.parts.length ? '1 de 3' : s.ring[0] ? '3 de 3' : '—', s.parts.length ? 'warn' : '', s.parts.length ? '2 sem chegar' : 'entregues'], ['Custo até agora', s.nums[4], '', 'mão de obra + peças']];
+const tiles = (s) => `<div class="tiles">${TILES(s).map(([l, v, c, h]) => `<div class="tile"><span>${l}</span><b class="${c}">${v}</b><small>${h}</small></div>`).join('')}</div>`;
+const FRONTS = [['1º', 'PTK4C34', [1, 3], 'André Lima'], ['2º', 'PTK5C35', [1, 3], 'Josué Santos'], ['3º', 'PTK6C36', [0, 1], '']];
+const frontsCard = (s) => `<div class="card"><div class="hd"><h4>${I('link-simple')}Andamento por frente</h4></div>${FRONTS.map(([p, pl, [d, t], who]) => {
+  const done = s.ring[0] === 7 ? t : s.ring[0] === 0 ? 0 : d;
+  return `<div class="front"><small class="mut">${p}</small><span class="pl">${pl}</span><span class="bar ${done === t ? 'ok' : ''}"><u style="width:${Math.round((done / t) * 100)}%"></u></span><small style="width:44px;text-align:right">${done}/${t}</small>${s.ring[0] && s.ring[0] < 7 && who ? whos([[who, 'busy']]) : '<span style="width:24px"></span>'}</div>`;
+}).join('')}${s.ck ? `<div class="ln" style="margin-top:6px">${I('list-checks', 's14 mut')}<span class="t">Check-list com 1 falha sem decisão</span><span class="lnk">Decidir</span></div>` : ''}</div>`;
+const EVENTS = { work: [['14:32', 'run', 'André começou <b>Substituir lona de freio</b>'], ['14:05', 'warn', 'Peça <b>Kit reparo válvula niveladora</b> aprovada'], ['13:40', '', 'Josué voltou da pausa <b>Refeição</b>'], ['11:20', 'ok', '<b>Trocar pastilha</b> concluído · PTK4C34'], ['08:00', 'run', 'OS iniciada no <b>Box 3</b> por Gestor Demo']], ready: [['16:48', 'ok', 'Último serviço concluído · <b>Soldar travessa</b>'], ['16:10', 'ok', 'Peça <b>Lona de freio 4707</b> entregue'], ['15:02', '', 'Falha do check-list descartada'], ['08:00', 'run', 'OS iniciada no <b>Box 3</b>']], queue: [['12:10', '', 'OS aberta por Gestor Demo · prioridade <b>Alta</b>'], ['12:08', '', 'Check-list <b>CK-000123</b> gerou 7 serviços']] };
+const feed = (k) => `<div class="card"><div class="hd"><h4>${I('clock-counter-clockwise')}Atividade recente</h4><span class="grow"></span><span class="lnk">Ver histórico</span></div><div class="feed">${EVENTS[k].map(([t, c, x]) => `<div class="ev"><time>${t}</time><i class="${c}"></i><span>${x}</span></div>`).join('')}</div></div>`;
+const renderV2 = (k, dev) => {
+  const s = STATE[k];
+  if (dev === 'phone') return `<div class="ph">${tiles(s)}${frontsCard(s)}${entry(true)}${feed(k)}</div>`;
+  return `<div class="pg">${header(s)}${tiles(s)}<div class="v2"><div style="display:flex;flex-direction:column;gap:12px">${frontsCard(s)}${entry()}</div>${feed(k)}</div>${extras()}</div>`;
+};
+
+/* V3 */
+const step = (cls, icon, title, when, body) => `<div class="step ${cls}"><span class="dot">${I(icon, 's12')}</span><h5>${title}<small>${when}</small></h5>${body}</div>`;
+const story = (k) => {
+  const s = STATE[k];
+  const svc = k === 'ready' ? ['ok', 'check', 'Serviços', '7 de 7 concluídos', '<p>Todos os serviços concluídos em 11h 05min de trabalho.</p>'] : k === 'queue' ? ['todo', 'wrench', 'Serviços', 'esperando box', '<p>7 serviços a fazer. A OS começa quando tiver box livre.</p>'] : ['now', 'wrench', 'Serviços', 'agora', `<p>2 de 7 concluídos · André e Josué trabalhando.</p><div class="box">${s.open.slice(0, 3).map(svcLine).join('')}<div class="ln"><span class="lnk">Ver os 5 abertos</span></div></div>`];
+  const parts = k === 'work' ? ['now', 'package', 'Peças', '2 sem chegar', `<div class="box">${s.parts.map(partLine).join('')}</div>`] : k === 'ready' ? ['ok', 'check', 'Peças', '3 entregues', '<p>3 itens entregues · R$ 2.140,00.</p>'] : ['todo', 'package', 'Peças', 'nenhuma pedida', '<p>Ainda nada pedido.</p>'];
+  const release = k === 'ready' ? ['now', 'flag-checkered', 'Liberação', 'pronta', `<div style="margin-top:6px">${F.btn('Concluir OS', { icon: 'check' })}</div>`] : ['todo', 'flag-checkered', 'Liberação', 'falta', `<p>${k === 'work' ? '5 serviços, 2 peças e 1 falha do check-list.' : 'Tudo pela frente.'}</p>`];
+  return `<div class="card"><div class="flow">
+    ${step('ok', 'warning', 'Parada', '13/12, 08:20', '<p>Quebra na BR-277 km 104. "Puxando para a direita ao frear e barulho na roda traseira."</p>')}
+    ${step('ok', 'sign-in', 'Entrada no pátio', '13/12, 15:40', '<p>Km 285.400 · cavalo RTB7F30 · JSL · aberta por Gestor Demo.</p>')}
+    ${step(k === 'work' ? 'now' : 'ok', 'list-checks', 'Check-list', k === 'work' ? '1 falha sem decisão' : 'decidido', k === 'work' ? `<div class="box">${ckLine()}</div>` : '<p>CK-000123 · 8 falhas, 7 viraram serviço.</p>')}
+    ${step(...svc)}${step(...parts)}${step(...release)}
+  </div></div>`;
+};
+const rail = (s) => `<div class="rail"><div class="card"><div class="hd"><h4>Números</h4></div>${NUMS.map(([l], i) => `<div class="kv"><span class="mut">${l}</span><b>${s.nums[i]}</b></div>`).join('')}</div>${peopleCard(s)}<div class="soon">Retorno <span class="new">dado novo</span><br>Observações e fotos <span class="new">dado novo</span></div></div>`;
+const renderV3 = (k, dev) => {
+  const s = STATE[k];
+  if (dev === 'phone') return `<div class="ph"><div class="phstrip ${s.cls}">${F.ring(s.ring[0], s.ring[1], 40)}<span class="kpi">${s.pill}<b>${s.ring[0]} de ${s.ring[1]} serviços</b></span></div>${story(k).replace(/<small style="font-family:ui-monospace,monospace">[^<]*<\/small>/g, '')}${nums(s)}</div>`;
+  return `<div class="pg">${header(s)}<div class="v3">${story(k)}${rail(s)}</div></div>`;
+};
+F.bind({ v1: renderV1, v2: renderV2, v3: renderV3 });
+</script>
+</body>
+</html>
