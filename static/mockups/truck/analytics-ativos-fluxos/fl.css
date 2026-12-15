@@ -324,3 +324,32 @@ html.navm .page{display:none}
 .flgrh b{font-weight:600}.flgrh span{color:hsl(var(--muted-foreground))}
 /* the accent bar is the row the screen talks about; the others stay neutral */
 .flk:not(.dot) .flkr:not(.emph) .flkt>i{background:hsl(var(--muted-foreground)/.35)}
+/* diverging bars from the goal line */
+.dv{display:flex;flex-direction:column;gap:2px}
+.dvr{display:grid;grid-template-columns:170px minmax(0,1fr) 200px 18px;align-items:center;gap:12px;padding:6px 6px;border-radius:10px;font-size:13.5px}
+.dv.ph .dvr{grid-template-columns:92px minmax(0,1fr) 74px 14px;gap:8px;font-size:13px}
+.dvr.clk{cursor:pointer}.dvr.clk:hover{background:hsl(var(--muted)/.55)}
+.dvr>.ic{color:hsl(var(--muted-foreground))}
+.dvt{position:relative;height:16px}
+.dvt::before{content:'';position:absolute;left:50%;top:-6px;bottom:-6px;border-left:1px dashed hsl(var(--muted-foreground))}
+.dvt i{position:absolute;top:2px;height:12px;border-radius:3px;background:hsl(var(--muted-foreground)/.35)}
+.dvr.lo .dvt i{background:hsl(var(--warning))}
+.dvr.subj .dvt i{background:hsl(var(--danger))}
+.dvr.subj .dvl{font-weight:600}
+.dvt em{position:absolute;top:0;font:600 11.5px Inter,sans-serif;font-style:normal;line-height:16px;white-space:nowrap;color:hsl(var(--muted-foreground))}
+.dvr.lo .dvt em{color:hsl(var(--warning-ink))}.dvr.subj .dvt em{color:hsl(var(--danger-ink))}
+.dvv{text-align:right;color:hsl(var(--muted-foreground));font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dvv small{display:block;font-size:11.5px}
+.dvh{padding-top:0;padding-bottom:10px}
+.dvh .dvt{height:18px}.dvh .dvt::before{top:14px;bottom:-12px}
+.dvh .dvt b{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font:600 11px Inter,sans-serif;color:hsl(var(--muted-foreground));white-space:nowrap}
+.dvh .dvt em{top:4px;font-weight:500;color:hsl(var(--muted-foreground))}
+.dvh .dvt em.l{right:calc(50% + 8px)}.dvh .dvt em.r{left:calc(50% + 8px)}
+.dv .flgrh{margin-top:10px}
+.dvh{padding-top:16px}
+.dvh .dvt b{top:-16px}
+.dvh .dvt em{top:2px}
+.dv.ph .dvr{grid-template-columns:minmax(0,1fr) auto 14px;grid-template-areas:"l v c" "t t c";row-gap:6px;column-gap:8px;padding:8px 4px}
+.dv.ph .dvl{grid-area:l}.dv.ph .dvv{grid-area:v}.dv.ph .dvt{grid-area:t}.dv.ph .dvr>.ic,.dv.ph .dvr>span:last-child{grid-area:c}
+.dv.ph .dvh{grid-template-areas:"t t t";padding-top:18px}
+.dv.ph .dvh .dvl,.dv.ph .dvh>span:not(.dvt){display:none}
