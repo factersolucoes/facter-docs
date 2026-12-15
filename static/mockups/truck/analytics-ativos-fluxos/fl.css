@@ -241,3 +241,16 @@ html.navm .page{display:none}
 .chart .yu{font:500 11px Inter;fill:hsl(var(--muted-foreground))}
 .flk .flku{align-self:end;font:500 11px Inter;color:hsl(var(--muted-foreground))}
 .flkuh{display:flex;justify-content:flex-end;padding:0 28px 2px 0;font:500 11px Inter;color:hsl(var(--muted-foreground))}
+/* type switch: neutral count badge, muted label when nothing is above age */
+.fltsw{margin:2px 0 10px}
+.fltsw span,.flchs span{display:inline-flex;align-items:center;gap:6px}
+.flcb{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;border-radius:999px;background:hsl(var(--muted));color:hsl(var(--foreground));font:600 11px Inter;font-variant-numeric:tabular-nums}
+.fltsw .on .flcb{background:hsl(var(--border))}
+.fltsw .flz,.flchs .flz{color:hsl(var(--muted-foreground))}
+.flchs{display:flex;gap:6px;overflow-x:auto;margin:2px -2px 10px;padding:0 2px 2px;scrollbar-width:none}
+.flchs span{flex:none;height:30px;padding:0 12px;border-radius:999px;background:hsl(var(--card));border:1px solid hsl(var(--border));font-size:13px;font-weight:500;cursor:pointer}
+.flchs span.on{background:hsl(var(--foreground));color:hsl(var(--background));border-color:transparent}
+.flchs span.on .flcb{background:hsl(var(--background)/.2);color:inherit}
+/* chart tooltip */
+.flttp{position:absolute;z-index:1000;max-width:300px;padding:8px 10px;border-radius:8px;background:hsl(var(--foreground));color:hsl(var(--background));font:500 12px/1.4 Inter;box-shadow:0 6px 18px hsl(0 0% 0%/.18);pointer-events:none}
+.chart [data-tip]{cursor:default}

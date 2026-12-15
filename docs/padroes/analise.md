@@ -38,6 +38,7 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
 - **A tabela abraça o conteúdo** (largura natural, até uns 880px), e a coluna da direita (320px, fixa ao rolar) leva um quadro que serve à decisão: nos ociosos, "Onde falta", com o que Ribas do Rio Pardo precisa e quais ociosos cobrem, e uma ação ("Realocar os 4 para Ribas"). Na lona, "Pedidos de lona" com o prazo por fornecedor. Sem um fato de decisão, não há quadro: a tabela fica centrada na largura de leitura, sem esticar. No celular o quadro vem antes da lista, compacto.
 - **Uma ação primária por tela, a concreta.** Quando o quadro ao lado traz a ação que resolve ("Pedir lona no Truck", "Realocar os 4 para Ribas"), ela é o único botão cheio. "Vamos agir", que só registra quem cuida e o que acompanhar, fica contornado. Onde já está: Ativos · fluxos, recorte da lona. Botão cheio nunca serve para "ver todos".
 - **O "ver todos" de um cartão é um rodapé dentro do cartão:** linha fina, link centralizado que diz o destino ("Ver os 23 cavalos ›", "Ver os 17 ativos ociosos ›"). Nunca botão solto abaixo do cartão, nem link no cabeçalho. Onde já está: Ativos · fluxos, Idade e renovação, Utilização e Disponibilidade.
+- **Um gráfico que muda de contexto por tipo usa o seletor segmentado no cartão,** embaixo do título, igual ao de Transportadora · Unidade · Tipo. Cada opção traz a contagem que importa num selo neutro ("Cavalo 23", "Rodotrem 6"); opção sem nada fica sem selo e com o rótulo apagado. Abre no tipo que mais pesa. A cor de alerta fica nos dados (as barras), nunca no selo. No celular, chips que rolam de lado, com o mesmo selo. Se o filtro do topo já escolheu um tipo, o seletor some. Onde já está: Ativos · fluxos, Idade e renovação.
 - **Linha de uma altura só:** a placa e o tipo na mesma linha, o tipo em cinza depois da placa.
 
 ## 3. Onde agir
@@ -165,9 +166,10 @@ Por que p.p.: o hub é lido por gestão e financeiro, onde "p.p." é o padrão e
   - meta tracejada, com o valor na ponta;
   - decisões marcadas com número;
   - tooltip escuro com os dois anos;
-  - "Ver como tabela";
+  - "Ver como tabela", porque a tabela traz os dois anos que a linha não escreve;
   - faixa da variação normal quando ajuda.
-- **Toda tela com dados oferece "Ver como tabela".** Clicar num gráfico filtra a página (com chip removível), e arrastar no tempo foca um período.
+- **"Ver como tabela" só quando a tabela mostra o que o gráfico não escreve:** linha no tempo com dois anos, pontos em que 2025 é só um traço, várias séries. Gráfico com todo valor escrito e nenhuma série escondida (barras da idade, com o número em cada barra) não tem a troca; a planilha sai em "Exportar planilha" da página. Onde já está: Ativos · fluxos.
+- **Clicar num gráfico filtra a página** (com chip removível), e arrastar no tempo foca um período.
 - **A tabela espelha o gráfico e troca no lugar.** "Ver como tabela" vira a tabela no mesmo cartão e o botão passa a "Ver como gráfico". No gráfico no tempo, uma linha por mês: Mês, os dois anos, Diferença (p.p. para porcentagem, % para valor, cor pelo significado e seta), a meta ou o contrato com alerta no mês fora dele e "O que aconteceu", com as faixas, decisões e pílulas do gráfico no mês em que começam. O mês aberto diz até que dia ("Dez · até o dia 13"). Números alinhados à direita com algarismos de mesma largura. "Baixar em Excel" no canto de cima, no padrão da seção 10. No celular, a tabela rola de lado com o Mês fixo. Onde já está: Disponibilidade da frota e Custo de manutenção por km, no mockup do hub.
 - **Estrelinha = o que o sistema encontrou ou respondeu** (insight, anotação, Perguntar); nunca em estado, botão comum ou novidade. Ícone de dica ou aviso comum é outro (ⓘ).
 - **Tamanho do insight, pelo alcance do que explica:**

@@ -1049,9 +1049,9 @@ const FALT=`06/12|Lona de freio 4707|Água Clara|Rota Verde|2|17
 const WAIT_PER_DAY=156/110;
 
 /* ---------- route labels, breadcrumb and context ---------- */
-const recLabel=(r,short)=>{const k=r.p.get('k');if(k==='cav23')return r.p.get('t')?`Cavalos acima da idade · ${r.p.get('t')}`:'Cavalos acima da idade';if(k==='rv17')return 'Rodotrens 2017 com falha de freio';if(k==='aet')return 'AETs que vencem em 15 dias';if(k==='ocio')return r.p.get('u')?`Ociosos · ${r.p.get('u')}`:'Ativos ociosos';
+const recLabel=(r,short)=>{const k=r.p.get('k');if(k==='cav23')return r.p.get('t')?`Acima da idade · ${r.p.get('t')}`:'Ativos acima da idade';if(k==='rv17')return 'Rodotrens 2017 com falha de freio';if(k==='aet')return 'AETs que vencem em 15 dias';if(k==='ocio')return r.p.get('u')?`Ociosos · ${r.p.get('u')}`:'Ativos ociosos';
   const t=r.p.get('t'),m=r.p.get('m');if(t&&m)return short?t:`${t} · ${MOT[m].toLowerCase()}`;if(t)return `${t} · parados agora`;if(m)return MOT[m];return 'Parados agora';};
-const recTitle=r=>{const k=r.p.get('k');if(k==='ocio')return 'Ativos ociosos';if(k==='cav23')return 'Cavalos acima da idade';if(k==='rv17')return 'Rodotrens 2017 com falha de freio';if(k==='aet')return 'AETs que vencem em 15 dias';const m=r.p.get('m');return m?MOT[m]:'Parados agora';};
+const recTitle=r=>{const k=r.p.get('k');if(k==='ocio')return 'Ativos ociosos';if(k==='cav23')return 'Ativos acima da idade';if(k==='rv17')return 'Rodotrens 2017 com falha de freio';if(k==='aet')return 'AETs que vencem em 15 dias';const m=r.p.get('m');return m?MOT[m]:'Parados agora';};
 const LBL={resumo:()=>'Ativos',disp:()=>'Disponibilidade',conf:()=>'Confiabilidade',idade:()=>'Idade e renovação',tam:()=>'Utilização e tamanho da frota',recorte:(r,prev)=>recLabel(r,prev&&prev.s==='disp'),ficha:r=>r.p.get('pl')||'SUZ4E21',pecas:()=>'Faltas',sistema:()=>'No Truck',andamento:()=>'Em andamento'};
 const labelOf=(r,prev)=>(LBL[r.s]||(()=>r.s))(r,prev);
 const chainOf=r=>{const out=[];let c=r,n=0;while(c&&n<8){out.unshift(c);const f=c.p.get('from');c=f?parseR(f):null;n++;}if(out[0].s!=='resumo')out.unshift(R0('resumo'));return out;};
@@ -1122,29 +1122,56 @@ const confO=(r,dev)=>{const ph=dev==='phone';const W=ph?360:1120,H=ph?200:240;
     et:'O km entre falhas aparece com 90 dias de km lido ou 20 falhas',eh:'Enquanto isso, a disponibilidade já vale',ei:'wrench'};};
 
 /* ---------- Idade e renovação ---------- */
-const AGEB=(()=>{const b89=CAV.filter(c=>c.ano>=2017),b9=CAV.filter(c=>c.ano<=2016);
-  const avg=xs=>Math.round(xs.reduce((t,c)=>t+c.par,0)/xs.length*10)/10,cnt=(xs,t)=>xs.filter(c=>c.t===t).length;
-  const young=[['0–1',3.6,22,3,2],['1–2',4.0,26,3,3],['2–3',4.4,28,2,3],['3–4',4.8,27,3,2],['4–5',5.3,25,2,3],['5–6',5.6,24,2,2],['6–7',6.4,21,3,2],['7–8',7.1,18,2,3]].map(x=>({l:x[0],v:x[1],n:x[2],rn:x[3],rv:x[4]}));
-  return young.concat([{l:'8–9',v:avg(b89),n:b89.length,rn:cnt(b89,'Rodo Norte'),rv:cnt(b89,'Rota Verde'),old:1},{l:'9+',v:avg(b9),n:b9.length,rn:cnt(b9,'Rodo Norte'),rv:cnt(b9,'Rota Verde'),old:1}]);})();
-const ageBand=l=>l==='9+'?'Cavalos com 9 anos ou mais':(([a,b])=>`Cavalos de ${a} a ${b} ${b==='1'?'ano':'anos'}`)(l.split('–'));
-const ageFull=l=>l==='0–1'?'Até 1 ano':l==='9+'?'9 anos ou mais':l.replace('–',' a ')+' anos';
-const ageTip=b=>{const o=b.n-b.rn-b.rv,parts=[['Rodo Norte',b.rn],['Rota Verde',b.rv],['outras',o]].filter(x=>x[1]>0).map(x=>`${x[0]} ${x[1]}`).join(', ');
-  return `${ageBand(b.l)}: ${PCT(b.v)} paradas corretivas em média, de 1º de janeiro a 13 de dezembro · ${b.n} cavalos (${parts})`;};
-const ageChart=ph=>{const W=ph?360:1120,H=ph?240:290,pl=ph?28:40,pb=28,pt=36,n=AGEB.length,bw=(W-pl-8)/n,max=10,y=v=>pt+(H-pt-pb)*(1-v/max);
-  let g=[0,2,4,6,8,10].map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${t}</text>`).join('');
-  AGEB.forEach((b,i)=>{const x=pl+i*bw,w=bw*(ph?.66:.56),cx=x+bw/2;
-    g+=`<g class="flab ${b.old?'old':''}"><title>${ageTip(b)}</title><rect x="${(cx-w/2).toFixed(1)}" y="${y(b.v).toFixed(1)}" width="${w.toFixed(1)}" height="${(y(0)-y(b.v)).toFixed(1)}" rx="3"/><text class="flabv" x="${cx.toFixed(1)}" y="${(y(b.v)-6).toFixed(1)}" text-anchor="middle">${PCT(b.v)}</text><text class="ax" x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle">${ph?b.l:ageFull(b.l)}</text></g>`;});
-  const lx=pl+8*bw;
+/* rodotrens above their renewal age (12 years): 3 Trans Ribas, 3 Própria */
+const ROD6=[['TRB1R12','Trans Ribas',2012,4,1.6],['TRB2R13','Trans Ribas',2013,4,1.4],['TRB3R14','Trans Ribas',2014,3,1.3],['SUZ9R12','Própria',2012,4,1.5],['SUZ8R13','Própria',2013,4,1.3],['SUZ7R14','Própria',2014,3,1.2]].map(x=>({pl:x[0],t:x[1],ano:x[2],par:x[3],cus:x[4],tipo:'Rodotrem'}));
+const OLD=CAV.map(c=>({...c,tipo:'Cavalo'})).concat(ROD6);
+const TPL={Cavalo:'cavalos',Rodotrem:'rodotrens',Bitrem:'bitrens',Dolly:'dollies',Carreta:'carretas'};
+const avgPar=xs=>Math.round(xs.reduce((t,c)=>t+c.par,0)/xs.length*10)/10;
+const byT=xs=>{const m={};xs.forEach(c=>{m[c.t]=(m[c.t]||0)+1;});return Object.entries(m);};
+const young=(labels,vals,counts,split)=>labels.map((l,i)=>({l,v:vals[i],n:counts[i],sp:split(counts[i],i)}));
+const AGET=(()=>{
+  const cav=young(['0–1','1–2','2–3','3–4','4–5','5–6','6–7','7–8'],[3.6,4.0,4.4,4.8,5.3,5.6,6.4,7.1],[22,26,28,27,25,24,21,18],(n,i)=>[['Rodo Norte',[3,3,2,3,2,2,3,2][i]],['Rota Verde',[2,3,3,2,3,2,2,3][i]]]);
+  const c89=OLD.filter(c=>c.tipo==='Cavalo'&&c.ano>=2017),c9=OLD.filter(c=>c.tipo==='Cavalo'&&c.ano<=2016);
+  const L2=['0–2','2–4','4–6','6–8','8–10','10–12'],imp=(vals,counts)=>young(L2,vals,counts,n=>[['Própria',Math.round(n/3)]]);
+  const r1214=ROD6.filter(c=>c.ano>=2013),r14=ROD6.filter(c=>c.ano<=2012);
+  const old=(l,xs)=>({l,v:xs.length?avgPar(xs):0,n:xs.length,sp:byT(xs),old:1});
+  return {
+    Cavalo:{renew:8,max:10,ticks:[0,2,4,6,8,10],b:cav.concat([old('8–9',c89),old('9+',c9)])},
+    Rodotrem:{renew:12,max:5,ticks:[0,1,2,3,4,5],b:imp([1.5,1.7,2.0,2.3,2.6,3.0],[30,32,28,26,24,34]).concat([old('12–14',r1214),old('14+',r14)])},
+    Bitrem:{renew:12,max:5,ticks:[0,1,2,3,4,5],b:imp([1.4,1.6,1.9,2.2,2.5,2.9],[22,24,20,20,18,16]).concat([old('12–14',[]),old('14+',[])])},
+    Dolly:{renew:12,max:5,ticks:[0,1,2,3,4,5],b:imp([1.2,1.4,1.6,1.8,2.1,2.4],[16,18,16,14,14,12]).concat([old('12–14',[]),old('14+',[])])},
+    Carreta:{renew:12,max:5,ticks:[0,1,2,3,4,5],b:imp([1.5,1.8,2.0,2.4,2.7,3.1],[12,12,10,10,10,10]).concat([old('12–14',[]),old('14+',[])])}};})();
+const TYPES=Object.keys(AGET);
+const aboveN=tp=>AGET[tp].b.filter(b=>b.old).reduce((a,b)=>a+b.n,0);
+const TOPTYPE=TYPES.slice().sort((a,b)=>aboveN(b)-aboveN(a))[0];
+const ageFull=l=>{if(l.endsWith('+'))return `${l.slice(0,-1)} anos ou mais`;const [a,b]=l.split('–');return a==='0'?`Até ${b} ${b==='1'?'ano':'anos'}`:`${a} a ${b} anos`;};
+const ageBand=(tp,l)=>{const P=TPL[tp][0].toUpperCase()+TPL[tp].slice(1);if(l.endsWith('+'))return `${P} com ${l.slice(0,-1)} anos ou mais`;const [a,b]=l.split('–');return `${P} de ${a} a ${b} ${b==='1'?'ano':'anos'}`;};
+const ageTip=(tp,b)=>{const named=b.sp.filter(x=>x[1]>0),rest=b.n-named.reduce((a,x)=>a+x[1],0),parts=named.map(x=>`${x[0]} ${x[1]}`).concat(rest>0?[`outras ${rest}`]:[]).join(', ');
+  return `${ageBand(tp,b.l)}: ${PCT(b.v)} paradas corretivas em média, de 1º de janeiro a 13 de dezembro · ${b.n} ${TPL[tp]} (${parts})`;};
+const ageChart=(ph,tp)=>{const T=AGET[tp],B=T.b,W=ph?360:1120,H=ph?240:290,pl=ph?28:40,pb=28,pt=36,n=B.length,bw=(W-pl-8)/n,y=v=>pt+(H-pt-pb)*(1-v/T.max);
+  let g=T.ticks.map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${t}</text>`).join('');
+  B.forEach((b,i)=>{const cx=pl+i*bw+bw/2,w=bw*(ph?.66:.56);
+    g+=`<g class="flab ${b.old?'old':''}" ${b.n?`data-tip="${ageTip(tp,b)}"`:''}>${b.n?`<rect x="${(cx-w/2).toFixed(1)}" y="${y(b.v).toFixed(1)}" width="${w.toFixed(1)}" height="${(y(0)-y(b.v)).toFixed(1)}" rx="3"/><text class="flabv" x="${cx.toFixed(1)}" y="${(y(b.v)-6).toFixed(1)}" text-anchor="middle">${PCT(b.v)}</text>`:''}${!b.n&&!ph?`<text class="ax" x="${cx.toFixed(1)}" y="${(y(0)-8).toFixed(1)}" text-anchor="middle">nenhum</text>`:''}<text class="ax" x="${cx.toFixed(1)}" y="${H-8}" text-anchor="middle">${ph?b.l:ageFull(b.l)}</text></g>`;});
+  const lx=pl+B.findIndex(b=>b.old)*bw;
   g+=`<text class="yu" x="${pl-22}" y="${pt-16}">paradas</text>`;
-  g+=`<line class="goal" x1="${lx}" x2="${lx}" y1="${pt-18}" y2="${H-pb}"/><text class="gl" x="${lx-6}" y="${pt-8}" text-anchor="end">Renovar aos 8 anos</text>`;
+  g+=`<line class="goal" x1="${lx}" x2="${lx}" y1="${pt-18}" y2="${H-pb}"/><text class="gl" x="${lx-6}" y="${pt-8}" text-anchor="end" data-tip="Idade de renovação definida em Metas e alertas">Renovar aos ${T.renew} anos</text>`;
   return `<svg class="chart flage" viewBox="0 0 ${W} ${H}">${g}</svg>${ph?'<div class="flaxl"><span>anos</span></div>':''}`;};
-const ageTbl=()=>tblN([['Idade'],['Cavalos','r'],['Média de paradas corretivas','r']],AGEB.map(b=>({c:[ageFull(b.l),String(b.n),PCT(b.v)],cls:b.old?'emph':''})));
-const idadeO=(r,dev)=>{const ph=dev==='phone',tab=r.p.get('tab')==='age';return {c:['23 cavalos passaram da idade de renovação e param 70% mais que os outros','14 deles são da Rodo Norte, de 2016 e 2017'],
+const typeSwitch=(r,on,ph)=>{const it=tp=>{const n=aboveN(tp);return `<span class="${tp===on?'on':''} ${n?'':'flz'}" ${nh(withP(r,{tp:tp===TOPTYPE?null:tp}))}>${tp}${n?`<b class="flcb">${n}</b>`:''}</span>`;};
+  return ph?`<div class="flchs">${TYPES.map(it).join('')}</div>`:`<div class="seg2 flseg fltsw">${TYPES.map(it).join('')}</div>`;};
+/* above the renewal age, by carrier and type */
+const OLDG=(()=>{const m=new Map();OLD.forEach(c=>{const k=c.t+'|'+c.tipo;if(!m.has(k))m.set(k,[]);m.get(k).push(c);});
+  return [...m].map(([k,xs])=>{const [t,tipo]=k.split('|'),anos=[...new Set(xs.map(c=>c.ano))].sort();return {t,tipo,n:xs.length,anos:anos.length===1?String(anos[0]):anos.length===2?`${anos[0]} e ${anos[1]}`:`${anos[0]} a ${anos[anos.length-1]}`,par:avgPar(xs),cus:Math.round(xs.reduce((a,c)=>a+c.cus,0))};}).sort((a,b)=>b.n-a.n);})();
+const OLDCUS=Math.round(OLD.reduce((a,c)=>a+c.cus,0));
+const idadeO=(r,dev)=>{const ph=dev==='phone',fixed=r.p.get('tipo'),tp=fixed||r.p.get('tp')||TOPTYPE;
+  const cav=OLD.filter(c=>c.tipo==='Cavalo').length,rod=OLD.filter(c=>c.tipo==='Rodotrem').length;
+  const sw=fixed?'':typeSwitch(r,tp,ph);
+  return {fb:fbA(null,fixed),c:[`${OLD.length} ativos passaram da idade de renovação: ${cav} cavalos e ${rod} rodotrens`,'Os cavalos acima de 8 anos param 70% mais que os outros cavalos'],
   k:[{n:'Idade média da frota',v:'6,1',u:'anos',tr:['up','5% vs 2025','Dezembro de 2025: 5,8 anos','d'],j:['m','Dentro da política de até 7 anos'],def:'Cavalos, carretas e dollies, pela data de compra',alt:[]},
-    {n:'Cavalos acima da idade de renovação',v:'23',u:'de 214',j:['d','<span>Tiram <b>0,7 p.p.</b> da disponibilidade</span>'],def:'',alt:[]},
-    {n:'Custo a mais desses cavalos',v:'R$ 61',u:'mil por mês',j:['d','Contra a média dos cavalos mais novos'],def:'',alt:[]}],
-  blocks:[{t:'Média de paradas corretivas por cavalo no ano',right:ph?'':`<span class="tbl-l" ${nh(withP(r,{tab:tab?null:'age'}))}>${I(tab?'chart-bar':'rows','s14')}${tab?'Ver como gráfico':'Ver como tabela'}</span>`,w:()=>tab?ageTbl():ageChart(ph),pt:'Média de paradas corretivas por cavalo no ano',p:()=>ageChart(1)},
-    {t:'Cavalos acima da idade por transportadora',foot:['Ver os 23 cavalos',nv('recorte?k=cav23')],w:()=>tblN([['Transportadora'],['Cavalos','r'],['Anos de fabricação'],['Média de paradas corretivas','r'],['Custo a mais por mês','r'],['','r']],[{c:['Rodo Norte','14','2016 e 2017','8,2','R$ 37 mil',I('caret-right','s14')],nav:'recorte?k=cav23&t=Rodo Norte',cls:'clk'},{c:['Rota Verde','9','2016 a 2018','8,9','R$ 24 mil',I('caret-right','s14')],nav:'recorte?k=cav23&t=Rota Verde',cls:'clk'}]),p:()=>plist([{a:'<b>Rodo Norte</b><span>14 cavalos</span>',b:'<span class="mut">2016 e 2017 · R$ 37 mil por mês</span>',nav:'recorte?k=cav23&t=Rodo Norte'},{a:'<b>Rota Verde</b><span>9 cavalos</span>',b:'<span class="mut">2016 a 2018 · R$ 24 mil por mês</span>',nav:'recorte?k=cav23&t=Rota Verde'}])}],
+    {n:'Ativos acima da idade de renovação',v:String(OLD.length),u:'de 668',j:['d',`<span>Os ${cav} cavalos tiram <b>0,7 p.p.</b> da disponibilidade</span>`],def:'Idade de renovação de cada tipo, definida em Metas e alertas',alt:[]},
+    {n:'Custo a mais desses ativos',v:'R$ '+OLDCUS,u:'mil por mês',j:['d','Contra a média dos mais novos do mesmo tipo'],def:'',alt:[]}],
+  blocks:[{t:'Média de paradas corretivas por ativo no ano',w:()=>sw+ageChart(ph,tp),pt:'Média de paradas corretivas por ativo no ano',p:()=>sw+ageChart(1,tp)},
+    {t:'Ativos acima da idade por transportadora',foot:[`Ver os ${OLD.length} ativos`,nv('recorte?k=cav23')],w:()=>tblN([['Transportadora'],['Tipo'],['Ativos','r'],['Anos de fabricação'],['Média de paradas corretivas','r'],['Custo a mais por mês','r'],['','r']],OLDG.map(g=>({c:[g.t,g.tipo,String(g.n),g.anos,PCT(g.par),`R$ ${g.cus} mil`,I('caret-right','s14')],nav:`recorte?k=cav23&t=${g.t}`,cls:'clk'}))),
+      p:()=>plist(OLDG.map(g=>({a:`<b>${g.t}</b><span>${g.n} ${TPL[g.tipo]}</span>`,b:`<span class="mut">${g.anos} · R$ ${g.cus} mil por mês</span>`,nav:`recorte?k=cav23&t=${g.t}`})))}],
   rel:[['disp?by=tipo','Disponibilidade por tipo','Cavalos em 90,9%, abaixo do contrato','o efeito na disponibilidade','bars'],['conf','Confiabilidade','Freio dos rodotrens 2017 lidera as panes','falha que cresce com a idade','surv'],['tam','Utilização e tamanho da frota','17 ativos ociosos em 4 unidades','renovar sem crescer a frota','cap']],
   et:'A renovação aparece com a data de compra de cada ativo',eh:'Importe a carteira com o ano e a data de compra',ea:'Importar carteira',ei:'calendar-blank'};};
 
@@ -1195,11 +1222,11 @@ const recO=(r,dev,st)=>{const k=r.p.get('k'),pr=parentOf(r),up=(pr||R0('resumo')
       nums:[[String(rows.length),'ociosos'],[`R$ ${Math.round(cost)} mil`,'por mês para manter'],[String(RIBAS_SHORT),'faltam em Ribas do Rio Pardo']],
       head:ociHead,act:null,group:u?null:o=>o.u,src:rows,row:o=>ociRow(o,max,false),noCaret:1,aside:ociAside(),
       empty:{t:'Nenhum ativo ocioso agora',h:'Tire um filtro para ver as outras unidades'}};}
-  if(k==='cav23'){const t=r.p.get('t');const rows=CAV.filter(c=>!t||c.t===t).sort((a,b)=>b.cus-a.cus);const tot=rows.reduce((a,c)=>a+c.cus,0);const max=Math.max(...CAV.map(c=>c.par));
-    return {chips:[['Cavalos acima da idade',up,'Cavalos com 8 anos ou mais, a idade de renovação da frota']].concat(t?[[t,withP(r,{t:null})]]:[]),
-      nums:[[String(rows.length),'cavalos'],[`R$ ${Math.round(tot)} mil`,'a mais por mês']].concat(t?[]:[['0,7 p.p.','a menos na disponibilidade']]),
+  if(k==='cav23'){const t=r.p.get('t');const rows=OLD.filter(c=>!t||c.t===t).sort((a,b)=>b.cus-a.cus);const tot=rows.reduce((a,c)=>a+c.cus,0);const max=Math.max(...OLD.map(c=>c.par));const one=new Set(rows.map(c=>c.tipo)).size===1;
+    return {chips:[['Acima da idade',up,'Acima da idade de renovação do tipo, definida em Metas e alertas: cavalo 8 anos, implementos 12 anos']].concat(t?[[t,withP(r,{t:null})]]:[]),
+      nums:[[String(rows.length),one?TPL[rows[0].tipo]:'ativos'],[`R$ ${Math.round(tot)} mil`,'a mais por mês']].concat(t?[]:[['0,7 p.p.','a menos na disponibilidade']]),
       head:[['Ativo','',170],['Paradas corretivas no ano','',240],['Custo a mais por mês','r',170]],group:t?null:c=>c.t,src:rows,
-      row:c=>({pl:c.pl,c:[recAt(c.pl,String(c.ano)),recBar(String(c.par),c.par,max),`R$ ${F1(c.cus)} mil`],a:`${plt(c.pl)}<span class="mut">${c.ano}</span>`,b:`<span class="mut">${c.par} paradas corretivas no ano · R$ ${F1(c.cus)} mil a mais por mês</span>`}),
+      row:c=>({pl:c.pl,c:[recAt(c.pl,one?String(c.ano):`${c.tipo} ${c.ano}`),recBar(String(c.par),c.par,max),`R$ ${F1(c.cus)} mil`],a:`${plt(c.pl)}<span class="mut">${one?c.ano:c.tipo+' '+c.ano}</span>`,b:`<span class="mut">${c.par} paradas corretivas no ano · R$ ${F1(c.cus)} mil a mais por mês</span>`}),
       act:'Vamos agir',acts2:nbtn('Simular a troca',nv('sistema?o=sim'),{grey:1,sm:1})};}
   if(k==='rv17'){const now=pl=>PAR.find(p=>p.pl===pl);const rows=R17.map(x=>({pl:x[0],t:x[1],n:x[2],ult:x[3],par:now(x[0])}));
     return {chips:[['Rodotrens 2017 com falha de freio',up,'Rodotrens de 2017 com uma falha de freio ou mais em 2026']],
@@ -1260,7 +1287,7 @@ const recScreen=(r,dev,st)=>{const o=recO(r,dev,st),ph=dev==='phone',visited=st=
 /* ---------- Ficha do ativo ---------- */
 const SUZ12=[95.1,94.2,92.8,93.6,91.0,88.4,87.2,85.0,83.1,79.4,74.6,61.5];
 const STOPS=[['04/12','Parado agora, 9 dias','Lona de freio, esperando peça','48213',1],['22/10','4 dias','Lona de freio','47102'],['03/09','2 dias','Pneu e rodagem','46310'],['14/06','3 dias','Suspensão','44821'],['21/03','1 dia','Freio, pane na estrada','42207']];
-const fichaScreen=(r,dev,st)=>{const pl=r.p.get('pl')||'SUZ4E21',ph=dev==='phone',oc=OCIO.find(x=>x.pl===pl),row=PAR.find(x=>x.pl===pl)||(oc&&{tipo:oc.tipo,ano:'2020',t:'Própria',u:oc.u,mot:'',dias:0,idle:oc.d})||{tipo:'Rodotrem',ano:'2017',t:'Rota Verde',u:'Água Clara',mot:'Esperando lona de freio',dias:9,os:'48213'};
+const fichaScreen=(r,dev,st)=>{const pl=r.p.get('pl')||'SUZ4E21',ph=dev==='phone',oc=OCIO.find(x=>x.pl===pl),old=OLD.find(x=>x.pl===pl),row=PAR.find(x=>x.pl===pl)||(old&&{tipo:old.tipo,ano:String(old.ano),t:old.t,u:old.t==='Trans Ribas'?'Ribas do Rio Pardo':'Três Lagoas',mot:'',dias:0})||(oc&&{tipo:oc.tipo,ano:'2020',t:'Própria',u:oc.u,mot:'',dias:0,idle:oc.d})||{tipo:'Rodotrem',ano:'2017',t:'Rota Verde',u:'Água Clara',mot:'Esperando lona de freio',dias:9,os:'48213'};
   const main=pl==='SUZ4E21';const sys=nbtn('Abrir no sistema',nv(`sistema?pl=${pl}`),{grey:1,sm:1,ic:'arrow-square-out'});
   const hdr=`<div class="isl p flfh"><div class="flfi"><span class="ib">${I('truck','s20')}</span><div class="flft">${plt(pl)}<b>${row.tipo} ${row.ano}</b><span class="mut">${row.t} · ${row.u}</span></div></div><div class="flfs">${row.dias?st_('d',`Parado há ${row.dias} dias · ${row.mot.replace('Esperando ','esperando ')}`):row.idle?st_('w',`Disponível, sem rodar há ${row.idle} dias`):st_('ok','Rodando')}${sys}</div></div>`;
   const ch=pinLine(lineM(ph?M12.map(m=>m[0]):M12,null,{w:ph?360:1120,h:ph?200:240,min:60,max:100,ticks:[60,70,80,90,100],fy:t=>t+'%',series:[{v:SUZ12,c:'ac'},{v:D26,c:'n2'}],ref:93,refLabel:'Contrato 93%',refPos:ph?'left':null}),{w:ph?360:1120,h:ph?200:240,n:12,min:60,max:100,at:9,v:SUZ12[9],pw:ph?200:330,t:ph?'2 paradas por lona':'2 paradas por lona de freio desde outubro',ly:ph?150:170});
@@ -1360,7 +1387,7 @@ const FLR0={
   flres:(s,dev,el)=>{const h=FR({ok:['resumo'],aberto:['resumo?open=1'],mes:['resumo?mes=10'],agir:['resumo?agir=rv'],feito:['resumo?acted=rv'],loading:['resumo',0,null]})(s,dev);if(s==='loading')return mk('ativos','resumo')+(dev==='phone'?phM(AV,'loading'):pageM('loading',AV));setTimeout(()=>el&&wireRes(el,R0('resumo')),0);return h;},
   fldisp:FR({ok:['disp'],u:['disp?by=u'],tipo:['disp?by=tipo'],loading:['disp','loading'],vazio:['disp','vazio'],perm:['disp','perm'],erro:['disp','erro'],primeiro:['disp','primeiro']}),
   flconf:FR({ok:['conf'],loading:['conf','loading'],vazio:['conf','vazio'],erro:['conf','erro'],primeiro:['conf','primeiro']}),
-  flidade:FR({ok:['idade'],tabela:['idade?tab=age'],loading:['idade','loading'],vazio:['idade','vazio'],erro:['idade','erro'],primeiro:['idade','primeiro']}),
+  flidade:FR({ok:['idade'],rod:['idade?tp=Rodotrem'],bit:['idade?tp=Bitrem'],tipo:['idade?tipo=Rodotrem'],loading:['idade','loading'],vazio:['idade','vazio'],erro:['idade','erro'],primeiro:['idade','primeiro']}),
   fltam:FR({ok:['tam'],tipo:['tam?by=tipo'],loading:['tam','loading'],vazio:['tam','vazio'],erro:['tam','erro'],primeiro:['tam','primeiro']}),
   flrec:FR({ok:[CH_RV],peca:['recorte?m=peca'],ocio:['recorte?k=ocio&from=tam'],cav:['recorte?k=cav23&t=Rodo Norte&from=idade'],rv17:['recorte?k=rv17&from=conf'],aet:['recorte?k=aet'],voltou:[CH_RV,'voltou'],vazio:['recorte?t=TransLeste&m=lona&from=disp'],loading:[CH_RV,'loading'],erro:[CH_RV,'erro']}),
   flficha:FR({ok:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV)],perm:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV),'perm'],primeiro:['ficha?pl=TRK5A10','primeiro'],loading:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV),'loading'],sis:['sistema?pl=SUZ4E21&from='+encodeURIComponent('ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV))]}),
@@ -1370,6 +1397,14 @@ const FLR0={
 /* docs frames: the Resumo also gets its destinations, so a click in a frame opens the prototype there */
 document.addEventListener('click',e=>{if(document.documentElement.classList.contains('navm'))return;const g=e.target.closest('[data-nav],[data-hash]');if(!g||!g.closest('fx-app'))return;e.preventDefault();e.stopPropagation();
   const app=g.closest('fx-app');const dev=app.getAttribute('device')==='phone'?'&dev=phone':'';const t=g.dataset.hash||g.dataset.nav;window.open(`index.html?nav=1${dev}#${t}`,'_blank');},true);
+
+/* chart tooltip: anchored above the hovered mark, in page coordinates */
+(()=>{let tt=null;const hide=()=>{if(tt){tt.remove();tt=null;}};
+  document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('.chart [data-tip]');if(!el){hide();return;}
+    hide();tt=document.createElement('div');tt.className='flttp';tt.textContent=el.getAttribute('data-tip');document.body.appendChild(tt);
+    const mk=el.querySelector('rect')||el,b=mk.getBoundingClientRect(),w=tt.offsetWidth,h=tt.offsetHeight;
+    tt.style.left=Math.max(8,Math.min(innerWidth-w-8,b.left+b.width/2-w/2))+scrollX+'px';tt.style.top=Math.max(8,b.top-h-10)+scrollY+'px';});
+  addEventListener('scroll',hide,true);})();
 
 /* ---------- navegar: the prototype, full screen, the route in the hash ---------- */
 const NAVQ=new URLSearchParams(location.search);
