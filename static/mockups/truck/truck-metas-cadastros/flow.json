@@ -4,11 +4,11 @@
   "lanes": [
     {
       "id": "tr",
-      "title": "Transportadora"
+      "title": "Transportadoras"
     },
     {
       "id": "of",
-      "title": "Oficina parceira"
+      "title": "Oficinas parceiras"
     },
     {
       "id": "tp",
@@ -20,28 +20,28 @@
     },
     {
       "id": "at",
-      "title": "Ficha do ativo"
+      "title": "Ficha do veículo"
     }
   ],
   "frames": [
     {
       "id": "tr-ok",
       "lane": "tr",
-      "label": "Com contrato",
+      "label": "Editar, com contrato",
       "frame": "trW",
       "state": "ok"
     },
     {
-      "id": "tr-hist",
+      "id": "tr-menu",
       "lane": "tr",
-      "label": "Histórico aberto",
+      "label": "Menu da linha",
       "frame": "trW",
-      "state": "hist"
+      "state": "menu"
     },
     {
       "id": "tr-edit",
       "lane": "tr",
-      "label": "Editando",
+      "label": "Mudando o contrato",
       "frame": "trW",
       "state": "edit"
     },
@@ -76,9 +76,16 @@
     {
       "id": "tr-perm",
       "lane": "tr",
-      "label": "Só leitura",
+      "label": "Sem permissão",
       "frame": "trW",
       "state": "perm"
+    },
+    {
+      "id": "tr-lista",
+      "lane": "tr",
+      "label": "Como está hoje",
+      "frame": "trW",
+      "state": "lista"
     },
     {
       "id": "tr-p",
@@ -90,14 +97,14 @@
     {
       "id": "of-ok",
       "lane": "of",
-      "label": "Ficha",
+      "label": "Editar",
       "frame": "ofW",
       "state": "ok"
     },
     {
       "id": "of-edit",
       "lane": "of",
-      "label": "Editando o contrato",
+      "label": "Mudando o contrato",
       "frame": "ofW",
       "state": "edit"
     },
@@ -107,13 +114,6 @@
       "label": "Salvo",
       "frame": "ofW",
       "state": "saved"
-    },
-    {
-      "id": "of-sem",
-      "lane": "of",
-      "label": "Sem contrato",
-      "frame": "ofW",
-      "state": "sem"
     },
     {
       "id": "of-lista",
@@ -134,26 +134,26 @@
       "lane": "of",
       "label": "Celular",
       "frame": "ofP",
-      "state": "ok"
+      "state": "edit"
     },
     {
       "id": "tp-ok",
       "lane": "tp",
-      "label": "Com valores",
+      "label": "Lista",
       "frame": "tpW",
       "state": "ok"
     },
     {
-      "id": "tp-hist",
+      "id": "tp-view",
       "lane": "tp",
-      "label": "Histórico aberto",
+      "label": "Editar",
       "frame": "tpW",
-      "state": "hist"
+      "state": "view"
     },
     {
       "id": "tp-edit",
       "lane": "tp",
-      "label": "Editando a hora parada",
+      "label": "Mudando a hora parada",
       "frame": "tpW",
       "state": "edit"
     },
@@ -174,23 +174,44 @@
     {
       "id": "bs-ok",
       "lane": "bs",
-      "label": "Com reserva",
+      "label": "Como está hoje",
       "frame": "bsW",
       "state": "ok"
     },
     {
-      "id": "bs-hist",
+      "id": "bs-menu",
       "lane": "bs",
-      "label": "Histórico aberto",
+      "label": "Menu da linha",
       "frame": "bsW",
-      "state": "hist"
+      "state": "menu"
+    },
+    {
+      "id": "bs-view",
+      "lane": "bs",
+      "label": "Editar",
+      "frame": "bsW",
+      "state": "view"
     },
     {
       "id": "bs-edit",
       "lane": "bs",
-      "label": "Editando a reserva",
+      "label": "Mudando a reserva",
       "frame": "bsW",
       "state": "edit"
+    },
+    {
+      "id": "bs-saved",
+      "lane": "bs",
+      "label": "Salvo",
+      "frame": "bsW",
+      "state": "saved"
+    },
+    {
+      "id": "bs-err",
+      "lane": "bs",
+      "label": "Data antes da reserva atual",
+      "frame": "bsW",
+      "state": "err"
     },
     {
       "id": "bs-p",
@@ -202,30 +223,30 @@
     {
       "id": "at-ok",
       "lane": "at",
-      "label": "Na reserva",
+      "label": "Resumo",
       "frame": "atW",
       "state": "ok"
     },
     {
-      "id": "at-hist",
-      "lane": "at",
-      "label": "Histórico aberto",
-      "frame": "atW",
-      "state": "hist"
-    },
-    {
       "id": "at-edit",
       "lane": "at",
-      "label": "Trocando a oficina",
+      "label": "Trocar a oficina",
       "frame": "atW",
       "state": "edit"
     },
     {
       "id": "at-reserva",
       "lane": "at",
-      "label": "Tirando da reserva",
+      "label": "Tirar da reserva",
       "frame": "atW",
       "state": "reserva"
+    },
+    {
+      "id": "at-saved",
+      "lane": "at",
+      "label": "Salvo",
+      "frame": "atW",
+      "state": "saved"
     },
     {
       "id": "at-p",

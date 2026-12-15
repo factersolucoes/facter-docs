@@ -1,37 +1,41 @@
 {
-  "generatedAt": "2026-12-15T22:21:35.246Z",
+  "generatedAt": "2026-12-15T23:16:11.201Z",
   "frames": {
     "tr-ok": {
       "width": 1440,
-      "height": 900
+      "height": 1100
     },
-    "tr-hist": {
+    "tr-menu": {
       "width": 1440,
-      "height": 900
+      "height": 1100
     },
     "tr-edit": {
       "width": 1440,
-      "height": 900
+      "height": 1100
     },
     "tr-saving": {
       "width": 1440,
-      "height": 900
+      "height": 1100
     },
     "tr-saved": {
       "width": 1440,
-      "height": 900
+      "height": 1100
     },
     "tr-sem": {
       "width": 1440,
-      "height": 900
+      "height": 1100
     },
     "tr-err": {
       "width": 1440,
-      "height": 900
+      "height": 1100
     },
     "tr-perm": {
       "width": 1440,
-      "height": 900
+      "height": 1100
+    },
+    "tr-lista": {
+      "width": 1440,
+      "height": 1100
     },
     "tr-p": {
       "width": 414,
@@ -39,27 +43,23 @@
     },
     "of-ok": {
       "width": 1440,
-      "height": 900
+      "height": 1150
     },
     "of-edit": {
       "width": 1440,
-      "height": 900
+      "height": 1150
     },
     "of-saved": {
       "width": 1440,
-      "height": 900
-    },
-    "of-sem": {
-      "width": 1440,
-      "height": 900
+      "height": 1150
     },
     "of-lista": {
       "width": 1440,
-      "height": 900
+      "height": 1150
     },
     "of-nova": {
       "width": 1440,
-      "height": 900
+      "height": 1150
     },
     "of-p": {
       "width": 414,
@@ -67,19 +67,19 @@
     },
     "tp-ok": {
       "width": 1440,
-      "height": 800
+      "height": 900
     },
-    "tp-hist": {
+    "tp-view": {
       "width": 1440,
-      "height": 800
+      "height": 900
     },
     "tp-edit": {
       "width": 1440,
-      "height": 800
+      "height": 900
     },
     "tp-vazio": {
       "width": 1440,
-      "height": 800
+      "height": 900
     },
     "tp-p": {
       "width": 414,
@@ -87,15 +87,27 @@
     },
     "bs-ok": {
       "width": 1440,
-      "height": 700
+      "height": 1080
     },
-    "bs-hist": {
+    "bs-menu": {
       "width": 1440,
-      "height": 700
+      "height": 1080
+    },
+    "bs-view": {
+      "width": 1440,
+      "height": 1080
     },
     "bs-edit": {
       "width": 1440,
-      "height": 700
+      "height": 1080
+    },
+    "bs-saved": {
+      "width": 1440,
+      "height": 1080
+    },
+    "bs-err": {
+      "width": 1440,
+      "height": 1080
     },
     "bs-p": {
       "width": 414,
@@ -103,23 +115,23 @@
     },
     "at-ok": {
       "width": 1440,
-      "height": 900
-    },
-    "at-hist": {
-      "width": 1440,
-      "height": 900
+      "height": 1120
     },
     "at-edit": {
       "width": 1440,
-      "height": 900
+      "height": 1120
     },
     "at-reserva": {
       "width": 1440,
-      "height": 900
+      "height": 1120
+    },
+    "at-saved": {
+      "width": 1440,
+      "height": 1120
     },
     "at-p": {
       "width": 414,
-      "height": 1324
+      "height": 2074
     }
   }
 }

@@ -4,61 +4,62 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metas nos cadastros do Truck</title>
 <link rel="stylesheet" href="../_kit/kit.css">
-<link rel="stylesheet" href="cad.css?v=1">
+<link rel="stylesheet" href="cad.css?v=2">
 </head>
 <body>
 <div class="page">
   <div class="lead">
     <h1>Metas nos cadastros do Truck</h1>
-    <p>Cada valor mora num lugar só. O contrato é da transportadora e da oficina, os custos são do tipo de ativo, a reserva planejada é da base e a reserva e a oficina responsável são do ativo. <b>Metas e alertas</b>, no Analytics, lista e edita esses mesmos valores, com o mesmo jeito de editar: no lugar, com a data de início, quem mudou e o histórico. <a href="../analytics-ativos-fluxos/index.html#metas">Ver Metas e alertas</a></p>
+    <p>Cada valor mora num lugar só: o contrato na transportadora e na oficina parceira, os custos no tipo de ativo, a reserva planejada na base, a reserva e a oficina responsável no veículo. <b>As telas que já existem ficam como estão</b> (copiadas do produto em 15/12/2026). Só entra o que é novo, marcado com <b>novo</b>, no mesmo diálogo de editar que cada tela já usa e com o histórico de Definir transportadora. <a href="../analytics-ativos-fluxos/index.html#metas">Metas e alertas</a>, no Analytics, lista e edita esses mesmos valores.</p>
     <div class="meta"><span>Em revisão · 15/12/2026</span><span>Notebook 1440 e celular 390</span><span>Só tokens do tema Truck, claro e escuro</span></div>
   </div>
-  <section class="sc" id="tr"><h2><span class="tag">1</span>Transportadora · contrato de disponibilidade</h2>
-    <p class="why">A ficha da transportadora ganha o bloco do contrato. É o mesmo valor que Metas e alertas lista: mudar aqui ou lá dá no mesmo, com a data de início e o histórico.</p>
-    <div class="states" data-for="tr"><div class="sgr"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Com contrato</button><button data-s="hist" aria-pressed="false">Histórico aberto</button><button data-s="edit" aria-pressed="false">Editando</button><button data-s="saving" aria-pressed="false">Salvando</button><button data-s="saved" aria-pressed="false">Salvo</button><button data-s="sem" aria-pressed="false">Sem contrato</button></div><div class="sgr"><span class="sgl">E se não der</span><button data-s="err" aria-pressed="false">Data antes do contrato atual</button><button data-s="perm" aria-pressed="false">Só leitura</button></div></div>
+  <section class="sc" id="tr"><h2><span class="tag">1</span>Transportadoras · contrato de disponibilidade</h2>
+    <p class="why">A tela de Transportadoras fica como está. O diálogo Editar ganha a seção Contrato de disponibilidade, depois de Empresa e Contato. Mudar o contrato pede "Vale a partir de" e mostra "Como fica o histórico", o mesmo componente de Definir transportadora.</p>
+    <div class="states" data-for="tr"><div class="sgr"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Editar, com contrato</button><button data-s="menu" aria-pressed="false">Menu da linha</button><button data-s="edit" aria-pressed="false">Mudando o contrato</button><button data-s="saving" aria-pressed="false">Salvando</button><button data-s="saved" aria-pressed="false">Salvo</button><button data-s="sem" aria-pressed="false">Sem contrato</button></div><div class="sgr"><span class="sgl">E se não der</span><button data-s="err" aria-pressed="false">Data antes do contrato atual</button><button data-s="perm" aria-pressed="false">Sem permissão</button></div><div class="sgr"><span class="sgl">Lista</span><button data-s="lista" aria-pressed="false">Como está hoje</button></div></div>
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app device="web" frame="trW" section="none" console eyebrow="Transportadoras" title="Rota Verde" width="1440" height="900"><div data-render="tr"></div></fx-app></div>
-    <div class="dv"><div class="devlabel">Celular · 390</div><fx-app device="phone" frame="trP" section="none" console eyebrow="Transportadoras" title="Rota Verde" height="1300"><div data-render="tr" data-device="phone"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app device="web" frame="trW" section="none" crumb="Transportadoras" width="1440" height="1100"><div data-render="tr"></div></fx-app></div>
+    <div class="dv"><div class="devlabel">Celular · 390</div><fx-app device="phone" frame="trP" section="none" height="1300"><div data-render="tr" data-device="phone"></div></fx-app></div></div>
   </section>
-  <section class="sc" id="of"><h2><span class="tag">2</span>Oficina parceira</h2>
-    <p class="why">Cadastro novo e mínimo: nome obrigatório, cidade e telefone. A ficha tem o contrato, datado como o da transportadora, e quantos ativos ela mantém, com o link para a lista. Quem escolhe a oficina de cada ativo é a ficha do ativo.</p>
-    <div class="states" data-for="of"><div class="sgr"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Ficha</button><button data-s="edit" aria-pressed="false">Editando o contrato</button><button data-s="saved" aria-pressed="false">Salvo</button><button data-s="sem" aria-pressed="false">Sem contrato</button><button data-s="lista" aria-pressed="false">Lista</button><button data-s="nova" aria-pressed="false">Cadastrar</button></div></div>
+  <section class="sc" id="of"><h2><span class="tag">2</span>Oficinas parceiras · cadastro novo</h2>
+    <p class="why">Igual a Transportadoras: lista com abas e busca, Cadastrar e Editar em diálogo. Só o nome é obrigatório. O contrato tem o mesmo histórico. Quantos ativos ela mantém vem da ficha de cada ativo, com o link para a lista.</p>
+    <div class="states" data-for="of"><div class="sgr"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Editar</button><button data-s="edit" aria-pressed="false">Mudando o contrato</button><button data-s="saved" aria-pressed="false">Salvo</button><button data-s="lista" aria-pressed="false">Lista</button><button data-s="nova" aria-pressed="false">Cadastrar</button></div></div>
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app device="web" frame="ofW" section="none" console eyebrow="Oficinas parceiras" title="Vale das Carretas" width="1440" height="900"><div data-render="of"></div></fx-app></div>
-    <div class="dv"><div class="devlabel">Celular · 390</div><fx-app device="phone" frame="ofP" section="none" console eyebrow="Oficinas parceiras" title="Vale das Carretas" height="1300"><div data-render="of" data-device="phone"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app device="web" frame="ofW" section="none" crumb="Oficinas parceiras" width="1440" height="1150"><div data-render="of"></div></fx-app></div>
+    <div class="dv"><div class="devlabel">Celular · 390</div><fx-app device="phone" frame="ofP" section="none" height="1300"><div data-render="of" data-device="phone"></div></fx-app></div></div>
   </section>
   <section class="sc" id="tp"><h2><span class="tag">3</span>Configurações · Tipos de ativo</h2>
-    <p class="why">Renovar aos, hora parada e para manter por mês, por tipo. Os tipos vêm dos ativos cadastrados. Cada linha tem a data e o histórico.</p>
-    <div class="states" data-for="tp"><div class="sgr"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Com valores</button><button data-s="hist" aria-pressed="false">Histórico aberto</button><button data-s="edit" aria-pressed="false">Editando a hora parada</button></div><div class="sgr"><span class="sgl">Estados</span><button data-s="vazio" aria-pressed="false">Sem tipo de ativo</button></div></div>
+    <p class="why">Seção nova em Configurações, no mesmo formato de Tipos de manutenção: tabela com busca e Editar em diálogo. Os tipos vêm dos ativos cadastrados, por isso não há "Novo tipo".</p>
+    <div class="states" data-for="tp"><div class="sgr"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Lista</button><button data-s="view" aria-pressed="false">Editar</button><button data-s="edit" aria-pressed="false">Mudando a hora parada</button></div><div class="sgr"><span class="sgl">Estados</span><button data-s="vazio" aria-pressed="false">Sem tipo de ativo</button></div></div>
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app device="web" frame="tpW" section="settings" console eyebrow="Configurações" title="Tipos de ativo" width="1440" height="800"><div data-render="tp"></div></fx-app></div>
-    <div class="dv"><div class="devlabel">Celular · 390</div><fx-app device="phone" frame="tpP" section="settings" console eyebrow="Configurações" title="Tipos de ativo" height="1300"><div data-render="tp" data-device="phone"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app device="web" frame="tpW" section="settings" crumb="Configurações" width="1440" height="900"><div data-render="tp"></div></fx-app></div>
+    <div class="dv"><div class="devlabel">Celular · 390</div><fx-app device="phone" frame="tpP" section="settings" height="1300"><div data-render="tp" data-device="phone"></div></fx-app></div></div>
   </section>
   <section class="sc" id="bs"><h2><span class="tag">4</span>Configurações · Bases e boxes</h2>
-    <p class="why">A lista de bases ganha a coluna Reserva planejada, editada no lugar, com a data.</p>
-    <div class="states" data-for="bs"><div class="sgr"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Com reserva</button><button data-s="hist" aria-pressed="false">Histórico aberto</button><button data-s="edit" aria-pressed="false">Editando a reserva</button></div></div>
+    <p class="why">A tela de Bases e boxes fica como está. O diálogo Editar ganha a Reserva planejada, com o mesmo seletor de número do cadastro de boxes, a data de início e o histórico. O menu da linha diz que Editar também muda a reserva.</p>
+    <div class="states" data-for="bs"><div class="sgr"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Como está hoje</button><button data-s="menu" aria-pressed="false">Menu da linha</button><button data-s="view" aria-pressed="false">Editar</button><button data-s="edit" aria-pressed="false">Mudando a reserva</button><button data-s="saved" aria-pressed="false">Salvo</button></div><div class="sgr"><span class="sgl">E se não der</span><button data-s="err" aria-pressed="false">Data antes da reserva atual</button></div></div>
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app device="web" frame="bsW" section="settings" console eyebrow="Configurações" title="Bases e boxes" width="1440" height="700"><div data-render="bs"></div></fx-app></div>
-    <div class="dv"><div class="devlabel">Celular · 390</div><fx-app device="phone" frame="bsP" section="settings" console eyebrow="Configurações" title="Bases e boxes" height="1300"><div data-render="bs" data-device="phone"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app device="web" frame="bsW" section="settings" crumb="Configurações" width="1440" height="1080"><div data-render="bs"></div></fx-app></div>
+    <div class="dv"><div class="devlabel">Celular · 390</div><fx-app device="phone" frame="bsP" section="settings" height="1300"><div data-render="bs" data-device="phone"></div></fx-app></div></div>
   </section>
-  <section class="sc" id="at"><h2><span class="tag">5</span>Ficha do ativo · reserva e oficina responsável</h2>
-    <p class="why">No Resumo do ativo, o bloco Na operação diz se ele está na reserva da base e qual oficina responde por ele, cada um desde uma data e com histórico.</p>
-    <div class="states" data-for="at"><div class="sgr"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Na reserva</button><button data-s="hist" aria-pressed="false">Histórico aberto</button><button data-s="edit" aria-pressed="false">Trocando a oficina</button><button data-s="reserva" aria-pressed="false">Tirando da reserva</button></div></div>
+  <section class="sc" id="at"><h2><span class="tag">5</span>Ficha do veículo · reserva e oficina responsável</h2>
+    <p class="why">O Resumo do veículo fica como está. Na coluna da direita, embaixo de O que vem, entra o bloco Na operação. Trocar e Tirar abrem o mesmo diálogo de Definir transportadora: a partir de quando e como fica o histórico.</p>
+    <div class="states" data-for="at"><div class="sgr"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Resumo</button><button data-s="edit" aria-pressed="false">Trocar a oficina</button><button data-s="reserva" aria-pressed="false">Tirar da reserva</button><button data-s="saved" aria-pressed="false">Salvo</button></div></div>
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app device="web" frame="atW" section="vehicles" console eyebrow="Veículos" title="SUZ1P11" width="1440" height="900"><div data-render="at"></div></fx-app></div>
-    <div class="dv"><div class="devlabel">Celular · 390</div><fx-app device="phone" frame="atP" section="vehicles" console eyebrow="Veículos" title="SUZ1P11" height="1300"><div data-render="at" data-device="phone"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app device="web" frame="atW" section="vehicles" crumb="Veículos  ›  SUZ1P11" width="1440" height="1120"><div data-render="at"></div></fx-app></div>
+    <div class="dv"><div class="devlabel">Celular · 390</div><fx-app device="phone" frame="atP" section="vehicles" height="2050"><div data-render="at" data-device="phone"></div></fx-app></div></div>
   </section>
 
   <section class="sc" id="decidido"><h2><span class="tag">D</span>O que fica decidido</h2>
-    <div class="why2"><div class="box" style="grid-column:1/-1"><ol>
-      <li><b>Um valor, um dono.</b> O cadastro a que o valor pertence guarda o valor. Metas e alertas mostra e edita o mesmo valor, e cada linha leva ao cadastro dele.</li>
-      <li><b>Mesmo jeito de editar nos dois lugares:</b> no lugar, com "Vale a partir de", e o valor anterior vai para o histórico com quem mudou.</li>
-      <li><b>Oficina parceira é um cadastro novo,</b> mínimo: só o nome é obrigatório. Os ativos que ela mantém vêm da ficha de cada ativo.</li>
-      <li><b>A permissão é a mesma nos dois lugares:</b> alterar contrato, custo por tipo, reserva e oficina responsável pede a permissão de gerenciar metas. Os outros dados da ficha seguem a permissão de cadastro de hoje.</li>
+    <div class="why2"><div class="box"><ol>
+      <li><b>Um valor, um dono.</b> O cadastro a que o valor pertence guarda o valor. Metas e alertas mostra e edita o mesmo valor, e o nome de cada linha abre o cadastro dele.</li>
+      <li><b>Tela que existe não muda de jeito.</b> O valor novo entra no diálogo Editar que a tela já tem. Na ficha do veículo, num bloco novo do Resumo.</li>
+      <li><b>Valor datado usa o histórico de Definir transportadora:</b> "Vale a partir de" com Hoje, Ontem ou Outra, e "Como fica o histórico" com o período que fecha e o novo.</li>
+      <li><b>Oficina parceira é um cadastro novo,</b> feito como Transportadoras. Só o nome é obrigatório. Os ativos que ela mantém vêm da ficha de cada veículo.</li>
+      <li><b>A permissão é a mesma nos dois lugares:</b> alterar contrato, custo por tipo, reserva e oficina responsável pede a permissão de gerenciar metas. O resto do diálogo segue a permissão de cadastro de hoje.</li>
     </ol></div></div>
   </section>
 </div>
 <script src="../_kit/kit.js"></script>
-<script src="cad.js?v=1"></script>
+<script src="cad.js?v=2"></script>
 </body>
 </html>
