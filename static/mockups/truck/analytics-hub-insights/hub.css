@@ -1357,3 +1357,5 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 .lgd i.fldk{border-radius:99px!important}
 .lgd i.ac.fldk{background:hsl(var(--muted-foreground)/.6)!important;fill:hsl(var(--muted-foreground)/.6)!important}
 .flk .flku{align-self:end;font:500 11px Inter;color:hsl(var(--muted-foreground))}
+.flkt em.c{border-left:2px dashed hsl(var(--foreground)/.55);top:-2px;bottom:-2px}
+.lgd .ck{width:0!important;height:12px!important;border-left:2px dashed hsl(var(--foreground)/.55);background:none!important;border-radius:0!important}

@@ -282,6 +282,8 @@ Todo número abre **a composição**, cada parte abre **a lista de registros** q
 ### Metas, alertas e rotina
 
 - Metas da empresa por indicador, como banda no gráfico e barra no veredito.
+- **Contrato de cada transportadora, configurado em Metas e alertas:** a disponibilidade mínima e a multa ou desconto de cada contrato (Rota Verde 94%, Trans Ribas 93%, Expresso Pantanal 92%). "Abaixo do contrato" sempre compara a transportadora com o contrato dela. No gráfico por transportadora, cada linha tem a marca do próprio contrato.
+- **A meta da frota é outra coisa:** o alvo interno da Suzano (93%) para a frota inteira, com o rótulo "Meta da frota 93%" e só onde aparece o total da frota.
 - **Alertas por desvio, além de vencimento:** custo por km do veículo acima do p75 do grupo, CPK de uma marca de pneu piorando, projeção do mês passando o orçamento. Cada alerta com limite e destinatário configuráveis.
 - E-mail de segunda e relatório do mês em PDF para a diretoria e para o embarcador, no nível concedido.
 
