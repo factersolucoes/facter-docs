@@ -15,7 +15,7 @@ Modelo de leitura do Analytics ([ADR-025](../adrs/adr-025-modelo-de-leitura-do-a
 | `analytics_dirty_days` | `(org_id, vehicle_id, day)` | Dias de veículo esperando recálculo; marcados pelo consumidor e pelo job de relógio, tirados pelo drain (`for update skip locked`) |
 | `asset_day_facts` | `(org_id, vehicle_id, day)` | Um veículo num dia do calendário da organização, só para dias com ao menos um minuto na frota |
 | `asset_day_failures` | único `(org_id, vehicle_id, work_order_id, system_component_id)` com `nulls not distinct` | Uma falha por veículo, OS corretiva e sistema (raiz do componente); sem componente = sistema nulo |
-| `fleet_day_rollup` | único `(org_id, day, base_id, carrier_id, workshop_id, asset_type, currency)` com `nulls not distinct` | A frota do dia somada pelos cortes dos filtros; refeita inteira para cada dia tocado |
+| `fleet_day_rollup` | único `(org_id, day, base_id, carrier_id, workshop_id, asset_type, currency)` com `nulls not distinct` | A frota do dia somada pelos cortes dos filtros, inclusive por oficina (`workshop_id` com FK desde a 0102); refeita inteira para cada dia tocado |
 | `asset_current_state` | `(org_id, vehicle_id)` | Onde o veículo está agora (parados agora) |
 
 ### `asset_day_facts`
@@ -24,9 +24,9 @@ Modelo de leitura do Analytics ([ADR-025](../adrs/adr-025-modelo-de-leitura-do-a
 | --- | --- | --- |
 | `vehicle_kind`, `asset_type` | text | Tipo do veículo e tipo de ativo derivado (`assetTypeOf`: semirreboque leva o tipo do conjunto, solto fica `semi_trailer`) |
 | `base_id`, `carrier_id`, `trailer_set_id`, `set_type_code` | uuid/text | Retrato no último minuto do dia na frota (ou agora, para hoje); `carrier_id` nulo = frota própria |
-| `workshop_id` | uuid | Oficina responsável; nulo até a fatia 3 (check `is null` até a FK existir) |
+| `workshop_id` | uuid | Oficina responsável no retrato do dia (`vehicle_workshops`, sem os cancelados), FK para `workshops` desde a migration 0102; nulo = oficina própria |
 | `brand`, `model`, `manufacture_year` | | Cadastro atual do veículo (sem histórico) |
-| `reserve` | boolean | Reserva com histórico; nulo até o cadastro da reserva |
+| `reserve` | boolean | Veículo na reserva no retrato do dia (`vehicle_reserve_periods`, sem os cancelados) |
 | `period_min` | int | Minutos do dia no calendário (para hoje, até o cálculo) |
 | `planned_min` | int | Minutos do dia com o veículo na frota (status `active`); denominador da disponibilidade |
 | `downtime_corrective_min`, `downtime_waiting_part_min`, `downtime_roadside_min`, `downtime_preventive_min` | int | Baldes de parado que não se sobrepõem; soma ≤ `planned_min` (check) |
@@ -42,7 +42,7 @@ Migration 0100 ([ADR-026](../adrs/adr-026-metas-contratos-e-politicas-com-vigenc
 | Tabela | Dono do período | Vigência | O que guarda |
 | --- | --- | --- | --- |
 | `analytics_setting_periods` | `(org_id, setting, subject)` | `tstzrange`, para a chave poder mudar duas vezes no mesmo dia | Meta geral de disponibilidade (`percent` 50 a 100), regra (`exclude_planned` ou `count_all`), meta de km entre falhas (`amount` 1.000 a 500.000), dias para ocioso (1 a 90), cada alerta (`enabled`, `subject` = tipo do cartão) e os papéis do resumo de segunda (`roles`) |
-| `partner_commitments` | `(org_id, partner_kind, partner_key)` | `daterange` | Disponibilidade contratada (50 a 100) por transportadora (`carrier_id` com FK) ou da frota própria (`own_fleet`); `partner_key` gerada (`coalesce(carrier_id, uuid nulo)`) para o índice e a exclusão |
+| `partner_commitments` | `(org_id, partner_kind, partner_key)` | `daterange` | Disponibilidade contratada (50 a 100) por transportadora (`carrier_id` com FK), por oficina parceira (`workshop_id` com FK, `partner_kind = 'workshop'`, desde a 0102) ou da frota própria (`own_fleet`); um parceiro por linha (check `num_nonnulls(carrier_id, workshop_id) <= 1`); `partner_key` gerada (`coalesce(carrier_id, workshop_id, uuid nulo)`) para o índice e a exclusão |
 | `asset_type_policies` | `(org_id, asset_type)` | `daterange` | Idade de renovação (1 a 40 anos), valor da hora parada e custo de manter por mês (`numeric(14,2)` com `currency`, opcionais) |
 | `base_reserve_targets` | `(org_id, base_id)` | `daterange` | Quantos ativos a unidade deve ter na reserva (0 a 999), FK composta para `bases` |
 
@@ -52,7 +52,7 @@ Cada tabela tem `exclude using gist (org_id, dono, valid with &&)` (GOAL-1) e ú
 
 | Porta | Módulo | Lê |
 | --- | --- | --- |
-| `AssetFacts` | assets | Status no tempo (AST-16), base, transportadora, slot no conjunto e tipo do conjunto; leituras efetivas de odômetro e hubodômetro; trechos de km do engate não estornados; membros do conjunto |
+| `AssetFacts` | assets | Status no tempo (AST-16), base, transportadora, oficina responsável e reserva (AST-23), slot no conjunto e tipo do conjunto; leituras efetivas de odômetro e hubodômetro; trechos de km do engate não estornados; membros do conjunto |
 | `MaintenanceFacts` | maintenance | Paradas (veículo ou conjunto), OS com frentes e fim (finalizada/cancelada), transições (pausas por peça), serviços com o sistema (raiz do componente), mão de obra congelada |
 | `StockFacts` | stock | Entregas e devoluções das requisições das OS, com custo congelado |
 | `PreventiveFacts` | preventive | Visitas agendadas criadas antes de uma parada; alvo de uma visita |
@@ -61,7 +61,7 @@ Cada tabela tem `exclude using gist (org_id, dono, valid with &&)` (GOAL-1) e ú
 
 | Peça | Quando | O que faz |
 | --- | --- | --- |
-| `analytics-facts` (consumidor) | Eventos de veículo, conjunto, OS, serviço, parada, sessão, estoque, leitura, medidor, km do engate e visita remarcada | Marca os dias de cada veículo atingido, do início do fato até hoje (ou até a próxima leitura, para km) |
+| `analytics-facts` (consumidor) | Eventos de veículo (inclusive `vehicle.workshop_changed` e `vehicle.reserve_changed`), conjunto, OS, serviço, parada, sessão, estoque, leitura, medidor, km do engate e visita remarcada | Marca os dias de cada veículo atingido, do início do fato até hoje (ou até a próxima leitura, para km) |
 | `analytics-facts-drain` | `*/5 * * * *` | Lotes de 200 dias de veículo por transação, até 50 lotes por organização |
 | `analytics-facts-clock` | `*/15 * * * *` | Marca hoje para quem está parado e hoje e ontem para a frota sem linha ou com ontem calculado antes de terminar; depois drena |
 | `pnpm analytics:rebuild --org --from --to` | Manual, e ao trocar a regra de disponibilidade | Recalcula todos os dias do intervalo, 25 veículos × 31 dias por transação |

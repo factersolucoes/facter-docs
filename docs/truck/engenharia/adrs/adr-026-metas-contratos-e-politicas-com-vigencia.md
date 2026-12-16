@@ -20,5 +20,5 @@ O Analytics Ativos compara cada número com uma meta: disponibilidade da frota, 
 ## Consequências
 
 - O passado é medido contra a meta que valia no dia, não contra a de hoje.
-- Contrato de oficina espera a tabela de oficinas (fatia 3); até lá só transportadora.
+- Oficina parceira também é dona de um contrato de disponibilidade (`partner_commitments.workshop_id`, fatia 4.1.3, migration 0102), com a mesma vigência e o mesmo histórico do contrato de transportadora.
 - A tela de metas não tem estado próprio: é uma leitura dos registros com vigência.

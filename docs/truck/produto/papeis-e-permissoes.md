@@ -78,6 +78,7 @@ A proposta [Detalhe da OS, repensado por papel](./propostas/detalhe-da-os-por-pa
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `vehicle.view` | Ver veículos, conjuntos, engates, posições e transportadoras | E | E | E | E | E | E | E | E | E | E | P | E | E |
 | `vehicle.manage` | Cadastrar e editar veículos, tipos de conjunto e transportadoras; definir a transportadora de um veículo | E | E | — | E | — | — | — | — | — | — | — | — | — |
+| `workshop.manage` | Cadastrar, editar, desativar e reativar oficinas parceiras | E | E | — | E | — | — | — | — | — | — | — | — | — |
 | `carrier_history.correct` | Corrigir um período passado da transportadora de um veículo (com motivo) | E | E | — | — | — | — | — | — | — | — | — | — | — |
 | `trailer_set.recompose` | Montar ou alterar conjunto de implementos | E | E | E | E | — | — | — | — | — | — | — | — | — |
 | `coupling.record` | Registrar engate e desengate | E | E | E | E | E | — | — | — | E | — | — | — | — |
@@ -173,7 +174,7 @@ A proposta [Detalhe da OS, repensado por papel](./propostas/detalhe-da-os-por-pa
 | Permissão | O que permite | Adm | Ges | Sup | Pla | Mec | Alm | CtP | Bor | Ins | Fin | Mot | Por | Lei |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `indicator.view` | Ver indicadores de decisão | E | E | B | B | — | — | B | — | — | E | — | — | E |
-| `indicator.goal_manage` | Alterar metas, contratos, custos por tipo, reserva e alertas do Analytics | E | E | — | — | — | — | — | — | — | — | — | — | — |
+| `indicator.goal_manage` | Alterar metas, contratos (de transportadora e de oficina), custos por tipo, reserva planejada e alertas do Analytics; definir a oficina responsável e a reserva de um veículo | E | E | — | — | — | — | — | — | — | — | — | — | — |
 | `allocation.view` | Ver rateio | E | E | — | — | — | — | — | — | — | E | — | — | E |
 | `allocation.close` | Fechar e reabrir mês de rateio | E | — | — | — | — | — | — | — | — | E | — | — | — |
 | `data.export` | Exportar CSV de fatos e indicadores | E | E | — | — | — | — | — | — | — | E | — | — | E |

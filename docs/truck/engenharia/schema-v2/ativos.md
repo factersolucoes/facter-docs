@@ -22,6 +22,9 @@ erDiagram
   vehicles ||--o{ meter_readings : "leituras"
   bases ||--o{ boxes : tem
   vehicles ||--o{ vehicle_links : "vínculo com outra org"
+  workshops ||--o{ vehicle_workshops : "mantém no tempo"
+  vehicles ||--o{ vehicle_workshops : "mantido por"
+  vehicles ||--o{ vehicle_reserve_periods : "na reserva"
 ```
 
 ## Veículos
@@ -250,6 +253,50 @@ O km rodado num período soma os trechos de cada medidor instalado; a troca não
 
 Decidida em 30/11/2026 (migration `0074_vehicle_home_base`). `vehicle_bases` guarda a base de casa em períodos, como a transportadora (`vehicle_operators`): `during`, `is_current`, `reason` (`assigned` ou `backfill`), quem registrou. Um período por vez (exclude, AST-21), e o período só fecha. Sem período atual, o veículo está "Sem base". A OS em outra base usa a base da OS naquela passagem; a base de casa não muda.
 
+## Oficinas parceiras, oficina responsável e reserva
+
+Fatia 4.1.3, migration `0102_workshops_and_vehicle_operation` ([mockup](pathname:///mockups/truck/truck-metas-cadastros/index.html)).
+
+```sql
+create table workshops (                       -- oficina terceira que mantém ativos fora da oficina própria
+  id             uuid primary key,
+  org_id         uuid not null references organizations(id),
+  name           text not null check (char_length(name) between 2 and 120),
+  tax_id         text check (tax_id ~ '^[0-9]{14}$'),          -- CNPJ, opcional
+  city           text,
+  contact_name   text,
+  contact_phone  text check (contact_phone ~ '^[0-9]{10,11}$'),
+  status         text not null default 'active' check (status in ('active','inactive')),
+  version        int not null,
+  name_search    text generated always as (immutable_unaccent(name)) stored,
+  unique (id, org_id)
+);
+-- único (org_id, name_search); único (org_id, tax_id) onde há CNPJ; (org_id, status, name, id) e (org_id, name, id) para a lista
+
+create table vehicle_workshops (               -- oficina responsável pelo veículo, em períodos
+  id, org_id, vehicle_id, workshop_id,         -- FKs compostas para vehicles (id, org_id) e workshops (id, org_id)
+  during       tstzrange not null,             -- início fechado, fim aberto = período atual
+  version      int not null check (version > 0),          -- numeração por veículo
+  recorded_by  uuid not null references actors(id),
+  canceled_at, canceled_by,                    -- juntos ou nenhum
+  started_at, ended_at, is_current             -- geradas de during e canceled_at
+  exclude using gist (vehicle_id with =, during with &&) where (canceled_at is null)
+);
+-- único (vehicle_id, version); único (vehicle_id) where is_current; (org_id, workshop_id, vehicle_id) where is_current; (org_id, vehicle_id, started_at desc, id desc)
+
+create table vehicle_reserve_periods (         -- veículo parado de propósito na reserva da base de casa
+  -- mesmas colunas, restrições e índices de vehicle_workshops, sem workshop_id
+);
+```
+
+- **Só o nome é obrigatório** no cadastro de oficina, como em Transportadoras. Busca sem acento por `name_search` (ou pelo CNPJ quando o termo tem 3 dígitos ou mais), lista por cursor com Ativas, Inativas e Todas. Desativar é recusado (`WORKSHOP_HAS_VEHICLES`) enquanto a oficina mantém algum veículo.
+- **Oficina própria e "fora da reserva" são a ausência de período aberto.** Trocar para a oficina própria ou tirar da reserva só fecha o período atual.
+- **O período só fecha ou é cancelado** (gatilho `vehicle_period_guard`, `VEHICLE_PERIOD_IMMUTABLE`). A troca a partir de uma data fecha o atual na véspera e abre o próximo; troca no mesmo dia em que o atual começou cancela o atual (`canceled_at`, `canceled_by`) em vez de deixar um período vazio. Data antes do início do atual (`VEHICLE_PERIOD_START_BEFORE_CURRENT`) ou no futuro (`VEHICLE_PERIOD_START_IN_FUTURE`) é recusada (AST-23).
+- **Escrita condicional:** o cliente manda a `version` que leu (0 sem período); outra pessoa antes dele vira 409 `VEHICLE_PERIOD_CHANGED_CONCURRENTLY`.
+- Rotas: `GET /vehicles/:id/operation` (`vehicle.view`: oficina e reserva com histórico, base de casa e quantos estão na reserva dela); `POST /vehicles/:id/workshop` `{ workshopId?, from, version }` e `POST /vehicles/:id/reserve` `{ inReserve, from, version }`, com `indicator.goal_manage`. Cadastro: `POST /workshops`, `/workshops/:id/edit`, `/deactivate`, `/reactivate` com `workshop.manage`; `GET /workshops`, `/workshops/counts`, `/workshops/:id` com `vehicle.view`.
+- Eventos no outbox: `vehicle.workshop_changed` (`vehicleId`, `fromWorkshopId`, `toWorkshopId`, `since`) e `vehicle.reserve_changed` (`vehicleId`, `inReserve`, `since`), consumidos pelos fatos do Analytics.
+- A lista de veículos filtra por oficina (`workshopId`) e pela reserva de uma base (`reserveBaseId`: período de reserva atual e base de casa atual).
+
 ## Portaria
 
 `gate_entries` (0079): base, veículo da frota **ou** placa de fora (com transportadora e km opcionais), conjunto visto atrás do cavalo e o que se viu do engate (`confirmed`, `changed`, `not_checked`), autor e hora do servidor. Só insert. O km de veículo da frota é uma leitura em `meter_readings` com `source = 'gate'` e `gate_entry_id`; o de veículo de fora fica na entrada (não há medidor). Engate visto diferente refaz o engate antes da leitura, pelos comandos do conjunto. A entrada dá base de casa (`reason = 'backfill'`) a quem não tinha.
@@ -290,7 +337,7 @@ A oficina cadastra o que atende; quando existe concessão ou solicitação, os d
 
 ## Invariantes garantidos aqui
 
-AST-1, AST-2, AST-5 a AST-12, ECO-1, ECO-7.
+AST-1, AST-2, AST-5 a AST-12, AST-23, ECO-1, ECO-7.
 
 ## Decidido em 26/09/2026
 
