@@ -55,15 +55,18 @@ Cada tabela tem `exclude using gist (org_id, dono, valid with &&)` (GOAL-1) e ú
 | Bloco | Regra |
 | --- | --- |
 | Período e comparação | `comparisonRange` pura: os mesmos dias um ano antes (29 de fevereiro vira 28); mês passado compara o mês inteiro; 12 meses compara com os 12 anteriores |
-| Disponibilidade | Pela regra da organização no fim do período (`exclude_planned` ou `count_all`), com a meta do mês, o ano anterior e a base (ativos medidos) |
+| Contagem da frota | Um conjunto só na tela toda: os ativos **na frota no último dia do período** (`asset_day_facts.planned_min > 0` em `period.to`). É a base da disponibilidade, da idade (com e sem ano) e das causas, e o mesmo conjunto de "parados agora" (`asset_current_state` sem `out_of_fleet`) quando o período termina hoje |
+| Disponibilidade | Pela regra da organização no fim do período (`exclude_planned` ou `count_all`), com a meta do mês, o ano anterior e a base (a contagem da frota) |
 | Km entre falhas | Km sobre falhas; `firstSignal` abaixo de 20 falhas |
-| Idade média | Ano do fim do período menos o de fabricação; ativos sem ano contados à parte; acima da idade de renovação pela política do tipo |
-| Parados agora | `asset_current_state` por motivo; as partes somam o total |
+| Idade média | Ano do fim do período menos o de fabricação; ativos sem ano contados à parte (a tela leva a `/vehicles?sem-ano=1`, que pede `missingYear=true`); acima da idade de renovação pela política do tipo |
+| Parados agora | `asset_current_state` por motivo; as partes somam o total; a barra é parte da frota (`inFleet`) |
 | Utilização | `{ state: 'no_source' }` até haver telemetria ou viagens |
 | Série | 12 meses com os dois anos e a meta de cada mês; o mês aberto compara os mesmos dias |
-| O que explica a distância | Por tipo, unidade ou transportadora (a dimensão com a maior causa): cada grupo explica `peso × (disponibilidade − meta)`, até 3 causas e `Outros`, somando a distância; custo da hora parada só com `cost.view` |
+| O que explica a distância | Cada grupo explica `peso × (disponibilidade − meta)` (peso = parte dos minutos medidos), e as partes somam a distância. **Causa é parte própria da frota:** a quebra precisa de 2 grupos ou mais com ativos na frota (a contagem acima, por grupo); grupo com todos os ativos não explica nada. Tenta na ordem tipo, unidade, transportadora, oficina responsável e ano de fabricação (este lê `asset_day_facts` do período, só quando os outros não servem, e só aparece se somar o mesmo que o rollup); a primeira que servir vale; nenhuma, o bloco some. Até 3 causas, só grupos com ativos, na direção da distância; `Outros` traz `{ points, assets }` com os ativos que sobram (os minutos de quem saiu da frota no período entram nele); se as causas ficariam com todos os ativos e `Outros` sem nenhum, a menor volta para `Outros`. Cada causa traz `assets`. Regra pura em `domain/gap-causes.ts` (`explainGap`, `firstExplained`) com teste de fixtures; custo da hora parada só com `cost.view` |
 | Atenção | `{ detecting: false, items: [] }` até existir detector |
 | Aprendendo | `history.learning` com menos de 183 dias de histórico |
+
+`GET /vehicles` e `GET /vehicles/counts` aceitam `missingYear=true`: só os veículos sem ano de fabricação, os que a idade deixa de fora (teste de plano em `workshops.query-plans.spec.ts`).
 
 Índices: os da fatia 4 bastam. Teste de plano: `test/analytics/assets-summary.query-plans.spec.ts`; desempenho com 700 ativos × 2 anos (p95 ≈ 70 ms, meta 300 ms): `assets-summary.performance.spec.ts`. Para preencher o modelo de leitura de uma organização com histórico: `pnpm analytics:rebuild --org <id> --from <primeiro dia> --to <hoje>` (na demo: `--org 3333d3f6-400d-4f95-a8e6-6bd4bb38cc33 --from 2026-08-24`).
 
