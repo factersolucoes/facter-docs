@@ -70,6 +70,17 @@ Cada tabela tem `exclude using gist (org_id, dono, valid with &&)` (GOAL-1) e ú
 
 Índices: os da fatia 4 bastam. Teste de plano: `test/analytics/assets-summary.query-plans.spec.ts`; desempenho com 700 ativos × 2 anos (p95 ≈ 70 ms, meta 300 ms): `assets-summary.performance.spec.ts`. Para preencher o modelo de leitura de uma organização com histórico: `pnpm analytics:rebuild --org <id> --from <primeiro dia> --to <hoje>` (na demo: `--org 3333d3f6-400d-4f95-a8e6-6bd4bb38cc33 --from 2026-08-24`).
 
+## Páginas de análise de Ativos (leitura)
+
+Fatias 4.1.7 a 4.1.10, funcionalidade `analytics/assets-analysis`. Todas com `indicator.view`, os mesmos filtros do resumo (`period`, `from`, `to`, `scope`, `baseId`, `assetType`), escopo B no SQL, base fora do alcance `403 BASE_OUT_OF_SCOPE`, período inválido `422 INVALID_PERIOD`, `dataAsOf`, `history.learning` e `insights` só como `{ kind, params }` quando há um fato por trás (a tela escreve as palavras). Dinheiro só com `cost.view`; sem ela, `null`. Lêem só o modelo de leitura; nomes de unidade, transportadora e oficina, placa e modelo vêm de `AssetFacts.subjectNames` e `vehicleCards`, número da OS e nome do componente de `MaintenanceFacts.labels`. As listas por trás de um número ordenam a frota em memória (no máximo 20 mil linhas, sem `Sort` no banco) e paginam por cursor (id do veículo, limite 100); cursor de um veículo que saiu da lista é `409 LIST_CHANGED`.
+
+| Rota | O que entrega |
+| --- | --- |
+| `GET /analytics/assets/availability?by=carrier\|workshop\|base\|asset_type&subject` | Total da frota (valor, ano anterior, meta geral com `validFrom`, ativos no último dia, horas paradas não planejadas); uma linha por transportadora, oficina, unidade ou tipo (`key` nulo = própria, oficina própria ou sem unidade) com valor, ano anterior, referência (`contract` do parceiro que valia no fim do período, senão `fleet_goal`), ativos e horas paradas; as linhas somam os ativos do total. `subject` (id, código do tipo ou `none`) devolve os 12 meses da linha contra a referência de cada mês. Parados agora por motivo. Insights: `gap_cause` (a linha que mais explica a distância da meta geral, como no resumo) e `waiting_part_now` (parados esperando peça na linha mais abaixo da referência) |
+| `GET /analytics/assets/stopped?by&subject&bucket&cursor&limit` | Os parados agora (`asset_current_state`), por motivo e do mais antigo ao mais novo, com placa, tipo, ano, OS, transportadora, unidade e custo da espera (horas desde o início × hora parada do tipo); total e contagem por motivo de toda a lista |
+
+Teste de plano: `test/analytics/assets-analysis.query-plans.spec.ts`; desempenho com 700 ativos × 2 anos de dias, buffers frios, p95 por página abaixo de 300 ms: `assets-analysis.performance.spec.ts`.
+
 ## Portas de fatos
 
 | Porta | Módulo | Lê |
