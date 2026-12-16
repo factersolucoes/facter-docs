@@ -90,7 +90,7 @@ const line=(cats,vals,o={})=>{
   cats.forEach((c,i)=>{if(i%(o.every||1)===0)g+=`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle">${c}</text>`;});
   if(o.band) g+=`<rect class="band" x="${pl}" width="${W-pl}" y="${y(o.band[1])}" height="${y(o.band[0])-y(o.band[1])}"/>`;
   (o.series||[{v:vals,c:'ac'}]).forEach(s=>{g+=`<path class="ln ${s.c}" d="${s.v.map((v,i)=>v==null?'':`${i&&s.v[i-1]!=null?'L':'M'}${x(i)} ${y(v)}`).join(' ')}"/>`;if(s.dash)g=g.replace(/class="ln s2"/,'class="ln s2 dash"');});
-  if(o.ref) g+=`<line class="goal" x1="${pl}" x2="${W}" y1="${y(o.ref)}" y2="${y(o.ref)}"/><text class="gl" x="${(o.refPos==='left')?pl+6:W-4}" y="${y(o.ref)-6}" text-anchor="${(o.refPos==='left')?'start':'end'}">${o.refLabel}</text>`;
+  if(o.ref) g+=`<line class="goal" x1="${pl}" x2="${W}" y1="${y(o.ref)}" y2="${y(o.ref)}"/><text class="gl" x="${o.refAt!=null?x(o.refAt):(o.refPos==='left')?pl+6:W-4}" y="${y(o.ref)-(o.refDy??6)}" text-anchor="${(o.refAt!=null||o.refPos==='left')?'start':'end'}">${o.refLabel}</text>`;
   if(o.mark!=null){const v=(o.series?o.series[0].v:vals)[o.mark];g+=`<line class="xh" x1="${x(o.mark)}" x2="${x(o.mark)}" y1="${pt}" y2="${H-pb}"/><circle class="dot s1" cx="${x(o.mark)}" cy="${y(v)}" r="5"/>`;if(o.markTip)g+=`<foreignObject x="${x(o.mark)+232>W?x(o.mark)-234:x(o.mark)+12}" y="${Math.min(y(v)+14,H-pb-92)}" width="220" height="92"><div class="ttip">${o.markTip}</div></foreignObject>`;}
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${g}</svg>`;};
 const spark=(v,o={})=>{const W=o.w||96,H=o.h||28,mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;return `<svg class="spk" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><path d="${v.map((z,i)=>`${i?'L':'M'}${(i/(v.length-1)*(W-4)+2).toFixed(1)} ${(H-3-(z-mn)/r*(H-6)).toFixed(1)}`).join(' ')}"/><circle cx="${W-2}" cy="${(H-3-(v[v.length-1]-mn)/r*(H-6)).toFixed(1)}" r="2.5"/></svg>`;};
@@ -905,7 +905,7 @@ const rsCard=(open,o={})=>`<div class="rsw">${sgc({...RS,open,...o})}</div>`;
 const annFO=(x,y,w,t,cls='')=>`<foreignObject x="${x}" y="${y}" width="${w}" height="28"><div class="ann ${cls}">${SP}<span>${t}</span></div></foreignObject>`;
 const annChart=(o={})=>{const W=o.w||1120,H=o.h||260,pl=linePl({w:W,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',','))}),pb=26,pt=12,min=o.min??2.6,max=o.max??3.4,A=o.s26||C26;
   const x=i=>pl+(W-pl-12)*i/11,y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
-  const svg=lineM(o.cats||M12,null,{w:W,h:H,min,max,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',',')),series:[{v:A,c:'ac'},{v:o.s25||C25,c:'n2'}],ref:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refPos:o.refPos,bands:o.bands===false?[]:RAIN,every:o.every,brush:o.brush,decs:o.decs});
+  const svg=lineM(o.cats||M12,null,{w:W,h:H,min,max,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',',')),series:[{v:A,c:'ac'},{v:o.s25||C25,c:'n2'}],ref:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refPos:o.refPos,refAt:o.refAt,refDy:o.refDy,bands:o.bands===false?[]:RAIN,every:o.every,brush:o.brush,decs:o.decs});
   let a='';
   (o.pins||[]).forEach(p=>{const px=x(p.at),py=y(A[p.at]),lx=p.lx??px-p.w-16,ly=p.ly??pt+30;
     a+=`<line class="annl" x1="${px}" y1="${py-6}" x2="${lx+p.w}" y2="${ly+14}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`+annFO(lx,ly,p.w,p.t,'end'+(p.hl?' hl':''));});
@@ -985,7 +985,7 @@ const TAB_CU={a:C26,b:C25,f:v=>'R$ '+fmtN(v,2),refH:'Meta',refT:'R$ 3,00',out:v=
   ev:evAdd(0,{6:[['i','Lona da Fras-le subiu 11% desde julho']],7:[['d','Trocamos de recapadora']],10:[['i','64 pneus a mais na chuva']]})};
 const AV_FB=sc=>fbar([['1 a 13 de dezembro',1],['Todas as unidades'],['Todos os tipos']],{scope:sc});
 const avChart=(t,s26,s25,pin,span)=>card(t,`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class="n2"></i>2025</span><span><i class="bandk"></i>Chuva nas estradas internas</span><span class="lgi">${SP}O que explica a variação</span></div>`+annChart({min:88,max:96,ticks:[88,90,92,94,96],fy:t=>t+'%',s26,s25,ref:93,refLabel:'Meta geral 93%',spanY:89,pins:pin?[{at:10,w:pin[1],t:pin[0],ly:24}]:[],spans:span?[{a:9,b:11,w:span[1],t:span[0],nb:1}]:[]}),{table:true});
-const avChartP=(t,s26,s25,pin,note)=>phChart(t,annChart({w:360,h:220,cats:M12.map(m=>m[0]),refPos:'left',min:88,max:96,ticks:[88,90,92,94,96],fy:t=>t+'%',s26,s25,ref:93,refLabel:'Meta geral 93%',pins:pin?[{at:10,w:230,t:pin,lx:60,ly:18}]:[]}),note);
+const avChartP=(t,s26,s25,pin,note)=>phChart(t,annChart({w:360,h:220,cats:M12.map(m=>m[0]),refAt:4,refDy:-18,min:88,max:96,ticks:[88,90,92,94,96],fy:t=>t+'%',s26,s25,ref:93,refLabel:'Meta geral 93%',pins:pin?[{at:10,w:230,t:pin,lx:60,ly:18}]:[]}),note);
 const AV={k:'ativos',fb:AV_FB('tudo'),chip:['1–13 dez','1 a 13 de dezembro'],
   rs:{t:'O que explica os <b>1,6 p.p.</b>: Rota Verde parada por lona e cavalos acima da idade de renovação',s:'668 ativos',sub:'',
     pts:[{n:'Rota Verde parada por lona',v:'− 0,9 p.p.',r:'7 rodotrens esperando lona em Água Clara',w:100},{n:'Cavalos acima da idade',v:'− 0,7 p.p.',r:'23 cavalos de 2016 e 2017 param o dobro',w:78},{n:'Chuva',v:'− 0,3 p.p.',r:'Estradas internas fechadas em 6 dias',w:33}],rest:['Outros','+ 0,3 p.p.'],all:'Ver a variação da disponibilidade'},

@@ -398,6 +398,13 @@
       "state": "conflict"
     },
     {
+      "lane": "metas",
+      "id": "mt5-off",
+      "frame": "flmetasW",
+      "state": "offline",
+      "label": "Sem sinal ao salvar"
+    },
+    {
       "id": "mt6",
       "lane": "metas",
       "label": "Salvo",
@@ -474,6 +481,13 @@
       "label": "Celular, outra pessoa salvou antes",
       "frame": "flmetasP",
       "state": "conflict"
+    },
+    {
+      "lane": "metas",
+      "id": "mtp4-off",
+      "frame": "flmetasP",
+      "state": "offline",
+      "label": "Celular, sem sinal ao salvar"
     },
     {
       "id": "mtp5",

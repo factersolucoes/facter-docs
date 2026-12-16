@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T00:52:00.252Z",
+  "generatedAt": "2026-12-16T00:57:54.183Z",
   "frames": {
     "r0": {
       "width": 1440,
@@ -201,6 +201,10 @@
       "width": 1440,
       "height": 2600
     },
+    "mt5-off": {
+      "width": 1440,
+      "height": 2600
+    },
     "mt6": {
       "width": 1440,
       "height": 2600
@@ -242,6 +246,10 @@
       "height": 1524
     },
     "mtp4": {
+      "width": 414,
+      "height": 1524
+    },
+    "mtp4-off": {
       "width": 414,
       "height": 1524
     },

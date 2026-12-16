@@ -2,7 +2,7 @@
 :root{--lift:0 1px 2px hsl(233 30% 20%/.05),0 10px 28px -18px hsl(233 40% 25%/.28);
   --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600}
 .dark{--lift:0 0 0 1px hsl(var(--border)),0 1px 2px hsl(0 0% 0%/.4);--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}
-.fx-device.dark{--background:240 10% 4%;--foreground:0 0% 95%;--card:240 8% 7%;--card-foreground:0 0% 95%;--popover:240 8% 8.5%;--primary:233 65% 50%;--primary-foreground:0 0% 100%;--secondary:240 5% 13%;--secondary-foreground:0 0% 98%;--muted:240 5% 13%;--muted-foreground:240 6% 64%;--accent:240 5% 15%;--accent-foreground:0 0% 98%;--danger:0 62.8% 50%;--border:240 5% 15%;--input:240 5% 15%;--ring:233 65% 50%;--success:160 60% 48%;--warning:38 92% 58%;--info:223 75% 66%;--primary-soft:233 32% 18%;--success-ink:160 60% 62%;--success-soft:160 35% 14%;--warning-ink:38 92% 66%;--warning-soft:38 55% 14%;--danger-ink:0 80% 72%;--danger-soft:0 45% 16%;--info-ink:223 80% 78%;--info-soft:223 35% 18%;--shadow-card:0 1px 2px hsl(0 0% 0%/.4);color:hsl(var(--foreground))}
+.fx-device.dark{--primary-ink:233 85% 80%;--background:240 10% 4%;--foreground:0 0% 95%;--card:240 8% 7%;--card-foreground:0 0% 95%;--popover:240 8% 8.5%;--primary:233 65% 50%;--primary-foreground:0 0% 100%;--secondary:240 5% 13%;--secondary-foreground:0 0% 98%;--muted:240 5% 13%;--muted-foreground:240 6% 64%;--accent:240 5% 15%;--accent-foreground:0 0% 98%;--danger:0 62.8% 50%;--border:240 5% 15%;--input:240 5% 15%;--ring:233 65% 50%;--success:160 60% 48%;--warning:38 92% 58%;--info:223 75% 66%;--primary-soft:233 32% 18%;--success-ink:160 60% 62%;--success-soft:160 35% 14%;--warning-ink:38 92% 66%;--warning-soft:38 55% 14%;--danger-ink:0 80% 72%;--danger-soft:0 45% 16%;--info-ink:223 80% 78%;--info-soft:223 35% 18%;--shadow-card:0 1px 2px hsl(0 0% 0%/.4);color:hsl(var(--foreground))}
 .fx-device.dark .fx-screen{background:hsl(var(--background))}
 .page{max-width:1488px}
 .lead .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -1293,3 +1293,7 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 .exc .exl{margin:2px 0 0}
 .exc .exf{margin-top:auto;padding-top:6px}
 .you2{align-items:stretch}
+
+/* dark theme: the active chip reads in primary-ink, 8:1 on its tint (primary alone was 2.4:1) */
+.dark .fc.on{color:hsl(var(--primary-ink))}
+.dark .lk{color:hsl(var(--primary-ink))}
