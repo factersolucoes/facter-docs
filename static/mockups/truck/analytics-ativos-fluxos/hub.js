@@ -916,7 +916,7 @@ const resA=s=>mk('custo','resumo')+sumM(CU,s==='vazio'?'nada':s)+(s==='periodo'?
 /* Ativos */
 const D26=[93.1,92.8,93.6,94.0,94.2,94.4,94.1,93.8,93.5,92.6,91.9,91.4],D25=[92.6,92.4,93.2,93.8,94.0,94.1,93.9,93.6,93.4,92.9,92.3,92.2],OWN25=[93.6,93.4,92.6,94.0,94.6,94.8,94.4,94.1,93.6,92.4,92.1,92.6];
 const AV_FB=sc=>fbar([['1 a 13 de dezembro',1],['Todas as unidades'],['Todos os tipos']],{scope:sc});
-const avChart=(t,s26,s25,pin,span)=>card(t,`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class="n2"></i>2025</span><span class="lgi">${SP}O que explica a variação</span></div>`+annChart({min:88,max:96,ticks:[88,90,92,94,96],fy:t=>t+'%',s26,s25,ref:93,refLabel:'Meta geral 93%',spanY:89,pins:[{at:10,w:pin[1],t:pin[0],ly:24}],spans:span?[{a:9,b:11,w:span[1],t:span[0],nb:1}]:[]}),{table:true});
+const avChart=(t,s26,s25,pin,span)=>card(t,`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class="n2"></i>2025</span><span class="lgi">${SP}O que explica a variação</span></div>`+annChart({min:88,max:96,ticks:[88,90,92,94,96],fy:t=>t+'%',s26,s25,ref:93,refLabel:'Meta geral 93%',spanY:89,pins:[{at:10,w:pin[1],t:pin[0],ly:36}],spans:span?[{a:9,b:11,w:span[1],t:span[0],nb:1}]:[]}),{table:true});
 const avChartP=(t,s26,s25,pin,note)=>phChart(t,annChart({w:360,h:220,cats:M12.map(m=>m[0]),bands:false,refAt:4,refDy:-18,min:88,max:96,ticks:[88,90,92,94,96],fy:t=>t+'%',s26,s25,ref:93,refLabel:'Meta geral 93%',pins:[{at:10,w:230,t:pin,lx:60,ly:18}]}),note);
 const AV={k:'ativos',fb:AV_FB('tudo'),chip:['1–13 dez','1 a 13 de dezembro'],
   rs:{t:'O que explica os <b>1,6 p.p.</b>: Rota Verde parada por lona e cavalos acima da idade de renovação',s:'668 ativos',sub:'',
@@ -1408,7 +1408,7 @@ const pecasScreen=(r,dev,st)=>{const ph=dev==='phone',t=r.p.get('t'),lona=r.p.ge
   const ctx=flCtx(t||lona?`Ativos${t?' · '+t:''}`:null,chips);
   const W=ph?360:1120,H=ph?200:230;
   const wk=['19/10','26/10','02/11','09/11','16/11','23/11','30/11','07/12'],s26=[22,18,14,9,6,3,0,4],s25=[26,24,25,22,23,21,24,22];
-  let stockCh=pinLine(line(wk,null,{w:W,h:H,min:0,max:30,ticks:[0,10,20,30],fy:t=>ph?String(t):`${t} peças`,series:[{v:s26,c:'ac'},{v:s25,c:'n2'}],ref:12,refLabel:'Mínimo 12',refPos:ph?'left':null,every:ph?2:1}),{w:W,h:H,n:8,min:0,max:30,at:3,v:9,pw:ph?240:340,t:ph?'As 6 faltas vieram depois':'As 6 faltas vieram depois de 9 de novembro',ly:ph?150:170});if(ph)stockCh=withUnit(stockCh,'peças');
+  let stockCh=pinLine(line(wk,null,{w:W,h:H,min:0,max:30,ticks:[0,10,20,30],fy:t=>ph?String(t):`${t} peças`,series:[{v:s26,c:'ac'},{v:s25,c:'n2'}],ref:12,refLabel:'Mínimo 12',refPos:null,every:ph?2:1}),{w:W,h:H,n:8,min:0,max:30,at:3,v:9,pw:ph?240:340,t:ph?'As 6 faltas vieram depois':'As 6 faltas vieram depois de 9 de novembro',ly:ph?2:170});if(ph)stockCh=withUnit(stockCh,'peças');
   const byP={};rows.forEach(f=>{byP[f.p]=(byP[f.p]||0)+1;});
   const pRows=Object.entries(byP).sort((a,b)=>b[1]-a[1]).map(x=>({l:x[0],v:x[1],d:String(x[1]),emph:/^Lona/.test(x[0])}));
   const o={fb:fbar([['1 a 13 de dezembro',1],[rows.every(f=>f.u==='Água Clara')?'Água Clara':'Todos os depósitos',rows.every(f=>f.u==='Água Clara')],['Todas as peças']],{scope:false}),ctx,
