@@ -1001,3 +1001,7 @@ html.navm .page{display:none}
 :root[data-theme="dark"] .tt,:root[data-theme="dark"] .tt-strip{box-shadow:0 10px 28px hsl(0 0% 0%/.5),0 0 0 1px hsl(var(--foreground)/.14)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tt,:root:not([data-theme="light"]) .tt-strip{box-shadow:0 10px 28px hsl(0 0% 0%/.5),0 0 0 1px hsl(var(--foreground)/.14)}}
 .dark .tt,.dark .tt-strip,[data-theme="dark"] .tt,[data-theme="dark"] .tt-strip{box-shadow:0 10px 28px hsl(0 0% 0%/.5),0 0 0 1px hsl(var(--foreground)/.14)}
+.mclk{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:13px;font-weight:500;color:hsl(var(--primary-ink));cursor:pointer}
+.mclk:hover{text-decoration:underline}
+.gbt>.tt{font-style:normal}
+.tt.rgt.up,.tt.lft.up{top:auto;bottom:-6px;transform:none}.tt.rgt.dn,.tt.lft.dn{top:-6px;transform:none}
