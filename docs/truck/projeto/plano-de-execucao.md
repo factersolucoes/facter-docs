@@ -120,7 +120,7 @@ Saída: metas de performance atingidas e nenhum achado crítico aberto.
 | 4.1.6 | Fatia 6: resumo de Ativos | Tela do mockup aprovado, todos os estados | 🟡 API em produção (`GET /analytics/assets/summary`); tela `/analytics/assets` feita localmente, sobe com a publicação do DS 1.50.0 |
 | 4.1.7 | Fatia 7: Disponibilidade | Página de análise com recorte e regra da organização | 🟡 API pronta (`GET /analytics/assets/availability` e `/stopped`), tela pendente |
 | 4.1.8 | Fatia 8: Confiabilidade | Falhas por sistema, km entre falhas, quebras na estrada | 🟡 API pronta (`GET /analytics/assets/reliability` e `/failing`), tela pendente |
-| 4.1.9 | Fatia 9: Idade e renovação | Idade por tipo e política do tipo | ⬜ |
+| 4.1.9 | Fatia 9: Idade e renovação | Idade por tipo e política do tipo | 🟡 API pronta (`GET /analytics/assets/renewal` e `/above-renewal-age`), tela pendente |
 | 4.1.10 | Fatia 10: Utilização e tamanho da frota | Km por ativo, ociosos, reserva | ⬜ |
 | 4.1.11 | Fatia 11: Ficha do ativo | Do número até a placa e o sistema | ⬜ |
 | 4.1.12 | Fatia 12: Precisa de atenção | Itens com ciclo novo, em andamento e voltou (ATT-1) | ⬜ |
