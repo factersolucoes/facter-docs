@@ -35,6 +35,19 @@ Modelo de leitura do Analytics ([ADR-025](../adrs/adr-025-modelo-de-leitura-do-a
 | `cost_parts`, `cost_labor`, `currency` | numeric(14,2), char(3) | Peças (entregue − devolvido, custo congelado) e mão de obra (custo congelado da sessão) do dia |
 | `computed_at` | timestamptz | Quando o dia foi calculado; dia anterior calculado antes de terminar é refeito |
 
+## Metas, contratos e políticas com vigência
+
+Migration 0100 ([ADR-026](../adrs/adr-026-metas-contratos-e-politicas-com-vigencia.md)). Ao contrário do modelo de leitura, aqui é histórico: só insert e fechamento do período aberto (gatilho `goal_period_guard`, que recusa apagar e qualquer outra mudança com `GOAL_PERIOD_IMMUTABLE`), sem `delete` para o usuário da aplicação. Cada dono numera os seus períodos com `version`; a escrita fecha o período lido com `where version = $v and upper(valid) = 'infinity'` e insere o próximo, na mesma transação. Sem linha, vale o padrão do Facter.
+
+| Tabela | Dono do período | Vigência | O que guarda |
+| --- | --- | --- | --- |
+| `analytics_setting_periods` | `(org_id, setting, subject)` | `tstzrange`, para a chave poder mudar duas vezes no mesmo dia | Meta geral de disponibilidade (`percent` 50 a 100), regra (`exclude_planned` ou `count_all`), meta de km entre falhas (`amount` 1.000 a 500.000), dias para ocioso (1 a 90), cada alerta (`enabled`, `subject` = tipo do cartão) e os papéis do resumo de segunda (`roles`) |
+| `partner_commitments` | `(org_id, partner_kind, partner_key)` | `daterange` | Disponibilidade contratada (50 a 100) por transportadora (`carrier_id` com FK) ou da frota própria (`own_fleet`); `partner_key` gerada (`coalesce(carrier_id, uuid nulo)`) para o índice e a exclusão |
+| `asset_type_policies` | `(org_id, asset_type)` | `daterange` | Idade de renovação (1 a 40 anos), valor da hora parada e custo de manter por mês (`numeric(14,2)` com `currency`, opcionais) |
+| `base_reserve_targets` | `(org_id, base_id)` | `daterange` | Quantos ativos a unidade deve ter na reserva (0 a 999), FK composta para `bases` |
+
+Cada tabela tem `exclude using gist (org_id, dono, valid with &&)` (GOAL-1) e único `(org_id, dono, version)` (GOAL-2); `created_by` e `closed_by` apontam para `actors`. Índices novos: `vehicles (org_id, kind)` e `trailer_sets (org_id, type_id)` sem os apagados, para a lista de tipos do quadro. Trocar a regra de disponibilidade grava `analytics.availability_rule_changed` no outbox; o consumidor `analytics-availability-rule` marca todos os dias já calculados para o drain. Teste de plano: `test/analytics/goals.query-plans.spec.ts`; restrições: `test/analytics/goals.constraints.spec.ts`.
+
 ## Portas de fatos
 
 | Porta | Módulo | Lê |

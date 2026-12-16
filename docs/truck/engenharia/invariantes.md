@@ -193,6 +193,6 @@ Pneus entram no lançamento (decidido em 26/09/2026). Os invariantes do ciclo de
 
 | Id | Invariante | Garantia | Situação |
 | --- | --- | --- | --- |
-| GOAL-1 | Meta, contrato e política têm vigência sem sobreposição por dono; mudar fecha um período e abre outro, com autor; nada é apagado | Banco (`daterange` + `exclude using gist`, só insert e fechamento) + teste | ⬜ 4.1.5 ([ADR-026](./adrs/adr-026-metas-contratos-e-politicas-com-vigencia.md)) |
-| GOAL-2 | Editar uma meta exige a versão lida; duas pessoas ao mesmo tempo: uma recebe 409 | Banco (update condicional por `version`) + teste de concorrência | ⬜ 4.1.5 |
+| GOAL-1 | Meta, contrato e política têm vigência sem sobreposição por dono; mudar fecha um período e abre outro, com autor; nada é apagado | Banco (`daterange`, ou `tstzrange` nas configurações, + `exclude using gist`, só insert e fechamento) + teste | ✅ 4.1.5 ([ADR-026](./adrs/adr-026-metas-contratos-e-politicas-com-vigencia.md)), `goals.constraints.spec.ts` |
+| GOAL-2 | Editar uma meta exige a versão lida; duas pessoas ao mesmo tempo: uma recebe 409 | Banco (update condicional por `version`) + teste de concorrência | ✅ 4.1.5, `goals.http.spec.ts` |
 | ATT-1 | Item de atenção segue `new` → `in_progress` → sai; volta como `returned`; só sai depois de 3 dias seguidos com a condição resolvida | Domínio (ciclo) + banco (check de estado) + teste | ⬜ 4.1.12 |
