@@ -911,7 +911,7 @@ const skM=fb=>ws(`${fb}<div class="sgc sk"><div class="sgh"><span class="sgi"></
 const pageM=(s,o)=>s==='loading'?skM(o.fb):['vazio','perm','erro'].includes(s)?page(s,null,o).replace(FB,o.fb):page(s,st=>sumM(o,st),o);
 const pmr=(m,lean)=>m.lock?`<div class="pmr"><span>${m.n}</span><b class="mut">${I('lock-simple','s16')}</b><span class="mcj m">${st_('m','Sem a permissão de ver custos')}</span></div>`:`<div class="pmr"><span>${m.n}</span><b>${m.v}${m.u?(m.u==='%'?'':' ')+m.u:''}</b>${m.tr&&!lean?trp(m.tr):''}${m.j?`<span class="mcj ${m.j[0]}">${st_(m.j[0],m.j[1])}</span>`:''}${m.lk?`<span class="mclk" data-nav="${m.lk[1]}">${m.lk[0]}${I('caret-right','s12')}</span>`:''}</div>`;
 /* phone: one big number per screen, 44px light, unit and trend beside it */
-const pbig=m=>`<div class="pbig"><span class="pbn">${m.n}</span><div class="pbv"><b>${m.v}</b>${m.u?`<span class="pbu ${m.u==='%'?'pbpct':''}">${m.u}</span>`:''}${m.tr?trp(m.tr):''}</div><span class="mcj ${m.j[0]}">${st_(m.j[0],m.j[1])}</span></div>`;
+const pbig=m=>`<div class="pbig"><span class="pbn">${m.n}</span><div class="pbv"><b>${m.v}</b>${m.u?`<span class="pbu ${m.u==='%'?'pbpct':''}">${m.u}</span>`:''}${m.tr?trp(m.tr):''}</div>${m.j?`<span class="mcj ${m.j[0]}">${st_(m.j[0],m.j[1])}</span>`:''}${m.s?`<span class="mcs">${m.s}</span>`:''}</div>`;
 const pmlP=ks=>`<div class="pml">${ks.map((m,i)=>i===0&&!m.lock?pbig(m):pmr(m,1)).join('')}</div>`;
 const phM=(o,s)=>s==='loading'?`<div class="ph">${sk('100%',40,99)}${sk('100%',64,16)}${sk('100%',150,16)}${sk('100%',90,16)}${sk('100%',200,16)}</div>`:s==='erro'?`<div class="ph">${FX.empty({icon:'wifi-slash',title:'Sem conexão',hint:'Números de 14:32, atualizam quando a conexão voltar',action:'<span class="btn">Tentar de novo</span>'})}</div>`:
   `<div class="ph">${pctx(o.k,'resumo').replace(/<\/div>$/,`<i class="pdiv"></i>${chipsOf(o.fb)}</div>`)}${heroX(o)}<div class="pml">${o.mrow.map(m=>pmr(m,1)).join('')}</div>${sgc({...o.rs,open:s==='aberto'})}${o.chartP()}<div class="pgh pgh2">Precisa de atenção</div>${s==='nada'?YOUE:o.exc.map(c=>exc(c)).join('')}${quietL(o.quiet,1)}${pqs(o.k,o.qskip,o.qfix,o.qlist)}</div>`;
@@ -999,7 +999,7 @@ const R0=s=>parseR(s);
 
 /* ---------- data ---------- */
 /* each carrier has its own availability contract; the fleet as a whole answers to the fleet goal */
-const TRANSP=[['Própria',93.4,92.6,6,93],['Rodo Norte',95.8,95.1,3,94],['TransCerrado',94.4,93.8,4,94],['Expresso Pantanal',93.1,93.0,4,93],['Via Florestal',92.6,92.9,4,93],['TransLeste',92.2,92.0,3,93],['Trans Ribas',91.9,92.4,5,92],['Rota Verde',88.2,91.6,9,94]];
+const TRANSP=[['Frota própria',93.4,92.6,6,93],['Rodo Norte',95.8,95.1,3,94],['TransCerrado',94.4,93.8,4,94],['Expresso Pantanal',93.1,93.0,4,93],['Via Florestal',92.6,92.9,4,93],['TransLeste',92.2,92.0,3,93],['Trans Ribas',91.9,92.4,5,92],['Rota Verde',88.2,91.6,9,94]];
 const CTR=Object.fromEntries(TRANSP.map(x=>[x[0],x[4]]));const FLEET_GOAL=93;
 const UNID=[['Inocência',93.4,93.1],['Selvíria',92.9,92.6],['Três Lagoas',92.8,92.5],['Ribas do Rio Pardo',91.2,92.0],['Água Clara',89.6,92.1]];
 /* workshops by maintenance contract: name, 2026, 2025, contract (null = fleet goal), assets, hours stopped, hours in this workshop's OS */
@@ -1053,7 +1053,7 @@ const R17=[['SUZ4E21','Rota Verde',3,'04/12'],['RVD4A21','Rota Verde',2,'05/12']
 const AET=[['SZC1A10','RVD4A21','Rota Verde','18/12'],['SZC2B21','TRB2F18','Trans Ribas','21/12'],['SZC3C32','RDN2B31','Rodo Norte','26/12'],['SZC4D43','SUZ3D05','Própria','29/12']];
 const OCIO=[['Três Lagoas',7],['Água Clara',4],['Inocência',3],['Selvíria',3]].flatMap(([u,n],k)=>[...Array(n)].map((_,i)=>({pl:['SUZ','TCD','EXP','VFL'][k]+(i+1)+String.fromCharCode(80+i)+(11+i*7),tipo:['Bitrem','Rodotrem','Dolly','Cavalo'][(i+k)%4],u,d:Math.max(8,[29,41,22,35,26,44,32][i%7]-i*2-k*3),ult:['14/11','02/11','21/11','08/11','17/11','29/10','11/11'][i%7]}))).sort((a,b)=>b.d-a.d);
 const resvSt=x=>x[2]>=x[3]?'Completa':x[2]===0?'Sem reserva':`Falta ${x[3]-x[2]}`;
-const resvRank=ph=>rank(RESV.map(x=>({l:x[0],v:x[2],d:`${x[2]} de ${x[3]}`,sub:ph?resvSt(x):`planejados · ${resvSt(x)}`,goal:x[3],goalTip:`Reserva planejada de ${x[0]}: ${x[3]}`,emph:x[2]===0})),{min:0,max:8,ticks:[0,2,4,6,8],fy:String,unit:'ativos de reserva',tu:'ativos',ph,wide:1})+`<div class="lgd"><span><i class="gk gkv"></i>Reserva planejada de cada unidade</span></div>`;
+const resvRank=ph=>rank([...RESV].sort((a,b)=>(b[3]-b[2])-(a[3]-a[2])).map(x=>({l:x[0],v:x[2],d:`${x[2]} de ${x[3]}`,sub:x[2]>=x[3]?'completa':`falta ${x[3]-x[2]}`,goal:x[3],goalTip:`Reserva planejada de ${x[0]}: ${x[3]}`,emph:x[2]===0})),{min:0,max:8,ticks:[0,2,4,6,8],fy:String,unit:'ativos de reserva',tu:'ativos',ph,wide:1})+`<div class="lgd"><span><i class="gk gkv"></i>Reserva planejada de cada unidade</span></div>`;
 const RESV=[['Três Lagoas',7,5,4],['Água Clara',4,3,4],['Inocência',3,2,3],['Selvíria',3,2,3],['Ribas do Rio Pardo',0,0,4]];
 /* faltas de peça no período: date|peça|unidade|transportadora|ativos|dias */
 const FALT=`06/12|Lona de freio 4707|Água Clara|Rota Verde|2|17
@@ -1128,7 +1128,7 @@ const flBlocks=(bs,one)=>{let h='';for(let i=0;i<bs.length;i++){if(bs[i].half&&b
 const pageW=(o,r,st)=>{const head=`${o.fb||fbA()}${o.noTitle?flCrumb(r):`<div class="flhd">${flCrumb(r,1)}${flTitle(titleOf(r,o))}</div>`}${o.ctx||''}`;
   if(st==='loading')return flSk(head);
   if(['vazio','perm','erro'].includes(st))return ws(`${head}<div class="isl tall">${flEmpty(st,o)}</div>`);
-  return ws(`${head}${o.top||''}${st==='primeiro'?FIRST:''}${o.k?`<div class="mrow2 ${o.k.length===2?'two':''} ${o.k.length===4?'fl4':''}">${o.k.map(m=>mcard(m)).join('')}</div>`:''}${flIns(o.c)}${flBlocks(o.blocks||[],b=>b.raw?b.w():card(b.t,b.w()+flFoot(b.foot),{sub:b.sub,right:`${b.right||''}${cgIconW(b,r)}`,table:b.table,cls:cgState(r).k&&cgState(r).k===b.cg?'cgon cgpin':''}))}${o.acts?`<div class="fl-acts">${o.acts}</div>`:''}${relW(o.rel)}`);};
+  return ws(`${head}${o.top||''}${st==='primeiro'?FIRST:''}${o.k?`<div class="mrow2 ${o.k.length===2?'two':''} ${o.k.length===4?'fl4':''}">${o.k.map(m=>mcard(m)).join('')}</div>`:''}${flIns(o.c)}${o.c2?flIns(o.c2):''}${flBlocks(o.blocks||[],b=>b.raw?b.w():card(b.t,b.w()+flFoot(b.foot),{sub:b.sub,right:`${b.right||''}${cgIconW(b,r)}`,table:b.table,cls:cgState(r).k&&cgState(r).k===b.cg?'cgon cgpin':''}))}${o.acts?`<div class="fl-acts">${o.acts}</div>`:''}${relW(o.rel)}`);};
 const pageP=(o,r,st)=>{const head=`${flBack(r)}${o.noTitle?'':flTitle(titleOf(r,o),1)}${o.ctx||''}`;
   if(st==='loading')return `<div class="ph">${head}${sk('80%',22)}${sk('100%',64,16)}${sk('100%',200,16)}${sk('100%',120,16)}</div>`;
   if(['vazio','perm','erro'].includes(st))return `<div class="ph">${head}${flEmpty(st,o)}</div>`;
@@ -1166,7 +1166,7 @@ const withUnit=(svg,unit,pl=48)=>svg.replace(/<svg class="chart" viewBox="0 0 (\
 const pinLine=(svg,o)=>{const W=o.w,H=o.h,pl=+((svg.match(/data-pl="(\d+)"/)||[0,48])[1]),pb=26,pt=12,x=i=>pl+(W-pl-12)*i/(o.n-1),y=v=>pt+(H-pt-pb)*(1-(v-o.min)/(o.max-o.min));const px=x(o.at),py=y(o.v),lx=Math.max(pl,Math.min(W-o.pw-4,px-o.pw/2)),ly=o.ly??pt+4;
   return svg.replace('</svg>',`<line class="annl" x1="${px}" y1="${py-6}" x2="${px}" y2="${ly+26}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`+annFO(lx,ly,o.pw,o.t,'')+'</svg>');};
 /* ---------- Disponibilidade ---------- */
-const DREL=[['idade','Idade e renovação','Cavalos acima de 8 anos param 70% mais que os outros','tira 0,7 p.p. da disponibilidade','age'],['conf','Confiabilidade','Freio dos rodotrens 2017 lidera as panes','a lona que falta é do freio','kef'],['pecas?t=Rota Verde&lona=1','Faltas · Peças e estoque','Lona de freio faltou 6 vezes em Água Clara','o motivo dos 7 parados','fall']];
+const DREL=[['conf','Confiabilidade','18.400 km entre falhas, contra a meta de 20 mil km','as falhas que param os ativos','kef'],['idade','Idade e renovação','29 ativos passaram da idade de renovação','o efeito da idade na disponibilidade','age'],['tam','Utilização e tamanho da frota','Km por ativo e reserva de cada unidade','a reserva que cobre parado','dotplot']];
 const dispO=(r,dev)=>{const by=r.p.get('by')||'t',ph=dev==='phone';
   const PIN={'t:Rota Verde':['7 rodotrens parados por lona','1 a 13 de dezembro · 7 OS esperando lona','recorte?t=Rota Verde&m=lona'],'u:Água Clara':['7 rodotrens da Rota Verde parados por lona','1 a 13 de dezembro · 7 OS esperando lona','recorte?t=Rota Verde&m=lona'],'tipo:Cavalo':['23 acima da idade de renovação','Data de compra de 214 cavalos','recorte?k=cav23'],'tipo:Rodotrem':['7 parados por lona','1 a 13 de dezembro · 7 OS esperando lona','recorte?t=Rota Verde&m=lona']};
   const set=by==='u'?UNID:by==='tipo'?TIPO:by==='o'?OFIC:TRANSP;
@@ -1181,7 +1181,7 @@ const dispO=(r,dev)=>{const by=r.p.get('by')||'t',ph=dev==='phone';
   const below=gr.filter(x=>x.v<x.g),worst=[...gr].sort((a,b)=>(a.v-a.g)-(b.v-b.g))[0];
   const belowK={n:{o:'Oficinas abaixo do contrato',u:'Unidades abaixo da meta geral',tipo:'Tipos abaixo da meta geral'}[by],v:String(below.length),u:`de ${gr.length}`,j:below.length?['d',`${worst.l}, ${PCT(worst.g-worst.v)} p.p. abaixo ${worst.own?'do':'da'} ${refOf(worst)}`]:['m','Nenhuma abaixo'],def:'',alt:[]};
   const lgdTxt=ofi?'Contrato de cada oficina':own?'Contrato de cada transportadora':'Meta geral 93%';
-  return {fb:fbA(),c:['Rota Verde e os cavalos acima da idade respondem pelos 1,6 p.p. abaixo da meta geral','7 rodotrens parados por lona e 23 cavalos de 2016 e 2017'],
+  return {fb:fbA(),c:['Rota Verde responde por 1,0 dos 1,6 p.p. abaixo da meta geral','120 ativos, 18% dos ativos do recorte'],
     k:[{n:'Disponibilidade de todos os ativos',v:'91,4',u:'%',tr:['down','0,8 p.p. vs 2025','0,8 ponto percentual: era 92,2% de 1 a 13 de dezembro de 2025','d'],j:['d','<span><b>1,6 p.p.</b> abaixo da meta geral de 93%</span>'],def:'Horas em que o ativo pode rodar, sobre as horas do período, sem a parada programada',alt:[]},
       by==='t'?{n:'Transportadoras abaixo do contrato',v:'4',u:'de 7',j:['d','Rota Verde, 5,8 p.p. abaixo do contrato de 94%'],def:'',alt:[]}:belowK,
       {n:'Parados agora',v:'38',u:'de 668',j:['m','14 esperando peça'],lk:['Ver os 38 parados agora','recorte'],def:'',alt:[]}],
@@ -1304,14 +1304,14 @@ const OLDCUS=Math.round(OLD.reduce((a,c)=>a+c.cus,0));
 const idadeO=(r,dev)=>{const ph=dev==='phone',fixed=r.p.get('tipo'),tp=fixed||r.p.get('tp')||TOPTYPE;
   const cav=OLD.filter(c=>c.tipo==='Cavalo').length,rod=OLD.filter(c=>c.tipo==='Rodotrem').length;
   const pick=fixed?'':typePick(r,tp);
-  const titleP=pick?`<span class="flphh"><span>Média de paradas corretivas por ativo no ano</span>${pick}</span>`:'Média de paradas corretivas por ativo no ano';
+  const titleP=pick?`<span class="flphh"><span>Paradas corretivas por ativo, por idade</span>${pick}</span>`:'Paradas corretivas por ativo, por idade';
   return {fb:fbA(null,fixed),c:[`${OLD.length} ativos passaram da idade de renovação: ${cav} cavalos e ${rod} rodotrens`,'Os cavalos acima de 8 anos param 70% mais que os outros cavalos'],
-  k:[{n:'Idade média de todos os ativos',v:'6,1',u:'anos',tr:['up','5% vs 2025','Dezembro de 2025: 5,8 anos','d'],j:['m','Dentro da política de até 7 anos'],def:'Cavalos, carretas e dollies, pela data de compra',alt:[]},
-    {n:'Ativos acima da idade de renovação',v:String(OLD.length),u:'de 668',j:['d',`<span>Os ${cav} cavalos tiram <b>0,7 p.p.</b> da disponibilidade</span>`],def:'Idade de renovação de cada tipo, definida em Metas e alertas',alt:[]},
-    {n:'Custo a mais desses ativos',v:'R$ '+OLDCUS,u:'mil por mês',j:['d','Contra a média dos mais novos do mesmo tipo'],def:'',alt:[]}],
-  blocks:[{t:'Média de paradas corretivas por ativo no ano',right:pick,w:()=>ageChart(ph,tp),pt:titleP,p:()=>ageChart(1,tp)},
-    {t:'Ativos acima da idade por transportadora',foot:[`Ver os ${OLD.length} ativos`,nv('recorte?k=cav23')],w:oldTbl,p:oldPh}],
-  rel:[['disp?by=tipo','Disponibilidade por tipo','Cavalos em 90,9%, abaixo da meta geral','o efeito na disponibilidade','dotplot'],['conf','Confiabilidade','Freio dos rodotrens 2017 lidera as panes','falha que cresce com a idade','kef'],['tam','Utilização e tamanho da frota','17 ativos ociosos em 4 unidades','renovar sem crescer a frota','dotplot']],
+  k:[{n:'Idade média de todos os ativos',v:'6,1',u:'anos',tr:['up','5% vs 2025','Dezembro de 2025: 5,8 anos','d'],s:'Baseado em 640 de 668 ativos',def:'Cavalos, carretas e dollies, pela data de compra',alt:[]},
+    {n:'Ativos acima da idade de renovação',v:String(OLD.length),u:'de 668',j:['w',`<span><b>0,7 p.p.</b> de disponibilidade a menos que os ativos na idade</span>`],def:'Idade de renovação de cada tipo, definida em Metas e alertas',alt:[]},
+    {n:'Custo a mais dos ativos acima da idade',v:'R$ '+OLDCUS,u:'mil por mês',s:'Contra os do mesmo tipo dentro da idade',def:'',alt:[]}],
+  blocks:[{t:'Paradas corretivas por ativo, por idade',right:pick,w:()=>ageChart(ph,tp),pt:titleP,p:()=>ageChart(1,tp)},
+    {t:'Ativos acima da idade por transportadora',foot:[`Ver os ${OLD.length} ativos acima da idade`,nv('recorte?k=cav23')],w:oldTbl,p:oldPh}],
+  rel:[['disp','Disponibilidade','Disponibilidade em 91,4%, abaixo da meta geral de 93%','o efeito da idade','dotplot'],['conf','Confiabilidade','18.400 km entre falhas, contra a meta de 20 mil km','falha que cresce com a idade','kef'],['tam','Utilização e tamanho da frota','Km por ativo e reserva de cada unidade','renovar sem crescer a frota','dotplot']],
   et:'A renovação aparece com a data de compra de cada ativo',eh:'Importe a carteira com o ano e a data de compra',ea:'Importar carteira',ei:'calendar-blank'};};
 
 /* ---------- Utilização e tamanho da frota ---------- */
@@ -1319,19 +1319,30 @@ const UTU=[['Ribas do Rio Pardo',10400,10100],['Água Clara',9600,9800],['Inocê
 const UTT=[['Cavalo',10900,10500],['Rodotrem',9400,9300],['Bitrem',8200,8100],['Dolly',6100,6300]];
 const UPU=[['Ribas do Rio Pardo',88,87],['Água Clara',84,85],['Inocência',79,80],['Selvíria',77,79],['Três Lagoas',66,72]];
 const UPT=[['Cavalo',84,85],['Rodotrem',80,82],['Bitrem',74,76],['Dolly',63,67]];
-const tamO=(r,dev)=>{const ph=dev==='phone',by=r.p.get('by')||'u';const kset=by==='tipo'?UTT:UTU,pset=by==='tipo'?UPT:UPU;
+const tamO=(r,dev)=>{const ph=dev==='phone',by=r.p.get('by')||'u',tele=r.p.get('tele')==='1';const kset=by==='tipo'?UTT:UTU,pset=by==='tipo'?UPT:UPU;
   const CU=cgState(r),subjU=by==='tipo'?'Dolly':'Três Lagoas',su=pset.find(x=>x[0]===subjU),cgvU={who:subjU,now:su[1]+'%',ly:su[2]+'%'};
   const annU=ph1=>!ph1||CU.k==='pontos'?{row:subjU,marks:cgMarks('pontos',cgvU,ph1,CU.step)}:null;
   const prow=pset.map(x=>({l:x[0],v:x[1],ly:x[2],d:x[1]+'%',emph:x[0]==='Três Lagoas'||x[0]==='Dolly',nav:x[0]==='Três Lagoas'?'recorte?k=ocio&u=Três Lagoas':null,pill:x[0]==='Três Lagoas'?['7 dos 17 ociosos estão aqui','Disponíveis e sem rodar há mais de 7 dias','recorte?k=ocio&u=Três Lagoas']:null}));
   const krow=kset.map(x=>({l:x[0],v:x[1],ly:x[2],d:x[1].toLocaleString('pt-BR'),emph:x[0]==='Três Lagoas'||x[0]==='Dolly'}));
   const gmU=grpMenu(r,ph,'Utilização por',[['u','unidade',`${UPU.length} unidades`,withP(r,{by:null,gm:null})],['tipo','tipo',`${UPT.length} tipos`,withP(r,{by:'tipo',gm:null})]],by);
   const fk=v=>v.toLocaleString('pt-BR'),oc=OCIO.slice(0,5);
+  const gmK=grpMenu(r,ph,'Km por ativo por',[['u','unidade',`${UTU.length} unidades`,withP(r,{by:null,gm:null})],['tipo','tipo',`${UTT.length} tipos`,withP(r,{by:'tipo',gm:null})]],by);
+  const KAVG=8900,kAvg=`<div class="lgd"><span><i class="gk"></i>Média de todos os ativos ${fk(KAVG)} km</span></div>`;
+  const kmBlock={t:tele?(by==='tipo'?'Km por ativo por tipo':'Km por ativo por unidade'):gmK.t,half:1,w:()=>rankLgd()+rank(krow,{min:0,max:12000,ticks:[0,3000,6000,9000,12000],fy:fk,unit:'km',ph,goal:KAVG})+kAvg,p:()=>rank(krow,{min:0,max:12000,ticks:[],fy:fk,unit:'km',ph:1,goal:KAVG})+rankLgd()+kAvg,table:!ph};
+  const UTN={n:'Utilização de todos os ativos',v:'<span class="mcnos">Sem o movimento diário</span>',s:`${I('plugs','s12')} Conectar telemetria ou viagens do SAP`,def:'Dias rodando sobre dias disponíveis',alt:[]};
+  const KMK={n:'Km por ativo de todos os ativos',v:'8.900',u:'km',tr:['down','3% vs 2025','1 a 13 de dezembro de 2025: 9.180 km','d'],s:'Nos 640 de 668 ativos com km lido no período',def:'Km rodados divididos pela quantidade de ativos',alt:[]};
+  const RSK={n:'Reserva',v:'12',u:'de 18 planejados',j:['d','<span>Falta em <b>2</b> unidades</span>'],def:'',alt:[]};
+  if(!tele)return {c:['Três Lagoas roda 15% menos por ativo que a média de todos os ativos','7.600 km por ativo contra 8.900 km'],c2:['Ribas do Rio Pardo está sem reserva: 0 de 4 planejados'],
+    k:[UTN,KMK,RSK],sheet:gmK.sheet,
+    blocks:[kmBlock,{t:'Reserva por unidade',half:1,w:()=>resvRank(0),p:()=>resvRank(1)}],
+    rel:[['disp','Disponibilidade','Disponibilidade em 91,4%, abaixo da meta geral de 93%','parado que a reserva cobre','dotplot'],['conf','Confiabilidade','18.400 km entre falhas, contra a meta de 20 mil km','o km rodado entre falhas','kef'],['idade','Idade e renovação','29 ativos passaram da idade de renovação','renovar sem crescer a frota','age']],
+    et:'O km por ativo aparece com 30 dias de km lido',eh:'A reserva sai da reserva planejada de cada unidade',ei:'truck'};
   return {c:['Três Lagoas tem 7 dos 17 ociosos','Mandar 4 de Três Lagoas completa a reserva de Ribas do Rio Pardo sem comprar'],
-  k:[UTK,{n:'Km por ativo',v:'8.900',u:'km',tr:['down','3% vs 2025','1 a 13 de dezembro de 2025: 9.180 km','d'],j:['m','<span title="7.600 km contra 8.900 km da média de todos os ativos, 1 a 13 de dezembro">Km por ativo em Três Lagoas: 15% abaixo da média de todos os ativos</span>'],def:'Km rodados divididos pela quantidade de ativos',alt:[]},
+  k:[UTK,{...KMK,s:null,j:['m','<span title="7.600 km contra 8.900 km da média de todos os ativos, 1 a 13 de dezembro">Km por ativo em Três Lagoas: 15% abaixo da média de todos os ativos</span>']},
     {n:'Reserva',v:'12',u:'de 18 planejados',j:['d','<span>Falta em <b>2</b> unidades</span>'],def:'',alt:[]}],
   sheet:gmU.sheet,
   blocks:[{t:gmU.t,cg:'pontos',w:()=>`<div class="flcrow">${rankLgd(null,1)}</div>`+rank(prow,{min:55,max:95,ticks:[55,65,75,85,95],fy:v=>v+'%',ph,ann:annU(0)}),cgv:cgvU,p:()=>rank(prow,{min:55,max:95,ticks:[],fy:v=>v+'%',ph:1,ann:annU(1)})+rankLgd(null,1),table:!ph},
-    {t:by==='tipo'?'Km por ativo por tipo':'Km por ativo por unidade',half:1,w:()=>rankLgd()+rank(krow,{min:0,max:12000,ticks:[0,3000,6000,9000,12000],fy:fk,unit:'km',ph}),p:()=>rank(krow,{min:0,max:12000,ticks:[],fy:fk,unit:'km',ph:1})+rankLgd(),table:!ph},
+    kmBlock,
     {t:'Reserva por unidade',half:1,w:()=>resvRank(0),p:()=>resvRank(1)},
     {t:'Ativos ociosos',sub:'Disponíveis e sem rodar há mais de 7 dias',foot:['Ver os 17 ativos ociosos',nv('recorte?k=ocio')],w:()=>recTbl({head:ociHead.map((h,i)=>i===1?[h[0],'flgrow',h[2]]:h),full:1},oc.map(o=>({...ociRow(o,Math.max(...OCIO.map(x=>x.d)),true),nav:`ficha?pl=${o.pl}`,cls:'clk'})),null),p:()=>plistP(oc.map(o=>({...ociRow(o,Math.max(...OCIO.map(x=>x.d)),true),nav:`ficha?pl=${o.pl}`})))}],
   rel:[['idade','Idade e renovação','23 cavalos acima da idade de renovação','renovar sem crescer a frota','age'],['disp?by=u','Disponibilidade por unidade','Água Clara é a unidade mais baixa','reserva que cobre parado','dotplot']],
@@ -1695,7 +1706,7 @@ const FLR0={
   fldisp:FR({ok:['disp'],menu:['disp?by=o&gm=1'],cg:['disp?cg=pontos'],cgf:['disp?cgf=1'],ofi:['disp?by=o'],u:['disp?by=u'],tipo:['disp?by=tipo'],loading:['disp','loading'],vazio:['disp','vazio'],perm:['disp','perm'],erro:['disp','erro'],primeiro:['disp','primeiro']}),
   flconf:FR({ok:['conf'],cg:['conf?cg=ponte'],cg2:['conf?cg=ponte&cgs=2'],cgf:['conf?cgf=1'],loading:['conf','loading'],vazio:['conf','vazio'],erro:['conf','erro'],primeiro:['conf','primeiro']}),
   flidade:FR({ok:['idade'],rod:['idade?tp=Rodotrem'],bit:['idade?tp=Bitrem'],tipo:['idade?tipo=Rodotrem'],menu:['idade?open=1'],loading:['idade','loading'],vazio:['idade','vazio'],erro:['idade','erro'],primeiro:['idade','primeiro']}),
-  fltam:FR({ok:['tam'],tipo:['tam?by=tipo'],menu:['tam?gm=1'],loading:['tam','loading'],vazio:['tam','vazio'],erro:['tam','erro'],primeiro:['tam','primeiro']}),
+  fltam:FR({ok:['tam'],tele:['tam?tele=1'],tipo:['tam?by=tipo'],menu:['tam?gm=1'],loading:['tam','loading'],vazio:['tam','vazio'],erro:['tam','erro'],primeiro:['tam','primeiro']}),
   flrec:FR({ok:[CH_RV],peca:['recorte?m=peca'],ocio:['recorte?k=ocio&from=tam'],cav:['recorte?k=cav23&t=Rodo Norte&from=idade'],rv17:['recorte?k=rv17&from=conf'],aet:['recorte?k=aet'],voltou:[CH_RV,'voltou'],vazio:['recorte?t=TransLeste&m=lona&from=disp'],loading:[CH_RV,'loading'],erro:[CH_RV,'erro']}),
   flficha:FR({ok:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV)],perm:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV),'perm'],primeiro:['ficha?pl=TRK5A10','primeiro'],loading:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV),'loading'],sis:['sistema?pl=SUZ4E21&from='+encodeURIComponent('ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV))]}),
   flpecas:FR({ok:['pecas?t=Rota Verde&lona=1&from='+encodeURIComponent(CH_RV)],semlona:['pecas?t=Rota Verde&from='+encodeURIComponent(CH_RV)],tudo:['pecas?from='+encodeURIComponent(CH_RV)],voltou:[CH_RV,'voltou']}),

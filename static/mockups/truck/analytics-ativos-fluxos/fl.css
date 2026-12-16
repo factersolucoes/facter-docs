@@ -1006,3 +1006,4 @@ html.navm .page{display:none}
 .gbt>.tt{font-style:normal}
 .tt.rgt.up,.tt.lft.up{top:auto;bottom:-6px;transform:none}.tt.rgt.dn,.tt.lft.dn{top:-6px;transform:none}
 .flsysnone{margin:12px 0 0;padding-top:12px;border-top:1px solid hsl(var(--border)/.6);font-size:13px;color:hsl(var(--muted-foreground))}.flsysnone a{color:hsl(var(--primary-ink));font-weight:500;cursor:pointer}
+.mcnos{font-size:22px;font-weight:300;color:hsl(var(--muted-foreground))}
