@@ -97,7 +97,7 @@ Fatia 4.1.12, funcionalidade `analytics/attention`, migrations 0109 (tabelas) e 
 
 | Tabela | Chave | O que guarda |
 | --- | --- | --- |
-| `attention_items` | único `(org_id, kind, subject_key)` | Um problema da empresa toda: `waiting_part_stops` (transportadora e tipo esperando peça), `over_renewal_age` (tipo acima da idade de renovação), `carrier_below_contract` (transportadora abaixo do contrato). Estado `new`, `in_progress`, `returned` ou `resolved`, pontos de disponibilidade em 30 dias, custo por mês (`cost numeric(14,2)` com `currency`, os dois nulos juntos) e `version` |
+| `attention_items` | único `(org_id, kind, subject_key)` | Um problema da empresa toda: `waiting_part_stops` (transportadora e tipo esperando peça), `over_renewal_age` (tipo acima da idade de renovação, só quando já tira 0,1 p.p. ou mais da disponibilidade em 30 dias; os outros ficam em Idade e renovação), `carrier_below_contract` (transportadora abaixo do contrato). Estado `new`, `in_progress`, `returned` ou `resolved`, pontos de disponibilidade em 30 dias, custo por mês (`cost numeric(14,2)` com `currency`, os dois nulos juntos) e `version` |
 | `attention_item_transitions` | `(org_id, item_id, at)` | Cada mudança de estado, só insert |
 | `attention_actions` | `(org_id, item_id, created_at desc)` | O que vamos fazer, quem cuida (`owner_actor_id`) e prazo; só insert |
 
