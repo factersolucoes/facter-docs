@@ -291,9 +291,9 @@ function osRunning(dev,mainRow){
 const runningRow=()=>row({name:'Revisar freio do 1º eixo',place:'Box 3 · cavalo',tag:['run','Em execução','play'],who:'Carlos Souza',time:'1h 32min',acts:B('Pausar',{variant:'outline',icon:'pause'})});
 
 /* ---------- pause dialog ---------- */
-const REASONS=[['Esperando peça','Esperando chegar ou separar a peça','package'],['Serviço externo','Parte foi para uma oficina terceira','storefront'],['Sem box','O veículo saiu do box','garage'],['Sem pessoal','Sem pessoal disponível agora','users'],['Fim de turno','Retoma no próximo turno','moon',1],['Refeição','Almoço','fork-knife',1]];
+const REASONS=[['Esperando peça','','package'],['Serviço externo','Parte do serviço está numa oficina de fora','storefront'],['Sem box','O veículo saiu do box','garage'],['Sem pessoal','','users'],['Fim de turno','Retoma no próximo turno','moon',1],['Refeição','','fork-knife',1]];
 function reasons(on){
-  return `<div class="cl fade">${REASONS.map(([t,d,i,pl])=>`<div class="ch ${t===on?'on':''}"><span class="ib">${I(i,'s20')}</span><span><b>${t}${pl?'<span class="pl-tag">planejada</span>':''}</b><small>${d}</small></span><span class="rd"></span></div>`).join('')}</div>`;
+  return `<div class="cl fade">${REASONS.map(([t,d,i,pl])=>`<div class="ch ${t===on?'on':''}"><span class="ib">${I(i,'s20')}</span><span><b>${t}${pl?'<span class="pl-tag">planejada</span>':''}</b>${d?`<small>${d}</small>`:''}</span><span class="rd"></span></div>`).join('')}</div>`;
 }
 function partRow(p,on=true,dev){
   const st=dev==='tablet-p'?`<span class="ps-st ${p.st[0]}">${I(p.st[2],'s16')}<span>${p.st[1]}</span></span>`:FX.badge(p.st[1],{variant:p.st[0],shape:'label'});
