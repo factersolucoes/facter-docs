@@ -118,10 +118,10 @@ Saída: metas de performance atingidas e nenhum achado crítico aberto.
 | 4.1.4 | Fatia 4: motor de fatos | `asset_day_facts`, `asset_day_failures`, `fleet_day_rollup`, `asset_current_state` ([schema](../engenharia/schema-v2/analytics.md)); portas de fatos em ativos, manutenção, estoque e preventiva; consumidor `analytics-facts`, jobs de drain e de relógio, `pnpm analytics:rebuild`; frota conhecida com números exatos, incremental = rebuild (KPI-5), isolamento e plano | ✅ 15/12/2026 (migration 0099) |
 | 4.1.5 | Fatia 5: Metas e alertas (API e tela) | Configurações da organização, contratos de parceiros, políticas por tipo de ativo e reserva por base com vigência (GOAL-1, GOAL-2), `indicator.goal_manage` | ✅ 15/12/2026 (migration 0100; tela `/analytics/goals`; Oficinas entram com a fatia 3) |
 | 4.1.6 | Fatia 6: resumo de Ativos | Tela do mockup aprovado, todos os estados | 🟡 API em produção (`GET /analytics/assets/summary`); tela `/analytics/assets` feita localmente, sobe com a publicação do DS 1.50.0 |
-| 4.1.7 | Fatia 7: Disponibilidade | Página de análise com recorte e regra da organização | 🟡 API pronta (`GET /analytics/assets/availability` e `/stopped`), tela pendente |
-| 4.1.8 | Fatia 8: Confiabilidade | Falhas por sistema, km entre falhas, quebras na estrada | 🟡 API pronta (`GET /analytics/assets/reliability` e `/failing`), tela pendente |
-| 4.1.9 | Fatia 9: Idade e renovação | Idade por tipo e política do tipo | 🟡 API pronta (`GET /analytics/assets/renewal` e `/above-renewal-age`), tela pendente |
-| 4.1.10 | Fatia 10: Utilização e tamanho da frota | Km por ativo, ociosos, reserva | 🟡 API pronta (`GET /analytics/assets/utilization`; utilização e ociosos sem fonte ainda), tela pendente |
+| 4.1.7 | Fatia 7: Disponibilidade | Página de análise com recorte e regra da organização | 🟡 API pronta (`GET /analytics/assets/availability` e `/stopped`); tela local pronta (commits locais da web e do DS 1.50.0, aguardando publicar o DS) |
+| 4.1.8 | Fatia 8: Confiabilidade | Falhas por sistema, km entre falhas, quebras na estrada | 🟡 API pronta (`GET /analytics/assets/reliability` e `/failing`); tela local pronta, igual ao mockup (commits locais da web e do DS 1.50.0) |
+| 4.1.9 | Fatia 9: Idade e renovação | Idade por tipo e política do tipo | 🟡 API pronta (`GET /analytics/assets/renewal` e `/above-renewal-age`); tela local pronta (commits locais da web e do DS 1.50.0) |
+| 4.1.10 | Fatia 10: Utilização e tamanho da frota | Km por ativo, ociosos, reserva | 🟡 API pronta (`GET /analytics/assets/utilization`; utilização e ociosos sem fonte ainda); tela local pronta com km por ativo e reserva (commits locais da web e do DS 1.50.0) |
 | 4.1.11 | Fatia 11: Ficha do ativo | Do número até a placa e o sistema | ⬜ |
 | 4.1.12 | Fatia 12: Precisa de atenção | Itens com ciclo novo, em andamento e voltou (ATT-1) | ⬜ |
 | 4.1.13 | Fatia 13: Peças · Faltas | Espera por peça a partir das pausas (WO-11) | ⬜ |
