@@ -277,6 +277,27 @@
       "state": "dlg"
     },
     {
+      "id": "m-flrecPc",
+      "lane": "cel",
+      "label": "Recorte, acima da idade",
+      "frame": "flrecP",
+      "state": "cav"
+    },
+    {
+      "id": "m-flfichaPp",
+      "lane": "cel",
+      "label": "Ficha sem permissão de custo",
+      "frame": "flfichaP",
+      "state": "perm"
+    },
+    {
+      "id": "m-fldispPv",
+      "lane": "cel",
+      "label": "Disponibilidade vazia",
+      "frame": "fldispP",
+      "state": "vazio"
+    },
+    {
       "id": "s-loading",
       "lane": "st",
       "label": "Carregando",
@@ -413,11 +434,60 @@
       "state": "perm"
     },
     {
+      "id": "mtp0",
+      "lane": "metas",
+      "label": "Celular, metas",
+      "frame": "flmetasP",
+      "state": "ok"
+    },
+    {
+      "id": "mtp1",
+      "lane": "metas",
+      "label": "Celular, tocou na meta geral",
+      "frame": "flmetasP",
+      "state": "hist"
+    },
+    {
+      "id": "mtp2",
+      "lane": "metas",
+      "label": "Celular, tocou num contrato",
+      "frame": "flmetasP",
+      "state": "row"
+    },
+    {
       "id": "mtp",
       "lane": "metas",
       "label": "Celular, editando",
       "frame": "flmetasP",
       "state": "edit"
+    },
+    {
+      "id": "mtp3",
+      "lane": "metas",
+      "label": "Celular, valor fora da faixa",
+      "frame": "flmetasP",
+      "state": "err"
+    },
+    {
+      "id": "mtp4",
+      "lane": "metas",
+      "label": "Celular, outra pessoa salvou antes",
+      "frame": "flmetasP",
+      "state": "conflict"
+    },
+    {
+      "id": "mtp5",
+      "lane": "metas",
+      "label": "Celular, salvo",
+      "frame": "flmetasP",
+      "state": "saved"
+    },
+    {
+      "id": "mtp6",
+      "lane": "metas",
+      "label": "Celular, só leitura",
+      "frame": "flmetasP",
+      "state": "permrow"
     }
   ]
 }
