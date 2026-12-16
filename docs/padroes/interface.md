@@ -466,6 +466,10 @@ O que ficar de fora vai escrito no mockup, com o porquê.
 
 **Onde já está:** mockup `analytics-hub` (`hubSide`); Truck, `app/shell/analytics-nav.tsx`.
 
+## Menu lateral em seções com nome
+
+- **Menu do sistema com muitos módulos** → seções pelo trabalho (Principal, Operação, Materiais, Cadastros, Gestão) com o nome em 11 px, caixa alta, `muted-foreground` e espaço entre as letras, 16 px antes de cada seção; recolhido, só ícones e uma linha fina no lugar do nome; seção sem item visível (papel ou plano) some inteira; Novidades e Configurações no pé, fora das seções; no celular a barra de baixo fica com os lugares fixos e "Mais" abre o resto numa folha nas mesmas seções, com o nome em 13 px, sem a seção que só tinha itens da barra → numa lista única a pessoa lê tudo para achar um módulo, e o assunto da seção leva direto a ele → mockup `menu-lateral` (direção A); Truck, `app/shell/system-nav.ts` (agrupar e filtrar, função pura com teste) e `system-nav-menu.tsx`.
+
 ## Linha de detalhe numa lista densa: uma ideia, numa linha
 
 Ver também [Análise e dados na tela](./analise.md), seção 11.
