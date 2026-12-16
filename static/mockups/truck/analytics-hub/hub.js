@@ -986,14 +986,14 @@ const D26=[93.1,92.8,93.6,94.0,94.2,94.4,94.1,93.8,93.5,92.6,91.9,91.4],D25=[92.
 const fmtN=(v,d=1)=>v.toFixed(d).replace('.',',');
 const evc=e=>e[0]==='b'?`<span class="evc band">${e[1]}</span>`:e[0]==='d'?`<span class="evc dec">${I('flag','s12')}${e[1]}</span>`:`<span class="evc ins">${SP}${e[1]}</span>`;
 const yTab=(o,ph)=>{const rows=M12.map((m,i)=>{const a=o.a[i],b=o.b[i],[t,dir,tone]=o.diff(a,b),out=o.out(a);
-  return `<tr class="${i===11?'open':''}"><td class="mo">${i===11?`${m}<span class="mut sep"> · </span><span class="mut">até o dia 13</span>`:m}</td><td class="r">${o.f(a)}</td><td class="r mut">${o.f(b)}</td><td class="r"><span class="tdf ${tone}">${dir==='eq'?'<span class="treq">=</span>':I(TRI[dir],'s14')}${t}</span></td><td class="r ${out?'outg':''}"><span class="rg">${out?I('warning','s14'):''}${o.refT}</span></td><td><span class="evs">${(o.ev[i]||[]).map(evc).join('')}</span></td></tr>`;}).join('');
+  return `<tr><td class="mo">${i===11?`${m}<span class="mut sep"> · </span><span class="mut">até o dia 13</span>`:m}</td><td class="r ${out?'outg':''}"><span class="rg">${out?I('warning','s14'):''}${o.f(a)}</span></td><td class="r mut">${o.f(b)}</td><td class="r"><span class="tdf ${tone}">${dir==='eq'?'':I(TRI[dir],'s14')}${t}</span></td><td class="r mut">${o.refT}</td><td><span class="evs">${(o.ev[i]||[]).map(evc).join('')}</span></td></tr>`;}).join('');
   return `<div class="ytw ${ph?'ph':''}"><table class="tbl ytab"><thead><tr><th class="mo">Mês</th><th class="r">2026</th><th class="r">2025</th><th class="r">Diferença</th><th class="r">${o.refH}</th><th>O que aconteceu</th></tr></thead><tbody>${rows}</tbody></table></div>`;};
 const tabAct=`<span class="tbl-l xl">${I('download-simple','s14')}Baixar em Excel</span><span class="tbl-l">${I('chart-line','s14')}Ver como gráfico</span>`;
 const tabCard=(t,o)=>`<div class="isl p"><div class="ch"><div class="cht"><h3>${t}</h3></div><div class="cha tab2">${tabAct}</div></div>${yTab(o)}</div>`;
 const tabPh=(t,o)=>`<div class="isl p phc"><div class="pht"><b class="ph3">${t}</b><span class="tbl-l">${I('chart-line','s14')}Ver como gráfico</span></div>${yTab(o,1)}<span class="tbl-l xl phx">${I('download-simple','s14')}Baixar em Excel</span></div>`;
 const RAINM=[0,1,2,9,10,11];
 const evAdd=(base,extra)=>{const e={};M12.forEach((_,i)=>{const l=[];if(RAINM.includes(i))l.push(['b','Chuva']);(extra[i]||[]).forEach(x=>l.push(x));if(l.length)e[i]=l;});return e;};
-const TAB_AV={a:D26,b:D25,f:v=>fmtN(v)+'%',refH:'Meta geral',refT:'93%',out:v=>v<93,
+const TAB_AV={a:D26,b:D25,f:v=>fmtN(v)+'%',refH:'Meta',refT:'93%',out:v=>v<93,
   diff:(a,b)=>{const d=Math.round((a-b)*10)/10;return Math.abs(d)<0.05?['0 p.p.','eq','m']:[fmtN(Math.abs(d))+' p.p.',d>0?'up':'down',d>0?'ok':'d'];},
   ev:evAdd(0,{9:[['i','Cavalos 2016–17 param o dobro']]})};
 const TAB_CU={a:C26,b:C25,f:v=>'R$ '+fmtN(v,2),refH:'Meta',refT:'R$ 3,00',out:v=>v>3,

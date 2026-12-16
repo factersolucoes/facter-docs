@@ -33,6 +33,7 @@ Formato de cada entrada: **quando** acontece, **o que usar**, **por quê**, e **
   - No valor padrão, o chip fica apagado (`muted`) e sem X.
   - Com outro valor escolhido, o chip fica azul e ganha um X dentro dele, que volta só aquele filtro ao padrão (`aria-label` "Limpar filtro de unidade"). O X é o que diz que aquilo não é o padrão.
   - A ordem no chip escolhido é nome, X e seta ("Parceiros × ˅"). O X é um alvo próprio; o resto do chip, seta incluída, abre o menu.
+  - O anel de foco contorna o alvo inteiro: o chip todo, seta incluída, quando o foco está no menu; só o X quando está no X. Nunca corta o chip no meio.
   - O período padrão ("Este mês") não tem X. Escolhido outro período, o X volta.
   - O período mostra o nome ("Este mês", "Últimos 30 dias"), e as datas ficam no menu e na dica.
   - "Limpar" só aparece com dois ou mais filtros fora do padrão.
@@ -137,6 +138,8 @@ Formato de cada entrada: **quando** acontece, **o que usar**, **por quê**, e **
 **Use:** skeleton (carregando), vazio (nada ainda), sem resultado (busca/filtro), sem permissão, erro, e paginação — **de uma vez**. Carregamento com skeleton; `dots` só no scroll infinito ou quando não há layout pra espelhar.
 
 **Por quê:** estado faltando é bug que aparece só em produção, com o cliente na frente.
+
+- **Estado de página inteira vai até o fim da tela** → vazio, sem resultado e erro que tomam o lugar do conteúdo esticam o cartão até o fim da tela, com o respiro de baixo da página (acima da barra do celular), o conteúdo no meio e altura mínima de 320 px → cartão baixo sobre um vazio parece tela quebrada ou carregando pela metade → `FillToBottom` do `@facter/ds-core`; Truck, Resumo de Ativos e Metas e alertas.
 
 ---
 
