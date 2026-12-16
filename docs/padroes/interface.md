@@ -32,13 +32,14 @@ Formato de cada entrada: **quando** acontece, **o que usar**, **por quê**, e **
   - Todos na mesma família de chip, inclusive o de quem é o número. Nada de segmentado no meio dos chips.
   - No valor padrão, o chip fica apagado (`muted`) e sem X.
   - Com outro valor escolhido, o chip fica azul e ganha um X dentro dele, que volta só aquele filtro ao padrão (`aria-label` "Limpar filtro de unidade"). O X é o que diz que aquilo não é o padrão.
+  - A ordem no chip escolhido é nome, X e seta ("Parceiros × ˅"). O X é um alvo próprio; o resto do chip, seta incluída, abre o menu.
   - O período padrão ("Este mês") não tem X. Escolhido outro período, o X volta.
   - O período mostra o nome ("Este mês", "Últimos 30 dias"), e as datas ficam no menu e na dica.
   - "Limpar" só aparece com dois ou mais filtros fora do padrão.
   - No menu, a opção geral ("Todas as unidades") fica em `muted` mesmo escolhida.
   - No celular a faixa rola sozinha, o chip e o X têm 40 px de alvo (X de 24 px dentro), e o menu abre como folha de baixo com a pergunta no título.
 - **Por quê:** estilos misturados e o mesmo azul para padrão e escolha não deixam ver, num olhar, o que está recortando o número. O X mostra o recorte e desfaz um de cada vez.
-- **Onde já está:** mockup `analytics-hub` (seção Filtros) e `analytics-ativos-fluxos`.
+- **Onde já está:** mockup `analytics-hub` (seção Filtros) e `analytics-ativos-fluxos`; `FilterSelect` e `FilterClearAll` no `@facter/ds-core`; Truck, Resumo de Ativos.
 
 ---
 

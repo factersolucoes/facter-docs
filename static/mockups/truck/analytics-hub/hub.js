@@ -37,7 +37,7 @@ const SCOPES={tudo:'Própria e parceiros',propria:'Própria',parc:'Parceiros'};
 const KINDS=[[/unidades|^(Inocência|Selvíria|Três Lagoas|Ribas do Rio Pardo|Água Clara)$/,'unidade','Todas as unidades'],[/tipos|^(Cavalos?|Rodotrem|Bitrem|Dolly|Carretas)/,'tipo','Todos os tipos'],[/depósitos/,'depósito','Todos os depósitos'],[/peças/,'peça','Todas as peças'],[/oficinas/,'oficina','Todas as oficinas'],[/parceiros/,'parceiro','Todos os parceiros'],[/bases/,'base','Todas as bases'],[/kits/,'kit','Todos os kits'],[/centros de custo/,'centro de custo','Todos os centros de custo']];
 const kindOf=l=>KINDS.find(k=>k[0].test(l))||[0,'filtro','o padrão'];
 const fcx=(kind,def)=>`<span class="fcx" role="button" aria-label="Limpar filtro de ${kind}" title="Voltar para ${def}">${I('x','s14')}</span>`;
-const fchip=(l,set,kind,def,tip)=>`<span class="fc ${set?'on set':''}"${tip?` title="${tip}"`:''}><span class="fcl">${l}${I('caret-down','s12')}</span>${set?fcx(kind,def):''}</span>`;
+const fchip=(l,set,kind,def,tip)=>`<span class="fc ${set?'on set':''}"${tip?` title="${tip}"`:''}>${set?`<span class="fcl">${l}</span>${fcx(kind,def)}<span class="fcc">${I('caret-down','s12')}</span>`:`<span class="fcl">${l}${I('caret-down','s12')}</span>`}</span>`;
 const fchips=(chips,o={})=>{const p=chips[0],pl=PER_LABEL[p[0]]||p[0],pset=p[1]===2,sc=o.scope===false?null:(o.scope||'tudo');
   const rest=chips.slice(1).map(c=>{const k=kindOf(c[0]);return [c,!!c[1]||!/^Tod[oa]s /.test(c[0]),k];});
   const n=(pset?1:0)+(sc&&sc!=='tudo'?1:0)+rest.filter(x=>x[1]).length;
@@ -112,7 +112,13 @@ const ws=(inner,o={})=>`<div class="ws ${o.cls||''}">${inner}</div>`;
 const loading=()=>ws(`<div class="fbar">${sk(420,32,99)}${sk(160,20)}</div><div class="verdict">${[0,1,2,3].map(()=>`<div class="tile">${sk(120,14)}${sk(140,34)}${sk('80%',12)}</div>`).join('')}</div><div class="isl p">${sk(220,18)}<div style="height:14px"></div>${sk('100%',240,12)}</div><div class="two"><div class="isl p">${sk(200,16)}<div style="height:12px"></div>${sk('100%',160,12)}</div><div class="isl p">${sk(200,16)}<div style="height:12px"></div>${sk('100%',160,12)}</div></div>`);
 /* little history: no card; each number keeps its own state, the comparison that needs 12 months is not shown yet and the filter row says since when */
 const ln12=d=>{const pts=d.match(/[ML][^ML]+/g)||[];return pts.length===12?'M'+pts.slice(7).join('').slice(1):d;};
-const young=h=>h.replace(/<span class="trd [^"]*">[\s\S]*?<span class="trtip">[^<]*<\/span><\/span>/g,'').replace(/<span><i class="n2"><\/i>2025<\/span>/g,'').replace(/<path class="ln n2"[^>]*\/>/g,'').replace(/<svg[\s\S]*?<\/svg>/g,g=>/>Jan<\/text>/.test(g)?g.replace(/(<path class="ln ac" d=")([^"]*)"/g,(m,a,d)=>a+ln12(d)+'"'):g).replace('<span class="upd">',HIST+'<span class="upd">');
+/* no year before: the axis starts at the first month with data (Ago), never empty months; what marks the whole year (bands, pins) leaves with them */
+const fromAug=g=>{const m=g.match(/<path class="ln ac" d="([^"]*)"/);if(!m)return g;const pts=(m[1].match(/[ML][^ML]+/g)||[]).map(p=>p.slice(1).trim().split(/\s+/).map(Number));if(pts.length!==12)return g;
+  const x0=pts[0][0],x1=pts[11][0],nx=k=>x0+(x1-x0)*k/4,FIRST=7;
+  const d='M'+pts.slice(FIRST).map((p,k)=>`${nx(k)} ${p[1]}`).join(' L');
+  return g.replace(m[0],`<path class="ln ac" d="${d}"`).replace(/<rect class="(tband|brush|bh)[^"]*"[^>]*\/>/g,'').replace(/<text class="(tbl2|decl)"[^>]*>[^<]*<\/text>/g,'').replace(/<line class="dec"[^>]*\/>/g,'').replace(/<(line|circle|path) class="ann[lps]"[^>]*\/>/g,'').replace(/<foreignObject[\s\S]*?<\/foreignObject>/g,'').replace(/<g class="decg">[\s\S]*?<\/g>/g,'')
+    .replace(/<text class="ax" x="([\d.]+)"([^>]*)>(Jan|Fev|Mar|Abr|Mai|Jun|Jul|Ago|Set|Out|Nov|Dez)<\/text>/g,(t,x,rest,name)=>{const i=M12.indexOf(name);return i<FIRST?'':`<text class="ax" x="${nx(i-FIRST)}"${rest}>${name}</text>`;});};
+const young=h=>h.replace(/<span><i class="bandk"><\/i>[^<]*<\/span>/g,'').replace(/<span class="lgi"><span class="isp">(?:<span[^>]*><\/span>)?<\/span>[^<]*<\/span>/g,'').replace(/<span class="trd [^"]*">[\s\S]*?<span class="trtip">[^<]*<\/span><\/span>/g,'').replace(/<span><i class="n2"><\/i>2025<\/span>/g,'').replace(/<path class="ln n2"[^>]*\/>/g,'').replace(/<svg[\s\S]*?<\/svg>/g,g=>/>Jan<\/text>/.test(g)?fromAug(g):g).replace('<span class="upd">',HIST+'<span class="upd">');
 const page=(s,ok,o)=>{
   if(s==='loading') return loading();
   if(s==='vazio') return ws(`${FB}<div class="isl tall">${FX.empty({icon:o.ei||'chart-line-up',title:o.et,hint:o.eh,action:o.ea?`<span class="btn">${o.ea}</span>`:'',canvas:1})}</div>`);

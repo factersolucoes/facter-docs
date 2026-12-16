@@ -1315,3 +1315,7 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 .fx-device.phone .pctx .fc .fcl{height:40px}
 .fx-device.phone .flimp{height:40px;padding:0 10px;font-size:14px}
 .fc{cursor:pointer}
+
+/* chosen chip: label, then its own clear x, then the caret that opens the menu ("Parceiros × ˅") */
+.fc.set{padding-right:10px}.fc .fcc{display:inline-flex;align-items:center}
+.fx-device.phone .pctx .fc.set{padding-right:12px}
