@@ -1086,6 +1086,27 @@
       "state": "detalhe"
     },
     {
+      "id": "relC-semcusto",
+      "lane": "rel",
+      "label": "Celular: sem Ver custos",
+      "frame": "relC",
+      "state": "semcusto"
+    },
+    {
+      "id": "relC-offline",
+      "lane": "rel",
+      "label": "Celular: sem sinal",
+      "frame": "relC",
+      "state": "offline"
+    },
+    {
+      "id": "relC-erro",
+      "lane": "rel",
+      "label": "Celular: erro ao abrir",
+      "frame": "relC",
+      "state": "erro"
+    },
+    {
       "id": "ra1",
       "lane": "res2",
       "label": "A · O modelo do resumo",
@@ -2229,6 +2250,11 @@
       "from": "ra2",
       "to": "ra4",
       "label": "Trocar o período"
+    },
+    {
+      "from": "rm2",
+      "to": "relC-semcusto",
+      "label": "sem Ver custos"
     }
   ],
   "notes": [

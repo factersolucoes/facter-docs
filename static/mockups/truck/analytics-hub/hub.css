@@ -1533,3 +1533,8 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 .fx-device.phone .pwr .wb{grid-template-columns:112px minmax(0,1fr)}
 .fx-device.phone .pacts.duo .btn{padding:0 8px;white-space:nowrap}
 .fx-device.phone .pv2{white-space:nowrap}
+
+/* phone report detail: offline band, disabled actions with the reason */
+.fx-device.phone .pofl{display:flex;align-items:center;gap:8px;padding:10px 16px;background:hsl(var(--foreground));color:hsl(var(--background));font-size:13.5px;font-weight:600}
+.fx-device.phone .pacts.duo .pofn{grid-column:1/-1;font-size:13.5px;color:hsl(var(--muted-foreground))}
+.fx-device.phone .edl.dis{opacity:.4}

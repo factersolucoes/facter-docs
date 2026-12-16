@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T00:38:40.316Z",
+  "generatedAt": "2026-12-16T00:52:07.223Z",
   "frames": {
     "a0": {
       "width": 1440,
@@ -574,6 +574,18 @@
       "height": 868
     },
     "rm2": {
+      "width": 414,
+      "height": 868
+    },
+    "relC-semcusto": {
+      "width": 414,
+      "height": 868
+    },
+    "relC-offline": {
+      "width": 414,
+      "height": 868
+    },
+    "relC-erro": {
       "width": 414,
       "height": 868
     },
