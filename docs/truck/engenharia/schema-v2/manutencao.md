@@ -150,15 +150,35 @@ create table work_order_transitions (
   actor_id        uuid not null references actors(id)
 );
 create index on work_order_transitions (work_order_id, occurred_at);
-create table work_order_pause_waits (          -- só insert (WO-11, migration 0097): o que a pausa por peça espera
+create table work_order_service_pauses (       -- fato (SPA-1, SPA-2, migration 0101): quem pausou qual serviço, por quê e quando
   id                    uuid primary key,
   org_id                uuid not null references organizations(id),
   work_order_id         uuid not null,
-  transition_id         uuid not null,         -- FK (transition_id, work_order_id, org_id): a pausa desta OS
-  part_request_item_id  uuid not null,         -- FK (part_request_item_id, org_id); item da mesma OS (gatilho)
-  unique (transition_id, part_request_item_id)
+  work_order_service_id uuid not null,         -- FK (service, work_order_id, org_id): serviço desta OS
+  pause_reason          text not null references pause_reasons(code),
+  paused_at             timestamptz not null default clock_timestamp(),  -- relógio do servidor
+  paused_by             uuid references actors(id),   -- nulo só nas pausas trazidas das sessões (backfill)
+  ended_at              timestamptz,           -- preenchido uma vez: retomar, concluir ou cancelar (gatilho service_pause_only_ends)
+  check (ended_at >= paused_at),
+  unique (id, work_order_id, org_id)
+);
+create unique index on work_order_service_pauses (work_order_service_id) where ended_at is null;  -- uma aberta por serviço
+create index on work_order_service_pauses (org_id, work_order_id, paused_at, id);
+create index on work_order_service_pauses (org_id, work_order_service_id, paused_at desc, id desc);
+create table work_order_pause_waits (          -- só insert (WO-11, migrations 0097 e 0101): o que a pausa por peça espera
+  id                    uuid primary key,
+  org_id                uuid not null references organizations(id),
+  work_order_id         uuid not null,
+  transition_id         uuid,                  -- FK (transition_id, work_order_id, org_id): a pausa da OS inteira
+  service_pause_id      uuid,                  -- FK (service_pause_id, work_order_id, org_id): a pausa de um serviço
+  part_request_item_id  uuid not null,         -- FK (part_request_item_id, org_id); item da mesma OS (e do serviço) (gatilho pause_wait_fits)
+  linked_at             timestamptz not null default clock_timestamp(),  -- peça pedida depois entra na pausa aberta
+  check (num_nonnulls(transition_id, service_pause_id) = 1),
+  unique (transition_id, part_request_item_id),
+  unique (service_pause_id, part_request_item_id)
 );
 create index on work_order_pause_waits (org_id, work_order_id, transition_id);
+create index on work_order_pause_waits (org_id, service_pause_id);
 create index on work_order_pause_waits (org_id, part_request_item_id);
 
 create table work_order_vehicles (             -- o que está na OS: veículo avulso ou conjunto
@@ -429,15 +449,35 @@ create table work_order_transitions (
   actor_id        uuid not null references actors(id)
 );
 create index on work_order_transitions (work_order_id, occurred_at);
-create table work_order_pause_waits (          -- só insert (WO-11, migration 0097): o que a pausa por peça espera
+create table work_order_service_pauses (       -- fato (SPA-1, SPA-2, migration 0101): quem pausou qual serviço, por quê e quando
   id                    uuid primary key,
   org_id                uuid not null references organizations(id),
   work_order_id         uuid not null,
-  transition_id         uuid not null,         -- FK (transition_id, work_order_id, org_id): a pausa desta OS
-  part_request_item_id  uuid not null,         -- FK (part_request_item_id, org_id); item da mesma OS (gatilho)
-  unique (transition_id, part_request_item_id)
+  work_order_service_id uuid not null,         -- FK (service, work_order_id, org_id): serviço desta OS
+  pause_reason          text not null references pause_reasons(code),
+  paused_at             timestamptz not null default clock_timestamp(),  -- relógio do servidor
+  paused_by             uuid references actors(id),   -- nulo só nas pausas trazidas das sessões (backfill)
+  ended_at              timestamptz,           -- preenchido uma vez: retomar, concluir ou cancelar (gatilho service_pause_only_ends)
+  check (ended_at >= paused_at),
+  unique (id, work_order_id, org_id)
+);
+create unique index on work_order_service_pauses (work_order_service_id) where ended_at is null;  -- uma aberta por serviço
+create index on work_order_service_pauses (org_id, work_order_id, paused_at, id);
+create index on work_order_service_pauses (org_id, work_order_service_id, paused_at desc, id desc);
+create table work_order_pause_waits (          -- só insert (WO-11, migrations 0097 e 0101): o que a pausa por peça espera
+  id                    uuid primary key,
+  org_id                uuid not null references organizations(id),
+  work_order_id         uuid not null,
+  transition_id         uuid,                  -- FK (transition_id, work_order_id, org_id): a pausa da OS inteira
+  service_pause_id      uuid,                  -- FK (service_pause_id, work_order_id, org_id): a pausa de um serviço
+  part_request_item_id  uuid not null,         -- FK (part_request_item_id, org_id); item da mesma OS (e do serviço) (gatilho pause_wait_fits)
+  linked_at             timestamptz not null default clock_timestamp(),  -- peça pedida depois entra na pausa aberta
+  check (num_nonnulls(transition_id, service_pause_id) = 1),
+  unique (transition_id, part_request_item_id),
+  unique (service_pause_id, part_request_item_id)
 );
 create index on work_order_pause_waits (org_id, work_order_id, transition_id);
+create index on work_order_pause_waits (org_id, service_pause_id);
 create index on work_order_pause_waits (org_id, part_request_item_id);
 
 create table work_order_vehicles (             -- o que está na OS: veículo avulso ou conjunto
