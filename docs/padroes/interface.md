@@ -426,6 +426,16 @@ O que ficar de fora vai escrito no mockup, com o porquê.
 
 **Onde já está:** mockup `facter-docs/static/mockups/truck/analytics-hub/` (Pneus vindo de Variação do custo; Faltas vindo de Transportadoras).
 
+## Página de análise ocupa a largura da tela
+
+**Quando:** qualquer página de Analytics ou de gestão (resumo, análise, metas) no notebook.
+
+**O que usar:** a largura e o respiro que o shell já dá às outras telas de gestão (veículos, OS), sem `max-w` próprio nem segundo `px` dentro do shell; trava só em tela muito larga, com `mx-auto w-full max-w-screen-2xl` (1536 px).
+
+**Por quê:** coluna estreita no centro (`max-w-6xl`, `max-w-[1200px]` somado ao respiro do shell) deixa um notebook pequeno com faixas vazias dos lados e aperta números e gráficos; a trava em 1536 px só segura a leitura em monitor grande.
+
+**Onde já está:** `features/analytics-assets/pages/assets-summary-page.tsx` e `features/analytics-goals/pages/goals-page.tsx` (Truck).
+
 ## Linha de detalhe numa lista densa: uma ideia, numa linha
 
 Ver também [Análise e dados na tela](./analise.md), seção 11.
