@@ -1448,7 +1448,7 @@ const KEFS=v=>Math.round(v*1000).toLocaleString('pt-BR');
 const UT26=[9400,9100,9300,9800,10100,10300,10200,10000,9700,9200,9000,8900],UT25=[9300,9000,9200,9700,9900,10100,10000,9900,9600,9400,9250,9180];
 const U26=[80,79,80,82,83,84,83,82,81,79,78,78],U25=[80,79,80,81,82,83,83,82,81,80,81,81];
 const UTK={n:'Utilização de todos os ativos',v:'78',u:'%',tr:['down','3 p.p. vs 2025','3 pontos percentuais: era 81% de 1 a 13 de dezembro de 2025','d'],j:['w','<span><b>17</b> ativos ociosos há mais de 7 dias</span>'],def:'Dias rodando sobre dias disponíveis',alt:[]};
-const AVF={...AV,mrow:[UTK,AV.mrow[1],AV.mrow[2]],chartW:()=>avChart('Disponibilidade de todos os ativos',D26,D25,['<b>7</b> rodotrens parados por lona',250],['Cavalos acima de 8 anos param 70% mais',270]),chartP:()=>avChartP('Disponibilidade de todos os ativos',D26,D25,'7 rodotrens parados por lona','Cavalos acima de 8 anos param 70% mais')};
+const AVF={...AV,mrow:[UTK,AV.mrow[1],AV.mrow[2]],chartW:()=>avChart('Disponibilidade de todos os ativos',D26,D25,['<b>7</b> rodotrens parados por lona',250],['Cavalos acima de 8 anos param 70% mais',330]),chartP:()=>avChartP('Disponibilidade de todos os ativos',D26,D25,'7 rodotrens parados por lona','Cavalos acima de 8 anos param 70% mais')};
 const resO=(r)=>{const m=r.p.get('mes'),acted=r.p.get('acted')||ACTED;let o=m!=null?resMonth(+m):AVF;
   if(acted){o={...o,exc:o.exc.filter(c=>!(acted==='rv'&&/Rota Verde/.test(c.t)||acted==='cav23'&&/cavalos/.test(c.t)||acted==='aet'&&/AET/.test(c.t))),quiet:['3 em andamento',o.quiet[1]]};}
   return o;};
