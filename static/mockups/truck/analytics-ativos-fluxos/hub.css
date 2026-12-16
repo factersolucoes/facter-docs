@@ -1297,3 +1297,21 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 /* dark theme: the active chip reads in primary-ink, 8:1 on its tint (primary alone was 2.4:1) */
 .dark .fc.on{color:hsl(var(--primary-ink))}
 .dark .lk{color:hsl(var(--primary-ink))}
+
+/* filter bar: one chip family; muted at the default, blue with an x back to the default when chosen, Limpar from two chosen */
+.fc .fcl{display:inline-flex;align-items:center;gap:6px}
+.fc.set{padding-right:4px;gap:2px}
+.fcx{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:99px;cursor:pointer;flex:none}
+.fcx{position:relative}.fcx::before{content:'';position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:99px}
+.fcx:hover::before{background:hsl(var(--primary)/.16)}.fcx .ic{position:relative}
+.flimp{display:inline-flex;align-items:center;height:32px;padding:0 6px;font-size:13px;font-weight:600;color:hsl(var(--primary));cursor:pointer;white-space:nowrap;flex:none}
+.dark .flimp{color:hsl(var(--primary-ink))}
+.hist{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.fc.pil{background:hsl(var(--card));color:hsl(var(--foreground));box-shadow:var(--lift)}
+.pctx .pdiv{flex:none;width:1px;margin:8px 2px;background:hsl(var(--border))}
+.fx-device.phone .pctx .fc.set{padding-right:0}
+.fx-device.phone .fcx{width:40px;height:40px}
+.fx-device.phone .fcx::before{width:24px;height:24px;margin:-12px 0 0 -12px;background:hsl(var(--primary)/.14)}
+.fx-device.phone .pctx .fc .fcl{height:40px}
+.fx-device.phone .flimp{height:40px;padding:0 10px;font-size:14px}
+.fc{cursor:pointer}

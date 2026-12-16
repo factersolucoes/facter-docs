@@ -19,7 +19,7 @@ const HUBEND=[['dados','Qualidade do dado','database'],['metas','Metas e alertas
 const PIL=k=>PILLARS.find(x=>x.k===k);
 const PAGE=(k,p)=>p==='resumo'?'Resumo':(PIL(k).qs.find(x=>x[0]===p)||[0,'Resumo'])[1];
 /* marker read by decorate(): which pillar and page is open, top bar eyebrow and title */
-const mk=(k,p)=>`<i class="hubon" hidden data-k="${k}" data-p="${p}" data-e="${PIL(k).n}" data-t="${PAGE(k,p)}"></i>`;
+const mk=(k,p)=>`<i class="hubon" hidden data-k="${k}" data-p="${p}" data-e="${p==='resumo'?'Analytics':PIL(k).n}" data-t="${p==='resumo'?PIL(k).n:PAGE(k,p)}"></i>`;
 const mkf=(k,p,t)=>`<i class="hubon" hidden data-k="${k}" data-p="${p}" data-e="${PIL(k).n}" data-t="${t}"></i>`;
 const mkx=(k,e,t)=>`<i class="hubon" hidden data-k="${k}" data-p="" data-e="${e}" data-t="${t}"></i>`;
 const hubSide=(k,p)=>`<aside class="fx-side exp hubside" data-on="${k}:${p}"><div class="hs-top"><span class="hs-back">${I('arrow-left')}Voltar ao sistema</span></div>
@@ -27,12 +27,24 @@ const hubSide=(k,p)=>`<aside class="fx-side exp hubside" data-on="${k}:${p}"><di
   <div class="hs-sec">Para todos os pilares</div><nav>${HUBEND.map(([kk,l,i])=>`<span class="hs-i ${kk===k?'on':''}">${I(i)}<span class="hs-n">${l}</span></span>`).join('')}</nav>
   <div class="hs-ask ${k==='ask'?'on':''}">${I('sparkle')}<span>Perguntar sobre a operação</span></div></aside>`;
 
-/* ---------- filter bar: period, whose number (scope), unit, type; partner coverage once per page ---------- */
+/* ---------- filter bar: period, whose number, unit, type, one chip family; a chip at its default is muted, a chosen one is blue with an x back to the default; Limpar from two chosen ---------- */
 const updated=`<span class="upd">${I('clock','s14')}Atualizado às 14:32</span>`;
-const SCOPE=(on='tudo')=>`<span class="scope" title="De quem é o número">${[['propria','Própria'],['parc','Parceiros'],['tudo','Tudo']].map(s=>`<span class="${s[0]===on?'on':''}">${s[1]}</span>`).join('')}</span>`;
+const HIST=`<span class="hist" title="A comparação com 2025 aparece com 12 meses de dados">Histórico desde 24/08/2026${I('info','s14')}</span>`;
 const COV=`<span class="cov" title="Logística Sul e Cargas MS não concedem o nível que estes números precisam: entram só no total, sem placa">${I('handshake','s14')}baseado em 7 de 9 transportadoras</span>`;
-const fchip=c=>`<span class="fc ${c[1]?'on':''}"${c[2]?` title="${c[2]}"`:''}>${c[0]}${I('caret-down','s12')}</span>`;
-const fbar=(chips,o={})=>`<div class="fbar"><div class="chips">${fchip(chips[0])}${o.scope===false?'':SCOPE(o.scope)}${chips.slice(1).map(fchip).join('')}</div><div class="fr">${o.cmp?`<span class="fc ghost">${I('arrows-left-right','s14')}${o.cmp}</span>`:''}${o.scope==='propria'||o.cov===false||o.scope===false?'':COV}${updated}</div></div>`;
+const PER_LABEL={'1 a 13 de dezembro':'Este mês'};
+const PER_DATES={'Este mês':'1 a 13 de dezembro','Mês passado':'1 a 30 de novembro','Últimos 30 dias':'14/11 a 13/12','Últimos 90 dias':'15/09 a 13/12','Últimos 6 meses':'14/06 a 13/12','Últimos 12 meses':'14/12/2025 a 13/12/2026','Este ano':'1º de janeiro a 13 de dezembro','Hoje':'13 de dezembro'};
+const SCOPES={tudo:'Própria e parceiros',propria:'Própria',parc:'Parceiros'};
+const KINDS=[[/unidades|^(Inocência|Selvíria|Três Lagoas|Ribas do Rio Pardo|Água Clara)$/,'unidade','Todas as unidades'],[/tipos|^(Cavalos?|Rodotrem|Bitrem|Dolly|Carretas)/,'tipo','Todos os tipos'],[/depósitos/,'depósito','Todos os depósitos'],[/peças/,'peça','Todas as peças'],[/oficinas/,'oficina','Todas as oficinas'],[/parceiros/,'parceiro','Todos os parceiros'],[/bases/,'base','Todas as bases'],[/kits/,'kit','Todos os kits'],[/centros de custo/,'centro de custo','Todos os centros de custo']];
+const kindOf=l=>KINDS.find(k=>k[0].test(l))||[0,'filtro','o padrão'];
+const fcx=(kind,def)=>`<span class="fcx" role="button" aria-label="Limpar filtro de ${kind}" title="Voltar para ${def}">${I('x','s14')}</span>`;
+const fchip=(l,set,kind,def,tip)=>`<span class="fc ${set?'on set':''}"${tip?` title="${tip}"`:''}><span class="fcl">${l}${I('caret-down','s12')}</span>${set?fcx(kind,def):''}</span>`;
+const fchips=(chips,o={})=>{const p=chips[0],pl=PER_LABEL[p[0]]||p[0],pset=p[1]===2,sc=o.scope===false?null:(o.scope||'tudo');
+  const rest=chips.slice(1).map(c=>{const k=kindOf(c[0]);return [c,!!c[1]||!/^Tod[oa]s /.test(c[0]),k];});
+  const n=(pset?1:0)+(sc&&sc!=='tudo'?1:0)+rest.filter(x=>x[1]).length;
+  return fchip(pl,pset,'período','Este mês',PER_DATES[pl]||pl)+(sc?fchip(SCOPES[sc]||sc,sc!=='tudo','frota','Própria e parceiros','De quem é o número'):'')+rest.map(([c,set,k])=>fchip(c[0],set,k[1],k[2],c[2])).join('')+(n>=2?'<span class="flimp" role="button">Limpar</span>':'');};
+const fbar=(chips,o={})=>`<div class="fbar"><div class="chips">${fchips(chips,o)}</div><div class="fr">${o.cmp?`<span class="fc ghost">${I('arrows-left-right','s14')}${o.cmp}</span>`:''}${o.scope==='propria'||o.cov===false||o.scope===false?'':COV}${o.hist?HIST:''}${updated}</div></div>`;
+/* the phone carries the same chips in a row that scrolls, after the pillar switcher */
+const chipsOf=fb=>(fb.match(/<div class="chips">([\s\S]*?)<\/div><div class="fr">/)||[0,''])[1];
 const FB=fbar([['Últimos 30 dias',1],['Todas as unidades'],['Todos os tipos']]);
 const FBM=fbar([['1 a 13 de dezembro',1],['Todas as unidades'],['Todos os tipos']]);
 const lk=(t,ic)=>`<span class="lk">${ic?I(ic,'s14'):''}${t}${I('caret-right','s12')}</span>`;
@@ -40,9 +52,9 @@ const bt=t=>`<span class="btn grey sm">${t}</span>`;
 const veh=(p,f)=>`${plt(p)}<span class="mut">${f}</span>`;
 /* tile: label, value, unit; d = change; m = goal with progress; few = small-sample value; learn = when the number becomes valid */
 const tile=(t,st)=>{
-  const few=st==='poucos'&&t.few,learn=st==='aprendendo'&&t.learn;
+  const few=st==='poucos'&&t.few,learn=false;
   return `<div class="tile ${t===tiles0?'big':''}"><div class="tl"><span title="${t.l}">${t.l}</span></div>
-  ${learn?`<div class="tv"><b class="lrn">Aprendendo</b></div><div class="tfew">${I('hourglass-medium','s14')}${t.learn}</div>`:`<div class="tv"><b>${few?t.few:t.v}</b>${t.u&&!few?`<span class="u">${t.u}</span>`:''}${t.tr&&!few?trp(t.tr):''}</div>${st==='incompleto'?`<div class="tinc">${seal(st)}</div>`:''}
+  ${learn?`<div class="tv"><b class="lrn">—</b></div><div class="tfew">${I('hourglass-medium','s14')}${t.learn.replace(/^vale com/,'Aparece com')}</div>`:`<div class="tv"><b>${few?t.few:t.v}</b>${t.u&&!few?`<span class="u">${t.u}</span>`:''}${t.tr&&!few?trp(t.tr):''}</div>${st==='incompleto'?`<div class="tinc">${seal(st)}</div>`:''}
   ${few?`<div class="tfew">${I('info','s14')}Pouco para concluir</div>`:`<div class="tm">${t.m?`<span class="mt ${t.m.ok?'ok':t.m.near?'w':'d'}">${I(t.m.ok?'check-circle':t.m.near?'warning':'warning-octagon','s14')}${t.m.t}</span>`:''}${t.d?`<span class="dl">${t.d}</span>`:''}</div>
   ${t.m&&t.m.p!=null?(()=>{const low=/R\$|dias|até/.test(t.m.t),lo=Math.min(t.m.p,t.m.g)-8,hi=Math.max(t.m.p,t.m.g)+6;return bul({min:lo,max:hi,good:low?[lo,t.m.g]:[t.m.g,hi],goal:t.m.g,cur:t.m.p});})():''}`}`}</div>`;};
 
@@ -89,8 +101,9 @@ const spark=(v,o={})=>{const W=o.w||96,H=o.h||28,mn=Math.min(...v),mx=Math.max(.
 /* ---------- page states shared by every pillar ---------- */
 const ws=(inner,o={})=>`<div class="ws ${o.cls||''}">${inner}</div>`;
 const loading=()=>ws(`<div class="fbar">${sk(420,32,99)}${sk(160,20)}</div><div class="verdict">${[0,1,2,3].map(()=>`<div class="tile">${sk(120,14)}${sk(140,34)}${sk('80%',12)}</div>`).join('')}</div><div class="isl p">${sk(220,18)}<div style="height:14px"></div>${sk('100%',240,12)}</div><div class="two"><div class="isl p">${sk(200,16)}<div style="height:12px"></div>${sk('100%',160,12)}</div><div class="isl p">${sk(200,16)}<div style="height:12px"></div>${sk('100%',160,12)}</div></div>`);
-const LEARN=`<div class="isl p learn"><div class="lnh"><span class="ib">${I('hourglass-medium')}</span><div class="cht"><h3>Aprendendo com a operação: 23 dias de histórico</h3><span class="sub">Cada número aparece quando tiver dado suficiente</span></div><span class="btn grey">${I('database','s14')}Importar histórico</span></div>
-  <div class="lrows">${[['Disponibilidade e parados agora','vale desde o primeiro dia',100,1],['Custo de manutenção por km','vale com 30 dias de km lido',77,0],['Km entre falhas','vale com 90 dias ou 20 falhas',26,0],['Idade de troca de cada ativo','vale com 6 meses de custo',13,0]].map(r=>`<div class="lr3"><span>${r[0]}</span><span class="lbar"><i style="width:${r[2]}%"></i></span><span class="${r[3]?'ok':'mut'}">${r[3]?I('check-circle','s14'):''}${r[1]}</span></div>`).join('')}</div></div>`;
+/* little history: no card; each number keeps its own state, the comparison that needs 12 months is not shown yet and the filter row says since when */
+const ln12=d=>{const pts=d.match(/[ML][^ML]+/g)||[];return pts.length===12?'M'+pts.slice(7).join('').slice(1):d;};
+const young=h=>h.replace(/<span class="trd [^"]*">[\s\S]*?<span class="trtip">[^<]*<\/span><\/span>/g,'').replace(/<span><i class="n2"><\/i>2025<\/span>/g,'').replace(/<path class="ln n2"[^>]*\/>/g,'').replace(/<svg[\s\S]*?<\/svg>/g,g=>/>Jan<\/text>/.test(g)?g.replace(/(<path class="ln ac" d=")([^"]*)"/g,(m,a,d)=>a+ln12(d)+'"'):g).replace('<span class="upd">',HIST+'<span class="upd">');
 const page=(s,ok,o)=>{
   if(s==='loading') return loading();
   if(s==='vazio') return ws(`${FB}<div class="isl tall">${FX.empty({icon:o.ei||'chart-line-up',title:o.et,hint:o.eh,action:o.ea?`<span class="btn">${o.ea}</span>`:'',canvas:1})}</div>`);
@@ -98,7 +111,7 @@ const page=(s,ok,o)=>{
   if(s==='erro') return ws(`${FB}<div class="isl tall">${FX.empty({icon:'cloud-x',title:'Não deu para carregar os números agora',hint:'Tente de novo em instantes, com os mesmos filtros',action:'<span class="btn">Tentar de novo</span>',canvas:1})}</div>`);
   let html=ok(s);
   if(s==='refetch') return html.replace('class="ws ','class="ws refetch ').replace('<div class="fbar">','<div class="fbar"><span class="busy">'+I('circle-notch','s14')+'Atualizando para a unidade Três Lagoas</span>');
-  if(s==='aprendendo') return html.replace('<i class="ntm"></i>',LEARN);
+  if(s==='aprendendo') return young(html);
   if(s==='poucos') return html.replace('<i class="ntm"></i>','<div class="nt p few">'+I('info')+'<span><b>Ainda é cedo para concluir.</b> Os gráficos aparecem a partir de 5 OS no período</span></div>');
   if(s==='incompleto') return html.replace('<i class="ntm"></i>','<div class="nt w few">'+I('warning')+'<span><b>Falta km de entrada em 22% das OS deste período.</b> Os números marcados usam só as OS completas.</span><span class="a">Ver o que falta'+I('caret-right','s12')+'</span></div>');
   if(s==='parcial') return html.replace('<i class="ntm"></i>','<div class="nt p few">'+I('handshake')+'<span><b>Logística Sul e Cargas MS entram só no total.</b> Os 114 ativos delas entram só na disponibilidade, sem placa</span><span class="a">Pedir o nível que falta'+I('caret-right','s12')+'</span></div>');
@@ -454,7 +467,7 @@ const scatterQ=()=>{const W=1120,H=300,pl=56,pb=30,pt=14,x=v=>pl+(W-pl-16)*(v-80
   g+=`<circle class="sc hot ring" cx="${x(84)}" cy="${y(4.2)}" r="8"/><line class="xh" x1="${x(84)}" x2="${x(84)}" y1="${y(4.2)+8}" y2="${y(3.05)}"/><foreignObject x="${x(84)-115}" y="${y(3.05)}" width="230" height="78"><div class="ttip"><b>RVD4A21 · Rota Verde</b><span>84% disponível · R$ 4,20 por km</span><span>Ver a ficha</span></div></foreignObject>`;
   return `<svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg>`;};
 const quadCard=card('Custo e disponibilidade de cada ativo',`${scatterQ()}<div class="lgd"><span><i class="dotk"></i>Ativo</span><span><i class="dotk hot"></i>Caro e parado</span><span><i class="lnk"></i>Meta geral 93% e custo de um novo, R$ 3,30 por km</span></div>`,{sub:'O canto de cima à esquerda pede decisão',table:true});
-ATV.dispf=()=>mk('ativos','resumo')+ws(`<div class="fbar"><div class="chips">${fchip(['Últimos 30 dias',1])}${SCOPE('tudo')}<span class="fc on xf">Rota Verde${I('x','s12')}</span>${fchip(['Todos os tipos'])}</div><div class="fr"><span class="mut sm">Clicou na barra da Rota Verde: a página toda filtrou</span>${updated}</div></div>
+ATV.dispf=()=>mk('ativos','resumo')+ws(`${fbar([['Últimos 30 dias',1],['Todos os tipos']],{scope:'Rota Verde'}).replace('<div class="fr">','<div class="fr"><span class="mut sm">Clicou na barra da Rota Verde: a página toda filtrou</span>')}
   ${verdict([{l:'Disponibilidade da Rota Verde',v:'88,2',u:'%',d:'2º mês abaixo',m:{t:'Contrato 94%',ok:0,p:88.2,g:94}},{l:'Parados agora',v:'9',u:'de 74 ativos',d:'7 esperando lona de freio'},{l:'Risco de multa no mês',v:'R$ 46 mil',d:'desconto previsto no frete'}],'ok')}
   ${card('Rota Verde e Trans Ribas abaixo do contrato',hbars([['Própria',93.4,'93,4% · contrato 93%',0,'dim'],['Rodo Norte',95.8,'95,8% · contrato 94%',0,'dim'],['TransCerrado',94.4,'94,4% · contrato 94%',0,'dim'],['Trans Ribas',91.9,'91,9% · contrato 92%',0,'dim'],['Rota Verde',88.2,'88,2% · contrato 94%',1,'w']],{max:100}),{sub:'Clicar de novo na barra tira o filtro'})}
   <div class="two">${card('Horas paradas por semana, pelo motivo',`${legend([['Corretiva na oficina'],['Preventiva'],['Esperando peça'],['Pane na estrada']])}${cols(WEEKS,4,DISP_DATA.map(d=>d.map(v=>Math.round(v*.09))),{w:540,h:230,step:20,max:80,fy:t=>t+' h',hi:11})}`,{sub:'Só a Rota Verde'})}${card('Parados agora, Rota Verde',table([['Ativo'],['Motivo'],['Há','r']],[[plt('RVD4A21'),st_('w','Esperando lona de freio'),'5d 4h'],[plt('RVD7C02'),st_('w','Esperando lona de freio'),'4d 19h'],[plt('RVD2E48'),st_('w','Esperando lona de freio'),'4d 2h']])+more('3 de 9'),{sub:'O mesmo filtro em toda a página',table:false})}</div>`);
@@ -630,7 +643,7 @@ const cfg=(s)=>{const m=(cfgM[s]||cfgM.dados)();
 
 /* ---------- phone: pillar summary, drill as stacked sheets, alert opened from WhatsApp ---------- */
 const phoneTiles=(ts)=>`<div class="pv">${ts.map(t=>`<div class="ptl"><span>${t.l}</span><b>${t.v}</b><span class="mt ${t.ok?'ok':'d'}">${I(t.ok?'check-circle':'warning-octagon','s14')}${t.m}</span></div>`).join('')}</div>`;
-const pctx=(k,p)=>`<div class="pctx"><span class="fc on" title="Trocar de pilar ou de página">${I(PIL(k).i,'s14')}${PIL(k).n}${I('caret-down','s12')}</span></div>`;
+const pctx=(k,p)=>`<div class="pctx"><span class="fc pil" title="Trocar de pilar ou de página">${I(PIL(k).i,'s14')}${PIL(k).n}${I('caret-down','s12')}</span></div>`;
 const celM={entender:['ativos','resumo'],agir:['prev','resumo'],retorno:['prev','resumo'],email:['prev','resumo'],efeito:['prev','resumo'],resumo:['ativos','resumo'],dparts:['prev','panes'],dlist:['prev','panes'],dficha:['prev','panes'],alerta:['ativos','resumo'],pilares:['ativos','resumo'],loading:['ativos','resumo'],erro:['ativos','resumo'],whats:['ativos','resumo']};
 const cel=(s)=>{if(s==='vale')return mk('pecas','vale')+worthPhone();if(s==='efeito')return mkx('metas','Decisões e efeito','Freio do rodotrem')+cel0(s);if(s==='retorno')return mkx('metas','Mensagem','Facter Truck')+cel0(s);if(s==='email')return mkx('metas','E-mail de segunda','Sua semana')+cel0(s);const m=celM[s]||celM.resumo;return mk(m[0],m[1])+cel0(s);};
 const cel0=(s)=>{
@@ -745,10 +758,7 @@ const ctxBar=(c,sel)=>`<div class="ctxbar"><span class="cfrom">${I('arrow-u-up-l
 const withCtx=(k,fn,q,mode)=>{const c=CTX[mode==='na'?'na':'ctx'];let h=fn(q);
   const sel=mode==='sel'?'Recapadora Três Lagoas':null;
   h=h.replace(/<div class="qcr">[\s\S]*?<\/span><\/div>/,ctxCrumb(k,q,c,sel)+ctxBar(c,sel));
-  h=h.replace(/<div class="fbar">[\s\S]*?<div class="chips">([\s\S]*?)<\/div>/,(m)=>m);
-  h=h.replace('Últimos 30 dias',c.fb[0][0]).replace('Todas as unidades',c.fb[1][0]).replace('Todos os tipos',c.fb[2][0]);
-  if(c.scope) h=h.replace('<span class="">Própria</span>','<span class="on">Própria</span>').replace('<span class="on">Tudo</span>','<span class="">Tudo</span>');
-  h=h.replace('Todos os depósitos','Água Clara');
+  h=h.replace(/<div class="fbar"><div class="chips">[\s\S]*?<\/div><div class="fr">/,`<div class="fbar"><div class="chips">${fchips([[c.fb[0][0],2],...c.fb.slice(1)],{scope:/depósitos/.test(h)?false:c.scope||'tudo'}).replace('Todos os depósitos','Água Clara')}</div><div class="fr">`);
   if(mode==='na'){h=h.replace(/<tr>(?:(?!<\/tr>)[\s\S])*?(Ribas do Rio Pardo|Três Lagoas)[\s\S]*?<\/tr>/g,'').replace('3 de 18','1 de 6 em Água Clara');}
   if(mode==='agir') h+=`<div class="pop agirpop ctxagir"><b class="ah">Vamos agir</b><span class="alink">${I('link-simple','s14')}Vindo de Variação do custo · pneus +R$ 180 mil</span><div class="inp foc">Voltar a recapar com a Vipal em Três Lagoas<i class="caret"></i></div><div class="sugg"><span class="mut">Vamos acompanhar</span><span class="sgv">Custo de pneu por km · Água Clara · rodotrem · resultado em 60 dias</span><span class="lk sm">Ajustar${I('caret-down','s12')}</span></div><div class="aft"><span class="btn grey">Cancelar</span><span class="btn">${I('flag','s14')}Acompanhar</span></div></div>`;
   if(mode==='sel') h=h.replace('<div class="ctxbar">','<div class="ctxbar">');
@@ -843,7 +853,7 @@ const heroA=(hov)=>`<div class="mhero">${mcard(KM,1,hov)}<div class="mproj"><spa
 const resK=()=>mk('custo','resumo')+ws(`<div class="mstates">${[['Padrão',{n:'Custo da espera, este mês',v:'R$ 312',u:'mil',j:['d','R$ 62 mil acima de dezembro de 2025'],s:'312 horas paradas esperando',b:{min:0,max:400,good:[0,250],goal:250,cur:312},def:'Horas paradas esperando, vezes a hora parada'}],['Estimado',{n:'Garantia perdida, este mês',v:'R$ 18,4',u:'mil',est:1,j:['ok','Abaixo do limite de R$ 25 mil'],s:'4 itens a menos que novembro',def:''}],['Mês em andamento',{n:'Custo do mês, dezembro',v:'R$ 4,48 a 4,76',u:'mi',j:['d','Acima do orçamento de R$ 4,36 mi'],s:'Até hoje, R$ 2,04 mi',def:''}],['Dado atrasado',{n:'Custo por tonelada, este mês',v:'R$ 2,41',j:['m','Dentro da faixa de 12 meses'],lag:'Até ontem, o SAP manda às 6h',def:''}],['Sem permissão',{n:'Custo da espera, este mês',lock:1}],['Carregando',{n:'Custo da espera, este mês',sk:1}]].map(s=>`<div class="mst"><span class="mstl">${s[0]}</span>${mcard(s[1])}</div>`).join('')}</div>`);
 const listA=()=>`<div class="isl p agl"><div class="ath"><h3>Onde agir</h3><span class="sub">Do que mais custa</span></div><div class="agr agh"><span>Por mês</span><span>O que acontece</span><span>Situação</span><span></span></div>${AGIR.map(agirRow).join('')}</div>${confLine}${okLine}`;
 const QC2=(skip)=>{const P=PIL('custo'),o=P.qs;P.qs=o.filter(q=>!skip.includes(q[0])).map(q=>q[0]==='espera'?[q[0],q[1],'R$ 312 mil de hora parada esperando peça no mês',q[3]]:q);const h=qcards('custo',HOVQ==='custo');P.qs=o;return h;};
-const PERG=[['Período',[['Este mês, até hoje','1 a 13 de dezembro',1],['Mês passado','Novembro'],['Últimos 30 dias','14/11 a 13/12'],['Este ano, até hoje','1º de janeiro a 13 de dezembro'],['Últimos 12 meses','14/12/2025 a 13/12/2026'],['Escolher datas','']]]];
+const PERG=[['Período',[['Este mês','1 a 13 de dezembro',1],['Mês passado','1 a 30 de novembro'],['Últimos 30 dias','14/11 a 13/12'],['Este ano','1º de janeiro a 13 de dezembro'],['Últimos 12 meses','14/12/2025 a 13/12/2026'],['Escolher datas','']]]];
 const perBody=()=>PERG.map(g=>`<div class="pgrp"><span class="eb">${g[0]}</span>${g[1].map(r=>`<div class="prow ${r[2]?'on':''}"><span class="rad"></span><span>${r[0]}</span><span class="mut">${r[1]}</span></div>`).join('')}</div>`).join('');
 const SP=`<span class="isp">${I('sparkle','s14')}</span>`;
 /* size 1, point: one line under the number or a pill on the chart; never expands, a click drills to the page that explains */
@@ -898,12 +908,12 @@ const pmr=(m,lean)=>m.lock?`<div class="pmr"><span>${m.n}</span><b class="mut">$
 const pbig=m=>`<div class="pbig"><span class="pbn">${m.n}</span><div class="pbv"><b>${m.v}</b>${m.u?`<span class="pbu ${m.u==='%'?'pbpct':''}">${m.u}</span>`:''}${m.tr?trp(m.tr):''}</div><span class="mcj ${m.j[0]}">${st_(m.j[0],m.j[1])}</span></div>`;
 const pmlP=ks=>`<div class="pml">${ks.map((m,i)=>i===0&&!m.lock?pbig(m):pmr(m,1)).join('')}</div>`;
 const phM=(o,s)=>s==='loading'?`<div class="ph">${sk('100%',40,99)}${sk('100%',64,16)}${sk('100%',150,16)}${sk('100%',90,16)}${sk('100%',200,16)}</div>`:s==='erro'?`<div class="ph">${FX.empty({icon:'wifi-slash',title:'Sem conexão',hint:'Números de 14:32, atualizam quando a conexão voltar',action:'<span class="btn">Tentar de novo</span>'})}</div>`:
-  `<div class="ph">${pctx(o.k,'resumo').replace(/<\/div>$/,`<span class="fc" title="${o.chip[1]}">${o.chip[0]}${I('caret-down','s12')}</span></div>`)}${heroX(o)}<div class="pml">${o.mrow.map(m=>pmr(m,1)).join('')}</div>${sgc({...o.rs,open:s==='aberto'})}${o.chartP()}<div class="pgh pgh2">Precisa de atenção</div>${s==='nada'?YOUE:o.exc.map(c=>exc(c)).join('')}${quietL(o.quiet,1)}${pqs(o.k,o.qskip,o.qfix,o.qlist)}</div>`;
+  `<div class="ph">${pctx(o.k,'resumo').replace(/<\/div>$/,`<i class="pdiv"></i>${chipsOf(o.fb)}</div>`)}${heroX(o)}<div class="pml">${o.mrow.map(m=>pmr(m,1)).join('')}</div>${sgc({...o.rs,open:s==='aberto'})}${o.chartP()}<div class="pgh pgh2">Precisa de atenção</div>${s==='nada'?YOUE:o.exc.map(c=>exc(c)).join('')}${quietL(o.quiet,1)}${pqs(o.k,o.qskip,o.qfix,o.qlist)}</div>`;
 const pqs=(k,skip=[],fix=q=>q,list)=>`<div class="pqsec"><b class="pgh">Para entender melhor</b><div class="pqscroll">${(list||PIL(k).qs.filter(q=>!skip.includes(q[0])).map(fix)).map(q=>`<div class="qcard">${mini(MK[k][q[0]])}<span class="qn">${q[1]}</span><b title="${q[2]}">${q[2]}</b>${I('caret-right','s16')}</div>`).join('')}</div></div>`;
 const phChart=(t,svg,note)=>`<div class="isl p phc"><b class="ph3">${t}</b>${svg}${note?`<div class="annn">${SP}<span>${note}</span></div>`:''}</div>`;
 
 /* Custo */
-const CU={k:'custo',fb:FBM,fbSel:FBM.replace('1 a 13 de dezembro','Outubro a 13 de dezembro'),chip:['1–13 dez','1 a 13 de dezembro'],rs:RS,
+const CU={k:'custo',fb:FBM,fbSel:fbar([['Outubro a 13 de dezembro',2],['Todas as unidades'],['Todos os tipos']]),chip:['1–13 dez','1 a 13 de dezembro'],rs:RS,
   kpi:{...KM,j:null},j:['d','<span><b>4%</b> acima da meta de R$ 3,00</span>'],
   side:{n:'Previsão do custo de dezembro',v:'R$ 4,48 a 4,76 mi',s:'Pela média dos últimos 30 dias'},mrow:MROW,
   chartW:s=>card('O custo por km passa da meta desde outubro, como na chuva de 2025',annLgd+annChart({brush:s==='selecao'?{a:9,b:11}:null,pins:[{at:10,w:230,t:'<b>64</b> pneus a mais na chuva',ly:44}],spans:[{a:6,b:11,w:310,t:'Lona da Fras-le subiu 11% em 6 meses'}]}),{sub:s==='selecao'?'Arraste no gráfico para ver só um período na página toda':'',table:true}),
@@ -958,7 +968,7 @@ const chartB=()=>bridge({min:1.6,max:2.2,ticks:[1.6,1.8,2.0,2.2],fy:t=>'R$ '+t.t
 const resB=s=>mk('custo','resumo')+ws(`${FBM}<div class="isl p heroB"><span class="eb">Dezembro, até o dia 13</span><h2 class="hbh">O custo de dezembro deve fechar acima do orçamento, quase tudo por pneus e peças</h2><span class="cmpw sm"><span class="mut">Entre R$ 4,48 e R$ 4,76 milhões, com orçamento de R$ 4,36 milhões</span><div class="cmptip"><b>Outras comparações</b><span>No ano, contra o orçamento<em>R$ 49,1 de 48,2 mi</em></span><span>Dezembro de 2025<em>R$ 4,51 mi</em></span><span>No ano, contra 2025<em>R$ 49,1 de 47,6 mi</em></span></div></span></div>
   <div class="mrow2">${[{...KM,n:'Custo de manutenção por km, 1 a 13 de dezembro'},MROW[2],MROW[0]].map(m=>mcard(m)).join('')}</div>${card('Custo de novembro para dezembro, nos mesmos 13 dias',chartB()+legend([['Total do mês','wfk-tot'],['Subiu','wfk-up'],['Caiu','wfk-dn']]),{table:true})}
   <div class="isl p brl2"><div class="ath"><h3>O que fazer em cada parte</h3></div>${BR.map(brRow).join('')}</div>${confLine}${QC2(['mudou','sap'])}`);
-const pctxP=()=>pctx('custo','resumo').replace(/<\/div>$/,`<span class="fc" title="1 a 13 de dezembro">1–13 dez${I('caret-down','s12')}</span></div>`);
+const pctxP=()=>pctx('custo','resumo').replace(/<\/div>$/,`<i class="pdiv"></i>${chipsOf(FBM)}</div>`);
 const resAC=s=>mk('custo','resumo')+(s==='periodo'?`<div class="ovl bot"><div class="bsh front"><i class="g"></i><div class="b">${perBody()}</div></div></div>`:'')+phM(CU,s==='vazio'?'nada':s);
 const resBC=s=>mk('custo','resumo')+`<div class="ph">${pctx('custo','resumo')}<div class="pha"><span class="mut">Dezembro, até o dia 13</span><b class="phh">O custo deve fechar acima do orçamento, quase tudo por pneus e peças</b><span class="mut">Entre R$ 4,48 e R$ 4,76 milhões</span></div>
   <div class="pgl"><div class="pgh">Do 1 ao 13, novembro para dezembro</div><div class="pbr">${[['Novembro','R$ 1,86 mi','tot',91],['Pneus','+ R$ 80 mil','up',40],['Peças','+ R$ 70 mil','up',35],['Socorro','+ R$ 50 mil','up',25],['Serviços de fora','+ R$ 10 mil','ok',5],['Mão de obra','− R$ 30 mil','dn',15],['Dezembro','R$ 2,04 mi','tot',100]].map(b=>`<div class="pbi ${b[2]}"><span>${b[0]}</span><i style="width:${b[3]}%"></i><b>${b[1]}</b></div>`).join('')}</div></div>
@@ -1073,7 +1083,7 @@ const flBack=r=>{const p=parentOf(r);if(!p)return '';if(p.s==='resumo')return `<
 const flCtx=(from,chips)=>`<div class="ctxbar flctx">${from?`<span class="cfrom">${I('arrow-u-up-left','s14')}Vindo de <b>${from}</b></span>`:''}${chips.map(c=>c[1]==null?`<span class="cchip fixed">${c[0]}</span>`:`<span class="cchip">${c[0]}<span class="cx" ${nh(c[1])} title="Tirar este filtro">${I('x','s12')}</span></span>`).join('')}</div>`;
 const flTitle=(t,ph)=>`<h1 class="flh1 ${ph?'ph':''}">${t}</h1>`;
 const titleOf=(r,o)=>o.title||labelOf(r,parentOf(r));
-const fbA=(u,t,per)=>fbar([[per||'1 a 13 de dezembro',1],[u||'Todas as unidades',!!u],[t||'Todos os tipos',!!t]],{scope:'tudo'});
+const fbA=(u,t,per)=>fbar([[per||'1 a 13 de dezembro',per?2:1],[u||'Todas as unidades',!!u],[t||'Todos os tipos',!!t]],{scope:'tudo'});
 
 /* ---------- shared page frame: conclusion, a few numbers, one main chart, related pages ---------- */
 const flSk=fb=>ws(`${fb}${sk(320,16)}<div class="fl-conc">${sk('55%',22)}${sk('35%',14)}</div><div class="mrow2">${[0,1,2].map(()=>mcard0({n:'',sk:1})).join('')}</div><div class="isl p">${sk(380,18)}<div style="height:16px"></div>${sk('100%',240,12)}</div>`);
@@ -1437,7 +1447,7 @@ const sysScreen=(r,dev)=>{const pl=r.p.get('pl'),os=r.p.get('os'),o=r.p.get('o')
 /* ---------- Ativos Resumo as the entry: same content as the Analytics Hub, wired to every destination ---------- */
 let ACTED=null;
 const resMonth=i=>{const v=D26[i],g=93-v;const mes=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][i];const M=mes[0].toUpperCase()+mes.slice(1);
-  return {...AV,fb:AV_FB('tudo').replace('1 a 13 de dezembro',`${M} de 2026`),chip:[M.slice(0,3),M],
+  return {...AV,fb:fbar([[`${M} de 2026`,2],['Todas as unidades'],['Todos os tipos']],{scope:'tudo'}),chip:[M.slice(0,3),M],
     rs:{t:`Em ${mes}, a disponibilidade ficou <b>${PCT(Math.abs(g))} p.p.</b> ${g>0?'abaixo':'acima'} da meta geral`,s:'668 ativos',sub:'',pts:[]},
     kpi:{...AV.kpi,v:PCT(v),tr:[v<D25[i]?'down':'up',PCT(Math.abs(v-D25[i]))+' p.p. vs 2025',`${PCT(Math.abs(v-D25[i]))} ${Math.abs(v-D25[i])<2?'ponto percentual':'pontos percentuais'}: era ${PCT(D25[i])}% em ${mes} de 2025`,v<D25[i]?'d':'ok']},
     j:[g>0?'d':'ok',`<span><b>${PCT(Math.abs(g))} p.p.</b> ${g>0?'abaixo':'acima'} da meta geral de 93%</span>`],
@@ -1454,7 +1464,7 @@ const resO=(r)=>{const m=r.p.get('mes'),acted=r.p.get('acted')||ACTED;let o=m!=n
   return o;};
 const resScreen=(r,dev,st)=>{const o=resO(r),m=r.p.get('mes'),acted=r.p.get('acted')||ACTED;const s=r.p.get('open')?'aberto':(st||'ok');
   let h=dev==='phone'?phM(o,s):pageM(s,o);
-  if(m!=null){const M=o.chip[1];const chip=flCtx(null,[[M,withP(r,{mes:null})]]);h=dev==='phone'?h.replace('<div class="ph">',`<div class="ph">`).replace(/(<div class="pctx">[\s\S]*?<\/div>)/,`$1${chip}`):h.replace(/(<div class="fbar">[\s\S]*?<\/div><\/div>)/,`$1${chip}`);}
+  if(m!=null)h=h.replace('<span class="fcx"',`<span class="fcx" ${nh(withP(r,{mes:null}))}`);
   if(r.p.get('agir'))h+=agirDlg(r.p.get('agir'),withP(r,{agir:null}),dev);
   if(acted&&st!=='loading'){const a=AGIRF[acted]||AGIRF.rv;h+=`<i class="ovm" hidden></i><div class="pop dtoast flt">${I('check-circle','s16')}<div class="tt"><b>Em andamento, com Carla Mendes</b><span>${a.from}</span></div><span class="lk" ${nv('andamento')}>Ver${I('caret-right','s12')}</span></div>`;}
   return mk('ativos','resumo')+h;};
