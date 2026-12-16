@@ -150,6 +150,15 @@ Por que p.p.: o hub é lido por gestão e financeiro, onde "p.p." é o padrão e
 - o balão da tendência diz a base com o mesmo recorte: indicador de período com os mesmos dias ("1 a 13 de dezembro de 2025: 17.300 km"), indicador de posição (idade, tamanho da frota) com a data ("13 de dezembro de 2025: 5,8 anos"). Nunca só "Dezembro de 2025" nem "em 2025";
 - base pequena aparece em número absoluto ("3 a mais"), nunca "+150%".
 
+**Antes e depois do produto.** Quando o cliente traz histórico de outro sistema (ordens do SAP, planilha antiga), todo gráfico e indicador do produto entende a mesma regra, sem configurar tela por tela:
+- **um marco por empresa:** o dia em que ela começou a usar o produto, gravado uma vez na implantação. Todo gráfico com eixo de tempo marca esse dia com uma linha tracejada e o rótulo "Começou a usar o Truck";
+- **o histórico importado fica à parte:** tabela própria, marcado com a origem, só leitura. Ordem do SAP continua ordem do SAP e não ganha número de OS. Nos gráficos, os meses de antes aparecem em cinza ("Histórico do SAP") e os de depois na cor da série;
+- **só entra o que o histórico tem:** indicador que precisa de dado que a origem não trazia (serviço por serviço, mecânico, peça a peça, custo por km sem km) começa no marco. Antes dele, nada de zero nem de estimativa: a série simplesmente começa ali;
+- **sem histórico, nada muda:** a série começa no marco e a comparação cai para a próxima da tabela acima que já tenha dado (mês passado em vez de ano passado). Enquanto não houver base, a tela diz "Base a partir de março" em vez de mostrar uma variação;
+- **a comparação "antes × depois"** (média dos 12 meses antes do marco) é uma das comparações da tabela, usada no primeiro ano de uso, quando ainda não existe "mesmo mês do ano passado" dentro do produto.
+
+Por quê: o cliente quer provar o efeito do produto desde o primeiro mês, e misturar dado de outra fonte com o nosso esconderia de onde vem cada número. Onde já está: mockup da Implantação, seção 5 (decidido em 16/12/2026).
+
 ## 6. Bom e ruim: cor de tom
 
 - **Cada indicador declara a sua direção boa,** num lugar só, na definição do indicador. A tela pergunta ao indicador e não decide sozinha.
@@ -190,6 +199,8 @@ Por que p.p.: o hub é lido por gestão e financeiro, onde "p.p." é o padrão e
 - **Linha de referência é neutra:** idade de renovação, contrato, meta e qualquer limite são tracejado curto (3 3), 1px, em cinza escuro (`muted-foreground`), com o rótulo em semibold, um tamanho menor (11px) e no mesmo cinza. Nunca preto, nunca a cor primária: a primária é do dado em destaque e do que se clica. Onde já está: Ativos · fluxos, todos os gráficos.
 - **Cada linha com a própria referência:** quando cada item tem o seu alvo (o contrato de cada transportadora), não existe linha única. Cada linha ganha um traço curto no próprio valor, no mesmo cinza tracejado, com a legenda "┆ Contrato de cada transportadora" e o valor no tooltip. O conjunto (todos os ativos, as unidades, os tipos) se compara com a meta geral, numa linha só ("Meta geral 93%"), e o texto do conjunto fala em meta, nunca em contrato. Onde já está: Ativos · fluxos, Disponibilidade.
 - **Um ponto fora da curva não achata os outros** → na barra divergente, quando a maior distância passa de 4 vezes a seguinte, o eixo para num passo redondo acima da seguinte, e a barra de fora sai cortada na borda com a marca de quebra e o rótulo inteiro ("−44,1 p.p."). Sem isso, um −44,1 p.p. joga o eixo para ±40 e o −0,7 some → Truck, Disponibilidade por …; `GapBarChart` do `@facter/ds-core`.
+- **A referência de cada linha se nomeia na própria marca** → num ranking em que cada linha tem a sua referência (reserva planejada de cada unidade), o nome vai escrito uma vez sobre a marca da primeira linha ("planejada") e repete na dica; nada de chave tracejada vertical na legenda, que se lê como dois-pontos → Truck, Reserva por unidade; `BarRankChart` com `seriesLabels.referenceMark`.
+- **Dois gráficos lado a lado pela largura que cabe, não pelo tamanho da tela** → cada um precisa de 520 px; abaixo disso eles empilham, e um ranking com menos de 680 px troca para ticks curtos com a unidade em cima e a nota embaixo da linha → Truck, Utilização (Km por ativo e Reserva por unidade, lado a lado num notebook de 1232 px).
 - **Barra sempre começa no zero.** Quando a diferença é pequena entre percentuais próximos (disponibilidade de 88% a 96% por transportadora), usar pontos numa escala comum: um ponto por linha, o ano passado como traço cinza, a meta tracejada, o destaque no tom de acento e o valor na ponta. Barra num eixo cortado faz 4 p.p. parecerem 4 vezes pior. Onde já está: Disponibilidade por transportadora, unidade e tipo, no mockup Ativos · fluxos de aprofundamento.
 - **Gráfico no tempo (o modelo aprovado):**
   - compara com o mesmo período do ano anterior;
