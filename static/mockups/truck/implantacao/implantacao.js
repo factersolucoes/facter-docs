@@ -55,7 +55,7 @@ function painel(s){
   const todo={
     start:[['users-three','Importar a planilha do RH','Nome, matrícula, cargo e turno, do jeito que está. Até 05/01.','Importar'],['package','Importar materiais e o último inventário','A exportação de materiais do SAP e a contagem mais recente. Até 08/01.','Importar'],['plugs-connected','Marcar 1 hora com a TI','Para escolher o nível da integração com o SAP.','Marcar']],
     late:[['users-three','Importar a planilha do RH','Atrasada 4 dias. Trava os crachás e os checklists.','Importar'],['package','Importar materiais e o último inventário','Até 08/01.','Importar'],['plugs-connected','Marcar 1 hora com a TI','Para escolher o nível da integração.','Marcar']],
-    mid:[['tire','Decidir 41 pneus com número de fogo repetido','O mesmo número em dois pneus. Escolha qual fica com ele.','Resolver'],['package','Olhar 316 peças sem saldo','Estão no SAP e não no inventário. Entram com saldo zero se ninguém decidir até 08/01.','Ver']],
+    mid:[['tire','Decidir 41 pneus com número de fogo repetido','O mesmo número em dois pneus. Escolha qual fica com ele.','Resolver'],['package','Olhar 316 peças sem saldo','Estão no SAP e não no inventário. Entram com saldo zero se ninguém decidir até 08/01.','Ver as 316 peças']],
   }[['pneus','area','inicio'].includes(s)?'mid':s==='soltou'?'start':s]||[];
   const plan=[
     {i:'truck-trailer',t:'Frota e conjuntos',s:'Planilha do SAP',h:'21/12',c:s==='start'?'now':'done'},
@@ -66,10 +66,10 @@ function painel(s){
   ];
   const right=`<div class="stk"><div class="isl"><div class="lh"><h3>Com a sua equipe</h3>${todo.length?`<span class="n">${todo.length}</span>`:''}</div><div class="pad">${todo.length?todo.map(([i,t,d,a])=>`<div class="todo"><span class="ib w">${I(i)}</span><div class="tx"><b>${t}</b><span>${d}</span></div>${a==='Importar'?'':btn(a,'soft sm')}</div>`).join(''):`<div class="todo"><span class="ib s">${I('check-circle')}</span><div class="tx"><b>Nada pendente com a sua equipe</b><span>Cada pendência foi resolvida ou decidida.</span></div></div>`}</div></div>
     <div class="isl p"><div class="sh">Até a oficina começar</div><ol class="tl">${plan.map(p=>`<li class="${p.c}"><span class="dt">${I(p.i,'s14')}</span><div><b>${p.t}</b><span class="s">${p.s}</span></div><span class="t">${p.h}</span></li>`).join('')}</ol></div></div>`;
-  const AREA_STATES=[['you','Com a sua equipe','Manda a planilha'],['go','Com a Facter','Importa e confere'],['ok','Pronta','Tudo conferido'],['off','Depois','Entra depois do início']];
-  const adjust=s==='area'?dlg({t:'Peças e saldo',w:560,
-    b:`<div class="fld"><label>Com quem está</label><div class="tiles">${AREA_STATES.map(([k,t,d])=>`<div class="tile ${k==='go'?'on':''}"><span class="ib ${{ok:'s',go:'',you:'w',off:'m'}[k]}">${I(ST[k][0])}</span><div class="tx"><b>${t}</b><span>${d}</span></div><span class="rad"></span></div>`).join('')}</div></div>
-      <div class="fld"><label>Até quando</label><span class="inp">${I('calendar','s16')}<span>08/01/2027</span></span></div>`,
+  const adjust=s==='area'?dlg({t:'Prazo de Peças e saldo',w:520,
+    b:`<div class="rcv"><span class="ib s">${I('file-xls')}</span><div class="tx"><b>materiais_sap.xlsx</b><span>Chegou à Facter em 16/12 · 3.420 linhas</span></div>${btn('Baixar','grey sm','download-simple')}</div>
+      <div class="fld"><label>Fica pronta até</label><span class="inp">${I('calendar','s16')}<span>08/01/2027</span></span></div>
+      <div class="tiles one"><div class="tile later"><span class="ib m">${I('clock')}</span><div class="tx"><b>Deixar para depois do início</b><span>A oficina começa sem ela</span></div><span class="rad"></span></div></div>`,
     f:`${btn('Cancelar','grey')}${btn('Salvar')}`}):'';
   const start=s==='inicio'?dlg({t:'Quando a oficina começa a usar?',w:480,
     b:`<div class="fld"><label>Começa a usar</label><span class="inp focus">${I('calendar','s16')}<span>06/01/2027</span></span></div>
@@ -139,7 +139,7 @@ function imp(s){
     const cnt=`<div class="cnt4"><div><span class="l">${I('check-circle','s14')}Prontos para entrar</span><span class="v">198</span><span class="h">veículos novos</span></div><div><span class="l">${I('arrows-clockwise','s14')}Já existem</span><span class="v">17</span><span class="h">atualizados pela chave do SAP</span></div><div class="on"><span class="l">${I('warning','s14')}Para decidir</span><span class="v late">9</span><span class="h">só entram depois</span></div><div><span class="l">${I('prohibit','s14')}Fora do escopo</span><span class="v mut">7</span><span class="h">equipamentos de oficina</span></div></div>`;
     const list=`<div class="isl list"><div class="lh"><h3>Para decidir</h3><span class="n">9</span><span class="lnk">${I('download-simple','s14')}Baixar planilha</span></div>
       ${LOOK.map((r,i)=>lr2(r,fix&&i===0)).join('')}
-      <div class="more lnk">Ver as outras 4${I('caret-right','s12')}</div></div>`;
+      <div class="more lnk">Ver as outras 4 linhas${I('caret-right','s12')}</div></div>`;
     const side=fix?`<div class="isl det"><div class="dh"><div class="t"><h2>${plt('QRT4B22')}<span>Placa repetida</span></h2><p>Linhas 42 e 118 da planilha</p></div><span class="x">${I('x')}</span></div><div class="db">
       <div class="cmp2">${[['Linha 42','10004512','9BSR6X400N3912845','Cavalo Scania R450','2022','IMP-FL-CJ-022','on'],['Linha 118','10007790','9BSR6X400N3988120','Cavalo Scania R450','2023','Sem local','']].map(([l,c,ch,m,y,loc,on])=>`<div class="tile ${on}"><div class="wf"><div class="tx"><b>${l}</b></div><span class="rad"></span></div><div class="kvl"><div><span>Código no SAP</span><b>${c}</b></div><div><span>Chassi</span><b class="${on?'':'dif'}">${ch}</b></div><div><span>Ano</span><b class="${on?'':'dif'}">${y}</b></div><div><span>Conjunto</span><b>${loc}</b></div></div></div>`).join('')}</div>
       <div class="nt p">${I('info')}<span>Chassis diferentes: são dois caminhões. Um dos dois está com a placa errada no SAP.</span></div>
@@ -181,7 +181,7 @@ const CNTL=[['check-circle','Prontos para entrar'],['arrows-clockwise','Já exis
 const cnt2=v=>`<div class="cnt4">${v.cnt.map(([n,h],i)=>`<div class="${i===2&&n?'on':''}"><span class="l">${I(CNTL[i][0],'s14')}${CNTL[i][1]}</span><span class="v ${i===2&&n?'late':i===3||!n?'mut':''}">${n}</span><span class="h">${h}</span></div>`).join('')}</div>`;
 const lr2=([n,p,w,d,a],sel)=>`<div class="lr2 ${sel?'sel':''}"><span>${vid(p,n)}</span><div class="tx"><b>${w}</b><span>${d}</span></div><span class="lnk">${a}</span></div>`;
 const decide=(v,sel,max=5)=>`<div class="isl list dl"><div class="lh"><h3>Para decidir</h3><span class="n">${v.rows.length+v.more}</span><span class="lnk">${I('download-simple','s14')}Baixar planilha</span></div>
-  ${v.rows.slice(0,max).map((r,i)=>lr2(r,sel&&i===0)).join('')}${v.rows.length+v.more>max?`<span class="lnk more">Ver as outras ${v.rows.length+v.more-Math.min(max,v.rows.length)}${I('caret-right','s12')}</span>`:''}</div>`;
+  ${v.rows.slice(0,max).map((r,i)=>lr2(r,sel&&i===0)).join('')}${v.rows.length+v.more>max?`<span class="lnk more">Ver as outras ${v.rows.length+v.more-Math.min(max,v.rows.length)} linhas${I('caret-right','s12')}</span>`:''}</div>`;
 const nothing=`<div class="isl p none">${I('check-circle')}<div class="tx"><b>Nenhuma linha para decidir</b><span>Nada trava a importação</span></div></div>`;
 const CHG=[['c1','Centro de custo',40,'4100-OFICINA','4200-FROTA',['QRT4B22','SRK9H46','PTJ0559']],['c2','Ano de fabricação',3,'Sem ano','2019 a 2022',['RKD2E19','QSA8C44','PSX1J07']]];
 const changes=`<div class="isl list dl chg"><div class="lh"><h3>O que muda nos veículos que já existem</h3></div>
@@ -210,7 +210,7 @@ function impP(s){const sheet=s==='linha',v=PV[sheet?'padrao':s]||PV.padrao;const
   const enter=v.upd?43:nw+ex;
   const hero=`<div class="isl p pbig"><span class="pl">${v.upd?'Mudam agora':'Entram agora'}</span><div class="pv"><b>${enter}</b><span>veículos</span></div>
     <div class="prs">${(v.upd?[['Linhas na planilha',231],['Já iguais no Truck',188]]:[['Novos',nw],['Atualizados pela chave do SAP',ex],['Fora do escopo',out]]).map(([l,n])=>`<div><span>${l}</span><b>${n}</b></div>`).join('')}</div></div>`;
-  const cases=v.rows.length?`<div class="isl p pcs"><div class="pch"><b class="ph3">Para decidir</b><span class="n">${v.rows.length+v.more}</span></div>${v.rows.slice(0,3).map(([n,p,w,d,a])=>`<div class="pcard"><div class="pc1">${vid(p,n)}</div><b>${w}</b><span class="d">${d}</span>${btn(a,'soft full')}</div>`).join('')}<div class="prow2">Ver as outras ${v.rows.length+v.more-3}${I('caret-right','s16')}</div></div>`:v.upd?'':`<div class="isl p none">${I('check-circle')}<div class="tx"><b>Nenhuma linha para decidir</b><span>Nada trava a importação</span></div></div>`;
+  const cases=v.rows.length?`<div class="isl p pcs"><div class="pch"><b class="ph3">Para decidir</b><span class="n">${v.rows.length+v.more}</span></div>${v.rows.slice(0,3).map(([n,p,w,d,a])=>`<div class="pcard"><div class="pc1">${vid(p,n)}</div><b>${w}</b><span class="d">${d}</span>${btn(a,'soft full')}</div>`).join('')}<div class="prow2">Ver as outras ${v.rows.length+v.more-3} linhas${I('caret-right','s16')}</div></div>`:v.upd?'':`<div class="isl p none">${I('check-circle')}<div class="tx"><b>Nenhuma linha para decidir</b><span>Nada trava a importação</span></div></div>`;
   const did=v.sum?`<div class="isl p pcs"><b class="ph3">Feito pelo Truck</b>${SUM.map(([i,t])=>`<div class="prow2">${t}${I('caret-right','s16')}</div>`).join('')}</div>`:'';
   const upd=v.upd?`<div class="isl p pcs"><b class="ph3">O que muda</b>${CHG.map(([k,t,n,a,b])=>`<div class="pchg"><div class="pct"><span class="cf"><i class="${k}"></i>${t}</span><span class="lnk">${n} veículos${I('caret-right','s12')}</span></div><div class="ba"><span class="was ${a.startsWith('Sem')?'none':''}">${a}</span>${I('arrow-right','s14')}<span class="now">${b}</span></div></div>`).join('')}</div>`:'';
   const note=v.note?`<div class="nt w">${I('warning')}<span>Nenhuma das 140 linhas tem placa ou número de frota</span></div>`:'';
@@ -236,16 +236,9 @@ const HLOOK=[
   ['342','SAP 10009921','Ordem 4009340 · Revisão 30 mil km','O equipamento não está entre os veículos importados','Ver o equipamento'],
   ['907','SAP 10004588','Ordem 4010277 · Suspensão','Entrada 12/08/2025, fim real 02/08/2025','Corrigir datas'],
 ];
-const MONTHS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-const HCOST=[318,342,296,355,371,402,388,344,331,367,352,379, 341,365,322,390,384,421,398,362,349,376,358,392];
-function hbars(after){
-  const all=after?HCOST.slice(12).concat([336,318,301]):HCOST, max=440;
-  const lab=after?MONTHS.concat(['jan','fev','mar']):MONTHS.concat(MONTHS);
-  return `<div class="hb2">${all.map((v,i)=>{const truck=after&&i>=12;return `<div class="c ${truck?'t':''}" title="${lab[i]}: R$ ${v} mil"><b>${v}</b><i style="height:${Math.round(v/max*170)}px"></i><span>${i%3===0?lab[i]:''}</span></div>`;}).join('')}${after?`<div class="mk" style="left:${(12/all.length)*100}%"><span>Começou a usar o Truck · 18/01</span></div>`:''}</div>`;
-}
 function histPanel(){
   const rows=AREAS.mid.concat([['clock-counter-clockwise','Histórico de manutenção','Ordens do SAP dos últimos 24 meses','you','Falta a planilha',null,0]]);
-  const todo=[['tire','Decidir 41 pneus com número de fogo repetido','O mesmo número em dois pneus. Escolha qual fica com ele.','Resolver'],['package','Olhar 316 peças sem saldo','Estão no SAP e não no inventário. Entram com saldo zero se ninguém decidir até 08/01.','Ver'],['clock-counter-clockwise','Importar as ordens de manutenção do SAP','As encerradas nos últimos 24 meses, do jeito que saem do SAP. Até 15/01.','']];
+  const todo=[['tire','Decidir 41 pneus com número de fogo repetido','O mesmo número em dois pneus. Escolha qual fica com ele.','Resolver'],['package','Olhar 316 peças sem saldo','Estão no SAP e não no inventário. Entram com saldo zero se ninguém decidir até 08/01.','Ver as 316 peças'],['clock-counter-clockwise','Importar as ordens de manutenção do SAP','As encerradas nos últimos 24 meses, do jeito que saem do SAP. Até 15/01.','']];
   return ws(`<div class="two wide"><div class="isl list"><div class="lh"><h3>Áreas</h3><span class="c">de onde vem cada dado</span></div>${rows.map(areaRow).join('')}</div>
     <div class="stk"><div class="isl"><div class="lh"><h3>Com a sua equipe</h3><span class="n">3</span></div><div class="pad">${todo.map(([i,t,d,a])=>`<div class="todo"><span class="ib w">${I(i)}</span><div class="tx"><b>${t}</b><span>${d}</span></div>${a?btn(a,'soft sm'):''}</div>`).join('')}</div></div></div></div>`,{h:1});
 }
@@ -264,11 +257,10 @@ function hist(s){
     const list=`<div class="isl list dl"><div class="lh"><h3>Para decidir</h3><span class="n">31</span><span class="lnk">${I('download-simple','s14')}Baixar planilha</span></div>
       <div class="gh">Veículo fora da frota<span>27 linhas · 9 equipamentos</span></div>${HLOOK.slice(0,2).map(r=>lr2(r)).join('')}
       <div class="gh">Fechamento antes da abertura<span>4 linhas</span></div>${HLOOK.slice(2).map(r=>lr2(r)).join('')}
-      <span class="lnk more">Ver as outras 28${I('caret-right','s12')}</span></div>`;
+      <span class="lnk more">Ver as outras 28 linhas${I('caret-right','s12')}</span></div>`;
     const base=`<div class="stk"><div class="isl p hsee"><div class="sh">O que já dá para ver</div>
       <div class="hk"><span class="l">Custo de manutenção, jan/2025 a dez/2026</span><b>R$ 8,70 mi</b><span class="sm mut">Média de R$ 363 mil por mês, em 213 dos 215 veículos</span></div>
-      <div class="hsplit"><span class="sm mut">Custo por tipo de ordem</span><div class="hbar2"><i class="c" style="flex:71"></i><i class="p" style="flex:29"></i></div><div class="hleg"><span><i class="c"></i>Corretiva <b>71%</b></span><span><i class="p"></i>Preventiva <b>29%</b></span></div></div>
-      <span class="sm mut">Fica como base para comparar com os meses no Truck.</span></div>
+      <div class="hsplit"><span class="sm mut">Custo por tipo de ordem</span><div class="hbar2"><i class="c" style="flex:71"></i><i class="p" style="flex:29"></i></div><div class="hleg"><span><i class="c"></i>Corretiva <b>71%</b></span><span><i class="p"></i>Preventiva <b>29%</b></span></div></div></div>
       <div class="isl"><div class="lh"><h3>Corrigido sozinho</h3><span class="n">418</span></div><div class="pad"><div class="todo"><span class="ib s">${I('magic-wand')}</span><div class="tx"><b>Custo com vírgula e ponto</b><span>"4.812,30" virou R$ 4.812,30 em 418 linhas</span></div></div></div></div></div>`;
     const bar=`<div class="ibar"><div class="tx"><span>As 31 linhas para decidir ficam salvas para você resolver depois</span></div>${btn('Voltar','ol')}${btn('Importar 3.640 ordens','','check')}</div>`;
     return ws(`${file(2)}${cnt}<div class="two wide">${list}${base}</div>${bar}`,{h:1});
@@ -283,23 +275,6 @@ function hist(s){
     </div></div>`,{h:1});
   return '';
 }
-function histVehicle(){
-  {
-    const truck=[['OS 1042','Preventiva 30 mil km','08/02/2027','R$ 2.310','done'],['OS 1015','Freio: troca de lona eixo 2','27/01/2027','R$ 4.120','done']];
-    const sap=[['4012877','PM01','Corretiva','Suspensão: troca de mola mestra','14/12/2026','R$ 6.940','3 dias'],['4012103','PM02','Preventiva','Revisão 30 mil km','02/11/2026','R$ 2.180','1 dia'],['4011452','PM01','Corretiva','Freio: troca de lona eixo 2','19/09/2026','R$ 4.812','2 dias']];
-    return ws(`<div class="isl list"><div class="lh"><h3>Manutenções</h3><span class="c">QRT4B22 · Cavalo Scania R450</span></div>
-      ${truck.map(([o,d,dt,c])=>`<div class="hr"><span class="ib">${I('wrench','s16')}</span><div class="tx"><b>${o} · ${d}</b><span>Concluída em ${dt}</span></div><span class="hc">${c}</span>${I('caret-right','s14')}</div>`).join('')}
-      <div class="hdiv"><span>Antes do Truck · histórico do SAP</span></div>
-      ${sap.map(([o,t,k,d,dt,c,stop])=>`<div class="hr old"><span class="ib m">${I('clock-counter-clockwise','s16')}</span><div class="tx"><b>${d}</b><span>${k} · ordem ${o} · encerrada em ${dt} · ${stop} parado</span></div><span class="hc">${c}</span><span class="tg">SAP</span></div>`).join('')}
-      <span class="lnk more">Ver as outras 14 do SAP${I('caret-right','s12')}</span></div>`,{h:1});
-  }
-}
-function histChart(){
-  return ws(`<div class="isl p hchart"><div class="hch"><div><div class="sh">Custo de manutenção</div><span class="sm mut">Todos os ativos · por mês, em R$ mil, jan/2026 a mar/2027</span></div><span class="pill">Custo de mar/2027 19% abaixo da média dos 12 meses antes</span></div>
-    ${hbars(1)}
-    <div class="hleg"><span><i class="s"></i>Histórico do SAP</span><span><i class="t"></i>No Truck</span><span class="mut">Média dos 12 meses antes: R$ 372 mil</span></div></div>`,{h:1});
-}
-
 /* ---------- 3 · SAP ---------- */
 const LV=[
   ['none','Sem integração','file-arrow-down','O Truck gera, todo dia, o arquivo do que aconteceu na oficina no formato de carga do SAP. A sua equipe lança no SAP.',['Sem TI','Começa no dia 1']],
@@ -381,7 +356,7 @@ const OBJ=[
 document.getElementById('objs').innerHTML=OBJ.map(([q,a,w,g])=>`<div class="box"><q>${q}</q><p>${a}</p>${w||g?`<div class="tg2">${w?`<span class="w">${I('cursor-click','s14')}${w}</span>`:''}${g?`<span class="g">${I('hammer','s14')}Falta: ${g}</span>`:''}</div>`:''}</div>`).join('');
 
 /* ---------- bind ---------- */
-FX.bind({painel,inicio,imp,impA,impB,impP,sap,port,hist,histPanel,histVehicle,histChart});
+FX.bind({painel,inicio,imp,impA,impB,impP,sap,port,hist,histPanel});
 document.addEventListener('DOMContentLoaded',()=>{
 function lift(){document.querySelectorAll('.fx-screen').forEach(sc=>{sc.querySelectorAll(':scope>.ovl').forEach(o=>o.remove());sc.querySelectorAll('.fx-body .ovl').forEach(o=>sc.appendChild(o));});}
 lift();
