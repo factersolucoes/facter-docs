@@ -21,4 +21,5 @@ O Analytics Ativos compara cada número com uma meta: disponibilidade da frota, 
 
 - O passado é medido contra a meta que valia no dia, não contra a de hoje.
 - Oficina parceira também é dona de um contrato de disponibilidade (`partner_commitments.workshop_id`, fatia 4.1.3, migration 0102), com a mesma vigência e o mesmo histórico do contrato de transportadora.
+- Editar o cadastro e o valor datado dele (contrato da transportadora ou da oficina, reserva planejada da base) é **um comando, uma transação**: o comando de Ativos chama a porta pública `DatedTargets` do Analytics (interface em `analytics/goals/application`, adaptador em `analytics/goals/infra`), e um valor recusado desfaz a mudança do cadastro. Teste: `test/assets/record-dated-values.http.spec.ts`.
 - A tela de metas não tem estado próprio: é uma leitura dos registros com vigência.
