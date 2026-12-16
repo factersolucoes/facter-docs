@@ -437,3 +437,34 @@ Ver também [Análise e dados na tela](./analise.md), seção 11.
 **Por quê:** duas ideias numa linha quebram em 1280 e viram parágrafo; palavra sozinha numa linha ou nome cortado em "Prev..." não se lê.
 
 **Onde já está:** mockup `facter-docs/static/mockups/truck/analytics-hub/` (Precisa de atenção de todos os pilares; Panes evitáveis no celular; catálogo de Relatórios).
+
+---
+
+## Celular com a qualidade do Socorro
+
+**Quando:** qualquer tela de celular, de operação ou de gestão.
+
+**O que usar:** as medidas abaixo, tiradas do celular do Socorro (motorista, socorrista, despachante e gestor). Valores em px, com o celular de 390.
+
+| Quando | O que usar | Por quê |
+| --- | --- | --- |
+| A tela é um passo de uma tarefa | Faixa `primary` no topo (respiro 18 18 54) com o contexto em 13 px a 80% e a pergunta ou o estado em 24 px Sora 600. O corpo sobe 38 px sobre a faixa. O nome da tela segue a regra da barra do topo. | Quem pega o celular entende num olhar onde está e o que falta. |
+| O fluxo tem etapas | Uma pergunta por tela e o botão de seguir embaixo. Progresso em segmentos de 4 px com 6 px entre eles, dentro da faixa. | Uma decisão por vez cabe na tela sem rolar. |
+| Agrupar conteúdo | Ilha `card` com raio 16, sem borda, sombra `--lift`, respiro 16. Entre ilhas, 12 px. Nas laterais, 14 px. Dentro da ilha, linha de 1 px em `border/.6`. | A ilha separa os blocos sem riscar a tela. |
+| Escrever o texto | Título de ilha 15 px Sora 600. Item 15 px (opção) ou 14,5 px (linha), peso 600. Detalhe 13 a 13,5 px em `muted-foreground`. Nada abaixo de 12,5 px no conteúdo. | Celular se lê com o braço esticado, na cabine ou no pátio. |
+| Um número responde a pergunta | 44 px Sora 300, `tabular-nums`, com a unidade ou o contexto em 15 px `muted` ao lado. Um por tela. | Número grande e leve se lê de longe. |
+| A tela tem uma ação principal | Rodapé fixo (`sticky`, respiro 12 14 24) com um botão de 52 px, raio 14, texto 16 px, largura toda. O secundário é `grey` ou `soft`. | O botão fica onde o polegar já está. |
+| Algo se toca | Alvo mínimo de 40 px. Opção de lista com 58 px, quadro de escolha com 96 px em grade de 2, ligar em círculo de 44 px. | Dedo com luva e mão em movimento erram alvo pequeno. |
+| A pessoa escolhe uma opção | O cartão inteiro é o alvo. O escolhido ganha anel `0 0 0 2px primary, 0 0 0 5px primary/.15` e rádio de 22 px. Ícone em chip de 36 px, raio 11. Sempre existe "Não sei". | Quem não sabe responder segue sem travar. |
+| A tela mostra um estado | Ícone de 16 px no tom e texto 13,5 px peso 600 na cor do texto. Placa em chip `muted` de 24 px, 13 px peso 700, espaçamento .04em. | O texto continua legível nos dois temas. |
+| A pessoa decide sobre o que está na tela | Folha de baixo com raio 24 em cima e puxador de 40×4. Título 19 px Sora com a pergunta e o valor ("Aprovar R$ 2.537 no chamado 141?"). Subtítulo 14 px com o fato. Botões lado a lado em `1fr 1.4fr`, 52 px, 28 px de folga embaixo, o principal à direita. | O botão principal maior evita o toque errado. |
+| Uma lista de casos | Um cartão por caso, com até três linhas: quem (placa, empresa e estado à direita), o que e onde, e dois botões de 40 px que dividem a largura. | Cada caso se resolve no próprio cartão. |
+| Um aviso de segurança ou de regra | Nota de 14 px em fundo `-soft` do tom, ícone de 16 px no tom, raio 12, respiro 12 14, sem borda. | O aviso se destaca sem parecer erro. |
+| Sem sinal, erro, atraso ou vazio | Cada um é uma tela do fluxo. Sem sinal abre com uma faixa escura no topo e mostra o que ficou guardado. Erro diz que nada se perdeu e oferece tentar de novo. Vazio fica dentro da ilha, com título de 17 px e dica de 14 px. | No campo, o caminho infeliz é o de todo dia. |
+| O fluxo é de uma tarefa só | Sem barra de menu embaixo. | Menos alvos perto do botão principal. |
+| A tela conta o que já aconteceu | Linha do tempo com bolinha de 28 px e traço de 2 px. Feito em `primary/.12`, agora em `primary` cheio, próximo a 55%. Hora tabular à direita. | Quem fez o quê e quando cabe sem tabela. |
+| Antes de mostrar | Conferir em 320 px de largura e no tema escuro. | Celular pequeno é comum na frota. |
+
+**Por quê:** o celular do Socorro é o padrão que a equipe aprovou para tela de toque. Repetir as medidas dá a mesma qualidade em todo produto.
+
+**Onde já está:** mockup `facter-docs/static/mockups/truck/socorro/` (motorista, socorrista, despachante e gestor no celular). As medidas estão no bloco `phone` do `socorro.css`..
