@@ -24,6 +24,8 @@ Formato de cada entrada: **quando** acontece, **o que usar**, **por quê**, e **
 
 **Onde já está:** `facter-shop-web/src/features/items/components/items-screen.tsx` (tabs Itens/Categorias/Extras) e `FilterChipGroup` nas listas do Truck.
 
+- **Reagrupar um gráfico** (a mesma medida por transportadora, oficina, unidade ou tipo; falhas por sistema ou por componente) → **a escolha mora no título**: a última palavra é o gatilho do menu ("Disponibilidade por [oficina ˅]"), em `primary-ink` com a seta, sublinhado ao passar o mouse, área de toque de 40 px no celular; o menu diz "Agrupar por" e lista cada opção com quantas linhas ela tem ("5 oficinas"); no celular abre como folha de baixo → não é troca de contexto nem filtro, então não é tab nem chip, e assim o título sempre diz o que está na tela → mockup `analytics-ativos-fluxos` (Disponibilidade e Utilização).
+
 **Faixa de filtros no celular:** o `SegmentedControl` de filtro vai numa linha só (`fullWidth={false}`, `className="w-max whitespace-nowrap"`) dentro de uma faixa que rola sozinha (`-mx-4 min-w-0 overflow-x-auto px-4`). Nunca deixar a pílula quebrar o rótulo ("Em / aberto", "Tudo / 10") nem a página rolar para o lado. Onde já está: Pedidos, Cobranças e Novidades do `facter-shop-web`.
 
 **Barra de filtros de select (Analytics e listas com vários recortes):**

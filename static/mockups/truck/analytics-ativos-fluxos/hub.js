@@ -1003,7 +1003,7 @@ const TRANSP=[['Própria',93.4,92.6,6,93],['Rodo Norte',95.8,95.1,3,94],['TransC
 const CTR=Object.fromEntries(TRANSP.map(x=>[x[0],x[4]]));const FLEET_GOAL=93;
 const UNID=[['Inocência',93.4,93.1],['Selvíria',92.9,92.6],['Três Lagoas',92.8,92.5],['Ribas do Rio Pardo',91.2,92.0],['Água Clara',89.6,92.1]];
 /* workshops by maintenance contract: name, 2026, 2025, contract (null = fleet goal), assets, hours stopped, hours in this workshop's OS */
-const OFIC=[['Diesel Center',93.6,93.1,92,34,'680','410'],['Oficina própria',92.0,92.6,null,412,'10.280','6.950'],['Vale das Carretas',91.8,91.2,93,148,'3.790','2.410'],['Oficina Ribas',86.3,90.4,92,74,'3.160','2.280']];
+const OFIC=[['Diesel Center',93.6,93.1,92,34,'680','410'],['Oficina própria',92.0,92.6,null,412,'10.280','6.950'],['Vale das Carretas',91.8,91.2,93,148,'3.790','2.410'],['Oficina Ribas',86.3,90.4,92,74,'3.160','2.280'],['Auto Center Selvíria',94.1,null,93,18,'260','150']];
 const TIPO=[['Dolly',95.1,94.6],['Bitrem',93.6,93.4],['Cavalo',90.9,91.9],['Rodotrem',90.7,91.8]];
 /* parados agora: plate|tipo|ano|transportadora|unidade|m(peca,corr,pane)|motivo|dias|os|lona */
 const PAR=`SUZ4E21|Rodotrem|2017|Rota Verde|Água Clara|peca|Esperando lona de freio|9|48213|1
@@ -1132,11 +1132,31 @@ const pageW=(o,r,st)=>{const head=`${o.fb||fbA()}${o.noTitle?flCrumb(r):`<div cl
 const pageP=(o,r,st)=>{const head=`${flBack(r)}${o.noTitle?'':flTitle(titleOf(r,o),1)}${o.ctx||''}`;
   if(st==='loading')return `<div class="ph">${head}${sk('80%',22)}${sk('100%',64,16)}${sk('100%',200,16)}${sk('100%',120,16)}</div>`;
   if(['vazio','perm','erro'].includes(st))return `<div class="ph">${head}${flEmpty(st,o)}</div>`;
-  return `<div class="ph">${head}${o.top||''}${st==='primeiro'?FIRST:''}${o.k?pmlP(o.k):''}${flIns(o.c,1)}${(o.blocks||[]).map(b=>b.raw?(b.p||b.w)():`<div class="isl p phc ${cgState(r).k&&cgState(r).k===b.cg?'cgon':''}"><b class="ph3 ${b.cg?'cgrow':''}"><span>${b.pt||b.t}</span>${cgIcon(b,r)}</b>${(b.p||b.w)()}${cgState(r).k&&cgState(r).k===b.cg&&b.cgv?cgFoot(b.cg,b.cgv,r,1,CHART_GUIDES[b.cg].ann(b.cgv).length):flFoot(b.foot)}</div>`).join('')}${o.acts?`<div class="fl-acts ph">${o.actsP||o.acts}</div>`:''}${relP(o.rel)}</div>`;};
+  return `<div class="ph">${head}${o.top||''}${st==='primeiro'?FIRST:''}${o.k?pmlP(o.k):''}${flIns(o.c,1)}${(o.blocks||[]).map(b=>b.raw?(b.p||b.w)():`<div class="isl p phc ${cgState(r).k&&cgState(r).k===b.cg?'cgon':''}"><b class="ph3 ${b.cg?'cgrow':''}"><span>${b.pt||b.t}</span>${cgIcon(b,r)}</b>${(b.p||b.w)()}${cgState(r).k&&cgState(r).k===b.cg&&b.cgv?cgFoot(b.cg,b.cgv,r,1,CHART_GUIDES[b.cg].ann(b.cgv).length):flFoot(b.foot)}</div>`).join('')}${o.acts?`<div class="fl-acts ph">${o.actsP||o.acts}</div>`:''}${relP(o.rel)}${o.sheet||''}</div>`;};
 
 /* ranking with the contract line and 2025 in gray: bars from zero, or dots when the axis does not start at zero */
 const rank=(rows,o)=>{const pos=v=>((v-o.min)/(o.max-o.min)*100).toFixed(1),dot=o.min>0,A=o.ann;return `<div class="flk ${o.ph?'ph':''} ${dot?'dot':''} ${o.wide?'wide':''} ${A?'cgdim':''}">${o.ph&&o.unit&&!o.noAx?`<div class="flkuh">${o.unit}</div>`:''}${o.ph||o.noAx?'':`<div class="flkx"><span class="flku"></span><span class="flkax">${o.ticks.map(t=>`<i style="left:${pos(t)}%">${o.fy(t)}${o.unit?` ${o.tu||o.unit}`:''}</i>`).join('')}</span><span></span></div>`}${rows.map(x=>`<div class="flkr ${x.emph?'emph':''} ${x.nav?'clk':''} ${A&&A.row===x.l?'cgk':''}" ${x.nav?nv(x.nav):''} data-tip="${x.tip||[`${x.l}: ${String(x.d).replace(/<[^>]+>/g,' ')}`].concat(x.ly!=null?[`2025: ${o.fy(x.ly)}`]:[]).concat(x.goalTip?[x.goalTip]:[]).join(' · ')}"><span class="flkl">${x.l}</span><span class="flkt">${dot?'':x.segs?`<span class="flsg" style="width:${pos(x.v)}%">${x.segs.map(g=>`<i class="${g.cls}" style="flex:${g.v}" data-tip="${g.tip}" ${g.nav?nv(g.nav):''}>${!o.ph&&g.v>=5?`<span class="flsgt">${g.lab}</span>`:''}</i>`).join('')}</span>`:`<i style="width:${pos(x.v)}%"></i>`}${x.ly!=null?`<em class="ly" style="left:${pos(x.ly)}%"></em>`:''}${x.goal!=null?`<em class="g own" style="left:${pos(x.goal)}%"></em>`:o.goal!=null?`<em class="g" style="left:${pos(o.goal)}%"></em>`:''}${dot?`<b class="fldot" style="left:${pos(x.v)}%"></b>`:''}${A&&A.row===x.l?A.marks.map(m=>cgMark(m,pos([x.v,x.ly,x.goal??o.goal][m.n-1]),null,o.ph?'dn':'up')).join(''):''}</span><b class="flkv">${x.d}${x.sub?`<span class="flks">${x.sub}</span>`:''}</b>${x.nav?I('caret-right','s14'):'<span></span>'}</div>${o.ph&&x.segs?`<div class="flsgl">${x.segs.map(g=>`<span class="${g.cls}"><i></i>${g.l} <b>${g.v}</b></span>`).join('')}</div>`:''}${x.pill?`<div class="flkp"><span class="flkpw" style="--x:${o.ph?0:Math.min(+pos(x.pillAt??x.v),62)}%;--l:${pos(x.pillAt??x.v)}%"><i class="flkld"></i><span class="ann" title="${x.pill[0]} · ${x.pill[1]}" ${x.pill[2]?nv(x.pill[2]):''}>${SP}<span>${x.pill[0]}</span></span></span></div>`:''}`).join('')}</div>`;};
-const rankLgd=(goal,dot)=>`<div class="lgd"><span><i class="ac ${dot?'fldk':''}"></i>2026</span><span><i class="lyk"></i>2025</span>${goal?`<span><i class="gk gkv"></i>${goal}</span>`:''}</div>`;
+const rankLgd=(goal,dot,ly=true)=>`<div class="lgd"><span><i class="ac ${dot?'fldk':''}"></i>2026</span>${ly?'<span><i class="lyk"></i>2025</span>':''}${goal?`<span><i class="gk"></i>${goal}</span>`:''}</div>`;
+
+/* regrouping a chart: the choice is the last word of the title, never tabs */
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+const grpMenu=(r,ph,prefix,opts,on)=>{const open=r.p.get('gm')==='1',cur=opts.find(o=>o[0]===on);
+  const items=opts.map(o=>`<div class="flmi ${o[0]===on?'on':''}" ${nh(o[3])}><span>${cap(o[1])}</span><span class="mut">${o[2]}</span>${o[0]===on?I('check','s14'):'<i></i>'}</div>`).join('');
+  const trig=`<span class="ttm ${open?'on':''}" role="button" aria-haspopup="menu" ${nh(withP(r,{gm:open?null:'1'}))}>${cur[1]}${I('caret-down','s14')}${!ph&&open?`<div class="flmenu ttmm" role="menu"><div class="ttmq">Agrupar por</div>${items}</div>`:''}</span>`;
+  return {t:`${prefix} ${trig}`,sheet:ph&&open?`<div class="ovl bot ttmov"><div class="bsh front"><i class="g"></i><div class="h"><h3>Agrupar por</h3></div><div class="b ttmsb">${items}</div></div></div>`:''};};
+/* the gap to each row's own reference: its contract, or the meta geral when it has none */
+const SGN=d=>{const t=PCT(Math.abs(d));return t==='0,0'?'0,0':(d>0?'+':'−')+t;};
+const refOf=x=>x.own?`contrato de ${x.g}%`:`meta geral de ${x.g}%`;
+const refShort=x=>x.own?`contrato ${x.g}%`:`meta geral ${x.g}%`;
+const gapTip=x=>[`${x.l}: ${PCT(x.v)}%`,`${SGN(x.v-x.g)} p.p. ${x.own?'do':'da'} ${refOf(x)}`,x.ly!=null?`2025: ${PCT(x.ly)}%`:'sem 2025 para comparar'].join(' · ');
+/* A: one dot per row against its own labelled tick; color by meaning */
+const rankA=(rows,o)=>{const pos=v=>((v-o.min)/(o.max-o.min)*100).toFixed(1);
+  return `<div class="gpa ${o.ph?'ph':''}">${o.ph?'':`<div class="gpax"><span></span><span class="gpat">${o.ticks.map(t=>`<i style="left:${pos(t)}%">${t}%</i>`).join('')}</span><span></span><span></span></div>`}${rows.map(x=>{const d=x.v-x.g,bad=SGN(d).startsWith('−');
+    return `<div class="gpr ${x.nav?'clk':''}" ${x.nav?nv(x.nav):''} data-tip="${gapTip(x)}"><span class="gpl">${x.l}</span><span class="gpt"><em class="gptk ${x.own?'':'fleet'}" style="left:${pos(x.g)}%"><span>${x.own?'':'meta '}${x.g}%</span></em><b class="gpd ${bad?'bad':'good'}" style="left:${pos(x.v)}%"></b></span><span class="gpv"><b>${PCT(x.v)}%</b><span class="${bad?'bad':'good'}">${SGN(d)} p.p. ${x.own?'do':'da'} ${refOf(x)}</span></span>${x.nav?I('caret-right','s14'):'<span></span>'}</div>`;}).join('')}</div>`;};
+/* B: the gap itself, diverging from the row's own reference, worst first */
+const rankB=(rows,o)=>{const M=o.span,pos=v=>(50+v/M*50).toFixed(1),sorted=[...rows].sort((a,b)=>(a.v-a.g)-(b.v-b.g));
+  return `<div class="gpb ${o.ph?'ph':''}">${o.ph?'':`<div class="gpbx"><span></span><span class="gpbt"><i style="left:0">−${M} p.p.</i><i style="left:50%">contrato ou meta</i><i style="left:100%">+${M} p.p.</i></span><span></span><span></span></div>`}${sorted.map(x=>{const d=x.v-x.g,bad=SGN(d).startsWith('−'),w=Math.abs(d)/M*50;
+    return `<div class="gbr ${x.nav?'clk':''}" ${x.nav?nv(x.nav):''} data-tip="${gapTip(x)}"><span class="gpl">${x.l}</span><span class="gbt"><s></s><i class="${bad?'bad':'good'}" style="${bad?`right:50%`:`left:50%`};width:${w.toFixed(1)}%"></i><em class="${bad?'bad':'good'}" style="${bad?`right:${(50+w).toFixed(1)}%`:`left:${(50+w).toFixed(1)}%`}">${SGN(d)} p.p.</em></span><span class="gbv"><b>${PCT(x.v)}%</b> · ${refShort(x)}</span>${x.nav?I('caret-right','s14'):'<span></span>'}</div>`;}).join('')}</div>`;};
 const seg=(items,on)=>`<div class="seg2 flseg">${items.map(x=>`<span class="${x[0]===on?'on':''}" ${nh(x[1])}>${x[2]}</span>`).join('')}</div>`;
 const tbl=(head,rows)=>`<table class="tbl fltbl"><thead><tr>${head.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr class="${x.cls||''}" ${x.nav?nv(x.nav):''}>${x.c.map((c,i)=>`<td class="${head[i][1]||''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const plist=rows=>`<div class="flpl">${rows.map(x=>`<div class="flpr ${x.cls||''}" ${x.nav?nv(x.nav):''}><div class="flpt">${x.a}</div><div class="flps">${x.b}</div>${x.nav?I('caret-right','s16'):''}</div>`).join('')}</div>`;
@@ -1154,13 +1174,17 @@ const dispO=(r,dev)=>{const by=r.p.get('by')||'t',ph=dev==='phone';
   const C=cgState(r),subj={t:'Rota Verde',o:'Oficina Ribas',u:'Água Clara',tipo:'Cavalo'}[by],sr=set.find(x=>x[0]===subj);
   const cgv={who:subj,now:PCT(sr[1])+'%',ly:PCT(sr[2])+'%',ref:own?{role:'Contrato',detail:`dela, ${goalOf(sr)}%`}:{role:'Meta geral',detail:`${FLEET_GOAL}%`}};
   const annD=ph1=>!ph1||C.k==='pontos'?{row:subj,marks:cgMarks('pontos',cgv,ph1,C.step)}:null;
-  const tt={o:'Disponibilidade por oficina',t:'Disponibilidade por transportadora',u:'Disponibilidade por unidade',tipo:'Disponibilidade por tipo'}[by];
-  const sg=seg([['t',withP(r,{by:null}),'Transportadora'],['o',withP(r,{by:'o'}),'Oficina'],['u',withP(r,{by:'u'}),'Unidade'],['tipo',withP(r,{by:'tipo'}),'Tipo']],by);
+  const gm=grpMenu(r,ph,'Disponibilidade por',[['t','transportadora',`${TRANSP.length} transportadoras`,withP(r,{by:null,gm:null})],['o','oficina',`${OFIC.length} oficinas`,withP(r,{by:'o',gm:null})],['u','unidade',`${UNID.length} unidades`,withP(r,{by:'u',gm:null})],['tipo','tipo',`${TIPO.length} tipos`,withP(r,{by:'tipo',gm:null})]],by);
+  const tt=gm.t,sg='',dir=r.p.get('v'),hasLy=rows.some(x=>x.ly!=null);
+  const gr=set.map(x=>{const g=own?goalOf(x):FLEET_GOAL;return {l:x[0],v:x[1],ly:x[2],g,own:own&&!(ofi&&x[3]==null),nav:rows.find(y=>y.l===x[0]).nav};});
+  const dirW=ph1=>dir==="a"?rankA(gr,{min:84,max:98,ticks:[84,88,92,96],ph:ph1}):rankB(gr,{span:ph1?12:8,ph:ph1});
+  const lgdTxt=ofi?'Contrato de cada oficina':own?'Contrato de cada transportadora':'Meta geral 93%';
   return {fb:fbA(),c:['Rota Verde e os cavalos acima da idade explicam a distância da meta geral','Rota Verde tira 0,9 p.p. e os cavalos acima da idade, 0,7 p.p.'],
     k:[{n:'Disponibilidade de todos os ativos',v:'91,4',u:'%',tr:['down','0,8 p.p. vs 2025','0,8 ponto percentual: era 92,2% de 1 a 13 de dezembro de 2025','d'],j:['d','<span><b>1,6 p.p.</b> abaixo da meta geral de 93%</span>'],def:'Horas em que o ativo pode rodar, sobre as horas do período, sem a parada programada',alt:[]},
       {n:'Transportadoras abaixo do contrato',v:'4',u:'de 7',j:['d','Rota Verde, 5,8 p.p. abaixo do contrato de 94%'],def:'',alt:[]},
       {n:'Parados agora',v:'38',u:'de 668',j:['m','14 esperando peça'],def:'',alt:[]}],
-    blocks:[{t:tt,cg:'pontos',w:()=>`<div class="flcrow">${sg}${rankLgd(ofi?'Contrato de cada oficina':own?'Contrato de cada transportadora':'Meta geral 93%',1)}</div>`+rank(rows,{min:86,max:97,goal:own?null:FLEET_GOAL,ticks:[86,88,90,92,94,96],fy:v=>v+'%',ph,ann:annD(0)}),cgv,p:()=>sg+rank(rows,{min:86,max:97,goal:own?null:FLEET_GOAL,ticks:[],fy:v=>PCT(v)+'%',ph:1,ann:annD(1)})+rankLgd(ofi?'Contrato de cada oficina':own?'Contrato de cada transportadora':'Meta geral 93%',1),table:!ph,foot:['Ver os 38 parados agora',nv('recorte')]}],
+    sheet:gm.sheet,
+    blocks:[{t:tt,cg:dir?null:'pontos',w:()=>dir?dirW(0):`<div class="flcrow">${rankLgd(lgdTxt,1,hasLy)}</div>`+rank(rows,{min:86,max:97,goal:own?null:FLEET_GOAL,ticks:[86,88,90,92,94,96],fy:v=>v+'%',ph,ann:annD(0)}),cgv,p:()=>dir?dirW(1):rank(rows,{min:86,max:97,goal:own?null:FLEET_GOAL,ticks:[],fy:v=>PCT(v)+'%',ph:1,ann:annD(1)})+rankLgd(lgdTxt,1,hasLy),table:!ph,foot:['Ver os 38 parados agora',nv('recorte')]}],
     rel:DREL,
     et:'A disponibilidade aparece quando houver ativos cadastrados',eh:'Cadastre os veículos ou importe a carteira',ea:'Cadastrar ativos',ei:'truck'};};
 
@@ -1297,12 +1321,13 @@ const tamO=(r,dev)=>{const ph=dev==='phone',by=r.p.get('by')||'u';const kset=by=
   const annU=ph1=>!ph1||CU.k==='pontos'?{row:subjU,marks:cgMarks('pontos',cgvU,ph1,CU.step)}:null;
   const prow=pset.map(x=>({l:x[0],v:x[1],ly:x[2],d:x[1]+'%',emph:x[0]==='Três Lagoas'||x[0]==='Dolly',nav:x[0]==='Três Lagoas'?'recorte?k=ocio&u=Três Lagoas':null,pill:x[0]==='Três Lagoas'?['7 dos 17 ociosos estão aqui','Disponíveis e sem rodar há mais de 7 dias','recorte?k=ocio&u=Três Lagoas']:null}));
   const krow=kset.map(x=>({l:x[0],v:x[1],ly:x[2],d:x[1].toLocaleString('pt-BR'),emph:x[0]==='Três Lagoas'||x[0]==='Dolly'}));
-  const sg=seg([['u',withP(r,{by:null}),'Unidade'],['tipo',withP(r,{by:'tipo'}),'Tipo']],by);
+  const gmU=grpMenu(r,ph,'Utilização por',[['u','unidade',`${UPU.length} unidades`,withP(r,{by:null,gm:null})],['tipo','tipo',`${UPT.length} tipos`,withP(r,{by:'tipo',gm:null})]],by);
   const fk=v=>v.toLocaleString('pt-BR'),oc=OCIO.slice(0,5);
   return {c:['Três Lagoas tem 7 dos 17 ociosos','Mandar 4 de Três Lagoas completa a reserva de Ribas do Rio Pardo sem comprar'],
   k:[UTK,{n:'Km por ativo',v:'8.900',u:'km',tr:['down','3% vs 2025','1 a 13 de dezembro de 2025: 9.180 km','d'],j:['m','<span title="7.600 km contra 8.900 km da média de todos os ativos, 1 a 13 de dezembro">Km por ativo em Três Lagoas: 15% abaixo da média de todos os ativos</span>'],def:'Km rodados divididos pela quantidade de ativos',alt:[]},
     {n:'Reserva',v:'12',u:'de 18 planejados',j:['d','<span>Falta em <b>2</b> unidades</span>'],def:'',alt:[]}],
-  blocks:[{t:by==='tipo'?'Utilização por tipo':'Utilização por unidade',cg:'pontos',w:()=>`<div class="flcrow">${sg}${rankLgd(null,1)}</div>`+rank(prow,{min:55,max:95,ticks:[55,65,75,85,95],fy:v=>v+'%',ph,ann:annU(0)}),cgv:cgvU,p:()=>sg+rank(prow,{min:55,max:95,ticks:[],fy:v=>v+'%',ph:1,ann:annU(1)})+rankLgd(null,1),table:!ph},
+  sheet:gmU.sheet,
+  blocks:[{t:gmU.t,cg:'pontos',w:()=>`<div class="flcrow">${rankLgd(null,1)}</div>`+rank(prow,{min:55,max:95,ticks:[55,65,75,85,95],fy:v=>v+'%',ph,ann:annU(0)}),cgv:cgvU,p:()=>rank(prow,{min:55,max:95,ticks:[],fy:v=>v+'%',ph:1,ann:annU(1)})+rankLgd(null,1),table:!ph},
     {t:by==='tipo'?'Km por ativo por tipo':'Km por ativo por unidade',half:1,w:()=>rankLgd()+rank(krow,{min:0,max:12000,ticks:[0,3000,6000,9000,12000],fy:fk,unit:'km',ph}),p:()=>rank(krow,{min:0,max:12000,ticks:[],fy:fk,unit:'km',ph:1})+rankLgd(),table:!ph},
     {t:'Reserva por unidade',half:1,w:()=>resvRank(0),p:()=>resvRank(1)},
     {t:'Ativos ociosos',sub:'Disponíveis e sem rodar há mais de 7 dias',foot:['Ver os 17 ativos ociosos',nv('recorte?k=ocio')],w:()=>recTbl({head:ociHead.map((h,i)=>i===1?[h[0],'flgrow',h[2]]:h),full:1},oc.map(o=>({...ociRow(o,Math.max(...OCIO.map(x=>x.d)),true),nav:`ficha?pl=${o.pl}`,cls:'clk'})),null),p:()=>plistP(oc.map(o=>({...ociRow(o,Math.max(...OCIO.map(x=>x.d)),true),nav:`ficha?pl=${o.pl}`})))}],
@@ -1625,10 +1650,11 @@ const CH_RV='recorte?t=Rota Verde&m=lona&from='+encodeURIComponent('disp');
 const FR=(map)=>(s,dev)=>{const x=map[s]||map.ok;return screen(x[0],dev,x[1]||'ok')+(x[2]?x[2](dev):'');};
 const FLR0={
   flres:(s,dev,el)=>{const h=FR({ok:['resumo'],aberto:['resumo?open=1'],mes:['resumo?mes=10'],agir:['resumo?agir=rv'],feito:['resumo?acted=rv'],loading:['resumo',0,null]})(s,dev);if(s==='loading')return mk('ativos','resumo')+(dev==='phone'?phM(AV,'loading'):pageM('loading',AV));setTimeout(()=>el&&wireRes(el,R0('resumo')),0);return h;},
-  fldisp:FR({ok:['disp'],cg:['disp?cg=pontos'],cgf:['disp?cgf=1'],ofi:['disp?by=o'],u:['disp?by=u'],tipo:['disp?by=tipo'],loading:['disp','loading'],vazio:['disp','vazio'],perm:['disp','perm'],erro:['disp','erro'],primeiro:['disp','primeiro']}),
+  fldir:FR({ok:['disp?by=o&v=a'],a:['disp?by=o&v=a'],b:['disp?by=o&v=b'],at:['disp?v=a'],bt:['disp?v=b'],au:['disp?by=u&v=a'],bu:['disp?by=u&v=b'],menu:['disp?by=o&v=a&gm=1']}),
+  fldisp:FR({ok:['disp'],menu:['disp?by=o&gm=1'],cg:['disp?cg=pontos'],cgf:['disp?cgf=1'],ofi:['disp?by=o'],u:['disp?by=u'],tipo:['disp?by=tipo'],loading:['disp','loading'],vazio:['disp','vazio'],perm:['disp','perm'],erro:['disp','erro'],primeiro:['disp','primeiro']}),
   flconf:FR({ok:['conf'],cg:['conf?cg=ponte'],cg2:['conf?cg=ponte&cgs=2'],cgf:['conf?cgf=1'],loading:['conf','loading'],vazio:['conf','vazio'],erro:['conf','erro'],primeiro:['conf','primeiro']}),
   flidade:FR({ok:['idade'],rod:['idade?tp=Rodotrem'],bit:['idade?tp=Bitrem'],tipo:['idade?tipo=Rodotrem'],menu:['idade?open=1'],loading:['idade','loading'],vazio:['idade','vazio'],erro:['idade','erro'],primeiro:['idade','primeiro']}),
-  fltam:FR({ok:['tam'],tipo:['tam?by=tipo'],loading:['tam','loading'],vazio:['tam','vazio'],erro:['tam','erro'],primeiro:['tam','primeiro']}),
+  fltam:FR({ok:['tam'],tipo:['tam?by=tipo'],menu:['tam?gm=1'],loading:['tam','loading'],vazio:['tam','vazio'],erro:['tam','erro'],primeiro:['tam','primeiro']}),
   flrec:FR({ok:[CH_RV],peca:['recorte?m=peca'],ocio:['recorte?k=ocio&from=tam'],cav:['recorte?k=cav23&t=Rodo Norte&from=idade'],rv17:['recorte?k=rv17&from=conf'],aet:['recorte?k=aet'],voltou:[CH_RV,'voltou'],vazio:['recorte?t=TransLeste&m=lona&from=disp'],loading:[CH_RV,'loading'],erro:[CH_RV,'erro']}),
   flficha:FR({ok:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV)],perm:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV),'perm'],primeiro:['ficha?pl=TRK5A10','primeiro'],loading:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV),'loading'],sis:['sistema?pl=SUZ4E21&from='+encodeURIComponent('ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV))]}),
   flpecas:FR({ok:['pecas?t=Rota Verde&lona=1&from='+encodeURIComponent(CH_RV)],semlona:['pecas?t=Rota Verde&from='+encodeURIComponent(CH_RV)],tudo:['pecas?from='+encodeURIComponent(CH_RV)],voltou:[CH_RV,'voltou']}),

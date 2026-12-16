@@ -894,3 +894,48 @@ html.navm .page{display:none}
 .mtoff{display:flex;align-items:center;gap:8px;padding:10px 16px;margin:0 0 12px;border-radius:12px;background:hsl(var(--foreground));color:hsl(var(--background));font-size:13.5px;font-weight:600}
 .mpfs .mtoff{margin:0;border-radius:0}
 .mpbar .mpbarn{grid-column:1/-1;order:-1;font-size:13.5px;color:hsl(var(--muted-foreground))}
+/* regroup in the title: the last word is the menu */
+.ttm{position:relative;display:inline-flex;align-items:center;gap:4px;color:hsl(var(--primary-ink));cursor:pointer;text-underline-offset:4px}
+.ttm:hover,.ttm.on{text-decoration:underline}
+.ttm .ic{color:hsl(var(--primary-ink))}
+.ph .ttm{min-height:40px;margin:-8px 0}
+.ttmm{left:0;right:auto;font:400 13.5px Inter,sans-serif;color:hsl(var(--foreground));text-decoration:none;cursor:default}
+.ttmq{padding:6px 10px 4px;font-size:12px;color:hsl(var(--muted-foreground))}
+.ttmsb .flmi{min-height:48px;font-size:15px}
+.ttmov{position:absolute;inset:0;z-index:40;display:flex;align-items:flex-end;background:hsl(0 0% 0%/.32)}
+/* direction A: dot against its own labelled tick */
+.gpa,.gpb{display:flex;flex-direction:column;gap:2px}
+.gpax,.gpr,.gpbx,.gbr{display:grid;grid-template-columns:170px minmax(0,1fr) 250px 18px;align-items:center;gap:14px}
+.gpr,.gbr{padding:9px 6px;border-radius:10px}
+.gpr.clk,.gbr.clk{cursor:pointer}.gpr.clk:hover,.gbr.clk:hover{background:hsl(var(--muted)/.55)}
+.gpl{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gpat,.gpbt{position:relative;height:16px;font:500 11px Inter;color:hsl(var(--muted-foreground))}
+.gpat i,.gpbt i{position:absolute;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.gpbt i:first-child{transform:none}.gpbt i:last-child{transform:translateX(-100%)}
+.gpt{position:relative;height:30px}
+.gpt::before{content:'';position:absolute;left:0;right:0;top:20px;border-top:1px solid hsl(var(--border))}
+.gptk{position:absolute;top:12px;height:16px;border-left:1.5px solid hsl(var(--foreground)/.7)}
+.gptk.fleet{border-left-style:dashed}
+.gptk span{position:absolute;bottom:100%;left:0;transform:translateX(-50%);font:500 10.5px Inter;color:hsl(var(--muted-foreground));white-space:nowrap;margin-bottom:0}
+.gpd{position:absolute;top:20px;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:99px;box-shadow:0 0 0 2px hsl(var(--card))}
+.gpd.bad{background:hsl(var(--danger))}.gpd.good{background:hsl(var(--success))}
+.gpv{display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:right}
+.gpv b{font:600 14px Sora,sans-serif}
+.gpv span{font-size:12.5px}
+.gpv .bad,.gbt em.bad{color:hsl(var(--danger-ink))}.gpv .good,.gbt em.good{color:hsl(var(--success-ink))}
+/* direction B: the gap from each row's own reference */
+.gbt{position:relative;height:22px}
+.gbt s{position:absolute;left:50%;top:-6px;bottom:-6px;border-left:1.5px solid hsl(var(--foreground)/.55)}
+.gbt i{position:absolute;top:3px;bottom:3px;border-radius:3px}
+.gbt i.bad{background:hsl(var(--danger));border-radius:3px 0 0 3px}.gbt i.good{background:hsl(var(--success));border-radius:0 3px 3px 0}
+.gbt em{position:absolute;top:50%;transform:translateY(-50%);font:600 12px Inter;font-style:normal;white-space:nowrap;padding:0 6px}
+.gbv{font-size:13px;color:hsl(var(--muted-foreground));text-align:right;white-space:nowrap}
+.gbv b{font:600 14px Sora,sans-serif;color:hsl(var(--foreground))}
+.gpa.ph .gpr,.gpb.ph .gbr{grid-template-columns:minmax(0,1fr) 14px;grid-template-areas:"l c" "t c" "v c";gap:4px 8px;padding:10px 4px;border-bottom:1px solid hsl(var(--border)/.6);border-radius:0}
+.gpa.ph .gpl,.gpb.ph .gpl{grid-area:l;font-weight:600}
+.gpa.ph .gpt,.gpb.ph .gbt{grid-area:t}
+.gpa.ph .gpv{grid-area:v;flex-direction:row;align-items:baseline;justify-content:space-between}
+.gpb.ph .gbv{grid-area:v;text-align:left}
+.gpa.ph .gpr>.ic,.gpb.ph .gbr>.ic,.gpa.ph .gpr>span:last-child,.gpb.ph .gbr>span:last-child{grid-area:c}
+.gptk span{width:max-content;text-align:center;line-height:1.15}
+.ttmm{min-width:260px}.ttmm .flmi .mut{white-space:nowrap}
