@@ -151,6 +151,35 @@
 .pg.child .nm:before{content:"";position:absolute;left:0;top:50%;width:8px;height:1px;background:hsl(var(--border))}
 .pg.child .dur{font:600 13px Inter}
 .sk-row{display:flex;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid hsl(var(--border)/.6)}
+
+/* tablet in portrait with the Socorro quality: pause as a bottom sheet, all reasons visible, 52px footer, status as icon and text, nothing under 13px */
+.ps .ps-sheet{display:flex;flex-direction:column;background:hsl(var(--card));border-radius:24px 24px 0 0;max-height:1100px;box-shadow:0 -12px 40px -16px rgb(0 0 0/.35)}
+.ps .ps-grab{display:block;width:40px;height:4px;border-radius:99px;background:hsl(var(--border));margin:10px auto 0}
+.ps .ps-h{position:relative;padding:14px 72px 14px 24px;border-bottom:1px solid hsl(var(--border)/.6)}
+.ps .ps-h h3{font:600 19px/1.3 Sora}
+.ps .ps-h p{font-size:14px;color:hsl(var(--muted-foreground));margin-top:2px}
+.ps .ps-x{position:absolute;right:16px;top:12px;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:hsl(var(--muted-foreground))}
+.ps .ps-b{display:flex;flex-direction:column;gap:16px;padding:16px 24px;overflow:auto}
+.ps .cl{max-height:none;overflow:visible}
+.ps .wk{display:none}
+.ps .cl.fade:after{display:none}
+.ps .ch{min-height:58px}
+.ps .ch small,.ps .wk small,.ps .wp-r .nm small,.ps .sec-h small{font-size:13.5px}
+.ps .sec-h h4{font-size:15px}
+.ps .pl-tag{height:22px;font-size:13px}
+.ps .ps-st{display:inline-flex;align-items:center;gap:6px;font:600 13.5px Inter;color:hsl(var(--foreground));white-space:nowrap}
+.ps .ps-st.warning .ic{color:hsl(var(--warning))}
+.ps .ps-st.muted .ic{color:hsl(var(--muted-foreground))}
+.ps .wp-r.off .ps-st{opacity:.55}
+.ps .ps-f{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;padding:12px 24px 28px;border-top:1px solid hsl(var(--border)/.6)}
+.ps .ps-cons{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;color:hsl(var(--muted-foreground))}
+.ps .ps-f .fx-btn{height:52px;border-radius:14px;font-size:16px}
+.tablet-p .sr .tag{font:600 13px Inter;padding:5px 12px}
+.tablet-p .sr-n .pl,.tablet-p .svc-h small,.tablet-p .tm small,.tablet-p .strip .kpi{font-size:13px}
+.tablet-p .tabsr i{font-size:13px}
+.tablet-p .who .av{width:32px;height:32px;font-size:13px}
+.ps .hint{font-size:13.5px}
+.ps .fx-notice .fx-btn{height:40px}
 </style>
 </head>
 <body>
@@ -163,7 +192,7 @@
   <nav class="tabs"><a href="#pausar"><b>1</b> Pausar</a><a href="#sem-pedido"><b>2</b> Sem peça pedida</a><a href="#pausado"><b>3</b> Pausado e chegou</a><a href="#parcial"><b>4</b> Chegou uma de duas</a><a href="#notebook"><b>5</b> Notebook</a><a href="#ese">E se não der?</a><a href="#decisoes">Decisões</a></nav>
 
   <section class="sc" id="pausar"><h2><span class="tag">1</span>Pausar · Esperando peça</h2>
-    <p class="why">É o diálogo de hoje com um bloco a mais. Ao escolher <b>Esperando peça</b>, aparece <b>Esperando por</b> com os itens pedidos para este serviço que ainda não foram entregues, já marcados. Caso comum: <b>Esperando peça</b> e <b>Pausar</b>, dois toques. Desmarcar um item é opcional. Os outros motivos não mostram o bloco.</p>
+    <p class="why">É o diálogo de hoje com um bloco a mais. Ao escolher <b>Esperando peça</b>, aparece <b>Esperando por</b> com os itens pedidos para este serviço que ainda não foram entregues, já marcados. Caso comum: <b>Esperando peça</b> e <b>Pausar</b>, dois toques. Desmarcar um item é opcional. No tablet em pé, o diálogo vira folha de baixo com todos os motivos à vista e Cancelar e Pausar de 52 px. Celular não entra: quem pausa é o mecânico, no tablet. Os outros motivos não mostram o bloco.</p>
     <div class="states" data-for="pausar"><button data-s="ok" aria-pressed="true">Duas peças marcadas</button><button data-s="ajustado" aria-pressed="false">Uma desmarcada</button><button data-s="outro" aria-pressed="false">Outro motivo</button><button data-s="carregando" aria-pressed="false">Carregando pedidos</button><button data-s="erro" aria-pressed="false">Pedidos não carregaram</button></div>
     <div class="devices">
       <div class="dv full"><div class="devlabel">Tablet deitado</div><fx-app frame="pausar-tablet" device="tablet-l" section="os" console eyebrow="OS-001042 · Base Água Clara" title="RTF6K38"><div data-render="pausar" data-device="tablet"></div></fx-app></div>
@@ -229,8 +258,8 @@ const B=(label,o={})=>{const {icon,...rest}=o;return FX.btn(icon?I(icon)+label:l
 const N=(tone,icon,text,action='')=>`<div class="fx-notice ${tone}">${I(icon)}<span>${text}</span>${action}</div>`;
 
 /* ---------- data ---------- */
-const LONA={name:'Lona de freio 4707',qty:'8 un',st:['warning','Comprando'],ago:'pedida há 2 dias'};
-const KIT={name:'Kit reparo da válvula relé',qty:'1 un',st:['muted','Esperando aprovação'],ago:'pedido há 1 dia'};
+const LONA={name:'Lona de freio 4707',qty:'8 un',st:['warning','Comprando','clock'],ago:'pedida há 2 dias'};
+const KIT={name:'Kit reparo da válvula relé',qty:'1 un',st:['muted','Esperando aprovação','hourglass-medium'],ago:'pedido há 1 dia'};
 
 /* ---------- OS detail around the services ---------- */
 function strip(paused,dev){
@@ -266,21 +295,26 @@ const REASONS=[['Esperando peça','Esperando chegar ou separar a peça','package
 function reasons(on){
   return `<div class="cl fade">${REASONS.map(([t,d,i,pl])=>`<div class="ch ${t===on?'on':''}"><span class="ib">${I(i,'s20')}</span><span><b>${t}${pl?'<span class="pl-tag">planejada</span>':''}</b><small>${d}</small></span><span class="rd"></span></div>`).join('')}</div>`;
 }
-function partRow(p,on=true){
-  return `<div class="wp-r ${on?'':'off'}"><span class="cb ${on?'on':''}"><i>${on?I('check','s14'):''}</i></span><span class="nm"><b title="${p.name}">${p.name}</b><small>${p.qty} · ${p.ago}</small></span>${FX.badge(p.st[1],{variant:p.st[0],shape:'label'})}</div>`;
+function partRow(p,on=true,dev){
+  const st=dev==='tablet-p'?`<span class="ps-st ${p.st[0]}">${I(p.st[2],'s16')}<span>${p.st[1]}</span></span>`:FX.badge(p.st[1],{variant:p.st[0],shape:'label'});
+  return `<div class="wp-r ${on?'':'off'}"><span class="cb ${on?'on':''}"><i>${on?I('check','s14'):''}</i></span><span class="nm"><b title="${p.name}">${p.name}</b><small>${p.qty} · ${p.ago}</small></span>${st}</div>`;
 }
-function waitBlock(s){
+function waitBlock(s,dev){
   if(s==='carregando') return `<div class="sec"><div class="sec-h"><h4>Esperando por</h4></div><div class="wp">${[0,1].map(()=>`<div class="wp-r"><span class="cb">${FX.sk(22,22,6)}</span><span class="nm">${FX.sk('70%',14)}<div style="height:6px"></div>${FX.sk('40%',11)}</span>${FX.sk(90,22,6)}</div>`).join('')}</div></div>`;
   if(s==='erro') return `<div class="sec"><div class="sec-h"><h4>Esperando por</h4></div>${N('danger','warning-circle','Não conseguimos mostrar os pedidos agora',B('Tentar de novo',{variant:'link',size:'sm'}))}<p class="hint">Os pedidos em aberto entram na pausa mesmo assim.</p></div>`;
   if(s==='vazio') return `<div class="sec"><div class="sec-h"><h4>Esperando por</h4></div><div class="wp-empty"><b>Nenhuma peça pedida para este serviço</b><small>Peça agora e ela entra na espera.</small></div></div>`;
   const off=s==='ajustado';
-  return `<div class="sec"><div class="sec-h"><h4>Esperando por</h4><small>${off?'1 peça':'2 peças'}</small></div><div class="wp">${partRow(LONA)}${partRow(KIT,!off)}</div></div>`;
+  return `<div class="sec"><div class="sec-h"><h4>Esperando por</h4><small>${off?'1 peça':'2 peças'}</small></div><div class="wp">${partRow(LONA,true,dev)}${partRow(KIT,!off,dev)}</div></div>`;
 }
 function pauseDialog(s,dev,o={}){
   const reason=s==='outro'?'Sem pessoal':'Esperando peça';
   const body=`${o.top||''}<div class="wk"><i></i><span><b>Carlos Souza · trabalhando</b><small>em andamento · desde 08:40</small></span><span class="t">1h 32min</span></div>
     <div class="sec"><div class="sec-h"><h4>Por que está pausando</h4></div>${reasons(reason)}</div>
-    ${reason==='Esperando peça'?waitBlock(s):''}`;
+    ${reason==='Esperando peça'?waitBlock(s,dev):''}`;
+  if(dev==='tablet-p'&&!o.foot) return `<div class="fx-overlay fx-bottom ps"><div class="ps-sheet"><i class="ps-grab"></i>
+    <div class="ps-h"><h3>Pausar o serviço</h3><p>Revisar freio do 1º eixo</p><span class="ps-x" role="button" aria-label="Fechar">${I('x','s20')}</span></div>
+    <div class="ps-b">${body}</div>
+    <div class="ps-f"><span class="ps-cons">${I('info','s16')}<span>Fecha a sessão de Carlos Souza (1h 32min)</span></span>${B('Cancelar',{variant:'outline'})}${B('Pausar',{action:1,icon:'pause'})}</div></div></div>`;
   const foot=o.foot||`<div class="fx-dfb">${B('Cancelar',{variant:'outline'})}${B('Pausar',{action:1,icon:'pause'})}</div>`;
   const d=FX.dialog({eyebrow:'Ordem de serviço · OS-001042',title:'Pausar o serviço',body,consequence:'Fecha a sessão de Carlos Souza (1h 32min)',consequenceIcon:'info',foot,size:dev==='tablet-p'?'':'lg'});
   return d;
@@ -327,7 +361,7 @@ function linkedRows(list){
 function rParcial(s,dev){
   const wait=`<span class="wl ${s==='aberto'?'tap':''}">${I('package','s14')}<span>Esperando kit reparo da válvula relé · pedido há 1 dia</span><span class="more">1 de 2 chegou</span>${I(s==='aberto'?'caret-up':'caret-down','s12')}</span>`;
   const after=s==='aberto'
-    ?linkedRows([{name:'Lona de freio 4707',qty:'8 un',line:'entregue hoje às 09:40',st:['success','Entregue'],done:1},{name:'Kit reparo da válvula relé',qty:'1 un',line:'pedido há 1 dia',st:['warning','Comprando']}])
+    ?linkedRows([{name:'Lona de freio 4707',qty:'8 un',line:'entregue hoje às 09:40',st:['success','Entregue'],done:1},{name:'Kit reparo da válvula relé',qty:'1 un',line:'pedido há 1 dia',st:['warning','Comprando','clock']}])
     :`<div class="nudge warn">${I('check-circle','s20',0,'color:hsl(var(--warning-ink))')}<span class="t"><b>Lona de freio chegou</b><small>Falta o kit reparo da válvula relé</small></span>${B('Retomar',{variant:'outline',icon:'play',size:'lg'})}</div>`;
   return osPage(dev,pausedRow({wait,acts:s==='aberto'?undefined:'',after}));
 }
