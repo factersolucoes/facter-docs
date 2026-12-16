@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu lateral em seções</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Menu lateral em seções</h1>
+    <p>Hoje o menu é uma lista só, com tudo debaixo de <b>Principal</b>. Aqui ele se divide em seções com nome, no mesmo estilo de Principal, para achar o módulo pelo assunto. Duas formas de agrupar: <b>A</b> pelo trabalho, com cinco seções, e <b>B</b> com menos seções. Os itens, os ícones e quem vê cada um são os de hoje.</p>
+    <div class="meta"><span>Em revisão · 16/12/2026</span><span>Notebook 1440, menu aberto e fechado, e celular 390</span><span>Só tokens do tema Truck, claro e escuro</span></div>
+    <nav class="toc"><a href="#a"><b>A</b>Pelo trabalho</a><a href="#b"><b>B</b>Menos seções</a><a href="#regras"><b>R</b>Regras das seções</a></nav>
+  </div>
+  <section class="sc" id="a"><h2><span class="tag">A</span>Pelo trabalho · cinco seções</h2>
+    <p class="why"><b>Principal</b> Início · <b>Operação</b> Ordens de serviço, Pátio, Checklists, Preventiva · <b>Materiais</b> Estoque, Solicitações de peças, Pneus · <b>Cadastros</b> Ativos, Transportadoras, Oficinas parceiras, Pessoas · <b>Gestão</b> Analytics. Cada seção responde a uma pergunta: o que estou fazendo agora, o que tenho de material, quem e o que está cadastrado, e como está indo.</p>
+    <div class="states" data-for="menuA"><span class="sgl">Quem vê</span><button data-s="gestor" aria-pressed="true">Gestor, tudo contratado</button><button data-s="grupo">Dentro de Pneus</button><span class="br"></span><span class="sgl">E se</span><button data-s="mecanico" title="Sem Analytics e sem aprovar pedido de peça">Mecânico</button><button data-s="portaria" title="Só Ativos, cadastros e a Portaria da Preventiva">Portaria</button><button data-s="plano" title="O plano não tem Estoque, Pneus nem Analytics">Plano sem Estoque, Pneus e Analytics</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900 · menu aberto</div><fx-app frame="a-aberto" device="web" section="none" console eyebrow="Oficina" title="Ordens de serviço" user="Marcos Prado" sidebar="expanded" width="1440" height="900"><div data-render="menuA" data-device="web" data-mode="exp"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900 · menu fechado, só ícones</div><fx-app frame="a-fechado" device="web" section="none" console eyebrow="Oficina" title="Ordens de serviço" user="Marcos Prado" sidebar="expanded" width="1440" height="900"><div data-render="menuA" data-device="web" data-mode="col"></div></fx-app></div></div>
+    <div class="devices"><div class="dv"><div class="devlabel">Celular · 390 · Mais aberto</div><fx-app frame="a-celular" device="phone" section="os" console eyebrow="Oficina" title="Ordens de serviço" user="Marcos Prado"><div data-render="menuA" data-device="phone"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Menos seções · quatro</h2>
+    <p class="why"><b>Principal</b> Início, Analytics · <b>Manutenção</b> Ordens de serviço, Pátio, Preventiva, Checklists · <b>Peças e pneus</b> Estoque, Solicitações de peças, Pneus · <b>Cadastros</b> Ativos, Transportadoras, Oficinas parceiras, Pessoas. Analytics sobe para perto do Início, e a lista fica mais curta.</p>
+    <div class="states" data-for="menuB"><span class="sgl">Quem vê</span><button data-s="gestor" aria-pressed="true">Gestor, tudo contratado</button><button data-s="grupo">Dentro de Pneus</button><span class="br"></span><span class="sgl">E se</span><button data-s="mecanico" title="Sem Analytics e sem aprovar pedido de peça">Mecânico</button><button data-s="portaria" title="Só Ativos, cadastros e a Portaria da Preventiva">Portaria</button><button data-s="plano" title="O plano não tem Estoque, Pneus nem Analytics">Plano sem Estoque, Pneus e Analytics</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900 · menu aberto</div><fx-app frame="b-aberto" device="web" section="none" console eyebrow="Oficina" title="Ordens de serviço" user="Marcos Prado" sidebar="expanded" width="1440" height="900"><div data-render="menuB" data-device="web" data-mode="exp"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900 · menu fechado, só ícones</div><fx-app frame="b-fechado" device="web" section="none" console eyebrow="Oficina" title="Ordens de serviço" user="Marcos Prado" sidebar="expanded" width="1440" height="900"><div data-render="menuB" data-device="web" data-mode="col"></div></fx-app></div></div>
+    <div class="devices"><div class="dv"><div class="devlabel">Celular · 390 · Mais aberto</div><fx-app frame="b-celular" device="phone" section="os" console eyebrow="Oficina" title="Ordens de serviço" user="Marcos Prado"><div data-render="menuB" data-device="phone"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="regras"><h2><span class="tag">R</span>Regras das seções</h2>
+    <div class="why2"><div class="box" style="grid-column:1/-1"><ol>
+      <li><b>Nome da seção</b> igual ao Principal de hoje: 11 px, caixa alta, cinza, com espaço entre as letras. 16 px de espaço antes de cada seção.</li>
+      <li><b>Menu fechado:</b> só ícones. A seção vira uma linha fina, sem nome. O nome do item aparece ao passar o mouse.</li>
+      <li><b>Plano e papel:</b> módulo fora do plano não aparece, e o item sem permissão também não, como hoje. Seção que fica sem nenhum item some inteira, com o nome e a linha.</li>
+      <li><b>Celular:</b> a barra de baixo continua com Início, Ativos, OS e Pátio. Mais abre o resto do menu numa folha, nas mesmas seções, com o nome em 13 px. Seção que só tinha itens da barra não aparece.</li>
+      <li><b>Novidades e Configurações</b> continuam no fim, fora das seções.</li>
+    </ol></div></div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

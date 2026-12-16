@@ -1,0 +1,45 @@
+/* side menu in sections: only Truck theme tokens from the kit */
+.fx-device.dark{--primary-ink:233 85% 80%;--background:240 10% 4%;--foreground:0 0% 95%;--card:240 8% 7%;--card-foreground:0 0% 95%;--popover:240 8% 8.5%;--primary:233 65% 50%;--primary-foreground:0 0% 100%;--secondary:240 5% 13%;--secondary-foreground:0 0% 98%;--muted:240 5% 13%;--muted-foreground:240 6% 64%;--accent:240 5% 15%;--accent-foreground:0 0% 98%;--danger:0 62.8% 50%;--border:240 5% 15%;--input:240 5% 15%;--ring:233 65% 50%;--success:160 60% 48%;--warning:38 92% 58%;--info:223 75% 66%;--primary-soft:233 32% 18%;--success-ink:160 60% 62%;--success-soft:160 35% 14%;--warning-ink:38 92% 66%;--warning-soft:38 55% 14%;--danger-ink:0 80% 72%;--danger-soft:0 45% 16%;--info-ink:223 80% 78%;--info-soft:223 35% 18%;--shadow-card:0 1px 2px hsl(0 0% 0%/.4);color:hsl(var(--foreground))}
+.fx-device.dark .fx-screen{background:hsl(var(--background))}
+.page{max-width:1488px}
+.lead .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lead .meta span{padding:4px 10px;border-radius:99px;background:hsl(var(--card));font-size:12.5px;color:hsl(var(--muted-foreground))}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.toc a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:hsl(var(--card));text-decoration:none;color:hsl(var(--foreground));font-weight:600;font-size:13px}
+.toc a b{color:hsl(var(--primary));font-family:Sora}
+.themebar{display:inline-flex;gap:2px;padding:3px;border-radius:12px;background:hsl(var(--card));margin:0 0 14px 38px}
+.themebar button{border:0;background:none;border-radius:9px;padding:5px 14px;font-weight:600;font-size:13px;color:hsl(var(--muted-foreground));cursor:pointer}
+.themebar button[aria-pressed=true]{background:hsl(var(--muted));color:hsl(var(--foreground))}
+.ml-side .fx-nav-l{overflow:auto}
+.ml-s{display:flex;flex-direction:column;gap:2px}
+.ml-s+.ml-s{margin-top:16px}
+.ml-sec{padding:4px 8px;margin-bottom:2px;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:hsl(var(--muted-foreground))}
+.ml-side:not(.exp) .ml-s+.ml-s{margin-top:7px}
+.ml-div{display:block;height:1px;margin:0 12px 7px;background:hsl(var(--border))}
+.ml-side .fx-ni{flex:none}
+.ml-page{display:flex;flex-direction:column;gap:18px}
+.ml-rows{display:flex;flex-direction:column;gap:10px}
+.ml-row{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:14px;background:hsl(var(--card))}
+.ml-col{flex:1;display:flex;flex-direction:column;gap:8px}
+/* phone: Mais as a sheet over the screen, the bar stays visible under it */
+.fx-device.phone .fx-body{position:relative}
+.fx-device.phone .fx-main{position:relative}
+.ml-ppage{padding:0}
+.ml-ovl{position:absolute;inset:0;z-index:20;background:rgb(0 0 0/.45);display:flex;align-items:flex-end}
+.ml-sheet{width:100%;max-height:calc(100% - 24px);display:flex;flex-direction:column;background:hsl(var(--card));border-radius:24px 24px 0 0;padding:8px 0 0}
+.ml-sheet .g{display:block;flex:none;width:40px;height:4px;border-radius:99px;background:hsl(var(--muted));margin:4px auto 2px}
+.ml-sh{display:flex;align-items:center;justify-content:space-between;padding:4px 10px 4px 18px}
+.ml-sh h3{font:600 19px Sora;margin:0}
+.ml-sh .x{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:hsl(var(--muted-foreground));cursor:pointer}
+.ml-sb{overflow:auto;padding:0 14px 20px}
+.ml-psec{padding:14px 4px 8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:hsl(var(--muted-foreground))}
+.ml-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ml-tile{display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 10px;border-radius:14px;background:hsl(var(--muted)/.5);font-size:14.5px;font-weight:600;line-height:1.25;cursor:pointer}
+.ml-tile .ib{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:hsl(var(--card));color:hsl(var(--muted-foreground))}
+.ml-tile.on{background:hsl(var(--primary)/.1);color:hsl(var(--primary-ink))}
+.ml-tile.on .ib{color:hsl(var(--primary))}
+.ml-pdiv{display:block;height:1px;margin:16px 4px 12px;background:hsl(var(--border))}
+.fx-device.phone .fx-mnav{position:relative;z-index:21}
+.ml-sb{container-type:inline-size}
+.ml-tile{min-width:0}.ml-tile .l{min-width:0}
+@container (max-width:340px){.ml-grid{grid-template-columns:1fr}}
