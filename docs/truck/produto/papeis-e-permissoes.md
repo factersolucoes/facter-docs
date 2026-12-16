@@ -175,6 +175,7 @@ A proposta [Detalhe da OS, repensado por papel](./propostas/detalhe-da-os-por-pa
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `indicator.view` | Ver indicadores de decisão | E | E | B | B | — | — | B | — | — | E | — | — | E |
 | `indicator.goal_manage` | Alterar metas, contratos (de transportadora e de oficina), custos por tipo, reserva planejada e alertas do Analytics; definir a oficina responsável e a reserva de um veículo | E | E | — | — | — | — | — | — | — | — | — | — | — |
+| `indicator.act` | Marcar "Vamos agir" num aviso de Precisa de atenção (o que fazer, quem cuida, prazo) e ser escolhido para cuidar | E | E | — | — | — | — | — | — | — | — | — | — | — |
 | `allocation.view` | Ver rateio | E | E | — | — | — | — | — | — | — | E | — | — | E |
 | `allocation.close` | Fechar e reabrir mês de rateio | E | — | — | — | — | — | — | — | — | E | — | — | — |
 | `data.export` | Exportar CSV de fatos e indicadores | E | E | — | — | — | — | — | — | — | E | — | — | E |

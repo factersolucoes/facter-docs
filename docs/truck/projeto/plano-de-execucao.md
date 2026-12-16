@@ -123,7 +123,7 @@ Saída: metas de performance atingidas e nenhum achado crítico aberto.
 | 4.1.9 | Fatia 9: Idade e renovação | Idade por tipo e política do tipo | 🟡 API pronta (`GET /analytics/assets/renewal` e `/above-renewal-age`); tela local pronta (commits locais da web e do DS 1.50.0) |
 | 4.1.10 | Fatia 10: Utilização e tamanho da frota | Km por ativo, ociosos, reserva | 🟡 API pronta (`GET /analytics/assets/utilization`; utilização e ociosos sem fonte ainda); tela local pronta com km por ativo e reserva (commits locais da web e do DS 1.50.0) |
 | 4.1.11 | Fatia 11: Ficha do ativo | Do número até a placa e o sistema | 🟡 API pronta (`GET /analytics/assets/vehicles/:id` e `/stops`); tela local pronta em `/analytics/assets/vehicles/:id`, aberta pelas listas de parados, com falha e acima da idade (commits locais da web e do DS 1.50.0) |
-| 4.1.12 | Fatia 12: Precisa de atenção | Itens com ciclo novo, em andamento e voltou (ATT-1) | ⬜ |
+| 4.1.12 | Fatia 12: Precisa de atenção | Itens com ciclo novo, em andamento e voltou (ATT-1) | ✅ API na main (detectores de hora em hora, custo com `cost.view`, Vamos agir, em andamento); tela no worktree do Analytics: cartões no resumo, diálogo Vamos agir (folha no celular) e página Em andamento. Falta: Vamos agir no recorte de parados (mockup) |
 | 4.1.13 | Fatia 13: Peças · Faltas | Espera por peça a partir das pausas (WO-11) | ⬜ |
 | 4.1.14 | Fatia 14: endurecimento | Carga com 100 mil OS, p95 das leituras, revisão de cópia e acessos | ⬜ |
 | 4.2 | Telas de gestão no notebook: filtros por frota, veículo, transportadora e período, exportação CSV; detalhe da transportadora com custo por km, paradas e OS do período dela (decidido em 27/09/2026: só com os números, mockup nessa hora) | Nunca é a tela do tablet esticada | ⬜ |
@@ -163,6 +163,7 @@ Telas com mockup pronto mas sem janela de implementação ainda. Ficam aqui pra 
 | Item | Mockup | Situação |
 | --- | --- | --- |
 | **Planejar turnos** | [mockup](/telas/truck/planejar-turnos) | **Aprovado · backlog.** Console de remanejar turno (colunas por turno/base, cards que arrastam, rascunho + Aplicar, impacto ao vivo por coluna). Reaproveita o board controlado do DS (`Kanban`) + Turnos + "Mudar turno" (`employee.assign`, concorrência) e grava a movimentação. **Não esquecer.** |
+| AET por conjunto | sem mockup | ⬜ Cadastro da Autorização Especial de Trânsito com vencimento, e aviso em Precisa de atenção quando vence em até 15 dias (saiu do mockup do Analytics em 16/12/2026 por não ter dado no Truck). |
 | Organograma de pessoas | [mockup](/telas/truck/organograma) | Aprovado · backlog. Depende de um "responde a quem" (campo novo no funcionário) e, para custo por área, de `labor_rate.view` (2.4). |
 | Escala e plantão | [mockup](/telas/truck/escala-plantao) | Em revisão (direção de produto). Exceção planejada sobre o turno (domingo/feriado); entra depois do núcleo de Pessoas, junto do calendário de feriados; vira ADR. |
 | Estados de página (telas de sistema) | [mockup](/telas/truck/estados-de-pagina) | Em revisão. Família Hero (404, recurso, 403, 500, sessão, offline, manutenção, plano). Implementa já os que já acontecem — 404 (logado+deslogado), recurso, 403, 500 — com a rota catch-all `*` e o fim do crash `[object Object]`; o resto com o PWA e o ecossistema. |

@@ -91,6 +91,21 @@ A falha guarda o componente abaixo do sistema (`asset_day_failures.component_id`
 
 Teste de plano: `test/analytics/assets-analysis.query-plans.spec.ts`; desempenho com 700 ativos × 2 anos de dias, buffers frios, p95 por página abaixo de 300 ms: `assets-analysis.performance.spec.ts`.
 
+## Precisa de atenção
+
+Fatia 4.1.12, funcionalidade `analytics/attention`, migrations 0109 (tabelas) e 0110 (custo).
+
+| Tabela | Chave | O que guarda |
+| --- | --- | --- |
+| `attention_items` | único `(org_id, kind, subject_key)` | Um problema da empresa toda: `waiting_part_stops` (transportadora e tipo esperando peça), `over_renewal_age` (tipo acima da idade de renovação), `carrier_below_contract` (transportadora abaixo do contrato). Estado `new`, `in_progress`, `returned` ou `resolved`, pontos de disponibilidade em 30 dias, custo por mês (`cost numeric(14,2)` com `currency`, os dois nulos juntos) e `version` |
+| `attention_item_transitions` | `(org_id, item_id, at)` | Cada mudança de estado, só insert |
+| `attention_actions` | `(org_id, item_id, created_at desc)` | O que vamos fazer, quem cuida (`owner_actor_id`) e prazo; só insert |
+
+- **Ciclo (ATT-1):** o job `analytics-attention-detect` (`40 * * * *`, uma vez por organização) abre `new`, volta `returned` quando um resolvido reaparece e só resolve depois de 3 dias seguidos com a condição desligada. "Vamos agir" passa de `new`/`returned` para `in_progress` com escrita condicional (`where state in (...) and version = $v`); zero linhas é `409 ATTENTION_ITEM_CHANGED`/`ATTENTION_ITEM_ALREADY_IN_PROGRESS`.
+- **Custo:** minutos parados que o item explica × valor da hora parada da política do tipo (centavos). Abaixo do contrato não tem custo. Sai na API só com `cost.view`; sem ela o campo não existe.
+- **Leitura:** `GET /analytics/attention` (`indicator.view`), lista da empresa toda (não segue os filtros), os 20 mais pesados; transportadora abaixo do contrato some enquanto a mesma transportadora tem espera de peça viva. `GET /analytics/attention/in-progress` por cursor. `GET /analytics/attention/owners` e `POST /analytics/attention/:id/act` (`indicator.act`, `Idempotency-Key`). Quem tem escopo B vê `reach: 'bases'` e lista vazia.
+- **Dev:** `pnpm db:seed-dev-attention` dá à demo um caso de cada detector (só local, recusa `NODE_ENV=production`, idempotente).
+
 ## Portas de fatos
 
 | Porta | Módulo | Lê |
@@ -107,6 +122,7 @@ Teste de plano: `test/analytics/assets-analysis.query-plans.spec.ts`; desempenho
 | `analytics-facts` (consumidor) | Eventos de veículo (inclusive `vehicle.workshop_changed` e `vehicle.reserve_changed`), conjunto, OS, serviço, parada, sessão, estoque, leitura, medidor, km do engate e visita remarcada | Marca os dias de cada veículo atingido, do início do fato até hoje (ou até a próxima leitura, para km) |
 | `analytics-facts-drain` | `*/5 * * * *` | Lotes de 200 dias de veículo por transação, até 50 lotes por organização |
 | `analytics-facts-clock` | `*/15 * * * *` | Marca hoje para quem está parado e hoje e ontem para a frota sem linha ou com ontem calculado antes de terminar; depois drena |
+| `analytics-attention-detect` | `40 * * * *` | Roda os detectores de Precisa de atenção de cada organização (ATT-1) |
 | `pnpm analytics:rebuild --org --from --to` | Manual, e ao trocar a regra de disponibilidade | Recalcula todos os dias do intervalo, 25 veículos × 31 dias por transação |
 
 Índices novos nas tabelas de origem, na mesma migration: `trailer_set_slots (org_id, vehicle_id, started_at)`, `vehicle_stoppages (org_id, trailer_set_id, stopped_at desc, id desc)`, `vehicle_operators (org_id, vehicle_id, started_at)`, `preventive_visits` por veículo e por conjunto com `created_at`, `vehicles (org_id, id)`, `meter_installs (org_id, vehicle_id)`. Teste de plano: `test/analytics/facts.query-plans.spec.ts`.
