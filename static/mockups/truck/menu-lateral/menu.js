@@ -1,4 +1,4 @@
-/* Side menu in sections: two groupings of the Truck menu, the same items and permissions as apps/web/src/app/shell/app-shell.tsx */
+/* Side menu in sections: two groupings of the Truck menu, the same items and permissions as apps/web/src/app/shell/system-nav.ts */
 /* a url inside a custom property resolves against the kit stylesheet, so the icon folder goes absolute */
 const ICONS=new URL('icons/',document.currentScript.src).href;
 const ic=(n,c='s16',fill)=>`<span class="ic ${c}" style="--i:url(${ICONS}${n}${fill?'-fill':''}.svg)"></span>`;
@@ -15,7 +15,7 @@ const IT={
   carriers:{l:'Transportadoras',i:'buildings',perm:'vehicle.view'},
   shops:{l:'Oficinas parceiras',i:'storefront',perm:'vehicle.view'},
   people:{l:'Pessoas',i:'users-three',perm:'employee.view',kids:[['Oficina','wrench'],['Liderança','user-gear'],['Cargos','identification-badge'],['Turnos','clock']]},
-  analytics:{l:'Analytics',i:'chart-line-up',perm:'indicator.view',mod:'analytics',kids:[['Metas','target']]},
+  analytics:{l:'Analytics',i:'chart-line-up',perm:'indicator.view',mod:'analytics'},
 };
 const END=[['Novidades','megaphone-simple'],['Configurações','gear-six']];
 const GROUPS={
