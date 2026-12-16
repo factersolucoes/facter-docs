@@ -112,7 +112,7 @@ Passo a passo de padrões já aprovados, para aplicar igual em qualquer tela.
 
 **Quando:** toda tela. O nome da tela aparece **uma vez**, na barra do topo. O corpo da tela não repete o título com `<h1>` nem com `PageHeader`.
 
-**Exceção do Analytics (15/12/2026):** página de análise e recorte são documentos lidos de cima para baixo, então o título fica no corpo (trilho, título em Sora 22px, linha de números) e a barra do topo diz só a área: eyebrow "Analytics" e o nome do pilar ("Ativos"). Onde já está: mockup Ativos · fluxos de aprofundamento. Regra em `padroes/analise.md`, seção 2.
+**Exceção do Analytics (15/12/2026):** o resumo do pilar não tem título no corpo (a barra do topo já diz "Analytics › Ativos"); página de análise e recorte são documentos lidos de cima para baixo, então o título fica no corpo (trilho, título em Sora 22px, linha de números) e a barra do topo diz só a área: eyebrow "Analytics" e o nome do pilar ("Ativos"). Onde já está: mockup Ativos · fluxos de aprofundamento. Regra em `padroes/analise.md`, seção 2.
 
 **Por quê:** a barra já mostra onde a pessoa está. Repetir no corpo gasta a altura que a área de trabalho precisa e deixa dois nomes diferentes para a mesma tela (ex.: "Movimentação" na barra e "Movimentação de pneus" no corpo).
 
