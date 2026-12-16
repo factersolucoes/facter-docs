@@ -78,6 +78,7 @@ Todo invariante tem teste de integração. Onde duas pessoas podem agir ao mesmo
 | AST-20 | Cada par de leituras que valem da tratora gera no máximo um trecho por carreta e engate; trecho só sai de leitura que vale; estorno espelha o trecho, uma vez | Banco (unique parcial, gatilho do estorno, sem update/delete) + domínio (trava do medidor) | ✅ 2.13, `trailer-km.constraints.spec.ts`, duas leituras juntas contam uma vez |
 | AST-23 | Oficina responsável e reserva de um veículo são períodos sem sobreposição; o período aberto só fecha, ou é cancelado no dia em que começou; a troca é condicional à versão por veículo (409 `VEHICLE_PERIOD_CHANGED_CONCURRENTLY`) | Banco (exclude gist sem os cancelados, único por versão e por período atual, gatilho `vehicle_period_guard`) + domínio (`planVehiclePeriod`) | ✅ 4.1.3, `vehicle-operation.constraints.spec.ts`, `vehicle-operation.http.spec.ts` |
 | AST-22 | Entrada na portaria é fato: veículo da frota ou placa de fora, nunca os dois; leitura da portaria aponta para a entrada | Banco (check, gatilho de imutabilidade, FK composta) | ✅ 2.20 |
+| AST-24 | Um código do ERP aponta para um cadastro só, e um cadastro tem no máximo um código por sistema; a referência é FK de verdade, nunca id solto | Banco (únicos `external_refs_org_code_key` e `external_refs_org_vehicle_key`, FK composta, `check` entidade × coluna) | ✅ 1.12, `external-refs.constraints.spec.ts`, `vehicle-imports.http.spec.ts` (mandar de novo não duplica) |
 
 ## Ordem de serviço (`WO`)
 

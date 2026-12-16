@@ -73,5 +73,6 @@ A arquiteta já presta serviço à Ambev via NTT e conhece por dentro como empre
 - [ ] Proposta de piloto pago com prazo (~90 dias, uma oficina) e métricas de sucesso definidas antes: lead time da OS, disponibilidade, custo de pneu por km, quanto papel, Word e Excel foi eliminado
 - [ ] Demonstração da adoção pelo mecânico: fluxo no tablet em segundos, funcionando com sinal ruim, e importação das planilhas de pneus e das OS em Word que eles usam hoje
 - [ ] Documento de integração: API, exportações e mapeamento para objetos de compras e centro de custo do ERP deles, dizendo o que existe e o que está no roadmap
+- [ ] Implantação e objeções (16/12/2026): o cliente usa SAP, ainda sem saber até onde. Painel de implantação, importação da planilha do SAP, integração em três níveis e as objeções com resposta estão no mockup [Implantação](/telas/truck/implantacao). Confirmar qual SAP, quais módulos (PM, MM) e de quem é o SAP em Imperatriz
 - [ ] Cláusulas de continuidade: exportação aberta, assistência na saída, SLA com crédito, escrow opcional
 - [ ] Uma referência cedo: uma transportadora ou oficina do ecossistema de Imperatriz já conta

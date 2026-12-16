@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR" data-icons="local">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implantação · cadastrar tudo sem parar a oficina</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="implantacao.css">
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Implantação</h1>
+    <p>A primeira pergunta de uma operação grande não é sobre a OS. É <b>quem vai cadastrar 200 veículos, 3 mil peças, 2 mil pneus e 80 mecânicos, e o que acontece com o SAP</b>. A resposta tem quatro partes. O <b>painel</b> mostra o que entrou, o que falta e quem está com a vez. A <b>importação</b> lê direto as planilhas que eles já têm, com prévia antes de gravar. A <b>integração com o SAP</b> tem três níveis, para começar sem depender da TI. A <b>portaria</b> completa o cadastro quando o veículo passa. A carga pesada é da Facter. O cliente manda as planilhas e decide o que só ele sabe.</p>
+    <div class="meta"><span>Aprovado · 16/12/2026</span><span>Notebook 1440, tablet deitado</span><span>Só tokens do tema Truck, claro e escuro</span></div>
+    <nav class="toc">
+      <a href="#painel"><b>1</b>Painel de implantação</a><a href="#importar"><b>2</b>Importar a frota</a><a href="#previa2"><b>2b</b>Prévia, duas direções</a><a href="#sap"><b>3</b>Integração com o SAP</a><a href="#portaria"><b>4</b>Portaria completa o cadastro</a><a href="#historico"><b>5</b>Histórico de manutenção</a><a href="#objecoes"><b>O</b>Objeções e respostas</a><a href="#nao-der"><b>E</b>E se não der?</a>
+    </nav>
+  </div>
+
+  <section class="sc" id="painel"><h2><span class="tag">1</span>Painel de implantação · notebook</h2>
+    <p class="why">Fica em <b>Configurações › Implantação</b> enquanto a empresa entra, e some quando tudo está pronto. Cada área diz <b>de onde vem o dado</b> (a planilha que eles já têm), quanto entrou e o que ficou para decidir. À direita, o que está com o cliente e o plano até o dia em que a oficina começa a usar. Quem vê: o gestor da oficina e a Facter. <b>Tocar numa área</b> diz com quem ela está e até quando. <b>Tocar na data</b> muda o início. Passou da data e a área não ficou pronta, ela aparece atrasada sozinha.</p>
+    <div class="states" data-for="painel"><span class="sgl">Momento</span><button data-s="start">Primeira semana</button><button data-s="soltou">Soltou 3 planilhas</button><button data-s="mid" aria-pressed="true">No meio</button><button data-s="late">Planilha atrasada</button><button data-s="pneus">Decidir os pneus</button><button data-s="done">Pronto para usar</button><span class="br"></span><span class="sgl">Ajustar</span><button data-s="area">Uma área</button><button data-s="inicio">A data de início</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading">Carregando</button><button data-s="erro">Não carregou</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app frame="painel" device="web" section="settings" console eyebrow="Configurações" title="Implantação" user="Marcos Prado" width="1440" height="900"><div data-render="painel" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="chegar"><h2><span class="tag">1a</span>Como se chega · notebook</h2>
+    <p class="why">Enquanto a implantação não termina, o Início abre com uma faixa: quantas áreas estão prontas, quando a oficina começa e quanto está com a equipe. <b>Ver implantação</b> leva ao painel, que também fica em <b>Configurações › Implantação</b>. <b>Toda planilha entra num lugar só</b>: a área do topo do painel. Dá para soltar várias de uma vez. O Truck vê pelas colunas de que área é cada uma, e <b>Conferir</b> abre colunas, prévia e resultado sem sair da Implantação. A equipe solta sozinha, ou a Facter junto, pela mesma tela.</p>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app frame="chegar" device="web" section="home" console eyebrow="Transportadora Demo" title="Início" user="Marcos Prado" width="1440" height="420"><div data-render="inicio" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="importar"><h2><span class="tag">2</span>Importar a frota · notebook</h2>
+    <p class="why">Quem exporta a lista de equipamentos do SAP do jeito que já sabe solta o arquivo aqui. O Truck <b>reconhece as colunas do SAP</b> e liga cada uma ao campo certo. O <b>código do equipamento</b> fica guardado como a chave da integração. A prévia separa o que entra, o que já existe e o que precisa de decisão, com o motivo e a correção ao lado. <b>Nada some em silêncio</b>: o que fica de fora sai numa planilha, e mandar de novo traz só o que faltava. O mesmo fluxo serve para peças, pneus e pessoas.</p>
+    <div class="states" data-for="imp"><span class="sgl">Caminho</span><button data-s="pick" aria-pressed="true">0 Arquivo</button><button data-s="map">1 Colunas</button><button data-s="preview">2 Prévia</button><button data-s="fix">Resolver uma linha</button><button data-s="done">3 Resultado</button><button data-s="again">Mandar de novo</button><span class="br"></span><span class="sgl">E se</span><button data-s="unknown">Planilha que não é do SAP</button><button data-s="bad">Arquivo que não abre</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app frame="importar" device="web" section="vehicles" console eyebrow="Veículos" title="Importar planilha" user="Marcos Prado" width="1440" height="900"><div data-render="imp" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="previa2"><h2><span class="tag">2b</span>Prévia da importação · duas direções</h2>
+    <p class="why">A prévia antiga escondia o botão de importar no meio da tela, deixava as duas colunas com alturas diferentes e mostrava os conjuntos como bolinhas. Nas duas direções, <b>importar fica numa barra fixa embaixo</b>, com Voltar ao lado e o fato que importa: quantos veículos entram agora e que as linhas para decidir ficam salvas. Em cada linha para decidir, <b>a placa vem primeiro</b> e a linha da planilha fica como referência.</p>
+    <h3 class="qh">A · Uma coluna</h3>
+    <p class="why">Os números, as linhas para decidir e, embaixo, o que o Truck já fez em duas linhas que abrem: os ajustes e os conjuntos.</p>
+    <div class="states" data-for="impA"><span class="sgl">Prévia</span><button data-s="padrao" aria-pressed="true">Com 9 para decidir</button><span class="br"></span><span class="sgl">E se</span><button data-s="zero">Nada para decidir</button><button data-s="todas">Tudo para decidir</button><button data-s="atualiza">Só atualizações</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app frame="impA" device="web" section="vehicles" console eyebrow="Veículos" title="Importar planilha" user="Marcos Prado" width="1440" height="900"><div data-render="impA" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1232 × 900</div><fx-app frame="impA2" device="web" section="vehicles" console eyebrow="Veículos" title="Importar planilha" user="Marcos Prado" width="1232" height="900"><div data-render="impA" data-device="web"></div></fx-app></div></div>
+    <h3 class="qh">B · Lista e detalhe</h3>
+    <p class="why">As linhas para decidir à esquerda. À direita, a linha escolhida, para decidir ali mesmo. Sem linha escolhida, o painel mostra os ajustes e os conjuntos, com a composição escrita. Sem nada para decidir, a tela vira uma coluna, como a A.</p>
+    <div class="states" data-for="impB"><span class="sgl">Prévia</span><button data-s="padrao" aria-pressed="true">Nenhuma linha escolhida</button><button data-s="linha">Linha escolhida</button><span class="br"></span><span class="sgl">E se</span><button data-s="zero">Nada para decidir</button><button data-s="todas">Tudo para decidir</button><button data-s="atualiza">Só atualizações</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app frame="impB" device="web" section="vehicles" console eyebrow="Veículos" title="Importar planilha" user="Marcos Prado" width="1440" height="900"><div data-render="impB" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1232 × 900</div><fx-app frame="impB2" device="web" section="vehicles" console eyebrow="Veículos" title="Importar planilha" user="Marcos Prado" width="1232" height="900"><div data-render="impB" data-device="web"></div></fx-app></div></div>
+    <h3 class="qh">Celular · as duas direções juntas</h3>
+    <p class="why">No celular as duas viram uma coluna: o número grande de quem entra, um cartão por linha para decidir e o botão no rodapé. Tocar numa linha abre a decisão numa folha de baixo, como na B.</p>
+    <div class="states" data-for="impP"><span class="sgl">Prévia</span><button data-s="padrao" aria-pressed="true">Com 9 para decidir</button><button data-s="linha">Decidir uma linha</button><span class="br"></span><span class="sgl">E se</span><button data-s="zero">Nada para decidir</button><button data-s="todas">Tudo para decidir</button><button data-s="atualiza">Só atualizações</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv "><div class="devlabel">Celular · 390</div><fx-app frame="impP" device="phone" section="vehicles" console eyebrow="Veículos" title="Importar planilha" user="Marcos Prado"><div data-render="impP" data-device="phone"></div></fx-app></div></div>
+  </section>
+  <section class="sc" id="sap"><h2><span class="tag">3</span>Integração com o SAP · notebook</h2>
+    <p class="why">A regra que tira o medo de "dois sistemas": <b>cada dado tem um dono e é digitado uma vez só</b>. O SAP continua dono de equipamento, material, centro de custo e compras. O Truck é dono do que acontece na oficina e devolve ao SAP o consumo de peças, as horas e o km. O nível muda só o caminho: <b>sem integração</b> (o Truck entrega o arquivo para lançar), <b>por arquivo</b> (troca automática numa pasta, sem mexer no SAP) ou <b>conexão direta</b> (projeto com a TI). Começa no nível que a TI liberar e sobe depois. Quem vê: a TI e o gestor.</p>
+    <div class="states" data-for="sap"><span class="sgl">Nível</span><button data-s="none">Sem integração</button><button data-s="file" aria-pressed="true">Por arquivo</button><button data-s="direct">Conexão direta</button><span class="br"></span><span class="sgl">E se</span><button data-s="error">Algo voltou do SAP</button><button data-s="fixdlg">Resolver o que voltou</button><button data-s="late">O arquivo não chegou</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440 × 900</div><fx-app frame="sap" device="web" section="settings" console eyebrow="Configurações" title="Integração com o SAP" user="Paula Nunes" width="1440" height="900"><div data-render="sap" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="portaria"><h2><span class="tag">4</span>Portaria completa o cadastro · tablet</h2>
+    <p class="why">Não precisa estar tudo perfeito para começar. O que a planilha não tinha (implemento, eixos, pneus montados) <b>o Truck pede na portaria, quando o veículo passa</b>, uma pergunta por vez e só o que falta. Veículo que não está no cadastro entra com placa e tipo e fica marcado para o gestor conferir. Em poucas semanas a frota que roda está completa, sem mutirão de cadastro.</p>
+    <div class="states" data-for="port"><span class="sgl">Caminho</span><button data-s="ask" aria-pressed="true">Falta o implemento</button><button data-s="axles">Falta os eixos</button><button data-s="ok">Cadastro completo</button><span class="br"></span><span class="sgl">E se</span><button data-s="new">Placa que não está no cadastro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv"><div class="devlabel">Tablet da portaria · deitado</div><fx-app frame="portaria" device="tablet-l" section="yard" console eyebrow="Portaria" title="Entrada" user="Gilmar Sousa"><div data-render="port" data-device="tablet-l"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="historico"><h2><span class="tag">5</span>Histórico de manutenção · notebook</h2>
+    <p class="why">Para o Analytics ter base desde o primeiro dia, <b>as ordens de manutenção que já estão no SAP entram como histórico</b>. É uma área opcional do painel e usa o mesmo caminho da frota: colunas, prévia e resultado. Cada ordem acha o veículo pelo código do SAP que a frota trouxe. Entram só as encerradas no período escolhido (24 meses de padrão). As abertas continuam no SAP até fechar. O histórico fica <b>separado das OS do Truck</b>: aparece no veículo marcado como do SAP, não se edita e não vira OS. No Analytics, os meses de antes viram a base de comparação, com a data em que a oficina começou a usar o Truck marcada no gráfico. O que o SAP não tem (serviço por serviço, mecânico, peça a peça) não é inventado: esses números começam no Truck.</p>
+    <div class="states" data-for="hist"><span class="sgl">Importar</span><button data-s="cols" aria-pressed="true">Colunas e período</button><button data-s="preview">Prévia</button><button data-s="result">Resultado</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">A área no painel · notebook</div><fx-app frame="historico-painel" device="web" section="settings" console eyebrow="Configurações" title="Implantação" user="Marcos Prado" width="1440" height="760"><div data-render="histPanel" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Importar · notebook</div><fx-app frame="historico" device="web" section="settings" console eyebrow="Implantação" title="Importar histórico" user="Marcos Prado" width="1440" height="900"><div data-render="hist" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Depois, no veículo · notebook</div><fx-app frame="historico-veiculo" device="web" section="vehicles" console eyebrow="Veículos" title="QRT4B22" user="Marcos Prado" width="1440" height="640"><div data-render="histVehicle" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Depois, no Analytics · notebook</div><fx-app frame="historico-analytics" device="web" console eyebrow="Analytics" title="Custo de manutenção" user="Marcos Prado" width="1440" height="560"><div data-render="histChart" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="objecoes"><h2><span class="tag">O</span>Objeções e respostas</h2>
+    <p class="why">O que a operação, a TI e compras devem dizer, e como respondemos. <b>Em azul</b>, onde a resposta aparece nestas telas. <b>Em amarelo</b>, o que ainda falta construir para a resposta ser verdade no dia da conversa.</p>
+    <div class="objs" id="objs"></div>
+  </section>
+
+  <section class="sc" id="nao-der"><h2><span class="tag">E</span>E se não der?</h2>
+    <p class="why">Cada caso tem o seu estado nas barras acima.</p>
+    <div class="why2"><div class="box" style="grid-column:1/-1"><table class="cmp"><thead><tr><th>Caso</th><th>Como o Truck responde</th><th>Onde ver</th></tr></thead><tbody>
+      <tr><td>O cliente não manda a planilha</td><td>A área fica com ele no painel, com a data em que trava o resto. A data de início muda e todo mundo vê por quê</td><td>Painel · Planilha atrasada</td></tr>
+      <tr><td>A planilha não é a exportação do SAP</td><td>Nenhuma coluna vem ligada. Quem importa liga uma a uma e o Truck lembra o arranjo para a próxima vez</td><td>Importar · Planilha que não é do SAP</td></tr>
+      <tr><td>Placa repetida, linha sem placa, ano 1900</td><td>A linha não entra até alguém decidir. O resto entra normalmente</td><td>Importar · Prévia, Resolver uma linha</td></tr>
+      <tr><td>Importou errado</td><td>Desfazer a importação inteira em até 24 h, enquanto nenhum veículo tiver OS aberta</td><td>Importar · Resultado</td></tr>
+      <tr><td>Mandou a planilha de novo</td><td>Entra só o que faltava. O que já entrou é atualizado pela chave do SAP, sem duplicar</td><td>Importar · Mandar de novo</td></tr>
+      <tr><td>Pneu com número de fogo repetido</td><td>O gestor escolhe qual fica com o número. O outro entra sem número e a portaria pede na próxima passagem</td><td>Painel · Decidir os pneus</td></tr>
+      <tr><td>O SAP recusa um consumo</td><td>Volta com o motivo do SAP (centro de custo encerrado, material bloqueado). Quem resolve escolhe e reenvia</td><td>SAP · Algo voltou, Resolver</td></tr>
+      <tr><td>O arquivo do SAP não chegou</td><td>O Truck segue com o cadastro de ontem e avisa a TI. O que a oficina fez fica na fila para ir junto no próximo</td><td>SAP · O arquivo não chegou</td></tr>
+      <tr><td>Placa e chassi mudaram no SAP</td><td>Chegam sozinhos. No Truck os dois ficam travados e mostram que vêm do SAP</td><td>SAP · cadastro do veículo</td></tr>
+      <tr><td>Chegou na portaria um veículo que ninguém cadastrou</td><td>Entra com placa e tipo, roda normalmente e fica marcado para o gestor conferir</td><td>Portaria · Placa que não está no cadastro</td></tr>
+    </tbody></table></div></div>
+    <div class="why2"><div class="box" style="grid-column:1/-1"><h3>Para confirmar</h3><ol>
+      <li><b>Qual SAP e qual módulo.</b> O desenho assume SAP com PM (equipamentos) e MM (materiais). Se a manutenção já roda no PM, as ordens também precisam conversar. Se não roda, o Truck é a única fonte da OS.</li>
+      <li><b>Quem é o cliente em Imperatriz.</b> Se a frota e a manutenção são de uma terceirizada, o SAP pode ser o dela e não o da Suzano. Isso muda com quem a TI conversa.</li>
+      <li><b>Saldo de estoque:</b> o desenho deixa o SAP como dono do saldo e o Truck manda o consumo. Se a oficina tem almoxarifado próprio fora do SAP, o Truck passa a ser o dono.</li>
+      <li><b>Histórico de manutenção:</b> o desenho importa as ordens encerradas dos últimos 24 meses, com veículo pelo código do SAP, abertura, fechamento e custo total. Confirmar se o SAP separa material e mão de obra (aí dá para mostrar os dois) e se as ordens abertas devem virar OS no Truck no dia da virada.</li>
+      <li><b>Onde fica no menu:</b> Configurações › Implantação, visível só para Administrador e Gestor, e só enquanto houver área por terminar.</li>
+    </ol></div></div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script src="implantacao.js"></script>
+</body>
+</html>

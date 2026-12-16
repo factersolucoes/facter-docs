@@ -364,6 +364,10 @@ create table terms_acceptances (
 
 A integração em si fica para depois do lançamento, mas o modelo nasce pronto: a Suzano integra quase tudo com o SAP, e mapear depois de um schema fechado custa caro.
 
+:::note[Como foi feito (1.12, 16/12/2026)]
+Na migration 0105, `external_refs` troca `entity_id` por uma coluna com FK para cada entidade (hoje só `vehicle_id`), com `check` amarrando a entidade à coluna. Detalhes em [Veículos](../modulos/veiculos.md#importar-planilha-112-primeira-parte-em-16122026).
+:::
+
 ```sql
 create table external_refs (                  -- substitui externalId/externalSource repetidos em cada tabela do v1
   id            uuid primary key,
