@@ -1642,6 +1642,44 @@ const mtSkel=ph=>{const secS=n=>`<div class="isl p mtsec ${ph?'phc':''}">${sk(18
   return ph?`<div class="ph mtph">${flTitle('Metas e alertas',1)}${sk('70%',12)}${secS(2)}${secS(4)}</div>`:ws(`<div class="flhd">${flTitle('Metas e alertas')}${sk(300,12)}</div><div class="mtw"><nav class="mtn">${MT_SECS.map(()=>`<span>${sk('70%',12)}</span>`).join('')}</nav><div class="mtc">${secS(2)}${secS(5)}</div></div>`);};
 
 /* ---------- one entry for every screen ---------- */
+/* ---------- one chart tooltip for every chart ---------- */
+/* o: {h, sw, v, pill:[text,tone], ref, rows:[[sw,label,value]]} */
+const ttip=(o,cls='')=>`<div class="tt ${cls}" role="tooltip"><div class="tt-h">${o.sw?`<i class="tt-sw ${o.sw}"></i>`:''}<span>${o.h}</span></div>${o.v?`<div class="tt-hero"><b>${o.v}</b>${o.pill?`<span class="tt-pill ${o.pill[1]}">${o.pill[0]}</span>`:''}</div>`:''}${o.ref?`<div class="tt-ref">${o.ref}</div>`:''}${o.rows&&o.rows.length?`<div class="tt-rows">${o.rows.map(r=>`<div class="tt-row">${r[0]?`<i class="tt-sw ${r[0]}"></i>`:'<i></i>'}<span>${r[1]}</span><b>${r[2]}</b></div>`).join('')}</div>`:''}</div>`;
+const ctipP=(o)=>`<div class="tt-strip"><div class="tt-sh"><span class="tt-h">${o.sw?`<i class="tt-sw ${o.sw}"></i>`:''}<span>${o.h}</span></span><span class="tt-x">${I('x','s16')}</span></div><div class="tt-sb"><div><div class="tt-hero"><b>${o.v}</b>${o.pill?`<span class="tt-pill ${o.pill[1]}">${o.pill[0]}</span>`:''}</div>${o.ref?`<div class="tt-ref">${o.ref}</div>`:''}</div>${o.rows&&o.rows.length?`<div class="tt-rows">${o.rows.map(r=>`<div class="tt-row">${r[0]?`<i class="tt-sw ${r[0]}"></i>`:'<i></i>'}<span>${r[1]}</span><b>${r[2]}</b></div>`).join('')}</div>`:''}</div></div>`;
+const TIPS={
+  gap:{t:'Disponibilidade por oficina',h:'Oficina própria',v:'92,0%',pill:['−1,0 p.p.','d'],ref:'Meta geral 93%',rows:[['ly','2025','92,6%']]},
+  dot:{t:'Utilização por unidade',h:'Três Lagoas',sw:'ac',v:'72%',pill:['−4 p.p.','d'],ref:'Meta geral 76%',rows:[['ly','2025','75%']]},
+  bar:{t:'Km por ativo por unidade',h:'Três Lagoas',sw:'ac',v:'7.600 km',pill:['−15%','d'],ref:'Média de todos os ativos 8.900 km',rows:[['ly','2025','8.100 km']]},
+  bridge:{t:'Km entre falhas',h:'Rodotrem 2017',v:'−4,2 mil km',pill:null,ref:null,rows:[['','Falhas','11'],['','Km rodado','312 mil km']]},
+  band:{t:'Paradas corretivas por ativo, por idade · Cavalo',h:'8 a 10 anos',sw:'wa',v:'1,8 paradas',pill:['+1,3 parada','d'],ref:'Na idade: 0,5 parada por ativo',rows:[['','Ativos','3'],['','Rota Sul','2'],['','Frota própria','1']]},
+  yoy:{t:'Disponibilidade mês a mês',h:'Out',v:'91,2%',pill:['−0,8 p.p.','d'],ref:'Meta 93%',rows:[['ac','2026','91,2%'],['ly','2025','92,0%']]},
+  zero:{t:'Disponibilidade por oficina',h:'Vale das Carretas',v:'93,0%',pill:['0,0 p.p.','n'],ref:'Contrato 93%',rows:[]},
+  up:{t:'Disponibilidade por oficina',h:'Diesel Center',v:'93,6%',pill:['+1,6 p.p.','s'],ref:'Contrato 92%',rows:[['ly','2025','93,1%']]},
+};
+/* a short excerpt of each chart, with the hovered mark lit and the tooltip beside it */
+const tipChart=(k,noTip)=>{const T=TIPS[k];
+  if(k==='gap'||k==='zero'||k==='up'){const rows=[['Oficina Ribas',-5.7],['Vale das Carretas',0],['Oficina própria',-1.0],['Diesel Center',1.6]];const on={gap:'Oficina própria',zero:'Vale das Carretas',up:'Diesel Center'}[k];
+    return `<div class="tpx gapx">${rows.map(r=>{const w=Math.abs(r[1])/8*50,b=r[1]<0;return `<div class="tpr ${r[0]===on?'on':''}"><span class="tpl">${r[0]}</span><span class="gbt">${[-6,-4,-2,2,4,6].map(g=>`<u style="left:${50+g/8*50}%"></u>`).join('')}<s></s>${w?`<i class="${b?'bad':'good'}" style="${b?'right':'left'}:50%;width:${w}%"></i>`:''}${r[0]===on&&!noTip?ttip(T,b||r[1]===0?'rgt':'lft'):''}</span></div>`;}).join('')}</div>`;}
+  if(k==='dot'||k==='bar'){const rows=k==='dot'?[['Inocência',84],['Selvíria',80],['Três Lagoas',72],['Água Clara',78]]:[['Inocência',9800],['Selvíria',9300],['Três Lagoas',7600],['Água Clara',8700]];const max=k==='dot'?100:12000,min=k==='dot'?55:0;
+    return `<div class="tpx">${rows.map(r=>{const x=(r[1]-min)/(max-min)*100,on=r[0]==='Três Lagoas';return `<div class="tpr ${on?'on':''}"><span class="tpl">${r[0]}</span><span class="tpt ${k}">${k==='dot'?`<b style="left:${x}%"></b>`:`<i style="width:${x}%"></i>`}${on?ttip(T,'beside" style="left:calc('+x+'% + 14px)'):''}</span></div>`;}).join('')}</div>`;}
+  const ax=(xs)=>xs.map(([x,t])=>`<text x="${x}" y="186" text-anchor="middle" class="tax">${t}</text>`).join('');
+  if(k==='bridge')return `<div class="tpx bridgex"><svg viewBox="0 0 540 300" class="tpsvg tall"><g transform="translate(0 104)"><line x1="0" x2="540" y1="170" y2="170" class="tx"/>
+    <rect x="20" y="60" width="64" height="110" rx="3" class="tb"/><text x="52" y="52" class="tv" text-anchor="middle">14,1 mil</text>
+    <rect x="124" y="60" width="64" height="34" rx="3" class="td on"/><text x="156" y="110" class="tv d" text-anchor="middle">−4,2 mil</text>
+    <rect x="228" y="94" width="64" height="14" rx="3" class="td"/><text x="260" y="124" class="tv d" text-anchor="middle">−1,1 mil</text>
+    <rect x="332" y="100" width="64" height="8" rx="3" class="tu"/><text x="364" y="92" class="tv s" text-anchor="middle">+0,6 mil</text>
+    <rect x="436" y="100" width="64" height="70" rx="3" class="tb"/><text x="468" y="92" class="tv" text-anchor="middle">9,4 mil</text>
+    <line x1="156" x2="156" y1="58" y2="-4" class="tlead"/>${ax([[52,'2025'],[156,'Rodotrem 2017'],[260,'Cavalo 2016'],[364,'Outros'],[468,'2026']])}</g></svg>${ttip(T,'at" style="left:200px;top:0')}</div>`;
+  if(k==='band')return `<div class="tpx bandx"><svg viewBox="0 0 540 300" class="tpsvg tall"><g transform="translate(0 104)"><line x1="0" x2="540" y1="170" y2="170" class="tx"/>${[[20,0.3],[100,0.5],[180,0.7],[260,0.9]].map(([x,v])=>`<rect x="${x}" y="${170-v*55}" width="56" height="${v*55}" rx="3" class="tb"/><text x="${x+28}" y="${162-v*55}" class="tv" text-anchor="middle">${String(v).replace('.',',')}</text>`).join('')}
+    <line x1="338" x2="338" y1="-98" y2="170" class="tg"/><text x="344" y="-86" class="tgl" text-anchor="start">Renovar aos 8 anos</text>
+    <rect x="360" y="71" width="56" height="99" rx="3" class="tw on"/><text x="388" y="63" class="tv" text-anchor="middle">1,8</text><rect x="440" y="38" width="56" height="132" rx="3" class="tw"/><text x="468" y="30" class="tv" text-anchor="middle">2,4</text>
+    <line x1="388" x2="388" y1="60" y2="-60" class="tlead"/><line x1="388" x2="232" y1="-60" y2="-60" class="tlead"/>${ax([[48,'0 a 2'],[128,'2 a 4'],[208,'4 a 6'],[288,'6 a 8'],[388,'8 a 10'],[468,'10 ou mais']])}</g></svg>${ttip(T,'at" style="left:24px;top:0')}</div>`;
+  if(k==='yoy'){const xs=[20,95,170,245,320,395,470],a=[92.6,92.2,92.9,93.4,92.4,91.2,91.6],b=[93.0,92.8,93.1,93.6,92.9,92.0,92.3],y=v=>20+(94.5-v)*45,M=['Mai','Jun','Jul','Ago','Set','Out','Nov'];
+    return `<div class="tpx yoyx"><svg viewBox="0 0 540 196" class="tpsvg"><line x1="0" x2="540" y1="${y(93)}" y2="${y(93)}" class="tg"/><text x="536" y="${y(93)-6}" class="tgl" text-anchor="end">Meta 93%</text><polyline points="${xs.map((x,i)=>x+','+y(b[i])).join(' ')}" class="tl2"/><polyline points="${xs.map((x,i)=>x+','+y(a[i])).join(' ')}" class="tl1"/><line x1="395" x2="395" y1="8" y2="170" class="tx"/><circle cx="395" cy="${y(91.2)}" r="5" class="tdot"/><circle cx="395" cy="${y(92.0)}" r="4" class="tdot2"/>${ax(M.map((m,i)=>[xs[i],m]))}</svg>${ttip(T,'at" style="right:170px;top:20px')}</div>`;}
+  return '';};
+const tipScreen=(dev)=>{const ph=dev==='phone';
+  if(ph){const T=TIPS.gap;return `<div class="ph">${flTitle('Dicas dos gráficos',1)}<div class="isl p phc"><b class="ph3"><span>${T.t}</span></b>${tipChart('gap',1)}<p class="mut sm" style="margin-top:10px">Tocou na Oficina própria: a dica abre embaixo, no lugar da barra de menu, e fecha no x ou tocando fora.</p></div><div class="ovl bot tt-ovl">${ctipP(T)}</div></div>`;}
+  return ws(`<div class="flhd">${flTitle('Dicas dos gráficos')}</div><div class="tpgrid">${['gap','up','zero','dot','bar','bridge','band','yoy'].map(k=>`<div class="isl p tpcard"><div class="ch"><div class="cht"><h3>${TIPS[k].t}</h3></div></div>${tipChart(k)}</div>`).join('')}</div>`);};
 const SCREENS={resumo:resScreen,disp:(r,d,s)=>(d==='phone'?pageP:pageW)(dispO(r,d),r,s),conf:(r,d,s)=>(d==='phone'?pageP:pageW)(confO(r,d),r,s),idade:(r,d,s)=>(d==='phone'?pageP:pageW)(idadeO(r,d),r,s),tam:(r,d,s)=>(d==='phone'?pageP:pageW)(tamO(r,d),r,s),
   recorte:(r,d,s)=>recScreen(r,d,s)+(r.p.get('agir')?agirDlg(r.p.get('k')==='cav23'||r.p.get('k')==='aet'?r.p.get('k'):'rv',withP(r,{agir:null}),d):''),ficha:fichaScreen,pecas:pecasScreen,andamento:andaScreen,sistema:sysScreen,metas:(r,d,s)=>metasScreen(r,d,s)};
 const mkA=(k,p)=>`<i class="hubon" hidden data-k="${k}" data-p="${p}" data-e="Analytics" data-t="${PIL(k).n}"></i>`;
@@ -1661,6 +1699,7 @@ const FLR0={
   flficha:FR({ok:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV)],perm:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV),'perm'],primeiro:['ficha?pl=TRK5A10','primeiro'],loading:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV),'loading'],sis:['sistema?pl=SUZ4E21&from='+encodeURIComponent('ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV))]}),
   flpecas:FR({ok:['pecas?t=Rota Verde&lona=1&from='+encodeURIComponent(CH_RV)],semlona:['pecas?t=Rota Verde&from='+encodeURIComponent(CH_RV)],tudo:['pecas?from='+encodeURIComponent(CH_RV)],voltou:[CH_RV,'voltou']}),
   flmetas:(s,dev)=>screen('metas?v='+s,dev,s),
+  fltip:(s,dev)=>mkA('ativos','disp')+tipScreen(dev),
   flagir:FR({dlg:[CH_RV+'&agir=1'],feito:['resumo?acted=rv'],anda:['andamento?acted=rv&from='+encodeURIComponent('resumo?acted=rv')]}),
 };
 /* docs frames: the Resumo also gets its destinations, so a click in a frame opens the prototype there */
