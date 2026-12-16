@@ -1178,10 +1178,12 @@ const dispO=(r,dev)=>{const by=r.p.get('by')||'t',ph=dev==='phone';
   const tt=gm.t,sg='',dir=r.p.get('v'),hasLy=rows.some(x=>x.ly!=null);
   const gr=set.map(x=>{const g=own?goalOf(x):FLEET_GOAL;return {l:x[0],v:x[1],ly:x[2],g,own:own&&!(ofi&&x[3]==null),nav:rows.find(y=>y.l===x[0]).nav};});
   const dirW=ph1=>dir==="a"?rankA(gr,{min:84,max:98,ticks:[84,88,92,96],ph:ph1}):rankB(gr,{span:ph1?12:8,ph:ph1});
+  const below=gr.filter(x=>x.v<x.g),worst=[...gr].sort((a,b)=>(a.v-a.g)-(b.v-b.g))[0];
+  const belowK={n:{o:'Oficinas abaixo do contrato',u:'Unidades abaixo da meta geral',tipo:'Tipos abaixo da meta geral'}[by],v:String(below.length),u:`de ${gr.length}`,j:below.length?['d',`${worst.l}, ${PCT(worst.g-worst.v)} p.p. abaixo ${worst.own?'do':'da'} ${refOf(worst)}`]:['m','Nenhuma abaixo'],def:'',alt:[]};
   const lgdTxt=ofi?'Contrato de cada oficina':own?'Contrato de cada transportadora':'Meta geral 93%';
   return {fb:fbA(),c:['Rota Verde e os cavalos acima da idade explicam a distância da meta geral','Rota Verde tira 0,9 p.p. e os cavalos acima da idade, 0,7 p.p.'],
     k:[{n:'Disponibilidade de todos os ativos',v:'91,4',u:'%',tr:['down','0,8 p.p. vs 2025','0,8 ponto percentual: era 92,2% de 1 a 13 de dezembro de 2025','d'],j:['d','<span><b>1,6 p.p.</b> abaixo da meta geral de 93%</span>'],def:'Horas em que o ativo pode rodar, sobre as horas do período, sem a parada programada',alt:[]},
-      {n:'Transportadoras abaixo do contrato',v:'4',u:'de 7',j:['d','Rota Verde, 5,8 p.p. abaixo do contrato de 94%'],def:'',alt:[]},
+      by==='t'?{n:'Transportadoras abaixo do contrato',v:'4',u:'de 7',j:['d','Rota Verde, 5,8 p.p. abaixo do contrato de 94%'],def:'',alt:[]}:belowK,
       {n:'Parados agora',v:'38',u:'de 668',j:['m','14 esperando peça'],def:'',alt:[]}],
     sheet:gm.sheet,
     blocks:[{t:tt,cg:dir?null:'pontos',w:()=>dir?dirW(0):`<div class="flcrow">${rankLgd(lgdTxt,1,hasLy)}</div>`+rank(rows,{min:86,max:97,goal:own?null:FLEET_GOAL,ticks:[86,88,90,92,94,96],fy:v=>v+'%',ph,ann:annD(0)}),cgv,p:()=>dir?dirW(1):rank(rows,{min:86,max:97,goal:own?null:FLEET_GOAL,ticks:[],fy:v=>PCT(v)+'%',ph:1,ann:annD(1)})+rankLgd(lgdTxt,1,hasLy),table:!ph,foot:['Ver os 38 parados agora',nv('recorte')]}],
