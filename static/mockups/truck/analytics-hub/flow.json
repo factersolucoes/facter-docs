@@ -7,6 +7,10 @@
       "title": "Ativos"
     },
     {
+      "id": "filtros",
+      "title": "Filtros"
+    },
+    {
       "id": "custo",
       "title": "Custo"
     },
@@ -201,6 +205,110 @@
       "label": "Atenção B · principal e lista",
       "frame": "custo",
       "state": "attB"
+    },
+    {
+      "id": "flt0",
+      "lane": "filtros",
+      "label": "Tudo no padrão",
+      "frame": "flt",
+      "state": "padrao",
+      "hint": "Chips apagados no valor padrão, sem X"
+    },
+    {
+      "id": "flt1",
+      "lane": "filtros",
+      "label": "Unidade escolhida",
+      "frame": "flt",
+      "state": "um",
+      "hint": "Três Lagoas fica azul com X, e os números passam a ser da unidade"
+    },
+    {
+      "id": "flt2",
+      "lane": "filtros",
+      "label": "Dois escolhidos, com Limpar",
+      "frame": "flt",
+      "state": "dois",
+      "hint": "Parceiros e Três Lagoas, cada um com X, e Limpar no fim"
+    },
+    {
+      "id": "flt3",
+      "lane": "filtros",
+      "label": "Período aberto",
+      "frame": "flt",
+      "state": "periodo",
+      "hint": "O nome do período no chip, as datas no menu"
+    },
+    {
+      "id": "flt4",
+      "lane": "filtros",
+      "label": "De quem, aberto",
+      "frame": "flt",
+      "state": "quem",
+      "hint": "Própria e parceiros é a opção geral, em muted"
+    },
+    {
+      "id": "flt5",
+      "lane": "filtros",
+      "label": "Unidade aberta",
+      "frame": "flt",
+      "state": "unidade",
+      "hint": "Cada unidade com quantos ativos tem"
+    },
+    {
+      "id": "flt6",
+      "lane": "filtros",
+      "label": "Pouco histórico",
+      "frame": "flt",
+      "state": "pouco",
+      "hint": "Sem a comparação com 2025, e desde quando há dado à direita"
+    },
+    {
+      "id": "flt7",
+      "lane": "filtros",
+      "label": "Notebook 1232, dois escolhidos",
+      "frame": "flt2",
+      "state": "dois",
+      "hint": "A base e a hora descem para a linha de baixo"
+    },
+    {
+      "id": "flt8",
+      "lane": "filtros",
+      "label": "Celular, tudo no padrão",
+      "frame": "fltC",
+      "state": "padrao",
+      "hint": "Faixa que rola depois do seletor de pilar"
+    },
+    {
+      "id": "flt9",
+      "lane": "filtros",
+      "label": "Celular, dois escolhidos",
+      "frame": "fltC",
+      "state": "dois",
+      "hint": "Chip e X com 40 px"
+    },
+    {
+      "id": "flt10",
+      "lane": "filtros",
+      "label": "Celular, rolando até o Limpar",
+      "frame": "fltC",
+      "state": "rolando",
+      "hint": "O resto da faixa e o Limpar"
+    },
+    {
+      "id": "flt11",
+      "lane": "filtros",
+      "label": "Celular, período aberto",
+      "frame": "fltC",
+      "state": "periodo",
+      "hint": "Folha de baixo com a pergunta no título"
+    },
+    {
+      "id": "flt12",
+      "lane": "filtros",
+      "label": "Celular, unidade aberta",
+      "frame": "fltC",
+      "state": "unidade",
+      "hint": "Uma opção por linha, 58 px"
     },
     {
       "id": "c0t",
@@ -889,7 +997,7 @@
     {
       "id": "s3",
       "lane": "st",
-      "label": "Aprendendo",
+      "label": "Pouco histórico",
       "frame": "ativos",
       "state": "aprendendo"
     },
@@ -2255,6 +2363,21 @@
       "from": "rm2",
       "to": "relC-semcusto",
       "label": "sem Ver custos"
+    },
+    {
+      "from": "flt0",
+      "to": "flt1",
+      "label": "Escolher Três Lagoas"
+    },
+    {
+      "from": "flt1",
+      "to": "flt2",
+      "label": "Escolher Parceiros"
+    },
+    {
+      "from": "flt9",
+      "to": "flt10",
+      "label": "Rolar a faixa"
     }
   ],
   "notes": [

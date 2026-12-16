@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T02:08:55.388Z",
+  "generatedAt": "2026-12-16T11:48:21.277Z",
   "frames": {
     "a0": {
       "width": 1440,
@@ -80,6 +80,58 @@
     "c0b": {
       "width": 1440,
       "height": 1480
+    },
+    "flt0": {
+      "width": 1440,
+      "height": 560
+    },
+    "flt1": {
+      "width": 1440,
+      "height": 560
+    },
+    "flt2": {
+      "width": 1440,
+      "height": 560
+    },
+    "flt3": {
+      "width": 1440,
+      "height": 560
+    },
+    "flt4": {
+      "width": 1440,
+      "height": 560
+    },
+    "flt5": {
+      "width": 1440,
+      "height": 560
+    },
+    "flt6": {
+      "width": 1440,
+      "height": 560
+    },
+    "flt7": {
+      "width": 1232,
+      "height": 560
+    },
+    "flt8": {
+      "width": 414,
+      "height": 868
+    },
+    "flt9": {
+      "width": 414,
+      "height": 868
+    },
+    "flt10": {
+      "width": 414,
+      "height": 868
+    },
+    "flt11": {
+      "width": 414,
+      "height": 868
+    },
+    "flt12": {
+      "width": 414,
+      "height": 868
     },
     "c0t": {
       "width": 1440,
