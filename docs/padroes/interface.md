@@ -436,6 +436,16 @@ O que ficar de fora vai escrito no mockup, com o porquê.
 
 **Onde já está:** `features/analytics-assets/pages/assets-summary-page.tsx` e `features/analytics-goals/pages/goals-page.tsx` (Truck).
 
+## Analytics é um espaço próprio, com a sua navegação
+
+**Quando:** qualquer tela dentro de `/analytics`.
+
+**O que usar:** o menu lateral do sistema leva um item só, "Analytics", sem submenu, que entra no espaço. Lá dentro, o shell troca o menu pelo do Analytics: "Voltar ao sistema" no alto (volta para onde a pessoa estava; aberto direto, vai para o Início), a seção "Analytics" com os pilares que já têm número e a seção "Para todos os pilares" (Metas e alertas). Pilar ou item que ainda não existe não aparece. Mesmo comportamento recolhido e aberto do menu do sistema; no celular a barra de baixo troca do mesmo jeito. A barra do topo segue "Analytics › Ativos".
+
+**Por quê:** análise é outro modo de trabalho (ler e comparar, não operar); um grupo no meio do menu do pátio esconde os pilares e mistura os dois modos.
+
+**Onde já está:** mockup `analytics-hub` (`hubSide`); Truck, `app/shell/analytics-nav.tsx`.
+
 ## Linha de detalhe numa lista densa: uma ideia, numa linha
 
 Ver também [Análise e dados na tela](./analise.md), seção 11.
