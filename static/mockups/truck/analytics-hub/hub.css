@@ -1451,3 +1451,85 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 .flkt .cgm .cgc{left:26px;top:50%;bottom:auto;transform:translateY(-50%)}
 .flkt .cgm>b{position:relative}
 .chart .wf-up{fill:hsl(var(--warning))}.chart .wf-dn{fill:hsl(var(--muted-foreground)/.35)}.lgd .wfk-up{background:hsl(var(--warning))}.lgd .wfk-dn{background:hsl(var(--muted-foreground)/.35)}
+
+/* ---------- phone at the Socorro quality (padroes/interface.md): 40px touch targets, nothing under 13px but chart ticks, 52px bottom actions ---------- */
+.fx-device.phone .gbtn{width:40px;height:40px;border-radius:12px}
+.fx-device.phone .pctx{overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
+.fx-device.phone .pctx .fc{height:40px;padding:0 14px;font-size:14px}
+.fx-device.phone .lk,.fx-device.phone .tbl-l,.fx-device.phone .bsh .sbk,.fx-device.phone .bub .bl,.fx-device.phone .ixfl{min-height:40px;font-size:14px}
+.fx-device.phone .bsh .sbk{height:40px;margin-bottom:0}
+.fx-device.phone .bsh>.b>.lk{display:flex}
+.fx-device.phone .lk.sm{margin-top:0}
+.fx-device.phone .exf{font-size:13px;margin-top:4px;padding-top:0}
+.fx-device.phone .exg{width:40px;height:40px;border-radius:12px}
+.fx-device.phone .youl.ph{gap:0;padding:0 4px}
+.fx-device.phone .youl .lk{font-size:14px}
+.fx-device.phone .ph .lk.pall{align-self:flex-start;padding:0 4px}
+.fx-device.phone .pgl>.lk{padding:0 14px;min-height:44px}
+.fx-device.phone .pgl>.lk:last-child{padding-bottom:4px}
+/* text: content at 13px or more */
+.fx-device.phone .trd .trv{font-size:13px}
+.fx-device.phone .qcard .qn,.fx-device.phone .qtx .qn{font-size:13px}
+.fx-device.phone .mut,.fx-device.phone .exf .mut{font-size:13px}
+.fx-device.phone .drow .dc,.fx-device.phone .eb,.fx-device.phone .ered .tx span,.fx-device.phone .prr .tx span,.fx-device.phone .pgl .lr2 .what span,.fx-device.phone .bsh .lr2 .what span,.fx-device.phone .bsh .sec{font-size:13px}
+.fx-device.phone .sugg{font-size:13px}
+.fx-device.phone .mcs,.fx-device.phone .sx,.fx-device.phone .mcj{font-size:13px}
+.fx-device.phone .ph .mt,.fx-device.phone .ptl .mt{font-size:13px}
+.fx-device.phone .stc,.fx-device.phone .evc{font-size:13px}
+.fx-device.phone .ph .ins3 .ime{font-size:13px}
+.fx-device.phone .alink{font-size:13px;min-height:40px;padding:0 14px;border-radius:12px}
+.fx-device.phone .fewc{font-size:13px;padding:2px 8px}
+.fx-device.phone .chd,.fx-device.phone .bub .bt2{font-size:13px}
+.fx-device.phone .ph .chart .gl,.fx-device.phone .ph .chart .tbl2,.fx-device.phone .ph .chart .decl{font-size:14.5px}
+.fx-device.phone .ph .chart .decg text{font-size:14.5px;font-weight:700}
+.fx-device.phone .ph .chart .decg rect{transform-box:fill-box;transform-origin:center;transform:scale(1.45)}
+.fx-device.phone .ytw.ph td,.fx-device.phone .ytw.ph th,.fx-device.phone .ytw.ph td.mo .mut:last-child{font-size:13px}
+.fx-device.phone .ytw.ph .mut,.fx-device.phone .ytw.ph span{font-size:13px}
+/* buttons: 40px in rows, 52px at the bottom */
+.fx-device.phone .btn{height:44px;font-size:15px;border-radius:12px}
+.fx-device.phone .btn.sm{height:40px;font-size:14px}
+.fx-device.phone .pacts .btn{height:52px;border-radius:14px;font-size:16px}
+.fx-device.phone .pacts.duo{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.fx-device.phone .bsh .pacts.duo{margin-bottom:4px}
+.fx-device.phone .bsh{padding-bottom:28px}
+.fx-device.phone .ph .pacts.bar{position:sticky;bottom:-12px;margin:auto -12px -20px;padding:12px 14px 24px;background:hsl(var(--background));box-shadow:0 -1px 0 hsl(var(--border)/.6);z-index:2}
+.fx-device.phone .sugg .lk.sm{margin:-10px 0 -10px auto}
+/* compact rows on the phone: name, value and the judgment; the trend opens with the page */
+.fx-device.phone .pmr{padding:12px 0}
+.fx-device.phone .pmr>span:first-child{font-size:14px}
+/* worth having: three facts per part, the minimum goes into Ajustar o mínimo */
+.fx-device.phone .pwr .wb{font-size:13px}
+.fx-device.phone .pwf .lk{margin:-8px 0}
+/* report catalog and detail */
+.fx-device.phone .prr{min-height:58px}
+.fx-device.phone .prr .sx{font-size:13.5px;font-weight:600;color:hsl(var(--foreground))}
+.fx-device.phone .psap{gap:4px;display:flex;flex-direction:column}
+.fx-device.phone .psap .mcn{font-size:14px;color:hsl(var(--muted-foreground))}
+.fx-device.phone .pbig{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+.fx-device.phone .pbig>b{font:300 44px/1.1 Sora;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.fx-device.phone .pbig>.u{font:300 22px Sora;margin-left:-6px}
+.fx-device.phone .pbig .pbc{font-size:15px;color:hsl(var(--muted-foreground))}
+.fx-device.phone .pbig .trd{font-size:14px}
+.fx-device.phone .pht{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.fx-device.phone .pv2{font:600 15px Inter;font-variant-numeric:tabular-nums}
+.fx-device.phone .psr{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 0;border-top:1px solid hsl(var(--border)/.6)}
+.fx-device.phone .psr .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fx-device.phone .psr .tx b{font-size:14.5px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fx-device.phone .psr .tx span{font-size:13px;color:hsl(var(--muted-foreground))}
+.fx-device.phone .psr>b{font-size:14.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx-device.phone .ered{min-height:58px}
+.fx-device.phone .ered .edl{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border-radius:12px;color:hsl(var(--muted-foreground))}
+/* decision verdict: the value as the one big number */
+.fx-device.phone .pver{display:flex;flex-direction:column;gap:8px;background:hsl(var(--success-soft));box-shadow:none}
+.fx-device.phone .pver .pvh{display:flex;align-items:center;gap:10px}
+.fx-device.phone .pver .pvh b{font:600 17px Sora}
+.fx-device.phone .pver .ich{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:hsl(var(--card));color:hsl(var(--success-ink))}
+.fx-device.phone .pver .pfa{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.fx-device.phone .pver .pmeta{font-size:13px;color:hsl(var(--muted-foreground))}
+.fx-device.phone .bsh .ar .what span,.fx-device.phone .sgt span,.fx-device.phone .annn span,.fx-device.phone .pbi span,.fx-device.phone .ibw .cap{font-size:13px}
+.fx-device.phone .bsh.back .sbk,.fx-device.phone .bsh.back>.b>.lk{height:42px;min-height:42px}
+.fx-device.phone .ph .chart .ann span{font-size:14.5px}
+.fx-device.phone .pacts.duo .btn.grey .ic{display:none}
+.fx-device.phone .pwr .wb{grid-template-columns:112px minmax(0,1fr)}
+.fx-device.phone .pacts.duo .btn{padding:0 8px;white-space:nowrap}
+.fx-device.phone .pv2{white-space:nowrap}
