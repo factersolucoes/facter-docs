@@ -32,7 +32,7 @@ const dialog=(o,ph)=>{
   const head=`<div class="rdh">${o.ctx||''}<span class="rx">${ic('x','s16')}</span><h3>${o.title}</h3>${o.desc?`<p>${o.desc}</p>`:''}</div>`;
   const body=o.aside&&!ph?`<div class="rdb split"><div class="rdm">${o.body}</div><div class="rda">${o.aside}</div></div>`:`<div class="rdb">${o.body}${o.aside&&ph?o.aside:''}</div>`;
   const foot=`<div class="rdf"><span class="rcons">${o.cons||''}</span>${btn(o.cancel||'Fechar',{v:'out'})}${btn(o.action,{dis:o.dis,spin:o.spin})}</div>`;
-  return ph?`<div class="rov ph"><div class="rsheet"><i class="grab"></i>${head}${body}${foot}</div></div>`
+  return ph?`<div class="rov ph full"><div class="rsheet"><i class="grab"></i>${head}${body}${foot}</div></div>`
     :`<div class="rov"><div class="rdlg ${o.size||''}">${head}${body}${foot}</div></div>`;};
 const toast=(t,ph)=>`<div class="rtoast ${ph?'ph':''}">${ic('check-circle','s16')}<span>${t}</span></div>`;
 const shell=(inner,ph,cls='')=>`<div class="rp ${ph?'ph':''} ${cls}">${inner}</div>`;
@@ -46,7 +46,7 @@ const settings=(on,inner)=>`<div class="rset"><nav><b>Configurações</b>${SET.m
 const TR=[['Rota Verde','21.408.337/0001-52','Marcos Reis','(67) 99812-4410',86],['Rodo Norte','09.311.540/0001-08','Sílvia Prado','(67) 3509-1180',41],['TransCerrado','15.882.004/0001-73','Jorge Matos','(67) 99640-2215',52],['Expresso Pantanal','27.140.966/0001-30','Luciana Reis','(67) 3291-0042',38],['Via Florestal','30.775.118/0001-91','Paulo Nunes','(67) 99318-7760',44],['TransLeste','11.640.229/0001-05','Rita Campos','(67) 3524-9931',29],['Trans Ribas','18.093.457/0001-64','Ênio Duarte','(67) 99151-3302',33]];
 const carriersList=(ph,menuOpen)=>{
   const head=pageHead({t:'Transportadoras'},'Quem roda com os veículos da frota',ph?btn('',{i:'plus'}):btn('Exportar',{v:'soft',i:'download-simple'})+btn('Cadastrar transportadora',{i:'plus'}),ph);
-  if(ph)return head+`<div class="rtool ph">${tabs([['Ativas',7],['Inativas',0],['Todas',7]])}${search('Buscar por nome ou CNPJ')}</div><ul class="rfeed">${TR.slice(0,4).map(x=>`<li><div><b>${x[0]}</b><span>${x[1]}</span><span>${x[2]} · ${x[3]}</span><span>${x[4]} veículos</span></div><div>${badge('Ativa')}${kebab()}</div></li>`).join('')}</ul>`;
+  if(ph)return head+`<div class="rtool ph">${tabs([['Ativas',7],['Inativas',0],['Todas',7]])}${search('Buscar por nome ou CNPJ')}</div><ul class="rfeed">${TR.slice(0,4).map(x=>`<li><div><b>${x[0]}</b><span>${x[2]} · ${x[4]} veículos</span><a class="rlk rtel">${x[3]}</a></div><div>${badge('Ativa')}${kebab()}</div></li>`).join('')}</ul>`;
   return head+`<div class="rcard">${toolbar([['Ativas',7],['Inativas',0],['Todas',7]],'Buscar por nome ou CNPJ')}${table([['Transportadora','1.5fr'],['Gerente','1fr'],['Telefone','1fr'],['Veículos','.6fr'],['Situação','.7fr'],['','40px']],TR.map((x,i)=>({cells:[`<span class="r2"><b>${x[0]}</b><em>${x[1]}</em></span>`,x[2],x[3],x[4],badge('Ativa'),kebab(menuOpen&&i===0)],after:menuOpen&&i===0?menu([{i:'pencil-simple',t:'Editar',d:'Dados, contato e contrato'},{i:'x-circle',t:'Desativar',d:'86 veículos ainda rodam com ela',danger:1}]):''})))}</div>${pager}`;};
 const contractSection=(s,o)=>{
   const editing=['edit','err','saving'].includes(s);

@@ -273,3 +273,40 @@
 .rpick .rsearch{flex-direction:row;display:flex}
 .rpick .rsearch span{display:inline}
 .rda .rqp span{min-width:0;flex:1;padding:8px 9px}
+
+/* phone with the Socorro quality: long edit form full screen with a sticky footer, 40px targets, nothing under 13px */
+.fx-screen:has(.rov.ph.full) .fx-mnav,.fx-screen:has(.rov.ph.full) .fx-navbar{display:none}
+.rov.ph.full{background:hsl(var(--card));align-items:stretch}
+.rov.ph.full .rsheet{max-height:none;height:100%;border-radius:0}
+.rov.ph.full .grab{display:none}
+.rov.ph .rdh{padding:14px 56px 14px 16px}
+.rov.ph .rx{display:grid;place-items:center;width:40px;height:40px;top:12px;right:8px;border-radius:10px}
+.rov.ph .rdb{overflow:auto}
+.rov.ph .rdf{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding:12px 14px 24px;background:hsl(var(--card))}
+.rov.ph .rdf .rcons{grid-column:1/-1;font-size:13.5px}
+.rov.ph .rdf .rcons:empty{display:none}
+.rov.ph .rdf .rb{height:52px;border-radius:14px;font-size:16px}
+.rov.ph .rcons u{display:inline-flex;align-items:center;min-height:40px;margin:-10px 0}
+.rov.ph .rfi label,.rov.ph .rstep label{font-size:13px}
+.rov.ph .rsec,.rov.ph .rcap{font-size:13px}
+.rov.ph .rqp em,.rov.ph .rper em,.rov.ph .rnow em,.rov.ph .rpick em,.rov.ph .rstep em,.rov.ph .ryear p{font-size:13px}
+.rov.ph .pt,.rp.ph .pt{height:22px;font-size:13px}
+.rov.ph .rper li.new em{color:hsl(var(--primary-ink))}
+.rov.ph .rav{color:hsl(var(--primary-ink))}
+.rov.ph .rpick .rsearch{height:44px}
+.rov.ph .rlk,.rp.ph .rlk,.rp.ph .rnla{display:inline-flex;align-items:center;min-height:40px}
+.rov.ph .rlk.in,.rp.ph .rlk.in{margin:-11px 0}
+.rp.ph .rnla{margin:-10px 0}
+.rp.ph .newtag,.rov.ph .newtag{height:22px;font-size:13px;color:hsl(var(--primary-ink))}
+.rp.ph .rbadge{font-size:13px;height:24px}
+.rp.ph .rtabs b{min-width:22px;height:22px;font-size:13px}
+.rp.ph .rkeb{width:40px;height:40px;margin:-6px -6px 0 0}
+.rp.ph .rsearch{height:44px}
+.rp.ph .reng em,.rp.ph .rsit em{font-size:13px}
+.rp.ph .rvtabs{overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+.rp.ph .rvtabs span{display:inline-flex;align-items:center;min-height:44px}
+.rp.ph .rback{min-height:40px;margin-bottom:0}
+.rp.ph .rtel{font-weight:500;font-size:14.5px;margin:-6px 0 -10px}
+.rov.ph .rg2{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.rov.ph .rctx{min-width:0}
+.rov.ph .rchip{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
