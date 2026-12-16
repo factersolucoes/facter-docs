@@ -48,6 +48,25 @@ Migration 0100 ([ADR-026](../adrs/adr-026-metas-contratos-e-politicas-com-vigenc
 
 Cada tabela tem `exclude using gist (org_id, dono, valid with &&)` (GOAL-1) e único `(org_id, dono, version)` (GOAL-2); `created_by` e `closed_by` apontam para `actors`. Índices novos: `vehicles (org_id, kind)` e `trailer_sets (org_id, type_id)` sem os apagados, para a lista de tipos do quadro. Trocar a regra de disponibilidade grava `analytics.availability_rule_changed` no outbox; o consumidor `analytics-availability-rule` marca todos os dias já calculados para o drain. Teste de plano: `test/analytics/goals.query-plans.spec.ts`; restrições: `test/analytics/goals.constraints.spec.ts`.
 
+## Resumo de Ativos (leitura)
+
+`GET /analytics/assets/summary?period&from&to&scope&baseId&assetType` (`indicator.view`), fatia 4.1.6. Lê só o modelo de leitura: `fleet_day_rollup` (disponibilidade, km, falhas, minutos parados por motivo), `asset_day_facts` de um dia (idade) e `asset_current_state` (parados agora). Escopo B aplicado no SQL; base fora do alcance é `403 BASE_OUT_OF_SCOPE`; período inválido é `422 INVALID_PERIOD` (personalizado até 731 dias).
+
+| Bloco | Regra |
+| --- | --- |
+| Período e comparação | `comparisonRange` pura: os mesmos dias um ano antes (29 de fevereiro vira 28); mês passado compara o mês inteiro; 12 meses compara com os 12 anteriores |
+| Disponibilidade | Pela regra da organização no fim do período (`exclude_planned` ou `count_all`), com a meta do mês, o ano anterior e a base (ativos medidos) |
+| Km entre falhas | Km sobre falhas; `firstSignal` abaixo de 20 falhas |
+| Idade média | Ano do fim do período menos o de fabricação; ativos sem ano contados à parte; acima da idade de renovação pela política do tipo |
+| Parados agora | `asset_current_state` por motivo; as partes somam o total |
+| Utilização | `{ state: 'no_source' }` até haver telemetria ou viagens |
+| Série | 12 meses com os dois anos e a meta de cada mês; o mês aberto compara os mesmos dias |
+| O que explica a distância | Por tipo, unidade ou transportadora (a dimensão com a maior causa): cada grupo explica `peso × (disponibilidade − meta)`, até 3 causas e `Outros`, somando a distância; custo da hora parada só com `cost.view` |
+| Atenção | `{ detecting: false, items: [] }` até existir detector |
+| Aprendendo | `history.learning` com menos de 183 dias de histórico |
+
+Índices: os da fatia 4 bastam. Teste de plano: `test/analytics/assets-summary.query-plans.spec.ts`; desempenho com 700 ativos × 2 anos (p95 ≈ 70 ms, meta 300 ms): `assets-summary.performance.spec.ts`. Para preencher o modelo de leitura de uma organização com histórico: `pnpm analytics:rebuild --org <id> --from <primeiro dia> --to <hoje>` (na demo: `--org 3333d3f6-400d-4f95-a8e6-6bd4bb38cc33 --from 2026-08-24`).
+
 ## Portas de fatos
 
 | Porta | Módulo | Lê |
