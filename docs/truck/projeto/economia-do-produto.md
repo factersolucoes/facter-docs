@@ -69,7 +69,7 @@ O Analytics roda no worker que já existe (sem instância nova) e guarda uma lin
 
 | Item | Conta | Custo |
 | --- | --- | --- |
-| Armazenamento de `asset_day_facts` | ~3.000 placas × 365 dias ≈ 1,1 milhão de linhas/ano × ~250 B com índices ≈ 0,3 GB/ano; `fleet_day_rollup` e falhas somam menos de 10% disso | Dentro do Postgres da infra fixa nos primeiros anos; ~US$ 0,10/GB-mês quando o disco crescer |
+| Armazenamento de `asset_day_facts` | ~3.000 placas × 365 dias ≈ 1,1 milhão de linhas/ano × ~250 B com índices ≈ 0,3 GB/ano; `fleet_day_rollup`, `asset_month_facts` (~36 mil linhas/ano, 1/30 dos dias) e falhas somam menos de 10% disso | Dentro do Postgres da infra fixa nos primeiros anos; ~US$ 0,10/GB-mês quando o disco crescer |
 | Processamento do drain | Cada fato recalcula os dias que toca (algumas dezenas de dias de placa); o job de relógio recalcula a frota uma vez por dia e os parados a cada 15 min (~96 × parados/dia) | Cabe no worker de 1 CPU até ~10 mil placas; acima disso, um segundo worker (+US$ 25/mês) |
 | Reconstrução (`analytics:rebuild`) | Ao trocar a regra de disponibilidade: 3.000 placas × 365 dias em lotes de 775 dias de placa | Minutos, uma vez; sem custo extra |
 
