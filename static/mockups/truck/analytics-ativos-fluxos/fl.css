@@ -1296,3 +1296,9 @@ html.navm .page{display:none}
 .pdtbl .pdc{padding-left:40px}
 .pdph .pdchips{border-bottom:0;margin-bottom:0;padding-bottom:0}
 .pdph .pdcard{padding-bottom:16px}
+/* the open month: dashed segment and hollow point */
+.chart .ln.part{stroke-dasharray:4 4}
+.chart .edot.open{fill:hsl(var(--card));stroke-width:2}
+.chart .edot.open.ac{stroke:var(--ac)}
+.chart .edot.open.gen,.chart .edot.open.n2{stroke:hsl(var(--muted-foreground)/.75)}
+.chart .gl,.chart .el{paint-order:stroke;stroke:hsl(var(--card));stroke-width:3px;stroke-linejoin:round}
