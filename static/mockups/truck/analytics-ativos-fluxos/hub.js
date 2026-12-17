@@ -889,7 +889,7 @@ const annLgd=`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class
 const chartI=(hl)=>card('O custo por km passa da meta desde outubro, como na chuva de 2025',annLgd+annChart({pins:[{at:10,w:230,t:'<b>64</b> pneus a mais na chuva',ly:44,hl}],spans:[{a:6,b:11,w:310,t:'Lona da Fras-le subiu 11% em 6 meses'}]}),{table:true});
 
 /* attention card: the approved one from card.js, impact first */
-const EXC=[{i:'package',t:'Falta lona de freio em Água Clara',n:'R$ 156 mil',up:1,s:'de custo dos rodotrens parados esperando a lona',age:'há 6 semanas'},
+const EXC=[{i:'package',t:'Falta lona de freio em Água Clara',n:'R$ 156 mil',up:1,s:'de custo da espera em 30 dias',age:'há 6 semanas'},
   {i:'arrows-clockwise',t:'Pneu recapado pela Ribas voltou a durar menos que o padrão',n:'R$ 14 mil',up:1,s:'a mais por mês',x:'Rodou menos de 30 mil km, o normal é 45 mil',age:'há 5 semanas'}];
 const exc=(c,o={})=>ATTN(c,{hl:o.hl,whyhl:o.hov});
 const quiet=(n=2,hi)=>`<div class="youl"><span class="lk ${hi?'hi':''}">${n} em andamento${I('caret-right','s12')}</span><span class="dot">·</span><span class="lk">3 centros de custo para conferir com o SAP${I('caret-right','s12')}</span><span class="dot">·</span><span class="lk">Dentro da meta: garantia e serviços de terceiros${I('caret-right','s12')}</span></div>`;
@@ -945,8 +945,8 @@ const AV={k:'ativos',fb:AV_FB('tudo'),chip:['1–13 dez','1 a 13 de dezembro'],
     {n:'Idade média de todos os ativos',v:'6,1',u:'anos',tr:['up','5% vs 2025','Dezembro de 2025: 5,8 anos','d'],j:['m','Dentro da política de até 7 anos'],def:'Cavalos, carretas e dollies, pela data de compra',alt:[]}],
   chartW:()=>avChart('Disponibilidade abaixo da meta geral desde outubro, pior que na chuva de 2025',D26,D25,['<b>7</b> rodotrens parados por lona',250],['Cavalos 2016–17 param o dobro',270]),
   chartP:()=>avChartP('Disponibilidade abaixo da meta geral desde outubro',D26,D25,'7 rodotrens parados por lona','Cavalos 2016–17 param o dobro'),
-  exc:[{i:'calendar-blank',t:'23 cavalos acima da idade de renovação',n:'−0,7',u:'p.p.',s:'da disponibilidade em 30 dias',x:'<b>R$ 61 mil</b> de custo por mês',xCost:1,age:'há 3 meses'},
-    {i:'package',t:'7 rodotrens da Rota Verde parados por lona',n:'−0,9',u:'p.p.',s:'da disponibilidade em 30 dias',x:'<b>R$ 58 mil</b> de custo por mês',xCost:1,age:'há 2 semanas'},
+  exc:[{i:'calendar-blank',t:'23 cavalos acima da idade de renovação',n:'−0,7',u:'p.p.',s:'da disponibilidade em 30 dias',x:'<b>R$ 61 mil</b> de custo da espera em 30 dias',xCost:1,age:'há 3 meses'},
+    {i:'package',t:'7 rodotrens da Rota Verde parados por lona',n:'−0,9',u:'p.p.',s:'da disponibilidade em 30 dias',x:'<b>R$ 58 mil</b> de custo da espera em 30 dias',xCost:1,age:'há 2 semanas'},
     {i:'handshake',t:'Trans Ribas em 90,6%, abaixo do contrato de 92%',n:'−0,2',u:'p.p.',s:'da disponibilidade em 30 dias',age:'há 1 semana'}],
   quiet:['2 em andamento'],
   qlist:[['disp','Disponibilidade por transportadora','Rota Verde em 88,2%, a mais baixa entre as transportadoras'],['trocar','Idade e renovação','Cavalos de 2016 e 2017 param o dobro dos mais novos'],['quebra','Confiabilidade','Freio dos rodotrens 2017 lidera as panes'],['tamanho','Utilização e tamanho da frota','17 ativos ociosos em 4 unidades']],
@@ -962,7 +962,7 @@ const AVP={...AV,fb:AV_FB('propria'),
     {...AV.mrow[1],v:'21.300',tr:['up','9% vs 2025','1 a 13 de dezembro de 2025: 19.500 km','ok'],j:['ok','<span><b>7%</b> acima da meta de 20 mil km</span>']},
     {...AV.mrow[2],v:'5,4',tr:['up','4% vs 2025','Dezembro de 2025: 5,2 anos','d']}],
   chartW:()=>avChart('Disponibilidade da própria caiu menos na chuva que em 2025',OWN12,OWN25,['Lona em estoque desde junho',230]),
-  exc:[{i:'calendar-blank',t:'4 cavalos acima da idade de renovação',n:'−0,5',u:'p.p.',s:'da disponibilidade em 30 dias',x:'<b>R$ 9 mil</b> de custo por mês',xCost:1,age:'há 3 meses'}],
+  exc:[{i:'calendar-blank',t:'4 cavalos acima da idade de renovação',n:'−0,5',u:'p.p.',s:'da disponibilidade em 30 dias',x:'<b>R$ 9 mil</b> de custo da espera em 30 dias',xCost:1,age:'há 3 meses'}],
   quiet:['1 em andamento','Dentro da meta: conjuntos, pneus e documentos']};
 const BR=[{l:'Pneus',d:'+ R$ 80 mil',up:1,c:'28 pneus a mais na chuva, 8 da Recauchutadora Ribas',acts:[{t:'Pneu da Recauchutadora Ribas volta antes de 30 mil km',st:'voltou',sd:'Resolvido em 10/10, voltou em novembro',a:'Ver os pneus'}]},
   {l:'Peças',d:'+ R$ 70 mil',up:1,c:'Lona de freio comprada às pressas, com o ativo parado',acts:[{t:'Lona de freio falta em Água Clara',st:'novo',sd:'Ninguém pegou ainda',a:'Ajustar o mínimo'},{t:'Lona da Fras-le subiu 11% em 6 meses',st:'novo',sd:'Ninguém pegou ainda',a:'Ver as notas'}]},
@@ -1266,8 +1266,8 @@ const oneBridge=ph=>{const steps=[['Cavalo',-19700,'subj'],['Bitrem',600,'hi']];
   return `<svg class="chart brw" viewBox="0 0 ${W} ${H}">${g}</svg>`;};
 const confOne=(o,dev,s)=>{if(s!=='um')return o;const ph=dev==='phone';
   const km={t:'Km entre falhas',w:()=>oneB(0),p:()=>oneB(1),table:!ph};
-  return {...o,first:`<div class="nt p few">${I('hourglass-medium')}<span><b>Primeiro sinal.</b> São 16 semanas de histórico, e o número pode mudar com mais OS</span></div>`,
-    c:['Cavalo roda 300 km entre uma falha e outra','Tira 19,7 mil km do resultado'],
+  return {...o,first:`<div class="nt p few">${I('hourglass-medium')}<span title="Pode mudar com mais OS"><b>Primeiro sinal · 1 falha</b></span></div>`,
+    c:['A comparação por grupo aparece a partir de 20 falhas. Hoje é 1.'],
     k:[{n:'Km entre falhas',v:'900',u:'km',j:['d','<span><b>95%</b> abaixo da meta de 20 mil km</span>'],def:'Km rodados divididos pelas falhas do período',alt:[]},
       {n:'Falhas no período',v:'1',s:'0 no período anterior',def:'',alt:[]},
       {n:'Falhas de freio',v:'1',j:['m','1 de 1 falha no período'],def:'',alt:[]}],

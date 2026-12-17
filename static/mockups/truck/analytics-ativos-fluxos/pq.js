@@ -65,11 +65,11 @@ const bridge=(w=1080)=>{const rows=[['Meta geral',94,null,'94,0%','tot'],['João
 
 /* ---------- the chain from the João Batista card ---------- */
 const STEPS=[
-  {q:'Quando os ativos dele pararam?',a:'Os 2 ativos do agregado João Batista pararam <b>30 dos 60 dias</b>. O JBA1C23 parou 18 deles',short:'30 dos 60 dias, o JBA1C23 em 18',sub:'O contrato de 90% aceita 3 dias parados em 30, por ativo',ch:ph=>strip(ph),next:'Por que pararam?',link:'JBA1C23 na Ficha do ativo'},
+  {q:'Quando os ativos dele pararam?',a:'Os 2 ativos do agregado João Batista pararam <b>30 dos 60 dias</b>',short:'30 dos 60 dias, o JBA1C23 em 18',sub:'O contrato de 90% aceita 3 dias parados em 30, por ativo',ch:ph=>strip(ph),next:'Por que pararam?',link:'JBA1C23 na Ficha do ativo'},
   {q:'Por que pararam?',a:'O arrefecimento parou o JBA1C23 <b>2 vezes, 14 dias</b>',short:'Arrefecimento do JBA1C23, 2 vezes',few:'Primeiro sinal · 4 paradas',ch:()=>sysBars(),next:'Quais OS?',link:'Arrefecimento na Confiabilidade'},
   {q:'Quais OS?',a:'A OS 1.497 refez a bomba d\'água da OS 1.482, <b>6 dias depois do conserto</b>',short:'A OS 1.497 refez a OS 1.482',sub:'As duas na Oficina Ribas',ch:(ph,o)=>osTable({...o,ph}),end:1,os:'OS 1.497'}];
 const REN=[
-  {q:'Quais ativos passaram da idade?',a:'Os 4 cavalos pararam <b>2,3 dias</b> cada em 30, contra 1,9 dos cavalos dentro da idade',short:'4 cavalos, 2,3 dias parados cada',sub:'De 9 a 11 anos. A renovação do cavalo é aos 8 anos',ch:()=>ageList(),next:'Por que param?',link:'CVL3A11 na Ficha do ativo'},
+  {q:'Quais ativos passaram da idade?',a:'Os 4 cavalos pararam <b>2,3 dias</b> cada em 30, contra 1,9 dos cavalos dentro da idade',short:'4 cavalos, 2,3 dias parados cada',sub:'A renovação do cavalo é aos 8 anos',ch:()=>ageList(),next:'Por que param?',link:'CVL3A11 na Ficha do ativo'},
   {q:'Por que param?',a:'A suspensão faz a diferença: <b>1,0 dia</b> parado por cavalo acima da idade, contra 0,4 dentro',short:'Suspensão, 1,0 dia contra 0,4',few:'Primeiro sinal · 6 paradas',ch:()=>ageSys(),next:'Quais OS?',link:'Suspensão na Confiabilidade'},
   {q:'Quais OS?',a:'Duas das 3 OS de suspensão foram no <b>CVL3A11</b>, o cavalo de 11 anos',short:'2 das 3 no CVL3A11',sub:'Todas na oficina própria',ch:(ph,o)=>osRows(OS_OLD,{...o,ph}),end:1,os:'OS 1.476'}];
 const HSTEP={q:'Quem pesa nos 1,4 p.p.?',a:'O agregado João Batista explica <b>1,8 p.p.</b>, mais que a distância inteira',short:'João Batista, 1,8 p.p.',sub:'Os outros ativos somam 0,9 p.p. acima da meta',ch:(ph)=>bridge(ph?360:1080),next:'Quando os ativos dele pararam?',alt:'E a Transportadora Rota Sul?'};
