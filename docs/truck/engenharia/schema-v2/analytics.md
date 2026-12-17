@@ -93,17 +93,22 @@ Teste de plano: `test/analytics/assets-analysis.query-plans.spec.ts`; desempenho
 
 ## Precisa de atenção
 
-Fatia 4.1.12, funcionalidade `analytics/attention`, migrations 0109 (tabelas) e 0110 (custo).
+Fatia 4.1.12, funcionalidade `analytics/attention`, migrations 0109 (tabelas), 0110 (custo) e 0111 (peça, efeito e resposta, fatias 4.1.12a e 4.1.15).
 
 | Tabela | Chave | O que guarda |
 | --- | --- | --- |
 | `attention_items` | único `(org_id, kind, subject_key)` | Um problema da empresa toda: `waiting_part_stops` (transportadora e tipo esperando peça), `over_renewal_age` (tipo acima da idade de renovação, só quando já tira 0,1 p.p. ou mais da disponibilidade em 30 dias; os outros ficam em Idade e renovação), `carrier_below_contract` (transportadora abaixo do contrato). Estado `new`, `in_progress`, `returned` ou `resolved`, pontos de disponibilidade em 30 dias, custo por mês (`cost numeric(14,2)` com `currency`, os dois nulos juntos) e `version` |
 | `attention_item_transitions` | `(org_id, item_id, at)` | Cada mudança de estado, só insert |
-| `attention_actions` | `(org_id, item_id, created_at desc)` | O que vamos fazer, quem cuida (`owner_actor_id`) e prazo; só insert |
+| `attention_actions` | `(org_id, item_id, created_at desc)`, `(org_id, created_at desc, id desc)` | O que vamos fazer, quem cuida (`owner_actor_id`) e prazo; só insert |
+| `attention_effects` | único `(org_id, action_id, seq)` | Cada medição de uma ação: indicador (`availability` ou `stops_per_asset`), antes e depois, os mesmos dias de um ano antes, efeito, comparação (`last_year` ou `before_after`), veredito, `final`, dia em que a condição sumiu, custo da espera antes e depois. Só insert; a última é a de maior `seq` |
+| `attention_action_answers` | único `(org_id, action_id)` | "Foi feita" (`done`) ou "Não precisou" (`not_needed`), uma vez, com autor; só insert |
 
 - **Ciclo (ATT-1):** o job `analytics-attention-detect` (`40 * * * *`, uma vez por organização) abre `new`, volta `returned` quando um resolvido reaparece e só resolve depois de 3 dias seguidos com a condição desligada. "Vamos agir" passa de `new`/`returned` para `in_progress` com escrita condicional (`where state in (...) and version = $v`); zero linhas é `409 ATTENTION_ITEM_CHANGED`/`ATTENTION_ITEM_ALREADY_IN_PROGRESS`.
 - **Custo:** minutos parados que o item explica × valor da hora parada da política do tipo (centavos). Abaixo do contrato não tem custo. Sai na API só com `cost.view`; sem ela o campo não existe.
 - **Leitura:** `GET /analytics/attention` (`indicator.view`), lista da empresa toda (não segue os filtros), os 20 mais pesados; transportadora abaixo do contrato some enquanto a mesma transportadora tem espera de peça viva. `GET /analytics/attention/in-progress` por cursor. `GET /analytics/attention/owners` e `POST /analytics/attention/:id/act` (`indicator.act`, `Idempotency-Key`). Quem tem escopo B vê `reach: 'bases'` e lista vazia.
+- **Peça (4.1.12a):** o item de espera guarda `part_name` (só quando é uma peça só), `parts` e `waiting_since` (o pedido de peça mais antigo ainda esperado; sem pedido, o início da parada). Vem das esperas abertas da Manutenção (`MaintenanceFacts.openWaits`) e da interface pública do Estoque (`PartRequestQueries.awaitedItemFacts`); o título conta os dias desde o pedido, o rodapé do cartão a idade da parada.
+- **Visibilidade:** a lista mostra só o que a última rodada dos detectores ainda vê (`clear_since` nulo); os 3 dias limpos decidem quando o item resolve, não se aparece. "Dentro da meta" não cita a idade de renovação enquanto houver ativo acima dela, mesmo sem alerta.
+- **Decisão e efeito (4.1.15):** D = dia da ação no calendário da empresa, N = 30 dias (espera e contrato) ou 90 (renovação). Antes = D−N..D−1, depois = D..D+N−1; o resultado sai em D+N, até lá "Ainda é cedo". Indicador: disponibilidade da transportadora (p.p.) ou paradas corretivas por ativo do tipo (%; menor é melhor). Efeito = (depois − antes) − (o mesmo em 2025) quando há histórico do ano anterior; sem ele, só antes e depois. Limiares: disponibilidade ±1,0 p.p.; paradas por ativo ±10%. "Voltou antes da ação" quando o item resolve entre o dia da ação e o prazo sem resposta: "Foi feita" devolve aos números, "Não precisou" encerra e sai da lista. Medido pelo job de hora em hora depois dos detectores (uma vez por dia por ação, ou quando o veredito muda), ao agir e ao responder; lê `fleet_day_rollup` e `asset_day_facts`, nunca o histórico de OS. Em andamento lista ações: medindo e com resultado (o resultado fica 30 dias); o resumo mostra os resultados dos últimos 7 dias (até 3). `GET /analytics/attention/actions/:id` (`indicator.view`), `POST /analytics/attention/actions/:id/answer` (`indicator.act`, `Idempotency-Key`). Custo da espera antes e depois só com `cost.view`.
 - **Dev:** `pnpm db:seed-dev-attention` dá à demo um caso de cada detector (só local, recusa `NODE_ENV=production`, idempotente).
 
 ## Portas de fatos
