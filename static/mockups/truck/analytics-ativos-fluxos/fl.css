@@ -1302,3 +1302,5 @@ html.navm .page{display:none}
 .chart .edot.open.ac{stroke:var(--ac)}
 .chart .edot.open.gen,.chart .edot.open.n2{stroke:hsl(var(--muted-foreground)/.75)}
 .chart .gl,.chart .el{paint-order:stroke;stroke:hsl(var(--card));stroke-width:3px;stroke-linejoin:round}
+.chart .mdot.open{fill:hsl(var(--card));stroke:var(--ac);stroke-width:2}
+.chart .mring{fill:none;stroke:var(--ac);stroke-width:1.5}

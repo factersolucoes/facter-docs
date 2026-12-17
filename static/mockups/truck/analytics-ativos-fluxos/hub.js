@@ -96,8 +96,11 @@ const boxPoly=(c,w,h=12)=>{const x0=c.a==='middle'?c.x-w/2:c.a==='end'?c.x-w:c.x
 /* only the main series' end value carries a judgment: its side of the goal or contract, by the indicator's direction */
 const judge=(v,ref,lower)=>ref==null||v===ref?'':(lower?v>ref:v<ref)?' bad':' good';
 /* December is still open (13 days so far): its segment is dashed and its point hollow, the value stays */
-const OPEN_M=11,OPEN_TXT='até o dia 13';
+/* the end value clears the ring of a chosen open month */
+const END_GAP=14,OPEN_M=11,OPEN_TXT='até o dia 13';
 const isOpenSeries=(s,n)=>n===12&&!/\bprev\b/.test(s.c)&&(!/\bn2\b/.test(s.c)||/\bcur\b/.test(s.c))&&s.v[OPEN_M]!=null&&s.v[OPEN_M-1]!=null;
+/* the chosen month's point: filled, or a ring around the hollow point when the month is still open */
+const selDot=(cx,cy,i)=>i===OPEN_M?`<circle class="mring" cx="${cx}" cy="${cy}" r="8.5"/><circle class="mdot open" cx="${cx}" cy="${cy}" r="4.5"/>`:`<circle class="mdot" cx="${cx}" cy="${cy}" r="5.5"/>`;
 const SHORT=v=>v.toFixed(1).replace('.',',');
 const pointVals=(v,cls,x,y,goal,pl,pr,top,bot,polys)=>{let g='';const last=v.map((n,k)=>n==null?-1:k).filter(k=>k>=0).pop();
   v.forEach((n,i)=>{if(n==null||i===last)return;const t=SHORT(n),w=labelW(t,6.1),px=x(i),py=y(n),a=px-w/2<pl?'start':px+w/2>pr?'end':'middle',X=a==='start'?px-3:a==='end'?px+3:px;
@@ -105,7 +108,7 @@ const pointVals=(v,cls,x,y,goal,pl,pr,top,bot,polys)=>{let g='';const last=v.map
     if(!S)return;polys.push(boxPoly(S,w,10));g+=`<text class="pv ${cls}" x="${S.x}" y="${S.y}" text-anchor="${S.a}">${t}</text>`;});return g;};
 /* the right gutter is as wide as the longest end label actually drawn there, so the plot runs to the card's edge */
 const endLabels=o=>(o.series||[]).filter(s=>(s.c||'ac').split(' ')[0]==='ac').map(s=>{const i=s.v.map((n,k)=>n==null?-1:k).filter(k=>k>=0).pop();return o.endFmt(s.v[i]);});
-const prOf=o=>{if(o.pr!=null)return o.pr;if(!o.endFmt)return 12;if(typeof o.endFmt!=='function'||!o.series)return (o.w||720)<600?52:72;const e=endLabels(o);return e.length?Math.ceil(Math.max(...e.map(t=>labelW(t,7))))+16:12;};
+const prOf=o=>{if(o.pr!=null)return o.pr;if(!o.endFmt)return 12;if(typeof o.endFmt!=='function'||!o.series)return (o.w||720)<600?52:72;const e=endLabels(o);return e.length?Math.ceil(Math.max(...e.map(t=>labelW(t,7))))+END_GAP+8:12;};
 /* a y domain that fits the data, the reference and last year, with a little room and round ticks; never far below the lowest value */
 const niceY=(vals,o={})=>{const lo0=Math.min(...vals),hi0=Math.max(...vals),pad=o.pad??0.3;let best=null;
   for(const st of [0.5,1,2,5,10,20,25,50]){let lo=Math.floor((lo0-pad)/st)*st,hi=Math.ceil((hi0+pad)/st)*st;if(o.cap!=null)hi=Math.min(hi,o.cap);const n=Math.round((hi-lo)/st);if(n>=3&&n<=6&&(!best||hi-lo<=best.max-best.min))best={min:lo,max:hi,ticks:Array.from({length:n+1},(_,k)=>+(lo+k*st).toFixed(2))};}
@@ -124,7 +127,7 @@ const line=(cats,vals,o={})=>{
   const L=[];
   if(o.endFmt){ser.forEach(s=>{const i=s.v.map((n,k)=>n==null?-1:k).filter(k=>k>=0).pop(),op=isOpenSeries(s,cats.length)&&i===OPEN_M;g+=`<circle class="edot ${s.c}${op?' open':''}" cx="${x(i)}" cy="${y(s.v[i])}" r="${op?4:3.5}">${op?`<title>${cats[i]} · ${OPEN_TXT}</title>`:''}</circle>`;if(s.c.split(' ')[0]!=='ac')return;const jc=judge(s.v[i],o.ref,o.lower);L.push({y:y(s.v[i]),t:o.endFmt(s.v[i]),c:'el '+s.c+jc});});
     if(o.ref!=null&&gut)L.push(refL(y(o.ref),o.refLabel,'gl',!nb));
-    stackLabels(L).forEach(l=>g+=drawL(l,W-pr+(nb?8:6)));
+    stackLabels(L).forEach(l=>g+=drawL(l,W-pr+END_GAP));
     if(nb){const polys=[...ser.map(s=>s.v.map((n,k)=>n==null?null:[x(k),y(n)]).filter(Boolean)),...(o.avoid||[])];if(o.ref!=null)polys.push([[pl,y(o.ref)],[W-pr,y(o.ref)]]);
       if(o.ref!=null&&!gut){const rx=o.refAt!=null?x(o.refAt):(o.refPos==='left')?pl+6:W-pr-4;polys.push(boxPoly({x:rx,y:y(o.ref)-(o.refDy??6),a:(o.refAt!=null||o.refPos==='left')?'start':'end'},labelW(o.refLabel)));}
       o.ticks.forEach(t=>polys.push({r:[0,y(t)-10,pl-10,y(t)+5]}));
@@ -1211,9 +1214,9 @@ const withUnit=(svg,unit,pl=48)=>svg.replace(/<svg class="chart" viewBox="0 0 (\
 const pinGeo=(pl,o)=>{const W=o.w,H=o.h,pb=26,pt=12,x=i=>pl+(W-pl-prOf(o))*i/(o.n-1),y=v=>pt+(H-pt-pb)*(1-(v-o.min)/(o.max-o.min));const px=x(o.at),py=y(o.v),lx=o.side==='left'?px-o.pw+14:Math.max(pl,Math.min(W-o.pw-4,px-o.pw/2)),ly=o.ly??pt+4;return {px,py,lx,ly};};
 /* a month chart that filters the list under it: the chosen month gets a band (the list's chip has the same tone), the hovered one a light band and a tip, every month a hit area that takes the keyboard */
 const monthLayer=(svg,o)=>{const W=o.w,H=o.h,pt=12,pl=o.pl,pr=prOf(o),n=o.v.length,st=(W-pl-pr)/(n-1),x=i=>pl+(W-pl-pr)*i/(n-1),y=v=>pt+(H-pt-26)*(1-(v-o.min)/(o.max-o.min));
-  const x0=i=>Math.max(pl-10,x(i)-st/2),x1=i=>Math.min(W-pr+10,x(i)+st/2),band=(i,c,tail)=>`<rect class="mband ${c}" x="${x0(i)}" width="${x1(i)-x0(i)}" y="${pt-10}" height="${(tail?H:H-2)-(pt-10)}" rx="${tail?0:8}"/>`;
+  const x0=i=>Math.max(pl-10,x(i)-st/2),x1=i=>Math.min(W-pr+4,x(i)+st/2),band=(i,c,tail)=>`<rect class="mband ${c}" x="${x0(i)}" width="${x1(i)-x0(i)}" y="${pt-10}" height="${(tail?H:H-2)-(pt-10)}" rx="${tail?0:8}"/>`;
   let back='',front='';
-  if(o.sel!=null){back+=band(o.sel,'sel',o.tail);front+=`<circle class="mdot" cx="${x(o.sel)}" cy="${y(o.v[o.sel])}" r="5.5"/>`;svg=svg.replace(`<text class="ax tk" x="${x(o.sel)}"`,`<text class="ax tk mon" x="${x(o.sel)}"`);}
+  if(o.sel!=null){back+=band(o.sel,'sel',o.tail);front+=selDot(x(o.sel),y(o.v[o.sel]),o.sel);svg=svg.replace(`<text class="ax tk" x="${x(o.sel)}"`,`<text class="ax tk mon" x="${x(o.sel)}"`);}
   if(o.hov!=null&&o.hov!==o.sel){const i=o.hov,tx=x(i)+290>W-pr?x(i)-286:x(i)+14;back+=band(i,'hov');front+=`<circle class="mdot hov" cx="${x(i)}" cy="${y(o.v[i])}" r="5"/><foreignObject x="${tx}" y="${Math.min(y(o.v[i])+10,H-150)}" width="272" height="150"><div class="ttip mtip">${o.tip(i)}</div></foreignObject>`;}
   if(o.foc!=null)front+=`<rect class="mfoc" x="${x0(o.foc)}" width="${x1(o.foc)-x0(o.foc)}" y="${pt-10}" height="${H-2-(pt-10)}" rx="8"/>`;
   o.v.forEach((v,i)=>front+=`<rect class="mhit" x="${x0(i)}" y="0" width="${x1(i)-x0(i)}" height="${H}" tabindex="0" role="button" aria-pressed="${o.sel===i}" aria-label="${o.aria(i)}" ${nh(o.link(i))}/>`);
@@ -1233,7 +1236,7 @@ const MONTH_NAME=['janeiro','fevereiro','março','abril','maio','junho','julho',
 const DM_ALL={t:'todas as transportadoras',o:'todas as oficinas',u:'todas as unidades',tipo:'todos os tipos'};
 const refAt=(ref,i)=>ref.find(z=>i>=z.a&&i<=z.b).v;
 const dmRange=(lines,ref)=>niceY([...lines.flatMap(l=>l.v),...(ref||[]).map(z=>z.v)],{cap:100});
-const dmSvg=o=>{const R0=dmRange(o.lines,o.ref),W=o.w,H=o.h,ph=o.ph,pl=ph?36:46,dmEnd=o.lines.filter(l=>l.c==='ac').map(l=>PCT(l.v[11])+'%'),pr=dmEnd.length?Math.ceil(Math.max(...dmEnd.map(t=>labelW(t,7))))+18:16,pt=22,pb=26,x=i=>pl+(W-pl-pr)*i/11,y=v=>pt+(H-pt-pb)*(1-(v-R0.min)/(R0.max-R0.min)),DMr=R0;
+const dmSvg=o=>{const R0=dmRange(o.lines,o.ref),W=o.w,H=o.h,ph=o.ph,pl=ph?36:46,dmEnd=o.lines.filter(l=>l.c==='ac').map(l=>PCT(l.v[11])+'%'),pr=dmEnd.length?Math.ceil(Math.max(...dmEnd.map(t=>labelW(t,7))))+END_GAP+8:16,pt=22,pb=26,x=i=>pl+(W-pl-pr)*i/11,y=v=>pt+(H-pt-pb)*(1-(v-R0.min)/(R0.max-R0.min)),DMr=R0;
   const path=v=>'M'+v.map((n,i)=>`${x(i).toFixed(1)} ${y(n).toFixed(1)}`).join(' L');
   const st=(W-pl-pr)/11,bx0=i=>Math.max(pl-10,x(i)-st/2),bx1=i=>Math.min(W-pr+4,x(i)+st/2);
   let g=o.sel!=null?`<rect class="mband sel" x="${bx0(o.sel)}" width="${bx1(o.sel)-bx0(o.sel)}" y="${pt-14}" height="${(o.tail?H:H-2)-(pt-14)}" rx="${o.tail?0:8}"/>`:'';DMr.ticks.forEach(t=>g+=`<line class="gr" x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${t}%</text>`);
@@ -1246,7 +1249,7 @@ const dmSvg=o=>{const R0=dmRange(o.lines,o.ref),W=o.w,H=o.h,ph=o.ph,pl=ph?36:46,
   o.lines.forEach(l=>{const op=l.c!=='n2';g+=`<path class="ln dm ${l.c}" d="${path(op?l.v.slice(0,OPEN_M):l.v)}"/>`;if(op)g+=`<path class="ln dm ${l.c} part" d="M${x(OPEN_M-1).toFixed(1)} ${y(l.v[OPEN_M-1]).toFixed(1)} L${x(OPEN_M).toFixed(1)} ${y(l.v[OPEN_M]).toFixed(1)}"/>`;});
   const fv=n=>n.toFixed(1).replace('.',',')+'%',goal=o.ref?o.ref[o.ref.length-1].v:null,L=o.lines.filter(l=>l.c==='ac').map(l=>({y:y(l.v[11]),t:fv(l.v[11]),c:'el '+l.c+judge(l.v[11],goal,false)}));
   o.lines.forEach(l=>g+=`<circle class="edot ${l.c}${l.c!=='n2'?' open':''}" cx="${x(11)}" cy="${y(l.v[11])}" r="${l.c!=='n2'?4:3.5}">${l.c!=='n2'?`<title>Dez · ${OPEN_TXT}</title>`:''}</circle>`);
-  stackLabels(L).forEach(l=>g+=drawL(l,W-pr+10));
+  stackLabels(L).forEach(l=>g+=drawL(l,W-pr+END_GAP));
   const polys=o.lines.map(l=>l.v.map((n,k)=>[x(k),y(n)]));
   if(o.ref){const R=o.ref,pts=[];R.forEach((z,k)=>{const x0=k===0?x(0):(x(z.a-1)+x(z.a))/2,x1=k===R.length-1?x(11):(x(z.b)+x(z.b+1))/2;pts.push([x0,y(z.v)],[x1,y(z.v)]);});polys.push(pts);
     if(R.length>1&&!ph)polys.push(boxPoly({x:x(0),y:y(R[0].v)-7,a:'start'},labelW(`${o.refName} ${R[0].v}% até ${MONTH_NAME[R[0].b]}`)));const lz=R[R.length-1],mZ=(o.lines.find(l=>l.c==='ac')||o.lines[o.lines.length-1]).v[R.length>1?lz.a:0];polys.push(boxPoly({x:R.length>1?(x(lz.a-1)+x(lz.a))/2+4:x(0),y:mZ>lz.v?y(lz.v)+15:y(lz.v)-7,a:'start'},labelW(`${o.refName} ${lz.v}%`)));}
@@ -1255,7 +1258,7 @@ const dmSvg=o=>{const R0=dmRange(o.lines,o.ref),W=o.w,H=o.h,ph=o.ph,pl=ph?36:46,
       const up=[{x:X,y:py-8,a},{x:X,y:py-16,a}],dn=[{x:X,y:py+16,a},{x:X,y:py+24,a}],c=(gy(i)!=null&&n<gy(i)?[...dn,...up]:[...up,...dn]).filter(k=>k.y-10>=pt-12&&k.y<=H-pb-2),S=freeSpot(c,w,polys,10);
       if(!S)return;polys.push(boxPoly(S,w,10));g+=`<text class="pv ${l.c}" x="${S.x}" y="${S.y}" text-anchor="${S.a}">${t}</text>`;});});
   if(o.tipAt!=null)o.lines.forEach(l=>{if(l.c!=='n2')g+=`<circle class="dmdot ${l.c}" cx="${x(o.tipAt)}" cy="${y(l.v[o.tipAt])}" r="4"/>`;});
-  if(o.sel!=null){const l=o.lines[o.lines.length-1];g+=`<circle class="mdot" cx="${x(o.sel)}" cy="${y(l.v[o.sel])}" r="5.5"/>`;}
+  if(o.sel!=null){const l=o.lines[o.lines.length-1];g+=selDot(x(o.sel),y(l.v[o.sel]),o.sel);}
   if(o.link)M12.forEach((m,i)=>g+=`<rect class="mhit" x="${bx0(i)}" y="0" width="${bx1(i)-bx0(i)}" height="${H}" tabindex="0" role="button" aria-pressed="${o.sel===i}" aria-label="${MONTH_NAME[i]}${i===OPEN_M?', '+OPEN_TXT:''}, ${PCT(o.lines[o.lines.length-1].v[i])}%" data-tip="${o.sel===i?'Clicar de novo mostra o ano todo':`${i===OPEN_M?`Dez · ${OPEN_TXT}. `:''}Clicar mostra as paradas de ${MONTH_NAME[i]}`}" ${nh(o.link(i))}/>`);
   return {svg:`<svg class="chart dmc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria}">${g}</svg>`,xp:x(o.tipAt??0)/W*100,yp:y(92.2)/H*100,bx:x(o.sel??0)/W};};
 const dmK=(c,t)=>`<span><i class="dmk ${c}"></i>${t}</span>`;
