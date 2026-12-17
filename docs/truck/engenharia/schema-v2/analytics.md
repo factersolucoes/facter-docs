@@ -150,40 +150,40 @@ Medido em 17/12/2026 num banco local separado (`facter_truck_v2_load`), com `pnp
 - **Limite de memória:** `pnpm worker` e `pnpm analytics:rebuild` rodam com `--max-old-space-size=768`; o container do worker deve subir com limite de 1 GB (ainda não há manifesto de produção; vale quando ele nascer, ADR-012). O heap medido fica abaixo de 250 MB e o RSS abaixo de 500 MB.
 - **Travas no CI:** `intl-format.spec.ts` falha se `Intl.DateTimeFormat`, `NumberFormat` ou outro formatador for criado fora de `intl-format.ts`, e se 100 mil instantes crescerem a memória mais de 64 MB (um formatador por chamada crescia 1,3 GB); `facts-rebuild.spec.ts` reconstrói um ano de 40 ativos parados todo dia e falha se o processo crescer mais de 256 MB (hoje ~135 MB; com um formatador por instante, ~400 MB), e prova o recomeço do ponto e a recusa da segunda execução.
 - **Armazenamento do modelo de leitura:** 274 MB para 700 ativos × 25 meses (`asset_day_facts` 167 MB, `asset_day_failures` 37 MB, `fleet_day_rollup` 28 MB, `part_stock_days` 19 MB, `asset_day_part_waits` 13 MB, o resto abaixo de 6 MB). Cada página de 25 veículos da reconstrução regrava o `fleet_day_rollup` do período: depois de reconstruir tudo a tabela fica com ~17× o tamanho até o `vacuum` devolver o espaço (481 MB antes do `vacuum full`). Dá para reconstruir o rollup uma vez só no fim, se a reconstrução virar rotina.
-- **p95 das leituras** (ms, 10 chamadas com o banco tirado do cache do Postgres e 30 com ele quente; API local, Postgres 17):
+- **p95 das leituras** (ms, de 10 a 20 chamadas com o banco tirado do cache do Postgres e 30 com ele quente; API local com o código de 17/12 depois das correções abaixo, Postgres 17):
 
 | Leitura | Frio | Quente | Meta |
 | --- | --- | --- | --- |
-| Resumo, este mês | 73 | 50 | 300 |
-| Resumo, 12 meses | 116 | 102 | 300 |
-| Resumo, este ano, só parceiros | 92 | 77 | 300 |
-| Resumo, base e tipo | 28 | 14 | 300 |
-| Disponibilidade por transportadora | 10 | 8 | 300 |
-| Disponibilidade por base, 12 meses | 70 | 68 | 300 |
-| Disponibilidade de uma transportadora | 17 | 14 | 300 |
-| Parados agora (lista) | 8 | 7 | 200 |
-| Parados de uma transportadora | 5 | 4 | 200 |
-| Confiabilidade | 56 | 36 | 300 |
-| Confiabilidade, 12 meses por tipo | 119 | 70 | 300 |
-| Ativos com falha, 12 meses (lista) | 31 | 30 | 200 |
-| Falhas, 12 meses (lista) | 118 | 110 | 200 |
-| Renovação | 19 | 15 | 300 |
-| Acima da idade de renovação (lista) | 16 | 13 | 200 |
-| Utilização | 32 | 28 | 300 |
-| Utilização, 12 meses | 78 | 56 | 300 |
-| Ficha, 30 dias | 61 | 48 | 100 |
-| Ficha, 12 meses | 47 | 44 | 100 |
-| Paradas da ficha, 12 meses | 9 | 5 | 200 |
-| Faltas, 30 dias | 12 | 6 | 300 |
-| Faltas, 12 meses | 44 | 40 | 300 |
-| Lista de faltas, 12 meses | 58 | 50 | 200 |
-| Lista de faltas de uma peça | 60 | 38 | 200 |
-| Metas | 6 | 2 | 300 |
-| Precisa de atenção e Em andamento | 5 | 4 | 300 |
-| Ver por quê (resumo, ativos, OS, esperas, sistemas) | 10 | 5 | 300 |
+| Resumo, este mês | 35 | 30 | 300 |
+| Resumo, 12 meses | 50 | 48 | 300 |
+| Resumo, este ano, só parceiros | 53 | 71 | 300 |
+| Resumo, base e tipo | 19 | 17 | 300 |
+| Disponibilidade por transportadora | 29 | 7 | 300 |
+| Disponibilidade por base, 12 meses | 45 | 68 | 300 |
+| Disponibilidade de uma transportadora | 14 | 13 | 300 |
+| Parados agora (lista) | 13 | 4 | 200 |
+| Parados de uma transportadora | 4 | 4 | 200 |
+| Confiabilidade | 53 | 26 | 300 |
+| Confiabilidade, 12 meses por tipo | 63 | 57 | 300 |
+| Ativos com falha, 12 meses (lista) | 42 | 21 | 200 |
+| Falhas, 12 meses (lista) | 103 | 51 | 200 |
+| Renovação | 15 | 12 | 300 |
+| Acima da idade de renovação (lista) | 11 | 11 | 200 |
+| Utilização | 22 | 16 | 300 |
+| Utilização, 12 meses | 58 | 42 | 300 |
+| Ficha, 30 dias | 39 | 34 | 100 |
+| Ficha, 12 meses | 36 | 40 | 100 |
+| Paradas da ficha, 12 meses | 11 | 5 | 200 |
+| Faltas, 30 dias | 18 | 6 | 300 |
+| Faltas, 12 meses | 30 | 25 | 300 |
+| Lista de faltas, 12 meses | 53 | 46 | 200 |
+| Lista de faltas de uma peça | 23 | 22 | 200 |
+| Metas | 13 | 3 | 300 |
+| Precisa de atenção e Em andamento | 8 | 4 | 300 |
+| Ver por quê (resumo, ativos, OS, esperas, sistemas) | 14 | 5 | 300 |
 
 - **O que estava acima da meta e mudou:** Confiabilidade em 12 meses (316 ms frio) e a lista de ativos com falha (151 ms) contavam as falhas juntando `asset_day_facts` mesmo sem recorte; a FK de `asset_day_failures` para o dia já garante a linha, então a junção só entra quando o recorte lê colunas do dia. Teste em `assets-analysis.query-plans.spec.ts`.
-- **Faltas no CI:** a página de 12 meses passou de 300 ms no CI (316 ms) com SQL rápido (~19 ms frio): o tempo era do Node lendo ~12,8 mil linhas de pausa × veículo e os itens por uma lista de milhares de ids. A página agora lê as faltas já contadas por peça, depósito e dia (`shortageGroups`) e os totais por tipo e ativos únicos (`shortageTotals`) no banco; p95 frio local de ~98 para ~25 ms. A lista e a ficha seguem lendo as faltas uma a uma (`shortagesOf`); `part-shortages.http.spec.ts` confere que página e lista contam as mesmas faltas e minutos em seis recortes.
+- **Faltas no CI:** a página de 12 meses passou de 300 ms no CI (316 ms) com SQL rápido (~19 ms frio): o tempo era do Node lendo ~12,8 mil linhas de pausa × veículo e os itens por uma lista de milhares de ids. A página agora lê as faltas já contadas por peça, depósito e dia (`shortageGroups`) e os totais por tipo e ativos únicos (`shortageTotals`); a lista é ordenada, dividida entre as peças da mesma pausa, arredondada pelo maior resto e paginada no banco (`shortageList`), e só a página sai do Postgres. No teste de carga do CI (12,8 mil pausas num ano) a página caiu de ~98 para ~25 ms locais; a lista fica em ~70 ms de SQL. `part-shortages.http.spec.ts` percorre a lista página a página contra as regras de `domain/shortages.ts` (`shortagesOf`, `splitShared`, `listOrder`, `apportionDays`, que a ficha ainda usa) e confere que página e lista somam as mesmas faltas, minutos e dias. Os testes de plano agora leem também consultas que começam com `with`.
 - **Acessos:** `analytics-access.http.spec.ts` varre as rotas `GET /analytics` do `RouteAccessAudit` (toda rota nova entra na lista ou o teste falha), confere que sem `cost.view` nenhum campo de dinheiro sai em nenhuma delas e que um leitor de uma base só não recebe ativo, nem base, nem ficha de fora dela (o quadro de metas lista as bases da organização). Nenhum papel padrão tem `indicator.view` sem `cost.view`: o "gestor sem custo" só existe em papel criado pela empresa.
 - **E2E (`apps/web/e2e/analytics.e2e.ts`, notebook e celular):** gestor do resumo aos filtros e Limpar, disponibilidade por transportadora, ficha, Faltas a partir da ficha e volta; Confiabilidade em tabela; leitor de uma base só vê a base dele e não abre a ficha de outra.
 
