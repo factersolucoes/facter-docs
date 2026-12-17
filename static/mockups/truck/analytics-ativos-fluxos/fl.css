@@ -1311,8 +1311,8 @@ html.navm .page{display:none}
 .tpl.w{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
 .fidsys{font-weight:500;white-space:nowrap}
 /* the identity opens the KPI island: equal columns, one baseline for the numbers, comparisons of at most two lines */
-.fidb{position:relative;display:grid;grid-template-columns:minmax(310px,1.2fr) repeat(3,minmax(0,1fr));column-gap:28px;align-items:start;margin-bottom:20px;padding:22px 24px}
-.fidb.n2{grid-template-columns:minmax(310px,1.2fr) repeat(2,minmax(0,1fr))}
+.fidb{position:relative;display:grid;grid-template-columns:minmax(310px,2.1fr) repeat(3,minmax(0,1fr));column-gap:28px;align-items:start;margin-bottom:20px;padding:22px 24px}
+.fidb.n2{grid-template-columns:minmax(310px,2.1fr) repeat(2,minmax(0,1fr))}
 .fidb:not(.ph) .mc{padding-top:30px}
 .tpl{height:auto;min-height:28px;padding:4px 12px;box-sizing:border-box}
 .fidb>.fidsys{position:absolute;top:20px;right:24px}
@@ -1337,3 +1337,7 @@ html.navm .page{display:none}
 .fidtop{display:flex;align-items:center;justify-content:space-between;gap:12px;align-self:stretch}
 .fidid .fidm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .fidb.ph .fidid .fidm{white-space:normal}
+/* the status and what to open about it, on one line; the link drops under the pill when it does not fit */
+.fidst{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.fidst .fidsys{font-size:13px}
+.fidb:not(.ph) .mc{padding-top:0}

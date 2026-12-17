@@ -1697,11 +1697,11 @@ const fichaScreen=(r,dev,st)=>{const pl=r.p.get('pl')||'SUZ4E21',ph=dev==='phone
   const main=pl==='SUZ4E21';const sys=nbtn('Abrir no sistema',nv(`sistema?pl=${pl}`),{grey:1,sm:1,ic:'arrow-square-out'});
   /* who the asset is opens the KPI island; the plate is also the top bar title. The link names where it goes */
   const stt=r.p.get('stt')||(row.dias?'stop':'run'),os=row.os||'48213';
-  const STAT={run:['ok','check-circle','Rodando'],stop:['d','hourglass-medium',`Parado há ${row.dias||9} dias · ${/^Esperando/.test(row.mot||'Esperando')?'esperando peça':row.mot.toLowerCase()}`],maint:['w','wrench',`Em manutenção · OS ${os}`]}[stt];
+  const STAT={run:['ok','check-circle','Rodando'],stop:['d','hourglass-medium',`Parado há ${row.dias||9} dias · ${/^Esperando/.test(row.mot||'Esperando')?'esperando peça':row.mot.toLowerCase()}`],maint:['w','wrench','Em manutenção']}[stt];
   const pill=`<span class="tpl ${STAT[0]}">${I(STAT[1],'s14')}${STAT[2]}</span>`;
   const age=2026-(+row.ano),renewAt=12,near=renewAt-age<=1&&renewAt-age>=0,ageT=`<span class="fltip chip ${near?'t-wait':'t-none'} fidage" data-tip="Renovar aos ${renewAt}, pela política do ${row.tipo.toLowerCase()}">${age} ${age===1?'ano':'anos'}${near?` · renova em ${(+row.ano)+renewAt}`:''}</span>`;
   const meta=`${row.tipo} ${row.ano} · ${row.u} · ${row.t}`;
-  const sysL=stt==='run'?`<span class="lk fidsys" ${nv(`sistema?pl=${pl}`)}>Ver o veículo${I('caret-right','s12')}</span>`:`<span class="lk fidsys" ${nv(`sistema?pl=${pl}&os=${os}`)}>Ver a OS ${os}${I('caret-right','s12')}</span>`;
+  const sysL=stt==='run'?'':`<span class="lk fidsys" ${nv(`sistema?pl=${pl}&os=${os}`)}>Ver a OS ${os}${I('caret-right','s12')}</span>`;
   const mS=(r.p.get('m')??r.p.get('mes'))!=null?+(r.p.get('m')??r.p.get('mes')):null,mH=r.p.get('hv')!=null?+r.p.get('hv'):null,mF=r.p.get('foc')!=null?+r.p.get('foc'):null,vB=r.p.get('vx')==='b';
   const fo={w:ph?360:1120,h:ph?200:240,min:20,max:100,ticks:[20,40,60,80,100],fy:t=>t+'%',endFmt:PCTV,series:[{v:SUZ12,c:'ac'},{v:D26,c:'n2 cur'}],ref:CTR[row.t]||FLEET_GOAL,refLabel:CTR[row.t]?`Contrato ${CTR[row.t]}%`:`Meta ${FLEET_GOAL}%`,refPos:ph?'left':null},po={endFmt:1,pr:prOf(fo),w:fo.w,h:fo.h,n:12,min:20,max:100,at:9,v:SUZ12[9],pw:ph?236:320,t:ph?'2 paradas por lona':'2 paradas por lona de freio desde outubro',ly:ph?100:110,side:'left'};
   const MN=i=>MONTH_NAME[i],MC=i=>MN(i)[0].toUpperCase()+MN(i).slice(1),go=i=>withP(r,{m:mS===i?null:String(i),hv:null,foc:null}),clear=withP(r,{m:null,hv:null,foc:null});
@@ -1719,7 +1719,7 @@ const fichaScreen=(r,dev,st)=>{const pl=r.p.get('pl')||'SUZ4E21',ph=dev==='phone
     k,blocks:[{t:`Disponibilidade do ${pl}`,w:()=>`<div class="lgd"><span><i class="lnk ac"></i>${pl}</span><span><i class="lnk mu"></i>Média de todos os ativos</span></div>`+ch,p:()=>`<div class="lgd"><span><i class="lnk ac"></i>${pl}</span><span><i class="lnk mu"></i>Média de todos os ativos</span></div>`+ch,table:!ph},{raw:1,w:()=>listCard(0),p:()=>listCard(1)}],
     rel:[['pecas?t=Rota Verde&lona=1','Faltas · Peças e estoque','Lona de freio faltou 6 vezes em Água Clara','a peça que parou este ativo','fall'],['conf','Confiabilidade','Freio dos rodotrens 2017 lidera as panes','as falhas que param os ativos','kef'],['disp','Disponibilidade','Disponibilidade em 91,4%, abaixo da meta de 93%','a disponibilidade de todos os ativos','dotplot']]};
   if(st==='primeiro'){o.c=['TRK5A10 está na frota há 3 semanas','Disponibilidade e paradas aparecem desde o primeiro dia, custo por km com 30 dias'];o.k=[k[0],k[1]];o.blocks=[];}
-  o.top=`<div class="isl p fidb n${o.k.length} ${ph?'ph':''}">${sysL}<div class="fidid"><div class="fidtop"><b class="fidpl">${pl}</b>${ageT}</div><span class="fidm" title="${meta}">${meta}</span>${pill}</div>${o.k.map(m=>mcard(m)).join('')}</div>`;o.k=null;
+  o.top=`<div class="isl p fidb n${o.k.length} ${ph?'ph':''}"><div class="fidid"><div class="fidtop"><b class="fidpl">${pl}</b>${ageT}</div><span class="fidm" title="${meta}">${meta}</span><div class="fidst">${pill}${sysL}</div></div>${o.k.map(m=>mcard(m)).join('')}</div>`;o.k=null;
   return ph?pageP({...o,noTitle:1},r,st==='perm'?'ok':st):pageW({...o,fb:fbA(null,null,'12 meses até hoje'),noTitle:1},r,st==='perm'?'ok':st);};
 
 /* ---------- Handoff to Peças e estoque: the filter goes along and back returns to the same state ---------- */
