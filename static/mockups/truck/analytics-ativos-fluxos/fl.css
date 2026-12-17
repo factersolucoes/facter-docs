@@ -1378,3 +1378,4 @@ html.navm .page{display:none}
 .fqn{font-variant-numeric:tabular-nums;color:hsl(var(--muted-foreground));text-align:right}
 .fqo.zero .fql{color:hsl(var(--muted-foreground))}
 .fqo.on.zero .fql{color:hsl(var(--primary))}
+.nrh{margin:-6px 0 0;font-size:14px;color:hsl(var(--muted-foreground))}
