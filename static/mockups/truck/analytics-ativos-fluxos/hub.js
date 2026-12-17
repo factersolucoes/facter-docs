@@ -1184,15 +1184,15 @@ const dmSvg=o=>{const W=o.w,H=o.h,ph=o.ph,pl=ph?36:46,pr=ph?58:100,pt=22,pb=26,x
   if(o.tipAt!=null)g+=`<line class="xh" x1="${x(o.tipAt)}" x2="${x(o.tipAt)}" y1="${pt}" y2="${H-pb}"/>`;
   if(o.ref){const R=o.ref;let d='';R.forEach((z,k)=>{const x0=k===0?x(0):(x(z.a-1)+x(z.a))/2,x1=k===R.length-1?x(11):(x(z.b)+x(z.b+1))/2;d+=(k===0?`M${x0} ${y(z.v)}`:` V${y(z.v)}`)+` H${x1}`;});
     g+=`<path class="dmref" d="${d}"/>`;const last=R[R.length-1];
-    g+=ph?`<text class="gl" x="${W-pr+8}" y="${y(last.v)-3}"><tspan>${o.refName}</tspan><tspan x="${W-pr+8}" dy="14">${last.v}%</tspan></text>`:`<text class="gl" x="${W-pr+10}" y="${y(last.v)+4}">${o.refName} ${last.v}%</text>`;
-    if(R.length>1&&!ph){const f=R[0];g+=`<text class="gl dmold" x="${x(0)}" y="${y(f.v)-7}">${o.refName} ${f.v}% até ${MONTH_NAME[f.b]}</text>`;}}
+    g+=ph?`<text class="gl dmrl" x="${W-pr+8}" y="${y(last.v)-3}"><tspan>${o.refName}</tspan><tspan x="${W-pr+8}" dy="14">${last.v}%</tspan></text>`:`<text class="gl dmrl" x="${W-pr+10}" y="${y(last.v)+4}">${o.refName} ${last.v}%</text>`;
+    if(R.length>1&&!ph){const f=R[0];g+=`<text class="gl dmrl" x="${x(0)}" y="${y(f.v)-7}">${o.refName} ${f.v}% até ${MONTH_NAME[f.b]}</text>`;}}
   o.lines.forEach(l=>{g+=`<path class="ln dm ${l.c}" d="${path(l.v)}"/>`;});
   const top=o.lines[o.lines.length-1];g+=`<circle class="dmdot ${top.c}" cx="${x(11)}" cy="${y(top.v[11])}" r="4"/>`;
   if(o.tipAt!=null)o.lines.forEach(l=>{if(l.c!=='n2')g+=`<circle class="dmdot ${l.c}" cx="${x(o.tipAt)}" cy="${y(l.v[o.tipAt])}" r="4"/>`;});
   return {svg:`<svg class="chart dmc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria}">${g}</svg>`,xp:x(o.tipAt??0)/W*100,yp:y(92.2)/H*100};};
 const dmK=(c,t)=>`<span><i class="dmk ${c}"></i>${t}</span>`;
 /* the chart block: title, the x that goes back to the cut, legend and the chart, or the bullet when the row has fewer than 3 months */
-const dmBlock=(r,by,ph)=>{const sel=r.p.get('sel'),all=DM_ALL[by],ALL=all[0].toUpperCase()+all.slice(1);const W=ph?360:1120,H=ph?230:300;
+const dmBlock=(r,by,ph,gr)=>{const sel=r.p.get('sel'),all=DM_ALL[by],ALL=all[0].toUpperCase()+all.slice(1);const W=ph?360:1120,H=ph?230:300;
   const back=sel?`<span class="dmx" role="button" aria-label="Tirar ${sel} do gráfico" title="Voltar para ${all}" ${nh(withP(r,{sel:null,mt:null}))}>${I('x','s14')}</span>`:'';
   const title=sel?`<span class="dmt">${sel} contra o geral${back}</span>`:`Disponibilidade de ${all}`;
   if(sel==='Auto Center Selvíria'){const pos=v=>((v-DM.min)/(DM.max-DM.min)*100).toFixed(1);
@@ -1204,13 +1204,19 @@ const dmBlock=(r,by,ph)=>{const sel=r.p.get('sel'),all=DM_ALL[by],ALL=all[0].toU
       <p class="kbuln">A linha mês a mês aparece com 3 meses de dados. A Auto Center Selvíria entrou em novembro</p></div>`};}
   if(sel==='Agregado João Batista'){const c=dmSvg({w:W,h:H,ph,lines:[{v:D26,c:'gen'}],aria:`Disponibilidade de ${all} por mês`});
     return {t:title,body:`<div class="lgd dmlgd">${dmK('gen',`${ALL}, 2026`)}</div><div class="dmw">${c.svg}<div class="dmnone"><b>Sem disponibilidade do Agregado João Batista nos últimos 12 meses</b><span>O contrato começou em 14/12. A linha aparece no primeiro mês com horas contadas</span></div></div>`};}
-  const row=sel&&DM_ROWS[sel];const mt=r.p.get('mt')!=null?+r.p.get('mt'):null;
-  if(!row){const c=dmSvg({w:W,h:H,ph,ref:[{a:0,b:11,v:FLEET_GOAL}],refName:'Meta geral',lines:[{v:D25,c:'n2'},{v:D26,c:'ac'}],aria:`Disponibilidade de ${all} por mês, 2026 e 2025, contra a meta geral de 93%`});
+  const mt=r.p.get('mt')!=null?+r.p.get('mt'):null;
+  if(!sel){const c=dmSvg({w:W,h:H,ph,ref:[{a:0,b:11,v:FLEET_GOAL}],refName:'Meta geral',lines:[{v:D25,c:'n2'},{v:D26,c:'ac'}],aria:`Disponibilidade de ${all} por mês, 2026 e 2025, contra a meta geral de 93%`});
     return {t:title,body:`<div class="lgd dmlgd">${dmK('ac','2026')}${dmK('n2','2025')}</div><div class="dmw">${c.svg}</div>`};}
-  const c=dmSvg({w:W,h:H,ph,ref:row.ref,refName:'Contrato',tipAt:mt,lines:[{v:D26,c:'gen'},{v:row.ly,c:'n2'},{v:row.v,c:'ac'}],aria:`Disponibilidade de ${sel} por mês contra ${all}`});
-  let tip='';if(mt!=null){const v=row.v[mt],rv=refAt(row.ref,mt),d=v-rv,f=n=>n.toFixed(1).replace('.',','),o={h:`${sel} · ${MONTH_NAME[mt]}`,v:f(v)+'%',pill:[(d<0?'−':'+')+f(Math.abs(d))+' p.p.',d<0?'d':'s'],ref:`Contrato em ${MONTH_NAME[mt]}: ${rv}%`,rows:[['ly','2025',f(row.ly[mt])+'%'],['gen',ALL,f(D26[mt])+'%']]};
+  const row=dmRow(gr.find(x=>x.l===sel));if(!row)return {t:title,body:''};
+  const refName=row.own?'Contrato':'Meta geral',now=row.ref[row.ref.length-1].v;
+  const c=dmSvg({w:W,h:H,ph,ref:row.ref,refName,tipAt:mt,lines:[{v:D26,c:'gen'},{v:row.v,c:'ac'}],aria:`Disponibilidade de ${sel} por mês contra ${all} e ${refName.toLowerCase()} de ${now}%`});
+  let tip='';if(mt!=null){const v=row.v[mt],rv=refAt(row.ref,mt),d=v-rv,f=n=>n.toFixed(1).replace('.',','),z=f(Math.abs(d))==='0,0',o={h:`${sel} · ${MONTH_NAME[mt]}`,v:f(v)+'%',pill:[z?'0,0 p.p.':(d<0?'−':'+')+f(Math.abs(d))+' p.p.',z?'n':d<0?'d':'s'],ref:`${refName} em ${MONTH_NAME[mt]}: ${rv}%`,rows:[['gen',ALL,f(D26[mt])+'%']].concat(row.ly?[['ly',`${sel} em 2025`,f(row.ly[mt])+'%']]:[])};
     tip=ph?ctipP(o):`<div class="dmtip" style="left:calc(${c.xp.toFixed(1)}% - 14px);top:${c.yp.toFixed(1)}%">${ttip(o,'at')}</div>`;}
-  return {t:title,body:`<div class="lgd dmlgd">${dmK('ac',`${sel}, 2026`)}${dmK('n2',`${sel}, 2025`)}${dmK('gen',`${ALL}, 2026`)}</div><div class="dmw">${c.svg}${ph?'':tip}</div>${ph?tip:''}`};};
+  return {t:title,body:`<div class="lgd dmlgd">${dmK('ac',sel)}${dmK('gen',ALL)}${dmK('ref',`${refName} ${now}%`)}</div><div class="dmw">${c.svg}${ph?'':tip}</div>${ph?tip:''}`};};
+/* any row: its own months (made-up demo shape ending at the row's value and 2025), its contract or the fleet goal */
+const dmRow=x=>{if(!x)return null;const k=DM_ROWS[x.l];if(k)return {...k,own:x.own};
+  const bend=(base,end)=>base.map((d,i)=>+(d+(end-base[11])*(0.3+0.7*i/11)).toFixed(1));
+  return {v:bend(D26,x.v),ly:x.ly!=null?bend(D25,x.ly):null,ref:[{a:0,b:11,v:x.g}],own:x.own};};
 
 /* ---------- Disponibilidade ---------- */
 const DREL=[['conf','Confiabilidade','18.400 km entre falhas, contra a meta de 20 mil km','as falhas que param os ativos','kef'],['idade','Idade e renovação','29 ativos passaram da idade de renovação','o efeito da idade na disponibilidade','age'],['tam','Utilização e tamanho da frota','Km por ativo e reserva de cada unidade','a reserva que cobre parado','dotplot']];
@@ -1227,7 +1233,7 @@ const dispO=(r,dev)=>{const by=r.p.get('by')||'t',ph=dev==='phone';
   const sel=r.p.get('sel'),pick=l=>withP(r,{sel:l===sel?null:l,mt:null});
   const NOD=sel==='Agregado João Batista'?`<div class="gbr clk on"><span class="gpl">Agregado João Batista</span><span class="gbt"><s></s><em class="dmnd">Sem horas no período</em></span><span class="gbv">Sem dado · contrato 90%</span><span></span></div>`:'';
   const dirW=ph1=>rankB(gr,{span:ph1?12:8,ph:ph1,tip:ph1?null:r.p.get('tip'),pick,sel,extra:NOD});
-  const dm=ph1=>dmBlock(r,by,ph1);
+  const dm=ph1=>dmBlock(r,by,ph1,gr);
   const below=gr.filter(x=>x.v<x.g),worst=[...gr].sort((a,b)=>(a.v-a.g)-(b.v-b.g))[0];
   const belowK={n:{o:'Oficinas abaixo do contrato',u:'Unidades abaixo da meta geral',tipo:'Tipos abaixo da meta geral'}[by],v:String(below.length),u:`de ${gr.length}`,j:below.length?['d',`${worst.l}, ${PCT(worst.g-worst.v)} p.p. abaixo ${worst.own?'do':'da'} ${refOf(worst)}`]:['m','Nenhuma abaixo'],def:'',alt:[]};
   const lgdTxt=ofi?'Contrato de cada oficina':own?'Contrato de cada transportadora':'Meta geral 93%';

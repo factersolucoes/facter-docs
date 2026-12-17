@@ -1042,8 +1042,10 @@ html.navm .page{display:none}
 .chart .ln.dm.ac{stroke-width:2.6}
 .chart .ln.dm.n2{stroke-width:1.8;stroke-dasharray:5 4}
 .chart .ln.dm.gen{stroke:hsl(var(--muted-foreground)/.45);stroke-width:2}
-.chart .dmref{fill:none;stroke:hsl(var(--foreground)/.6);stroke-width:1.5;stroke-dasharray:5 4}
-.chart .dmold{fill:hsl(var(--muted-foreground));font-weight:500}
+.chart .dmref{fill:none;stroke:hsl(var(--foreground)/.7);stroke-width:1.5;stroke-dasharray:5 4}
+.chart .dmrl{fill:hsl(var(--foreground)/.7)}
+.dmk.ref{border-top:1.5px dashed hsl(var(--foreground)/.7)}
+.tt-sw.ly{background:hsl(var(--muted-foreground)/.55)}
 .chart .dmdot{stroke:hsl(var(--card));stroke-width:2}
 .chart .dmdot.ac{fill:var(--ac)}
 .chart .dmdot.gen{fill:hsl(var(--muted-foreground)/.7)}
