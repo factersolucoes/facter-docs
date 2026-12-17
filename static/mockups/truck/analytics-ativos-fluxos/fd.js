@@ -31,7 +31,7 @@ const D={multi:2,per:'Este mês',days:'1 a 17 de dezembro',n:8,ly:3,assets:6,fle
 /* 12 months: 31 failures, enough to compare groups; the list pages by cursor */
 const Y={multi:10,per:'Últimos 12 meses',days:'nos últimos 12 meses',n:31,ly:19,assets:14,fleet:22,
   comp:[['Lona de freio',19],['Tambor',8],['Sem componente na OS',4,'A OS registrou só o sistema Freio, sem o componente']],
-  rep:'<b>3 ativos</b> têm 12 das 31 falhas · <b>6</b> voltaram em menos de 30 dias',
+  rep:'<b>10 ativos</b> têm 27 das 31 falhas · <b>6</b> voltaram em menos de 30 dias',
   by:[['Transportadora Rota Sul',14,4],['Agregado João Batista',7,2],['Frota própria',10,16]],
   rows:[
     {pl:'RKE7C31',m:'Cavalo 2016',t:'Transportadora Rota Sul',n:5,c:'Lona 4 e tambor 1',rep:'A lona voltou 3 vezes',km:9200,now:['d','Parado, esperando lona','package'],faltas:1},
