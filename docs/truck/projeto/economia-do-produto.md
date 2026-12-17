@@ -73,6 +73,7 @@ O Analytics roda no worker que já existe (sem instância nova) e guarda uma lin
 | Processamento do drain | Cada fato recalcula os dias que toca (algumas dezenas de dias de placa); o job de relógio recalcula a frota uma vez por dia e os parados a cada 15 min (~96 × parados/dia) | Cabe no worker de 1 CPU até ~10 mil placas; acima disso, um segundo worker (+US$ 25/mês) |
 | Reconstrução (`analytics:rebuild`) | Ao trocar a regra de disponibilidade: 3.000 placas × 365 dias em lotes de 775 dias de placa | Minutos, uma vez; sem custo extra |
 | Medido em carga (4.1.14) | 700 ativos × 25 meses, 100 mil OS: modelo de leitura com 274 MB (≈ 0,19 GB por 1.000 placas-ano); reconstrução completa em 219 s com pico de 494 MB de memória | Na Suzano nacional (~3.000 placas): ~0,6 GB por ano e ~8 min para reconstruir um ano, dentro da infra fixa |
+| Exportar planilha (XLSX em stream, 4.1.8) | Teto de 10 mil linhas por pedido; a ordem é lida uma vez e os detalhes em blocos de 500. Medido com 10 mil ativos: 0,5 s, arquivo de 631 KB e +49 MB de pico de memória na API | Dentro da API de 2 GB; arquivo maior espera os relatórios em segundo plano |
 | Reconstrução completa em produção | Só em migration que muda o cálculo do dia, carga inicial de quem já tem histórico ou correção; a troca de regra usa o drain incremental. Por lote, com ponto de retomada e uma execução por organização | 100 mil OS (700 ativos × 25 meses): ~4 min de 1 CPU e até 0,5 GB de memória no worker de 1 GB que já existe; sem instância nova |
 
 ## Quanto custa operar

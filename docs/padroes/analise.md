@@ -315,6 +315,7 @@ O nome técnico nunca aparece na tela; aparece a pergunta que a técnica respond
   - uma linha por fato, sem célula mesclada, com o total só na aba de resumo;
   - a mesma permissão do sistema.
 - **Relatório sai em XLSX; dado cru, em CSV** (pronto para o Excel em português). Arquivo grande é gerado em segundo plano, e o link chega quando fica pronto.
+- **"Exportar planilha" de uma página sai do servidor, num lugar só:** a página manda os mesmos filtros da tela e a API escreve o XLSX em stream (ExcelJS `WorkbookWriter`), lendo em blocos de 500 linhas e com teto de 10 mil linhas (acima disso, `EXPORT_TOO_LARGE`, que a tela traduz como pedido de recorte menor). A permissão e o alcance de base são os da lista, e o texto do arquivo vem de um arquivo de tradução por idioma (`Accept-Language`). Por quê: o mesmo motor e as mesmas definições da tela, e memória que não cresce com o cliente (10 mil linhas: 0,5 s e +49 MB de pico). Onde já está: Truck, `apps/api/src/platform/export/` (`writeXlsx`, `sendFile`, `MAX_EXPORT_ROWS`) e Ativos com falha (`GET /analytics/assets/failing/export`).
 
 ## 11. Texto em tela de dados
 
