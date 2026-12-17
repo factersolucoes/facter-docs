@@ -1304,3 +1304,36 @@ html.navm .page{display:none}
 .chart .gl,.chart .el{paint-order:stroke;stroke:hsl(var(--card));stroke-width:3px;stroke-linejoin:round}
 .chart .mdot.open{fill:hsl(var(--card));stroke:var(--ac);stroke-width:2}
 .chart .mring{fill:none;stroke:var(--ac);stroke-width:1.5}
+/* Ficha identity: a soft status pill by tone, never loose colored text */
+.tpl{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:99px;font:500 13px Inter,sans-serif;white-space:nowrap}
+.tpl.ok{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.tpl.d{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))}
+.tpl.w{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.fidsys{font-weight:500;white-space:nowrap}
+/* A: a quiet line under the filters */
+.fida{display:flex;align-items:center;gap:14px;margin:2px 0 18px}
+.fida .fidm{font-size:14px;color:hsl(var(--muted-foreground))}
+.fida .fidsys{margin-left:auto}
+.fida.ph{flex-wrap:wrap;gap:10px 12px;margin:4px 0 16px}
+.fida.ph .fidm{flex-basis:100%;font-size:15px}
+.fida.ph .fidsys{margin-left:auto}
+/* B: the identity opens the KPI island */
+.fidb{position:relative;display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:stretch;margin-bottom:20px}
+.fidb>.fidsys{position:absolute;top:18px;right:20px}
+.fidid{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-right:24px;border-right:1px solid hsl(var(--border))}
+.fidpl{font:500 30px/1.1 Sora,sans-serif;letter-spacing:-.01em}
+.fidid .fidm{font-size:13.5px;color:hsl(var(--muted-foreground));line-height:1.45}
+.fidk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:30px}
+.fidk.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fidk .mc{background:none;box-shadow:none;padding:0;border-radius:0;cursor:default}
+.fidb.ph{grid-template-columns:1fr;gap:18px}
+.fidb.ph .fidid{border-right:0;padding-right:0;padding-bottom:16px;border-bottom:1px solid hsl(var(--border))}
+.fidb.ph .fidk{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:0;gap:18px 14px}
+.fidb.ph .fidpl{font-size:28px}
+.fidb.ph .fidid .fidm{font-size:15px}
+.fida{justify-content:flex-start;text-align:left}
+.fida.ph .fidsys{margin-left:0;flex-basis:100%}
+.fidb{grid-template-columns:330px minmax(0,1fr)}
+.fidb.ph{grid-template-columns:1fr}
+.fida{align-self:stretch;width:100%;box-sizing:border-box}
+.fida,.fida.ph{flex-direction:row}
