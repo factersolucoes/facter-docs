@@ -1120,3 +1120,6 @@ html.navm .page{display:none}
 .how.ph .ixr{white-space:normal}
 .how .mchiprow+.ch .mlt{gap:10px!important}
 .how .ixn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.how{container-type:inline-size}
+@container (max-width:1100px){.how .howg{grid-template-columns:minmax(0,1fr);gap:8px}}
+.how:not(.ph) .ixr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -1276,7 +1276,7 @@ const DM_SIZE={t:{'Frota própria':260,'Rota Verde':120,'Trans Ribas':80,'Via Fl
   u:{'Três Lagoas':220,'Inocência':140,'Selvíria':120,'Ribas do Rio Pardo':98,'Água Clara':66,'Base Curitiba':24},tipo:{'Rodotrem':244,'Cavalo':214,'Bitrem':150,'Dolly':60}};
 const sizeOf=(by,l)=>by==='o'?(OFIC.find(x=>x[0]===l)||[])[4]:(DM_SIZE[by]||{})[l];
 const FIRST_WORK='Da parada ao primeiro trabalho registrado na OS';
-const HOW={all:{c:[['Esperando peça',.41,'pecas'],['Reparo · Freio',.19,'freio'],['Reparo · Motor',.107],['Reparo · Suspensão',.066],['Reparo · Pneus e rodagem',.057],['Até o primeiro trabalho',.063,0,FIRST_WORK],['Socorro na estrada',.047],['Esperando box ou mecânico',.016],['Outros',.044]],
+const HOW={all:{c:[['Esperando peça',.41,'pecas'],['Reparo · Freio',.19,'freio'],['Reparo · Motor',.107],['Reparo · Suspensão',.066],['Reparo · Pneus e rodagem',.057],['Até o primeiro trabalho',.063,0,FIRST_WORK],['Socorro na estrada',.047],['Sem box ou mecânico',.016],['Outros',.044]],
     a:[['RVD4A21','Rota Verde',.0159,'Esperando lona de freio'],['CVL2B07','Frota própria',.014,'Reparo de motor'],['TRB3K40','Trans Ribas',.012,'Esperando tambor']],ly:.26},
   'Rota Verde':{c:[['Esperando peça',.58,'pecas'],['Reparo · Freio',.2,'freio'],['Até o primeiro trabalho',.07,0,FIRST_WORK],['Socorro na estrada',.065],['Reparo · Suspensão',.04],['Outros',.045]],
     a:[['RVD4A21','Água Clara',.066,'Esperando lona de freio'],['RVD1B09','Água Clara',.058,'Esperando lona de freio'],['RVD8H13','Água Clara',.05,'Reparo de freio']],ly:.25},
@@ -1303,7 +1303,7 @@ const howCard=(r,by,gr,ph,bx)=>{const sel=r.p.get('sel'),mes=r.p.get('mes')!=nul
   const tenths=Math.round((100-v)*10),hs=split(lost,T.c.map(c=>c[1])),pp=split(tenths,hs.map(h=>h/lost)),mx=Math.max(...hs);
   const mq=mes!=null?`&mes=${mes}`:'';
   const causes=T.c.map((c,k)=>!hs[k]?'':ixLine({n:c[0],w:hs[k]/mx*100,v:`− ${PCT(pp[k]/10)} p.p.`,cls:c[0]==='Outros'?'rest':'',tip:c[3],
-    r:`${HN(hs[k])} horas${c[2]==='pecas'?` <span class="lk" ${nv(`pecas?${by==='t'&&sel?'t='+sel+'&':''}from=disp${mq}`)}>Ver nas Faltas${I('caret-right','s12')}</span>`:c[2]==='freio'?` <span class="lk" data-goto="falhas-det">Ver em Ativos com falha${I('caret-right','s12')}</span>`:''}`})).join('');
+    r:`${HN(hs[k])} horas${c[2]==='pecas'?` <span class="lk" ${nv(`pecas?${by==='t'&&sel?'t='+sel+'&':''}from=disp${mq}`)}>Ver nas Faltas${I('caret-right','s12')}</span>`:c[2]==='freio'?` <span class="lk" data-goto="falhas-det">Ver as falhas${I('caret-right','s12')}</span>`:''}`})).join('');
   const planRow=ixLine({n:'Preventiva planejada',v:`${HN(plan)} h`,r:'Não conta na disponibilidade',cls:'pln'});
   let lyLine='';const lyv=row?(row.ly||[])[i]:D25[i];
   if(!few&&d<0&&lyv!=null&&T.c[0][2]==='pecas'){const lyLost=lostOf(n,i,lyv).lost,was=Math.round(lyLost*T.ly);if(hs[0]>was*1.3)lyLine=`<p class="howly">Esperando peça subiu de ${HN(was)} para ${HN(hs[0])} horas contra o mesmo período de 2025</p>`;}
@@ -1312,7 +1312,7 @@ const howCard=(r,by,gr,ph,bx)=>{const sel=r.p.get('sel'),mes=r.p.get('mes')!=nul
     who=`<h4 class="howh">Quem mais perdeu</h4><div class="ixpts">${parts.map((x,k)=>ixLine({n:x.l,w:x.h/hm*100,v:`− ${PCT(pw[k]/10)} p.p.`,r:`${HN(x.h)} horas`,cls:x.rest?'rest':'',go:x.rest?'':nh(withP(r,{sel:x.l,mt:null}))})).join('')}</div>`;}
   let assets='';const A=(HOW[sel]||(!sel?HOW.all:null)||{}).a;
   if(A){const cap=MDAYS[i]*24,ah=A.map(a=>Math.min(cap,Math.round(lost*a[2]))),am=Math.max(...ah);
-    assets=`<h4 class="howh">Ativos que mais perderam</h4><div class="ixpts">${A.map((a,k)=>ixLine({n:`<b class="plt">${a[0]}</b>`,w:ah[k]/am*100,v:`${HN(ah[k])} h`,r:`${a[3]}<span class="mut">, ${a[1]}</span>`,go:nv(`ficha?pl=${a[0]}${mq}`),tip:`Abre a ficha do ${a[0]}${mes!=null?' em '+MONTH_NAME[mes]:''}`})).join('')}</div>`;}
+    assets=`<h4 class="howh">Ativos que mais perderam</h4><div class="ixpts">${A.map((a,k)=>ixLine({n:`<b class="plt">${a[0]}</b>`,w:ah[k]/am*100,v:`${HN(ah[k])} h`,r:a[3],go:nv(`ficha?pl=${a[0]}${mq}`),tip:`${a[0]}, ${a[1]}. Abre a ficha${mes!=null?' em '+MONTH_NAME[mes]:''}`})).join('')}</div>`;}
   const notice=few?`<div class="nt p few howfew">${I('hourglass-medium')}<span><b>Primeiro sinal · ${stops} ${stops===1?'parada':'paradas'}.</b> A comparação com 2025 aparece a partir de 20 paradas</span></div>`:'';
   const right=who+assets;
   return `<div class="isl p mlist how ${ph?'phc ph':''} ${on?'on':''} ${B?'mB':''}" style="--mx:${(bx||0).toFixed(4)}">${head}<p class="mfact">${whenTxt}, ${HN(lost)} horas paradas deixaram ${subj} em ${PCT(v)}%, ${gap}</p>${notice}<div class="howg ${right?'':'one'}"><div><h4 class="howh">Onde foram as horas</h4><div class="ixpts">${causes}${planRow}</div>${lyLine}</div>${right?`<div>${right}</div>`:''}</div></div>`;};
