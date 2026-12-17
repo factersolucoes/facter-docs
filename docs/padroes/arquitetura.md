@@ -33,6 +33,8 @@ O Hub tem **dois** sistemas que vivem sendo confundidos. Decida **nesta ordem**:
 
 **Onde já está:** sistema de flag completo no `facter-hub-api` (`src/application/feature-flags/`, entidade `feature-flag.entity.ts`): tipos BOOLEAN/PERCENTAGE/SEGMENT, regras de targeting, override por empresa, cache e endpoint de avaliação.
 
+**Produto que ainda não fala com o Hub** → helper local `flag('produto.chave')` com o default no código e liga só em dev (`VITE_FLAGS`) → a tela já nasce pelo helper e, quando a integração vier, só o helper muda → Truck: `apps/web/src/shared/feature-flags.ts` (`truck.rollout_attention`, Precisa de atenção em backlog); integração no plano 4.1.17.
+
 ---
 
 ## Preço vem do Hub, sempre
