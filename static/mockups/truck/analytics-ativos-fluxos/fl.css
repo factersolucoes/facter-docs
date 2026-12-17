@@ -1008,3 +1008,19 @@ html.navm .page{display:none}
 .flsysnone{margin:12px 0 0;padding-top:12px;border-top:1px solid hsl(var(--border)/.6);font-size:13px;color:hsl(var(--muted-foreground))}.flsysnone a{color:hsl(var(--primary-ink));font-weight:500;cursor:pointer}
 .mcnos{font-size:22px;font-weight:300;color:hsl(var(--muted-foreground))}
 .flk .g .flgl{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:5px;font-size:11px;font-style:normal;line-height:1;color:hsl(var(--muted-foreground));white-space:nowrap}
+/* one month of failures: A, the line made honest; B, a bullet bar */
+.chart .kone0{fill:hsl(var(--card));stroke:hsl(var(--muted-foreground)/.55);stroke-width:1.5}
+.chart .kone0t{font:400 11px Inter,sans-serif;fill:hsl(var(--muted-foreground))}
+.chart .kone1{font:600 12px Inter,sans-serif;fill:hsl(var(--foreground))}
+.chart .kbr line{stroke:hsl(var(--danger-ink)/.6);stroke-width:1.2}
+.chart .kbr text{font:500 11.5px Inter,sans-serif;fill:hsl(var(--danger-ink))}
+.kbul{display:flex;flex-direction:column;gap:10px;padding:6px 0 2px}
+.kbulh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:13.5px;color:hsl(var(--muted-foreground))}.kbulh>b{font:500 22px Inter;color:hsl(var(--foreground))}.kbulh span b{color:hsl(var(--danger-ink));font-weight:600}
+.kbult{position:relative;height:14px;border-radius:7px;background:hsl(var(--muted));margin-top:18px}
+.kbult i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--ac)}
+.kbult em{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:hsl(var(--foreground))}
+.kbulg{position:absolute;width:max-content;top:-22px;transform:translateX(-100%);padding-right:6px;font:600 11.5px Inter;white-space:nowrap}
+.kbulx{position:relative;height:14px;font-size:11px;color:hsl(var(--muted-foreground))}.kbulx span{position:absolute;width:max-content;transform:translateX(-50%)}.kbulx span:first-child{transform:none;left:0}
+.kbulm{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.kbulm span{padding:3px 10px;border-radius:999px;font-size:12.5px;background:hsl(var(--muted)/.6);color:hsl(var(--muted-foreground))}.kbulm span b{font-weight:600;color:hsl(var(--foreground))}.kbulm span.v{background:hsl(var(--primary)/.1);color:hsl(var(--foreground))}
+.kbuln{margin:2px 0 0;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.kbul.ph .kbulh>b{font-size:20px}

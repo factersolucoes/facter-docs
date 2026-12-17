@@ -143,13 +143,6 @@
       "state": "rv17"
     },
     {
-      "id": "c4",
-      "lane": "rec",
-      "label": "AETs que vencem",
-      "frame": "flrecW",
-      "state": "aet"
-    },
-    {
       "id": "c5",
       "lane": "rec",
       "label": "Voltou da ficha",
