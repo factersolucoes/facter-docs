@@ -1323,14 +1323,11 @@ html.navm .page{display:none}
 .fidb .mc{background:none;box-shadow:none;padding:0;border-radius:0;cursor:default;display:grid;grid-template-rows:auto auto auto;align-content:start;gap:6px}
 .fidb .mc .mcn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fidb .mc .mcj .sx{align-items:flex-start}
-.fidb .mc .mcj .sx>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.fidb .mc .mcj{min-height:2.9em}
 .fidb.ph{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding:18px}
 .fidb.ph>.fidsys{position:static;grid-column:1/-1;order:2;justify-self:start}
 .fidb.ph .fidid{grid-column:1/-1;border-right:0;padding:0 0 16px;border-bottom:1px solid hsl(var(--border));min-height:0}
 .fidb.ph .fidid{order:1}.fidb.ph .mc{order:3}
 .fidb.ph .mc:nth-child(3){grid-column:1/-1}
-.fidb.ph .mc .mcj .sx>span{display:inline;-webkit-line-clamp:unset}
 .fidb.ph .mc .mcj{min-height:0}
 .fidb.ph .fidpl{font-size:28px}
 .fidb.ph .fidid .fidm{font-size:15px}
