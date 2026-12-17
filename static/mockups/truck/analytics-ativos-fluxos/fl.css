@@ -1319,7 +1319,6 @@ html.navm .page{display:none}
 .fidid{display:flex;flex-direction:column;align-items:flex-start;gap:8px;align-self:center;padding-right:28px;border-right:1px solid hsl(var(--border));min-height:100%;justify-content:center;box-sizing:border-box}
 .fidpl{font:500 30px/1.1 Sora,sans-serif;letter-spacing:-.01em}
 .fidid .fidm{font-size:13.5px;color:hsl(var(--muted-foreground));line-height:1.5}
-.fidage{border-bottom:1px dotted hsl(var(--muted-foreground)/.6);cursor:help}
 .fidb .mc{background:none;box-shadow:none;padding:0;border-radius:0;cursor:default;display:grid;grid-template-rows:auto auto auto;align-content:start;gap:6px}
 .fidb .mc .mcn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fidb .mc .mcj .sx{align-items:flex-start}
@@ -1331,3 +1330,10 @@ html.navm .page{display:none}
 .fidb.ph .mc .mcj{min-height:0}
 .fidb.ph .fidpl{font-size:28px}
 .fidb.ph .fidid .fidm{font-size:15px}
+/* the age as the checklist status chip: neutral, warning only a year from the renewal age */
+.fidb .chip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:99px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.fidb .t-none{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.fidb .t-wait{background:hsl(var(--warning-soft));color:hsl(var(--warning-text,var(--warning-ink)))}
+.fidtop{display:flex;align-items:center;justify-content:space-between;gap:12px;align-self:stretch}
+.fidid .fidm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.fidb.ph .fidid .fidm{white-space:normal}
