@@ -1252,7 +1252,7 @@ const dmSvg=o=>{const R0=dmRange(o.lines,o.ref),W=o.w,H=o.h,ph=o.ph,pl=ph?36:46,
       if(!S)return;polys.push(boxPoly(S,w,10));g+=`<text class="pv ${l.c}" x="${S.x}" y="${S.y}" text-anchor="${S.a}">${t}</text>`;});});
   if(o.tipAt!=null)o.lines.forEach(l=>{if(l.c!=='n2')g+=`<circle class="dmdot ${l.c}" cx="${x(o.tipAt)}" cy="${y(l.v[o.tipAt])}" r="4"/>`;});
   if(o.sel!=null){const l=o.lines[o.lines.length-1];g+=`<circle class="mdot" cx="${x(o.sel)}" cy="${y(l.v[o.sel])}" r="5.5"/>`;}
-  if(o.link)M12.forEach((m,i)=>g+=`<rect class="mhit" x="${bx0(i)}" y="0" width="${bx1(i)-bx0(i)}" height="${H}" tabindex="0" role="button" aria-pressed="${o.sel===i}" aria-label="${MONTH_NAME[i]}, ${PCT(o.lines[o.lines.length-1].v[i])}%" data-tip="${o.sel===i?'Clicar de novo mostra o ano todo':`Clicar mostra onde foram as horas de ${MONTH_NAME[i]}`}" ${nh(o.link(i))}/>`);
+  if(o.link)M12.forEach((m,i)=>g+=`<rect class="mhit" x="${bx0(i)}" y="0" width="${bx1(i)-bx0(i)}" height="${H}" tabindex="0" role="button" aria-pressed="${o.sel===i}" aria-label="${MONTH_NAME[i]}, ${PCT(o.lines[o.lines.length-1].v[i])}%" data-tip="${o.sel===i?'Clicar de novo mostra o ano todo':`Clicar mostra as paradas de ${MONTH_NAME[i]}`}" ${nh(o.link(i))}/>`);
   return {svg:`<svg class="chart dmc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria}">${g}</svg>`,xp:x(o.tipAt??0)/W*100,yp:y(92.2)/H*100,bx:x(o.sel??0)/W};};
 const dmK=(c,t)=>`<span><i class="dmk ${c}"></i>${t}</span>`;
 /* the chart block: title, the x that goes back to the cut, legend and the chart, or the bullet when the row has fewer than 3 months */
@@ -1269,7 +1269,7 @@ const dmBlock=(r,by,ph,gr)=>{const sel=r.p.get('sel'),all=DM_ALL[by],ALL=all[0].
   if(sel==='Agregado João Batista'){const c=dmSvg({w:W,h:H,ph,lines:[{v:D26,c:'gen'}],aria:`Disponibilidade de ${all} por mês`});
     return {t:title,body:`<div class="lgd dmlgd">${dmK('gen',`${ALL}, 2026`)}</div><div class="dmw">${c.svg}<div class="dmnone"><b>Sem disponibilidade do Agregado João Batista nos últimos 12 meses</b><span>O contrato começou em 14/12. A linha aparece no primeiro mês com horas contadas</span></div></div>`};}
   const mt=r.p.get('mt')!=null?+r.p.get('mt'):null,mes=r.p.get('mes')!=null?+r.p.get('mes'):null,mk={sel:mes,tail:mes!=null&&!ph,link:i=>withP(r,{mes:mes===i?null:String(i),mt:null})};
-  const hint=ph?'':`<span class="dmhint">${I('cursor-click','s14')}Clicar num mês mostra onde foram as horas</span>`;
+  const hint=ph?'':`<span class="dmhint">${I('cursor-click','s14')}Clicar num mês mostra as paradas dele</span>`;
   if(!sel){const c=dmSvg({...mk,w:W,h:H,ph,ref:[{a:0,b:11,v:FLEET_GOAL}],refName:'Meta',lines:[{v:D25,c:'n2'},{v:D26,c:'ac'}],aria:`Disponibilidade de ${all} por mês, 2026 e 2025, contra a meta de 93%`});
     return {t:title,bx:c.bx,body:`<div class="lgd dmlgd">${dmK('ac','2026')}${dmK('n2','2025')}${hint}</div><div class="dmw">${c.svg}</div>`};}
   const row=dmRow(gr.find(x=>x.l===sel));if(!row)return {t:title,body:''};
@@ -1278,131 +1278,59 @@ const dmBlock=(r,by,ph,gr)=>{const sel=r.p.get('sel'),all=DM_ALL[by],ALL=all[0].
   let tip='';if(mt!=null){const v=row.v[mt],rv=refAt(row.ref,mt),d=v-rv,f=n=>n.toFixed(1).replace('.',','),z=f(Math.abs(d))==='0,0',o={h:`${sel} · ${MONTH_NAME[mt]}`,v:f(v)+'%',pill:[z?'0,0 p.p.':(d<0?'−':'+')+f(Math.abs(d))+' p.p.',z?'n':d<0?'d':'s'],ref:`${refName} em ${MONTH_NAME[mt]}: ${rv}%`,rows:[['gen',ALL,f(D26[mt])+'%']].concat(row.ly?[['ly',`${sel} em 2025`,f(row.ly[mt])+'%']]:[])};
     tip=ph?ctipP(o):`<div class="dmtip" style="left:calc(${c.xp.toFixed(1)}% - 14px);top:${c.yp.toFixed(1)}%">${ttip(o,'at')}</div>`;}
   return {t:title,bx:c.bx,body:`<div class="lgd dmlgd">${dmK('ac',sel)}${dmK('gen',ALL)}${hint}</div><div class="dmw">${c.svg}${ph?'':tip}</div>${ph?tip:''}`};};
-/* how the availability was lost: the stopped hours of the cut, of the chosen row and of the chosen month, split by what the stops record.
-   Shares are the demo's; hours come from the chart value, so the parts add up to the month's stopped hours and the p.p. to 100 minus the value */
+/* the stopped hours of a cut in a month: the fleet size and the chart value give them, so the list's sentence closes on the chart point */
 const MDAYS=[31,28,31,30,31,30,31,31,30,31,30,13];
 const DM_SIZE={t:{'Frota própria':260,'Rota Verde':120,'Trans Ribas':80,'Via Florestal':60,'TransLeste':50,'Expresso Pantanal':48,'TransCerrado':30,'Rodo Norte':20},
   u:{'Três Lagoas':220,'Inocência':140,'Selvíria':120,'Ribas do Rio Pardo':98,'Água Clara':66,'Base Curitiba':24},tipo:{'Rodotrem':244,'Cavalo':214,'Bitrem':150,'Dolly':60}};
 const sizeOf=(by,l)=>by==='o'?(OFIC.find(x=>x[0]===l)||[])[4]:(DM_SIZE[by]||{})[l];
-const HOW={all:{c:{peca:.41,rep:.42,ofi:.079,soc:.047,out:.044},sys:[['Freio',.19],['Motor',.107],['Suspensão',.066],['Pneus e rodagem',.057]],parts:[['Lona de freio',.44],['Mola de retorno',.16],['Cuíca',.11]],ofi:.63,soc:9.5,ly:.26,top:[['RTV3F72','peca',.7],['RTV2B88','rep',.55],['TRB7C31','ofi',.42]]},
-  'Rota Verde':{c:{peca:.58,rep:.24,ofi:.07,soc:.065,out:.045},sys:[['Freio',.2],['Suspensão',.04]],parts:[['Lona de freio',.62],['Mola de retorno',.12]],ofi:.55,soc:8,ly:.25,top:[['RTV3F72','peca',.7],['RTV2B88','rep',.55],['RTV5D14','peca',.4]]},
-  'Base Curitiba':{c:{ofi:.345,peca:.3,soc:.173,rep:.159,out:.023},sys:[['Motor',.106],['Freio',.053]],parts:[['Filtro de ar',.3],['Bomba d’água',.25]],ofi:.7,soc:11,ly:.2,top:[['CUR1A23','ofi',.5],['CUR4F56','peca',.4],['CUR9K02','soc',.25]]},
-  'Rodo Norte':{c:{peca:.457,rep:.36,soc:.183},sys:[['Freio',.36]],parts:[['Lona de freio',.6]],ofi:.5,soc:7,ly:.3,top:[['RDN3H45','peca',.35],['RDN8M12','rep',.25]]}};
-const CAUSE={peca:'Esperando peça',rep:'Reparo',ofi:'Esperando a oficina',soc:'Socorro na estrada',out:'Outros'};
-const OFI_TIP='Da parada ao primeiro trabalho na OS, mais o tempo sem box ou mecânico';
-const split=(tot,sh)=>{const raw=sh.map(x=>tot*x),fl=raw.map(Math.floor);const left=tot-fl.reduce((a,b)=>a+b,0);raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>fl[i]++);return fl;};
 const HN=n=>n.toLocaleString('pt-BR');
 const lostOf=(n,i,v)=>{const h=n*MDAYS[i]*24,plan=Math.round(h*.0129),base=h-plan;return {plan,base,lost:Math.round(base*(1-v/100))};};
-const ixLine=(o)=>`<div class="ixrow ${o.cls||''} ${o.go?'clk':''}" ${o.go||''} ${o.tip?`data-tip="${o.tip}"`:''}><span class="ixbar">${o.w!=null?`<i style="width:${o.w.toFixed(1)}%"></i>`:''}</span><span class="ixn" title="${o.n.replace(/<[^>]+>/g,'')}">${o.n}</span><b class="ixv">${o.v}</b><span class="ixr">${o.r}</span></div>`;
-/* how the stopped hours went, in at most five causes; A is one list of causes, B one stacked bar and a sentence per top cause */
-const HOW_T='Onde foram as horas paradas';
 /* what narrows a card under a chart: the band (and the highlighted row) say it above, the sentence names it, so the notebook header only offers the way back; the phone, with the chart off screen, keeps a sticky line */
 const mClear=(items,ph)=>!items.length?'':ph?`<div class="mchipbar mline">${items.map(x=>`<span class="mlr"><b>${x[0]}</b><span class="lk mclr" role="button" ${nh(x[2])}>${x[1]}</span></span>`).join('')}</div>`:`<span class="mclrs">${items.map(x=>`<span class="lk mclr" role="button" ${nh(x[2])}>${x[1]}</span>`).join('')}</span>`;
-const howOld=(r,by,gr,ph,bx)=>{const sel=r.p.get('sel'),mes=r.p.get('mes')!=null?+r.p.get('mes'):null,i=mes??11,ALLN=DM_ALL[by],dirB=r.p.get('how')==='b',hc=r.p.get('hc');
-  const rowG=sel?gr.find(x=>x.l===sel):null,row=rowG&&sizeOf(by,sel)?dmRow(rowG):null;if(sel&&!row)return '';
-  const v=row?row.v[i]:D26[i],n=row?sizeOf(by,sel):668,{plan,lost}=lostOf(n,i,v),g=row?refAt(row.ref,i):FLEET_GOAL,T=HOW[sel]||HOW.all,own=row&&row.own;
-  const whenTxt=mes==null||mes===11?'De 1 a 13 de dezembro':`Em ${MONTH_NAME[mes]}`,subj=!sel?`${ALLN} ficaram`:`${by==='t'||by==='o'||/^Base /.test(sel)?'a ':''}${sel} ficou`;
-  const d=v-g,gap=Math.abs(d)<0.05?`na ${own?'linha do contrato':'meta'} de ${g}%`:`${PCT(Math.abs(d))} p.p. ${d<0?'abaixo':'acima'} ${own?'do contrato':'da meta'} de ${g}%`;
-  const stops=Math.round(lost/30),few=lost>0&&stops<20;
-  const clearM=withP(r,{mes:null}),clearR=withP(r,{sel:null,mt:null});
-  const MC=m=>MONTH_NAME[m][0].toUpperCase()+MONTH_NAME[m].slice(1),clr=[];
-  if(sel)clr.push([sel,`Ver ${ALLN}`,clearR]);if(mes!=null)clr.push([MC(mes),'Ver o ano todo',clearM]);
-  const B=mes!=null&&!ph,on=sel||mes!=null;
-  const head=ph?`<b class="ph3"><span>${HOW_T}</span></b>${mClear(clr,1)}`:`${B?'<i class="mcon"></i>':''}<div class="ch"><div class="cht mlt"><h3>${HOW_T}</h3>${mClear(clr,0)}</div></div>`;
-  const shell=body=>`<div class="isl p mlist how ${ph?'phc ph':''} ${on?'on':''} ${B?'mB':''} ${dirB?'hB':'hA'}" style="--mx:${(bx||0).toFixed(4)}">${head}${body}</div>`;
-  if(!lost)return shell(`<div class="mempty">Nenhuma parada ${mes!=null?'em '+MONTH_NAME[mes]:'no período'}</div>`);
-  const keys=Object.keys(T.c),hs=split(lost,keys.map(k=>T.c[k])),pc=split(100,hs.map(h=>h/lost));
-  const rows=keys.map((k,j)=>({k,h:hs[j],p:pc[j]})).filter(x=>x.h>0).sort((a,b)=>(a.k==='out')-(b.k==='out')||b.h-a.h),mx=Math.max(...rows.map(x=>x.h));
-  const rep=rows.find(x=>x.k==='rep'),sysSum=T.sys.reduce((a,s)=>a+s[1],0),sysH=rep?split(rep.h,T.sys.map(s=>s[1]/sysSum)):[],top=T.sys[0][0];
-  const mq=mes!=null?`&mes=${mes}`:'',lyv=row?(row.ly||[])[i]:D25[i],peca=rows.find(x=>x.k==='peca');
-  let was=null;if(peca&&!few&&d<0&&lyv!=null){const w=Math.round(lostOf(n,i,lyv).lost*T.ly);if(peca.h>w*1.3)was=w;}
-  const lkPeca=`<span class="lk" ${nv(`pecas?${by==='t'&&sel?'t='+sel+'&':''}from=disp${mq}`)}>Ver nas Faltas${I('caret-right','s12')}</span>`,lkRep=`<span class="lk" data-goto="falhas-det">Ver as falhas${I('caret-right','s12')}</span>`;
-  const big=`<div class="hbig"><b>${HN(lost)}</b><span>horas paradas</span></div><p class="mfact">${whenTxt}, ${subj} em ${PCT(v)}%, ${gap}</p>`;
-  const notice=few?`<div class="nt p few howfew">${I('hourglass-medium')}<span><b>Primeiro sinal · ${stops} ${stops===1?'parada':'paradas'}.</b> A comparação com 2025 aparece a partir de 20 paradas</span></div>`:'';
-  let body;
-  if(!dirB){
-    /* A: the causes on the left, the chosen one opened on the right; on a narrow card the detail drops below, on the phone under the tapped cause */
-    const pick=ph?(hc||null):(rows.some(x=>x.k===hc)?hc:rows[0].k);
-    const parts=(tot,list)=>{const sh=list.map(x=>x[1]),hh=split(tot,sh.map(x=>x/sh.reduce((a,b)=>a+b,0)));return list.map((x,j)=>[x[0],hh[j]]).filter(x=>x[1]>0);};
-    const withRest=(tot,list,rest)=>{const used=list.reduce((a,x)=>a+x[1],0);return parts(tot,used<1?[...list,[rest,1-used]]:list);};
-    const dRows=(list,link,extra='')=>{const m=Math.max(...list.map(x=>x[1]));return `<div class="hdrows">${list.map(x=>`<div class="hdr"><span class="hdn" title="${x[0]}">${x[0]}</span><span class="ixbar"><i style="width:${(x[1]/m*100).toFixed(1)}%"></i></span><b>${HN(x[1])} h</b></div>`).join('')}</div>${extra}${link?`<div class="hdlk">${link}</div>`:''}`;};
-    const DET={rep:x=>dRows(T.sys.map((s,j)=>[s[0],sysH[j]]),lkRep),
-      peca:x=>dRows(withRest(x.h,T.parts,'Outras peças'),lkPeca,was!=null?`<p class="hdn2">Eram ${HN(was)} horas no mesmo período de 2025</p>`:''),
-      ofi:x=>dRows(parts(x.h,[['Até o primeiro trabalho na OS',T.ofi],['Sem box ou mecânico',1-T.ofi]]),''),
-      soc:x=>{const c=Math.max(1,Math.round(x.h/T.soc));return `<div class="hdstat"><span><b>${HN(c)}</b> ${c===1?'chamado':'chamados'} de socorro</span><span><b>${PCT(x.h/c)}</b> horas por chamado, da chamada à volta</span></div>`;},
-      out:x=>dRows(parts(x.h,[['Vistoria e documentos',.6],['Sem motivo na OS',.4]]),'')};
-    const det=x=>`<div class="hdet">${ph?'':`<div class="hdh"><b>${CAUSE[x.k]}</b><span>${HN(x.h)} horas</span></div>`}${DET[x.k](x)}</div>`;
-    const lst=rows.map(x=>{const on1=x.k===pick;return `<div class="ixrow clk hsel ${x.k==='out'?'rest':''} ${on1?'sel':''}" role="button" aria-pressed="${on1}" ${nh(withP(r,{hc:ph&&on1?null:x.k}))} ${x.k==='ofi'?`data-tip="${OFI_TIP}"`:''}><span class="ixbar"><i style="width:${(x.h/mx*100).toFixed(1)}%"></i></span><span class="ixn">${CAUSE[x.k]}</span><b class="ixv">${HN(x.h)} h</b><span class="ixr">${x.p}% das horas</span>${ph?I('caret-down',on1?'s14 flip':'s14'):''}</div>${ph&&on1?det(x):''}`;}).join('');
-    const tops=T.top.map(t=>[t[0],t[1],Math.max(1,Math.min(Math.round(MDAYS[i]*24*t[2]),Math.round(lost*t[2]*.6)))]).filter(t=>rows.some(x=>x.k===t[1]));
-    const topsH=tops.length?`<div class="htops"><div class="hdh2">Ativos com mais horas paradas</div>${tops.map(t=>`<div class="htop clk" ${nv(`ficha?pl=${t[0]}${mq.replace('&mes','&m')}`)}><b>${t[0]}</b><span>${HN(t[2])} h</span><span class="mut">${CAUSE[t[1]]}</span>${I('caret-right','s14')}</div>`).join('')}</div>`:'';
-    const cur=rows.find(x=>x.k===pick);
-    body=`${big}${notice}<div class="hcols"><div class="hlist">${lst}</div>${ph?topsH:`<div class="hside">${cur?det(cur):''}${topsH}</div>`}</div>`;}
-  else{const rk=rows.filter(x=>x.k!=='out'),cls=x=>x.k==='out'?'rout':'r'+rk.indexOf(x);
-    const say={peca:x=>`<b>Esperando peça</b> somou ${HN(x.h)} horas, ${x.p}% das paradas.${was!=null?` Eram ${HN(was)} no mesmo período de 2025.`:''} ${lkPeca}`,
-      rep:x=>`<b>Reparo</b> somou ${HN(x.h)} horas, ${x.p}% das paradas, a maior parte em ${top.toLowerCase()}. ${lkRep}`,
-      ofi:x=>`<b>Esperando a oficina</b> somou ${HN(x.h)} horas, ${x.p}% das paradas, até o primeiro trabalho ou sem box e mecânico.`,
-      soc:x=>`<b>Socorro na estrada</b> somou ${HN(x.h)} horas, ${x.p}% das paradas.`};
-    body=`${big}${notice}<div class="hstk">${rows.map(x=>`<i class="${cls(x)}" style="flex:${x.h}" data-tip="${CAUSE[x.k]}: ${HN(x.h)} horas, ${x.p}%"></i>`).join('')}</div><div class="hlg">${rows.map(x=>`<span><i class="${cls(x)}"></i>${CAUSE[x.k]} ${x.p}%</span>`).join('')}</div><div class="hsay">${rk.slice(0,3).map(x=>`<p>${say[x.k](x)}</p>`).join('')}</div>`;}
-  const foot=`<div class="hfoot"><span>Preventiva planejada: ${HN(plan)} horas, fora da disponibilidade</span>${dirB?`<span class="lk" ${nv(`recorte?${sel&&by==='t'?'t='+sel+'&':''}k=horas${mq}`)}>Ver os 3 ativos com mais horas paradas${I('caret-right','s12')}</span>`:''}</div>`;
-  return shell(body+foot);};
-
-/* the card answers what changed: each cause against the cut's average of the 12 months before, in hours; waiting split from work; the chosen cause opens next to its row (under it on a narrow card) */
-const HREF={all:{peca:.30,rep:.47,ofi:.10,soc:.06,out:.07},'Rota Verde':{peca:.35,rep:.38,ofi:.12,soc:.08,out:.07},'Base Curitiba':{ofi:.25,peca:.3,soc:.2,rep:.2,out:.05},'Rodo Norte':{peca:.4,rep:.4,soc:.2}};
+/* a month click on Disponibilidade lists the stops of that month, the same list as the Ficha: longest first, each opening the asset's Ficha in that month.
+   Above it, one row of cause chips with their hours; the sentence compares the month once with the cut's average of the 12 months before */
 const PFX={'Rota Verde':'RTV','Trans Ribas':'TRB','Via Florestal':'VFL','TransLeste':'TLS','Expresso Pantanal':'EXP','Frota própria':'FPR','TransCerrado':'TRC','Rodo Norte':'RDN'};
-const KINDS=['Rodotrem','Cavalo','Bitrem','Dolly'];
-const WAIT=['peca','ofi'],WORK=['rep','soc'];
+const CZ={peca:'Esperando peça',rep:'Reparo',ofi:'Esperando a oficina',soc:'Socorro',out:'Outros'};
+const CZ_WHY={peca:['Esperando lona de freio','Esperando mola de retorno','Esperando cuíca'],rep:['Reparo de motor','Reparo de freio','Reparo de suspensão','Pneu e rodagem','Elétrica, lanterna'],ofi:['Esperando box na oficina','Esperando mecânico'],soc:['Socorro na estrada'],out:['Vistoria e documentos']};
+const CZ_AVG={peca:120,rep:80,ofi:40,soc:30,out:24};
+const CZ_NOW={all:{peca:.41,rep:.42,ofi:.079,soc:.047,out:.044},'Rota Verde':{peca:.58,rep:.24,ofi:.07,soc:.065,out:.045},'Base Curitiba':{ofi:.345,peca:.3,soc:.173,rep:.159,out:.023},'Rodo Norte':{peca:.457,rep:.36,soc:.183}};
+const CZ_REF={all:{peca:.25,rep:.47,ofi:.11,soc:.07,out:.10},'Rota Verde':{peca:.35,rep:.38,ofi:.12,soc:.08,out:.07},'Base Curitiba':{ofi:.25,peca:.3,soc:.2,rep:.2,out:.05},'Rodo Norte':{peca:.4,rep:.4,soc:.2}};
+const split=(tot,sh)=>{const raw=sh.map(x=>tot*x),fl=raw.map(Math.floor);const left=tot-fl.reduce((a,b)=>a+b,0);raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>fl[i]++);return fl;};
 const prev12=(v,ly,i)=>{const a=[...(ly||[]).slice(i+1),...v.slice(0,i)];return a.length>=3?a.reduce((x,y)=>x+y,0)/a.length:null;};
-const howCard=(r,by,gr,ph,bx)=>{const how=r.p.get('how');if(how==='b'||how==='a0')return howOld(r,by,gr,ph,bx);
-  const sel=r.p.get('sel'),mes=r.p.get('mes')!=null?+r.p.get('mes'):null,i=mes??11,ALLN=DM_ALL[by],hc=r.p.get('hc');
+const durTxt=h=>{const d=Math.floor(h/24),r=h%24;return d?`${d} ${d===1?'dia':'dias'}${r?` e ${r} ${r===1?'hora':'horas'}`:''}`:`${r} ${r===1?'hora':'horas'}`;};
+const PAGE=8,FEW_STOPS=20;
+const stopsCard=(r,by,gr,ph,bx)=>{const sel=r.p.get('sel'),mes=r.p.get('mes')!=null?+r.p.get('mes'):null,cz=r.p.get('cz'),ALLN=DM_ALL[by];
   const rowG=sel?gr.find(x=>x.l===sel):null,row=rowG&&sizeOf(by,sel)?dmRow(rowG):null;if(sel&&!row)return '';
-  const v=row?row.v[i]:D26[i],n=row?sizeOf(by,sel):668,{plan,lost}=lostOf(n,i,v),g=row?refAt(row.ref,i):FLEET_GOAL,T=HOW[sel]||HOW.all,RS=HREF[sel]||HREF.all,own=row&&row.own;
-  const whenTxt=mes==null||mes===11?'De 1 a 13 de dezembro':`Em ${MONTH_NAME[mes]}`,subj=!sel?`${ALLN} ficaram`:`${by==='t'||by==='o'||/^Base /.test(sel)?'a ':''}${sel} ficou`;
-  const d=v-g,gap=Math.abs(d)<0.05?`na ${own?'linha do contrato':'meta'} de ${g}%`:`${PCT(Math.abs(d))} p.p. ${d<0?'abaixo':'acima'} ${own?'do contrato':'da meta'} de ${g}%`;
-  const stops=Math.round(lost/30),few=lost>0&&stops<20;
-  const MC=m=>MONTH_NAME[m][0].toUpperCase()+MONTH_NAME[m].slice(1),clr=[];
-  if(sel)clr.push([sel,`Ver ${ALLN}`,withP(r,{sel:null,mt:null})]);if(mes!=null)clr.push([MC(mes),'Ver o ano todo',withP(r,{mes:null})]);
-  const B=mes!=null&&!ph,on=sel||mes!=null;
-  const head=ph?`<b class="ph3"><span>${HOW_T}</span></b>${mClear(clr,1)}`:`${B?'<i class="mcon"></i>':''}<div class="ch"><div class="cht mlt"><h3>${HOW_T}</h3>${mClear(clr,0)}</div></div>`;
-  const shell=body=>`<div class="isl p mlist how hN ${ph?'phc ph':''} ${on?'on':''} ${B?'mB':''}" style="--mx:${(bx||0).toFixed(4)}">${head}${body}</div>`;
-  if(!lost)return shell(`<div class="mempty">Nenhuma parada ${mes!=null?'em '+MONTH_NAME[mes]:'no período'}</div>`);
-  const keys=Object.keys(T.c),hs=split(lost,keys.map(k=>T.c[k])),pc=split(100,hs.map(h=>h/lost));
-  const av=row?prev12(row.v,row.ly,i):prev12(D26,D25,i),refLost=av!=null&&!few?lostOf(n,i,av).lost:null;
-  const rk=Object.keys(RS),rh=refLost!=null?split(refLost,rk.map(k=>RS[k])):[];
-  const rows=keys.map((k,j)=>{const ri=rk.indexOf(k);return {k,h:hs[j],p:pc[j],dh:refLost!=null?hs[j]-(ri<0?0:rh[ri]):null};}).filter(x=>x.h>0).sort((a,b)=>b.h-a.h),mx=Math.max(...rows.map(x=>x.h));
-  const tot=refLost!=null?lost-refLost:null,main=tot?[...rows].filter(x=>Math.sign(x.dh)===Math.sign(tot)).sort((a,b)=>Math.abs(b.dh)-Math.abs(a.dh))[0]:null;
-  const sg=x=>(x>0?'+':'−')+HN(Math.abs(x)),dTone=x=>Math.abs(x)<lost*0.01?'m':x>0?'d':'s';
-  const mq=mes!=null?`&mes=${mes}`:'',mm=mes!=null?`&m=${mes}`:'';
-  const big=`<div class="hbig"><b>${HN(lost)}</b><span>horas paradas, o mesmo que ${HN(Math.round(lost/(MDAYS[i]*24)))} ${Math.round(lost/(MDAYS[i]*24))===1?'ativo parado':'ativos parados'} ${mes==null||mes===11?'o período inteiro':'o mês inteiro'}</span></div>${tot!=null?`<p class="hvs"><b class="tn${dTone(tot)}">${sg(tot)} h</b> contra a média dos 12 meses anteriores</p>`:''}`;
-  const fact=`<p class="mfact">${whenTxt}, ${subj} em ${PCT(v)}%, ${gap}</p>${main?`<p class="mfact hwhy"><b>${CAUSE[main.k]}</b> explica a maior parte da ${tot>0?'queda':'melhora'}</p>`:''}`;
-  const notice=few?`<div class="nt p few howfew">${I('hourglass-medium')}<span><b>Primeiro sinal · ${stops} ${stops===1?'parada':'paradas'}.</b> A comparação com a média aparece a partir de 20 paradas</span></div>`:'';
-  const pick=ph?(hc||null):(rows.some(x=>x.k===hc)?hc:(main||rows[0]).k);
-  /* detail of a cause: each line goes where it can be acted on */
-  const parts=(t,list)=>{const sh=list.map(x=>x[1]),sum=sh.reduce((a,b)=>a+b,0),hh=split(t,sh.map(x=>x/sum));return list.map((x,j)=>[x[0],hh[j],x[2]]).filter(x=>x[1]>0);};
-  const dRows=list=>{const m=Math.max(...list.map(x=>x[1]));return `<div class="hdrows">${list.map(x=>`<div class="hdr ${x[2]?'clk':''}" ${x[2]?x[2].at:''}><span class="hdn" title="${x[0]}">${x[0]}</span><span class="ixbar"><i style="width:${(x[1]/m*100).toFixed(1)}%"></i></span><b>${HN(x[1])} h</b>${x[2]?`<span class="lk">${x[2].t}${I('caret-right','s12')}</span>`:'<span></span>'}</div>`).join('')}</div>`;};
-  const fails=h=>Math.max(1,Math.round(h/72));
-  const rep=rows.find(x=>x.k==='rep');
-  const DET={rep:x=>dRows(parts(x.h,T.sys.map(s=>[s[0],s[1]])).map(z=>{const f=fails(z[1]);return [z[0],z[1],{t:`Ver ${f===1?'a falha':`as ${f} falhas`}`,at:`data-goto="falhas-det" title="Ativos com falha de ${z[0].toLowerCase()}${mes!=null?' em '+MONTH_NAME[mes]:''}"`}];})),
-    peca:x=>{const used=T.parts.reduce((a,p)=>a+p[1],0),list=parts(x.h,used<1?[...T.parts,['Outras peças',1-used]]:T.parts);
-      return dRows(list.map(z=>[z[0],z[1],{t:'Ver nas Faltas',at:nv(`pecas?${by==='t'&&sel?'t='+sel+'&':''}${/^Lona/.test(z[0])?'lona=1&':''}from=disp${mq}`)}]));},
-    ofi:x=>dRows(parts(x.h,[['Até o primeiro trabalho na OS',T.ofi],['Sem box ou mecânico',1-T.ofi]])),
-    soc:x=>{const c=Math.max(1,Math.round(x.h/T.soc));return `<div class="hdstat"><span><b>${HN(c)}</b> ${c===1?'chamado':'chamados'} de socorro</span><span><b>${PCT(x.h/c)}</b> horas por chamado, da chamada à volta</span></div>`;},
-    out:x=>dRows(parts(x.h,[['Vistoria e documentos',.6],['Sem motivo na OS',.4]]))};
-  /* the assets that stopped longest for the chosen cause, in days of the period, with the owner */
+  const n=row?sizeOf(by,sel):668,MN=i=>MONTH_NAME[i],MC=i=>MN(i)[0].toUpperCase()+MN(i).slice(1),vAt=i=>row?row.v[i]:D26[i];
+  const clr=[];if(sel)clr.push([sel,`Ver ${ALLN}`,withP(r,{sel:null,mt:null,cz:null})]);if(mes!=null)clr.push([MC(mes),'Ver o ano todo',withP(r,{mes:null,cz:null})]);
+  const months=mes!=null?[mes]:[...Array(12).keys()],lost=months.reduce((a,i)=>a+lostOf(n,i,vAt(i)).lost,0);
+  const SH=CZ_NOW[sel]||CZ_NOW.all,RF=CZ_REF[sel]||CZ_REF.all,keys=Object.keys(SH),hs=split(lost,keys.map(k=>SH[k]));
+  const causes=keys.map((k,j)=>({k,h:hs[j],c:Math.max(hs[j]>0?1:0,Math.round(hs[j]/CZ_AVG[k]))})).filter(x=>x.h>0).sort((a,b)=>(a.k==='out')-(b.k==='out')||b.h-a.h);
+  const count=causes.reduce((a,x)=>a+x.c,0);
+  /* one comparison, with the average of the 12 months before, only for a chosen month with enough stops and a real difference */
+  const av=mes!=null?(row?prev12(row.v,row.ly,mes):prev12(D26,D25,mes)):null,ref=av!=null&&count>=FEW_STOPS?lostOf(n,mes,av).lost:null;
+  const diff=ref!=null?lost-ref:0,dir=ref!=null&&Math.abs(diff)>ref*.05?(diff>0?1:-1):0;
+  const rk=Object.keys(RF),rh=dir?split(ref,rk.map(k=>RF[k])):[];
+  causes.forEach(x=>{const j=rk.indexOf(x.k);x.d=dir?x.h-(j<0?0:rh[j]):0;});
+  const mover=dir?[...causes].filter(x=>Math.sign(x.d)===dir).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0]:null;
+  const B=mes!=null&&!ph,on=sel||mes!=null,title=mes==null?'Paradas em 12 meses':'Paradas';
+  const subj=sel?`${by==='t'||by==='o'||/^Base /.test(sel)?'a ':''}${sel}`:ALLN;
+  let fact='';if(mes!=null&&count){const v=vAt(mes),g=row?refAt(row.ref,mes):FLEET_GOAL,dd=v-g,own=row&&row.own,gap=Math.abs(dd)<0.05?`na ${own?'linha do contrato':'meta'}`:`<b class="${dd<0?'tnd':'tns'}">${PCT(Math.abs(dd))} p.p. ${dd<0?'abaixo':'acima'}</b> ${own?'do contrato':'da meta'}`;
+    fact=`<p class="mfact">Em ${MN(mes)}, ${count===1?'uma parada somou':`${HN(count)} paradas somaram`} ${HN(lost)} horas${dir?`, ${HN(Math.abs(diff))} a ${dir>0?'mais':'menos'} que a média,`:''} e ${count===1?'deixou':'deixaram'} ${subj} em ${PCTV(v)}, ${gap}</p>`;}
+  const few=mes!=null&&count>0&&count<FEW_STOPS?`<div class="nt p few dsfew">${I('hourglass-medium')}<span><b>Primeiro sinal · ${count} ${count===1?'parada':'paradas'}.</b> A comparação com a média aparece a partir de ${FEW_STOPS} paradas</span></div>`:'';
+  const cur=causes.find(x=>x.k===cz);
+  const goF=cur&&cur.k==='peca'?`<span class="lk dsgo" ${nv(`pecas?${by==='t'&&sel?'t='+sel+'&':''}from=disp${mes!=null?'&mes='+mes:''}`)}>Ver nas Faltas${I('caret-right','s12')}</span>`:'';
+  const chip=(lab,k,on1,extra='')=>`<span class="fx-fchip dsc ${on1?'on':''} ${k?'':'gen'}" role="button" aria-pressed="${on1}" ${nh(withP(r,{cz:k}))}>${lab}${extra}</span>`;
+  const chips=count?`<div class="dscs">${chip('Todas',null,!cur)}${causes.map(x=>chip(`${CZ[x.k]} <b>${HN(x.h)} h</b>`,x.k,cur===x,mover===x?` <em class="${dir>0?'tnd':'tns'}">${dir>0?'+':'−'}${HN(Math.abs(x.d))} h</em>`:'')).join('')}${ph?'':goF}</div>${ph&&goF?`<div class="dsgo2">${goF}</div>`:''}`:'';
+  /* the longest stops of the period, made up for the demo, never longer than a month */
   const carriers=by==='t'&&sel?[sel]:Object.keys(PFX).filter(c=>c!=='Rodo Norte'||sel==='Rodo Norte');
-  const assets=x=>{const ki=keys.indexOf(x.k),f=[.7,.5,.4],cap=[.5,.3,.2],L=[];for(let j=0;j<3;j++){const h=Math.min(Math.round(MDAYS[i]*24*f[j]*(x.k==='peca'?1:x.k==='rep'?.85:.45)),Math.round(x.h*cap[j]));if(h<1)continue;const c=carriers[(ki*3+j*2+i)%carriers.length],kind=KINDS[(ki+j)%KINDS.length];
-      L.push({pl:`${PFX[c]||'SUZ'}${(ki*3+j+2)%9+1}${'ABCDEFGHJK'[(ki+j*3+i)%10]}${String(10+((ki*17+j*29+i*7)%89)).padStart(2,'0')}`,c,kind,h});}return L.sort((a,b)=>b.h-a.h);};
-  const per=mes!=null?`em ${MONTH_NAME[mes]}`:'no período';
-  const astH=x=>{const L=assets(x);return L.length?`<div class="htops"><div class="hdh2">Ativos com mais horas ${x.k==='rep'?'em reparo':x.k==='soc'?'em socorro':x.k==='out'?'em outros motivos':CAUSE[x.k].toLowerCase()}</div>${L.map(a=>{const dd=Math.round(a.h/24);return `<div class="htop clk" ${nv(`ficha?pl=${a.pl}${mm}`)}><span class="htp"><b>${a.pl}</b><span class="mut">${by==='t'&&sel?a.kind:`${a.c} · ${a.kind.toLowerCase()}`}</span></span><span class="htd">${a.h<24?`${a.h} horas`:`${dd} ${dd===1?'dia':'dias'}`} parado ${per}</span>${I('caret-right','s14')}</div>`;}).join('')}</div>`:'';};
-  const det=x=>`<div class="hdet">${ph?'':`<div class="hdh"><b>${CAUSE[x.k]}</b><span>${HN(x.h)} horas</span></div>`}${DET[x.k](x)}</div>${astH(x)}`;
-  const line=x=>{const on1=x.k===pick;return `<div class="ixrow clk hsel hn ${x.k==='out'?'rest':''} ${on1?'sel':''}" role="button" aria-pressed="${on1}" ${nh(withP(r,{hc:ph&&on1?null:x.k}))} ${x.k==='ofi'?`data-tip="${OFI_TIP}"`:''}><span class="ixbar"><i style="width:${(x.h/mx*100).toFixed(1)}%"></i></span><span class="ixn">${CAUSE[x.k]}</span><b class="ixv">${HN(x.h)} h</b><span class="ixp">${x.p}%</span><span class="ixd">${x.dh==null?'':`<span class="dv1 tn${dTone(x.dh)} ${main&&main.k===x.k?'pill':''}">${sg(x.dh)} h</span>`}</span>${I('caret-right',on1?'s14 rot':'s14')}</div>${on1?`<div class="hinl">${det(x)}</div>`:''}`;};
-  const grp=(ks,lbl)=>{const g=rows.filter(x=>ks.includes(x.k));if(!g.length)return '';const p=g.reduce((a,x)=>a+x.p,0);return `<div class="hgrp">${lbl(p)}</div>${g.map(line).join('')}`;};
-  const out=rows.filter(x=>![...WAIT,...WORK].includes(x.k));
-  const colh=ph?'':`<div class="ixrow hn hcolh"><span></span><span>Causa</span><span>Horas</span><span>Parte</span><span>${tot!=null?'Variação':''}</span><span></span></div>`;
-  const list=`${colh}${grp(WAIT,p=>`${p}% das horas foram espera`)}${grp(WORK,p=>`${p}% foram trabalho`)}${out.length?`<div class="hgrp hgo"></div>${out.map(line).join('')}`:''}`;
-  const order=[...rows.filter(x=>WAIT.includes(x.k)),...rows.filter(x=>WORK.includes(x.k)),...out],cur=order.find(x=>x.k===pick);
-  const body=`${big}${fact}${notice}<div class="hcols"><div class="hlist">${list}</div>${ph?'':`<div class="hside">${cur?det(cur):''}</div>`}</div>`;
-  const foot=`<div class="hfoot"><span>Preventiva planejada: ${HN(plan)} horas, fora da disponibilidade</span></div>`;
-  return shell(body+foot);};
+  const pool=cur?[cur]:causes,tot=cur?cur.c:count,L=[];
+  for(let k=0;k<Math.min(tot,PAGE);k++){const x=pool[k%pool.length],i=months[(k*5+3)%months.length],cap=MDAYS[i]*24,h=Math.max(4,Math.min(cap-24,Math.round(Math.min(cap*.72,x.h*.25,CZ_AVG[x.k]*6)*Math.pow(.88,k)))),days=Math.ceil(h/24),start=Math.max(1,MDAYS[i]-days-(k*3)%Math.max(1,MDAYS[i]-days)),c=carriers[(k*3+i)%carriers.length],w=CZ_WHY[x.k];
+    L.push({h,i,start,c,now:i===11&&k%4===0,pl:`${PFX[c]||'SUZ'}${(k*7+i)%9+1}${'ABCDEFGHJK'[(k*3+i)%10]}${String(10+(k*29+i*7)%89).padStart(2,'0')}`,why:w[(k+i)%w.length]});}
+  L.sort((a,b)=>b.h-a.h);
+  const ddt=x=>`${String(x.start).padStart(2,'0')}/${String(x.i+1).padStart(2,'0')}`;
+  const tl=count?`<div class="fltl">${L.map(x=>`<div class="fltr dsr ${x.now?'now':''}" role="link" ${nv(`ficha?pl=${x.pl}&m=${x.i}`)}><span class="fltd">${ddt(x)}</span><i></i><div class="fltx"><b><span class="dspl">${x.pl}</span><span class="dsw">${x.why}</span></b><span class="mut">${durTxt(x.h)}${x.now?' · parado agora':''}${by==='t'&&sel?'':' · '+x.c}</span></div>${I('caret-right','s14')}</div>`).join('')}</div>${tot>L.length?`<div class="dsmore"><span class="btn flout sm" role="button">Ver as próximas ${HN(Math.min(PAGE,tot-L.length))} paradas</span></div>`:''}`:`<div class="mempty">${mes!=null?`Nenhuma parada em ${MN(mes)}`:'Nenhuma parada em 12 meses'}</div>`;
+  return `<div class="isl p mlist ${ph?'phc ph':''} ${on?'on':''} ${B?'mB':''}" style="--mx:${(bx||0).toFixed(4)}">${B?'<i class="mcon"></i>':''}${ph?`<b class="ph3"><span>${title}</span></b>${mClear(clr,1)}`:`<div class="ch"><div class="cht mlt"><h3>${title}</h3>${mClear(clr,0)}</div></div>`}${fact}${few}${chips}${tl}</div>`;};
 
 /* any row: its own months (made-up demo shape ending at the row's value and 2025), its contract or the fleet goal */
 const dmRow=x=>{if(!x)return null;const k=DM_ROWS[x.l];if(k)return {...k,own:x.own};
@@ -1434,7 +1362,7 @@ const dispO=(r,dev)=>{const by=r.p.get('by')||'t',ph=dev==='phone';
       {n:'Parados agora',v:'38',u:'de 668',j:['m','14 esperando peça'],lk:['Ver os 38 parados agora','recorte'],def:'',alt:[]}],
     sheet:gm.sheet,
     blocks:[{t:tt,cg:null,w:()=>dir?dirW(0):`<div class="flcrow">${rankLgd(lgdTxt,1,hasLy)}</div>`+rank(rows,{min:86,max:97,goal:own?null:FLEET_GOAL,ticks:[86,88,90,92,94,96],fy:v=>v+'%',ph,ann:annD(0)}),cgv,p:()=>dir?dirW(1):rank(rows,{min:86,max:97,goal:own?null:FLEET_GOAL,ticks:[],fy:v=>PCT(v)+'%',ph:1,ann:annD(1)})+rankLgd(lgdTxt,1,hasLy),table:!ph},
-      {t:dm(0).t,pt:dm(1).t,w:()=>dm(0).body,p:()=>dm(1).body,table:!ph},{raw:1,w:()=>howCard(r,by,gr,0,dm(0).bx),p:()=>howCard(r,by,gr,1,0)}],
+      {t:dm(0).t,pt:dm(1).t,w:()=>dm(0).body,p:()=>dm(1).body,table:!ph},{raw:1,w:()=>stopsCard(r,by,gr,0,dm(0).bx),p:()=>stopsCard(r,by,gr,1,0)}],
     rel:DREL,
     et:'A disponibilidade aparece quando houver ativos cadastrados',eh:'Cadastre os veículos ou importe a carteira',ea:'Cadastrar ativos',ei:'truck'};};
 
@@ -1992,7 +1920,7 @@ const FR=(map)=>(s,dev)=>{const x=map[s]||map.ok;return screen(x[0],dev,x[1]||'o
 const FLR0={
   flres:(s,dev,el)=>{const h=FR({ok:['resumo'],aberto:['resumo?open=1'],mes:['resumo?mes=10'],agir:['resumo?agir=rv'],feito:['resumo?acted=rv'],loading:['resumo',0,null]})(s,dev);if(s==='loading')return mk('ativos','resumo')+(dev==='phone'?phM(AV,'loading'):pageM('loading',AV));setTimeout(()=>el&&wireRes(el,R0('resumo')),0);return h;},
   fldir:FR({ok:['disp?by=o'],b:['disp?by=o'],tip:['disp?by=o&tip=Oficina própria'],bt:['disp'],bu:['disp?by=u'],menu:['disp?by=o&gm=1']}),
-  flhow:(s,dev,el)=>{const dv=el&&el.dataset.v,v=dv==='b'?'&how=b':dv==='a'?'&how=a0':'';const M={ok:'disp',mes:'disp?mes=10',set:'disp?mes=8',row:'disp?sel=Rota Verde',rowmes:'disp?sel=Rota Verde&mes=10',cur:'disp?by=u&sel=Base Curitiba',curmes:'disp?by=u&sel=Base Curitiba&mes=10',few:'disp?sel=Rodo Norte&mes=10',vazio:'disp?sel=Rodo Norte&mes=6',aberto:'disp?mes=10&hc=peca',ofi:'disp?mes=10&hc=ofi',soc:'disp?mes=10&hc=soc',rep:'disp?mes=10&hc=rep',melhor:'disp?mes=3'};const u=M[s]||M.ok;return FR({x:[u+(u.includes('?')?v:v.replace('&','?'))]})('x',dev);},
+  flhow:(s,dev,el)=>{const v='';const M={mes:'disp?mes=10',melhor:'disp?mes=3',set:'disp?mes=8',rowmes:'disp?sel=Rota Verde&mes=10',peca:'disp?mes=10&cz=peca',vazio:'disp?sel=Rodo Norte&mes=6',few:'disp?sel=Rodo Norte&mes=10',ok:'disp'};const u=M[s]||M.ok;return FR({x:[u+(u.includes('?')?v:v.replace('&','?'))]})('x',dev);},
   fldisp:FR({hmes:['disp?mes=10'],hset:['disp?mes=8'],hrowmes:['disp?sel=Rota Verde&mes=10'],hcur:['disp?by=u&sel=Base Curitiba'],hcurmes:['disp?by=u&sel=Base Curitiba&mes=10'],hvazio:['disp?sel=Rodo Norte&mes=6'],hfew:['disp?sel=Rodo Norte&mes=10'],sel:['disp?sel=Rota Verde'],ct:['disp?sel=Trans Ribas&mt=6'],few:['disp?by=o&sel=Auto Center Selvíria'],nod:['disp?sel=Agregado João Batista'],ok:['disp'],menu:['disp?by=o&gm=1'],cg:['disp?cg=pontos'],cgf:['disp?cgf=1'],ofi:['disp?by=o'],u:['disp?by=u'],tipo:['disp?by=tipo'],loading:['disp','loading'],vazio:['disp','vazio'],perm:['disp','perm'],erro:['disp','erro'],primeiro:['disp','primeiro']}),
   flconf:FR({ok:['conf'],cg:['conf?cg=ponte'],cg2:['conf?cg=ponte&cgs=2'],cgf:['conf?cgf=1'],loading:['conf','loading'],vazio:['conf','vazio'],erro:['conf','erro'],primeiro:['conf','primeiro'],um:['conf','um']}),
   flidade:FR({ok:['idade'],rod:['idade?tp=Rodotrem'],bit:['idade?tp=Bitrem'],tipo:['idade?tipo=Rodotrem'],menu:['idade?open=1'],loading:['idade','loading'],vazio:['idade','vazio'],erro:['idade','erro'],primeiro:['idade','primeiro']}),
@@ -2073,8 +2001,6 @@ FX.bind(R);
 
 /* ---------- shell: hub sidebar from the open page, viewer is the coordinating shipper, guide button ---------- */
 function decorate(){
-  /* the side detail of Onde foram as horas paradas starts level with the chosen cause */
-  document.querySelectorAll('.how.hN .hside').forEach(sd=>{const l=sd.parentNode.querySelector('.hlist'),r=l&&l.querySelector('.ixrow.sel');const m=r?r.getBoundingClientRect().top-l.getBoundingClientRect().top:0;const z=parseFloat(getComputedStyle(sd.closest('.fx-device')||document.body).zoom)||1;const v=Math.max(0,Math.round(m/z))+'px';if(sd.style.marginTop!==v)sd.style.marginTop=v;});
   document.querySelectorAll('fx-app[frame="decT"]').forEach(a=>{const oi=a.querySelector('.fx-orgi');if(oi&&oi.textContent!=='SZ'){oi.textContent='SZ';const on=a.querySelector('.fx-orgn');if(on)on.textContent='Suzano';}});
   document.querySelectorAll('fx-app.hub').forEach(a=>{
     const h=a.querySelector('.hubon');const k=h?h.dataset.k:(a.dataset.hub||'ativos:resumo').split(':')[0],p=h?h.dataset.p:(a.dataset.hub||'ativos:resumo').split(':')[1];
