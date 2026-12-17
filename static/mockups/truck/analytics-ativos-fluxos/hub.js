@@ -93,6 +93,8 @@ const labelW=(t,px=6.7)=>t.replace(/<[^>]+>/g,'').length*px;
 const freeSpot=(cands,w,polys,h=12)=>cands.find(c=>{const x0=c.a==='middle'?c.x-w/2:c.a==='end'?c.x-w:c.x;for(const P of polys){if(P.r){if(x0<P.r[2]+3&&x0+w>P.r[0]-3&&c.y-h<P.r[3]+1&&c.y+3>P.r[1]-1)return false;continue;}for(let X=x0;X<=x0+w;X+=3){const ys=yAt(P,X);if(ys.length===2?Math.min(...ys)<c.y+4&&Math.max(...ys)>c.y-h-3:ys.some(Y=>Y>c.y-h-3&&Y<c.y+4))return false;}}return true;})||null;
 const boxPoly=(c,w,h=12)=>{const x0=c.a==='middle'?c.x-w/2:c.a==='end'?c.x-w:c.x;return {r:[x0,c.y-h,x0+w,c.y+2]};};
 /* every month of the main series gets its short value: above the point, below when under the goal or when above is taken; none rather than an overlap */
+/* only the main series' end value carries a judgment: its side of the goal or contract, by the indicator's direction */
+const judge=(v,ref,lower)=>ref==null||v===ref?'':(lower?v>ref:v<ref)?' bad':' good';
 const SHORT=v=>v.toFixed(1).replace('.',',');
 const pointVals=(v,cls,x,y,goal,pl,pr,top,bot,polys)=>{let g='';const last=v.map((n,k)=>n==null?-1:k).filter(k=>k>=0).pop();
   v.forEach((n,i)=>{if(n==null||i===last)return;const t=SHORT(n),w=labelW(t,6.1),px=x(i),py=y(n),a=px-w/2<pl?'start':px+w/2>pr?'end':'middle',X=a==='start'?px-3:a==='end'?px+3:px;
@@ -118,7 +120,7 @@ const line=(cats,vals,o={})=>{
   if(o.band) g+=`<rect class="band" x="${pl}" width="${W-pl}" y="${y(o.band[1])}" height="${y(o.band[0])-y(o.band[1])}"/>`;
   ser.forEach(s=>{g+=`<path class="ln ${s.c}" d="${s.v.map((v,i)=>v==null?'':`${i&&s.v[i-1]!=null?'L':'M'}${x(i)} ${y(v)}`).join(' ')}"/>`;if(s.dash)g=g.replace(/class="ln s2"/,'class="ln s2 dash"');});
   const L=[];
-  if(o.endFmt){ser.forEach(s=>{const i=s.v.map((n,k)=>n==null?-1:k).filter(k=>k>=0).pop();g+=`<circle class="edot ${s.c}" cx="${x(i)}" cy="${y(s.v[i])}" r="3.5"/>`;const mo=o.endMonth?`em ${M12[i].toLowerCase()}`:'';L.push(mo&&!nb?{y:y(s.v[i]),parts:[o.endFmt(s.v[i]),mo],two:1,c:'el '+s.c}:{y:y(s.v[i]),t:o.endFmt(s.v[i])+(mo?' '+mo:''),c:'el '+s.c});});
+  if(o.endFmt){ser.forEach(s=>{const i=s.v.map((n,k)=>n==null?-1:k).filter(k=>k>=0).pop();g+=`<circle class="edot ${s.c}" cx="${x(i)}" cy="${y(s.v[i])}" r="3.5"/>`;const mo=o.endMonth?`em ${M12[i].toLowerCase()}`:'';const jc=/\bac\b/.test(s.c)?judge(s.v[i],o.ref,o.lower):'';L.push(mo&&!nb?{y:y(s.v[i]),parts:[o.endFmt(s.v[i]),mo],two:1,c:'el '+s.c+jc}:{y:y(s.v[i]),t:o.endFmt(s.v[i])+(mo?' '+mo:''),c:'el '+s.c+jc});});
     if(o.ref!=null&&gut)L.push(refL(y(o.ref),o.refLabel,'gl',!nb));
     stackLabels(L).forEach(l=>g+=drawL(l,W-pr+(nb?8:6)));
     if(nb){const polys=[...ser.map(s=>s.v.map((n,k)=>n==null?null:[x(k),y(n)]).filter(Boolean)),...(o.avoid||[])];if(o.ref!=null)polys.push([[pl,y(o.ref)],[W-pr,y(o.ref)]]);
@@ -915,7 +917,7 @@ const annChart=(o={})=>{const W=o.w||1120,H=o.h||260,pl=linePl({w:W,ticks:o.tick
   const x=i=>pl+(W-pl-prOf({w:W,endFmt:o.endFmt,series:[{v:A},{v:o.s25||C25}],ref:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refAt:o.refAt,refPos:o.refPos}))*i/11,y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
   const avoid=[];(o.pins||[]).forEach(p=>{const px=x(p.at),py=y(A[p.at]),lx=p.lx??px-p.w-16,ly=p.ly??pt+30;const pw=Math.min(p.w,labelW(p.t,6.8)+36);avoid.push({r:[lx+p.w-pw,ly+2,lx+p.w,ly+26]},[[px,py-6],[lx+p.w,ly+14]]);});
   (o.spans||[]).forEach(s=>{const x0=x(s.a),x1=x(s.b),yy=y(o.spanY??2.7),lx=s.lx??x1-s.w,sw=Math.min(s.w,labelW(s.t,6.8)+36);avoid.push({r:[lx+s.w-sw,yy-32,lx+s.w,yy-8]});if(!s.nb)avoid.push({r:[x0,yy-5,x1,yy]});});
-  const svg=lineM(o.cats||M12,null,{avoid,endFmt:o.endFmt,w:W,h:H,min,max,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',',')),series:[{v:A,c:'ac'},{v:o.s25||C25,c:o.endFmt?'n2 prev':'n2'}],ref:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refPos:o.refPos,refAt:o.refAt,refDy:o.refDy,bands:o.bands===false?[]:RAIN,every:o.every,brush:o.brush});
+  const svg=lineM(o.cats||M12,null,{lower:o.lower??(o.ref==null),avoid,endFmt:o.endFmt,w:W,h:H,min,max,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',',')),series:[{v:A,c:'ac'},{v:o.s25||C25,c:o.endFmt?'n2 prev':'n2'}],ref:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refPos:o.refPos,refAt:o.refAt,refDy:o.refDy,bands:o.bands===false?[]:RAIN,every:o.every,brush:o.brush});
   let a='';
   (o.pins||[]).forEach(p=>{const px=x(p.at),py=y(A[p.at]),lx=p.lx??px-p.w-16,ly=p.ly??pt+30;
     a+=`<line class="annl" x1="${px}" y1="${py-6}" x2="${lx+p.w}" y2="${ly+14}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`+annFO(lx,ly,p.w,p.t,'end'+(p.hl?' hl':''));});
@@ -1239,7 +1241,7 @@ const dmSvg=o=>{const R0=dmRange(o.lines,o.ref),W=o.w,H=o.h,ph=o.ph,pl=ph?36:46,
     g+=`<path class="dmref" d="${d}"/>`;const last=R[R.length-1];
     if(R.length>1&&!ph){const f=R[0];g+=`<text class="gl dmrl" x="${x(0)}" y="${y(f.v)-7}">${o.refName} ${f.v}% até ${MONTH_NAME[f.b]}</text>`;}}
   o.lines.forEach(l=>{g+=`<path class="ln dm ${l.c}" d="${path(l.v)}"/>`;});
-  const fv=n=>n.toFixed(1).replace('.',',')+'%',goal=o.ref?o.ref[o.ref.length-1].v:null,L=o.lines.map(l=>({y:y(l.v[11]),t:fv(l.v[11]),c:'el '+l.c}));
+  const fv=n=>n.toFixed(1).replace('.',',')+'%',goal=o.ref?o.ref[o.ref.length-1].v:null,L=o.lines.map(l=>({y:y(l.v[11]),t:fv(l.v[11]),c:'el '+l.c+(/\bac\b/.test(l.c)?judge(l.v[11],goal,false):'')}));
   if(o.ref)L.push(refL(y(goal),`${o.refName} ${goal}%`,'gl dmrl',ph));
   o.lines.forEach(l=>g+=`<circle class="edot ${l.c}" cx="${x(11)}" cy="${y(l.v[11])}" r="3.5"/>`);
   stackLabels(L).forEach(l=>g+=drawL(l,W-pr+(ph?6:8)));
@@ -1286,7 +1288,7 @@ const sizeOf=(by,l)=>by==='o'?(OFIC.find(x=>x[0]===l)||[])[4]:(DM_SIZE[by]||{})[
 const HN=n=>n.toLocaleString('pt-BR');
 const lostOf=(n,i,v)=>{const h=n*MDAYS[i]*24,plan=Math.round(h*.0129),base=h-plan;return {plan,base,lost:Math.round(base*(1-v/100))};};
 /* what narrows a card under a chart: the band (and the highlighted row) say it above, the sentence names it, so the notebook header only offers the way back; the phone, with the chart off screen, keeps a sticky line */
-const mClear=(items,ph)=>!items.length?'':ph?`<div class="mchipbar mline">${items.map(x=>`<span class="mlr"><b>${x[0]}</b><span class="lk mclr" role="button" ${nh(x[2])}>${x[1]}</span></span>`).join('')}</div>`:`<span class="mclrs">${items.map(x=>`<span class="lk mclr" role="button" ${nh(x[2])}>${x[1]}</span>`).join('')}</span>`;
+const mClear=(items,ph)=>!items.length?'':ph?`<div class="mstk"><div class="mchipbar mline">${items.map(x=>`<span class="mlr"><b>${x[0]}</b><span class="lk mclr" role="button" ${nh(x[2])}>${x[1]}</span></span>`).join('')}</div></div>`:`<span class="mclrs">${items.map(x=>`<span class="lk mclr" role="button" ${nh(x[2])}>${x[1]}</span>`).join('')}</span>`;
 /* a month click on Disponibilidade lists the stops of that month, the same list as the Ficha: longest first, each opening the asset's Ficha in that month.
    Above it, one row of cause chips with their hours; the sentence compares the month once with the cut's average of the 12 months before */
 const PFX={'Rota Verde':'RTV','Trans Ribas':'TRB','Via Florestal':'VFL','TransLeste':'TLS','Expresso Pantanal':'EXP','Frota própria':'FPR','TransCerrado':'TRC','Rodo Norte':'RDN'};
@@ -1298,6 +1300,8 @@ const split=(tot,sh)=>{const raw=sh.map(x=>tot*x),fl=raw.map(Math.floor);const l
 const prev12=(v,ly,i)=>{const a=[...(ly||[]).slice(i+1),...v.slice(0,i)];return a.length>=3?a.reduce((x,y)=>x+y,0)/a.length:null;};
 const durTxt=h=>{const d=Math.floor(h/24),r=h%24;return d?`${d} ${d===1?'dia':'dias'}${r?` e ${r} ${r===1?'hora':'horas'}`:''}`:`${r} ${r===1?'hora':'horas'}`;};
 const PAGE=8,FEW_STOPS=20;
+/* the light big number of the stopped hours, with one quiet line under it */
+const stopBig=(h,sub)=>`<div class="dsbig"><div class="dsn"><b>${h}</b><span>${h==='1'?'hora parada':'horas paradas'}</span></div><p class="dssub">${sub}</p></div>`;
 const stopsCard=(r,by,gr,ph,bx)=>{const sel=r.p.get('sel'),mes=r.p.get('mes')!=null?+r.p.get('mes'):null,cz=r.p.get('cz'),ALLN=DM_ALL[by];
   const rowG=sel?gr.find(x=>x.l===sel):null,row=rowG&&sizeOf(by,sel)?dmRow(rowG):null;if(sel&&!row)return '';
   const n=row?sizeOf(by,sel):668,MN=i=>MONTH_NAME[i],MC=i=>MN(i)[0].toUpperCase()+MN(i).slice(1),vAt=i=>row?row.v[i]:D26[i];
@@ -1312,7 +1316,7 @@ const stopsCard=(r,by,gr,ph,bx)=>{const sel=r.p.get('sel'),mes=r.p.get('mes')!=n
   const B=mes!=null&&!ph,on=sel||mes!=null,title=`Paradas${sel?` ${by==='t'||by==='o'||/^Base /.test(sel)?'da':'de'} ${sel}`:''} ${mes==null?'em 12 meses':`em ${MN(mes)}`}`;
   /* one line: how many stops, their hours and, past 5% of the average, the difference */
   let fact='';if(mes!=null&&count){
-    fact=`<p class="dsf1">${count===1?'Uma parada somou':`${HN(count)} paradas somaram`} ${HN(lost)} horas${dir?`, ${HN(Math.abs(diff))} a ${dir>0?'mais':'menos'} que a média`:''}</p>`;}
+    fact=stopBig(HN(lost),`${count===1?'1 parada':`${HN(count)} paradas`}${dir?` · <span class="${dir>0?'tnd':'tns'}">${HN(Math.abs(diff))} a ${dir>0?'mais':'menos'} que a média</span>`:''}`);}
   const few=mes!=null&&count>0&&count<FEW_STOPS?`<div class="nt p few dsfew">${I('hourglass-medium')}<span><b>Primeiro sinal · ${count} ${count===1?'parada':'paradas'}.</b> A comparação com a média aparece a partir de ${FEW_STOPS} paradas</span></div>`:'';
   const cur=causes.find(x=>x.k===cz);
   const goF=cur&&cur.k==='peca'?`<span class="lk dsgo" ${nv(`pecas?${by==='t'&&sel?'t='+sel+'&':''}from=disp${mes!=null?'&mes='+mes:''}`)}>Ver nas Faltas${I('caret-right','s12')}</span>`:'';
@@ -1327,8 +1331,8 @@ const stopsCard=(r,by,gr,ph,bx)=>{const sel=r.p.get('sel'),mes=r.p.get('mes')!=n
     L.push({h,i,start,c,now:i===11&&k%4===0,pl:`${PFX[c]||'SUZ'}${(k*7+i)%9+1}${'ABCDEFGHJK'[(k*3+i)%10]}${String(10+(k*29+i*7)%89).padStart(2,'0')}`,why:w[(k+i)%w.length]});}
   L.sort((a,b)=>b.h-a.h);
   const ddt=x=>`${String(x.start).padStart(2,'0')}/${String(x.i+1).padStart(2,'0')}`;
-  const tl=count?`<div class="fltl">${L.map(x=>`<div class="fltr dsr ${x.now?'now':''}" role="link" ${nv(`ficha?pl=${x.pl}&m=${x.i}`)}><span class="fltd">${ddt(x)}</span><div class="fltx"><b><span class="dspl">${x.pl}</span><span class="dsw">${x.why}</span></b><span class="mut">${durTxt(x.h)}${x.now?' · parado agora':''}${by==='t'&&sel?'':' · '+x.c}</span></div>${I('caret-right','s14')}</div>`).join('')}</div>${tot>L.length?`<div class="dsld" role="status"><span class="dots-ld"><i></i><i></i><i></i></span>Carregando mais paradas</div>`:''}`:`<div class="mempty">${mes!=null?`Nenhuma parada em ${MN(mes)}`:'Nenhuma parada em 12 meses'}</div>`;
-  return `<div class="isl p mlist ${ph?'phc ph':''} ${on?'on':''} ${B?'mB':''}" style="--mx:${(bx||0).toFixed(4)}">${B?'<i class="mcon"></i>':''}${ph?`<b class="ph3"><span>${title}</span></b>${mClear(clr,1)}`:`<div class="ch"><div class="cht mlt"><h3>${title}</h3>${mClear(clr,0)}</div></div>`}${fact}${few}${chips}${tl}</div>`;};
+  const tl=count?`<div class="fltl">${L.map(x=>`<div class="fltr dsr ${x.now?'now':''}" role="link" ${nv(`ficha?pl=${x.pl}&m=${x.i}`)}><span class="fltd">${ddt(x)}</span><div class="fltx"><b><span class="dspl">${x.pl}</span><span class="dsw">${x.why}</span></b><span class="mut">${durTxt(x.h)}${x.now?' · parado agora':''}${by==='t'&&sel?'':' · '+x.c}</span></div>${I('caret-right','s14')}</div>`).join('')}</div>${tot>L.length?`<div class="dsld" role="status"><span class="dots-ld"><i></i><i></i><i></i></span>Carregando mais paradas</div>`:''}`:`<div class="mempty">${mes!=null?`Nenhuma parada no mês`:'Nenhuma parada no período'}</div>`;
+  return `<div class="isl p mlist ${ph?'phc ph':''} ${on?'on':''} ${B?'mB':''}" style="--mx:${(bx||0).toFixed(4)}">${B?'<i class="mcon"></i>':''}${ph?`<div class="ph3row"><b class="ph3"><span>${title}</span></b>${mClear(clr,0)}</div>${mClear(clr,1)}`:`<div class="ch"><div class="cht mlt"><h3>${title}</h3>${mClear(clr,0)}</div></div>`}${fact}${few}${chips}${tl}</div>`;};
 
 /* any row: its own months (made-up demo shape ending at the row's value and 2025), its contract or the fleet goal */
 const dmRow=x=>{if(!x)return null;const k=DM_ROWS[x.l];if(k)return {...k,own:x.own};
@@ -1658,12 +1662,12 @@ const fichaScreen=(r,dev,st)=>{const pl=r.p.get('pl')||'SUZ4E21',ph=dev==='phone
     aria:i=>`${MC(i)}, ${PCTV(SUZ12[i])}`,tip:i=>`<b>${MC(i)}</b><span class="mtr"><i class="ac"></i>${pl}<b>${PCTV(SUZ12[i])}</b></span><span class="mtr"><i class="n2"></i>Média de todos os ativos<b>${PCTV(D26[i])}</b></span><span class="mtf">Clicar mostra as paradas de ${MN(i)}</span>`});
   const xp=(linePl(fo)+(fo.w-linePl(fo)-prOf(fo))*(mS??0)/11)/fo.w,inM=mS==null?STOPS:STOPS.filter(s=>s[5]===mS),hrs=inM.reduce((a,s)=>a+s[6],0);
   const clr=mS==null?[]:[[MC(mS),'Ver os 12 meses',clear]];
-  const fact=mS!=null&&inM.length?`<p class="mfact">${inM.length===1?'Uma parada soma':`${inM.length} paradas somam`} ${hrs} horas e ${inM.length===1?'deixa':'deixam'} o mês em ${PCTV(SUZ12[mS])}</p>`:'';
+  const fact=mS!=null&&inM.length?stopBig(String(hrs),`${inM.length===1?'1 parada · deixa':`${inM.length} paradas · deixam`} o mês em ${PCTV(SUZ12[mS])}`):'';
   const lTitle=mS==null?'Paradas em 12 meses':`Paradas em ${MONTH_NAME[mS]}`;
   const k=[{n:'Disponibilidade em 12 meses',v:'92,0',u:'%',j:['d','<span><b>1,2 p.p.</b> abaixo da média de todos os ativos</span>'],def:'',alt:[]},{n:'Paradas em 12 meses',v:String(STOPS.length),j:['d','A média de todos os ativos é 9 paradas'],def:'',alt:[]},
     st==='perm'?{n:'Manutenção por km em 12 meses',lock:1}:{n:'Manutenção por km em 12 meses',v:'R$ 4,10',j:['d','<span><b>31%</b> acima da média de todos os ativos</span>'],def:'',alt:[]},{n:'Idade',v:'9',u:'anos',j:['m','Renovar aos 12, pela política do rodotrem'],def:'',alt:[]}];
-  const tl=inM.length?`<div class="fltl">${inM.slice(0,PAGE).map(s=>`<div class="fltr ${s[4]?'now':''}"><span class="fltd">${s[0]}</span><div class="fltx"><b>${s[2]}</b><span class="mut">${s[1]}${s[4]?' · parado agora':''}</span></div><span class="lk" ${nv(`sistema?pl=${pl}&os=${s[3]}`)}>OS ${s[3]}${I('arrow-square-out','s12')}</span></div>`).join('')}</div>${inM.length>PAGE?`<div class="dsld" role="status"><span class="dots-ld"><i></i><i></i><i></i></span>Carregando mais paradas</div>`:''}`:`<div class="mempty">${mS!=null?`Nenhuma parada em ${MN(mS)}`:'Nenhuma parada no mês'}</div>`;
-  const listCard=p=>{const B=!p&&mS!=null;return `<div class="isl p mlist ${p?'phc':''} ${mS!=null?'on':''} ${B?'mB':''}" style="--mx:${xp.toFixed(4)}">${B?'<i class="mcon"></i>':''}${p?`<b class="ph3"><span>${lTitle}</span></b>${mClear(clr,1)}`:`<div class="ch"><div class="cht mlt"><h3>${lTitle}</h3>${mClear(clr,0)}</div></div>`}${fact}${tl}</div>`;};
+  const tl=inM.length?`<div class="fltl">${inM.slice(0,PAGE).map(s=>`<div class="fltr ${s[4]?'now':''}"><span class="fltd">${s[0]}</span><div class="fltx"><b>${s[2]}</b><span class="mut">${s[1]}${s[4]?' · parado agora':''}</span></div><span class="lk" ${nv(`sistema?pl=${pl}&os=${s[3]}`)}>OS ${s[3]}${I('arrow-square-out','s12')}</span></div>`).join('')}</div>${inM.length>PAGE?`<div class="dsld" role="status"><span class="dots-ld"><i></i><i></i><i></i></span>Carregando mais paradas</div>`:''}`:`<div class="mempty">${mS!=null?`Nenhuma parada no mês`:'Nenhuma parada no mês'}</div>`;
+  const listCard=p=>{const B=!p&&mS!=null;return `<div class="isl p mlist ${p?'phc':''} ${mS!=null?'on':''} ${B?'mB':''}" style="--mx:${xp.toFixed(4)}">${B?'<i class="mcon"></i>':''}${p?`<div class="ph3row"><b class="ph3"><span>${lTitle}</span></b>${mClear(clr,0)}</div>${mClear(clr,1)}`:`<div class="ch"><div class="cht mlt"><h3>${lTitle}</h3>${mClear(clr,0)}</div></div>`}${fact}${tl}</div>`;};
   const o={top:hdr,c:[main?'O SUZ4E21 custa 31% mais por km que a média de todos os ativos':`${pl} está ${row.dias?'parado há '+row.dias+' dias':'rodando'}`,main?'Hoje são 9 dias parado, a parada mais longa em 12 meses':''],
     k,blocks:[{t:`Disponibilidade do ${pl}`,w:()=>`<div class="lgd"><span><i class="lnk ac"></i>${pl}</span><span><i class="lnk mu"></i>Média de todos os ativos</span></div>`+ch,p:()=>`<div class="lgd"><span><i class="lnk ac"></i>${pl}</span><span><i class="lnk mu"></i>Média de todos os ativos</span></div>`+ch,table:!ph},{raw:1,w:()=>listCard(0),p:()=>listCard(1)}],
     rel:[['pecas?t=Rota Verde&lona=1','Faltas · Peças e estoque','Lona de freio faltou 6 vezes em Água Clara','a peça que parou este ativo','fall'],['conf','Confiabilidade','Freio dos rodotrens 2017 lidera as panes','as falhas que param os ativos','kef'],['disp','Disponibilidade','Disponibilidade em 91,4%, abaixo da meta de 93%','a disponibilidade de todos os ativos','dotplot']]};
@@ -2025,3 +2029,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 setTimeout(decorate,50);
 let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{decorate();busy=false;});}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+/* phone: the sticky month line shows only after the list title scrolls out of view */
+const scrollTopOf=el=>{for(let a=el.parentElement;a;a=a.parentElement){const o=getComputedStyle(a).overflowY;if((o==='auto'||o==='scroll')&&a.scrollHeight>a.clientHeight)return Math.max(0,a.getBoundingClientRect().top);}return 0;};
+const syncStickyLines=()=>document.querySelectorAll('.mlist .mstk').forEach(k=>{const t=k.closest('.mlist').querySelector('.ph3row');if(t)k.classList.toggle('show',t.getBoundingClientRect().bottom<scrollTopOf(k)+8);});
+document.addEventListener('scroll',syncStickyLines,true);

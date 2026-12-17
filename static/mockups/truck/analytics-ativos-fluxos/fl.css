@@ -1209,7 +1209,6 @@ html.navm .page{display:none}
 .ph .fltr.dsr .fltx b{white-space:normal}.ph .dspl{display:block}.ph .dsw::before{content:none}.ph .dsw{font-weight:500}
 .dsgo2{margin:-2px 0 8px}.dsgo2 .dsgo{margin-left:0;font-size:var(--ph-d,15px)}
 /* the header of the month's stops: one line, then quiet cause filters */
-.dsf1{margin:2px 0 16px;font-size:15px;line-height:1.45;color:hsl(var(--foreground))}
 .dshead{margin:0 0 8px;padding-bottom:16px;border-bottom:1px solid hsl(var(--border)/.6)}
 .dscs{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .dsq{display:inline-flex;align-items:baseline;gap:6px;height:32px;box-sizing:border-box;padding:7px 12px 0;border-radius:99px;border:1px solid hsl(var(--border));font:400 13.5px Inter,sans-serif;color:hsl(var(--foreground));cursor:pointer;white-space:nowrap}
@@ -1220,4 +1219,18 @@ html.navm .page{display:none}
 .dsld{display:flex;align-items:center;justify-content:center;gap:9px;padding:14px 0 4px;font-size:12.5px;color:hsl(var(--muted-foreground))}
 .dots-ld{display:inline-flex;gap:4px;align-items:center;color:hsl(var(--primary))}
 .dots-ld i{width:6px;height:6px;border-radius:9px;background:currentColor;opacity:.35}.dots-ld i:nth-child(2){opacity:.65}.dots-ld i:nth-child(3){opacity:1}
-.fx-device.phone .dsf1{font-size:16px}
+.ph3row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:10px}
+.ph3row .ph3{margin-bottom:0!important}
+.ph3row .mclrs{margin-left:0;flex-wrap:wrap;gap:4px 16px}
+.mstk{position:sticky;top:8px;z-index:3;height:0}
+.mstk .mchipbar{position:absolute;left:0;right:0;top:0;margin:0;opacity:0;pointer-events:none;transition:opacity .15s}
+.mstk.show .mchipbar{opacity:1;pointer-events:auto}
+.dsbig{margin:4px 0 22px}
+.dsn{display:flex;align-items:baseline;gap:8px}
+.dsn b{font:300 40px/1.05 Sora,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:hsl(var(--foreground))}
+.dsn span{font-size:13px;color:hsl(var(--muted-foreground))}
+.dssub{margin:6px 0 0;font-size:13.5px;color:hsl(var(--muted-foreground))}
+.mlist .dssub .tnd,.mlist .dssub .tns{font-weight:500}
+.fx-device.phone .dsn b{font-size:44px}
+.fx-device.phone .dsn span,.fx-device.phone .dssub{font-size:15px}
+.chart .el.bad{fill:hsl(var(--danger-ink))}.chart .el.good{fill:hsl(var(--success-ink))}
