@@ -1413,3 +1413,11 @@ html.navm .page{display:none}
 .nores.ph .nrcs{min-height:0}
 .dark .nrc{background:hsl(var(--muted)/.45)}.dark .nrc:hover{background:hsl(var(--muted)/.7)}
 .dark .nrt .nric,.dark .nrc .spk path{color:hsl(var(--primary-ink));stroke:hsl(var(--primary-ink))}.dark .nrc .spk circle{fill:hsl(var(--primary-ink))}
+/* the empty filter waits for a choice: a soft dotted canvas fills the content area, fading at the edges, with the island on top */
+.nores.nrcanvas{position:relative;display:flex;align-items:center;justify-content:center;min-height:680px;padding:32px;border-radius:16px;background:none;box-shadow:none}
+.nores.nrcanvas::before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:radial-gradient(hsl(var(--foreground)/.13) 1px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 70% 65% at 50% 50%,#000 30%,transparent 100%);pointer-events:none}
+.dark .nores.nrcanvas::before{background-image:radial-gradient(hsl(var(--foreground)/.16) 1px,transparent 1.4px)}
+.nores.nrcanvas>.isl.nrw{position:relative;margin:0;padding:24px;border-radius:20px;background:hsl(var(--card));box-shadow:var(--lift)}
+.nores.nrcanvas.ph{min-height:600px;padding:20px 0;margin-top:8px}
+.nores.nrcanvas.ph>.isl.nrw{padding:18px}
+.nores.nrcanvas>.isl.nrw.n1{max-width:360px}
