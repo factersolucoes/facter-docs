@@ -761,7 +761,7 @@ html.navm .page{display:none}
 .fx-device.phone .flpt b,.fx-device.phone .flpt>span:not(.plt){font-size:14.5px}
 .fx-device.phone .flpt span.mut{font-size:var(--ph-d)}
 .fx-device.phone .flps,.fx-device.phone .flps .mut,.fx-device.phone .flps .flpv,.fx-device.phone .flps em{font-size:var(--ph-d)}
-.fx-device.phone .plt{height:24px;display:inline-flex;align-items:center;font-size:13px;font-weight:700;letter-spacing:.04em}
+.fx-device.phone .plt{display:inline-flex;align-items:center;font-size:14px;font-weight:600;letter-spacing:.02em}
 .fx-device.phone .flplp .flpt{gap:10px}
 .fx-device.phone .flplp .flpm{margin-left:auto;font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fx-device.phone .flplp .flpk{grid-column:1}
