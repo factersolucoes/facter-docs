@@ -1309,10 +1309,10 @@ const stopsCard=(r,by,gr,ph,bx)=>{const sel=r.p.get('sel'),mes=r.p.get('mes')!=n
   /* one comparison, with the average of the 12 months before, only for a chosen month with enough stops and a real difference */
   const av=mes!=null?(row?prev12(row.v,row.ly,mes):prev12(D26,D25,mes)):null,ref=av!=null&&count>=FEW_STOPS?lostOf(n,mes,av).lost:null;
   const diff=ref!=null?lost-ref:0,dir=ref!=null&&Math.abs(diff)>ref*.05?(diff>0?1:-1):0;
-  const B=mes!=null&&!ph,on=sel||mes!=null,title=mes==null?'Paradas em 12 meses':'Paradas';
+  const B=mes!=null&&!ph,on=sel||mes!=null,title=`Paradas${sel?` ${by==='t'||by==='o'||/^Base /.test(sel)?'da':'de'} ${sel}`:''} ${mes==null?'em 12 meses':`em ${MN(mes)}`}`;
   /* one line: how many stops, their hours and, past 5% of the average, the difference */
   let fact='';if(mes!=null&&count){
-    fact=`<p class="dsf1">Em ${MN(mes)}, ${count===1?'uma parada somou':`${HN(count)} paradas somaram`} ${HN(lost)} horas${dir?`, ${HN(Math.abs(diff))} a ${dir>0?'mais':'menos'} que a média`:''}</p>`;}
+    fact=`<p class="dsf1">${count===1?'Uma parada somou':`${HN(count)} paradas somaram`} ${HN(lost)} horas${dir?`, ${HN(Math.abs(diff))} a ${dir>0?'mais':'menos'} que a média`:''}</p>`;}
   const few=mes!=null&&count>0&&count<FEW_STOPS?`<div class="nt p few dsfew">${I('hourglass-medium')}<span><b>Primeiro sinal · ${count} ${count===1?'parada':'paradas'}.</b> A comparação com a média aparece a partir de ${FEW_STOPS} paradas</span></div>`:'';
   const cur=causes.find(x=>x.k===cz);
   const goF=cur&&cur.k==='peca'?`<span class="lk dsgo" ${nv(`pecas?${by==='t'&&sel?'t='+sel+'&':''}from=disp${mes!=null?'&mes='+mes:''}`)}>Ver nas Faltas${I('caret-right','s12')}</span>`:'';
@@ -1658,8 +1658,8 @@ const fichaScreen=(r,dev,st)=>{const pl=r.p.get('pl')||'SUZ4E21',ph=dev==='phone
     aria:i=>`${MC(i)}, ${PCTV(SUZ12[i])}`,tip:i=>`<b>${MC(i)}</b><span class="mtr"><i class="ac"></i>${pl}<b>${PCTV(SUZ12[i])}</b></span><span class="mtr"><i class="n2"></i>Média de todos os ativos<b>${PCTV(D26[i])}</b></span><span class="mtf">Clicar mostra as paradas de ${MN(i)}</span>`});
   const xp=(linePl(fo)+(fo.w-linePl(fo)-prOf(fo))*(mS??0)/11)/fo.w,inM=mS==null?STOPS:STOPS.filter(s=>s[5]===mS),hrs=inM.reduce((a,s)=>a+s[6],0);
   const clr=mS==null?[]:[[MC(mS),'Ver os 12 meses',clear]];
-  const fact=mS!=null&&inM.length?`<p class="mfact">Em ${MN(mS)}, ${inM.length===1?'a parada soma':`as ${inM.length} somam`} ${hrs} horas e ${inM.length===1?'deixa':'deixam'} o mês em ${PCTV(SUZ12[mS])}</p>`:'';
-  const lTitle=mS==null?'Paradas em 12 meses':'Paradas';
+  const fact=mS!=null&&inM.length?`<p class="mfact">${inM.length===1?'Uma parada soma':`${inM.length} paradas somam`} ${hrs} horas e ${inM.length===1?'deixa':'deixam'} o mês em ${PCTV(SUZ12[mS])}</p>`:'';
+  const lTitle=mS==null?'Paradas em 12 meses':`Paradas em ${MONTH_NAME[mS]}`;
   const k=[{n:'Disponibilidade em 12 meses',v:'92,0',u:'%',j:['d','<span><b>1,2 p.p.</b> abaixo da média de todos os ativos</span>'],def:'',alt:[]},{n:'Paradas em 12 meses',v:String(STOPS.length),j:['d','A média de todos os ativos é 9 paradas'],def:'',alt:[]},
     st==='perm'?{n:'Manutenção por km em 12 meses',lock:1}:{n:'Manutenção por km em 12 meses',v:'R$ 4,10',j:['d','<span><b>31%</b> acima da média de todos os ativos</span>'],def:'',alt:[]},{n:'Idade',v:'9',u:'anos',j:['m','Renovar aos 12, pela política do rodotrem'],def:'',alt:[]}];
   const tl=inM.length?`<div class="fltl">${inM.slice(0,PAGE).map(s=>`<div class="fltr ${s[4]?'now':''}"><span class="fltd">${s[0]}</span><div class="fltx"><b>${s[2]}</b><span class="mut">${s[1]}${s[4]?' · parado agora':''}</span></div><span class="lk" ${nv(`sistema?pl=${pl}&os=${s[3]}`)}>OS ${s[3]}${I('arrow-square-out','s12')}</span></div>`).join('')}</div>${inM.length>PAGE?`<div class="dsld" role="status"><span class="dots-ld"><i></i><i></i><i></i></span>Carregando mais paradas</div>`:''}`:`<div class="mempty">${mS!=null?`Nenhuma parada em ${MN(mS)}`:'Nenhuma parada no mês'}</div>`;
