@@ -1148,3 +1148,48 @@ html.navm .page{display:none}
 .how.ph .ixdet{margin:-4px 0 8px 4px}
 .how.ph .hfoot{flex-direction:column}
 .how .ic.flip{transform:rotate(180deg)}
+/* a narrowed card: no chip on the notebook, the way back as quiet links at the header's right; the phone keeps a sticky line */
+.mclrs{margin-left:auto;display:inline-flex;gap:18px}
+.mclr{font:500 13px Inter,sans-serif;color:hsl(var(--muted-foreground));cursor:pointer;white-space:nowrap}
+.mclr:hover{color:hsl(var(--foreground));text-decoration:underline}
+.mlist.mB .mcon{top:-37px;height:37px}
+.ph .mline{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:12px;background:hsl(var(--primary-soft));box-shadow:var(--lift)}
+.ph .mlr{display:flex;align-items:center;gap:8px;min-width:0;font-size:var(--ph-d,15px);color:hsl(var(--foreground))}
+.ph .mlr b{font-weight:600;color:hsl(var(--primary));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .mlr .mclr{font-size:var(--ph-d,15px);font-weight:600;color:hsl(var(--primary))}
+.ph .mlr .mclr::before{content:'·';margin-right:8px;color:hsl(var(--muted-foreground));font-weight:400}
+/* A: the causes on the left, the chosen one on the right */
+.how.hA .hcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;align-items:start}
+@container (max-width:1100px){.how.hA .hcols{grid-template-columns:minmax(0,1fr);gap:12px}}
+.how.ph .hcols{display:flex;flex-direction:column;gap:12px}
+.how.hA .hlist{max-width:none}
+.how .ixrow.hsel{grid-template-columns:64px minmax(0,1fr) 76px 92px;gap:12px;cursor:pointer}
+.how .ixrow.hsel:hover{background:hsl(var(--muted)/.6)}
+.how .ixrow.hsel.sel{background:hsl(var(--muted))}
+.how .ixrow.hsel.sel .ixn{font-weight:600}
+.how .ixrow.hsel.rest{cursor:pointer}
+.how .hdet{border-radius:12px;background:hsl(var(--muted)/.45);padding:14px 16px}
+.how .hdh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.how .hdh b{font:600 15px Inter,sans-serif}.how .hdh span{font-size:13.5px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.how .hdr{display:grid;grid-template-columns:minmax(0,1fr) 110px 72px;gap:12px;align-items:center;padding:6px 0;font-size:13.5px}
+.how .hdr .hdn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.how .hdr b{text-align:right;font-weight:600}
+.how .hdlk{margin-top:8px}.how .hdlk .lk,.how .hdn2+.hdlk .lk{font-weight:600;font-size:13px}
+.how .hdn2{margin:6px 0 0;font-size:13px;color:hsl(var(--muted-foreground))}
+.how .hdstat{display:flex;flex-direction:column;gap:6px;font-size:14px}.how .hdstat b{font-weight:600}
+.how .htops{margin-top:14px}
+.how .hdh2{font:600 13px Inter,sans-serif;color:hsl(var(--muted-foreground));margin:0 0 4px 8px}
+.how .htop{display:grid;grid-template-columns:88px 64px minmax(0,1fr) 14px;gap:12px;align-items:center;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:13.5px}
+.how .htop:hover{background:hsl(var(--muted)/.6)}
+.how .htop span:not(.mut){text-align:right}.how .htop .mut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.how .htop .ic{opacity:.5}
+.how.ph .ixrow.hsel{grid-template-columns:minmax(0,1fr) auto 14px;gap:4px 10px;padding:10px 6px}
+.how.ph .ixrow.hsel .ixbar{grid-row:1;grid-column:1/-1}
+.how.ph .ixrow.hsel .ixn{grid-row:2;grid-column:1}.how.ph .ixrow.hsel .ixv{grid-row:2;grid-column:2}.how.ph .ixrow.hsel>.ic{grid-row:2;grid-column:3}
+.how.ph .ixrow.hsel .ixr{grid-row:3;grid-column:1/-1;display:block;font-size:13px;color:hsl(var(--muted-foreground))}
+.how.ph .hdet{margin:2px 0 8px}
+.how.ph .hdr{grid-template-columns:minmax(0,1fr) 72px auto;font-size:var(--ph-d,15px)}
+.how.ph .htop{grid-template-columns:auto auto minmax(0,1fr) 14px;font-size:var(--ph-d,15px)}
+.mlist .ch .cht.mlt{flex:1 1 auto;min-width:0}
+.how .ixrow.hsel{grid-template-columns:64px minmax(0,1fr) 76px 112px}
+.mlist .mclrs .lk.mclr,.fx-device.dark .mlist .mclrs .lk.mclr{color:hsl(var(--muted-foreground));font-weight:500}
+.mlist .mclrs .lk.mclr:hover{color:hsl(var(--foreground))}
