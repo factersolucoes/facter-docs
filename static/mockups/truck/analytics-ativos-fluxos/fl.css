@@ -1234,3 +1234,34 @@ html.navm .page{display:none}
 .fx-device.phone .dsn b{font-size:44px}
 .fx-device.phone .dsn span,.fx-device.phone .dssub{font-size:15px}
 .chart .el.bad{fill:hsl(var(--danger-ink))}.chart .el.good{fill:hsl(var(--success-ink))}
+/* the five longest stops as a ranking: the bar is the duration against the longest */
+.dsrks{display:flex;flex-direction:column;border-top:1px solid hsl(var(--border));padding-top:6px}
+.dsrk{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,40%) 14px;gap:6px 24px;align-items:center;margin:0 -8px;padding:11px 8px;border-radius:8px;cursor:pointer}
+.dsrk:hover{background:hsl(var(--muted)/.6)}
+.dsrk>.ic{opacity:.45}.dsrk:hover>.ic{opacity:.9}
+.dsrt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dsrt b{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsrt .dspl{font-weight:600}
+.dsrt .mut{font-size:12.5px}
+.dsrb{display:flex;align-items:center;gap:12px;min-width:0}
+.dsbt{flex:1;height:8px;border-radius:99px;background:hsl(var(--muted))}
+.dsbt i{display:block;height:100%;border-radius:99px;background:hsl(var(--primary))}
+.dsbv{flex:none;width:64px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:hsl(var(--foreground))}
+.ph .dsrk{grid-template-columns:minmax(0,1fr) 14px;gap:8px 12px;padding:12px 8px}
+.ph .dsrk .dsrb{grid-column:1;grid-row:2}
+.ph .dsrk>.ic{grid-column:2;grid-row:1/3}
+.ph .dsrt b{white-space:normal}.ph .dsrt .dspl{display:block}.ph .dsrt .dsw::before{content:none}.ph .dsrt .dsw{font-weight:500}
+.ph .dsrt b,.ph .dsbv{font-size:15px}.ph .dsrt .mut{font-size:13.5px}
+.dsall{padding:14px 0 2px;border-top:1px solid hsl(var(--border));margin-top:6px}
+.dsall .lk{font-weight:600}
+/* the Paradas page */
+.pdtop{display:flex;align-items:center;gap:16px;margin:4px 0 16px}
+.pdtop .dscs{flex:1}
+.pdsum{margin:0 0 6px;font-size:13px}
+.pdtbl td{vertical-align:middle}
+.pdph .pdtop{margin:6px 0 12px}
+.pdph .pdsum{margin:4px 2px 8px;font-size:14px}
+.dshead+.dsrks{border-top:0;padding-top:0}
+.pdw .flrm{width:880px;max-width:100%}
+.pdw .flrc{width:auto}
+.pdw .pdtop{align-items:flex-start}.pdw .pdtop .tbl-l{flex:none;margin-top:8px}
