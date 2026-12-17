@@ -1294,7 +1294,6 @@ const CZ={peca:'Esperando peça',rep:'Reparo',ofi:'Esperando a oficina',soc:'Soc
 const CZ_WHY={peca:['Esperando lona de freio','Esperando mola de retorno','Esperando cuíca'],rep:['Reparo de motor','Reparo de freio','Reparo de suspensão','Pneu e rodagem','Elétrica, lanterna'],ofi:['Esperando box na oficina','Esperando mecânico'],soc:['Socorro na estrada'],out:['Vistoria e documentos']};
 const CZ_AVG={peca:120,rep:80,ofi:40,soc:30,out:24};
 const CZ_NOW={all:{peca:.41,rep:.42,ofi:.079,soc:.047,out:.044},'Rota Verde':{peca:.58,rep:.24,ofi:.07,soc:.065,out:.045},'Base Curitiba':{ofi:.345,peca:.3,soc:.173,rep:.159,out:.023},'Rodo Norte':{peca:.457,rep:.36,soc:.183}};
-const CZ_REF={all:{peca:.25,rep:.47,ofi:.11,soc:.07,out:.10},'Rota Verde':{peca:.35,rep:.38,ofi:.12,soc:.08,out:.07},'Base Curitiba':{ofi:.25,peca:.3,soc:.2,rep:.2,out:.05},'Rodo Norte':{peca:.4,rep:.4,soc:.2}};
 const split=(tot,sh)=>{const raw=sh.map(x=>tot*x),fl=raw.map(Math.floor);const left=tot-fl.reduce((a,b)=>a+b,0);raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>fl[i]++);return fl;};
 const prev12=(v,ly,i)=>{const a=[...(ly||[]).slice(i+1),...v.slice(0,i)];return a.length>=3?a.reduce((x,y)=>x+y,0)/a.length:null;};
 const durTxt=h=>{const d=Math.floor(h/24),r=h%24;return d?`${d} ${d===1?'dia':'dias'}${r?` e ${r} ${r===1?'hora':'horas'}`:''}`:`${r} ${r===1?'hora':'horas'}`;};
@@ -1304,32 +1303,23 @@ const stopsCard=(r,by,gr,ph,bx)=>{const sel=r.p.get('sel'),mes=r.p.get('mes')!=n
   const n=row?sizeOf(by,sel):668,MN=i=>MONTH_NAME[i],MC=i=>MN(i)[0].toUpperCase()+MN(i).slice(1),vAt=i=>row?row.v[i]:D26[i];
   const clr=[];if(sel)clr.push([sel,`Ver ${ALLN}`,withP(r,{sel:null,mt:null,cz:null})]);if(mes!=null)clr.push([MC(mes),'Ver o ano todo',withP(r,{mes:null,cz:null})]);
   const months=mes!=null?[mes]:[...Array(12).keys()],lost=months.reduce((a,i)=>a+lostOf(n,i,vAt(i)).lost,0);
-  const SH=CZ_NOW[sel]||CZ_NOW.all,RF=CZ_REF[sel]||CZ_REF.all,keys=Object.keys(SH),hs=split(lost,keys.map(k=>SH[k]));
+  const SH=CZ_NOW[sel]||CZ_NOW.all,keys=Object.keys(SH),hs=split(lost,keys.map(k=>SH[k]));
   const causes=keys.map((k,j)=>({k,h:hs[j],c:Math.max(hs[j]>0?1:0,Math.round(hs[j]/CZ_AVG[k]))})).filter(x=>x.h>0).sort((a,b)=>(a.k==='out')-(b.k==='out')||b.h-a.h);
   const count=causes.reduce((a,x)=>a+x.c,0);
   /* one comparison, with the average of the 12 months before, only for a chosen month with enough stops and a real difference */
   const av=mes!=null?(row?prev12(row.v,row.ly,mes):prev12(D26,D25,mes)):null,ref=av!=null&&count>=FEW_STOPS?lostOf(n,mes,av).lost:null;
   const diff=ref!=null?lost-ref:0,dir=ref!=null&&Math.abs(diff)>ref*.05?(diff>0?1:-1):0;
-  const rk=Object.keys(RF),rh=dir?split(ref,rk.map(k=>RF[k])):[];
-  causes.forEach(x=>{const j=rk.indexOf(x.k);x.d=dir?x.h-(j<0?0:rh[j]):0;});
-  const mover=dir?[...causes].filter(x=>Math.sign(x.d)===dir).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0]:null;
   const B=mes!=null&&!ph,on=sel||mes!=null,title=mes==null?'Paradas em 12 meses':'Paradas';
-  const subj=sel?`${by==='t'||by==='o'||/^Base /.test(sel)?'a ':''}${sel}`:ALLN;
-  const hd=r.p.get('hd')==='b'?'b':'a',Subj=subj[0].toUpperCase()+subj.slice(1);
-  /* two short lines: the fact with its numbers, then the result against the goal */
-  let fact='';if(mes!=null&&count){const v=vAt(mes),g=row?refAt(row.ref,mes):FLEET_GOAL,dd=v-g,own=row&&row.own,gap=Math.abs(dd)<0.05?`na ${own?'linha do contrato':'meta'}`:`<span class="${dd<0?'tnd':'tns'}">${PCT(Math.abs(dd))} p.p. ${dd<0?'abaixo':'acima'}</span> ${own?'do contrato':'da meta'}`;
-    fact=`<div class="dsfacts"><p class="dsf1">Em ${MN(mes)}, <b>${count===1?'uma parada':`${HN(count)} paradas`}</b> ${count===1?'somou':'somaram'} <b>${HN(lost)} horas</b>${dir?`, <b>${HN(Math.abs(diff))} a ${dir>0?'mais':'menos'} que a média</b>`:''}</p><p class="dsf2">${Subj} ${sel?'ficou':'ficaram'} em ${PCTV(v)}, ${gap}</p></div>`;}
+  /* one line: how many stops, their hours and, past 5% of the average, the difference */
+  let fact='';if(mes!=null&&count){
+    fact=`<p class="dsf1">Em ${MN(mes)}, ${count===1?'uma parada somou':`${HN(count)} paradas somaram`} ${HN(lost)} horas${dir?`, ${HN(Math.abs(diff))} a ${dir>0?'mais':'menos'} que a média`:''}</p>`;}
   const few=mes!=null&&count>0&&count<FEW_STOPS?`<div class="nt p few dsfew">${I('hourglass-medium')}<span><b>Primeiro sinal · ${count} ${count===1?'parada':'paradas'}.</b> A comparação com a média aparece a partir de ${FEW_STOPS} paradas</span></div>`:'';
   const cur=causes.find(x=>x.k===cz);
   const goF=cur&&cur.k==='peca'?`<span class="lk dsgo" ${nv(`pecas?${by==='t'&&sel?'t='+sel+'&':''}from=disp${mes!=null?'&mes='+mes:''}`)}>Ver nas Faltas${I('caret-right','s12')}</span>`:'';
-  const varLine=mover?`<p class="dsvar">${CZ[mover.k]} ${dir>0?'cresceu':'diminuiu'} ${HN(Math.abs(mover.d))} h</p>`:'';
   /* A: quiet filters, the hours small and muted, the change once under them */
   const qchip=(lab,k,on1,h)=>`<span class="dsq ${on1?'on':''}" role="button" aria-pressed="${on1}" ${nh(withP(r,{cz:k}))}>${lab}${h!=null?`<span class="dsh">${HN(h)} h</span>`:''}</span>`;
   const chipsA=`<div class="dscs">${qchip('Todas',null,!cur)}${causes.map(x=>qchip(CZ[x.k],x.k,cur===x,x.h)).join('')}${ph?'':goF}</div>${ph&&goF?`<div class="dsgo2">${goF}</div>`:''}`;
-  /* B: one thin bar of the hours by cause, the legend under it filters */
-  const tone=x=>x.k==='out'?'zo':'z'+causes.filter(y=>y.k!=='out').indexOf(x);
-  const barB=`<div class="dsbar ${cur?'pick':''}">${causes.map(x=>`<i class="${tone(x)} ${cur===x?'on':''}" style="flex:${x.h}" role="button" aria-label="${CZ[x.k]}, ${HN(x.h)} horas" ${nh(withP(r,{cz:cur===x?null:x.k}))}></i>`).join('')}</div><div class="dslg ${cur?'pick':''}"><span class="dslt ${cur?'':'on'}" role="button" ${nh(withP(r,{cz:null}))}>Todas</span>${causes.map(x=>`<span class="dsli ${cur===x?'on':''}" role="button" aria-pressed="${cur===x}" ${nh(withP(r,{cz:cur===x?null:x.k}))}><i class="${tone(x)}"></i>${CZ[x.k]}<span class="dsh">${HN(x.h)} h</span></span>`).join('')}${ph?'':goF}</div>${ph&&goF?`<div class="dsgo2">${goF}</div>`:''}`;
-  const chips=count?`<div class="dshead">${hd==='b'?barB:chipsA}${varLine}</div>`:'';
+  const chips=count?`<div class="dshead">${chipsA}</div>`:'';
   /* the longest stops of the period, made up for the demo, never longer than a month */
   const carriers=by==='t'&&sel?[sel]:Object.keys(PFX).filter(c=>c!=='Rodo Norte'||sel==='Rodo Norte');
   const pool=cur?[cur]:causes,tot=cur?cur.c:count,L=[];
@@ -1337,7 +1327,7 @@ const stopsCard=(r,by,gr,ph,bx)=>{const sel=r.p.get('sel'),mes=r.p.get('mes')!=n
     L.push({h,i,start,c,now:i===11&&k%4===0,pl:`${PFX[c]||'SUZ'}${(k*7+i)%9+1}${'ABCDEFGHJK'[(k*3+i)%10]}${String(10+(k*29+i*7)%89).padStart(2,'0')}`,why:w[(k+i)%w.length]});}
   L.sort((a,b)=>b.h-a.h);
   const ddt=x=>`${String(x.start).padStart(2,'0')}/${String(x.i+1).padStart(2,'0')}`;
-  const tl=count?`<div class="fltl">${L.map(x=>`<div class="fltr dsr ${x.now?'now':''}" role="link" ${nv(`ficha?pl=${x.pl}&m=${x.i}`)}><span class="fltd">${ddt(x)}</span><i></i><div class="fltx"><b><span class="dspl">${x.pl}</span><span class="dsw">${x.why}</span></b><span class="mut">${durTxt(x.h)}${x.now?' · parado agora':''}${by==='t'&&sel?'':' · '+x.c}</span></div>${I('caret-right','s14')}</div>`).join('')}</div>${tot>L.length?`<div class="dsld" role="status"><span class="dots-ld"><i></i><i></i><i></i></span>Carregando mais paradas</div>`:''}`:`<div class="mempty">${mes!=null?`Nenhuma parada em ${MN(mes)}`:'Nenhuma parada em 12 meses'}</div>`;
+  const tl=count?`<div class="fltl">${L.map(x=>`<div class="fltr dsr ${x.now?'now':''}" role="link" ${nv(`ficha?pl=${x.pl}&m=${x.i}`)}><span class="fltd">${ddt(x)}</span><div class="fltx"><b><span class="dspl">${x.pl}</span><span class="dsw">${x.why}</span></b><span class="mut">${durTxt(x.h)}${x.now?' · parado agora':''}${by==='t'&&sel?'':' · '+x.c}</span></div>${I('caret-right','s14')}</div>`).join('')}</div>${tot>L.length?`<div class="dsld" role="status"><span class="dots-ld"><i></i><i></i><i></i></span>Carregando mais paradas</div>`:''}`:`<div class="mempty">${mes!=null?`Nenhuma parada em ${MN(mes)}`:'Nenhuma parada em 12 meses'}</div>`;
   return `<div class="isl p mlist ${ph?'phc ph':''} ${on?'on':''} ${B?'mB':''}" style="--mx:${(bx||0).toFixed(4)}">${B?'<i class="mcon"></i>':''}${ph?`<b class="ph3"><span>${title}</span></b>${mClear(clr,1)}`:`<div class="ch"><div class="cht mlt"><h3>${title}</h3>${mClear(clr,0)}</div></div>`}${fact}${few}${chips}${tl}</div>`;};
 
 /* any row: its own months (made-up demo shape ending at the row's value and 2025), its contract or the fleet goal */
@@ -1672,7 +1662,7 @@ const fichaScreen=(r,dev,st)=>{const pl=r.p.get('pl')||'SUZ4E21',ph=dev==='phone
   const lTitle=mS==null?'Paradas em 12 meses':'Paradas';
   const k=[{n:'Disponibilidade em 12 meses',v:'92,0',u:'%',j:['d','<span><b>1,2 p.p.</b> abaixo da média de todos os ativos</span>'],def:'',alt:[]},{n:'Paradas em 12 meses',v:String(STOPS.length),j:['d','A média de todos os ativos é 9 paradas'],def:'',alt:[]},
     st==='perm'?{n:'Manutenção por km em 12 meses',lock:1}:{n:'Manutenção por km em 12 meses',v:'R$ 4,10',j:['d','<span><b>31%</b> acima da média de todos os ativos</span>'],def:'',alt:[]},{n:'Idade',v:'9',u:'anos',j:['m','Renovar aos 12, pela política do rodotrem'],def:'',alt:[]}];
-  const tl=inM.length?`<div class="fltl">${inM.slice(0,PAGE).map(s=>`<div class="fltr ${s[4]?'now':''}"><span class="fltd">${s[0]}</span><i></i><div class="fltx"><b>${s[2]}</b><span class="mut">${s[1]}</span></div><span class="lk" ${nv(`sistema?pl=${pl}&os=${s[3]}`)}>OS ${s[3]}${I('arrow-square-out','s12')}</span></div>`).join('')}</div>${inM.length>PAGE?`<div class="dsld" role="status"><span class="dots-ld"><i></i><i></i><i></i></span>Carregando mais paradas</div>`:''}`:`<div class="mempty">${mS!=null?`Nenhuma parada em ${MN(mS)}`:'Nenhuma parada no mês'}</div>`;
+  const tl=inM.length?`<div class="fltl">${inM.slice(0,PAGE).map(s=>`<div class="fltr ${s[4]?'now':''}"><span class="fltd">${s[0]}</span><div class="fltx"><b>${s[2]}</b><span class="mut">${s[1]}${s[4]?' · parado agora':''}</span></div><span class="lk" ${nv(`sistema?pl=${pl}&os=${s[3]}`)}>OS ${s[3]}${I('arrow-square-out','s12')}</span></div>`).join('')}</div>${inM.length>PAGE?`<div class="dsld" role="status"><span class="dots-ld"><i></i><i></i><i></i></span>Carregando mais paradas</div>`:''}`:`<div class="mempty">${mS!=null?`Nenhuma parada em ${MN(mS)}`:'Nenhuma parada no mês'}</div>`;
   const listCard=p=>{const B=!p&&mS!=null;return `<div class="isl p mlist ${p?'phc':''} ${mS!=null?'on':''} ${B?'mB':''}" style="--mx:${xp.toFixed(4)}">${B?'<i class="mcon"></i>':''}${p?`<b class="ph3"><span>${lTitle}</span></b>${mClear(clr,1)}`:`<div class="ch"><div class="cht mlt"><h3>${lTitle}</h3>${mClear(clr,0)}</div></div>`}${fact}${tl}</div>`;};
   const o={top:hdr,c:[main?'O SUZ4E21 custa 31% mais por km que a média de todos os ativos':`${pl} está ${row.dias?'parado há '+row.dias+' dias':'rodando'}`,main?'Hoje são 9 dias parado, a parada mais longa em 12 meses':''],
     k,blocks:[{t:`Disponibilidade do ${pl}`,w:()=>`<div class="lgd"><span><i class="lnk ac"></i>${pl}</span><span><i class="lnk mu"></i>Média de todos os ativos</span></div>`+ch,p:()=>`<div class="lgd"><span><i class="lnk ac"></i>${pl}</span><span><i class="lnk mu"></i>Média de todos os ativos</span></div>`+ch,table:!ph},{raw:1,w:()=>listCard(0),p:()=>listCard(1)}],
@@ -1928,7 +1918,7 @@ const FR=(map)=>(s,dev)=>{const x=map[s]||map.ok;return screen(x[0],dev,x[1]||'o
 const FLR0={
   flres:(s,dev,el)=>{const h=FR({ok:['resumo'],aberto:['resumo?open=1'],mes:['resumo?mes=10'],agir:['resumo?agir=rv'],feito:['resumo?acted=rv'],loading:['resumo',0,null]})(s,dev);if(s==='loading')return mk('ativos','resumo')+(dev==='phone'?phM(AV,'loading'):pageM('loading',AV));setTimeout(()=>el&&wireRes(el,R0('resumo')),0);return h;},
   fldir:FR({ok:['disp?by=o'],b:['disp?by=o'],tip:['disp?by=o&tip=Oficina própria'],bt:['disp'],bu:['disp?by=u'],menu:['disp?by=o&gm=1']}),
-  flhow:(s,dev,el)=>{const v=el&&el.dataset.v==='b'?'&hd=b':'';const M={mes:'disp?mes=10',melhor:'disp?mes=3',set:'disp?mes=8',rowmes:'disp?sel=Rota Verde&mes=10',peca:'disp?mes=10&cz=peca',vazio:'disp?sel=Rodo Norte&mes=6',few:'disp?sel=Rodo Norte&mes=10',ok:'disp'};const u=M[s]||M.ok;return FR({x:[u+(u.includes('?')?v:v.replace('&','?'))]})('x',dev);},
+  flhow:(s,dev,el)=>{const v='';const M={mes:'disp?mes=10',melhor:'disp?mes=3',set:'disp?mes=8',rowmes:'disp?sel=Rota Verde&mes=10',peca:'disp?mes=10&cz=peca',vazio:'disp?sel=Rodo Norte&mes=6',few:'disp?sel=Rodo Norte&mes=10',ok:'disp'};const u=M[s]||M.ok;return FR({x:[u+(u.includes('?')?v:v.replace('&','?'))]})('x',dev);},
   fldisp:FR({hmes:['disp?mes=10'],hset:['disp?mes=8'],hrowmes:['disp?sel=Rota Verde&mes=10'],hcur:['disp?by=u&sel=Base Curitiba'],hcurmes:['disp?by=u&sel=Base Curitiba&mes=10'],hvazio:['disp?sel=Rodo Norte&mes=6'],hfew:['disp?sel=Rodo Norte&mes=10'],sel:['disp?sel=Rota Verde'],ct:['disp?sel=Trans Ribas&mt=6'],few:['disp?by=o&sel=Auto Center Selvíria'],nod:['disp?sel=Agregado João Batista'],ok:['disp'],menu:['disp?by=o&gm=1'],cg:['disp?cg=pontos'],cgf:['disp?cgf=1'],ofi:['disp?by=o'],u:['disp?by=u'],tipo:['disp?by=tipo'],loading:['disp','loading'],vazio:['disp','vazio'],perm:['disp','perm'],erro:['disp','erro'],primeiro:['disp','primeiro']}),
   flconf:FR({ok:['conf'],cg:['conf?cg=ponte'],cg2:['conf?cg=ponte&cgs=2'],cgf:['conf?cgf=1'],loading:['conf','loading'],vazio:['conf','vazio'],erro:['conf','erro'],primeiro:['conf','primeiro'],um:['conf','um']}),
   flidade:FR({ok:['idade'],rod:['idade?tp=Rodotrem'],bit:['idade?tp=Bitrem'],tipo:['idade?tipo=Rodotrem'],menu:['idade?open=1'],loading:['idade','loading'],vazio:['idade','vazio'],erro:['idade','erro'],primeiro:['idade','primeiro']}),
