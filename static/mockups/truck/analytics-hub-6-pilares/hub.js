@@ -91,7 +91,7 @@ const LEARN=`<div class="isl p learn"><div class="lnh"><span class="ib">${I('hou
 const page=(s,ok,o)=>{
   if(s==='loading') return loading();
   if(s==='vazio') return ws(`${FB}<div class="isl tall">${FX.empty({icon:o.ei||'chart-line-up',title:o.et,hint:o.eh,action:o.ea?`<span class="btn">${o.ea}</span>`:'',canvas:1})}</div>`);
-  if(s==='perm') return ws(`${FB}<div class="isl tall">${FX.empty({icon:'lock-simple',title:o.pt||'Este pilar mostra valores que você não pode ver',hint:o.ph||'Para ver custo, a pessoa precisa da permissão "Ver custos". Quem concede é o administrador da empresa.',action:'<span class="btn grey">Pedir acesso</span>',canvas:1})}</div>`);
+  if(s==='perm') return ws(`${FB}<div class="isl tall">${FX.empty({icon:'lock-simple',title:o.pt||'Este pilar mostra valores que você não pode ver',hint:o.ph||'Para ver custo, a pessoa precisa da permissão "Ver custos". Quem concede é o administrador da empresa.',canvas:1})}</div>`);
   if(s==='erro') return ws(`${FB}<div class="isl tall">${FX.empty({icon:'cloud-x',title:'Não deu para carregar os números agora',hint:'Os filtros continuam como você deixou. Tente de novo em instantes.',action:'<span class="btn">Tentar de novo</span>',canvas:1})}</div>`);
   let html=ok(s);
   if(s==='refetch') return html.replace('class="ws ','class="ws refetch ').replace('<div class="fbar">','<div class="fbar"><span class="busy">'+I('circle-notch','s14')+'Atualizando para a unidade Três Lagoas</span>');

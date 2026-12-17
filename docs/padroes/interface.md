@@ -215,6 +215,18 @@ Formato de cada entrada: **quando** acontece, **o que usar**, **por quê**, e **
 
 ---
 
+## Classificação que falta vem do padrão do registro, à vista
+
+**Quando:** um registro precisa de uma classificação (componente, categoria, motivo) que quase sempre é a mesma para o tipo escolhido, e quem registra não deve parar para escolher.
+
+**Use:** o campo aparece já preenchido com o padrão do tipo, editável, com uma dica discreta no rótulo ("Componente · padrão do serviço"). Trocar o valor tira a dica. Não pede toque a mais e não bloqueia o botão principal. Tipo sem padrão deixa o campo vazio e opcional. Nunca aplicar o padrão escondido: o que vai ser gravado fica à vista.
+
+**Por quê:** registrar sem atrito (o que o sistema pode inferir, não pergunta) sem gravar dado que ninguém viu. O indicador depende da classificação, e quem registra precisa poder corrigir na hora.
+
+**Onde já está:** mockup `static/mockups/truck/adicionar-servico` (#d, componente padrão do tipo de serviço no modelo C); no Truck, o serviço já herda `defaultComponentId` do tipo ao salvar.
+
+---
+
 ## Campo de digitar com 16 px no celular
 
 **Quando:** qualquer campo onde se digita (input, textarea, select nativo) aparece numa tela de celular.

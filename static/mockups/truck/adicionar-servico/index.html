@@ -75,6 +75,9 @@
 .fx-sheet .place{min-height:0}
 .fx-sheet .fx-df{display:flex;flex-wrap:nowrap;gap:8px}.fx-sheet .fx-df .fx-btn{flex:1}
 .fx-sheet .plan{gap:6px;padding:12px 4px 8px}
+.fx-sheet .row2{grid-template-columns:1fr}
+/* D · the component the service type brings, already filled and editable */
+.fx-input label .dflt{font-weight:500;color:hsl(var(--muted-foreground))}
 </style>
 </head>
 <body>
@@ -84,7 +87,7 @@
     <p>Hoje o diálogo cresce a cada pergunta que aparece (veículo, eixo, lado), sobra espaço nos lados e os botões de escolha são altos demais (48 px, um por linha). Nos três modelos o diálogo <b>fica do mesmo tamanho do começo ao fim</b>: o espaço do “onde” já está reservado, e o tipo que não pede lugar mostra “Veículo todo” nesse espaço. As escolhas ficam com <b>32 px</b> (40 px no celular, para o dedo). Mesmas regras de hoje: o veículo só é perguntado quando a OS tem mais de um, e eixo, lado, posição e frente ou traseira aparecem conforme o tipo de serviço.</p>
     <div class="meta"><span>Aprovado · modelo C · 11/12/2026</span><span>Notebook e tablet, celular</span><span>Detalhe da OS → Serviços → Adicionar serviço</span></div>
   </div>
-  <nav class="tabs"><a href="#a"><b>A</b> Linhas curtas</a><a href="#b"><b>B</b> Planta do conjunto</a><a href="#c"><b>C</b> Campos lado a lado · aprovado</a></nav>
+  <nav class="tabs"><a href="#a"><b>A</b> Linhas curtas</a><a href="#b"><b>B</b> Planta do conjunto</a><a href="#c"><b>C</b> Campos lado a lado · aprovado</a><a href="#d"><b>D</b> Componente padrão do tipo</a></nav>
 
   <section class="sc" id="a"><h2><span class="tag">A</span>Linhas curtas</h2>
     <p class="why">Cada pergunta é <b>uma linha</b>: o nome à esquerda e as opções em botões baixos à direita. O veículo vem numa linha só, com a posição e a placa. Embaixo, uma área de altura fixa para o <b>onde</b>, com o resumo do que foi escolhido no título (“2º eixo · Esquerdo”); se o tipo não pede lugar, a área diz “Veículo todo”. Um toque por escolha, bom no tablet, e o diálogo não mexe.</p>
@@ -110,6 +113,14 @@
     <div class="devices">
       <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000021 · Mecânica geral" title="Conjunto 22500" height="640"><div data-render="c" data-device="web"></div></fx-app></div>
       <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="c" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+  <section class="sc" id="d"><h2><span class="tag">D</span>Componente padrão do tipo, no modelo C</h2>
+    <p class="why">Hoje o diálogo não mostra o componente: quando o mecânico não escolhe, o serviço herda o componente padrão do tipo sem ninguém ver. Aqui o modelo C aprovado ganha o campo <b>Componente</b> ao lado do tipo. Ao escolher o tipo, o campo já vem preenchido com o padrão dele e uma dica discreta, “padrão do serviço”. Não pede toque a mais: o botão Adicionar serviço fica liberado como antes. Quem quiser troca o componente na lista, e a dica some, porque o valor deixou de ser o padrão. Tipo sem componente padrão deixa o campo vazio e opcional, como hoje.</p>
+    <div class="states" data-for="d"><button data-s="antes" aria-pressed="false">Antes: componente escondido</button><button data-s="depois" aria-pressed="true">Depois: padrão do serviço</button><button data-s="trocado" aria-pressed="false">Depois: componente trocado</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000021 · Mecânica geral" title="Conjunto 22500" height="640"><div data-render="d" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="d" data-device="phone"></div></fx-app></div>
     </div>
   </section>
 </div>
@@ -214,7 +225,18 @@ function renderC(s, dev) {
   return shell(dev, 600, body, s, s === 'open' ? 'menu-open' : '');
 }
 
-F.bind({ a: renderA, b: renderB, c: renderC });
+/* ---------- D: model C with the service type's default component ---------- */
+const COMPONENT = { depois: ['Rolamento de roda', true], trocado: ['Cubo de roda', false] };
+function renderD(s, dev) {
+  if (s === 'antes') return renderC('full', dev);
+  const [comp, isDefault] = COMPONENT[s];
+  const p = PICK.full;
+  const compField = `<div class="fx-input"><label>Componente${isDefault ? '<span class="dflt"> · padrão do serviço</span>' : ''}</label><span class="val">${comp}</span>${I('caret-down', 's16 chev')}</div>`;
+  const body = `<div class="row2">${typeField('full')}${compField}</div><div class="row3">${sel('Veículo', `${TRAILERS[p.v][0]} · ${TRAILERS[p.v][1]}`)}${sel('Eixo', `${p.axle}º eixo`)}${sel('Lado', p.side)}</div>`;
+  return shell(dev, 600, body, 'full');
+}
+
+F.bind({ a: renderA, b: renderB, c: renderC, d: renderD });
 </script>
 </body>
 </html>

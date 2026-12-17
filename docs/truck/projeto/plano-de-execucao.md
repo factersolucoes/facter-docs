@@ -168,6 +168,7 @@ Telas com mockup pronto mas sem janela de implementação ainda. Ficam aqui pra 
 | Item | Mockup | Situação |
 | --- | --- | --- |
 | **Planejar turnos** | [mockup](/telas/truck/planejar-turnos) | **Aprovado · backlog.** Console de remanejar turno (colunas por turno/base, cards que arrastam, rascunho + Aplicar, impacto ao vivo por coluna). Reaproveita o board controlado do DS (`Kanban`) + Turnos + "Mudar turno" (`employee.assign`, concorrência) e grava a movimentação. **Não esquecer.** |
+| Pedir acesso | sem mockup | ⬜ Pedir acesso: quem não tem uma permissão pede pelo próprio Truck a quem administra (destino, notificação e resposta a desenhar). Saiu dos estados sem permissão do Analytics em 17/12/2026. |
 | AET por conjunto | sem mockup | ⬜ Cadastro da Autorização Especial de Trânsito com vencimento, e aviso em Precisa de atenção quando vence em até 15 dias (saiu do mockup do Analytics em 16/12/2026 por não ter dado no Truck). |
 | Precisa de atenção como caso único | [mockup atual](/mockups/truck/analytics-ativos-fluxos/index.html#pq-a) | ⬜ Precisa de atenção como caso único: cada aviso numa página só (o que acontece, por quê com o que destrava, quem cuida inline, resultado), Em andamento vira filtro; direções A página e B painel a desenhar. |
 | Organograma de pessoas | [mockup](/telas/truck/organograma) | Aprovado · backlog. Depende de um "responde a quem" (campo novo no funcionário) e, para custo por área, de `labor_rate.view` (2.4). |
