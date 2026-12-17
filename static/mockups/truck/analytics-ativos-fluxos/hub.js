@@ -1954,7 +1954,7 @@ const FR=(map)=>(s,dev)=>{const x=map[s]||map.ok;return screen(x[0],dev,x[1]||'o
 const FLR0={
   flres:(s,dev,el)=>{const h=FR({ok:['resumo'],aberto:['resumo?open=1'],mes:['resumo?mes=10'],agir:['resumo?agir=rv'],feito:['resumo?acted=rv'],loading:['resumo',0,null]})(s,dev);if(s==='loading')return mk('ativos','resumo')+(dev==='phone'?phM(AV,'loading'):pageM('loading',AV));setTimeout(()=>el&&wireRes(el,R0('resumo')),0);return h;},
   fldir:FR({ok:['disp?by=o'],b:['disp?by=o'],tip:['disp?by=o&tip=Oficina própria'],bt:['disp'],bu:['disp?by=u'],menu:['disp?by=o&gm=1']}),
-  flhow:(s,dev,el)=>{const v='';const M={mes:'disp?mes=10',melhor:'disp?mes=3',set:'disp?mes=8',rowmes:'disp?sel=Rota Verde&mes=10',peca:'disp?mes=10&cz=peca',vazio:'disp?sel=Rodo Norte&mes=6',few:'disp?sel=Rodo Norte&mes=10',ok:'disp'};const u=M[s]||M.ok;return FR({x:[u+(u.includes('?')?v:v.replace('&','?'))]})('x',dev);},
+  flhow:(s,dev,el)=>{const v='';if(el)setTimeout(()=>fitFrame(el.closest('fx-app')),0);const M={mes:'disp?mes=10',melhor:'disp?mes=3',set:'disp?mes=8',rowmes:'disp?sel=Rota Verde&mes=10',peca:'disp?mes=10&cz=peca',vazio:'disp?sel=Rodo Norte&mes=6',few:'disp?sel=Rodo Norte&mes=10',ok:'disp'};const u=M[s]||M.ok;return FR({x:[u+(u.includes('?')?v:v.replace('&','?'))]})('x',dev);},
   fldisp:FR({hmes:['disp?mes=10'],hset:['disp?mes=8'],hrowmes:['disp?sel=Rota Verde&mes=10'],hcur:['disp?by=u&sel=Base Curitiba'],hcurmes:['disp?by=u&sel=Base Curitiba&mes=10'],hvazio:['disp?sel=Rodo Norte&mes=6'],hfew:['disp?sel=Rodo Norte&mes=10'],sel:['disp?sel=Rota Verde'],ct:['disp?sel=Trans Ribas&mt=6'],few:['disp?by=o&sel=Auto Center Selvíria'],nod:['disp?sel=Agregado João Batista'],ok:['disp'],menu:['disp?by=o&gm=1'],cg:['disp?cg=pontos'],cgf:['disp?cgf=1'],ofi:['disp?by=o'],u:['disp?by=u'],tipo:['disp?by=tipo'],loading:['disp','loading'],vazio:['disp','vazio'],perm:['disp','perm'],erro:['disp','erro'],primeiro:['disp','primeiro']}),
   flconf:FR({ok:['conf'],cg:['conf?cg=ponte'],cg2:['conf?cg=ponte&cgs=2'],cgf:['conf?cgf=1'],loading:['conf','loading'],vazio:['conf','vazio'],erro:['conf','erro'],primeiro:['conf','primeiro'],um:['conf','um']}),
   flidade:FR({ok:['idade'],rod:['idade?tp=Rodotrem'],bit:['idade?tp=Bitrem'],tipo:['idade?tipo=Rodotrem'],menu:['idade?open=1'],loading:['idade','loading'],vazio:['idade','vazio'],erro:['idade','erro'],primeiro:['idade','primeiro']}),
@@ -1968,11 +1968,16 @@ const FLR0={
   fltip:(s,dev)=>mkA('ativos','disp')+tipScreen(dev),
   flagir:FR({dlg:[CH_RV+'&agir=1'],feito:['resumo?acted=rv'],anda:['andamento?acted=rv&from='+encodeURIComponent('resumo?acted=rv')]}),
 };
+/* a frame whose content changes height with the state (the stops card) takes the height of its content */
+const FIT_PAD={web:32,phone:44};
+const fitFrame=app=>{if(!app)return;const sc=app.querySelector('.fx-screen'),m=app.querySelector('.mlist');if(!sc||!m)return;let c=m;while(c.parentElement&&!/^(ws|ph)\b/.test(c.parentElement.className))c=c.parentElement;const w=c.parentElement;if(!w)return;
+  const last=[...w.children].filter(k=>k.getBoundingClientRect().height>0).pop();if(!last)return;
+  sc.style.height=Math.ceil(last.getBoundingClientRect().bottom-sc.getBoundingClientRect().top+FIT_PAD[app.getAttribute('device')==='phone'?'phone':'web'])+'px';};
 /* docs frames: a click that changes the same screen (data-hash: a month, a row, a cause, a way back) redraws the frame in place;
    one that goes to another screen (data-nav) opens the prototype there */
 document.addEventListener('click',e=>{if(document.documentElement.classList.contains('navm'))return;const g=e.target.closest('[data-nav],[data-hash]');if(!g||!g.closest('fx-app'))return;e.preventDefault();e.stopPropagation();
   const app=g.closest('fx-app'),phone=app.getAttribute('device')==='phone',host=g.closest('[data-render]');
-  if(g.dataset.hash&&host){const r=R0(g.dataset.hash),focus=g.classList.contains('mhit')?[...g.parentNode.querySelectorAll('.mhit')].indexOf(g):-1;host.innerHTML=screen(r,phone?'phone':'web','ok');if(r.s==='resumo')wireRes(host,r);
+  if(g.dataset.hash&&host){const r=R0(g.dataset.hash),focus=g.classList.contains('mhit')?[...g.parentNode.querySelectorAll('.mhit')].indexOf(g):-1;host.innerHTML=screen(r,phone?'phone':'web','ok');if(r.s==='resumo')wireRes(host,r);if(host.dataset.render==='flhow')fitFrame(app);
     if(focus>=0){const h=host.querySelectorAll('.mhit')[focus];if(h)h.focus({preventScroll:true});}return;}
   const t=g.dataset.hash||g.dataset.nav;window.open(`index.html?nav=1${phone?'&dev=phone':''}#${t}`,'_blank');},true);
 

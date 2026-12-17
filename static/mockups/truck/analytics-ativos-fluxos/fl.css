@@ -1265,3 +1265,4 @@ html.navm .page{display:none}
 .pdw .flrm{width:880px;max-width:100%}
 .pdw .flrc{width:auto}
 .pdw .pdtop{align-items:flex-start}.pdw .pdtop .tbl-l{flex:none;margin-top:8px}
+.dsbv{white-space:nowrap}.ph .dsbv{width:auto;min-width:64px}
