@@ -93,6 +93,7 @@ const ORIG={jb:`<div class="pq-orig"><span class="ech">${I('handshake','s14')}</
   hero:`<div class="pq-orig"><span class="pq-opt">Opcional, depois</span><span>Do número grande do resumo</span></div>`};
 const TITLES={hero:'Disponibilidade abaixo da meta',rs:'Transportadora Rota Sul: cavalo esperando turbina',ren:'Cavalos acima da idade de renovação',jb:'Agregado João Batista abaixo do contrato'};
 const pqA=(st,dev)=>{const ph=dev==='phone';
+  if(/^w(a|b|bperm)$/.test(st)) return wtPage(st,dev);
   if(st==='card') return MK+(ph?resumoP({}):resumoW({hovjb:1}));
   const flags={loading:st==='loading',erro:st==='erro',semos:st==='semos',perm:st==='perm',ja:st==='ja',n:dev==='web'&&false};
   const base=['loading','erro','perm','ja','semos'].includes(st)?'s3':st;
@@ -104,6 +105,37 @@ const pqA=(st,dev)=>{const ph=dev==='phone';
   const body=`${thread}${isl(`<div class="pq-cur">${stepBody(cur,flags,ph)}</div>`)}`;
   if(ph) return MK+phw(`<div class="flb">${I('caret-left','s16')}<span>Ativos</span></div>${h1(title,1)}${orig}${body}`);
   return MK+ws(`${FB()}${crumb(from)}${h1(title)}${orig}${body}`);};
+
+/* ---------- waiting for parts: RKE7C31 of Transportadora Rota Sul, 4 parts requested on 13/12, two directions ---------- */
+/* only data the system has: stock per depot, part requests and deliveries (usual lead time), the part's supplier, faltas, hour value of the type */
+const HOUR='R$ 75';
+const PARTS=[
+  {k:'mang',n:'Mangueira do intercooler',q:'1 un',st:'d',s:'Sem fornecedor no cadastro da peça',s2:'O pedido de 13/12 ainda não foi comprado',a:'Cadastrar fornecedor',f:3,usual:null},
+  {k:'turb',n:'Turbina',q:'1 un',st:'w',s:'Com a Turbo Diesel Sul desde 13/12',s2:'Costuma chegar em 3 dias, esta já está em 4',a:'Cobrar o fornecedor',f:1,usual:3},
+  {k:'sens',n:'Sensor de pressão do óleo',q:'1 un',st:'p',s:'8 em estoque no Depósito Mucuri',s2:'Nenhum em Três Lagoas, onde o cavalo está',a:'Transferir',f:2,usual:2},
+  {k:'junt',n:'Junta do coletor',q:'2 un',st:'ok',s:'Com a Auto Peças Ribas desde 16/12',s2:'Costuma chegar em 2 dias, está no dia 1',a:null,f:0,usual:2}];
+const WT_CHIP={d:['warning-octagon','Sem compra'],w:['clock','1 dia além do costume'],p:['package','Em outro depósito'],ok:['check-circle','No prazo']};
+const wtHead=(ph,q)=>{const t='Transportadora Rota Sul: cavalo esperando 4 peças';const orig=`<div class="pq-orig"><span class="ech">${I('package','s14')}</span><span>Do cartão em Precisa de atenção · <b>tira 0,3 p.p.</b> da disponibilidade em 30 dias</span></div>`;
+  return ph?`<div class="flb">${I('caret-left','s16')}<span>Ativos</span></div>${h1(t,1)}${orig}`:`${FB()}${crumb(['Ativos',t])}${h1(t)}${orig}`;};
+const wtEnd=(fill,ph)=>`<div class="pq-end"><span class="btn">${I('flag','s14')}Vamos agir</span><span class="btn grey">${I('arrow-square-out','s14')}Abrir o RKE7C31 no Truck</span><span class="sp"></span>${ph?'':`<span class="pq-copy">${I('link-simple','s14')}Copiar link da investigação</span>`}</div><p class="wt-fill">${I('flag','s14')}<span>Vamos agir já vem com: ${fill}</span></p>`;
+
+/* A · what unblocks: each part, its real situation and the move */
+const wtRowA=(p,ph)=>{const c=WT_CHIP[p.st];return `<div class="wt-pr ${p.st}"><div class="nm"><span class="ic-c ${p.st}">${I(c[0],'s14')}</span><span><b>${p.n}</b><span class="mut">${p.q} · ${c[1]}</span></span></div><div class="sit"><span>${p.s}</span><span class="mut">${p.s2}</span></div><div class="mv">${p.a?`<span class="wt-btn ${p.st==='d'?'main':''}">${p.a}</span>`:`<span class="mut">Nada a fazer</span>`}</div></div>`;};
+const wtA=(ph,o={})=>`${wtHead(ph)}${isl(`<div class="pq-cur"><div class="pq-q">O que destrava o RKE7C31?</div><p class="pq-ans">A <b>mangueira do intercooler</b> é o que mais segura o cavalo</p><p class="pq-sub">Sem fornecedor no cadastro, o pedido não saiu</p>
+  <div class="wt-list">${PARTS.map(p=>wtRowA(p,ph)).join('')}</div>
+  <p class="wt-note">${I('info','s14')}<span>"Costuma chegar" é a mediana das entregas de cada peça em 12 meses</span></p>
+  ${wtEnd('cadastrar o fornecedor da mangueira, cobrar a Turbo Diesel Sul e transferir o sensor do Mucuri',ph)}</div>`)}`;
+
+/* B · what waiting costs: the stop timeline with the custo da espera per day, against the usual wait, and the faltas of each part */
+const DAYS=[['12/12','Diagnóstico','dg'],['13/12','R$ 1.800','w'],['14/12','R$ 3.600','w'],['15/12','R$ 5.400','w'],['16/12','R$ 7.200','w now']];
+const wtLine=(ph,perm)=>`<div class="wt-tl"><div class="wt-days">${DAYS.map((d,i)=>`<div class="wt-d ${d[2]}"><span class="dt">${d[0]}</span><i></i><span class="v">${d[2]==='dg'?d[1]:perm?`${i} ${i===1?'dia':'dias'}`:d[1]}</span></div>${ph&&i===3?'<div class="wt-uph"><span>Espera usual destas peças: 3 dias</span></div>':''}`).join('')}<div class="wt-d proj"><span class="dt">17/12</span><i></i><span class="v">${perm?'':'+ R$ 1.800 por dia'}</span></div></div>${ph?'':'<span class="wt-usual" style="left:66.6%"><span>Espera usual destas peças: 3 dias</span></span>'}</div><div class="pq-skey"><span><i class="r" style="background:hsl(var(--muted-foreground)/.35)"></i>Diagnóstico</span><span><i></i>Esperando peça${perm?'':', custo da espera acumulado'}</span><span><i class="wt"></i>Daqui para frente</span></div>`;
+const wtRowB=(p)=>`<div class="wt-fr"><span class="n"><b>${p.n}</b></span><span class="c"><span class="bars">${[0,1,2,3].map(i=>`<i class="${i<p.f?'on':''}"></i>`).join('')}</span><b>${p.f===0?'Nunca faltou':p.f===1?'Faltou 1 vez':`Faltou ${p.f} vezes`}</b></span><span class="a">${p.f>=2?`<span class="wt-btn">Ajustar o mínimo</span>`:''}${p.f>=1?lk('Ver nas Faltas'):''}</span></div>`;
+const wtB=(ph,o={})=>`${wtHead(ph)}${isl(`<div class="pq-cur"><div class="pq-q">Quanto custa esperar?</div>${o.perm?`<p class="pq-ans">O RKE7C31 espera há <b>4 dias</b>, 1 a mais que o usual destas peças</p><p class="pq-sub pq-lock">${I('lock-simple','s14')}Custo da espera só com a permissão Ver custos</p>`:`<p class="pq-ans">A espera do RKE7C31 já custa <b>R$ 7.200</b> em 4 dias</p><p class="pq-sub" title="Horas paradas vezes o valor da hora do cavalo, ${HOUR}">Custo da espera: R$ 1.800 por dia parado</p>`}
+  ${wtLine(ph,o.perm)}
+  <div class="wt-sec"><div class="wt-h"><b>Quantas vezes cada peça faltou em 90 dias</b><span class="mut">Em Três Lagoas</span></div>${PARTS.slice().sort((a,b)=>b.f-a.f).map(wtRowB).join('')}</div>
+  <p class="wt-note">${I('info','s14')}<span>Previsão de chegada do fornecedor ainda não é registrada</span></p>
+  ${wtEnd('ajustar o mínimo da mangueira e do sensor em Três Lagoas',ph)}</div>`)}`;
+const wtPage=(st,dev)=>{const ph=dev==='phone';const b=st==='wa'?wtA(ph):wtB(ph,{perm:st==='wbperm'});return MK+(ph?phw(b):ws(b));};
 
 /* ---------- decision and effect: Rota Sul, decided on 16/12 from its attention card ---------- */
 const VI={ok:'check-circle',sem:'minus-circle',pior:'warning-octagon',cedo:'hourglass-medium',soz:'arrows-clockwise'};
