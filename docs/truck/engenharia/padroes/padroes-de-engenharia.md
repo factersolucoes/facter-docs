@@ -10,6 +10,8 @@ tags: [padroes, arquitetura, dados, multiempresa, permissoes, concorrencia, api,
 Origem: [auditoria de 2026-09](../auditoria-2026-09.md). Esta página evolui com o projeto; mudança de padrão exige ADR. Vale para todo código novo da v2.
 :::
 
+Memória, banco, jobs e custo de servir seguem também o padrão do ecossistema [Desempenho e custo](../../../padroes/desempenho-e-custo.md), com o checklist antes de subir.
+
 Estas regras valem para todo código novo, sem exceção silenciosa. Uma exceção é possível, mas só registrada num ADR com o motivo. Cada regra existe porque a ausência dela gerou um achado desta auditoria.
 
 ### Arquitetura

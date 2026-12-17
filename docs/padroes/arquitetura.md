@@ -8,6 +8,8 @@ tags: [padroes, arquitetura, decisoes]
 
 Decisões de arquitetura que valem para **todos** os produtos. Antes de usar uma "ferramenta pesada" (flag, fila, cache, evento), veja se já existe decisão aqui. Tomou uma nova que serve pra mais de um repo? **Uma linha, no mesmo PR.**
 
+Memória, banco, jobs, HTTP e custo de servir têm página própria, com o checklist antes de subir: [Desempenho e custo](./desempenho-e-custo.md).
+
 ---
 
 ## Feature flag × entitlement × nada
