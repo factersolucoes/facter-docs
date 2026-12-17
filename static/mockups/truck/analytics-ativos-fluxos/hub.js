@@ -917,7 +917,13 @@ const RS={t:'O que explica os <b>4%</b> acima da meta: pneus e peças, quase tud
 const rsCard=(open,o={})=>`<div class="rsw">${sgc({...RS,open,...o})}</div>`;
 
 /* chart pointers: soft pills on the series */
-const annFO=(x,y,w,t,cls='')=>`<foreignObject x="${x}" y="${y}" width="${w}" height="28"><div class="ann ${cls}">${SP}<span>${t}</span></div></foreignObject>`;
+const annFO=(x,y,w,t,cls='')=>`<foreignObject class="annfo" x="${/\bend\b/.test(cls)?x-26:x}" y="${y}" width="${w+26}" height="28"><div class="ann ${cls}">${SP}<span>${t}</span><span class="annx" role="button" tabindex="0" aria-label="Recolher" title="Recolher">${I('x','s12')}</span></div></foreignObject>`;
+/* an insight marker: the stem grows from the point, then the pill comes in; x collapses it to the sparkle at the top of the stem,
+   remembered per viewer and insight, so the same insight stays collapsed and a new one opens */
+const ANN_KEY=t=>'fx-ann:'+t.replace(/<[^>]+>/g,'');
+const annIsCol=t=>{try{return localStorage.getItem(ANN_KEY(t))==='1';}catch(e){return false;}};
+let ANN_FORCE=null;
+const annMark=(t,stem,fo,cx,cy,force)=>{const st=force||ANN_FORCE||(annIsCol(t)?'col':'');return `<g class="annm ${st}" data-ann="${ANN_KEY(t).replace(/"/g,'&quot;')}">${stem}${fo}<foreignObject class="annc" x="${cx-14}" y="${cy-14}" width="28" height="28"><span class="annchip" role="button" tabindex="0" aria-label="Abrir: ${t.replace(/<[^>]+>/g,'')}" title="${t.replace(/<[^>]+>/g,'')}">${I('sparkle','s14')}</span></foreignObject></g>`;};
 const annChart=(o={})=>{const W=o.w||1120,H=o.h||260,pl=linePl({w:W,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',','))}),pb=26,pt=12,min=o.min??2.6,max=o.max??3.4,A=o.s26||C26;
   const x=i=>pl+(W-pl-prOf({w:W,endFmt:o.endFmt,series:[{v:A},{v:o.s25||C25}],ref:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refAt:o.refAt,refPos:o.refPos}))*i/11,y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
   const avoid=[];(o.pins||[]).forEach(p=>{const px=x(p.at),py=y(A[p.at]),lx=p.lx??px-p.w-16,ly=p.ly??pt+30;const pw=Math.min(p.w,labelW(p.t,6.8)+36);avoid.push({r:[lx+p.w-pw,ly+2,lx+p.w,ly+26]},[[px,py-6],[lx+p.w,ly+14]]);});
@@ -925,9 +931,9 @@ const annChart=(o={})=>{const W=o.w||1120,H=o.h||260,pl=linePl({w:W,ticks:o.tick
   const svg=lineM(o.cats||M12,null,{lower:o.lower??(o.ref==null),avoid,endFmt:o.endFmt,w:W,h:H,min,max,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',',')),series:[{v:A,c:'ac'},{v:o.s25||C25,c:o.endFmt?'n2 prev':'n2'}],ref:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refPos:o.refPos,refAt:o.refAt,refDy:o.refDy,bands:o.bands===false?[]:RAIN,every:o.every,brush:o.brush});
   let a='';
   (o.pins||[]).forEach(p=>{const px=x(p.at),py=y(A[p.at]),lx=p.lx??px-p.w-16,ly=p.ly??pt+30;
-    a+=`<line class="annl" x1="${px}" y1="${py-6}" x2="${lx+p.w}" y2="${ly+14}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`+annFO(lx,ly,p.w,p.t,'end'+(p.hl?' hl':''));});
+    a+=annMark(p.t,`<line class="annl" pathLength="1" x1="${px}" y1="${py-6}" x2="${lx+p.w}" y2="${ly+14}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`,annFO(lx,ly,p.w,p.t,'end'+(p.hl?' hl':'')),lx+p.w,ly+14,o.annSt);});
   (o.spans||[]).forEach(s=>{const x0=x(s.a),x1=x(s.b),yy=y(o.spanY??2.7);
-    a+=(s.nb?'':`<path class="anns" d="M${x0} ${yy-5}V${yy}H${x1}V${yy-5}"/>`)+annFO(s.lx??x1-s.w,yy-34,s.w,s.t,'end');});
+    a+=annMark(s.t,s.nb?'':`<path class="anns" d="M${x0} ${yy-5}V${yy}H${x1}V${yy-5}"/>`,annFO(s.lx??x1-s.w,yy-34,s.w,s.t,'end'),(s.lx??x1-s.w)+s.w-14,yy-20,o.annSt);});
   return svg.replace('</svg>',a+'</svg>');};
 const annLgd=`<div class="lgd"><span><i class="ac"></i>2026</span><span><i class="n2"></i>2025</span><span class="lgi">${SP}O que explica a variação</span></div>`;
 const chartI=(hl)=>card('O custo por km passa da meta desde outubro, como na chuva de 2025',annLgd+annChart({pins:[{at:10,w:230,t:'<b>64</b> pneus a mais na chuva',ly:44,hl}],spans:[{a:6,b:11,w:310,t:'Lona da Fras-le subiu 11% em 6 meses'}]}),{table:true});
@@ -1220,10 +1226,10 @@ const monthLayer=(svg,o)=>{const W=o.w,H=o.h,pt=12,pl=o.pl,pr=prOf(o),n=o.v.leng
   if(o.hov!=null&&o.hov!==o.sel){const i=o.hov,tx=x(i)+290>W-pr?x(i)-286:x(i)+14;back+=band(i,'hov');front+=`<circle class="mdot hov" cx="${x(i)}" cy="${y(o.v[i])}" r="5"/><foreignObject x="${tx}" y="${Math.min(y(o.v[i])+10,H-150)}" width="272" height="150"><div class="ttip mtip">${o.tip(i)}</div></foreignObject>`;}
   if(o.foc!=null)front+=`<rect class="mfoc" x="${x0(o.foc)}" width="${x1(o.foc)-x0(o.foc)}" y="${pt-10}" height="${H-2-(pt-10)}" rx="8"/>`;
   o.v.forEach((v,i)=>front+=`<rect class="mhit" x="${x0(i)}" y="0" width="${x1(i)-x0(i)}" height="${H}" tabindex="0" role="button" aria-pressed="${o.sel===i}" aria-label="${o.aria(i)}" ${nh(o.link(i))}/>`);
-  return svg.replace(/(<svg[^>]*>)/,'$1'+back).replace('</svg>',front+'</svg>');};
+  const s1=svg.replace(/(<svg[^>]*>)/,'$1'+back),am=s1.indexOf('<g class="annm');return am<0?s1.replace('</svg>',front+'</svg>'):s1.slice(0,am)+front+s1.slice(am);};
 const pinAvoid=(pl,o)=>{const {px,py,lx,ly}=pinGeo(pl,o);const pw=Math.min(o.pw,labelW(o.t,6.8)+36),l0=lx+(o.pw-pw)/2;return [{r:[l0,ly+2,l0+pw,ly+26]},{r:[px-1,Math.min(py-6,ly+26),px+1,Math.max(py-6,ly+26)]}];};
 const pinLine=(svg,o)=>{const W=o.w,pl=+((svg.match(/data-pl="(\d+)"/)||[0,48])[1]),{px,py,lx,ly}=pinGeo(pl,o);
-  return svg.replace('</svg>',`<line class="annl" x1="${px}" y1="${py-6}" x2="${px}" y2="${ly+26}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`+annFO(lx,ly,o.pw,o.t,'')+'</svg>');};
+  return svg.replace('</svg>',annMark(o.t,`<line class="annl" pathLength="1" x1="${px}" y1="${py-6}" x2="${px}" y2="${ly+26}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`,annFO(lx,ly,o.pw,o.t,''),px,ly+14,o.annSt)+'</svg>');};
 /* ---------- Disponibilidade, mês a mês under the gap list ---------- */
 /* always on: the whole cut against its goal; a clicked row draws over it (the cut goes muted) against the row's own contract.
    The reference is a step line, one value per month as it was valid then; the end label and the tooltip read the same month. */
@@ -1963,7 +1969,7 @@ const SCREENS={resumo:resScreen,disp:(r,d,s)=>(d==='phone'?pageP:pageW)(dispO(r,
   recorte:(r,d,s)=>recScreen(r,d,s)+(r.p.get('agir')?agirDlg(r.p.get('k')==='cav23'||r.p.get('k')==='aet'?r.p.get('k'):'rv',withP(r,{agir:null}),d):''),ficha:fichaScreen,paradas:parScreen,pecas:pecasScreen,andamento:andaScreen,sistema:sysScreen,metas:(r,d,s)=>metasScreen(r,d,s)};
 const mkA=(k,p)=>`<i class="hubon" hidden data-k="${k}" data-p="${p}" data-e="Analytics" data-t="${PIL(k).n}"></i>`;
 const MKS={resumo:()=>mkA('ativos','resumo'),disp:()=>mkA('ativos','disp'),conf:()=>mkA('ativos','quebra'),idade:()=>mkA('ativos','trocar'),tam:()=>mkA('ativos','tamanho'),recorte:()=>mkA('ativos','recorte'),ficha:r=>`<i class="hubon" hidden data-k="ativos" data-p="ficha" data-e="Ativos" data-t="${r.p.get('pl')||'SUZ4E21'}"></i>`,paradas:()=>'',pecas:()=>mkA('pecas','falta'),andamento:()=>mkA('ativos','resumo'),sistema:()=>mkA('ativos','sis'),metas:()=>mkx('metas','','Analytics')};
-const screen=(raw,dev,st)=>{const r=typeof raw==='string'?R0(raw):raw;const fn=SCREENS[r.s]||SCREENS.resumo;return (MKS[r.s]||MKS.resumo)(r)+fn(r,dev,st);};
+const screen=(raw,dev,st)=>{const r=typeof raw==='string'?R0(raw):raw;ANN_FORCE=r.p.get('ann');const fn=SCREENS[r.s]||SCREENS.resumo;return (MKS[r.s]||MKS.resumo)(r)+fn(r,dev,st);};
 /* docs frames: a fixed route per state; the route chain gives the breadcrumb */
 const CH_RV='recorte?t=Rota Verde&m=lona&from='+encodeURIComponent('disp');
 const FR=(map)=>(s,dev)=>{const x=map[s]||map.ok;return screen(x[0],dev,x[1]||'ok')+(x[2]?x[2](dev):'');};
@@ -1977,6 +1983,7 @@ const FLR0={
   fltam:FR({ok:['tam'],tele:['tam?tele=1'],tipo:['tam?by=tipo'],menu:['tam?gm=1'],loading:['tam','loading'],vazio:['tam','vazio'],erro:['tam','erro'],primeiro:['tam','primeiro']}),
   flpar:FR({ok:['paradas?by=t&mes=10&from=disp%3Fmes%3D10'],peca:['paradas?by=t&mes=10&cz=peca&from=disp%3Fmes%3D10%26cz%3Dpeca'],row:['paradas?by=t&sel=Rota Verde&mes=10&from=disp%3Fsel%3DRota%2520Verde%26mes%3D10'],ano:['paradas?by=t&from=disp'],loading:['paradas?by=t&mes=10&from=disp%3Fmes%3D10','loading'],vazio:['paradas?by=t&sel=Rodo Norte&mes=6&from=disp'],semres:['paradas?by=t&sel=Rodo Norte&mes=10&cz=ofi&from=disp'],erro:['paradas?by=t&mes=10&from=disp','erro'],perm:['paradas?by=t&mes=10&from=disp','perm']}),
   flrec:FR({ok:[CH_RV],peca:['recorte?m=peca'],ocio:['recorte?k=ocio&from=tam'],cav:['recorte?k=cav23&t=Rodo Norte&from=idade'],rv17:['recorte?k=rv17&from=conf'],aet:['recorte?k=aet'],voltou:[CH_RV,'voltou'],vazio:['recorte?t=TransLeste&m=lona&from=disp'],loading:[CH_RV,'loading'],erro:[CH_RV,'erro']}),
+  flann:FR({ok:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV)],col:['ficha?pl=SUZ4E21&ann=col&from='+encodeURIComponent(CH_RV)],peek:['ficha?pl=SUZ4E21&ann=col peek&from='+encodeURIComponent(CH_RV)]}),
   flficha:(s,dev)=>{const v='';const F='ficha?pl=SUZ4E21'+v+'&from='+encodeURIComponent(CH_RV);return FR({ok:[F],run:[F+'&stt=run'],near:[F+'&ano=2015'],maint:[F+'&stt=maint'],perm:[F,'perm'],primeiro:['ficha?pl=TRK5A10'+v,'primeiro'],loading:[F,'loading'],sis:['sistema?pl=SUZ4E21&from='+encodeURIComponent(F)]})(s,dev);},
   flfm:(s,dev,el)=>{const b='ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV)+(el&&el.dataset.v==='b'?'&vx=b':'');return FR({ok:[b],hov:[b+'&hv=2'],mes:[b+'&m=2'],fev:[b+'&m=1'],dez:[b+'&m=11'],limpo:[b+'&foc=2']})(s,dev);},
   flpecas:FR({ok:['pecas?t=Rota Verde&lona=1&from='+encodeURIComponent(CH_RV)],semlona:['pecas?t=Rota Verde&from='+encodeURIComponent(CH_RV)],tudo:['pecas?from='+encodeURIComponent(CH_RV)],voltou:[CH_RV,'voltou']}),
@@ -1984,6 +1991,10 @@ const FLR0={
   fltip:(s,dev)=>mkA('ativos','disp')+tipScreen(dev),
   flagir:FR({dlg:[CH_RV+'&agir=1'],feito:['resumo?acted=rv'],anda:['andamento?acted=rv&from='+encodeURIComponent('resumo?acted=rv')]}),
 };
+/* collapse and reopen an insight marker; the choice is kept per viewer */
+const annSet=(g,col)=>{g.classList.toggle('col',col);g.classList.remove('peek');try{col?localStorage.setItem(g.dataset.ann,'1'):localStorage.removeItem(g.dataset.ann);}catch(e){}};
+document.addEventListener('click',e=>{const x=e.target.closest('.annx'),c=!x&&e.target.closest('.annm.col');if(!x&&!c)return;e.preventDefault();e.stopPropagation();annSet(x?x.closest('.annm'):c,!!x);},true);
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const x=e.target.closest&&e.target.closest('.annx,.annchip');if(!x)return;e.preventDefault();annSet(x.closest('.annm'),x.classList.contains('annx'));});
 /* a frame whose content changes height with the state (the stops card) takes the height of its content */
 const FIT_PAD={web:32,phone:44};
 const fitFrame=app=>{if(!app)return;const sc=app.querySelector('.fx-screen'),m=app.querySelector('.mlist');if(!sc||!m)return;let c=m;while(c.parentElement&&!/^(ws|ph)\b/.test(c.parentElement.className))c=c.parentElement;const w=c.parentElement;if(!w)return;
