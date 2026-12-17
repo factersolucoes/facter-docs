@@ -1421,3 +1421,9 @@ html.navm .page{display:none}
 .nores.nrcanvas.ph{min-height:600px;padding:20px 0;margin-top:8px}
 .nores.nrcanvas.ph>.isl.nrw{padding:18px}
 .nores.nrcanvas>.isl.nrw.n1{max-width:360px}
+/* every empty-filter island has the width of the two-tile one; a single tile lies across it: number on the left, the months wider on the right, the arrow at the end */
+.nores.nrcanvas>.isl.nrw.n1,.nores.nrcanvas>.isl.nrw.n2{max-width:580px}
+.nores.nrcanvas:not(.ph) .nrw.n1 .nrc{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"l . ." "s . ." "v k g" "m k g";column-gap:20px;align-items:end;padding:16px 16px 14px 18px}
+.nrw.n1 .nrcl{grid-area:l}.nrw.n1 .nrcs{grid-area:s;min-height:0}.nrw.n1 .nrcv{grid-area:v}.nrw.n1 .nrcm{grid-area:m}
+.nores.nrcanvas:not(.ph) .nrw.n1 .spk{grid-area:k;justify-self:end;margin:0 0 2px}
+.nores.nrcanvas:not(.ph) .nrw.n1 .nrcgo{grid-area:g;position:static;align-self:end}
