@@ -1361,3 +1361,20 @@ html.navm .page{display:none}
 /* a small base reads as the counted fact, in amber, with no icon (the hourglass belongs to the stopped status) */
 .nt.p.few.sb{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
 .nt.p.few.sb b{color:hsl(var(--warning-ink))}
+/* no result for the filters: one surface down to the fold, a small outlined icon chip, the ways out keep one filter each */
+.isl.nores{display:flex;align-items:center;justify-content:center;min-height:680px;padding:32px}
+.isl.nores.ph{min-height:560px;margin-top:12px;padding:24px 20px}
+.nrw{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;max-width:520px}
+.nric{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;box-shadow:inset 0 0 0 1px hsl(var(--border));color:hsl(var(--muted-foreground))}
+.nrw>b{font:600 18px/26px Inter;color:hsl(var(--foreground));text-wrap:balance}
+.nract{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+.nores.ph .nract{flex-direction:column;align-self:stretch}.nores.ph .nract .btn{justify-content:center}
+.fc{position:relative}
+.fqm{position:absolute;top:calc(100% + 6px);left:0;z-index:30;min-width:240px;padding:6px;border-radius:12px;background:hsl(var(--card));box-shadow:0 8px 28px hsl(var(--foreground)/.14),0 0 0 1px hsl(var(--border));font-weight:400;color:hsl(var(--foreground));cursor:default}
+.fqh{display:flex;justify-content:space-between;text-transform:none;letter-spacing:0;font-weight:500;padding:6px 10px 4px;font-size:12px;color:hsl(var(--muted-foreground))}
+.fqo{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:8px;font-size:13.5px;cursor:pointer}
+.fqo:hover{background:hsl(var(--muted))}
+.fqo.on{color:hsl(var(--primary));font-weight:500}.fqo .fqk{color:hsl(var(--primary))}
+.fqn{font-variant-numeric:tabular-nums;color:hsl(var(--muted-foreground));text-align:right}
+.fqo.zero .fql{color:hsl(var(--muted-foreground))}
+.fqo.on.zero .fql{color:hsl(var(--primary))}
