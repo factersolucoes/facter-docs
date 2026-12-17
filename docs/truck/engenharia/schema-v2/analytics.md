@@ -18,6 +18,9 @@ Modelo de leitura do Analytics ([ADR-025](../adrs/adr-025-modelo-de-leitura-do-a
 | `fleet_day_rollup` | único `(org_id, day, base_id, carrier_id, workshop_id, asset_type, currency)` com `nulls not distinct` | A frota do dia somada pelos cortes dos filtros, inclusive por oficina (`workshop_id` com FK desde a 0102); refeita inteira para cada dia tocado |
 | `asset_month_facts` | único `(org_id, month, vehicle_id, base_id, carrier_id, workshop_id, asset_type, manufacture_year, currency)` com `nulls not distinct` | Os dias de cada veículo somados por mês e pelos cortes dos dias (migration 0104), para as páginas de análise lerem os meses inteiros de um período em uma linha por veículo e só as pontas em `asset_day_facts`; o motor refaz os meses de todo veículo-dia que recalcula. Dias calculados antes da 0104 só entram aqui com `pnpm analytics:rebuild` |
 | `asset_current_state` | `(org_id, vehicle_id)` | Onde o veículo está agora (parados agora) |
+| `asset_day_part_waits` | `(org_id, vehicle_id, day, pause_id)` | Minutos em que cada pausa de OS esperando peça segurou o veículo no dia (migration 0112), com o retrato do dia (tipo, base, transportadora); cada minuto do balde `downtime_waiting_part_min` vai para a pausa mais antiga que o cobre, então as pausas somam o balde. FK para o dia e para a transição. Escrita pelo motor junto com o dia |
+| `part_wait_parts` | `(org_id, pause_id, part_request_item_id)` | Os itens de requisição que cada pausa esperou (vínculo WO-11), com peça e depósito; reescrita pelo motor para as pausas dos dias que recalcula |
+| `part_stock_days` | `(org_id, depot_id, part_id, day)` | Saldo de fechamento de uma peça num depósito por dia local, só nos dias com movimentação (`numeric(14,4)`); refeito inteiro do razão a cada `stock_movement.recorded` daquele par e no `analytics:rebuild` |
 
 ### `asset_day_facts`
 
@@ -122,13 +125,24 @@ Fatia 4.1.16, funcionalidade `analytics/attention-why`, sem migration (os índic
 - **Dados de outros módulos** só pelas portas: `MaintenanceFacts.notes/openWaits`, `StockFacts.requestedParts`, `AssetFacts.vehicleCards`. Não existe previsão de entrega do fornecedor; a resposta da peça diz o fornecedor do cadastro.
 - **Testes:** `attention-why.http.spec.ts` (números exatos, retrabalho, cursor, sem `cost.view`, escopo de base, outra organização), `attention-why.query-plans.spec.ts` (sem seq scan e sem sort) e `attention-why.performance.spec.ts` (700 ativos, p95 < 300 ms com o cache frio).
 
+## Peças · Faltas
+
+Fatia 4.1.13, funcionalidade `analytics/part-shortages`, migration 0112. A tela fica em `/analytics/parts/shortages`.
+
+- **Falta:** um item de requisição que uma pausa da OS esperando peça esperou; pausa sem item ligado é uma falta sem peça. Pausa de serviço não entra (o balde de espera é por OS).
+- **Leituras (`indicator.view`):** `GET /analytics/parts/shortages` (filtros do período, `depotId`, `partId`, `carrier` = uuid ou `none` para a frota própria): totais (faltas, minutos de espera e ativos, cada pausa e veículo contado uma vez), custo da espera = minutos × hora parada da política do tipo no fim do período, só com `cost.view` (`waitCostComplete` falso quando algum tipo não tem valor), faltas por peça, opções de depósito e peça contadas sob o outro filtro, o estoque semanal da peça no depósito (quando há peça e um depósito só) contra o mesmo dia da semana do ano anterior e o mínimo no fim do período, e os insights `shortages_top_part` e `stock_below_minimum`. `GET /analytics/parts/shortages/list` por cursor (`pauseId:itemId`, limite 100; maior espera primeiro), com as colunas que variam; cursor que saiu da lista é `409 LIST_CHANGED`.
+- **Ficha do ativo:** `shortage` diz a peça e o depósito da última pausa do veículo com peça nomeada nos 12 meses da ficha e quantas vezes ela faltou ali para a transportadora do veículo; o card relacionado abre Faltas com o mesmo recorte.
+- **Escopo B** no SQL pelas bases do dia; nomes de peça e depósito por `StockFacts.partLabels/depotLabels`, número da OS por `MaintenanceFacts.labels`.
+- **Testes:** `part-shortages.http.spec.ts` (números exatos, filtros, cursor, sem `cost.view`, escopo de base, outra organização, ficha), `facts.http.spec.ts` (pausa → `asset_day_part_waits` e `part_wait_parts`, estoque pelo evento e pelo rebuild, KPI-5), `part-shortages.query-plans.spec.ts` e `part-shortages.performance.spec.ts` (700 ativos em 12 meses, p95 < 300 ms com o cache frio).
+- **Demo local:** `pnpm db:seed-dev-shortages` (só banco local, idempotente) e depois `pnpm analytics:rebuild`.
+
 ## Portas de fatos
 
 | Porta | Módulo | Lê |
 | --- | --- | --- |
 | `AssetFacts` | assets | Status no tempo (AST-16), base, transportadora, oficina responsável e reserva (AST-23), slot no conjunto e tipo do conjunto; leituras efetivas de odômetro e hubodômetro; trechos de km do engate não estornados; membros do conjunto |
-| `MaintenanceFacts` | maintenance | Paradas (veículo ou conjunto), OS com frentes e fim (finalizada/cancelada), transições (pausas por peça), serviços com o sistema (raiz do componente), mão de obra congelada |
-| `StockFacts` | stock | Entregas e devoluções das requisições das OS, com custo congelado |
+| `MaintenanceFacts` | maintenance | Paradas (veículo ou conjunto), OS com frentes e fim (finalizada/cancelada), transições (pausas por peça) e os itens que cada pausa esperou (`pauseWaits`), serviços com o sistema (raiz do componente), mão de obra congelada |
+| `StockFacts` | stock | Entregas e devoluções das requisições das OS, com custo congelado; saldo líquido por dia de um par depósito × peça, pares com movimentação, mínimo vigente numa data, nomes de peça e depósito |
 | `PreventiveFacts` | preventive | Visitas agendadas criadas antes de uma parada; alvo de uma visita |
 
 ## Consumidor e jobs
@@ -136,6 +150,7 @@ Fatia 4.1.16, funcionalidade `analytics/attention-why`, sem migration (os índic
 | Peça | Quando | O que faz |
 | --- | --- | --- |
 | `analytics-facts` (consumidor) | Eventos de veículo (inclusive `vehicle.workshop_changed` e `vehicle.reserve_changed`), conjunto, OS, serviço, parada, sessão, estoque, leitura, medidor, km do engate e visita remarcada | Marca os dias de cada veículo atingido, do início do fato até hoje (ou até a próxima leitura, para km) |
+| `analytics-part-stock` (consumidor) | `stock_movement.recorded` | Refaz `part_stock_days` do par depósito × peça inteiro a partir do razão |
 | `analytics-facts-drain` | `*/5 * * * *` | Lotes de 200 dias de veículo por transação, até 50 lotes por organização |
 | `analytics-facts-clock` | `*/15 * * * *` | Marca hoje para quem está parado e hoje e ontem para a frota sem linha ou com ontem calculado antes de terminar; depois drena |
 | `analytics-attention-detect` | `40 * * * *` | Roda os detectores de Precisa de atenção de cada organização (ATT-1) |

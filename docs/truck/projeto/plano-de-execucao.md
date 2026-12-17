@@ -127,7 +127,7 @@ Saída: metas de performance atingidas e nenhum achado crítico aberto.
 | 4.1.12a | Cartão de atenção A e peça | Impacto primeiro, nome da peça na espera | ✅ API na main (peça e dias desde o pedido; "Dentro da meta" sem a idade quando há ativo acima); tela pronta no worktree do Analytics (`feat/analytics-web`), entra na main com o Analytics |
 | 4.1.15 | Decisão e efeito | Antes e depois na escala do indicador, veredito, Foi feita / Não precisou | ✅ API na main (`attention_effects`, `attention_action_answers`, medição de hora em hora); tela pronta no worktree do Analytics (`feat/analytics-web`): faixa de resultados, Em andamento e a página da ação |
 | 4.1.16 | Ver por quê | Do cartão de Precisa de atenção, as perguntas que explicam o problema, uma por vez, até a OS para abrir no Truck | 🟡 API na main (`/analytics/attention/:id/why/*`); tela no worktree do Analytics |
-| 4.1.13 | Fatia 13: Peças · Faltas | Espera por peça a partir das pausas (WO-11) | ⬜ |
+| 4.1.13 | Fatia 13: Peças · Faltas | Espera por peça a partir das pausas (WO-11) | 🟡 API na main (`/analytics/parts/shortages` e `/list`, migration 0112, estoque diário por evento, card Faltas na ficha, seed `db:seed-dev-shortages`); tela no worktree do Analytics |
 | 4.1.14 | Fatia 14: endurecimento | Carga com 100 mil OS, p95 das leituras, revisão de cópia e acessos | ⬜ |
 | 4.2 | Telas de gestão no notebook: filtros por frota, veículo, transportadora e período, exportação CSV; detalhe da transportadora com custo por km, paradas e OS do período dela (decidido em 27/09/2026: só com os números, mockup nessa hora) | Nunca é a tela do tablet esticada | ⬜ |
 | 4.3 | Rateio completo com fechamento de período | Custo por veículo inclui o compartilhado; período fechado não muda | ⬜ |
