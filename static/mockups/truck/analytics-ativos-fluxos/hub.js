@@ -1782,6 +1782,12 @@ const resO=(r)=>{const m=r.p.get('mes'),acted=r.p.get('acted')||ACTED;let o=m!=n
   return o;};
 /* no result for the chosen filters: the title names the combination, each way out keeps one filter; the menus count assets per option */
 const NORES_TYPES=[['Todos os tipos',41],['Cavalo',18],['Rodotrem',12],['Bitrem',0],['Dolly',6],['Carreta',5]];
+/* a filter menu lists only the options with assets under the other filters; a chosen option stays, even at 0 */
+const TYPES_ALL=[['Todos os tipos',412],['Cavalo',168],['Rodotrem',96],['Bitrem',24],['Dolly',58],['Carreta',66]];
+const typeMenu=(rows,head,chosen)=>`<div class="fqm" role="listbox" aria-label="Tipo"><div class="fqh"><span>Tipo</span><span>${head}</span></div>${rows.filter(([l,n])=>n||l===chosen).map(([l,n])=>`<div class="fqo ${l===chosen?'on':''} ${n?'':'zero'}" role="option"${l===chosen?' aria-selected="true"':''}><span class="fqk">${l===chosen?I('check','s14'):''}</span><span class="fql">${l}</span><span class="fqn">${n}</span></div>`).join('')}</div>`;
+const resMenu=(r,dev,unit)=>{let h=resScreen(R0('resumo'),dev);const tAll=fchip('Todos os tipos',false,'tipo','Todos os tipos');
+  if(unit)h=h.replace(fchip('Todas as unidades',false,'unidade','Todas as unidades'),fchip('Selvíria',true,'unidade','Todas as unidades'));
+  return h.replace(tAll,tAll.replace(/<\/span>$/,typeMenu(unit?NORES_TYPES:TYPES_ALL,unit?'Ativos em Selvíria':'Ativos','Todos os tipos')+'</span>'));};
 const noresMenu=()=>`<div class="fqm" role="listbox" aria-label="Tipo"><div class="fqh"><span>Tipo</span><span>Ativos em Selvíria</span></div>${NORES_TYPES.map(([l,n])=>`<div class="fqo ${l==='Bitrem'?'on':''} ${n?'':'zero'}" role="option"${l==='Bitrem'?' aria-selected="true"':''}><span class="fqk">${l==='Bitrem'?I('check','s14'):''}</span><span class="fql">${l}</span><span class="fqn">${n}</span></div>`).join('')}</div>`;
 const noresScreen=(r,dev)=>{const day=r.p.get('nores')==='dia',many=r.p.get('nores')==='3',menu=r.p.get('menu'),ph=dev==='phone';
   let fb=day?fbar([['Este mês'],['Todas as unidades'],['Todos os tipos']]):fbar([['Últimos 30 dias',1],['Selvíria',1],['Bitrem',1]],{scope:many?'parc':'tudo'});
@@ -1789,7 +1795,7 @@ const noresScreen=(r,dev)=>{const day=r.p.get('nores')==='dia',many=r.p.get('nor
   const ways=day?[['Ver novembro']]:many?[['Ver sem Bitrem'],['Ver sem Selvíria'],['Ver sem Parceiros']]:[['Ver todos os tipos de Selvíria'],['Ver bitrens de todas as unidades']];
   const body=`<div class="isl nores ${ph?'ph':''}"><div class="nrw"><span class="nric">${I(day?'calendar-blank':'sliders-horizontal','s20')}</span><b>${day?'Dezembro começou hoje':many?'Nenhum ativo com esses filtros':'Selvíria não tem bitrem'}</b>${day?'<p class="nrh">O primeiro dia fecha à meia-noite</p>':''}<div class="nract">${ways.map(w=>`<span class="btn grey">${w[0]}</span>`).join('')}</div></div></div>`;
   return ph?`<div class="ph">${pctx('ativos','resumo').replace(/<\/div>$/,`<i class="pdiv"></i>${chipsOf(fb)}</div>`)}${body}</div>`:ws(fb+body);};
-const resScreen=(r,dev,st)=>{if(r.p.get('nores'))return mk('ativos','resumo')+noresScreen(r,dev);const o=resO(r),m=r.p.get('mes'),acted=r.p.get('acted')||ACTED;const s=r.p.get('open')?'aberto':(st||'ok');
+const resScreen=(r,dev,st)=>{if(r.p.get('tmenu'))return resMenu(r,dev,r.p.get('tmenu')==='u');if(r.p.get('nores'))return mk('ativos','resumo')+noresScreen(r,dev);const o=resO(r),m=r.p.get('mes'),acted=r.p.get('acted')||ACTED;const s=r.p.get('open')?'aberto':(st||'ok');
   let h=dev==='phone'?phM(o,s):pageM(s,o);
   if(m!=null)h=h.replace('<span class="fcx"',`<span class="fcx" ${nh(withP(r,{mes:null}))}`);
   if(r.p.get('agir'))h+=agirDlg(r.p.get('agir'),withP(r,{agir:null}),dev);
@@ -1983,7 +1989,7 @@ const screen=(raw,dev,st)=>{const r=typeof raw==='string'?R0(raw):raw;ANN_FORCE=
 const CH_RV='recorte?t=Rota Verde&m=lona&from='+encodeURIComponent('disp');
 const FR=(map)=>(s,dev)=>{const x=map[s]||map.ok;return screen(x[0],dev,x[1]||'ok')+(x[2]?x[2](dev):'');};
 const FLR0={
-  flres:(s,dev,el)=>{const h=FR({semres:['resumo?nores=1'],semresmenu:['resumo?nores=1&menu=1'],semres3:['resumo?nores=3'],semdia:['resumo?nores=dia'],ok:['resumo'],aberto:['resumo?open=1'],mes:['resumo?mes=10'],agir:['resumo?agir=rv'],feito:['resumo?acted=rv'],loading:['resumo',0,null]})(s,dev);if(s==='loading')return mk('ativos','resumo')+(dev==='phone'?phM(AV,'loading'):pageM('loading',AV));setTimeout(()=>el&&wireRes(el,R0('resumo')),0);return h;},
+  flres:(s,dev,el)=>{const h=FR({semres:['resumo?nores=1'],semresmenu:['resumo?tmenu=u'],semresx:['resumo?tmenu=all'],semres3:['resumo?nores=3'],semdia:['resumo?nores=dia'],ok:['resumo'],aberto:['resumo?open=1'],mes:['resumo?mes=10'],agir:['resumo?agir=rv'],feito:['resumo?acted=rv'],loading:['resumo',0,null]})(s,dev);if(s==='loading')return mk('ativos','resumo')+(dev==='phone'?phM(AV,'loading'):pageM('loading',AV));setTimeout(()=>el&&wireRes(el,R0('resumo')),0);return h;},
   fldir:FR({ok:['disp?by=o'],b:['disp?by=o'],tip:['disp?by=o&tip=Oficina própria'],bt:['disp'],bu:['disp?by=u'],menu:['disp?by=o&gm=1']}),
   flhow:(s,dev,el)=>{const v='';if(el)setTimeout(()=>fitFrame(el.closest('fx-app')),0);const M={mes:'disp?mes=10',melhor:'disp?mes=3',set:'disp?mes=8',rowmes:'disp?sel=Rota Verde&mes=10',peca:'disp?mes=10&cz=peca',vazio:'disp?sel=Rodo Norte&mes=6',few:'disp?sel=Rodo Norte&mes=10',ok:'disp'};const u=M[s]||M.ok;return FR({x:[u+(u.includes('?')?v:v.replace('&','?'))]})('x',dev);},
   fldisp:FR({hmes:['disp?mes=10'],hset:['disp?mes=8'],hrowmes:['disp?sel=Rota Verde&mes=10'],hcur:['disp?by=u&sel=Base Curitiba'],hcurmes:['disp?by=u&sel=Base Curitiba&mes=10'],hvazio:['disp?sel=Rodo Norte&mes=6'],hfew:['disp?sel=Rodo Norte&mes=10'],sel:['disp?sel=Rota Verde'],ct:['disp?sel=Trans Ribas&mt=6'],few:['disp?by=o&sel=Auto Center Selvíria'],nod:['disp?sel=Agregado João Batista'],ok:['disp'],menu:['disp?by=o&gm=1'],cg:['disp?cg=pontos'],cgf:['disp?cgf=1'],ofi:['disp?by=o'],u:['disp?by=u'],tipo:['disp?by=tipo'],loading:['disp','loading'],vazio:['disp','vazio'],perm:['disp','perm'],erro:['disp','erro'],primeiro:['disp','primeiro']}),
