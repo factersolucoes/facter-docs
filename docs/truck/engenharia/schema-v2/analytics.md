@@ -136,6 +136,48 @@ Fatia 4.1.13, funcionalidade `analytics/part-shortages`, migration 0112. A tela 
 - **Testes:** `part-shortages.http.spec.ts` (números exatos, filtros, cursor, sem `cost.view`, escopo de base, outra organização, ficha), `facts.http.spec.ts` (pausa → `asset_day_part_waits` e `part_wait_parts`, estoque pelo evento e pelo rebuild, KPI-5), `part-shortages.query-plans.spec.ts` e `part-shortages.performance.spec.ts` (700 ativos em 12 meses, p95 < 300 ms com o cache frio).
 - **Demo local:** `pnpm db:seed-dev-shortages` (só banco local, idempotente) e depois `pnpm analytics:rebuild`.
 
+## Carga e desempenho (4.1.14)
+
+Medido em 17/12/2026 num banco local separado (`facter_truck_v2_load`), com `pnpm db:seed-load`: uma organização com 700 ativos (260 cavalos, 120 caminhões, 220 semirreboques, 60 dollies, 40 reboques; 40 conjuntos rodotrem), 6 bases, 9 transportadoras, 2 oficinas, 100 mil OS em 25 meses com paradas, pausas esperando peça, sessões, requisições, movimentações de estoque e leituras de km semanais. O gerador só roda em banco local cujo nome termina em `_load` e nunca com `NODE_ENV=production`.
+
+- **Reconstrução (`analytics:rebuild`, 25 meses, 700 ativos):** 219 s, 532.700 dias de placa, 900 pares peça × depósito; pico de memória de 494 MB (RSS). Antes de 4.1.14 o processo morria em 4,5 GB perto do ativo 525: cada `Intl.DateTimeFormat` criado por instante (`localDayIn`, `startOfLocalDay`) guarda memória do ICU fora do heap do JS, que só volta com GC completo. Agora há um formatador por fuso, feito uma vez.
+- **Armazenamento do modelo de leitura:** 274 MB para 700 ativos × 25 meses (`asset_day_facts` 167 MB, `asset_day_failures` 37 MB, `fleet_day_rollup` 28 MB, `part_stock_days` 19 MB, `asset_day_part_waits` 13 MB, o resto abaixo de 6 MB). Cada página de 25 veículos da reconstrução regrava o `fleet_day_rollup` do período: depois de reconstruir tudo a tabela fica com ~17× o tamanho até o `vacuum` devolver o espaço (481 MB antes do `vacuum full`). Dá para reconstruir o rollup uma vez só no fim, se a reconstrução virar rotina.
+- **p95 das leituras** (ms, 10 chamadas com o banco tirado do cache do Postgres e 30 com ele quente; API local, Postgres 17):
+
+| Leitura | Frio | Quente | Meta |
+| --- | --- | --- | --- |
+| Resumo, este mês | 73 | 50 | 300 |
+| Resumo, 12 meses | 116 | 102 | 300 |
+| Resumo, este ano, só parceiros | 92 | 77 | 300 |
+| Resumo, base e tipo | 28 | 14 | 300 |
+| Disponibilidade por transportadora | 10 | 8 | 300 |
+| Disponibilidade por base, 12 meses | 70 | 68 | 300 |
+| Disponibilidade de uma transportadora | 17 | 14 | 300 |
+| Parados agora (lista) | 8 | 7 | 200 |
+| Parados de uma transportadora | 5 | 4 | 200 |
+| Confiabilidade | 56 | 36 | 300 |
+| Confiabilidade, 12 meses por tipo | 119 | 70 | 300 |
+| Ativos com falha, 12 meses (lista) | 31 | 30 | 200 |
+| Falhas, 12 meses (lista) | 118 | 110 | 200 |
+| Renovação | 19 | 15 | 300 |
+| Acima da idade de renovação (lista) | 16 | 13 | 200 |
+| Utilização | 32 | 28 | 300 |
+| Utilização, 12 meses | 78 | 56 | 300 |
+| Ficha, 30 dias | 61 | 48 | 100 |
+| Ficha, 12 meses | 47 | 44 | 100 |
+| Paradas da ficha, 12 meses | 9 | 5 | 200 |
+| Faltas, 30 dias | 12 | 6 | 300 |
+| Faltas, 12 meses | 44 | 40 | 300 |
+| Lista de faltas, 12 meses | 58 | 50 | 200 |
+| Lista de faltas de uma peça | 60 | 38 | 200 |
+| Metas | 6 | 2 | 300 |
+| Precisa de atenção e Em andamento | 5 | 4 | 300 |
+| Ver por quê (resumo, ativos, OS, esperas, sistemas) | 10 | 5 | 300 |
+
+- **O que estava acima da meta e mudou:** Confiabilidade em 12 meses (316 ms frio) e a lista de ativos com falha (151 ms) contavam as falhas juntando `asset_day_facts` mesmo sem recorte; a FK de `asset_day_failures` para o dia já garante a linha, então a junção só entra quando o recorte lê colunas do dia. Teste em `assets-analysis.query-plans.spec.ts`.
+- **Acessos:** `analytics-access.http.spec.ts` varre as rotas `GET /analytics` do `RouteAccessAudit` (toda rota nova entra na lista ou o teste falha), confere que sem `cost.view` nenhum campo de dinheiro sai em nenhuma delas e que um leitor de uma base só não recebe ativo, nem base, nem ficha de fora dela (o quadro de metas lista as bases da organização). Nenhum papel padrão tem `indicator.view` sem `cost.view`: o "gestor sem custo" só existe em papel criado pela empresa.
+- **E2E (`apps/web/e2e/analytics.e2e.ts`, notebook e celular):** gestor do resumo aos filtros e Limpar, disponibilidade por transportadora, ficha, Faltas a partir da ficha e volta; Confiabilidade em tabela; leitor de uma base só vê a base dele e não abre a ficha de outra.
+
 ## Portas de fatos
 
 | Porta | Módulo | Lê |
