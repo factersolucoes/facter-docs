@@ -1379,3 +1379,16 @@ html.navm .page{display:none}
 .fqo.zero .fql{color:hsl(var(--muted-foreground))}
 .fqo.on.zero .fql{color:hsl(var(--primary))}
 .nrh{margin:-6px 0 0;font-size:14px;color:hsl(var(--muted-foreground))}
+/* the ways out of an empty filter: a short list of rows, each with what it shows and its count */
+.nores .nrw{align-items:stretch;text-align:left;width:100%;max-width:420px;gap:0}
+.nrt{display:flex;align-items:center;gap:12px}
+.nrt .nric{width:36px;height:36px;border-radius:10px;flex:none}
+.nrt b{font:600 17px/24px Inter;color:hsl(var(--foreground))}
+.nores .nrh{margin:12px 0 10px;font-size:14px;color:hsl(var(--muted-foreground))}
+.nrl{display:flex;flex-direction:column;border-radius:12px;box-shadow:inset 0 0 0 1px hsl(var(--border));overflow:hidden}
+.nro{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px 0 14px;font-size:14px;color:hsl(var(--foreground));cursor:pointer}
+.nro+.nro{border-top:1px solid hsl(var(--border))}
+.nro:hover,.nro:focus-visible{background:hsl(var(--muted)/.7);outline:none}
+.nrol{flex:1;min-width:0;padding:11px 0;line-height:20px}
+.nron{flex:none;font-variant-numeric:tabular-nums;color:hsl(var(--muted-foreground));font-size:13.5px}
+.nro>.ic{flex:none;color:hsl(var(--muted-foreground))}
