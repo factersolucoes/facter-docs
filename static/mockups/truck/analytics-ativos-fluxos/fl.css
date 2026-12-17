@@ -1073,3 +1073,30 @@ html.navm .page{display:none}
 .lgd i.lnk{width:16px!important;height:0!important;border-radius:0!important;background:none!important;vertical-align:middle;border-top:2.5px solid var(--ac)}
 .lgd i.lnk.n2{border-top:2px dashed var(--n2)}
 .lgd i.lnk.mu{border-top:2px solid var(--n2)}
+/* month chosen in the chart filters the list under it: band and chip share the primary-soft tone */
+.chart .mband.sel{fill:hsl(var(--primary-soft))}
+.chart .mband.hov{fill:hsl(var(--muted))}
+.chart .mdot{fill:var(--ac);stroke:hsl(var(--card));stroke-width:2.5}
+.chart .mdot.hov{fill:hsl(var(--card));stroke:var(--ac);stroke-width:2}
+.chart .ax.mon{fill:hsl(var(--primary));font-weight:700}
+.chart .mhit{fill:transparent;cursor:pointer;outline:none}
+.chart .mhit:hover{fill:hsl(var(--muted)/.35)}
+.chart .mhit:focus-visible,.chart .mfoc{fill:none;stroke:hsl(var(--primary));stroke-width:2}
+.chart .mfoc{rx:8px}
+.mtip .mtr{gap:6px}.mtip .mtr b{margin-left:auto;padding-left:14px}
+.mtip .mtf{margin-top:4px;padding-top:6px;border-top:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.72)}
+.mlist{position:relative;transition:box-shadow .2s}
+.mlist.on{box-shadow:inset 0 0 0 1.5px hsl(var(--primary)/.32),var(--lift)}
+.mlt{flex-direction:row!important;align-items:center;gap:12px!important;flex-wrap:wrap}
+.mchip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 4px 0 10px;border-radius:99px;background:hsl(var(--primary-soft));color:hsl(var(--primary));font:600 12.5px Inter,sans-serif;white-space:nowrap}
+.mchip .cx{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:99px;cursor:pointer}
+.mchip .cx:hover{background:hsl(var(--primary)/.14)}
+.mfact{margin:-4px 0 6px;font-size:13.5px;color:hsl(var(--foreground))}
+.mempty{padding:18px 0 8px;font-size:13.5px;color:hsl(var(--muted-foreground))}
+.mlist.mB .mchiprow{position:relative;height:28px;margin-bottom:12px}
+.mlist.mB .mchip{position:absolute;top:0;left:clamp(80px,calc((100% - 0px) * var(--mx)),calc(100% - 80px));transform:translateX(-50%)}
+.mlist.mB .mcon{position:absolute;left:calc(20px + (100% - 40px) * var(--mx));top:-36px;height:54px;width:2px;margin-left:-1px;background:hsl(var(--primary)/.4);z-index:2}
+.mlist.mB .ch{margin-bottom:10px}
+.ph .mchipbar{position:sticky;top:8px;z-index:3;margin:2px 0 10px}
+.fx-device.phone .mchip{height:36px;font-size:14px;padding:0 4px 0 12px}.fx-device.phone .mchip .cx{width:30px;height:30px}
+.fx-device.phone .mfact,.fx-device.phone .mempty{font-size:var(--ph-d,15px)}

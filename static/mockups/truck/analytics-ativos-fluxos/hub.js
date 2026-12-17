@@ -96,7 +96,7 @@ const boxPoly=(c,w,h=12)=>{const x0=c.a==='middle'?c.x-w/2:c.a==='end'?c.x-w:c.x
 const SHORT=v=>v.toFixed(1).replace('.',',');
 const pointVals=(v,cls,x,y,goal,pl,pr,top,bot,polys)=>{let g='';const last=v.map((n,k)=>n==null?-1:k).filter(k=>k>=0).pop();
   v.forEach((n,i)=>{if(n==null||i===last)return;const t=SHORT(n),w=labelW(t,6.1),px=x(i),py=y(n),a=px-w/2<pl?'start':px+w/2>pr?'end':'middle',X=a==='start'?px-3:a==='end'?px+3:px;
-    const up=[{x:X,y:py-8,a},{x:X,y:py-16,a}],dn=[{x:X,y:py+16,a},{x:X,y:py+24,a}],c=(goal!=null&&n<goal?[...dn,...up]:[...up,...dn]).filter(k=>k.y-10>=top&&k.y<=bot),S=freeSpot(c,w,polys,10);
+    const up=[{x:X,y:py-8,a},{x:X,y:py-16,a}],dn=[{x:X,y:py+16,a},{x:X,y:py+24,a}],side=[{x:px+7,y:py+4,a:'start'},{x:px-7,y:py+4,a:'end'},{x:X,y:py-24,a},{x:X,y:py+32,a}],c=[...(goal!=null&&n<goal?[...dn,...up]:[...up,...dn]),...side].filter(k=>k.y-9>=1&&k.y<=bot),S=freeSpot(c,w,polys,10);
     if(!S)return;polys.push(boxPoly(S,w,10));g+=`<text class="pv ${cls}" x="${S.x}" y="${S.y}" text-anchor="${S.a}">${t}</text>`;});return g;};
 const prOf=o=>o.endFmt?((o.w||720)<600?66:104):12;
 const stackLabels=(L,gap=15)=>{L.sort((a,b)=>a.y-b.y);const h=l=>l.two?gap*1.8:gap;for(let i=1;i<L.length;i++){const d=(h(L[i-1])+h(L[i]))/2;if(L[i].y-L[i-1].y<d)L[i].y=L[i-1].y+d;}return L;};
@@ -116,6 +116,7 @@ const line=(cats,vals,o={})=>{
     stackLabels(L).forEach(l=>g+=drawL(l,W-pr+(nb?8:6)));
     if(nb){const polys=[...ser.map(s=>s.v.map((n,k)=>n==null?null:[x(k),y(n)]).filter(Boolean)),...(o.avoid||[])];if(o.ref!=null)polys.push([[pl,y(o.ref)],[W-pr,y(o.ref)]]);
       if(o.ref!=null&&!gut){const rx=o.refAt!=null?x(o.refAt):(o.refPos==='left')?pl+6:W-pr-4;polys.push(boxPoly({x:rx,y:y(o.ref)-(o.refDy??6),a:(o.refAt!=null||o.refPos==='left')?'start':'end'},labelW(o.refLabel)));}
+      o.ticks.forEach(t=>polys.push({r:[0,y(t)-10,pl-10,y(t)+5]}));
       ser.filter(s=>s.c.split(' ')[0]==='ac').forEach(s=>{g+=pointVals(s.v,s.c,x,y,o.ref,pl,W-pr,pt,H-pb-2,polys);});}}
   if(o.ref&&gut) g+=`<line class="goal" x1="${pl}" x2="${W-pr}" y1="${y(o.ref)}" y2="${y(o.ref)}"/>`;
   else if(o.ref) g+=`<line class="goal" x1="${pl}" x2="${W-(o.endFmt?pr:0)}" y1="${y(o.ref)}" y2="${y(o.ref)}"/><text class="gl" x="${o.refAt!=null?x(o.refAt):(o.refPos==='left')?pl+6:W-(o.endFmt?pr:0)-4}" y="${y(o.ref)-(o.refDy??6)}" text-anchor="${(o.refAt!=null||o.refPos==='left')?'start':'end'}">${o.refLabel}</text>`;
@@ -1194,7 +1195,16 @@ const plist=rows=>`<div class="flpl">${rows.map(x=>`<div class="flpr ${x.cls||''
 
 const padL=(svg,L)=>svg.replace(/viewBox="0 (-?\d+(?:\.\d+)?) (\d+(?:\.\d+)?) /,(m,y,w)=>`viewBox="-${L} ${y} ${+w+L} `);
 const withUnit=(svg,unit,pl=48)=>svg.replace(/<svg class="chart" viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"([^>]*)>/,(m,w,h,rest)=>`<svg class="chart" viewBox="0 -24 ${w} ${+h+24}"${rest}><text class="yu" x="${pl-22}" y="-8">${unit}</text>`);
-const pinGeo=(pl,o)=>{const W=o.w,H=o.h,pb=26,pt=12,x=i=>pl+(W-pl-prOf(o))*i/(o.n-1),y=v=>pt+(H-pt-pb)*(1-(v-o.min)/(o.max-o.min));const px=x(o.at),py=y(o.v),lx=Math.max(pl,Math.min(W-o.pw-4,px-o.pw/2)),ly=o.ly??pt+4;return {px,py,lx,ly};};
+const pinGeo=(pl,o)=>{const W=o.w,H=o.h,pb=26,pt=12,x=i=>pl+(W-pl-prOf(o))*i/(o.n-1),y=v=>pt+(H-pt-pb)*(1-(v-o.min)/(o.max-o.min));const px=x(o.at),py=y(o.v),lx=o.side==='left'?px-o.pw+14:Math.max(pl,Math.min(W-o.pw-4,px-o.pw/2)),ly=o.ly??pt+4;return {px,py,lx,ly};};
+/* a month chart that filters the list under it: the chosen month gets a band (the list's chip has the same tone), the hovered one a light band and a tip, every month a hit area that takes the keyboard */
+const monthLayer=(svg,o)=>{const W=o.w,H=o.h,pt=12,pl=o.pl,pr=prOf(o),n=o.v.length,st=(W-pl-pr)/(n-1),x=i=>pl+(W-pl-pr)*i/(n-1),y=v=>pt+(H-pt-26)*(1-(v-o.min)/(o.max-o.min));
+  const x0=i=>Math.max(pl-10,x(i)-st/2),x1=i=>Math.min(W-pr+10,x(i)+st/2),band=(i,c,tail)=>`<rect class="mband ${c}" x="${x0(i)}" width="${x1(i)-x0(i)}" y="${pt-10}" height="${(tail?H:H-2)-(pt-10)}" rx="${tail?0:8}"/>`;
+  let back='',front='';
+  if(o.sel!=null){back+=band(o.sel,'sel',o.tail);front+=`<circle class="mdot" cx="${x(o.sel)}" cy="${y(o.v[o.sel])}" r="5.5"/>`;svg=svg.replace(`<text class="ax tk" x="${x(o.sel)}"`,`<text class="ax tk mon" x="${x(o.sel)}"`);}
+  if(o.hov!=null&&o.hov!==o.sel){const i=o.hov,tx=x(i)+290>W-pr?x(i)-286:x(i)+14;back+=band(i,'hov');front+=`<circle class="mdot hov" cx="${x(i)}" cy="${y(o.v[i])}" r="5"/><foreignObject x="${tx}" y="${Math.min(y(o.v[i])+10,H-150)}" width="272" height="150"><div class="ttip mtip">${o.tip(i)}</div></foreignObject>`;}
+  if(o.foc!=null)front+=`<rect class="mfoc" x="${x0(o.foc)}" width="${x1(o.foc)-x0(o.foc)}" y="${pt-10}" height="${H-2-(pt-10)}" rx="8"/>`;
+  o.v.forEach((v,i)=>front+=`<rect class="mhit" x="${x0(i)}" y="0" width="${x1(i)-x0(i)}" height="${H}" tabindex="0" role="button" aria-pressed="${o.sel===i}" aria-label="${o.aria(i)}" ${nh(o.link(i))}/>`);
+  return svg.replace(/(<svg[^>]*>)/,'$1'+back).replace('</svg>',front+'</svg>');};
 const pinAvoid=(pl,o)=>{const {px,py,lx,ly}=pinGeo(pl,o);const pw=Math.min(o.pw,labelW(o.t,6.8)+36),l0=lx+(o.pw-pw)/2;return [{r:[l0,ly+2,l0+pw,ly+26]},{r:[px-1,Math.min(py-6,ly+26),px+1,Math.max(py-6,ly+26)]}];};
 const pinLine=(svg,o)=>{const W=o.w,pl=+((svg.match(/data-pl="(\d+)"/)||[0,48])[1]),{px,py,lx,ly}=pinGeo(pl,o);
   return svg.replace('</svg>',`<line class="annl" x1="${px}" y1="${py-6}" x2="${px}" y2="${ly+26}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`+annFO(lx,ly,o.pw,o.t,'')+'</svg>');};
@@ -1567,18 +1577,28 @@ const recScreen=(r,dev,st)=>{const o=recO(r,dev,st),ph=dev==='phone',visited=st=
   return wrap(`<div class="fldn">${recNums(o.nums)}<div class="flra">${cause}${o.acts2||''}${agir}${exp}</div></div><div class="isl p flrc">${recTbl(o,rows,groups)}</div>`,recAside(aside));};
 
 /* ---------- Ficha do ativo ---------- */
-const SUZ12=[95.1,94.2,92.8,93.6,91.0,88.4,87.2,85.0,83.1,79.4,74.6,61.5];
-const STOPS=[['04/12','Parado agora, 9 dias','Lona de freio, esperando peça','48213',1],['22/10','4 dias','Lona de freio','47102'],['03/09','2 dias','Pneu e rodagem','46310'],['14/06','3 dias','Suspensão','44821'],['21/03','1 dia','Freio, pane na estrada','42207']];
+/* date, duration, cause, OS, stopped now, month, hours: each month's availability is 1 minus its stopped hours over the month's hours (December up to the 13th) */
+const STOPS=[['04/12','Parado agora, 9 dias','Lona de freio, esperando peça','48213',1,11,216],['17/11','1 dia','Elétrica, alternador','47880',0,10,24],['05/11','2 dias','Pneu e rodagem','47655',0,10,48],['22/10','4 dias','Lona de freio','47102',0,9,96],['10/10','14 horas','Preventiva de 25 mil km','46990',0,9,14],['03/09','2 dias','Pneu e rodagem','46310',0,8,48],['19/08','1 dia','Suspensão, feixe de molas','45710',0,7,24],['06/08','10 horas','Tacógrafo, aferição','45588',0,7,10],['15/07','20 horas','Freio, regulagem','45120',0,6,20],['14/06','3 dias','Suspensão','44821',0,5,72],['09/05','16 horas','Preventiva de 25 mil km','43980',0,4,16],['23/04','10 horas','Elétrica, chicote','43510',0,3,10],['21/03','1 dia e 6 horas','Freio, pane na estrada','42207',0,2,30],['14/03','14 horas','Pneu e rodagem','41980',0,2,14],['09/03','12 horas','Preventiva de 25 mil km','41870',0,2,12],['02/03','6 horas','Elétrica, lanterna','41702',0,2,6],['12/01','18 horas','Preventiva de 25 mil km','40815',0,0,18]];
+const MONTH_HOURS=[744,672,744,720,744,720,744,744,720,744,720,312];
+const SUZ12=MONTH_HOURS.map((h,i)=>Math.round(1000*(1-STOPS.filter(s=>s[5]===i).reduce((a,s)=>a+s[6],0)/h))/10);
 const fichaScreen=(r,dev,st)=>{const pl=r.p.get('pl')||'SUZ4E21',ph=dev==='phone',oc=OCIO.find(x=>x.pl===pl),old=OLD.find(x=>x.pl===pl),row=PAR.find(x=>x.pl===pl)||(old&&{tipo:old.tipo,ano:String(old.ano),t:old.t,u:old.t==='Trans Ribas'?'Ribas do Rio Pardo':'Três Lagoas',mot:'',dias:0})||(oc&&{tipo:oc.tipo,ano:'2020',t:'Própria',u:oc.u,mot:'',dias:0,idle:oc.d})||{tipo:'Rodotrem',ano:'2017',t:'Rota Verde',u:'Água Clara',mot:'Esperando lona de freio',dias:9,os:'48213'};
   const main=pl==='SUZ4E21';const sys=nbtn('Abrir no sistema',nv(`sistema?pl=${pl}`),{grey:1,sm:1,ic:'arrow-square-out'});
   const hdr=`<div class="isl p flfh"><div class="flfi"><span class="ib">${I('truck','s20')}</span><div class="flft">${plt(pl)}<b>${row.tipo} ${row.ano}</b><span class="mut">${row.t} · ${row.u}</span></div></div><div class="flfs">${row.dias?st_('d',`Parado há ${row.dias} dias · ${/^Esperando/.test(row.mot)?'esperando peça':row.mot.toLowerCase()}`):st_('ok','Rodando')}${sys}</div></div>`;
-  const fo={w:ph?360:1120,h:ph?200:240,min:60,max:100,ticks:[60,70,80,90,100],fy:t=>t+'%',endFmt:PCTV,endMonth:1,series:[{v:SUZ12,c:'ac'},{v:D26,c:'n2'}],ref:CTR[row.t]||FLEET_GOAL,refLabel:CTR[row.t]?`Contrato ${CTR[row.t]}%`:`Meta geral ${FLEET_GOAL}%`,refPos:ph?'left':null},po={endFmt:1,w:fo.w,h:fo.h,n:12,min:60,max:100,at:9,v:SUZ12[9],pw:ph?240:330,t:ph?'2 paradas por lona':'2 paradas por lona de freio desde outubro',ly:ph?150:170};
-  const ch=pinLine(lineM(ph?M12.map(m=>m[0]):M12,null,{...fo,avoid:pinAvoid(linePl(fo),po)}),po);
-  const k=[{n:'Disponibilidade em 12 meses',v:'85,5',u:'%',j:['d','<span><b>7,8 p.p.</b> abaixo da média de todos os ativos</span>'],def:'',alt:[]},{n:'Paradas em 12 meses',v:'5',j:['d','A média de todos os ativos é 2 paradas'],def:'',alt:[]},
+  const mS=r.p.get('m')!=null?+r.p.get('m'):null,mH=r.p.get('hv')!=null?+r.p.get('hv'):null,mF=r.p.get('foc')!=null?+r.p.get('foc'):null,vB=r.p.get('vx')==='b';
+  const fo={w:ph?360:1120,h:ph?200:240,min:20,max:100,ticks:[20,40,60,80,100],fy:t=>t+'%',endFmt:PCTV,endMonth:1,series:[{v:SUZ12,c:'ac'},{v:D26,c:'n2'}],ref:CTR[row.t]||FLEET_GOAL,refLabel:CTR[row.t]?`Contrato ${CTR[row.t]}%`:`Meta geral ${FLEET_GOAL}%`,refPos:ph?'left':null},po={endFmt:1,w:fo.w,h:fo.h,n:12,min:20,max:100,at:9,v:SUZ12[9],pw:ph?236:320,t:ph?'2 paradas por lona':'2 paradas por lona de freio desde outubro',ly:ph?100:110,side:'left'};
+  const MN=i=>MONTH_NAME[i],MC=i=>MN(i)[0].toUpperCase()+MN(i).slice(1),go=i=>withP(r,{m:mS===i?null:String(i),hv:null,foc:null}),clear=withP(r,{m:null,hv:null,foc:null});
+  const ch=monthLayer(pinLine(lineM(ph?M12.map(m=>m[0]):M12,null,{...fo,avoid:pinAvoid(linePl(fo),po)}),po),{...fo,pl:linePl(fo),v:SUZ12,sel:mS,hov:ph?null:mH,foc:ph?null:mF,tail:vB&&!ph&&mS!=null,link:go,
+    aria:i=>`${MC(i)}, ${PCTV(SUZ12[i])}`,tip:i=>`<b>${MC(i)}</b><span class="mtr"><i class="ac"></i>${pl}<b>${PCTV(SUZ12[i])}</b></span><span class="mtr"><i class="n2"></i>Média de todos os ativos<b>${PCTV(D26[i])}</b></span><span class="mtf">Clicar mostra as paradas de ${MN(i)}</span>`});
+  const xp=(linePl(fo)+(fo.w-linePl(fo)-prOf(fo))*(mS??0)/11)/fo.w,inM=mS==null?STOPS:STOPS.filter(s=>s[5]===mS),hrs=inM.reduce((a,s)=>a+s[6],0);
+  const chip=mS==null?'':`<span class="mchip">${I('chart-line-up','s14')}${MC(mS)} no gráfico<span class="cx" role="button" aria-label="Mostrar os 12 meses" title="Mostrar os 12 meses" ${nh(clear)}>${I('x','s12')}</span></span>`;
+  const fact=mS!=null&&inM.length?`<p class="mfact">${inM.length===1?'A parada soma':`As ${inM.length} paradas somam`} ${hrs} horas e ${inM.length===1?'deixa':'deixam'} ${MN(mS)} em ${PCTV(SUZ12[mS])}</p>`:'';
+  const lTitle=mS==null?'Paradas em 12 meses':`Paradas em ${MN(mS)}`;
+  const k=[{n:'Disponibilidade em 12 meses',v:'92,0',u:'%',j:['d','<span><b>1,2 p.p.</b> abaixo da média de todos os ativos</span>'],def:'',alt:[]},{n:'Paradas em 12 meses',v:String(STOPS.length),j:['d','A média de todos os ativos é 9 paradas'],def:'',alt:[]},
     st==='perm'?{n:'Manutenção por km em 12 meses',lock:1}:{n:'Manutenção por km em 12 meses',v:'R$ 4,10',j:['d','<span><b>31%</b> acima da média de todos os ativos</span>'],def:'',alt:[]},{n:'Idade',v:'9',u:'anos',j:['m','Renovar aos 12, pela política do rodotrem'],def:'',alt:[]}];
-  const tl=`<div class="fltl">${STOPS.map(s=>`<div class="fltr ${s[4]?'now':''}"><span class="fltd">${s[0]}</span><i></i><div class="fltx"><b>${s[2]}</b><span class="mut">${s[1]}</span></div><span class="lk" ${nv(`sistema?pl=${pl}&os=${s[3]}`)}>OS ${s[3]}${I('arrow-square-out','s12')}</span></div>`).join('')}</div>`;
+  const tl=inM.length?`<div class="fltl">${inM.map(s=>`<div class="fltr ${s[4]?'now':''}"><span class="fltd">${s[0]}</span><i></i><div class="fltx"><b>${s[2]}</b><span class="mut">${s[1]}</span></div><span class="lk" ${nv(`sistema?pl=${pl}&os=${s[3]}`)}>OS ${s[3]}${I('arrow-square-out','s12')}</span></div>`).join('')}</div>`:`<div class="mempty">Nenhuma parada em ${MN(mS)}</div>`;
+  const listCard=p=>{const B=vB&&!p&&mS!=null;return `<div class="isl p mlist ${p?'phc':''} ${mS!=null?'on':''} ${B?'mB':''}" style="--mx:${xp.toFixed(4)}">${B?'<i class="mcon"></i><div class="mchiprow">'+chip+'</div>':''}${p?`<b class="ph3"><span>${lTitle}</span></b>${chip?`<div class="mchipbar">${chip}</div>`:''}`:`<div class="ch"><div class="cht mlt"><h3>${lTitle}</h3>${B?'':chip}</div></div>`}${fact}${tl}</div>`;};
   const o={top:hdr,c:[main?'O SUZ4E21 custa 31% mais por km que a média de todos os ativos':`${pl} está ${row.dias?'parado há '+row.dias+' dias':'rodando'}`,main?'Hoje são 9 dias parado, a parada mais longa em 12 meses':''],
-    k,blocks:[{t:`Disponibilidade do ${pl}`,w:()=>`<div class="lgd"><span><i class="lnk ac"></i>${pl}</span><span><i class="lnk mu"></i>Média de todos os ativos</span></div>`+ch,p:()=>`<div class="lgd"><span><i class="lnk ac"></i>${pl}</span><span><i class="lnk mu"></i>Média de todos os ativos</span></div>`+ch,table:!ph},{t:'Paradas em 12 meses',w:()=>tl}],
+    k,blocks:[{t:`Disponibilidade do ${pl}`,w:()=>`<div class="lgd"><span><i class="lnk ac"></i>${pl}</span><span><i class="lnk mu"></i>Média de todos os ativos</span></div>`+ch,p:()=>`<div class="lgd"><span><i class="lnk ac"></i>${pl}</span><span><i class="lnk mu"></i>Média de todos os ativos</span></div>`+ch,table:!ph},{raw:1,w:()=>listCard(0),p:()=>listCard(1)}],
     rel:[['pecas?t=Rota Verde&lona=1','Faltas · Peças e estoque','Lona de freio faltou 6 vezes em Água Clara','a peça que parou este ativo','fall'],['conf','Confiabilidade','Freio dos rodotrens 2017 lidera as panes','as falhas que param os ativos','kef'],['disp','Disponibilidade','Disponibilidade em 91,4%, abaixo da meta geral de 93%','a disponibilidade de todos os ativos','dotplot']]};
   if(st==='primeiro'){o.c=['TRK5A10 está na frota há 3 semanas','Disponibilidade e paradas aparecem desde o primeiro dia, custo por km com 30 dias'];o.k=[k[0],k[1]];o.blocks=[];}
   return ph?pageP({...o,noTitle:1},r,st==='perm'?'ok':st):pageW({...o,fb:fbA(null,null,'12 meses até hoje'),noTitle:1},r,st==='perm'?'ok':st);};
@@ -1837,6 +1857,7 @@ const FLR0={
   fltam:FR({ok:['tam'],tele:['tam?tele=1'],tipo:['tam?by=tipo'],menu:['tam?gm=1'],loading:['tam','loading'],vazio:['tam','vazio'],erro:['tam','erro'],primeiro:['tam','primeiro']}),
   flrec:FR({ok:[CH_RV],peca:['recorte?m=peca'],ocio:['recorte?k=ocio&from=tam'],cav:['recorte?k=cav23&t=Rodo Norte&from=idade'],rv17:['recorte?k=rv17&from=conf'],aet:['recorte?k=aet'],voltou:[CH_RV,'voltou'],vazio:['recorte?t=TransLeste&m=lona&from=disp'],loading:[CH_RV,'loading'],erro:[CH_RV,'erro']}),
   flficha:FR({ok:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV)],perm:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV),'perm'],primeiro:['ficha?pl=TRK5A10','primeiro'],loading:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV),'loading'],sis:['sistema?pl=SUZ4E21&from='+encodeURIComponent('ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV))]}),
+  flfm:(s,dev,el)=>{const b='ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV)+(el&&el.dataset.v==='b'?'&vx=b':'');return FR({ok:[b],hov:[b+'&hv=2'],mes:[b+'&m=2'],fev:[b+'&m=1'],dez:[b+'&m=11'],limpo:[b+'&foc=2']})(s,dev);},
   flpecas:FR({ok:['pecas?t=Rota Verde&lona=1&from='+encodeURIComponent(CH_RV)],semlona:['pecas?t=Rota Verde&from='+encodeURIComponent(CH_RV)],tudo:['pecas?from='+encodeURIComponent(CH_RV)],voltou:[CH_RV,'voltou']}),
   flmetas:(s,dev)=>screen('metas?v='+s,dev,s),
   fltip:(s,dev)=>mkA('ativos','disp')+tipScreen(dev),
@@ -1899,6 +1920,8 @@ Object.assign(R,FLR);
 [['atv','ativos'],['cst','custo'],['ofp','ofi'],['pvp','prev'],['pcp','pecas'],['pap','parc']].forEach(([f,k])=>R[f]=withMenu(k,R[f]));
 Object.keys(R).forEach(k=>R[k]=mark(R[k]));
 document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(!g)return;const t=document.getElementById(g.dataset.goto);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});
+document.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.mhit');if(!h)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();h.dispatchEvent(new MouseEvent('click',{bubbles:true}));return;}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const all=[...h.parentNode.querySelectorAll('.mhit')],k=all.indexOf(h)+(e.key==='ArrowRight'?1:-1);if(all[k]){e.preventDefault();all[k].focus();}}});
 FX.bind(R);
 
 /* ---------- shell: hub sidebar from the open page, viewer is the coordinating shipper, guide button ---------- */
