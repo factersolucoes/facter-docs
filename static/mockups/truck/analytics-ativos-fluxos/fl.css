@@ -1193,3 +1193,6 @@ html.navm .page{display:none}
 .how .ixrow.hsel{grid-template-columns:64px minmax(0,1fr) 76px 112px}
 .mlist .mclrs .lk.mclr,.fx-device.dark .mlist .mclrs .lk.mclr{color:hsl(var(--muted-foreground));font-weight:500}
 .mlist .mclrs .lk.mclr:hover{color:hsl(var(--foreground))}
+/* hours by cause are parts of a whole with no good or bad side: the primary of the chart's line, the track in the neutral soft */
+.how .ixbar{background:hsl(var(--muted))}.how .ixbar i{background:hsl(var(--primary))}
+.how .ixrow.rest .ixbar{background:none}.how .ixrow.rest .ixbar i{background:hsl(var(--muted-foreground)/.35)}
