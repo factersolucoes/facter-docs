@@ -178,6 +178,19 @@ Medido em 17/12/2026 num banco local separado (`facter_truck_v2_load`), com `pnp
 - **Acessos:** `analytics-access.http.spec.ts` varre as rotas `GET /analytics` do `RouteAccessAudit` (toda rota nova entra na lista ou o teste falha), confere que sem `cost.view` nenhum campo de dinheiro sai em nenhuma delas e que um leitor de uma base só não recebe ativo, nem base, nem ficha de fora dela (o quadro de metas lista as bases da organização). Nenhum papel padrão tem `indicator.view` sem `cost.view`: o "gestor sem custo" só existe em papel criado pela empresa.
 - **E2E (`apps/web/e2e/analytics.e2e.ts`, notebook e celular):** gestor do resumo aos filtros e Limpar, disponibilidade por transportadora, ficha, Faltas a partir da ficha e volta; Confiabilidade em tabela; leitor de uma base só vê a base dele e não abre a ficha de outra.
 
+## Garantia de valores (4.1.14)
+
+Cada número de Ativos e de Faltas é conferido de quatro jeitos, todos no CI (`apps/api/test/analytics/value-*.ts`):
+
+| Teste | O que garante |
+| --- | --- |
+| `value-golden.http.spec.ts` | Uma frota de 7 ativos com cada caso (parada que cruza a virada do mês, parada aberta hoje, socorro, OS sem parada, retrabalho, serviço sem sistema, pausa por 1 e 2 peças, reserva, sem base, sem ano, meta que muda no meio do mês, ano anterior parcial) com os valores feitos à mão no teste: resumo, disponibilidade por transportadora e base, papel por base, confiabilidade, utilização e Faltas |
+| `value-assurance.http.spec.ts` | Uma referência minuto a minuto (`value-reference.ts`) recalcula cada dia de veículo, falha, estado atual e espera por peça a partir dos fatos crus de frotas aleatórias (`value-scenario.ts`, 6 sementes) e compara com o read model; rollup e mês = soma dos dias; rebuild duas vezes dá o mesmo; eventos + drain = rebuild |
+| `value-indicators.http.spec.ts` | Cada número das páginas (6 períodos × 3 escopos × base e tipo) contra a definição, 4 sementes; partes somam o todo (linhas, horas paradas, sistemas + Outros, ponte, Faltas por linha e por peça); papel por base = filtro de base; card de espera por peça = Ver por quê = Faltas |
+| `scripts/check-dev-analytics.mjs` | No demo, contra a API rodando: 748 relações entre todos os endpoints de analytics (mesmo número com o mesmo valor em cada tela, partes somando o todo) |
+
+Regras que saíram daqui: km somado em décimos exatos (`sumKm`); horas paradas das linhas repartidas por maior resto até o total; distância em p.p. medida entre os valores escritos (`pointsBetween`, API e web); as OS de uma parada entram no cálculo do dia mesmo abertas depois do fim da janela. Demo com 18 meses: `pnpm db:seed-dev-history` (aditivo, idempotente).
+
 ## Portas de fatos
 
 | Porta | Módulo | Lê |
