@@ -1315,13 +1315,21 @@ const stopsCard=(r,by,gr,ph,bx)=>{const sel=r.p.get('sel'),mes=r.p.get('mes')!=n
   const mover=dir?[...causes].filter(x=>Math.sign(x.d)===dir).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d))[0]:null;
   const B=mes!=null&&!ph,on=sel||mes!=null,title=mes==null?'Paradas em 12 meses':'Paradas';
   const subj=sel?`${by==='t'||by==='o'||/^Base /.test(sel)?'a ':''}${sel}`:ALLN;
-  let fact='';if(mes!=null&&count){const v=vAt(mes),g=row?refAt(row.ref,mes):FLEET_GOAL,dd=v-g,own=row&&row.own,gap=Math.abs(dd)<0.05?`na ${own?'linha do contrato':'meta'}`:`<b class="${dd<0?'tnd':'tns'}">${PCT(Math.abs(dd))} p.p. ${dd<0?'abaixo':'acima'}</b> ${own?'do contrato':'da meta'}`;
-    fact=`<p class="mfact">Em ${MN(mes)}, ${count===1?'uma parada somou':`${HN(count)} paradas somaram`} ${HN(lost)} horas${dir?`, ${HN(Math.abs(diff))} a ${dir>0?'mais':'menos'} que a média,`:''} e ${count===1?'deixou':'deixaram'} ${subj} em ${PCTV(v)}, ${gap}</p>`;}
+  const hd=r.p.get('hd')==='b'?'b':'a',Subj=subj[0].toUpperCase()+subj.slice(1);
+  /* two short lines: the fact with its numbers, then the result against the goal */
+  let fact='';if(mes!=null&&count){const v=vAt(mes),g=row?refAt(row.ref,mes):FLEET_GOAL,dd=v-g,own=row&&row.own,gap=Math.abs(dd)<0.05?`na ${own?'linha do contrato':'meta'}`:`<span class="${dd<0?'tnd':'tns'}">${PCT(Math.abs(dd))} p.p. ${dd<0?'abaixo':'acima'}</span> ${own?'do contrato':'da meta'}`;
+    fact=`<div class="dsfacts"><p class="dsf1">Em ${MN(mes)}, <b>${count===1?'uma parada':`${HN(count)} paradas`}</b> ${count===1?'somou':'somaram'} <b>${HN(lost)} horas</b>${dir?`, <b>${HN(Math.abs(diff))} a ${dir>0?'mais':'menos'} que a média</b>`:''}</p><p class="dsf2">${Subj} ${sel?'ficou':'ficaram'} em ${PCTV(v)}, ${gap}</p></div>`;}
   const few=mes!=null&&count>0&&count<FEW_STOPS?`<div class="nt p few dsfew">${I('hourglass-medium')}<span><b>Primeiro sinal · ${count} ${count===1?'parada':'paradas'}.</b> A comparação com a média aparece a partir de ${FEW_STOPS} paradas</span></div>`:'';
   const cur=causes.find(x=>x.k===cz);
   const goF=cur&&cur.k==='peca'?`<span class="lk dsgo" ${nv(`pecas?${by==='t'&&sel?'t='+sel+'&':''}from=disp${mes!=null?'&mes='+mes:''}`)}>Ver nas Faltas${I('caret-right','s12')}</span>`:'';
-  const chip=(lab,k,on1,extra='')=>`<span class="fx-fchip dsc ${on1?'on':''} ${k?'':'gen'}" role="button" aria-pressed="${on1}" ${nh(withP(r,{cz:k}))}>${lab}${extra}</span>`;
-  const chips=count?`<div class="dscs">${chip('Todas',null,!cur)}${causes.map(x=>chip(`${CZ[x.k]} <b>${HN(x.h)} h</b>`,x.k,cur===x,mover===x?` <em class="${dir>0?'tnd':'tns'}">${dir>0?'+':'−'}${HN(Math.abs(x.d))} h</em>`:'')).join('')}${ph?'':goF}</div>${ph&&goF?`<div class="dsgo2">${goF}</div>`:''}`:'';
+  const varLine=mover?`<p class="dsvar">${CZ[mover.k]} ${dir>0?'cresceu':'diminuiu'} ${HN(Math.abs(mover.d))} h</p>`:'';
+  /* A: quiet filters, the hours small and muted, the change once under them */
+  const qchip=(lab,k,on1,h)=>`<span class="dsq ${on1?'on':''}" role="button" aria-pressed="${on1}" ${nh(withP(r,{cz:k}))}>${lab}${h!=null?`<span class="dsh">${HN(h)} h</span>`:''}</span>`;
+  const chipsA=`<div class="dscs">${qchip('Todas',null,!cur)}${causes.map(x=>qchip(CZ[x.k],x.k,cur===x,x.h)).join('')}${ph?'':goF}</div>${ph&&goF?`<div class="dsgo2">${goF}</div>`:''}`;
+  /* B: one thin bar of the hours by cause, the legend under it filters */
+  const tone=x=>x.k==='out'?'zo':'z'+causes.filter(y=>y.k!=='out').indexOf(x);
+  const barB=`<div class="dsbar ${cur?'pick':''}">${causes.map(x=>`<i class="${tone(x)} ${cur===x?'on':''}" style="flex:${x.h}" role="button" aria-label="${CZ[x.k]}, ${HN(x.h)} horas" ${nh(withP(r,{cz:cur===x?null:x.k}))}></i>`).join('')}</div><div class="dslg ${cur?'pick':''}"><span class="dslt ${cur?'':'on'}" role="button" ${nh(withP(r,{cz:null}))}>Todas</span>${causes.map(x=>`<span class="dsli ${cur===x?'on':''}" role="button" aria-pressed="${cur===x}" ${nh(withP(r,{cz:cur===x?null:x.k}))}><i class="${tone(x)}"></i>${CZ[x.k]}<span class="dsh">${HN(x.h)} h</span></span>`).join('')}${ph?'':goF}</div>${ph&&goF?`<div class="dsgo2">${goF}</div>`:''}`;
+  const chips=count?`<div class="dshead">${hd==='b'?barB:chipsA}${varLine}</div>`:'';
   /* the longest stops of the period, made up for the demo, never longer than a month */
   const carriers=by==='t'&&sel?[sel]:Object.keys(PFX).filter(c=>c!=='Rodo Norte'||sel==='Rodo Norte');
   const pool=cur?[cur]:causes,tot=cur?cur.c:count,L=[];
@@ -1920,7 +1928,7 @@ const FR=(map)=>(s,dev)=>{const x=map[s]||map.ok;return screen(x[0],dev,x[1]||'o
 const FLR0={
   flres:(s,dev,el)=>{const h=FR({ok:['resumo'],aberto:['resumo?open=1'],mes:['resumo?mes=10'],agir:['resumo?agir=rv'],feito:['resumo?acted=rv'],loading:['resumo',0,null]})(s,dev);if(s==='loading')return mk('ativos','resumo')+(dev==='phone'?phM(AV,'loading'):pageM('loading',AV));setTimeout(()=>el&&wireRes(el,R0('resumo')),0);return h;},
   fldir:FR({ok:['disp?by=o'],b:['disp?by=o'],tip:['disp?by=o&tip=Oficina própria'],bt:['disp'],bu:['disp?by=u'],menu:['disp?by=o&gm=1']}),
-  flhow:(s,dev,el)=>{const v='';const M={mes:'disp?mes=10',melhor:'disp?mes=3',set:'disp?mes=8',rowmes:'disp?sel=Rota Verde&mes=10',peca:'disp?mes=10&cz=peca',vazio:'disp?sel=Rodo Norte&mes=6',few:'disp?sel=Rodo Norte&mes=10',ok:'disp'};const u=M[s]||M.ok;return FR({x:[u+(u.includes('?')?v:v.replace('&','?'))]})('x',dev);},
+  flhow:(s,dev,el)=>{const v=el&&el.dataset.v==='b'?'&hd=b':'';const M={mes:'disp?mes=10',melhor:'disp?mes=3',set:'disp?mes=8',rowmes:'disp?sel=Rota Verde&mes=10',peca:'disp?mes=10&cz=peca',vazio:'disp?sel=Rodo Norte&mes=6',few:'disp?sel=Rodo Norte&mes=10',ok:'disp'};const u=M[s]||M.ok;return FR({x:[u+(u.includes('?')?v:v.replace('&','?'))]})('x',dev);},
   fldisp:FR({hmes:['disp?mes=10'],hset:['disp?mes=8'],hrowmes:['disp?sel=Rota Verde&mes=10'],hcur:['disp?by=u&sel=Base Curitiba'],hcurmes:['disp?by=u&sel=Base Curitiba&mes=10'],hvazio:['disp?sel=Rodo Norte&mes=6'],hfew:['disp?sel=Rodo Norte&mes=10'],sel:['disp?sel=Rota Verde'],ct:['disp?sel=Trans Ribas&mt=6'],few:['disp?by=o&sel=Auto Center Selvíria'],nod:['disp?sel=Agregado João Batista'],ok:['disp'],menu:['disp?by=o&gm=1'],cg:['disp?cg=pontos'],cgf:['disp?cgf=1'],ofi:['disp?by=o'],u:['disp?by=u'],tipo:['disp?by=tipo'],loading:['disp','loading'],vazio:['disp','vazio'],perm:['disp','perm'],erro:['disp','erro'],primeiro:['disp','primeiro']}),
   flconf:FR({ok:['conf'],cg:['conf?cg=ponte'],cg2:['conf?cg=ponte&cgs=2'],cgf:['conf?cgf=1'],loading:['conf','loading'],vazio:['conf','vazio'],erro:['conf','erro'],primeiro:['conf','primeiro'],um:['conf','um']}),
   flidade:FR({ok:['idade'],rod:['idade?tp=Rodotrem'],bit:['idade?tp=Bitrem'],tipo:['idade?tipo=Rodotrem'],menu:['idade?open=1'],loading:['idade','loading'],vazio:['idade','vazio'],erro:['idade','erro'],primeiro:['idade','primeiro']}),
