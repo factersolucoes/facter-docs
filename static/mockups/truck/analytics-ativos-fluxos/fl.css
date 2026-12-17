@@ -1123,3 +1123,28 @@ html.navm .page{display:none}
 .how{container-type:inline-size}
 @container (max-width:1100px){.how .howg{grid-template-columns:minmax(0,1fr);gap:8px}}
 .how:not(.ph) .ixr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* how card, two directions: one big number, at most five causes, details on demand */
+.how .hbig{display:flex;align-items:baseline;gap:8px;margin:0 0 2px}
+.how .hbig b{font:300 34px/1.1 Inter,sans-serif;letter-spacing:-.01em;color:hsl(var(--foreground))}
+.how .hbig span{font-size:14px;color:hsl(var(--muted-foreground))}
+.how .mfact{margin:0 0 12px}
+.how .hlist{max-width:820px}
+.how .ixrow{grid-template-columns:72px minmax(0,220px) 96px minmax(0,1fr);padding:9px 6px}
+.how .ixrow.tog{cursor:pointer}.how .ixrow.tog .ixn .ic{margin-left:6px;vertical-align:-1px;opacity:.6}
+.how .ixdet{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:-6px 0 6px 90px;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.how .ixdet .lk{font-weight:600}
+.how .ixsubs{margin:-4px 0 6px 0}
+.how .ixrow.sub{padding:5px 6px}.how .ixrow.sub .ixbar{height:6px;margin-left:24px;width:48px}.how .ixrow.sub .ixn{padding-left:24px;font-size:13px;color:hsl(var(--muted-foreground))}.how .ixrow.sub .ixv{font-weight:600;font-size:13px}
+.how .hfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-top:12px;padding-top:12px;border-top:1px solid hsl(var(--border)/.6);font-size:12.5px;color:hsl(var(--muted-foreground))}
+.how .hfoot .lk{font-weight:600;font-size:13px}
+.how .hstk{display:flex;gap:2px;height:14px;border-radius:99px;overflow:hidden;margin:4px 0 8px;max-width:820px}
+.how .hstk i{display:block;min-width:3px}
+.how .r0{background:hsl(var(--primary))}.how .r1{background:hsl(var(--primary)/.6)}.how .r2{background:hsl(var(--primary)/.36)}.how .r3{background:hsl(var(--primary)/.2)}.how .rout{background:hsl(var(--muted-foreground)/.25)}
+.how .hlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:hsl(var(--muted-foreground));margin-bottom:12px}
+.how .hlg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0}
+.how .hsay{display:flex;flex-direction:column;gap:10px;max-width:820px}
+.how .hsay p{margin:0;font-size:14px;line-height:1.5}.how .hsay .lk{font-weight:600;font-size:13px;white-space:nowrap}
+.how.ph .hbig b{font-size:30px}
+.how.ph .ixdet{margin:-4px 0 8px 4px}
+.how.ph .hfoot{flex-direction:column}
+.how .ic.flip{transform:rotate(180deg)}
