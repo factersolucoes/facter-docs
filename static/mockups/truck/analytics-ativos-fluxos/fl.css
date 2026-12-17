@@ -1196,3 +1196,49 @@ html.navm .page{display:none}
 /* hours by cause are parts of a whole with no good or bad side: the primary of the chart's line, the track in the neutral soft */
 .how .ixbar{background:hsl(var(--muted))}.how .ixbar i{background:hsl(var(--primary))}
 .how .ixrow.rest .ixbar{background:none}.how .ixrow.rest .ixbar i{background:hsl(var(--muted-foreground)/.35)}
+/* new pass: what changed against the average, waiting split from work, the detail level with its row */
+.how.hN .ixrow.hn{grid-template-columns:56px minmax(0,1fr) 80px 44px 96px 14px;gap:12px;padding:9px 6px;min-height:41px;box-sizing:border-box}
+.how.hN .ixrow.hn .ixv,.how.hN .ixrow.hn .ixp,.how.hN .ixrow.hn .ixd{text-align:right;white-space:nowrap}
+.how.hN .ixp{font-size:13.5px;color:hsl(var(--muted-foreground))}
+.how.hN .ixrow.hn>.ic{opacity:.45;transition:transform .15s}
+.how.hN .ixrow.hn:hover>.ic,.how.hN .ixrow.hn.sel>.ic{opacity:.9}
+.how.hN .hcolh{cursor:default;padding:0 6px 4px;min-height:0;font-size:12px;color:hsl(var(--muted-foreground))}
+.how.hN .hcolh:hover{background:none}
+.how.hN .hcolh span:nth-child(n+3){text-align:right}
+.how .dv1{font-size:13.5px;font-weight:600}
+.how .dv1.tnd,.how .hvs .tnd{color:hsl(var(--danger-ink,var(--danger)))}
+.how .dv1.tns,.how .hvs .tns{color:hsl(var(--success-ink,var(--success)))}
+.how .dv1.tnm,.how .hvs .tnm{color:hsl(var(--muted-foreground))}
+.how .dv1.pill{padding:2px 8px;border-radius:99px}
+.how .dv1.pill.tnd{background:hsl(var(--danger-soft,var(--danger)/.12))}
+.how .dv1.pill.tns{background:hsl(var(--success-soft,var(--success)/.12))}
+.how .hvs{margin:0 0 4px;font-size:13.5px;color:hsl(var(--muted-foreground))}
+.how .hvs b{font-weight:600}
+.how .hgrp{height:30px;box-sizing:border-box;padding:10px 6px 0;font:600 12.5px Inter,sans-serif;color:hsl(var(--muted-foreground))}
+.how .hgrp.hgo{height:14px;padding:0;margin:0 6px;border-bottom:1px solid hsl(var(--border)/.7);transform:translateY(-7px)}
+.how.hN .hinl{display:none}
+.how.hN .hdr{grid-template-columns:minmax(0,1fr) 72px 72px 116px}
+.how.hN .hdr .lk{justify-self:end;font-weight:600;font-size:12.5px;white-space:nowrap}
+.how.hN .hdr.clk{cursor:pointer;border-radius:6px}.how.hN .hdr.clk:hover{background:hsl(var(--card)/.7)}
+.how.hN .htop{grid-template-columns:minmax(0,1fr) auto 14px}
+.how.hN .htp{display:flex;align-items:baseline;gap:8px;min-width:0}.how.hN .htp b{flex:none}
+.how.hN .htp .mut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.how.hN .htd{text-align:right;white-space:nowrap}
+@container (max-width:1100px){.how.hN .hside{display:none}.how.hN .hinl{display:block;margin:4px 0 10px}.how.hN .ixrow.hn.sel>.ic{transform:rotate(90deg)}}
+.how.hN.ph .hinl{display:block;margin:2px 0 10px}.how.hN.ph .ixrow.hn.sel>.ic{transform:rotate(90deg)}
+.how.hN.ph .ixrow.hn{grid-template-columns:minmax(0,1fr) auto 14px;gap:4px 10px;padding:10px 6px}
+.how.hN.ph .ixrow.hn .ixbar{grid-row:1;grid-column:1/-1}
+.how.hN.ph .ixrow.hn .ixn{grid-row:2;grid-column:1}.how.hN.ph .ixrow.hn .ixv{grid-row:2;grid-column:2}.how.hN.ph .ixrow.hn>.ic{grid-row:2;grid-column:3}
+.how.hN.ph .ixrow.hn .ixp{grid-row:3;grid-column:1;text-align:left;font-size:var(--ph-d,15px)}.how.hN.ph .ixrow.hn .ixd{grid-row:3;grid-column:2}
+.how.hN.ph .hdr{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.how.hN.ph .hdr .ixbar{grid-row:1;grid-column:1/-1}.how.hN.ph .hdr .hdn{grid-row:2;grid-column:1}.how.hN.ph .hdr b{grid-row:2;grid-column:2}.how.hN.ph .hdr .lk{grid-row:3;grid-column:1/-1;justify-self:start;font-size:var(--ph-d,15px)}
+.how.hN.ph .htop{grid-template-columns:minmax(0,1fr) 14px;gap:2px 10px}.how.hN.ph .htd{grid-row:2;grid-column:1;text-align:left;color:hsl(var(--muted-foreground))}.how.hN.ph .htop>.ic{grid-row:1/3;grid-column:2}
+
+.how.hN .hcols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 32px;align-items:start}
+@container (max-width:1100px){.how.hN .hcols{grid-template-columns:minmax(0,1fr)}}
+.how.hN.ph .hcols{display:flex;flex-direction:column;gap:0}
+.how.hN .hlist{max-width:none}
+.how.hN.ph .hcols>.hlist{width:100%;align-self:stretch}
+.how.hN .hdr:not(.clk){grid-template-columns:minmax(0,1fr) 110px 72px 0}
+.how.hN .mfact{margin:0 0 2px}.how.hN .mfact+.mfact.hwhy{margin:0 0 12px}.how.hN .mfact:not(:has(+.hwhy)){margin-bottom:12px}
+.how.hN .hwhy b{font-weight:600}
