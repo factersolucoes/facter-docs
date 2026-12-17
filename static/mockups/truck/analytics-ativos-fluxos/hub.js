@@ -1158,7 +1158,7 @@ const rankA=(rows,o)=>{const pos=v=>((v-o.min)/(o.max-o.min)*100).toFixed(1);
 /* B: the gap itself, diverging from the row's own reference, worst first */
 const rankB=(rows,o)=>{const M=o.span,grid=[-6,-4,-2,2,4,6].filter(g=>Math.abs(g)<M).concat([-M,M]).map(g=>`<u style="left:${(50+g/M*50).toFixed(1)}%"></u>`).join(''),pos=v=>(50+v/M*50).toFixed(1),sorted=[...rows].sort((a,b)=>(a.v-a.g)-(b.v-b.g));
   return `<div class="gpb ${o.ph?'ph':''}">${o.ph?'':`<div class="gpbx"><span></span><span class="gpbt"><i style="left:0">−${M} p.p.</i><i style="left:25%">−4 p.p.</i><i style="left:50%">contrato ou meta</i><i style="left:75%">+4 p.p.</i><i style="left:100%">+${M} p.p.</i></span><span></span><span></span></div>`}${sorted.map(x=>{const d=x.v-x.g,bad=SGN(d).startsWith('−'),w=Math.abs(d)/M*50;
-    return `<div class="gbr ${x.nav?'clk':''}" ${x.nav?nv(x.nav):''} data-tip="${gapTip(x)}"><span class="gpl">${x.l}</span><span class="gbt">${grid}<s></s>${o.tip===x.l?ttip({h:x.l,v:PCT(x.v)+'%',pill:[SGN(d)+' p.p.',SGN(d).startsWith('−')?'d':SGN(d)==='0,0'?'n':'s'],ref:x.own?`Contrato ${x.g}%`:`Meta geral ${x.g}%`,rows:x.ly!=null?[['ly','2025',PCT(x.ly)+'%']]:[]},bad||SGN(d)==='0,0'?'rgt up':'lft dn'):''}<i class="${bad?'bad':'good'}" style="${bad?`right:50%`:`left:50%`};width:${w.toFixed(1)}%"></i><em class="${bad?'bad':'good'}" style="${bad?`right:${(50+w).toFixed(1)}%`:`left:${(50+w).toFixed(1)}%`}">${SGN(d)} p.p.</em></span><span class="gbv"><b>${PCT(x.v)}%</b> · ${refShort(x)}</span>${x.nav?I('caret-right','s14'):'<span></span>'}</div>`;}).join('')}</div>`;};
+    return `<div class="gbr ${x.nav||o.pick?'clk':''} ${o.sel===x.l?'on':''}" ${o.pick?nh(o.pick(x.l)):x.nav?nv(x.nav):''} data-tip="${gapTip(x)}"><span class="gpl">${x.l}</span><span class="gbt">${grid}<s></s>${o.tip===x.l?ttip({h:x.l,v:PCT(x.v)+'%',pill:[SGN(d)+' p.p.',SGN(d).startsWith('−')?'d':SGN(d)==='0,0'?'n':'s'],ref:x.own?`Contrato ${x.g}%`:`Meta geral ${x.g}%`,rows:x.ly!=null?[['ly','2025',PCT(x.ly)+'%']]:[]},bad||SGN(d)==='0,0'?'rgt up':'lft dn'):''}<i class="${bad?'bad':'good'}" style="${bad?`right:50%`:`left:50%`};width:${w.toFixed(1)}%"></i><em class="${bad?'bad':'good'}" style="${bad?`right:${(50+w).toFixed(1)}%`:`left:${(50+w).toFixed(1)}%`}">${SGN(d)} p.p.</em></span><span class="gbv"><b>${PCT(x.v)}%</b> · ${refShort(x)}</span>${x.nav?(o.pick?`<span class="gbgo" ${nv(x.nav)} title="Ver os ativos de ${x.l}">${I('caret-right','s14')}</span>`:I('caret-right','s14')):'<span></span>'}</div>`;}).join('')}${o.extra||''}</div>`;};
 const seg=(items,on)=>`<div class="seg2 flseg">${items.map(x=>`<span class="${x[0]===on?'on':''}" ${nh(x[1])}>${x[2]}</span>`).join('')}</div>`;
 const tbl=(head,rows)=>`<table class="tbl fltbl"><thead><tr>${head.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr class="${x.cls||''}" ${x.nav?nv(x.nav):''}>${x.c.map((c,i)=>`<td class="${head[i][1]||''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 const plist=rows=>`<div class="flpl">${rows.map(x=>`<div class="flpr ${x.cls||''}" ${x.nav?nv(x.nav):''}><div class="flpt">${x.a}</div><div class="flps">${x.b}</div>${x.nav?I('caret-right','s16'):''}</div>`).join('')}</div>`;
@@ -1167,6 +1167,51 @@ const padL=(svg,L)=>svg.replace(/viewBox="0 (-?\d+(?:\.\d+)?) (\d+(?:\.\d+)?) /,
 const withUnit=(svg,unit,pl=48)=>svg.replace(/<svg class="chart" viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"([^>]*)>/,(m,w,h,rest)=>`<svg class="chart" viewBox="0 -24 ${w} ${+h+24}"${rest}><text class="yu" x="${pl-22}" y="-8">${unit}</text>`);
 const pinLine=(svg,o)=>{const W=o.w,H=o.h,pl=+((svg.match(/data-pl="(\d+)"/)||[0,48])[1]),pb=26,pt=12,x=i=>pl+(W-pl-12)*i/(o.n-1),y=v=>pt+(H-pt-pb)*(1-(v-o.min)/(o.max-o.min));const px=x(o.at),py=y(o.v),lx=Math.max(pl,Math.min(W-o.pw-4,px-o.pw/2)),ly=o.ly??pt+4;
   return svg.replace('</svg>',`<line class="annl" x1="${px}" y1="${py-6}" x2="${px}" y2="${ly+26}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`+annFO(lx,ly,o.pw,o.t,'')+'</svg>');};
+/* ---------- Disponibilidade, mês a mês under the gap list ---------- */
+/* always on: the whole cut against its goal; a clicked row draws over it (the cut goes muted) against the row's own contract.
+   The reference is a step line, one value per month as it was valid then; the end label and the tooltip read the same month. */
+const DM={min:86,max:96,ticks:[86,88,90,92,94,96]};
+const DM_ROWS={
+  'Rota Verde':{v:[93.8,93.5,94.2,94.4,94.6,94.8,94.3,93.1,91.8,90.4,89.1,88.2],ly:[93.2,93.0,93.6,94.0,94.2,94.4,94.0,93.5,93.0,92.4,91.9,91.6],ref:[{a:0,b:11,v:94}]},
+  'Trans Ribas':{v:[93.9,93.6,94.1,94.3,94.4,94.2,93.8,93.4,92.6,92.3,92.0,91.9],ly:[93.6,93.4,93.8,94.0,94.2,94.1,93.7,93.4,93.0,92.8,92.6,92.4],ref:[{a:0,b:7,v:95},{a:8,b:11,v:92}]}};
+const MONTH_NAME=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DM_ALL={t:'todas as transportadoras',o:'todas as oficinas',u:'todas as unidades',tipo:'todos os tipos'};
+const refAt=(ref,i)=>ref.find(z=>i>=z.a&&i<=z.b).v;
+const dmSvg=o=>{const W=o.w,H=o.h,ph=o.ph,pl=ph?36:46,pr=ph?58:100,pt=22,pb=26,x=i=>pl+(W-pl-pr)*i/11,y=v=>pt+(H-pt-pb)*(1-(v-DM.min)/(DM.max-DM.min));
+  const path=v=>'M'+v.map((n,i)=>`${x(i).toFixed(1)} ${y(n).toFixed(1)}`).join(' L');
+  let g='';DM.ticks.forEach(t=>g+=`<line class="gr" x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${t}%</text>`);
+  M12.forEach((m,i)=>{if(!ph||[0,3,6,9,11].includes(i))g+=`<text class="ax" x="${x(i)}" y="${H-6}" text-anchor="middle">${m}</text>`;});
+  if(o.tipAt!=null)g+=`<line class="xh" x1="${x(o.tipAt)}" x2="${x(o.tipAt)}" y1="${pt}" y2="${H-pb}"/>`;
+  if(o.ref){const R=o.ref;let d='';R.forEach((z,k)=>{const x0=k===0?x(0):(x(z.a-1)+x(z.a))/2,x1=k===R.length-1?x(11):(x(z.b)+x(z.b+1))/2;d+=(k===0?`M${x0} ${y(z.v)}`:` V${y(z.v)}`)+` H${x1}`;});
+    g+=`<path class="dmref" d="${d}"/>`;const last=R[R.length-1];
+    g+=ph?`<text class="gl" x="${W-pr+8}" y="${y(last.v)-3}"><tspan>${o.refName}</tspan><tspan x="${W-pr+8}" dy="14">${last.v}%</tspan></text>`:`<text class="gl" x="${W-pr+10}" y="${y(last.v)+4}">${o.refName} ${last.v}%</text>`;
+    if(R.length>1&&!ph){const f=R[0];g+=`<text class="gl dmold" x="${x(0)}" y="${y(f.v)-7}">${o.refName} ${f.v}% até ${MONTH_NAME[f.b]}</text>`;}}
+  o.lines.forEach(l=>{g+=`<path class="ln dm ${l.c}" d="${path(l.v)}"/>`;});
+  const top=o.lines[o.lines.length-1];g+=`<circle class="dmdot ${top.c}" cx="${x(11)}" cy="${y(top.v[11])}" r="4"/>`;
+  if(o.tipAt!=null)o.lines.forEach(l=>{if(l.c!=='n2')g+=`<circle class="dmdot ${l.c}" cx="${x(o.tipAt)}" cy="${y(l.v[o.tipAt])}" r="4"/>`;});
+  return {svg:`<svg class="chart dmc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria}">${g}</svg>`,xp:x(o.tipAt??0)/W*100,yp:y(92.2)/H*100};};
+const dmK=(c,t)=>`<span><i class="dmk ${c}"></i>${t}</span>`;
+/* the chart block: title, the x that goes back to the cut, legend and the chart, or the bullet when the row has fewer than 3 months */
+const dmBlock=(r,by,ph)=>{const sel=r.p.get('sel'),all=DM_ALL[by],ALL=all[0].toUpperCase()+all.slice(1);const W=ph?360:1120,H=ph?230:300;
+  const back=sel?`<span class="dmx" role="button" aria-label="Tirar ${sel} do gráfico" title="Voltar para ${all}" ${nh(withP(r,{sel:null,mt:null}))}>${I('x','s14')}</span>`:'';
+  const title=sel?`<span class="dmt">${sel} contra o geral${back}</span>`:`Disponibilidade de ${all}`;
+  if(sel==='Auto Center Selvíria'){const pos=v=>((v-DM.min)/(DM.max-DM.min)*100).toFixed(1);
+    return {t:title,body:`<div class="kbul dmb ${ph?'ph':''}"><div class="kbulh"><b>94,1%</b><span>de 1 a 13 de dezembro, <b>1,1 p.p.</b> acima do contrato de 93%</span></div>
+      <div class="kbult dmbt"><i class="dot" style="left:${pos(94.1)}%"></i><em style="left:${pos(93)}%"></em><span class="kbulg" style="left:${pos(93)}%">Contrato 93%</span></div>
+      <div class="kbulx dmbx">${DM.ticks.map(t=>`<span style="left:${pos(t)}%">${t}%</span>`).join('')}</div>
+      <p class="dmgen">${ALL}: 91,4% no mesmo período</p>
+      <div class="kbulm"><span class="v" data-tip="Novembro: 93,8%, contrato 93%"><b>Nov</b> 93,8%</span><span class="v" data-tip="1 a 13 de dezembro: 94,1%, contrato 93%"><b>Dez</b> 94,1%</span></div>
+      <p class="kbuln">A linha mês a mês aparece com 3 meses de dados. A Auto Center Selvíria entrou em novembro</p></div>`};}
+  if(sel==='Agregado João Batista'){const c=dmSvg({w:W,h:H,ph,lines:[{v:D26,c:'gen'}],aria:`Disponibilidade de ${all} por mês`});
+    return {t:title,body:`<div class="lgd dmlgd">${dmK('gen',`${ALL}, 2026`)}</div><div class="dmw">${c.svg}<div class="dmnone"><b>Sem disponibilidade do Agregado João Batista nos últimos 12 meses</b><span>O contrato começou em 14/12. A linha aparece no primeiro mês com horas contadas</span></div></div>`};}
+  const row=sel&&DM_ROWS[sel];const mt=r.p.get('mt')!=null?+r.p.get('mt'):null;
+  if(!row){const c=dmSvg({w:W,h:H,ph,ref:[{a:0,b:11,v:FLEET_GOAL}],refName:'Meta geral',lines:[{v:D25,c:'n2'},{v:D26,c:'ac'}],aria:`Disponibilidade de ${all} por mês, 2026 e 2025, contra a meta geral de 93%`});
+    return {t:title,body:`<div class="lgd dmlgd">${dmK('ac','2026')}${dmK('n2','2025')}</div><div class="dmw">${c.svg}</div>`};}
+  const c=dmSvg({w:W,h:H,ph,ref:row.ref,refName:'Contrato',tipAt:mt,lines:[{v:D26,c:'gen'},{v:row.ly,c:'n2'},{v:row.v,c:'ac'}],aria:`Disponibilidade de ${sel} por mês contra ${all}`});
+  let tip='';if(mt!=null){const v=row.v[mt],rv=refAt(row.ref,mt),d=v-rv,f=n=>n.toFixed(1).replace('.',','),o={h:`${sel} · ${MONTH_NAME[mt]}`,v:f(v)+'%',pill:[(d<0?'−':'+')+f(Math.abs(d))+' p.p.',d<0?'d':'s'],ref:`Contrato em ${MONTH_NAME[mt]}: ${rv}%`,rows:[['ly','2025',f(row.ly[mt])+'%'],['gen',ALL,f(D26[mt])+'%']]};
+    tip=ph?ctipP(o):`<div class="dmtip" style="left:calc(${c.xp.toFixed(1)}% - 14px);top:${c.yp.toFixed(1)}%">${ttip(o,'at')}</div>`;}
+  return {t:title,body:`<div class="lgd dmlgd">${dmK('ac',`${sel}, 2026`)}${dmK('n2',`${sel}, 2025`)}${dmK('gen',`${ALL}, 2026`)}</div><div class="dmw">${c.svg}${ph?'':tip}</div>${ph?tip:''}`};};
+
 /* ---------- Disponibilidade ---------- */
 const DREL=[['conf','Confiabilidade','18.400 km entre falhas, contra a meta de 20 mil km','as falhas que param os ativos','kef'],['idade','Idade e renovação','29 ativos passaram da idade de renovação','o efeito da idade na disponibilidade','age'],['tam','Utilização e tamanho da frota','Km por ativo e reserva de cada unidade','a reserva que cobre parado','dotplot']];
 const dispO=(r,dev)=>{const by=r.p.get('by')||'t',ph=dev==='phone';
@@ -1179,16 +1224,20 @@ const dispO=(r,dev)=>{const by=r.p.get('by')||'t',ph=dev==='phone';
   const gm=grpMenu(r,ph,'Disponibilidade por',[['t','transportadora',`${TRANSP.length} transportadoras`,withP(r,{by:null,gm:null})],['o','oficina',`${OFIC.length} oficinas`,withP(r,{by:'o',gm:null})],['u','unidade',`${UNID.length} unidades`,withP(r,{by:'u',gm:null})],['tipo','tipo',`${TIPO.length} tipos`,withP(r,{by:'tipo',gm:null})]],by);
   const tt=gm.t,sg='',dir=r.p.get('v')||'b',hasLy=rows.some(x=>x.ly!=null);
   const gr=set.map(x=>{const g=own?goalOf(x):FLEET_GOAL;return {l:x[0],v:x[1],ly:x[2],g,own:own&&!(ofi&&x[3]==null),nav:rows.find(y=>y.l===x[0]).nav};});
-  const dirW=ph1=>rankB(gr,{span:ph1?12:8,ph:ph1,tip:ph1?null:r.p.get('tip')});
+  const sel=r.p.get('sel'),pick=l=>withP(r,{sel:l===sel?null:l,mt:null});
+  const NOD=sel==='Agregado João Batista'?`<div class="gbr clk on"><span class="gpl">Agregado João Batista</span><span class="gbt"><s></s><em class="dmnd">Sem horas no período</em></span><span class="gbv">Sem dado · contrato 90%</span><span></span></div>`:'';
+  const dirW=ph1=>rankB(gr,{span:ph1?12:8,ph:ph1,tip:ph1?null:r.p.get('tip'),pick,sel,extra:NOD});
+  const dm=ph1=>dmBlock(r,by,ph1);
   const below=gr.filter(x=>x.v<x.g),worst=[...gr].sort((a,b)=>(a.v-a.g)-(b.v-b.g))[0];
   const belowK={n:{o:'Oficinas abaixo do contrato',u:'Unidades abaixo da meta geral',tipo:'Tipos abaixo da meta geral'}[by],v:String(below.length),u:`de ${gr.length}`,j:below.length?['d',`${worst.l}, ${PCT(worst.g-worst.v)} p.p. abaixo ${worst.own?'do':'da'} ${refOf(worst)}`]:['m','Nenhuma abaixo'],def:'',alt:[]};
   const lgdTxt=ofi?'Contrato de cada oficina':own?'Contrato de cada transportadora':'Meta geral 93%';
   return {fb:fbA(),c:['Rota Verde responde por 1,0 dos 1,6 p.p. abaixo da meta geral','120 ativos, 18% dos ativos do recorte'],
     k:[{n:'Disponibilidade de todos os ativos',v:'91,4',u:'%',tr:['down','0,8 p.p. vs 2025','0,8 ponto percentual: era 92,2% de 1 a 13 de dezembro de 2025','d'],j:['d','<span><b>1,6 p.p.</b> abaixo da meta geral de 93%</span>'],def:'Horas em que o ativo pode rodar, sobre as horas do período, sem a parada programada',alt:[]},
-      by==='t'?{n:'Transportadoras abaixo do contrato',v:'4',u:'de 7',j:['d','Rota Verde, 5,8 p.p. abaixo do contrato de 94%'],def:'',alt:[]}:belowK,
+      by==='t'?{n:'Transportadoras abaixo do contrato',v:'4',u:NOD?'de 8':'de 7',j:['d','Rota Verde, 5,8 p.p. abaixo do contrato de 94%'],def:'',alt:[]}:belowK,
       {n:'Parados agora',v:'38',u:'de 668',j:['m','14 esperando peça'],lk:['Ver os 38 parados agora','recorte'],def:'',alt:[]}],
     sheet:gm.sheet,
-    blocks:[{t:tt,cg:null,w:()=>dir?dirW(0):`<div class="flcrow">${rankLgd(lgdTxt,1,hasLy)}</div>`+rank(rows,{min:86,max:97,goal:own?null:FLEET_GOAL,ticks:[86,88,90,92,94,96],fy:v=>v+'%',ph,ann:annD(0)}),cgv,p:()=>dir?dirW(1):rank(rows,{min:86,max:97,goal:own?null:FLEET_GOAL,ticks:[],fy:v=>PCT(v)+'%',ph:1,ann:annD(1)})+rankLgd(lgdTxt,1,hasLy),table:!ph}],
+    blocks:[{t:tt,cg:null,w:()=>dir?dirW(0):`<div class="flcrow">${rankLgd(lgdTxt,1,hasLy)}</div>`+rank(rows,{min:86,max:97,goal:own?null:FLEET_GOAL,ticks:[86,88,90,92,94,96],fy:v=>v+'%',ph,ann:annD(0)}),cgv,p:()=>dir?dirW(1):rank(rows,{min:86,max:97,goal:own?null:FLEET_GOAL,ticks:[],fy:v=>PCT(v)+'%',ph:1,ann:annD(1)})+rankLgd(lgdTxt,1,hasLy),table:!ph},
+      {t:dm(0).t,pt:dm(1).t,w:()=>dm(0).body,p:()=>dm(1).body,table:!ph}],
     rel:DREL,
     et:'A disponibilidade aparece quando houver ativos cadastrados',eh:'Cadastre os veículos ou importe a carteira',ea:'Cadastrar ativos',ei:'truck'};};
 
@@ -1735,7 +1784,7 @@ const FR=(map)=>(s,dev)=>{const x=map[s]||map.ok;return screen(x[0],dev,x[1]||'o
 const FLR0={
   flres:(s,dev,el)=>{const h=FR({ok:['resumo'],aberto:['resumo?open=1'],mes:['resumo?mes=10'],agir:['resumo?agir=rv'],feito:['resumo?acted=rv'],loading:['resumo',0,null]})(s,dev);if(s==='loading')return mk('ativos','resumo')+(dev==='phone'?phM(AV,'loading'):pageM('loading',AV));setTimeout(()=>el&&wireRes(el,R0('resumo')),0);return h;},
   fldir:FR({ok:['disp?by=o'],b:['disp?by=o'],tip:['disp?by=o&tip=Oficina própria'],bt:['disp'],bu:['disp?by=u'],menu:['disp?by=o&gm=1']}),
-  fldisp:FR({ok:['disp'],menu:['disp?by=o&gm=1'],cg:['disp?cg=pontos'],cgf:['disp?cgf=1'],ofi:['disp?by=o'],u:['disp?by=u'],tipo:['disp?by=tipo'],loading:['disp','loading'],vazio:['disp','vazio'],perm:['disp','perm'],erro:['disp','erro'],primeiro:['disp','primeiro']}),
+  fldisp:FR({sel:['disp?sel=Rota Verde'],ct:['disp?sel=Trans Ribas&mt=6'],few:['disp?by=o&sel=Auto Center Selvíria'],nod:['disp?sel=Agregado João Batista'],ok:['disp'],menu:['disp?by=o&gm=1'],cg:['disp?cg=pontos'],cgf:['disp?cgf=1'],ofi:['disp?by=o'],u:['disp?by=u'],tipo:['disp?by=tipo'],loading:['disp','loading'],vazio:['disp','vazio'],perm:['disp','perm'],erro:['disp','erro'],primeiro:['disp','primeiro']}),
   flconf:FR({ok:['conf'],cg:['conf?cg=ponte'],cg2:['conf?cg=ponte&cgs=2'],cgf:['conf?cgf=1'],loading:['conf','loading'],vazio:['conf','vazio'],erro:['conf','erro'],primeiro:['conf','primeiro'],um:['conf','um']}),
   flidade:FR({ok:['idade'],rod:['idade?tp=Rodotrem'],bit:['idade?tp=Bitrem'],tipo:['idade?tipo=Rodotrem'],menu:['idade?open=1'],loading:['idade','loading'],vazio:['idade','vazio'],erro:['idade','erro'],primeiro:['idade','primeiro']}),
   fltam:FR({ok:['tam'],tele:['tam?tele=1'],tipo:['tam?by=tipo'],menu:['tam?gm=1'],loading:['tam','loading'],vazio:['tam','vazio'],erro:['tam','erro'],primeiro:['tam','primeiro']}),
