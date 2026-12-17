@@ -21,8 +21,8 @@ const D={multi:2,per:'Este mês',days:'1 a 17 de dezembro',n:8,ly:3,assets:6,fle
   rep:'<b>2 ativos</b> têm 4 das 8 falhas · <b>2</b> voltaram em menos de 30 dias',
   by:[['Transportadora Rota Sul',4,4],['Agregado João Batista',2,2],['Frota própria',2,16]],
   rows:[
-    {pl:'RKE7C31',m:'Cavalo 2016',t:'Transportadora Rota Sul',n:2,c:'Lona, lona',rep:'A lona voltou em 12 dias',km:9200,now:['d','Parado, esperando lona','package'],faltas:1},
-    {pl:'RTS2B40',m:'Cavalo 2017',t:'Transportadora Rota Sul',n:2,c:'Lona, tambor',rep:'O freio voltou em 9 dias',km:11000,now:['ok','Rodando']},
+    {pl:'RKE7C31',m:'Cavalo 2016',t:'Transportadora Rota Sul',n:2,c:'Lona',rep:'A lona voltou em 12 dias',km:9200,now:['d','Parado, esperando lona','package'],faltas:1},
+    {pl:'RTS2B40',m:'Cavalo 2017',t:'Transportadora Rota Sul',n:2,c:'Lona e tambor',rep:'O freio voltou em 9 dias',km:11000,now:['ok','Rodando']},
     {pl:'JBA1C23',m:'Cavalo 2015',t:'Agregado João Batista',n:1,c:'Lona',km:18000,now:['ok','Rodando']},
     {pl:'CVL3A11',m:'Cavalo 2015',t:'Frota própria',n:1,c:'Lona',km:22000,now:['ok','Rodando']},
     {pl:'JBA2D45',m:'Carreta 2014',t:'Agregado João Batista',n:1,c:'Tambor',km:26000,now:['ok','Rodando']},
@@ -34,14 +34,14 @@ const Y={multi:10,per:'Últimos 12 meses',days:'nos últimos 12 meses',n:31,ly:1
   rep:'<b>3 ativos</b> têm 12 das 31 falhas · <b>6</b> voltaram em menos de 30 dias',
   by:[['Transportadora Rota Sul',14,4],['Agregado João Batista',7,2],['Frota própria',10,16]],
   rows:[
-    {pl:'RKE7C31',m:'Cavalo 2016',t:'Transportadora Rota Sul',n:5,c:'Lona 4, tambor 1',rep:'A lona voltou 3 vezes',km:9200,now:['d','Parado, esperando lona','package'],faltas:1},
-    {pl:'RTS2B40',m:'Cavalo 2017',t:'Transportadora Rota Sul',n:4,c:'Lona 2, tambor 2',rep:'O freio voltou 2 vezes',km:11000,now:['ok','Rodando']},
-    {pl:'RTS4C18',m:'Cavalo 2016',t:'Transportadora Rota Sul',n:3,c:'Lona 3',rep:'A lona voltou em 21 dias',km:12500,now:['ok','Rodando']},
-    {pl:'JBA1C23',m:'Cavalo 2015',t:'Agregado João Batista',n:3,c:'Lona 2, sem componente 1',km:18000,now:['ok','Rodando']},
-    {pl:'RTS1A07',m:'Carreta 2015',t:'Transportadora Rota Sul',n:2,c:'Tambor 2',km:19500,now:['ok','Rodando']},
-    {pl:'CVL3A11',m:'Cavalo 2015',t:'Frota própria',n:2,c:'Lona 2',km:22000,now:['ok','Rodando']},
-    {pl:'JBA2D45',m:'Carreta 2014',t:'Agregado João Batista',n:2,c:'Tambor 1, lona 1',km:26000,now:['ok','Rodando']},
-    {pl:'CVL2B07',m:'Cavalo 2016',t:'Frota própria',n:2,c:'Sem componente 2',km:35000,now:['w','Em manutenção','wrench']}],
+    {pl:'RKE7C31',m:'Cavalo 2016',t:'Transportadora Rota Sul',n:5,c:'Lona 4 e tambor 1',rep:'A lona voltou 3 vezes',km:9200,now:['d','Parado, esperando lona','package'],faltas:1},
+    {pl:'RTS2B40',m:'Cavalo 2017',t:'Transportadora Rota Sul',n:4,c:'Lona 2 e tambor 2',rep:'O freio voltou 2 vezes',km:11000,now:['ok','Rodando']},
+    {pl:'RTS4C18',m:'Cavalo 2016',t:'Transportadora Rota Sul',n:3,c:'Lona',rep:'A lona voltou em 21 dias',km:12500,now:['ok','Rodando']},
+    {pl:'JBA1C23',m:'Cavalo 2015',t:'Agregado João Batista',n:3,c:'Lona 2 e sem componente 1',km:18000,now:['ok','Rodando']},
+    {pl:'RTS1A07',m:'Carreta 2015',t:'Transportadora Rota Sul',n:2,c:'Tambor',km:19500,now:['ok','Rodando']},
+    {pl:'CVL3A11',m:'Cavalo 2015',t:'Frota própria',n:2,c:'Lona',km:22000,now:['ok','Rodando']},
+    {pl:'JBA2D45',m:'Carreta 2014',t:'Agregado João Batista',n:2,c:'Tambor 1 e lona 1',km:26000,now:['ok','Rodando']},
+    {pl:'CVL2B07',m:'Cavalo 2016',t:'Frota própria',n:2,c:'Sem componente',km:35000,now:['w','Em manutenção','wrench']}],
   fleetKm:41000};
 const fk=v=>v.toLocaleString('pt-BR')+' km';
 const FEW=20;
@@ -58,7 +58,7 @@ const conc=(d,ph)=>card('Onde concentra',`${concBars(d)}<p class="fd-rep">${I('a
 const byWho=(d,ph)=>{const tot=d.by.reduce((a,b)=>a+b[1],0),pct=v=>Math.round(v*100);
   const rows=d.by.map(b=>{const f=b[1]/tot,a=b[2]/d.fleet;return `<div class="fd-wr ${d.n>=FEW&&f>a*1.5?'hot':''}"><span class="l">${b[0]}</span><span class="t"><i style="width:${(f*100).toFixed(1)}%"></i><em style="left:${(a*100).toFixed(1)}%" title="${pct(a)}% dos ativos"></em></span><span class="v"><b>${b[1]} falhas</b><span>${pct(f)}% das falhas, ${pct(a)}% dos ativos</span></span></div>`;}).join('');
   const say=d.n<FEW?`<p class="fd-say mut">A comparação por grupo aparece a partir de ${FEW} falhas. Hoje são ${d.n}</p>`:`<p class="fd-say">A <b>Transportadora Rota Sul</b> tem 18% dos ativos e 45% das falhas de freio</p>`;
-  return card(`Falhas por <span class="fd-ts">transportadora${I('caret-down','s12')}</span>`,`${say}<div class="fd-who ${ph?'ph':''}">${rows}</div><div class="fd-key"><span><i class="b"></i>Parte das falhas</span><span><i class="r"></i>Parte dos ativos</span></div>`,{});};
+  return card(`Falhas por <span class="fd-ts">transportadora${I('caret-down','s12')}</span>`,`${say}<div class="fd-who ${ph?'ph':''}">${rows}</div><div class="fd-key"><span><i class="g"></i>Parte das falhas</span>${d.n>=FEW?'<span><i class="b"></i>Mais falhas que a parte dos ativos</span>':''}<span><i class="r"></i>Parte dos ativos</span></div>`,{});};
 
 /* A · the lean list: plate and model, the failures with component and repeat, the state now */
 const failCell=r=>`<span class="fd-f"><b>${r.n} ${r.n>1?'falhas':'falha'}</b><span class="mut"> · ${r.c}</span></span>${r.rep?`<span class="fd-rp">${I('arrows-clockwise','s12')}${r.rep}</span>`:''}`;

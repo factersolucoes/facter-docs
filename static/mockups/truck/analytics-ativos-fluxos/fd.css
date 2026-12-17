@@ -83,3 +83,4 @@
 .fd-who.ph .fd-wr{grid-template-columns:1fr}
 .fd-wr .t i,.fd-br .t i,.fd-km .t i{background:hsl(var(--muted-foreground)/.6)}
 .fd-wr.hot .t i,.fd-br.on .t i{background:var(--ac)}
+.fd-key i.g{width:12px;height:10px;border-radius:3px;background:hsl(var(--muted-foreground)/.6)}
