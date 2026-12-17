@@ -1493,7 +1493,7 @@ const pecasScreen=(r,dev,st)=>{const ph=dev==='phone',t=r.p.get('t'),lona=r.p.ge
   const ctx=flCtx(t||lona?`Ativos${t?' · '+t:''}`:null,chips);
   const W=ph?360:1120,H=ph?200:230;
   const wk=['19/10','26/10','02/11','09/11','16/11','23/11','30/11','07/12'],s26=[22,18,14,9,6,3,0,4],s25=[26,24,25,22,23,21,24,22];
-  let stockCh=pinLine(line(wk,null,{w:W,h:H,min:0,max:30,ticks:[0,10,20,30],fy:t=>ph?String(t):`${t} peças`,series:[{v:s26,c:'ac'},{v:s25,c:'n2'}],ref:12,refLabel:'Mínimo 12',refPos:null,every:ph?2:1}),{w:W,h:H,n:8,min:0,max:30,at:3,v:9,pw:ph?240:340,t:ph?'As 6 faltas vieram depois':'As 6 faltas vieram depois de 9 de novembro',ly:ph?2:170});if(ph)stockCh=withUnit(stockCh,'peças');
+  let stockCh=pinLine(line(wk,null,{w:W,h:H,min:0,max:30,ticks:[0,10,20,30],fy:t=>ph?String(t):`${t} peças`,series:[{v:s26,c:'ac'},{v:s25,c:'n2'}],ref:12,refLabel:'Mínimo 12',refPos:null,every:ph?2:1}),{w:W,h:H,n:8,min:0,max:30,at:3,v:9,pw:ph?240:340,t:ph?'As 6 faltas vieram a partir daqui':'As 6 faltas vieram a partir de 9 de novembro',ly:ph?2:170});if(ph)stockCh=withUnit(stockCh,'peças');
   const byP={};rows.forEach(f=>{byP[f.p]=(byP[f.p]||0)+1;});
   const pRows=Object.entries(byP).sort((a,b)=>b[1]-a[1]).map(x=>({l:x[0],v:x[1],d:String(x[1]),emph:/^Lona/.test(x[0])}));
   const o={fb:fbar([['1 a 13 de dezembro',1],[rows.every(f=>f.u==='Água Clara')?'Água Clara':'Todos os depósitos',rows.every(f=>f.u==='Água Clara')],['Todas as peças']],{scope:false}),ctx,
