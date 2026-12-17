@@ -1033,7 +1033,7 @@ const R0=s=>parseR(s);
 /* each carrier has its own availability contract; the fleet as a whole answers to the fleet goal */
 const TRANSP=[['Frota própria',93.4,92.6,6,93],['Rodo Norte',95.8,95.1,3,94],['TransCerrado',94.4,93.8,4,94],['Expresso Pantanal',93.1,93.0,4,93],['Via Florestal',92.6,92.9,4,93],['TransLeste',92.2,92.0,3,93],['Trans Ribas',91.9,92.4,5,92],['Rota Verde',88.2,91.6,9,94]];
 const CTR=Object.fromEntries(TRANSP.map(x=>[x[0],x[4]]));const FLEET_GOAL=93;
-const UNID=[['Inocência',93.4,93.1],['Selvíria',92.9,92.6],['Três Lagoas',92.8,92.5],['Ribas do Rio Pardo',91.2,92.0],['Água Clara',89.6,92.1]];
+const UNID=[['Inocência',93.4,93.1],['Base Curitiba',75.7,88.0],['Selvíria',92.9,92.6],['Três Lagoas',92.8,92.5],['Ribas do Rio Pardo',91.2,92.0],['Água Clara',89.6,92.1]];
 /* workshops by maintenance contract: name, 2026, 2025, contract (null = fleet goal), assets, hours stopped, hours in this workshop's OS */
 const OFIC=[['Diesel Center',93.6,93.1,92,34,'680','410'],['Oficina própria',92.0,92.6,null,412,'10.280','6.950'],['Vale das Carretas',91.8,91.2,93,148,'3.790','2.410'],['Oficina Ribas',86.3,90.4,92,74,'3.160','2.280'],['Auto Center Selvíria',94.1,null,93,18,'260','150']];
 const TIPO=[['Dolly',95.1,94.6],['Bitrem',93.6,93.4],['Cavalo',90.9,91.9],['Rodotrem',90.7,91.8]];
@@ -1186,8 +1186,8 @@ const rankA=(rows,o)=>{const pos=v=>((v-o.min)/(o.max-o.min)*100).toFixed(1);
   return `<div class="gpa ${o.ph?'ph':''}">${o.ph?'':`<div class="gpax"><span></span><span class="gpat">${o.ticks.map(t=>`<i style="left:${pos(t)}%">${t}%</i>`).join('')}</span><span></span><span></span></div>`}${rows.map(x=>{const d=x.v-x.g,bad=SGN(d).startsWith('−');
     return `<div class="gpr ${x.nav?'clk':''}" ${x.nav?nv(x.nav):''} data-tip="${gapTip(x)}"><span class="gpl">${x.l}</span><span class="gpt"><em class="gptk ${x.own?'':'fleet'}" style="left:${pos(x.g)}%"><span>${x.own?'':'meta '}${x.g}%</span></em><b class="gpd ${bad?'bad':'good'}" style="left:${pos(x.v)}%"></b></span><span class="gpv"><b>${PCT(x.v)}%</b><span class="${bad?'bad':'good'}">${SGN(d)} p.p. ${x.own?'do':'da'} ${refOf(x)}</span></span>${x.nav?I('caret-right','s14'):'<span></span>'}</div>`;}).join('')}</div>`;};
 /* B: the gap itself, diverging from the row's own reference, worst first */
-const rankB=(rows,o)=>{const M=o.span,grid=[-6,-4,-2,2,4,6].filter(g=>Math.abs(g)<M).concat([-M,M]).map(g=>`<u style="left:${(50+g/M*50).toFixed(1)}%"></u>`).join(''),pos=v=>(50+v/M*50).toFixed(1),sorted=[...rows].sort((a,b)=>(a.v-a.g)-(b.v-b.g));
-  return `<div class="gpb ${o.ph?'ph':''}">${o.ph?'':`<div class="gpbx"><span></span><span class="gpbt"><i style="left:0">−${M} p.p.</i><i style="left:25%">−4 p.p.</i><i style="left:50%">contrato ou meta</i><i style="left:75%">+4 p.p.</i><i style="left:100%">+${M} p.p.</i></span><span></span><span></span></div>`}${sorted.map(x=>{const d=x.v-x.g,bad=SGN(d).startsWith('−'),w=Math.abs(d)/M*50;
+const rankB=(rows,o)=>{const M=Math.max(o.span,Math.ceil(Math.max(...rows.map(x=>Math.abs(x.v-x.g)))/2)*2+2),grid=[-6,-4,-2,2,4,6].filter(g=>Math.abs(g)<M).concat([-M,M]).map(g=>`<u style="left:${(50+g/M*50).toFixed(1)}%"></u>`).join(''),pos=v=>(50+v/M*50).toFixed(1),sorted=[...rows].sort((a,b)=>(a.v-a.g)-(b.v-b.g));
+  return `<div class="gpb ${o.ph?'ph':''}">${o.ph?'':`<div class="gpbx"><span></span><span class="gpbt"><i style="left:0">−${M} p.p.</i><i style="left:25%">−${M/2} p.p.</i><i style="left:50%">contrato ou meta</i><i style="left:75%">+${M/2} p.p.</i><i style="left:100%">+${M} p.p.</i></span><span></span><span></span></div>`}${sorted.map(x=>{const d=x.v-x.g,bad=SGN(d).startsWith('−'),w=Math.abs(d)/M*50;
     return `<div class="gbr ${x.nav||o.pick?'clk':''} ${o.sel===x.l?'on':''}" ${o.pick?nh(o.pick(x.l)):x.nav?nv(x.nav):''} data-tip="${gapTip(x)}"><span class="gpl">${x.l}</span><span class="gbt">${grid}<s></s>${o.tip===x.l?ttip({h:x.l,v:PCT(x.v)+'%',pill:[SGN(d)+' p.p.',SGN(d).startsWith('−')?'d':SGN(d)==='0,0'?'n':'s'],ref:x.own?`Contrato ${x.g}%`:`Meta geral ${x.g}%`,rows:x.ly!=null?[['ly','2025',PCT(x.ly)+'%']]:[]},bad||SGN(d)==='0,0'?'rgt up':'lft dn'):''}<i class="${bad?'bad':'good'}" style="${bad?`right:50%`:`left:50%`};width:${w.toFixed(1)}%"></i><em class="${bad?'bad':'good'}" style="${bad?`right:${(50+w).toFixed(1)}%`:`left:${(50+w).toFixed(1)}%`}">${SGN(d)} p.p.</em></span><span class="gbv"><b>${PCT(x.v)}%</b> · ${refShort(x)}</span>${x.nav?(o.pick?`<span class="gbgo" ${nv(x.nav)} title="Ver os ativos de ${x.l}">${I('caret-right','s14')}</span>`:I('caret-right','s14')):'<span></span>'}</div>`;}).join('')}${o.extra||''}</div>`;};
 const seg=(items,on)=>`<div class="seg2 flseg">${items.map(x=>`<span class="${x[0]===on?'on':''}" ${nh(x[1])}>${x[2]}</span>`).join('')}</div>`;
 const tbl=(head,rows)=>`<table class="tbl fltbl"><thead><tr>${head.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr class="${x.cls||''}" ${x.nav?nv(x.nav):''}>${x.c.map((c,i)=>`<td class="${head[i][1]||''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -1214,14 +1214,17 @@ const pinLine=(svg,o)=>{const W=o.w,pl=+((svg.match(/data-pl="(\d+)"/)||[0,48])[
 const DM={min:86,max:96,ticks:[86,88,90,92,94,96]};
 const DM_ROWS={
   'Rota Verde':{v:[93.8,93.5,94.2,94.4,94.6,94.8,94.3,93.1,91.8,90.4,89.1,88.2],ly:[93.2,93.0,93.6,94.0,94.2,94.4,94.0,93.5,93.0,92.4,91.9,91.6],ref:[{a:0,b:11,v:94}]},
+  'Rodo Norte':{v:[95.6,95.9,96.2,96.8,97.0,97.4,100.0,96.9,96.5,96.2,96.0,95.8],ly:[94.9,95.0,95.3,95.6,95.9,96.0,96.2,95.8,95.5,95.3,95.2,95.1],ref:[{a:0,b:11,v:94}]},
   'Trans Ribas':{v:[93.9,93.6,94.1,94.3,94.4,94.2,93.8,93.4,92.6,92.3,92.0,91.9],ly:[93.6,93.4,93.8,94.0,94.2,94.1,93.7,93.4,93.0,92.8,92.6,92.4],ref:[{a:0,b:7,v:95},{a:8,b:11,v:92}]}};
 const MONTH_NAME=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const DM_ALL={t:'todas as transportadoras',o:'todas as oficinas',u:'todas as unidades',tipo:'todos os tipos'};
 const refAt=(ref,i)=>ref.find(z=>i>=z.a&&i<=z.b).v;
-const dmSvg=o=>{const W=o.w,H=o.h,ph=o.ph,pl=ph?36:46,pr=ph?66:112,pt=22,pb=26,x=i=>pl+(W-pl-pr)*i/11,y=v=>pt+(H-pt-pb)*(1-(v-DM.min)/(DM.max-DM.min));
+const dmRange=lines=>{const all=lines.flatMap(l=>l.v),lo=Math.min(DM.min,Math.floor(Math.min(...all)/2)*2-2),hi=Math.max(DM.max,Math.ceil(Math.max(...all)/2)*2),st=hi-lo>14?4:2,ticks=[];for(let t=hi;t>=lo;t-=st)ticks.unshift(t);return {min:ticks[0],max:hi,ticks};};
+const dmSvg=o=>{const R0=dmRange(o.lines),W=o.w,H=o.h,ph=o.ph,pl=ph?36:46,pr=ph?66:112,pt=22,pb=26,x=i=>pl+(W-pl-pr)*i/11,y=v=>pt+(H-pt-pb)*(1-(v-R0.min)/(R0.max-R0.min)),DMr=R0;
   const path=v=>'M'+v.map((n,i)=>`${x(i).toFixed(1)} ${y(n).toFixed(1)}`).join(' L');
-  let g='';DM.ticks.forEach(t=>g+=`<line class="gr" x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${t}%</text>`);
-  M12.forEach((m,i)=>{if(!ph||[0,3,6,9,11].includes(i))g+=`<text class="ax" x="${x(i)}" y="${H-6}" text-anchor="middle">${m}</text>`;});
+  const st=(W-pl-pr)/11,bx0=i=>Math.max(pl-10,x(i)-st/2),bx1=i=>Math.min(W-pr+10,x(i)+st/2);
+  let g=o.sel!=null?`<rect class="mband sel" x="${bx0(o.sel)}" width="${bx1(o.sel)-bx0(o.sel)}" y="${pt-14}" height="${(o.tail?H:H-2)-(pt-14)}" rx="${o.tail?0:8}"/>`:'';DMr.ticks.forEach(t=>g+=`<line class="gr" x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${t}%</text>`);
+  M12.forEach((m,i)=>{if(!ph||[0,3,6,9,11].includes(i))g+=`<text class="ax${i===o.sel?' mon':''}" x="${x(i)}" y="${H-6}" text-anchor="middle">${m}</text>`;});
   if(o.tipAt!=null)g+=`<line class="xh" x1="${x(o.tipAt)}" x2="${x(o.tipAt)}" y1="${pt}" y2="${H-pb}"/>`;
   if(o.ref){const R=o.ref;let d='';R.forEach((z,k)=>{const x0=k===0?x(0):(x(z.a-1)+x(z.a))/2,x1=k===R.length-1?x(11):(x(z.b)+x(z.b+1))/2;d+=(k===0?`M${x0} ${y(z.v)}`:` V${y(z.v)}`)+` H${x1}`;});
     g+=`<path class="dmref" d="${d}"/>`;const last=R[R.length-1];
@@ -1239,7 +1242,9 @@ const dmSvg=o=>{const W=o.w,H=o.h,ph=o.ph,pl=ph?36:46,pr=ph?66:112,pt=22,pb=26,x
       const up=[{x:X,y:py-8,a},{x:X,y:py-16,a}],dn=[{x:X,y:py+16,a},{x:X,y:py+24,a}],c=(gy(i)!=null&&n<gy(i)?[...dn,...up]:[...up,...dn]).filter(k=>k.y-10>=pt-12&&k.y<=H-pb-2),S=freeSpot(c,w,polys,10);
       if(!S)return;polys.push(boxPoly(S,w,10));g+=`<text class="pv ${l.c}" x="${S.x}" y="${S.y}" text-anchor="${S.a}">${t}</text>`;});});
   if(o.tipAt!=null)o.lines.forEach(l=>{if(l.c!=='n2')g+=`<circle class="dmdot ${l.c}" cx="${x(o.tipAt)}" cy="${y(l.v[o.tipAt])}" r="4"/>`;});
-  return {svg:`<svg class="chart dmc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria}">${g}</svg>`,xp:x(o.tipAt??0)/W*100,yp:y(92.2)/H*100};};
+  if(o.sel!=null){const l=o.lines[o.lines.length-1];g+=`<circle class="mdot" cx="${x(o.sel)}" cy="${y(l.v[o.sel])}" r="5.5"/>`;}
+  if(o.link)M12.forEach((m,i)=>g+=`<rect class="mhit" x="${bx0(i)}" y="0" width="${bx1(i)-bx0(i)}" height="${H}" tabindex="0" role="button" aria-pressed="${o.sel===i}" aria-label="${MONTH_NAME[i]}, ${PCT(o.lines[o.lines.length-1].v[i])}%" ${nh(o.link(i))}/>`);
+  return {svg:`<svg class="chart dmc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria}">${g}</svg>`,xp:x(o.tipAt??0)/W*100,yp:y(92.2)/H*100,bx:x(o.sel??0)/W};};
 const dmK=(c,t)=>`<span><i class="dmk ${c}"></i>${t}</span>`;
 /* the chart block: title, the x that goes back to the cut, legend and the chart, or the bullet when the row has fewer than 3 months */
 const dmBlock=(r,by,ph,gr)=>{const sel=r.p.get('sel'),all=DM_ALL[by],ALL=all[0].toUpperCase()+all.slice(1);const W=ph?360:1120,H=ph?230:300;
@@ -1254,15 +1259,64 @@ const dmBlock=(r,by,ph,gr)=>{const sel=r.p.get('sel'),all=DM_ALL[by],ALL=all[0].
       <p class="kbuln">A linha mês a mês aparece com 3 meses de dados. A Auto Center Selvíria entrou em novembro</p></div>`};}
   if(sel==='Agregado João Batista'){const c=dmSvg({w:W,h:H,ph,lines:[{v:D26,c:'gen'}],aria:`Disponibilidade de ${all} por mês`});
     return {t:title,body:`<div class="lgd dmlgd">${dmK('gen',`${ALL}, 2026`)}</div><div class="dmw">${c.svg}<div class="dmnone"><b>Sem disponibilidade do Agregado João Batista nos últimos 12 meses</b><span>O contrato começou em 14/12. A linha aparece no primeiro mês com horas contadas</span></div></div>`};}
-  const mt=r.p.get('mt')!=null?+r.p.get('mt'):null;
-  if(!sel){const c=dmSvg({w:W,h:H,ph,ref:[{a:0,b:11,v:FLEET_GOAL}],refName:'Meta geral',lines:[{v:D25,c:'n2'},{v:D26,c:'ac'}],aria:`Disponibilidade de ${all} por mês, 2026 e 2025, contra a meta geral de 93%`});
-    return {t:title,body:`<div class="lgd dmlgd">${dmK('ac','2026')}${dmK('n2','2025')}</div><div class="dmw">${c.svg}</div>`};}
+  const mt=r.p.get('mt')!=null?+r.p.get('mt'):null,mes=r.p.get('mes')!=null?+r.p.get('mes'):null,mk={sel:mes,tail:mes!=null&&!ph,link:i=>withP(r,{mes:mes===i?null:String(i),mt:null})};
+  const hint=ph?'':`<span class="dmhint">${I('cursor-click','s14')}Clicar num mês mostra como ele caiu</span>`;
+  if(!sel){const c=dmSvg({...mk,w:W,h:H,ph,ref:[{a:0,b:11,v:FLEET_GOAL}],refName:'Meta geral',lines:[{v:D25,c:'n2'},{v:D26,c:'ac'}],aria:`Disponibilidade de ${all} por mês, 2026 e 2025, contra a meta geral de 93%`});
+    return {t:title,bx:c.bx,body:`<div class="lgd dmlgd">${dmK('ac','2026')}${dmK('n2','2025')}${hint}</div><div class="dmw">${c.svg}</div>`};}
   const row=dmRow(gr.find(x=>x.l===sel));if(!row)return {t:title,body:''};
   const refName=row.own?'Contrato':'Meta geral',now=row.ref[row.ref.length-1].v;
-  const c=dmSvg({w:W,h:H,ph,ref:row.ref,refName,tipAt:mt,lines:[{v:D26,c:'gen'},{v:row.v,c:'ac'}],aria:`Disponibilidade de ${sel} por mês contra ${all} e ${refName.toLowerCase()} de ${now}%`});
+  const c=dmSvg({...mk,w:W,h:H,ph,ref:row.ref,refName,tipAt:mt,lines:[{v:D26,c:'gen'},{v:row.v,c:'ac'}],aria:`Disponibilidade de ${sel} por mês contra ${all} e ${refName.toLowerCase()} de ${now}%`});
   let tip='';if(mt!=null){const v=row.v[mt],rv=refAt(row.ref,mt),d=v-rv,f=n=>n.toFixed(1).replace('.',','),z=f(Math.abs(d))==='0,0',o={h:`${sel} · ${MONTH_NAME[mt]}`,v:f(v)+'%',pill:[z?'0,0 p.p.':(d<0?'−':'+')+f(Math.abs(d))+' p.p.',z?'n':d<0?'d':'s'],ref:`${refName} em ${MONTH_NAME[mt]}: ${rv}%`,rows:[['gen',ALL,f(D26[mt])+'%']].concat(row.ly?[['ly',`${sel} em 2025`,f(row.ly[mt])+'%']]:[])};
     tip=ph?ctipP(o):`<div class="dmtip" style="left:calc(${c.xp.toFixed(1)}% - 14px);top:${c.yp.toFixed(1)}%">${ttip(o,'at')}</div>`;}
-  return {t:title,body:`<div class="lgd dmlgd">${dmK('ac',sel)}${dmK('gen',ALL)}</div><div class="dmw">${c.svg}${ph?'':tip}</div>${ph?tip:''}`};};
+  return {t:title,bx:c.bx,body:`<div class="lgd dmlgd">${dmK('ac',sel)}${dmK('gen',ALL)}${hint}</div><div class="dmw">${c.svg}${ph?'':tip}</div>${ph?tip:''}`};};
+/* how the availability was lost: the stopped hours of the cut, of the chosen row and of the chosen month, split by what the stops record.
+   Shares are the demo's; hours come from the chart value, so the parts add up to the month's stopped hours and the p.p. to 100 minus the value */
+const MDAYS=[31,28,31,30,31,30,31,31,30,31,30,13];
+const DM_SIZE={t:{'Frota própria':260,'Rota Verde':120,'Trans Ribas':80,'Via Florestal':60,'TransLeste':50,'Expresso Pantanal':48,'TransCerrado':30,'Rodo Norte':20},
+  u:{'Três Lagoas':220,'Inocência':140,'Selvíria':120,'Ribas do Rio Pardo':98,'Água Clara':66,'Base Curitiba':24},tipo:{'Rodotrem':244,'Cavalo':214,'Bitrem':150,'Dolly':60}};
+const sizeOf=(by,l)=>by==='o'?(OFIC.find(x=>x[0]===l)||[])[4]:(DM_SIZE[by]||{})[l];
+const FIRST_WORK='Da parada ao primeiro trabalho registrado na OS';
+const HOW={all:{c:[['Esperando peça',.41,'pecas'],['Reparo · Freio',.19,'freio'],['Reparo · Motor',.107],['Reparo · Suspensão',.066],['Reparo · Pneus e rodagem',.057],['Até o primeiro trabalho',.063,0,FIRST_WORK],['Socorro na estrada',.047],['Esperando box ou mecânico',.016],['Outros',.044]],
+    a:[['RVD4A21','Rota Verde',.0159,'Esperando lona de freio'],['CVL2B07','Frota própria',.014,'Reparo de motor'],['TRB3K40','Trans Ribas',.012,'Esperando tambor']],ly:.26},
+  'Rota Verde':{c:[['Esperando peça',.58,'pecas'],['Reparo · Freio',.2,'freio'],['Até o primeiro trabalho',.07,0,FIRST_WORK],['Socorro na estrada',.065],['Reparo · Suspensão',.04],['Outros',.045]],
+    a:[['RVD4A21','Água Clara',.066,'Esperando lona de freio'],['RVD1B09','Água Clara',.058,'Esperando lona de freio'],['RVD8H13','Água Clara',.05,'Reparo de freio']],ly:.25},
+  'Base Curitiba':{c:[['Até o primeiro trabalho',.345,0,FIRST_WORK],['Esperando peça',.3,'pecas'],['Socorro na estrada',.173],['Reparo · Motor',.106],['Reparo · Freio',.053,'freio'],['Outros',.023]],
+    a:[['CTB2A14','Frota própria',.16,'Até o primeiro trabalho'],['CTB7C03','Frota própria',.14,'Socorro na estrada'],['CTB4B21','Via Florestal',.11,'Esperando peça']],ly:.2},
+  'Rodo Norte':{c:[['Esperando peça',.457,'pecas'],['Reparo · Freio',.36,'freio'],['Socorro na estrada',.183]],
+    a:[['RDN1A10','Rodo Norte',.45,'Esperando cubo'],['RDN4C22','Rodo Norte',.35,'Reparo de freio'],['RDN2B07','Rodo Norte',.2,'Socorro na estrada']],ly:.3}};
+const split=(tot,sh)=>{const raw=sh.map(x=>tot*x),fl=raw.map(Math.floor);const left=tot-fl.reduce((a,b)=>a+b,0);raw.map((v,i)=>[v-fl[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>fl[i]++);return fl;};
+const HN=n=>n.toLocaleString('pt-BR');
+const lostOf=(n,i,v)=>{const h=n*MDAYS[i]*24,plan=Math.round(h*.0129),base=h-plan;return {plan,base,lost:Math.round(base*(1-v/100))};};
+const ixLine=(o)=>`<div class="ixrow ${o.cls||''} ${o.go?'clk':''}" ${o.go||''} ${o.tip?`data-tip="${o.tip}"`:''}><span class="ixbar">${o.w!=null?`<i style="width:${o.w.toFixed(1)}%"></i>`:''}</span><span class="ixn" title="${o.n.replace(/<[^>]+>/g,'')}">${o.n}</span><b class="ixv">${o.v}</b><span class="ixr">${o.r}</span></div>`;
+const howCard=(r,by,gr,ph,bx)=>{const sel=r.p.get('sel'),mes=r.p.get('mes')!=null?+r.p.get('mes'):null,i=mes??11,ALLN=DM_ALL[by];
+  const rowG=sel?gr.find(x=>x.l===sel):null,row=rowG&&sizeOf(by,sel)?dmRow(rowG):null;if(sel&&!row)return '';
+  const v=row?row.v[i]:D26[i],n=row?sizeOf(by,sel):668,{plan,base,lost}=lostOf(n,i,v),g=row?refAt(row.ref,i):FLEET_GOAL,T=HOW[sel]||HOW.all;
+  const whenTxt=mes==null||mes===11?'De 1 a 13 de dezembro':`Em ${MONTH_NAME[mes]}`,subj=!sel?ALLN:`${by==='t'||by==='o'||/^Base /.test(sel)?'a ':''}${sel}`;
+  const d=v-g,gap=Math.abs(d)<0.05?`na ${row&&row.own?'linha do contrato':'meta geral'} de ${g}%`:`${PCT(Math.abs(d))} p.p. ${d<0?'abaixo':'acima'} ${row&&row.own?'do contrato':'da meta geral'} de ${g}%`;
+  const stops=Math.round(lost/30),few=lost>0&&stops<20;
+  const clearM=withP(r,{mes:null}),clearR=withP(r,{sel:null,mt:null});
+  const mChip=mes==null?'':`<span class="mchip" title="Filtro do gráfico: ${MONTH_NAME[mes]}" aria-label="Filtro do gráfico: ${MONTH_NAME[mes]}">${I('chart-line-up','s14')}${MONTH_NAME[mes][0].toUpperCase()+MONTH_NAME[mes].slice(1)}<span class="cx" role="button" aria-label="Tirar o mês" title="Tirar o mês" ${nh(clearM)}>${I('x','s12')}</span></span>`;
+  const rChip=sel?`<span class="mchip" title="Filtro da lista: ${sel}" aria-label="Filtro da lista: ${sel}">${sel}<span class="cx" role="button" aria-label="Tirar ${sel}" title="Tirar ${sel}" ${nh(clearR)}>${I('x','s12')}</span></span>`:'';
+  const B=mes!=null&&!ph,on=sel||mes!=null;
+  const head=ph?`<b class="ph3"><span>Como a disponibilidade caiu</span></b>${on?`<div class="mchipbar">${rChip}${mChip}</div>`:''}`:`${B?`<i class="mcon"></i><div class="mchiprow">${mChip}</div>`:''}<div class="ch"><div class="cht mlt"><h3>Como a disponibilidade caiu</h3>${rChip}${B?'':mChip}</div></div>`;
+  if(!lost)return `<div class="isl p mlist how ${ph?'phc':''} ${on?'on':''} ${B?'mB':''}" style="--mx:${(bx||0).toFixed(4)}">${head}<div class="mempty">Nenhuma parada no mês</div></div>`;
+  const tenths=Math.round((100-v)*10),hs=split(lost,T.c.map(c=>c[1])),pp=split(tenths,hs.map(h=>h/lost)),mx=Math.max(...hs);
+  const mq=mes!=null?`&mes=${mes}`:'';
+  const causes=T.c.map((c,k)=>!hs[k]?'':ixLine({n:c[0],w:hs[k]/mx*100,v:`− ${PCT(pp[k]/10)} p.p.`,cls:c[0]==='Outros'?'rest':'',tip:c[3],
+    r:`${HN(hs[k])} horas${c[2]==='pecas'?` <span class="lk" ${nv(`pecas?${by==='t'&&sel?'t='+sel+'&':''}from=disp${mq}`)}>Ver nas Faltas${I('caret-right','s12')}</span>`:c[2]==='freio'?` <span class="lk" data-goto="falhas-det">Ver em Ativos com falha${I('caret-right','s12')}</span>`:''}`})).join('');
+  const planRow=ixLine({n:'Preventiva planejada',v:`${HN(plan)} h`,r:'Não conta na disponibilidade',cls:'pln'});
+  let lyLine='';const lyv=row?(row.ly||[])[i]:D25[i];
+  if(!few&&d<0&&lyv!=null&&T.c[0][2]==='pecas'){const lyLost=lostOf(n,i,lyv).lost,was=Math.round(lyLost*T.ly);if(hs[0]>was*1.3)lyLine=`<p class="howly">Esperando peça subiu de ${HN(was)} para ${HN(hs[0])} horas contra o mesmo período de 2025</p>`;}
+  let who='';if(!sel){const L=gr.map(x=>{const nx=sizeOf(by,x.l),rr=dmRow(x);return nx&&rr?{l:x.l,h:lostOf(nx,i,rr.v[i]).lost}:null;}).filter(Boolean).sort((a,b)=>b.h-a.h),top=L.slice(0,3),rest=lost-top.reduce((a,x)=>a+x.h,0);
+    const parts=rest>0?[...top,{l:`${by==='tipo'?'Outros':'Outras'} ${L.length-3}`,h:rest,rest:1}]:top,pw=split(tenths,parts.map(x=>x.h/lost)),hm=Math.max(...parts.map(x=>x.h));
+    who=`<h4 class="howh">Quem mais perdeu</h4><div class="ixpts">${parts.map((x,k)=>ixLine({n:x.l,w:x.h/hm*100,v:`− ${PCT(pw[k]/10)} p.p.`,r:`${HN(x.h)} horas`,cls:x.rest?'rest':'',go:x.rest?'':nh(withP(r,{sel:x.l,mt:null}))})).join('')}</div>`;}
+  let assets='';const A=(HOW[sel]||(!sel?HOW.all:null)||{}).a;
+  if(A){const cap=MDAYS[i]*24,ah=A.map(a=>Math.min(cap,Math.round(lost*a[2]))),am=Math.max(...ah);
+    assets=`<h4 class="howh">Ativos que mais perderam</h4><div class="ixpts">${A.map((a,k)=>ixLine({n:`<b class="plt">${a[0]}</b>`,w:ah[k]/am*100,v:`${HN(ah[k])} h`,r:`${a[3]}<span class="mut">, ${a[1]}</span>`,go:nv(`ficha?pl=${a[0]}${mq}`),tip:`Abre a ficha do ${a[0]}${mes!=null?' em '+MONTH_NAME[mes]:''}`})).join('')}</div>`;}
+  const notice=few?`<div class="nt p few howfew">${I('hourglass-medium')}<span><b>Primeiro sinal · ${stops} ${stops===1?'parada':'paradas'}.</b> A comparação com 2025 aparece a partir de 20 paradas</span></div>`:'';
+  const right=who+assets;
+  return `<div class="isl p mlist how ${ph?'phc ph':''} ${on?'on':''} ${B?'mB':''}" style="--mx:${(bx||0).toFixed(4)}">${head}<p class="mfact">${whenTxt}, ${HN(lost)} horas paradas deixaram ${subj} em ${PCT(v)}%, ${gap}</p>${notice}<div class="howg ${right?'':'one'}"><div><h4 class="howh">Onde foram as horas</h4><div class="ixpts">${causes}${planRow}</div>${lyLine}</div>${right?`<div>${right}</div>`:''}</div></div>`;};
+
 /* any row: its own months (made-up demo shape ending at the row's value and 2025), its contract or the fleet goal */
 const dmRow=x=>{if(!x)return null;const k=DM_ROWS[x.l];if(k)return {...k,own:x.own};
   const bend=(base,end)=>base.map((d,i)=>+(d+(end-base[11])*(0.3+0.7*i/11)).toFixed(1));
@@ -1293,7 +1347,7 @@ const dispO=(r,dev)=>{const by=r.p.get('by')||'t',ph=dev==='phone';
       {n:'Parados agora',v:'38',u:'de 668',j:['m','14 esperando peça'],lk:['Ver os 38 parados agora','recorte'],def:'',alt:[]}],
     sheet:gm.sheet,
     blocks:[{t:tt,cg:null,w:()=>dir?dirW(0):`<div class="flcrow">${rankLgd(lgdTxt,1,hasLy)}</div>`+rank(rows,{min:86,max:97,goal:own?null:FLEET_GOAL,ticks:[86,88,90,92,94,96],fy:v=>v+'%',ph,ann:annD(0)}),cgv,p:()=>dir?dirW(1):rank(rows,{min:86,max:97,goal:own?null:FLEET_GOAL,ticks:[],fy:v=>PCT(v)+'%',ph:1,ann:annD(1)})+rankLgd(lgdTxt,1,hasLy),table:!ph},
-      {t:dm(0).t,pt:dm(1).t,w:()=>dm(0).body,p:()=>dm(1).body,table:!ph}],
+      {t:dm(0).t,pt:dm(1).t,w:()=>dm(0).body,p:()=>dm(1).body,table:!ph},{raw:1,w:()=>howCard(r,by,gr,0,dm(0).bx),p:()=>howCard(r,by,gr,1,0)}],
     rel:DREL,
     et:'A disponibilidade aparece quando houver ativos cadastrados',eh:'Cadastre os veículos ou importe a carteira',ea:'Cadastrar ativos',ei:'truck'};};
 
@@ -1584,7 +1638,7 @@ const SUZ12=MONTH_HOURS.map((h,i)=>Math.round(1000*(1-STOPS.filter(s=>s[5]===i).
 const fichaScreen=(r,dev,st)=>{const pl=r.p.get('pl')||'SUZ4E21',ph=dev==='phone',oc=OCIO.find(x=>x.pl===pl),old=OLD.find(x=>x.pl===pl),row=PAR.find(x=>x.pl===pl)||(old&&{tipo:old.tipo,ano:String(old.ano),t:old.t,u:old.t==='Trans Ribas'?'Ribas do Rio Pardo':'Três Lagoas',mot:'',dias:0})||(oc&&{tipo:oc.tipo,ano:'2020',t:'Própria',u:oc.u,mot:'',dias:0,idle:oc.d})||{tipo:'Rodotrem',ano:'2017',t:'Rota Verde',u:'Água Clara',mot:'Esperando lona de freio',dias:9,os:'48213'};
   const main=pl==='SUZ4E21';const sys=nbtn('Abrir no sistema',nv(`sistema?pl=${pl}`),{grey:1,sm:1,ic:'arrow-square-out'});
   const hdr=`<div class="isl p flfh"><div class="flfi"><span class="ib">${I('truck','s20')}</span><div class="flft">${plt(pl)}<b>${row.tipo} ${row.ano}</b><span class="mut">${row.t} · ${row.u}</span></div></div><div class="flfs">${row.dias?st_('d',`Parado há ${row.dias} dias · ${/^Esperando/.test(row.mot)?'esperando peça':row.mot.toLowerCase()}`):st_('ok','Rodando')}${sys}</div></div>`;
-  const mS=r.p.get('m')!=null?+r.p.get('m'):null,mH=r.p.get('hv')!=null?+r.p.get('hv'):null,mF=r.p.get('foc')!=null?+r.p.get('foc'):null,vB=r.p.get('vx')==='b';
+  const mS=(r.p.get('m')??r.p.get('mes'))!=null?+(r.p.get('m')??r.p.get('mes')):null,mH=r.p.get('hv')!=null?+r.p.get('hv'):null,mF=r.p.get('foc')!=null?+r.p.get('foc'):null,vB=r.p.get('vx')==='b';
   const fo={w:ph?360:1120,h:ph?200:240,min:20,max:100,ticks:[20,40,60,80,100],fy:t=>t+'%',endFmt:PCTV,endMonth:1,series:[{v:SUZ12,c:'ac'},{v:D26,c:'n2'}],ref:CTR[row.t]||FLEET_GOAL,refLabel:CTR[row.t]?`Contrato ${CTR[row.t]}%`:`Meta geral ${FLEET_GOAL}%`,refPos:ph?'left':null},po={endFmt:1,w:fo.w,h:fo.h,n:12,min:20,max:100,at:9,v:SUZ12[9],pw:ph?236:320,t:ph?'2 paradas por lona':'2 paradas por lona de freio desde outubro',ly:ph?100:110,side:'left'};
   const MN=i=>MONTH_NAME[i],MC=i=>MN(i)[0].toUpperCase()+MN(i).slice(1),go=i=>withP(r,{m:mS===i?null:String(i),hv:null,foc:null}),clear=withP(r,{m:null,hv:null,foc:null});
   const ch=monthLayer(pinLine(lineM(ph?M12.map(m=>m[0]):M12,null,{...fo,avoid:pinAvoid(linePl(fo),po)}),po),{...fo,pl:linePl(fo),v:SUZ12,sel:mS,hov:ph?null:mH,foc:ph?null:mF,tail:vB&&!ph&&mS!=null,link:go,
@@ -1851,7 +1905,7 @@ const FR=(map)=>(s,dev)=>{const x=map[s]||map.ok;return screen(x[0],dev,x[1]||'o
 const FLR0={
   flres:(s,dev,el)=>{const h=FR({ok:['resumo'],aberto:['resumo?open=1'],mes:['resumo?mes=10'],agir:['resumo?agir=rv'],feito:['resumo?acted=rv'],loading:['resumo',0,null]})(s,dev);if(s==='loading')return mk('ativos','resumo')+(dev==='phone'?phM(AV,'loading'):pageM('loading',AV));setTimeout(()=>el&&wireRes(el,R0('resumo')),0);return h;},
   fldir:FR({ok:['disp?by=o'],b:['disp?by=o'],tip:['disp?by=o&tip=Oficina própria'],bt:['disp'],bu:['disp?by=u'],menu:['disp?by=o&gm=1']}),
-  fldisp:FR({sel:['disp?sel=Rota Verde'],ct:['disp?sel=Trans Ribas&mt=6'],few:['disp?by=o&sel=Auto Center Selvíria'],nod:['disp?sel=Agregado João Batista'],ok:['disp'],menu:['disp?by=o&gm=1'],cg:['disp?cg=pontos'],cgf:['disp?cgf=1'],ofi:['disp?by=o'],u:['disp?by=u'],tipo:['disp?by=tipo'],loading:['disp','loading'],vazio:['disp','vazio'],perm:['disp','perm'],erro:['disp','erro'],primeiro:['disp','primeiro']}),
+  fldisp:FR({hmes:['disp?mes=10'],hset:['disp?mes=8'],hrowmes:['disp?sel=Rota Verde&mes=10'],hcur:['disp?by=u&sel=Base Curitiba'],hcurmes:['disp?by=u&sel=Base Curitiba&mes=10'],hvazio:['disp?sel=Rodo Norte&mes=6'],hfew:['disp?sel=Rodo Norte&mes=10'],sel:['disp?sel=Rota Verde'],ct:['disp?sel=Trans Ribas&mt=6'],few:['disp?by=o&sel=Auto Center Selvíria'],nod:['disp?sel=Agregado João Batista'],ok:['disp'],menu:['disp?by=o&gm=1'],cg:['disp?cg=pontos'],cgf:['disp?cgf=1'],ofi:['disp?by=o'],u:['disp?by=u'],tipo:['disp?by=tipo'],loading:['disp','loading'],vazio:['disp','vazio'],perm:['disp','perm'],erro:['disp','erro'],primeiro:['disp','primeiro']}),
   flconf:FR({ok:['conf'],cg:['conf?cg=ponte'],cg2:['conf?cg=ponte&cgs=2'],cgf:['conf?cgf=1'],loading:['conf','loading'],vazio:['conf','vazio'],erro:['conf','erro'],primeiro:['conf','primeiro'],um:['conf','um']}),
   flidade:FR({ok:['idade'],rod:['idade?tp=Rodotrem'],bit:['idade?tp=Bitrem'],tipo:['idade?tipo=Rodotrem'],menu:['idade?open=1'],loading:['idade','loading'],vazio:['idade','vazio'],erro:['idade','erro'],primeiro:['idade','primeiro']}),
   fltam:FR({ok:['tam'],tele:['tam?tele=1'],tipo:['tam?by=tipo'],menu:['tam?gm=1'],loading:['tam','loading'],vazio:['tam','vazio'],erro:['tam','erro'],primeiro:['tam','primeiro']}),

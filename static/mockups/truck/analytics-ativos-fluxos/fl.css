@@ -1094,9 +1094,29 @@ html.navm .page{display:none}
 .mfact{margin:-4px 0 6px;font-size:13.5px;color:hsl(var(--foreground))}
 .mempty{padding:18px 0 8px;font-size:13.5px;color:hsl(var(--muted-foreground))}
 .mlist.mB .mchiprow{position:relative;height:28px;margin-bottom:12px}
-.mlist.mB .mchip{position:absolute;top:0;left:clamp(80px,calc((100% - 0px) * var(--mx)),calc(100% - 80px));transform:translateX(-50%)}
+.mlist.mB .mchiprow .mchip{position:absolute;top:0;left:clamp(80px,calc((100% - 0px) * var(--mx)),calc(100% - 80px));transform:translateX(-50%)}
 .mlist.mB .mcon{position:absolute;left:calc(20px + (100% - 40px) * var(--mx));top:-36px;height:54px;width:2px;margin-left:-1px;background:hsl(var(--primary)/.4);z-index:2}
 .mlist.mB .ch{margin-bottom:10px}
 .ph .mchipbar{position:sticky;top:8px;z-index:3;margin:2px 0 10px}
 .fx-device.phone .mchip{height:36px;font-size:14px;padding:0 4px 0 12px}.fx-device.phone .mchip .cx{width:30px;height:30px}
 .fx-device.phone .mfact,.fx-device.phone .mempty{font-size:var(--ph-d,15px)}
+/* Disponibilidade: how the month or the row lost its hours, built from the summary rows (ixrow) and the month chip */
+.dmhint{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.how .howg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;margin-top:4px}
+.how .howg.one{grid-template-columns:minmax(0,1fr)}
+.how .howh{margin:10px 0 4px;font:600 13px Inter,sans-serif;color:hsl(var(--muted-foreground))}
+.how .ixpts{padding:0}
+.how .ixrow{grid-template-columns:64px minmax(0,1fr) 74px minmax(0,1.2fr);gap:12px;padding:8px 6px}
+.how .ixrow.clk{cursor:pointer}
+.how .ixr{overflow:visible;white-space:nowrap}.how .ixr .lk{margin-left:6px;font-weight:600;font-size:12.5px}
+.how .ixrow.rest .ixn,.how .ixrow.rest .ixv{color:hsl(var(--muted-foreground));font-weight:500}
+.how .ixrow.pln{margin-top:6px;border-top:1px solid hsl(var(--border)/.6);border-radius:0;padding-top:12px}
+.how .ixrow.pln .ixn,.how .ixrow.pln .ixv{color:hsl(var(--muted-foreground));font-weight:500}
+.how .ixn .plt{font-size:14px}.how .ixn .mut{font-size:12.5px}
+.how .howly{margin:10px 0 0;padding-top:10px;border-top:1px solid hsl(var(--border)/.6);font-size:13.5px;color:hsl(var(--muted-foreground))}
+.how .howfew{margin:4px 0 8px}
+.how.ph .howg{grid-template-columns:minmax(0,1fr);gap:4px}
+.how.ph .ixrow{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 4px}
+.how.ph .ixr{white-space:normal}
+.how .mchiprow+.ch .mlt{gap:10px!important}
+.how .ixn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
