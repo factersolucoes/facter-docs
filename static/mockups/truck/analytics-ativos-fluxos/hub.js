@@ -115,7 +115,7 @@ const line=(cats,vals,o={})=>{
     if(o.ref!=null&&gut)L.push(refL(y(o.ref),o.refLabel,'gl',!nb));
     stackLabels(L).forEach(l=>g+=drawL(l,W-pr+(nb?8:6)));
     if(nb){const polys=ser.map(s=>s.v.map((n,k)=>n==null?null:[x(k),y(n)]).filter(Boolean));if(o.ref!=null)polys.push([[pl,y(o.ref)],[W-pr,y(o.ref)]]);
-      ser.forEach(s=>{const i=extremeOf(s.v,o.ref),t=`${o.endFmt(s.v[i])} em ${MONTH_LONG[i]}`,P=peakSpot(x(i),y(s.v[i]),s.v[i]>=(o.ref??s.v[i]),t,pl,W-pr,polys);if(!P.spot)return;polys.push(boxPoly(P.spot,P.w));
+      ser.filter(s=>s.c.split(' ')[0]==='ac').forEach(s=>{const i=extremeOf(s.v,o.ref),t=o.endFmt(s.v[i]),P=peakSpot(x(i),y(s.v[i]),s.v[i]>=(o.ref??s.v[i]),t,pl,W-pr,polys);if(!P.spot)return;polys.push(boxPoly(P.spot,P.w));
         g+=`<circle class="edot ${s.c}" cx="${x(i)}" cy="${y(s.v[i])}" r="3.5"/><text class="el pk ${s.c}" x="${P.spot.x}" y="${P.spot.y}" text-anchor="${P.spot.a}">${t}</text>`;});}}
   if(o.ref&&gut) g+=`<line class="goal" x1="${pl}" x2="${W-pr}" y1="${y(o.ref)}" y2="${y(o.ref)}"/>`;
   else if(o.ref) g+=`<line class="goal" x1="${pl}" x2="${W-(o.endFmt?pr:0)}" y1="${y(o.ref)}" y2="${y(o.ref)}"/><text class="gl" x="${o.refAt!=null?x(o.refAt):(o.refPos==='left')?pl+6:W-(o.endFmt?pr:0)-4}" y="${y(o.ref)-(o.refDy??6)}" text-anchor="${(o.refAt!=null||o.refPos==='left')?'start':'end'}">${o.refLabel}</text>`;
@@ -1220,7 +1220,7 @@ const dmSvg=o=>{const W=o.w,H=o.h,ph=o.ph,pl=ph?36:46,pr=ph?66:112,pt=22,pb=26,x
   const polys=o.lines.map(l=>l.v.map((n,k)=>[x(k),y(n)]));
   if(o.ref){const R=o.ref,pts=[];R.forEach((z,k)=>{const x0=k===0?x(0):(x(z.a-1)+x(z.a))/2,x1=k===R.length-1?x(11):(x(z.b)+x(z.b+1))/2;pts.push([x0,y(z.v)],[x1,y(z.v)]);});polys.push(pts);
     if(R.length>1&&!ph)polys.push(boxPoly({x:x(0),y:y(R[0].v)-7,a:'start'},labelW(`${o.refName} ${R[0].v}% até ${MONTH_NAME[R[0].b]}`)));}
-  if(!ph)[...o.lines].reverse().forEach(l=>{const i=extremeOf(l.v,goal),t=`${fv(l.v[i])} em ${MONTH_NAME[i]}`,P=peakSpot(x(i),y(l.v[i]),l.v[i]>=(goal??l.v[i]),t,pl,W-pr,polys);if(!P.spot)return;polys.push(boxPoly(P.spot,P.w));
+  if(!ph)o.lines.filter(l=>l.c==='ac').forEach(l=>{const i=extremeOf(l.v,goal),t=fv(l.v[i]),P=peakSpot(x(i),y(l.v[i]),l.v[i]>=(goal??l.v[i]),t,pl,W-pr,polys);if(!P.spot)return;polys.push(boxPoly(P.spot,P.w));
     g+=`<circle class="edot ${l.c}" cx="${x(i)}" cy="${y(l.v[i])}" r="3.5"/><text class="el pk ${l.c}" x="${P.spot.x}" y="${P.spot.y}" text-anchor="${P.spot.a}">${t}</text>`;});
   if(o.tipAt!=null)o.lines.forEach(l=>{if(l.c!=='n2')g+=`<circle class="dmdot ${l.c}" cx="${x(o.tipAt)}" cy="${y(l.v[o.tipAt])}" r="4"/>`;});
   return {svg:`<svg class="chart dmc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria}">${g}</svg>`,xp:x(o.tipAt??0)/W*100,yp:y(92.2)/H*100};};
