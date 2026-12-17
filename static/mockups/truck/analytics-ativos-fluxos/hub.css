@@ -1156,7 +1156,7 @@ fx-app.hub :is(h3,h4,b,span,p,div){text-wrap:pretty}
 .ixrow{display:grid;grid-template-columns:96px 200px 104px minmax(0,1fr) 14px;align-items:center;gap:16px;padding:9px 8px;border-radius:8px;cursor:pointer;font-size:14px}
 .ixrow:hover,.ixrow.hov{background:hsl(var(--muted)/.6)}
 .ixrow>.ic{color:hsl(var(--muted-foreground));opacity:.7}.ixrow.hov>.ic{opacity:1}
-.ixbar{height:8px;border-radius:999px;background:hsl(var(--muted));overflow:hidden}.ixbar i{display:block;height:100%;border-radius:999px;background:hsl(var(--primary))}
+.ixbar{height:8px;border-radius:999px;background:hsl(var(--muted));overflow:hidden}.ixbar i{display:block;height:100%;border-radius:999px;background:hsl(var(--primary))}.ixbar.d i{background:hsl(var(--danger))}.ixbar.s i{background:hsl(var(--success))}
 .ixn{color:hsl(var(--foreground))}
 .ixv{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;color:hsl(var(--foreground))}
 .ixr{color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
