@@ -86,23 +86,23 @@ const cols=(cats,series,data,o={})=>{
 /* notebook: tick labels start at the card's content edge and the plot starts 10px after the widest one */
 const axW=labels=>Math.ceil(Math.max(...labels.map(s=>String(s).length))*6.5);
 const linePl=o=>(o.w||720)<600?48:axW(o.ticks.map(t=>o.fy?o.fy(t):t))+10;
-/* monthly lines write the last value at the end of each series, in a right gutter, and at most one extreme per series (not on the phone) */
+/* monthly lines write the last value at the end of each series, in a right gutter, and every month's value on the main series (not on the phone) */
 /* a label goes where no line passes: each spot in turn, else none */
 const yAt=(pts,X)=>{for(let k=1;k<pts.length;k++){const [x0,y0]=pts[k-1],[x1,y1]=pts[k];if(X>=Math.min(x0,x1)&&X<=Math.max(x0,x1))return x1===x0?[y0,y1]:[y0+(y1-y0)*(X-x0)/(x1-x0)];}return [];};
 const labelW=(t,px=6.7)=>t.replace(/<[^>]+>/g,'').length*px;
-const freeSpot=(cands,w,polys,h=12)=>cands.find(c=>{const x0=c.a==='middle'?c.x-w/2:c.a==='end'?c.x-w:c.x;for(const P of polys)for(let X=x0;X<=x0+w;X+=3){const ys=yAt(P,X);if(ys.length===2?Math.min(...ys)<c.y+4&&Math.max(...ys)>c.y-h-3:ys.some(Y=>Y>c.y-h-3&&Y<c.y+4))return false;}return true;})||null;
-const boxPoly=(c,w,h=12)=>{const x0=c.a==='middle'?c.x-w/2:c.a==='end'?c.x-w:c.x;return [[x0,c.y-h],[x0+w,c.y-h],[x0+w,c.y+2],[x0,c.y+2],[x0,c.y-h]];};
-/* the one extreme of a series, on the free side of its point, kept inside the plot */
-const peakSpot=(px,py,up,t,pl,pr,polys)=>{const w=labelW(t),a=px-w/2<pl?'start':px+w/2>pr?'end':'middle',x=a==='start'?px-4:a==='end'?px+4:px,A={x,y:py-10,a},B={x,y:py+19,a};return {spot:freeSpot(up?[A,B]:[B,A],w,polys),w};};
+const freeSpot=(cands,w,polys,h=12)=>cands.find(c=>{const x0=c.a==='middle'?c.x-w/2:c.a==='end'?c.x-w:c.x;for(const P of polys){if(P.r){if(x0<P.r[2]+3&&x0+w>P.r[0]-3&&c.y-h<P.r[3]+1&&c.y+3>P.r[1]-1)return false;continue;}for(let X=x0;X<=x0+w;X+=3){const ys=yAt(P,X);if(ys.length===2?Math.min(...ys)<c.y+4&&Math.max(...ys)>c.y-h-3:ys.some(Y=>Y>c.y-h-3&&Y<c.y+4))return false;}}return true;})||null;
+const boxPoly=(c,w,h=12)=>{const x0=c.a==='middle'?c.x-w/2:c.a==='end'?c.x-w:c.x;return {r:[x0,c.y-h,x0+w,c.y+2]};};
+/* every month of the main series gets its short value: above the point, below when under the goal or when above is taken; none rather than an overlap */
+const SHORT=v=>v.toFixed(1).replace('.',',');
+const pointVals=(v,cls,x,y,goal,pl,pr,top,bot,polys)=>{let g='';const last=v.map((n,k)=>n==null?-1:k).filter(k=>k>=0).pop();
+  v.forEach((n,i)=>{if(n==null||i===last)return;const t=SHORT(n),w=labelW(t,6.1),px=x(i),py=y(n),a=px-w/2<pl?'start':px+w/2>pr?'end':'middle',X=a==='start'?px-3:a==='end'?px+3:px;
+    const up=[{x:X,y:py-8,a},{x:X,y:py-16,a}],dn=[{x:X,y:py+16,a},{x:X,y:py+24,a}],c=(goal!=null&&n<goal?[...dn,...up]:[...up,...dn]).filter(k=>k.y-10>=top&&k.y<=bot),S=freeSpot(c,w,polys,10);
+    if(!S)return;polys.push(boxPoly(S,w,10));g+=`<text class="pv ${cls}" x="${S.x}" y="${S.y}" text-anchor="${S.a}">${t}</text>`;});return g;};
 const prOf=o=>o.endFmt?((o.w||720)<600?66:104):12;
-const MONTH_LONG=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const stackLabels=(L,gap=15)=>{L.sort((a,b)=>a.y-b.y);const h=l=>l.two?gap*1.8:gap;for(let i=1;i<L.length;i++){const d=(h(L[i-1])+h(L[i]))/2;if(L[i].y-L[i-1].y<d)L[i].y=L[i-1].y+d;}return L;};
 /* the reference in the gutter: one line on the web, name over value on the phone */
 const refL=(y,t,c,two)=>({y,t,c,two});
 const drawL=(l,X)=>{if(l.parts)return `<text class="${l.c}" x="${X}" y="${l.y-3}"><tspan>${l.parts[0]}</tspan><tspan x="${X}" dy="13">${l.parts[1]}</tspan></text>`;if(!l.two)return `<text class="${l.c}" x="${X}" y="${l.y+4}">${l.t}</text>`;const m=l.t.match(/^(.*?)\s([\d.,]+.*)$/)||[0,l.t,''];return `<text class="${l.c}" x="${X}" y="${l.y-3}"><tspan>${m[1]}</tspan><tspan x="${X}" dy="13">${m[2]}</tspan></text>`;};
-const extremeOf=(v,goal)=>{const idx=v.map((n,i)=>n==null?null:i).filter(i=>i!=null),last=idx[idx.length-1];
-  const hi=idx.reduce((a,i)=>v[i]>v[a]?i:a,idx[0]),lo=idx.reduce((a,i)=>v[i]<v[a]?i:a,idx[0]);
-  const far=goal==null?hi:Math.abs(v[hi]-goal)>=Math.abs(v[lo]-goal)?hi:lo;return far===last?(far===hi?lo:hi):far;};
 const line=(cats,vals,o={})=>{
   const W=o.w||720,H=o.h||220,pl=linePl(o),nb=W>=600,pb=26,pt=12,min=o.min??0,max=o.max,pr=prOf(o),gut=o.endFmt&&(!nb||o.refAt==null&&o.refPos!=='left');
   const ser=o.series||[{v:vals,c:'ac'}],x=i=>pl+(W-pl-pr)*i/(cats.length-1),y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
@@ -114,9 +114,9 @@ const line=(cats,vals,o={})=>{
   if(o.endFmt){ser.forEach(s=>{const i=s.v.map((n,k)=>n==null?-1:k).filter(k=>k>=0).pop();g+=`<circle class="edot ${s.c}" cx="${x(i)}" cy="${y(s.v[i])}" r="3.5"/>`;const mo=o.endMonth?`em ${M12[i].toLowerCase()}`:'';L.push(mo&&!nb?{y:y(s.v[i]),parts:[o.endFmt(s.v[i]),mo],two:1,c:'el '+s.c}:{y:y(s.v[i]),t:o.endFmt(s.v[i])+(mo?' '+mo:''),c:'el '+s.c});});
     if(o.ref!=null&&gut)L.push(refL(y(o.ref),o.refLabel,'gl',!nb));
     stackLabels(L).forEach(l=>g+=drawL(l,W-pr+(nb?8:6)));
-    if(nb){const polys=ser.map(s=>s.v.map((n,k)=>n==null?null:[x(k),y(n)]).filter(Boolean));if(o.ref!=null)polys.push([[pl,y(o.ref)],[W-pr,y(o.ref)]]);
-      ser.filter(s=>s.c.split(' ')[0]==='ac').forEach(s=>{const i=extremeOf(s.v,o.ref),t=o.endFmt(s.v[i]),P=peakSpot(x(i),y(s.v[i]),s.v[i]>=(o.ref??s.v[i]),t,pl,W-pr,polys);if(!P.spot)return;polys.push(boxPoly(P.spot,P.w));
-        g+=`<circle class="edot ${s.c}" cx="${x(i)}" cy="${y(s.v[i])}" r="3.5"/><text class="el pk ${s.c}" x="${P.spot.x}" y="${P.spot.y}" text-anchor="${P.spot.a}">${t}</text>`;});}}
+    if(nb){const polys=[...ser.map(s=>s.v.map((n,k)=>n==null?null:[x(k),y(n)]).filter(Boolean)),...(o.avoid||[])];if(o.ref!=null)polys.push([[pl,y(o.ref)],[W-pr,y(o.ref)]]);
+      if(o.ref!=null&&!gut){const rx=o.refAt!=null?x(o.refAt):(o.refPos==='left')?pl+6:W-pr-4;polys.push(boxPoly({x:rx,y:y(o.ref)-(o.refDy??6),a:(o.refAt!=null||o.refPos==='left')?'start':'end'},labelW(o.refLabel)));}
+      ser.filter(s=>s.c.split(' ')[0]==='ac').forEach(s=>{g+=pointVals(s.v,s.c,x,y,o.ref,pl,W-pr,pt,H-pb-2,polys);});}}
   if(o.ref&&gut) g+=`<line class="goal" x1="${pl}" x2="${W-pr}" y1="${y(o.ref)}" y2="${y(o.ref)}"/>`;
   else if(o.ref) g+=`<line class="goal" x1="${pl}" x2="${W-(o.endFmt?pr:0)}" y1="${y(o.ref)}" y2="${y(o.ref)}"/><text class="gl" x="${o.refAt!=null?x(o.refAt):(o.refPos==='left')?pl+6:W-(o.endFmt?pr:0)-4}" y="${y(o.ref)-(o.refDy??6)}" text-anchor="${(o.refAt!=null||o.refPos==='left')?'start':'end'}">${o.refLabel}</text>`;
   if(o.mark!=null){const v=(o.series?o.series[0].v:vals)[o.mark];g+=`<line class="xh" x1="${x(o.mark)}" x2="${x(o.mark)}" y1="${pt}" y2="${H-pb}"/><circle class="dot s1" cx="${x(o.mark)}" cy="${y(v)}" r="5"/>`;if(o.markTip)g+=`<foreignObject x="${x(o.mark)+232>W?x(o.mark)-234:x(o.mark)+12}" y="${Math.min(y(v)+14,H-pb-92)}" width="220" height="92"><div class="ttip">${o.markTip}</div></foreignObject>`;}
@@ -903,7 +903,9 @@ const rsCard=(open,o={})=>`<div class="rsw">${sgc({...RS,open,...o})}</div>`;
 const annFO=(x,y,w,t,cls='')=>`<foreignObject x="${x}" y="${y}" width="${w}" height="28"><div class="ann ${cls}">${SP}<span>${t}</span></div></foreignObject>`;
 const annChart=(o={})=>{const W=o.w||1120,H=o.h||260,pl=linePl({w:W,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',','))}),pb=26,pt=12,min=o.min??2.6,max=o.max??3.4,A=o.s26||C26;
   const x=i=>pl+(W-pl-prOf({w:W,endFmt:o.endFmt}))*i/11,y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
-  const svg=lineM(o.cats||M12,null,{endFmt:o.endFmt,w:W,h:H,min,max,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',',')),series:[{v:A,c:'ac'},{v:o.s25||C25,c:o.endFmt?'n2 prev':'n2'}],ref:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refPos:o.refPos,refAt:o.refAt,refDy:o.refDy,bands:o.bands===false?[]:RAIN,every:o.every,brush:o.brush});
+  const avoid=[];(o.pins||[]).forEach(p=>{const px=x(p.at),py=y(A[p.at]),lx=p.lx??px-p.w-16,ly=p.ly??pt+30;const pw=Math.min(p.w,labelW(p.t,6.8)+36);avoid.push({r:[lx+p.w-pw,ly+2,lx+p.w,ly+26]},[[px,py-6],[lx+p.w,ly+14]]);});
+  (o.spans||[]).forEach(s=>{const x0=x(s.a),x1=x(s.b),yy=y(o.spanY??2.7),lx=s.lx??x1-s.w,sw=Math.min(s.w,labelW(s.t,6.8)+36);avoid.push({r:[lx+s.w-sw,yy-32,lx+s.w,yy-8]});if(!s.nb)avoid.push({r:[x0,yy-5,x1,yy]});});
+  const svg=lineM(o.cats||M12,null,{avoid,endFmt:o.endFmt,w:W,h:H,min,max,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',',')),series:[{v:A,c:'ac'},{v:o.s25||C25,c:o.endFmt?'n2 prev':'n2'}],ref:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refPos:o.refPos,refAt:o.refAt,refDy:o.refDy,bands:o.bands===false?[]:RAIN,every:o.every,brush:o.brush});
   let a='';
   (o.pins||[]).forEach(p=>{const px=x(p.at),py=y(A[p.at]),lx=p.lx??px-p.w-16,ly=p.ly??pt+30;
     a+=`<line class="annl" x1="${px}" y1="${py-6}" x2="${lx+p.w}" y2="${ly+14}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`+annFO(lx,ly,p.w,p.t,'end'+(p.hl?' hl':''));});
@@ -1192,7 +1194,9 @@ const plist=rows=>`<div class="flpl">${rows.map(x=>`<div class="flpr ${x.cls||''
 
 const padL=(svg,L)=>svg.replace(/viewBox="0 (-?\d+(?:\.\d+)?) (\d+(?:\.\d+)?) /,(m,y,w)=>`viewBox="-${L} ${y} ${+w+L} `);
 const withUnit=(svg,unit,pl=48)=>svg.replace(/<svg class="chart" viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"([^>]*)>/,(m,w,h,rest)=>`<svg class="chart" viewBox="0 -24 ${w} ${+h+24}"${rest}><text class="yu" x="${pl-22}" y="-8">${unit}</text>`);
-const pinLine=(svg,o)=>{const W=o.w,H=o.h,pl=+((svg.match(/data-pl="(\d+)"/)||[0,48])[1]),pb=26,pt=12,x=i=>pl+(W-pl-prOf(o))*i/(o.n-1),y=v=>pt+(H-pt-pb)*(1-(v-o.min)/(o.max-o.min));const px=x(o.at),py=y(o.v),lx=Math.max(pl,Math.min(W-o.pw-4,px-o.pw/2)),ly=o.ly??pt+4;
+const pinGeo=(pl,o)=>{const W=o.w,H=o.h,pb=26,pt=12,x=i=>pl+(W-pl-prOf(o))*i/(o.n-1),y=v=>pt+(H-pt-pb)*(1-(v-o.min)/(o.max-o.min));const px=x(o.at),py=y(o.v),lx=Math.max(pl,Math.min(W-o.pw-4,px-o.pw/2)),ly=o.ly??pt+4;return {px,py,lx,ly};};
+const pinAvoid=(pl,o)=>{const {px,py,lx,ly}=pinGeo(pl,o);const pw=Math.min(o.pw,labelW(o.t,6.8)+36),l0=lx+(o.pw-pw)/2;return [{r:[l0,ly+2,l0+pw,ly+26]},{r:[px-1,Math.min(py-6,ly+26),px+1,Math.max(py-6,ly+26)]}];};
+const pinLine=(svg,o)=>{const W=o.w,pl=+((svg.match(/data-pl="(\d+)"/)||[0,48])[1]),{px,py,lx,ly}=pinGeo(pl,o);
   return svg.replace('</svg>',`<line class="annl" x1="${px}" y1="${py-6}" x2="${px}" y2="${ly+26}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`+annFO(lx,ly,o.pw,o.t,'')+'</svg>');};
 /* ---------- Disponibilidade, mês a mês under the gap list ---------- */
 /* always on: the whole cut against its goal; a clicked row draws over it (the cut goes muted) against the row's own contract.
@@ -1220,8 +1224,10 @@ const dmSvg=o=>{const W=o.w,H=o.h,ph=o.ph,pl=ph?36:46,pr=ph?66:112,pt=22,pb=26,x
   const polys=o.lines.map(l=>l.v.map((n,k)=>[x(k),y(n)]));
   if(o.ref){const R=o.ref,pts=[];R.forEach((z,k)=>{const x0=k===0?x(0):(x(z.a-1)+x(z.a))/2,x1=k===R.length-1?x(11):(x(z.b)+x(z.b+1))/2;pts.push([x0,y(z.v)],[x1,y(z.v)]);});polys.push(pts);
     if(R.length>1&&!ph)polys.push(boxPoly({x:x(0),y:y(R[0].v)-7,a:'start'},labelW(`${o.refName} ${R[0].v}% até ${MONTH_NAME[R[0].b]}`)));}
-  if(!ph)o.lines.filter(l=>l.c==='ac').forEach(l=>{const i=extremeOf(l.v,goal),t=fv(l.v[i]),P=peakSpot(x(i),y(l.v[i]),l.v[i]>=(goal??l.v[i]),t,pl,W-pr,polys);if(!P.spot)return;polys.push(boxPoly(P.spot,P.w));
-    g+=`<circle class="edot ${l.c}" cx="${x(i)}" cy="${y(l.v[i])}" r="3.5"/><text class="el pk ${l.c}" x="${P.spot.x}" y="${P.spot.y}" text-anchor="${P.spot.a}">${t}</text>`;});
+  if(!ph)o.lines.filter(l=>l.c==='ac').forEach(l=>{const gy=i=>{const z=(o.ref||[]).find(r=>i>=r.a&&i<=r.b);return z?z.v:goal;};
+    l.v.forEach((n,i)=>{if(i===11)return;const t=SHORT(n),w=labelW(t,6.1),px=x(i),py=y(n),a=px-w/2<pl?'start':'middle',X=a==='start'?px-3:px;
+      const up=[{x:X,y:py-8,a},{x:X,y:py-16,a}],dn=[{x:X,y:py+16,a},{x:X,y:py+24,a}],c=(gy(i)!=null&&n<gy(i)?[...dn,...up]:[...up,...dn]).filter(k=>k.y-10>=pt-12&&k.y<=H-pb-2),S=freeSpot(c,w,polys,10);
+      if(!S)return;polys.push(boxPoly(S,w,10));g+=`<text class="pv ${l.c}" x="${S.x}" y="${S.y}" text-anchor="${S.a}">${t}</text>`;});});
   if(o.tipAt!=null)o.lines.forEach(l=>{if(l.c!=='n2')g+=`<circle class="dmdot ${l.c}" cx="${x(o.tipAt)}" cy="${y(l.v[o.tipAt])}" r="4"/>`;});
   return {svg:`<svg class="chart dmc" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria}">${g}</svg>`,xp:x(o.tipAt??0)/W*100,yp:y(92.2)/H*100};};
 const dmK=(c,t)=>`<span><i class="dmk ${c}"></i>${t}</span>`;
@@ -1566,7 +1572,8 @@ const STOPS=[['04/12','Parado agora, 9 dias','Lona de freio, esperando peça','4
 const fichaScreen=(r,dev,st)=>{const pl=r.p.get('pl')||'SUZ4E21',ph=dev==='phone',oc=OCIO.find(x=>x.pl===pl),old=OLD.find(x=>x.pl===pl),row=PAR.find(x=>x.pl===pl)||(old&&{tipo:old.tipo,ano:String(old.ano),t:old.t,u:old.t==='Trans Ribas'?'Ribas do Rio Pardo':'Três Lagoas',mot:'',dias:0})||(oc&&{tipo:oc.tipo,ano:'2020',t:'Própria',u:oc.u,mot:'',dias:0,idle:oc.d})||{tipo:'Rodotrem',ano:'2017',t:'Rota Verde',u:'Água Clara',mot:'Esperando lona de freio',dias:9,os:'48213'};
   const main=pl==='SUZ4E21';const sys=nbtn('Abrir no sistema',nv(`sistema?pl=${pl}`),{grey:1,sm:1,ic:'arrow-square-out'});
   const hdr=`<div class="isl p flfh"><div class="flfi"><span class="ib">${I('truck','s20')}</span><div class="flft">${plt(pl)}<b>${row.tipo} ${row.ano}</b><span class="mut">${row.t} · ${row.u}</span></div></div><div class="flfs">${row.dias?st_('d',`Parado há ${row.dias} dias · ${/^Esperando/.test(row.mot)?'esperando peça':row.mot.toLowerCase()}`):st_('ok','Rodando')}${sys}</div></div>`;
-  const ch=pinLine(lineM(ph?M12.map(m=>m[0]):M12,null,{w:ph?360:1120,h:ph?200:240,min:60,max:100,ticks:[60,70,80,90,100],fy:t=>t+'%',endFmt:PCTV,endMonth:1,series:[{v:SUZ12,c:'ac'},{v:D26,c:'n2'}],ref:CTR[row.t]||FLEET_GOAL,refLabel:CTR[row.t]?`Contrato ${CTR[row.t]}%`:`Meta geral ${FLEET_GOAL}%`,refPos:ph?'left':null}),{endFmt:1,w:ph?360:1120,h:ph?200:240,n:12,min:60,max:100,at:9,v:SUZ12[9],pw:ph?240:330,t:ph?'2 paradas por lona':'2 paradas por lona de freio desde outubro',ly:ph?150:170});
+  const fo={w:ph?360:1120,h:ph?200:240,min:60,max:100,ticks:[60,70,80,90,100],fy:t=>t+'%',endFmt:PCTV,endMonth:1,series:[{v:SUZ12,c:'ac'},{v:D26,c:'n2'}],ref:CTR[row.t]||FLEET_GOAL,refLabel:CTR[row.t]?`Contrato ${CTR[row.t]}%`:`Meta geral ${FLEET_GOAL}%`,refPos:ph?'left':null},po={endFmt:1,w:fo.w,h:fo.h,n:12,min:60,max:100,at:9,v:SUZ12[9],pw:ph?240:330,t:ph?'2 paradas por lona':'2 paradas por lona de freio desde outubro',ly:ph?150:170};
+  const ch=pinLine(lineM(ph?M12.map(m=>m[0]):M12,null,{...fo,avoid:pinAvoid(linePl(fo),po)}),po);
   const k=[{n:'Disponibilidade em 12 meses',v:'85,5',u:'%',j:['d','<span><b>7,8 p.p.</b> abaixo da média de todos os ativos</span>'],def:'',alt:[]},{n:'Paradas em 12 meses',v:'5',j:['d','A média de todos os ativos é 2 paradas'],def:'',alt:[]},
     st==='perm'?{n:'Manutenção por km em 12 meses',lock:1}:{n:'Manutenção por km em 12 meses',v:'R$ 4,10',j:['d','<span><b>31%</b> acima da média de todos os ativos</span>'],def:'',alt:[]},{n:'Idade',v:'9',u:'anos',j:['m','Renovar aos 12, pela política do rodotrem'],def:'',alt:[]}];
   const tl=`<div class="fltl">${STOPS.map(s=>`<div class="fltr ${s[4]?'now':''}"><span class="fltd">${s[0]}</span><i></i><div class="fltx"><b>${s[2]}</b><span class="mut">${s[1]}</span></div><span class="lk" ${nv(`sistema?pl=${pl}&os=${s[3]}`)}>OS ${s[3]}${I('arrow-square-out','s12')}</span></div>`).join('')}</div>`;

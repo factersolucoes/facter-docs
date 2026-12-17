@@ -1064,7 +1064,7 @@ html.navm .page{display:none}
 /* monthly lines: the last value at the end of each series, one extreme per series, in the series' tone */
 .chart .el{font:600 12px Inter,sans-serif;fill:hsl(var(--foreground))}
 .chart .el.n2,.chart .el.gen{font-weight:500;fill:hsl(var(--muted-foreground))}
-.chart .el.pk{font-size:11.5px}
+.chart .pv{font:500 11px Inter,sans-serif;fill:hsl(var(--muted-foreground))}
 .chart .edot{stroke:hsl(var(--card));stroke-width:2}
 .chart .edot.ac{fill:var(--ac)}
 .chart .edot.n2{fill:hsl(var(--muted-foreground)/.75)}
