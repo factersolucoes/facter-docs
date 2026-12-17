@@ -1410,3 +1410,6 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 .flkt .cgm .cgc{left:26px;top:50%;bottom:auto;transform:translateY(-50%)}
 .flkt .cgm>b{position:relative}
 .chart .wf-up{fill:hsl(var(--warning))}.chart .wf-dn{fill:hsl(var(--muted-foreground)/.35)}.lgd .wfk-up{background:hsl(var(--warning))}.lgd .wfk-dn{background:hsl(var(--muted-foreground)/.35)}
+.aval .fewc,.fewc{white-space:nowrap;text-wrap:nowrap}
+.fewc .ic,em.low .ic,.pq-few .ic,.nt.p.few.sb .ic{color:hsl(var(--warning-ink));flex:none}
+em.low,.pq-few{display:inline-flex;align-items:center;gap:4px}

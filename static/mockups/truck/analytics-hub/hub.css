@@ -1571,3 +1571,6 @@ a.ixfl{text-decoration:none}a.ixfl:hover{text-decoration:underline;text-underlin
 .fx-device.phone .pctx .fc.set{padding-right:12px}
 .rcard .mini,.qcard.rq .mini{box-sizing:border-box;width:calc(100% + 24px);margin-right:-24px;max-width:none;height:112px;padding:28px 0;margin-bottom:12px;border-radius:12px;background:hsl(var(--muted)/.5)}
 .ph .rcard .mini,.ph .qcard.rq .mini{height:96px;padding:22px 0}
+.aval .fewc,.fewc{white-space:nowrap;text-wrap:nowrap}
+.fewc .ic,em.low .ic,.pq-few .ic,.nt.p.few.sb .ic{color:hsl(var(--warning-ink));flex:none}
+em.low,.pq-few{display:inline-flex;align-items:center;gap:4px}

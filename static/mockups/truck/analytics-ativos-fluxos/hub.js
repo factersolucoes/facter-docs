@@ -252,7 +252,7 @@ const more=t=>`<div class="tmore"><span>${t}</span><span class="lk">Ver todos${I
 const act=(t,body,o={})=>`<div class="isl p"><div class="ch"><div class="cht"><h3>${t}</h3>${o.sub?`<span class="sub">${o.sub}</span>`:''}</div><div class="cha"><span class="tbl-l">${I('download-simple','s14')}Exportar planilha</span></div></div>${body}</div>`;
 /* attention row: impact in reais, the problem in one line with one muted detail, the action; same columns in every row */
 let AGIRALL=false,ATTHOV=false;
-const attRow=(r,few,hov)=>`<div class="att ${hov?'hov':''}"><div class="aval"><b class="aimp">${r.imp}</b>${few?`<span class="fewc" title="Pode mudar com mais OS">Primeiro sinal · 4 OS</span>`:''}</div><div class="atx"><b title="${r.h}">${r.h}</b><span title="${r.dt}">${r.dt}</span></div><div class="aact">${hov||AGIRALL?`<span class="agir">${I('flag','s14')}Vamos agir</span>`:''}${lk(r.a)}</div></div>`;
+const attRow=(r,few,hov)=>`<div class="att ${hov?'hov':''}"><div class="aval"><b class="aimp">${r.imp}</b>${few?`<span class="fewc" title="O número pode mudar com mais OS">${I('warning','s12')}Só 4 OS até agora</span>`:''}</div><div class="atx"><b title="${r.h}">${r.h}</b><span title="${r.dt}">${r.dt}</span></div><div class="aact">${hov||AGIRALL?`<span class="agir">${I('flag','s14')}Vamos agir</span>`:''}${lk(r.a)}</div></div>`;
 const WEEKS=['16/09','23/09','30/09','07/10','14/10','21/10','28/10','04/11','11/11','18/11','25/11','02/12'];
 const DISP_DATA=[[310,120,90,60],[290,140,80,70],[330,110,120,40],[300,130,100,90],[280,150,140,60],[320,120,130,80],[350,110,160,70],[300,140,150,90],[340,130,180,100],[360,120,170,110],[330,150,200,90],[370,130,210,120]];
 const mapSvg=()=>`<svg class="rd" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="f" d="M8 8 L30 6 L34 30 L12 34Z"/><path class="f" d="M60 62 L86 58 L90 86 L66 90Z"/><path d="M-5 60 C 20 56, 35 62, 50 50 S 80 30, 105 34" stroke-width="2.2"/><path d="M30 -5 C 34 20, 40 40, 46 60 S 60 95, 64 105" stroke-width="1.6"/><path d="M50 50 C 62 58, 74 66, 105 72" stroke-width="1.2"/></svg>`;
@@ -446,7 +446,7 @@ const WORTH=[
 const WMAX=18;
 const wTip=r=>`<div class="wtip"><b>${r.n}</b><span>${r.f} faltas pararam veículo</span><span>${r.h} h paradas × R$ 1.000 a hora parada = R$ ${r.e} mil</span><span>${r.q} × ${r.un} = R$ ${r.te} mil no estoque</span></div>`;
 const wPop=r=>`<div class="wpop"><b class="ah">Mínimo da ${r.n.toLowerCase()}</b><div class="fld"><label>Mínimo em ${r.dep}</label><div class="inp foc">${r.sug}<i class="caret"></i><span class="mut wun">${r.q.split(' ')[1]} · sugerido</span></div></div><div class="wtrack"><span class="sw on"></span><div><b>Acompanhar o efeito no custo da espera</b><span>Resultado em 60 dias</span></div></div><div class="aft"><span class="btn grey sm">Cancelar</span><span class="btn sm">Salvar mínimo</span></div></div>`;
-const worthRow=(r,i,ph)=>{const hov=WST==='hover'&&i===1,pop=WST==='pop'&&i===1;const few=r.f<5?`<span class="fewc" title="Pode mudar com mais faltas">Primeiro sinal · ${r.f} ${r.f===1?'falta':'faltas'}</span>`:'';
+const worthRow=(r,i,ph)=>{const hov=WST==='hover'&&i===1,pop=WST==='pop'&&i===1;const few=r.f<5?`<span class="fewc" title="O número pode mudar com mais faltas">${I('warning','s12')}Só ${r.f} ${r.f===1?'falta':'faltas'} até agora</span>`:'';
   const bars=`<div class="wbars"><div class="wb"><span class="wl">Espera</span><span class="wt"><i class="we" style="width:${r.e/WMAX*80}%"></i><b>R$ ${r.e} mil</b></span></div><div class="wb"><span class="wl" title="Ter ${r.q}">Ter ${r.q}</span><span class="wt"><i class="wh" style="width:${Math.max(r.tv/WMAX*80,1)}%"></i><b>R$ ${r.te} mil</b></span></div><span class="wmin">Mínimo hoje ${r.now} → sugerido ${r.sug}</span></div>`;
   if(ph) return `<div class="isl p pwr"><div class="pwh"><b>${r.n}</b>${few}</div><span class="mut sm">Almoxarifado ${r.dep}</span>${bars}<div class="pwf"><span class="wk">Se paga em ${r.pay} dias</span><span class="lk sm">Ajustar o mínimo</span></div></div>`;
   return `<div class="wr2 ${hov?'hov':''}" data-goto="fichas"><div class="wn"><b title="${r.n}">${r.n}</b>${few}<span class="mut" title="Almoxarifado ${r.dep}">Almoxarifado ${r.dep}</span><span class="mut">Fornecedor entrega em ${r.lead} dias</span></div>${bars}<div class="wa"><span class="wk">Se paga em ${r.pay} dias</span><span class="lk sm wadj ${pop?'on':''}">Ajustar o mínimo</span>${pop?wPop(r):''}</div>${hov?wTip(r):''}</div>`;};
@@ -903,7 +903,7 @@ const PERG=[['Período',[['Este mês','1 a 13 de dezembro',1],['Mês passado','1
 const perBody=()=>PERG.map(g=>`<div class="pgrp"><span class="eb">${g[0]}</span>${g[1].map(r=>`<div class="prow ${r[2]?'on':''}"><span class="rad"></span><span>${r[0]}</span><span class="mut">${r[1]}</span></div>`).join('')}</div>`).join('');
 const SP=`<span class="isp">${I('sparkle','s14')}</span>`;
 /* size 1, point: one line under the number or a pill on the chart; never expands, a click drills to the page that explains */
-const prov=(p)=>`<div class="prov"><b>${p.per}</b><span class="mut">${p.low?'<em class="low">Primeiro sinal</em> · ':''}${p.n}</span>${p.low?`<span class="mut">Pode mudar com mais ${p.more}</span>`:''}${lk(p.lk)}</div>`;
+const prov=(p)=>`<div class="prov"><b>${p.per}</b><span class="mut">${p.low?`<em class="low">${I('warning','s12')}Só ${p.n} até agora</em>`:p.n}</span>${p.low?`<span class="mut">O número pode mudar com mais ${p.more}</span>`:''}${lk(p.lk)}</div>`;
 const PV={pp:{per:'1 a 13 de dezembro, contra novembro',n:'212 OS e 64 pneus',lk:'Ver as OS'},pn:{per:'Novembro de 2026',n:'380 trocas de pneu',lk:'Ver as trocas'},fl:{per:'Julho a dezembro',n:'9 notas da Fras-le',low:1,more:'notas',lk:'Ver as notas'}};
 const ptl=(t,o={})=>`<span class="iln ${o.hov?'hov':''}">${SP}<span>${t}</span>${I('caret-right','s12')}${o.hov?prov(o.pv||PV.pp):''}</span>`;
 
@@ -1148,7 +1148,7 @@ const fbA=(u,t,per)=>fbar([[per||'1 a 13 de dezembro',per?2:1],[u||'Todas as uni
 /* ---------- shared page frame: conclusion, a few numbers, one main chart, related pages ---------- */
 const flSk=fb=>ws(`${fb}${sk(320,16)}<div class="fl-conc">${sk('55%',22)}${sk('35%',14)}</div><div class="mrow2">${[0,1,2].map(()=>mcard0({n:'',sk:1})).join('')}</div><div class="isl p">${sk(380,18)}<div style="height:16px"></div>${sk('100%',240,12)}</div>`);
 const flEmpty=(st,o)=>st==='perm'?FX.empty({icon:'lock-simple',title:o.pt||'Esta página mostra valores que você não pode ver',hint:o.ph||'Peça a permissão "Ver custos" a quem administra a empresa',canvas:1}):st==='erro'?FX.empty({icon:'cloud-x',title:'Não deu para carregar os números agora',hint:'Tente de novo em instantes, com os mesmos filtros',action:'<span class="btn">Tentar de novo</span>',canvas:1}):FX.empty({icon:o.ei||'chart-line-up',title:o.et,hint:o.eh,action:o.ea?`<span class="btn">${o.ea}</span>`:'',canvas:1});
-const FIRST=`<div class="nt p few">${I('hourglass-medium')}<span><b>Primeiro sinal.</b> São 3 semanas de histórico, e o número pode mudar com mais OS</span></div>`;
+const FIRST=`<div class="nt p few sb">${I('warning','s14')}<span><b>Só 3 semanas de histórico.</b> O número pode mudar com mais OS</span></div>`;
 const fmini=k=>{const W=150,H=48;if(k==='none')return '';
   if(k==='dotplot'){const rs=[[.78,.72],[.7,.66],[.62,.6],[.56,.52],[.3,.5]];return `<svg class="mini" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><line class="mref" x1="${W*.62}" x2="${W*.62}" y1="0" y2="${H}"/>${rs.map((r,i)=>`<line class="mln" x1="0" x2="${W}" y1="${i*10+4}" y2="${i*10+4}"/><circle class="${i===4?'mad':'mmd'}" cx="${r[0]*W}" cy="${i*10+4}" r="3.6"/>`).join('')}</svg>`;}
   if(k==='age'){const vs=[.36,.4,.44,.48,.53,.56,.64,.71,.8,.9];const w=W/vs.length;return `<svg class="mini" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${vs.map((v,i)=>`<rect class="${i>7?'ma':'mm'}" x="${i*w+2}" y="${H-v*(H-4)}" width="${w-4}" height="${v*(H-4)}" rx="2"/>`).join('')}<line class="mref" x1="${8*w}" x2="${8*w}" y1="0" y2="${H}"/></svg>`;}
@@ -1346,7 +1346,7 @@ const stopsCard=(r,by,gr,ph,bx)=>{const m=stopsModel(r,by,gr);if(!m)return '';co
   const B=mes!=null&&!ph,on=sel||mes!=null,title=`Paradas${sel?` ${by==='t'||by==='o'||/^Base /.test(sel)?'da':'de'} ${sel}`:''} ${mes==null?'em 12 meses':`em ${MN(mes)}`}`;
   let fact='';if(mes!=null&&count){
     fact=stopBig(HN(m.lost),`${count===1?'1 parada':`${HN(count)} paradas`}${m.dir?` · <span class="${m.dir>0?'tnd':'tns'}">${HN(Math.abs(m.diff))} a ${m.dir>0?'mais':'menos'} que a média</span>`:''}`);}
-  const few=mes!=null&&count>0&&count<FEW_STOPS?`<div class="nt p few dsfew">${I('hourglass-medium')}<span><b>Primeiro sinal · ${count} ${count===1?'parada':'paradas'}.</b> A comparação com a média aparece a partir de ${FEW_STOPS} paradas</span></div>`:'';
+  const few=mes!=null&&count>0&&count<FEW_STOPS?`<div class="nt p few sb dsfew">${I('warning','s14')}<span title="O número pode mudar com mais paradas"><b>Só ${count} ${count===1?'parada':'paradas'} até agora.</b> A comparação com a média aparece a partir de ${FEW_STOPS} paradas</span></div>`:'';
   const chips=count?`<div class="dshead">${stopChips(r,m,ph,by,sel)}</div>`:'';
   /* the five longest as a ranking: the bar is the duration against the longest; the rest on the Paradas page */
   const L=m.list(TOP_STOPS),mx=L.length?L[0].h:1;
@@ -1464,7 +1464,7 @@ const oneBridge=ph=>{const steps=[['Cavalo',-19700,'subj'],['Bitrem',600,'hi']];
   return `<svg class="chart brw" viewBox="0 0 ${W} ${H}">${g}</svg>`;};
 const confOne=(o,dev,s)=>{if(s!=='um')return o;const ph=dev==='phone';
   const km={t:'Km entre falhas',w:()=>oneB(0),p:()=>oneB(1),table:!ph};
-  return {...o,first:`<div class="nt p few">${I('hourglass-medium')}<span title="Pode mudar com mais OS"><b>Primeiro sinal · 1 falha</b></span></div>`,
+  return {...o,first:`<div class="nt p few sb">${I('warning','s14')}<span title="O número pode mudar com mais falhas"><b>Só 1 falha até agora</b></span></div>`,
     c:['A comparação por grupo aparece a partir de 20 falhas. Hoje é 1.'],
     k:[{n:'Km entre falhas',v:'900',u:'km',j:['d','<span><b>95%</b> abaixo da meta de 20 mil km</span>'],def:'Km rodados divididos pelas falhas do período',alt:[]},
       {n:'Falhas no período',v:'1',s:'0 no período anterior',def:'',alt:[]},

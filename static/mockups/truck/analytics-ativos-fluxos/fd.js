@@ -53,7 +53,7 @@ const OWN={um:forOwner('Frota própria',16,[{ic:'calendar-blank',t:'<b>1</b> das
 const fk=v=>v.toLocaleString('pt-BR')+' km';
 const FEW=20;
 
-const notice=(d)=>d.n<FEW?`<div class="nt p few">${I('hourglass-medium')}<span title="Pode mudar com mais OS"><b>Primeiro sinal · ${d.n} falhas.</b> A comparação por grupo aparece a partir de ${FEW} falhas</span></div>`:'';
+const notice=(d)=>d.n<FEW?`<div class="nt p few sb">${I('warning','s14')}<span title="O número pode mudar com mais falhas"><b>Só ${d.n} ${d.n===1?'falha':'falhas'} até agora.</b> A comparação por grupo aparece a partir de ${FEW} falhas</span></div>`:'';
 const vs=d=>{const diff=d.n-d.ly;return `${diff>0?diff+' a mais':diff<0?(-diff)+' a menos':'o mesmo número'} que no mesmo período de 2025`;};
 const bigNum=(d,ph)=>ph?`<div class="pml"><div class="pbig"><span class="pbn">Falhas de freio, ${d.days}</span><div class="pbv"><b>${d.n}</b></div><span class="mcj d">${sx('d',vs(d),'trend-up')}</span></div><div class="pbx"><b>${d.assets}</b> dos ${d.fleet} ativos tiveram falha de freio</div></div>`
   :`<div class="mrow2 two"><div class="mc"><span class="mcn">Falhas de freio, ${d.days}</span><div class="mcv"><span class="mvn"><b>${d.n}</b></span></div><span class="mcj d"><span class="sx d" title="Mesmo período de 2025: ${d.ly}">${I('trend-up','s14')}<span><b>${d.n-d.ly} a mais</b> que no mesmo período de 2025</span></span></span></div><div class="mc"><span class="mcn">Ativos com falha de freio</span><div class="mcv"><span class="mvn"><b>${d.assets}</b><span class="u">de ${d.fleet}</span></span></div><span class="mcj m">${sx('m',d.multi?`${d.multi} com mais de uma falha`:'Nenhum com mais de uma falha')}</span></div></div>`;

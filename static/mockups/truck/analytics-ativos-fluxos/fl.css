@@ -1358,3 +1358,6 @@ html.navm .page{display:none}
 .annchip:hover,.annchip:focus-visible{box-shadow:inset 0 0 0 1px hsl(var(--insight)/.45)}
 .annm.col:hover .ann,.annm.col.peek .ann,.annm.col:focus-within .ann{box-shadow:inset 0 0 0 1px hsl(var(--insight)/.4),0 2px 8px hsl(var(--foreground)/.08);cursor:pointer}
 .annm.col .annx{visibility:hidden}
+/* a small base reads as the counted fact, in amber, with no icon (the hourglass belongs to the stopped status) */
+.nt.p.few.sb{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.nt.p.few.sb b{color:hsl(var(--warning-ink))}

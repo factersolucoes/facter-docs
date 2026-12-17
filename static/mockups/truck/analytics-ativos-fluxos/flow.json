@@ -321,7 +321,7 @@
     {
       "id": "s-primeiro",
       "lane": "st",
-      "label": "Primeiro sinal",
+      "label": "Poucos casos",
       "frame": "fldispW",
       "state": "primeiro"
     },
