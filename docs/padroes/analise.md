@@ -22,6 +22,7 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
 
 ## 2. Aprofundar sem se perder
 
+- **Página de detalhe de um drill-down continua análise, e a lista vem por último** → quem clica numa barra (Freio em Confiabilidade) recebe em cima o número do recorte com uma comparação, onde ele concentra (as partes somando o todo) e a repetição; embaixo, a lista de ativos com poucos dados por linha, cada linha abrindo a ficha → uma tabela de cadastro sem comparação nem concentração interrompe a investigação e devolve ao gestor o trabalho de somar → mockup `analytics-ativos-fluxos`, seção Ativos com falha (direções A e B).
 - **O drill-down abre sozinho o ramo que mais pesa.** Painel vazio pedindo "escolha uma parte" é só um estado, nunca o padrão.
 - **Toda página de dentro termina em "Análises relacionadas":** 3 cartões que continuam a investigação, inclusive em outra área, cada um com o motivo ("ligado à alta de pneus").
 - **O contexto vai junto ao cruzar de área:**
