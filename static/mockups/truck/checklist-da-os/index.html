@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Começar checklist vindo da OS · três modelos · mockups</title>
+<title>Começar checklist vindo da OS · C2 aprovado · mockups</title>
 <link rel="stylesheet" href="../_kit/kit.css">
 <style>
 .dv.full{flex:1 1 100%;min-width:0;max-width:100%}
@@ -31,6 +31,7 @@
 .tpl{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border:1.5px solid hsl(var(--border));border-radius:12px;margin-top:8px}
 .tpl.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft)/.35)}
 .rad{width:18px;height:18px;border-radius:99px;border:2px solid hsl(var(--border));flex:none}
+.tico{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:hsl(var(--primary-soft));color:hsl(var(--primary));flex:none}
 .tpl.on .rad{border:5px solid hsl(var(--primary))}
 .tpl b{font:600 15px Inter;display:block}.tpl small{font-size:12.5px;color:hsl(var(--muted-foreground))}
 .tag2{margin-left:auto;font:600 11.5px Inter;padding:3px 8px;border-radius:99px;background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
@@ -83,11 +84,11 @@
   <div class="lead">
     <h1>Começar checklist vindo da OS · três modelos</h1>
     <p>Hoje, ao tocar em Começar checklist na OS, a tela abre com a lista <b>Na fila da oficina</b> ao lado, com outros conjuntos, e a seta <b>← Manutenção</b> leva para a pergunta "Por que vai inspecionar?", não de volta para a OS. Não fica claro que o checklist é <b>daquele conjunto</b>. Nos três modelos, quem vem da OS não vê a lista de outras OS, o título diz o conjunto e a OS, os veículos aparecem na ordem de engate, o botão diz o que vai começar e <b>voltar leva para a OS</b>. Quem começa pelo menu Checklists continua com a tela de hoje.</p>
-    <div class="meta"><span>Em escolha · 18/12/2026</span><span>Notebook e celular</span><span>OS → Checklist → Começar checklist</span></div>
+    <div class="meta"><span>Aprovado C2 · 18/12/2026</span><span>Notebook e celular</span><span>OS → Checklist → Começar checklist</span></div>
   </div>
   <nav class="tabs"><a href="#c1"><b>C1</b> Tela da OS, sem lista</a><a href="#c2"><b>C2</b> Diálogo sobre a OS</a><a href="#c3"><b>C3</b> Lista trocada pela OS</a></nav>
 
-  <section class="sc" id="c1"><h2><span class="tag">C1</span>Tela da OS, sem lista · recomendado</h2>
+  <section class="sc" id="c1"><h2><span class="tag">C1</span>Tela da OS, sem lista</h2>
     <p class="why">A tela inteira é do conjunto: "← OS-000014" no alto volta para a OS, o título "Checklist do conjunto 22210", o relato, os três reboques na ordem de engate e o modelo. O botão diz "Começar checklist do 22210". Para inspecionar outra coisa, um link discreto no rodapé leva à tela de hoje.</p>
     <div class="states" data-for="c1"><button data-s="one" aria-pressed="true">Um modelo serve</button><button data-s="many" aria-pressed="false">Dois modelos servem</button><button data-s="single" aria-pressed="false">Veículo sozinho</button></div>
     <div class="devices">
@@ -96,7 +97,7 @@
     </div>
   </section>
 
-  <section class="sc" id="c2"><h2><span class="tag">C2</span>Diálogo sobre a OS</h2>
+  <section class="sc" id="c2"><h2><span class="tag">C2</span>Diálogo sobre a OS · aprovado</h2>
     <p class="why">Não sai da OS: Começar checklist abre um diálogo por cima, com o conjunto, os reboques e o modelo. Cancelar fecha e você continua na OS. Começar abre o checklist. É o caminho mais curto, mas o diálogo fica cheio quando há vários modelos.</p>
     <div class="states" data-for="c2"><button data-s="one" aria-pressed="true">Um modelo serve</button><button data-s="many" aria-pressed="false">Dois modelos servem</button><button data-s="single" aria-pressed="false">Veículo sozinho</button></div>
     <div class="devices">
@@ -125,13 +126,13 @@ const F = FX;
 const I = (n, c = 's16', fill) => F.ic(n, c, fill);
 const SET = [['PTK7C37', '1º', 'Semirreboque'], ['PTK8C38', '2º', 'Semirreboque'], ['PTK9C39', '3º', 'Semirreboque']];
 const SINGLE = [['RTB7F30', '', 'Caminhão toco']];
-const TPL = [['Plano de Manutenção 60 dias', '39 itens · versão 6 de 14/12/2026', 'Usado na última OS'], ['Entrada na oficina', '18 itens · versão 2 de 02/12/2026', '']];
+const TPL = [['Plano de Manutenção 60 dias', '39 itens · versão 6 de 14/12/2026', ''], ['Entrada na oficina', '18 itens · versão 2 de 02/12/2026', '']];
 const ctx = (s) => (s === 'single'
   ? { title: 'Checklist do RTB7F30', what: 'RTB7F30', os: 'OS-000021', units: SINGLE, report: 'Barulho na suspensão dianteira.', meta: 'frota 812 · Box 2' }
   : { title: 'Checklist do conjunto 22210', what: '22210', os: 'OS-000014', units: SET, report: 'Folga e desgaste vistos na portaria.', meta: 'em manutenção há 18 dias · Box 6 · Elétrica' });
-const train = (units) => `<div class="train">${units.map(([pl, pos, k], i) => `${i ? '<span class="link"></span>' : ''}<div class="unit on"><span class="chk">${I('check', 's12')}</span>${pos ? `<span class="pos">${pos}</span>` : ''}<b>${pl}</b><small>${k}</small></div>`).join('')}</div>`;
-const tpls = (s) => (s === 'many' ? TPL : TPL.slice(0, 1)).map(([n, f, tag], i) => `<div class="tpl ${i === 0 ? 'on' : ''}"><span class="rad"></span><span><b>${n}</b><small>${f}</small></span>${tag ? `<span class="tag2">${tag}</span>` : ''}</div>`).join('');
-const units = (c) => `<div><p class="q">${c.units.length > 1 ? `Vai ser inspecionado · ${c.units.length} reboques, na ordem de engate` : 'Vai ser inspecionado'}</p>${train(c.units)}</div>`;
+const train = (units) => `<div class="train">${units.map(([pl, pos, k], i) => `${i ? '<span class="link"></span>' : ''}<div class="unit on">${pos ? `<span class="pos">${pos}</span>` : ''}<b>${pl}</b><small>${k}</small></div>`).join('')}</div>`;
+const tpls = (s) => (s === 'many' ? TPL : TPL.slice(0, 1)).map(([n, f, tag], i) => `<div class="tpl ${i === 0 ? 'on' : ''}"><span class="rad"></span><span class="tico">${I('clipboard-text', 's16')}</span><span><b>${n}</b><small>${f}</small></span>${tag ? `<span class="tag2">${tag}</span>` : ''}</div>`).join('');
+const units = (c) => `<div><p class="q">${c.units.length > 1 ? `Vai ser inspecionado · ${c.units.length} veículos, na ordem de engate` : 'Vai ser inspecionado'}</p>${train(c.units)}</div>`;
 const template = (s) => `<div><p class="q">${s === 'many' ? 'Qual checklist?' : 'Checklist'}</p>${tpls(s)}</div>`;
 const startLabel = (c) => `${I('play', 's16', 1)}Começar checklist do ${c.what}`;
 
