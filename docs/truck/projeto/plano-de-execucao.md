@@ -139,6 +139,7 @@ Saída: metas de performance atingidas e nenhum achado crítico aberto.
 | 4.2.5 | Custo, fatia 5: Resumo (API) | `GET /analytics/cost/summary`, `/unplanned`, `/ways-out`; previsão do fim do ano; teste de plano, de acesso e de desempenho | ✅ 17/12/2026 (a tela é a 4.2.6) |
 | 4.2.6 | Custo, fatia 6: Resumo (tela) | `/analytics/cost` igual ao mockup aprovado, todos os estados (com e sem orçamento, mês clicado, dica, carregando, sem custo, sem permissão, erro, sem resultado), notebook, celular e escuro | ⬜ |
 | 4.2.7 | Custo, fatia 7: demo e carga | Demo com cobranças, socorro, pneus, orçamento de 2026 e duas transportadoras sem custo; gerador do `_load` com custos; p95 medido | 🟡 demo e gerador feitos; p95 quando as leituras do Resumo existirem |
+| 4.2.8 | Custo, fatia 8: Evitável (página 1) | API e tela de `/analytics/cost` "Quanto do não planejado dava para evitar", igual ao mockup aprovado em 18/12/2026 (`analytics-custo#evitavel`), todos os estados; **exportar planilha** das OS evitáveis com o mesmo recorte da tela (causa, transportadora, período), todas as linhas, a mais cara primeiro, dinheiro com duas casas, "Sinal antes" por extenso, `cost.view` exigido, no modelo de `/analytics/cost/unplanned/export` | ⬜ mockup aprovado |
 | 4.3 | Rateio completo com fechamento de período | Custo por veículo inclui o compartilhado; período fechado não muda | ⬜ |
 | 4.4 | Resumo semanal por e-mail para donos e chefias | Chega toda segunda com os números da semana | ⬜ |
 | 4.5 | Playwright nas jornadas críticas | Rodando no CI | ⬜ |
