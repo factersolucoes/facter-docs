@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Detalhe da OS enxuto · 3 modelos · mockups</title>
 <link rel="stylesheet" href="../_kit/kit.css">
+<link rel="stylesheet" href="cobranca.css?v=1">
 <style>
 .dv.full{flex:1 1 100%;min-width:0;max-width:100%}
 .dv.full fx-app{max-width:100%;overflow-x:auto}
@@ -170,6 +171,7 @@
 .pr-ring span{width:58px;height:58px;border-radius:99px;background:#fff;display:grid;place-items:center;font:800 15px Sora,Inter}
 .pr-side{max-width:300px;font-size:13.5px;line-height:1.55;color:hsl(var(--foreground)/.85)}
 .pr-side li{margin:6px 0 0 18px}
+.cb-h3{font:600 15px Inter;margin:22px 0 10px}
 </style>
 </head>
 <body>
@@ -179,7 +181,7 @@
     <p>Hoje o topo ocupa quase metade da tela: o título repete o que já está na barra do topo, os fatos ficam em cartões grandes, o progresso tem um painel só para ele e as ações ficam numa <b>barra flutuante</b> que cobre o conteúdo. Nos três modelos, <b>a barra flutuante sai</b>: as ações da OS (Começar, Pausar, Retomar, Concluir, Adicionar veículo, Cancelar) vão para o topo, e as da frente (Sair da OS, Concluir a frente) para o menu da própria frente. Box, transportadora e abertura ficam na linha dos tempos, à direita, para nada ser cortado na faixa (11/12/2026). Os <b>tempos de fila, manutenção e pausa</b> ficam à vista (a pausa só aparece se aconteceu; o que corre agora leva “agora”). O título fica <b>só na barra do topo</b>, como pede o padrão de interface, e os serviços começam logo abaixo.</p>
     <div class="meta"><span>Em análise · 10/12/2026</span><span>Notebook (gestão), celular, impressão A4</span><span>Ordens de serviço → detalhe</span></div>
   </div>
-  <nav class="tabs"><a href="#a"><b>A</b> Faixa única</a><a href="#b"><b>B</b> Painel ao lado</a><a href="#c"><b>C</b> Frentes como escopo</a><a href="#p">Impressão</a></nav>
+  <nav class="tabs"><a href="#a"><b>A</b> Faixa única</a><a href="#b"><b>B</b> Painel ao lado</a><a href="#c"><b>C</b> Frentes como escopo</a><a href="#d"><b>D</b> Cobrado por fora</a><a href="#p">Impressão</a></nav>
 
   <section class="sc" id="a"><h2><span class="tag">A</span>Faixa única com as ações</h2>
     <p class="why">Tudo o que hoje ocupa o topo cabe <b>numa faixa de uma linha</b>: status com o tempo, progresso em barra, abertos, travados, base, quem abriu e quando; à direita, as ações da OS (a principal em destaque e o resto no menu ⋯). Logo abaixo, as frentes viram <b>etiquetas pequenas</b> com o menu delas, e as abas começam na altura em que hoje fica o título. É o que mais devolve espaço sem mudar o jeito da tela.</p>
@@ -217,6 +219,24 @@
       <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="c" data-device="phone"></div></fx-app></div>
     </div>
   </section>
+  <section class="sc" id="d"><h2><span class="tag">D</span>Cobrado por fora · novo</h2>
+    <p class="why">O que alguém de fora cobrou numa OS passa a entrar no custo dela: a <b>oficina de fora</b> que fez um serviço e o <b>socorro</b> que trouxe o veículo da estrada. Sobre o modelo A aprovado, sem mudar o resto da tela. Quem conclui um serviço que esteve pausado como serviço externo vê, no mesmo Concluir o serviço de hoje, quanto a oficina cobrou, com a oficina já escolhida pela pausa. O valor pode ficar para depois. Na aba Peças, um grupo novo no fim, <b>Cobrado por fora</b>, no mesmo jeito das linhas de peça: o que foi cobrado, o veículo, quem lançou e quando, o valor. Lançar é uma linha que abre na própria lista. Errou o valor? <b>Estornar</b> no menu da linha pede o motivo, e a cobrança e o estorno ficam os dois na lista. Socorro só em OS aberta por quebra, acidente ou pneu na estrada. O veículo só é perguntado quando a OS tem mais de um. Sem a permissão de ver custo, nada disso aparece.</p>
+    <h3 class="cb-h3">Concluir o serviço · hoje e com a cobrança</h3>
+    <div data-render="cbdd" data-device="web"></div>
+    <div class="states" data-for="cbd" style="margin-top:22px"><span class="sgl">Tela</span><button data-s="ext" aria-pressed="true">Serviço que foi para fora</button><button data-s="semvalor" aria-pressed="false">Ainda sem o valor</button><span class="br"></span><span class="sgl">E se não der</span><button data-s="erro" aria-pressed="false">Valor zero</button><span class="br"></span><span class="sgl">Estados</span><button data-s="semcusto" aria-pressed="false">Sem permissão de custo</button><button data-s="hoje" aria-pressed="false">Serviço feito na oficina</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app frame="cbdW" device="web" width="1440" section="os" console eyebrow="OS-000014 · Mecânica geral" title="22210" height="720"><div data-render="cbd" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Tablet</div><fx-app frame="cbdT" device="tablet-p" section="os" console eyebrow="OS-000014 · Mecânica geral" title="22210"><div data-render="cbd" data-device="tablet"></div></fx-app></div>
+    </div>
+    <h3 class="cb-h3">Aba Peças · hoje e com a cobrança</h3>
+    <div data-render="cbpd" data-device="web"></div>
+    <div class="states" data-for="cbp" style="margin-top:22px"><span class="sgl">Tela</span><button data-s="lista" aria-pressed="true">Com cobranças</button><button data-s="novo" aria-pressed="false">Lançando oficina de fora</button><button data-s="socorro" aria-pressed="false">Lançando socorro</button><button data-s="menu" aria-pressed="false">Menu da linha</button><button data-s="estornar" aria-pressed="false">Estornando</button><button data-s="estornada" aria-pressed="false">Estornada e lançada de novo</button><span class="br"></span><span class="sgl">E se não der</span><button data-s="nosocorro" aria-pressed="false">OS sem quebra na estrada</button><button data-s="conflito" aria-pressed="false">Outra pessoa já estornou</button><span class="br"></span><span class="sgl">Estados</span><button data-s="vazio" aria-pressed="false">Nada lançado</button><button data-s="semcusto" aria-pressed="false">Sem permissão de custo</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app frame="cbpW" device="web" width="1440" section="os" console eyebrow="OS-000014 · Mecânica geral" title="22210" height="760"><div data-render="cbp" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Tablet</div><fx-app frame="cbpT" device="tablet-p" section="os" console eyebrow="OS-000014 · Mecânica geral" title="22210"><div data-render="cbp" data-device="tablet"></div></fx-app></div>
+    </div>
+  </section>
+
   <section class="sc" id="p"><h2>Impressão · 3 modelos</h2>
     <p class="why">A impressão é a mesma para A, B ou C: o botão <b>Imprimir</b> fica no menu ⋯ das ações da OS e abre a folha A4 em preto e cinza, sem menu lateral, sem barra do topo e sem botões. Cada modelo serve a um uso. <b>P1 · Ficha da OS</b> é o documento completo, que fica na pasta do veículo e vai assinado. <b>P2 · Folha do mecânico</b> vai para o box, com quadrado para marcar e linha para escrever. <b>P3 · Resumo</b> é para o gestor ou o cliente: andamento, tempos e o que falta. O QR leva à OS no sistema.</p>
     <div class="states" data-for="p"><button data-s="p1" aria-pressed="true">P1 · Ficha da OS</button><button data-s="p2" aria-pressed="false">P2 · Folha do mecânico</button><button data-s="p3" aria-pressed="false">P3 · Resumo</button></div>
@@ -440,5 +460,6 @@ function renderP(s) {
 
 F.bind({ a: renderA, b: renderB, c: renderC, p: renderP, k: renderK, m: renderM });
 </script>
+<script src="cobranca.js?v=1"></script>
 </body>
 </html>

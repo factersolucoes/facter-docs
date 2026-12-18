@@ -115,3 +115,43 @@
 .cu-mz .tt{display:none;position:absolute;top:12%;left:calc(50% + 14px);width:240px;z-index:4}
 .cu-mz.r .tt{left:auto;right:calc(50% + 14px)}
 .cu-mz:hover .tt,.cu-mz:focus .tt,.cu-mz.open .tt,.cu-mz:hover .cu-pd,.cu-mz:focus .cu-pd,.cu-mz.open .cu-pd{display:block}
+/* Metas e alertas · Orçamento de manutenção and Custo das transportadoras */
+.cu-msh{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:12px}.cu-msh>div{display:flex;flex-direction:column;gap:3px}
+.cu-yr{display:inline-flex;align-items:center;gap:2px;height:32px;padding:0 4px;border-radius:9px;background:hsl(var(--muted)/.6);font-size:13.5px}.cu-yr b{padding:0 8px;font-weight:600;font-variant-numeric:tabular-nums}
+.cu-yra{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;color:hsl(var(--muted-foreground));cursor:pointer}.cu-yra:hover{background:hsl(var(--card))}.cu-yra.dis{opacity:.35;cursor:default}
+.cu-bmr{align-items:start}.cu-bmr .mtl{padding-top:22px}.cu-bmr .mtl em{display:block;font-style:normal;font-size:12px;color:hsl(var(--muted-foreground));margin-top:2px}
+.cu-bmw{grid-column:2/-1}
+.cu-bm{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;max-width:720px;padding-top:4px}
+.cu-bmc{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:86px}
+.cu-bmc i{width:100%;max-width:34px;border-radius:5px 5px 2px 2px;background:hsl(var(--muted-foreground)/.28)}
+.cu-bmc.just i{background:hsl(var(--success)/.55)}.cu-bmc.just b{color:hsl(var(--success-ink))}
+.cu-bmc b{font:600 12.5px Inter;font-variant-numeric:tabular-nums}.cu-bmc span{font-size:11.5px;color:hsl(var(--muted-foreground))}
+.cu-bmu{position:absolute;right:-44px;bottom:22px;font-size:11px;color:hsl(var(--muted-foreground))}
+.cu-bed{grid-template-columns:250px minmax(0,1fr)}
+.cu-bew{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cu-bh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cu-bh .btn.on{background:hsl(var(--muted))}
+.cu-bcp{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.inp.cu-pct{height:32px;width:64px;justify-content:space-between;padding:0 10px;font-variant-numeric:tabular-nums;color:hsl(var(--foreground))}
+.cu-bap{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:hsl(var(--success-ink))}
+.cu-bg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;max-width:720px}
+.cu-bg.cu-bgp{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cu-bf{min-width:0}
+.inp.cu-bin{width:100%;justify-content:flex-start;gap:6px;font-variant-numeric:tabular-nums;font-size:13.5px}.inp.cu-bin b{font-weight:500}
+.inp.cu-fill{background:hsl(var(--success-soft))}
+.cu-bg.sv .inp,.cu-bed.sv .inp{opacity:.55}
+.cu-btot{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid hsl(var(--border)/.6);font-size:13px}.cu-btot b{font:600 15px Inter;font-variant-numeric:tabular-nums}
+.cu-bbt{display:flex;gap:8px;justify-content:flex-end;max-width:720px}
+.cu-bnone{grid-column:1/-1}
+.cu-swl{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500}.cu-swl.off{color:hsl(var(--muted-foreground))}
+.cu-fed .mted>.mtf:first-child{padding-top:0}
+.cu-mtgone{display:flex;align-items:center;gap:8px;margin-top:16px;padding:10px 12px;border-radius:10px;background:hsl(var(--muted)/.45);font-size:13px;color:hsl(var(--muted-foreground))}
+.cu-phyr{display:flex;margin:-2px 0 6px}
+.cu-bmw.cu-bmwp{padding:6px 0 2px}.cu-bmw.cu-bmwp .cu-bm{gap:3px}.cu-bmw.cu-bmwp .cu-bmc b{font-size:10px}.cu-bmw.cu-bmwp .cu-bmc span{font-size:10px}.cu-bmw.cu-bmwp .cu-bmu{display:none}
+.cu-fp .mpl{display:flex;flex-direction:column;gap:2px}.cu-fp .mpl small{font-size:12.5px;color:hsl(var(--muted-foreground));font-weight:400}
+.cu-bl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;margin:4px 0 12px;font-size:14px}.cu-bl div{display:flex;justify-content:space-between;gap:8px}.cu-bl span{color:hsl(var(--muted-foreground))}.cu-bl b{font-weight:600;font-variant-numeric:tabular-nums}
+.mpfsb .cu-bh{flex-direction:column;align-items:stretch}.mpfsb .cu-bh .btn{height:40px;justify-content:center}.mpfsb .cu-bcp{flex-wrap:wrap;white-space:normal}
+.cu-bg .cu-bf .inp.cu-bin{width:100%}
+.cu-bg{align-content:start}.mpfsb .cu-bg{flex:none}
+.fx-device.phone .cu-bg .cu-bf .inp.cu-bin{width:100%;height:44px;font-size:15px}
+.cu-bg .cu-bf.mtf{width:auto}
