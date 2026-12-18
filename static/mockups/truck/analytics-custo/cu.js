@@ -146,7 +146,9 @@ const splitV=(m,sel,ph)=>`${H.stackBar({ph,sel,fmt:v=>'R$ '+v+' mil',bracket:`Ev
 const LGD_DB=`<div class="lgd"><span><i class="cu-dk o"></i>Sinal aberto</span><span><i class="cu-dk"></i>Quebra ou OS, do tamanho do custo</span><span><i class="t1 cu-sq"></i>Preventiva vencida</span><span><i class="t2 cu-sq"></i>Retrabalho</span></div>`;
 const dumbV=(m,ph)=>H.dumbbell({ph,w:ph?340:1120,max:30,ticks:ph?[30,15,0]:[30,20,10,0],fv:v=>MIL(v),rows:m.db.slice(0,ph?6:10).map(r=>({l:r[0],s:r[1],d:r[2],gap:r[3],v:r[4],tone:r[5]}))});
 const avgDays=m=>Math.round(m.db.reduce((a,r)=>a+r[2],0)/m.db.length);
-const dotsV=(t,ph)=>H.dotRows({ph,w:ph?340:640,rows:TR.map(x=>[x[0],x[2],MIL0(x[1]),x[1]]),avg:33,min:15,max:45,ticks:[15,25,35,45],sel:t});
+/* the notebook shows the six biggest and the rest as one row, so the card ends with the warranty card beside it; the parts still sum to R$ 266 mil */
+const TR6=[...TR.slice(0,6),['Outras 2',22,23,4]];
+const dotsV=(t,ph)=>H.dotRows({ph,w:ph?340:640,rows:(ph?TR:TR6).map(x=>[x[0],x[2],MIL0(x[1]),x[1]]),avg:33,min:15,max:45,ticks:[15,25,35,45],sel:t});
 const garV=(m,ph)=>`<div class="cu-gar"><div class="cu-garn"><b>${m.recT}</b><span class="mut">ainda dá para cobrar${m.late?` · R$ ${m.late} mil já passaram do prazo`:''}</span></div>${H.deadlines({w:ph?300:380,to:30,ticks:[[0,'Hoje'],[15,'01/01'],[30,'16/01']],items:m.dl})}<div class="cu-garl">${m.dl.map((d,i)=>`<div class="cu-garr" role="link" title="Abre a OS"><span><b>${d.l.split(' ·')[0]}</b><span class="mut">${d.s}</span></span><span class="mut">até ${DUE[i]}</span><b>${MIL(d.v)}</b></div>`).join('')}</div></div>`;
 const osBar=(m,t,ph)=>`<div class="isl p cu-osc ${ph?'phc':''}"><div class="cu-osh"><b class="${ph?'ph3':''}">OS evitáveis${m.who}</b><span class="btn grey sm">${I('rows','s14')}Ver as ${m.os} OS</span>${ph?'':exp}</div></div>`;
 const fbT=t=>t?FB1.replace('</div><div class="fr">',`<i class="flsep"></i><span class="flfc"><span>${t}</span><span class="cx" title="Tirar este filtro">${I('x','s12')}</span></span></div><div class="fr">`):FB1;

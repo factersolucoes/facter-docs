@@ -60,8 +60,8 @@
 .cu-dv.ph .cu-dvn{grid-area:n;flex-direction:column;gap:2px}.cu-dv.ph .cu-dvn .mut{white-space:normal;font-size:13.5px}.cu-dv.ph .cu-dvv{grid-area:v}.cu-dv.ph .cu-dvt{grid-area:t}
 .cu-dv.ph .cu-dvr{row-gap:6px;padding:11px 0}
 /* page 1 after the review: two lists side by side, where to act, how we count */
-.cu-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-.cu-two>.isl{min-width:0}
+.cu-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.cu-two>.isl{min-width:0;display:flex;flex-direction:column}.cu-two>.isl>.cu-gar{flex:1}.cu-two .cu-garl{margin-top:auto}
 .cu-cz.st .cu-czr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "b t";column-gap:16px;row-gap:8px;padding:11px 8px}
 .cu-cz.st .cu-czn{grid-area:n}.cu-cz.st .cu-czv{grid-area:v;justify-self:end}.cu-cz.st .cu-czb{grid-area:b;height:8px}.cu-cz.st .cu-czt{grid-area:t;justify-self:end;min-width:0}
 .cu-cz.st .cu-czr.cu-nt{grid-template-areas:"n v" "b b"}.cu-cz.st .cu-czr.cu-nt .cu-czt{display:none}
