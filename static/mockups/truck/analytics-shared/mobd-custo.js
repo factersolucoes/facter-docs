@@ -64,6 +64,21 @@ const cuvd=()=>({pil:'Custo',t:'Ponto de troca',per:PER,states:ST,order:['k3','l
 /* tapped indicator: Custo por km */
 const kmdet=()=>({pil:'Custo',t:'Custo por km',per:PER,back:'Custo',order:['kpi1','chart','list'],kpi1:K_KM,chart:CH_KM,
   list:{t:'O que explica os R$ 0,18',r:'por km',rows:[['Preço','O mesmo consumo, pago mais caro','+R$ 0,08'],['Uso','Mais peças e horas a cada km','+R$ 0,06'],['Frota e km','Ativos mais velhos, com mais km rodados','+R$ 0,04']],more:'Ver a variação do custo por km'}});
-window.MOBDC={cures,cuev,cupq,cuqm,cuvd,kmdet};
-['cures','cuev','cupq','cuqm','cuvd'].forEach(k=>MOBD.spec(k,window.MOBDC[k]));
+/* 5 · Preço acima da referência: built from the notebook data (window.CUPR), so every scenario shows the same numbers */
+const cupr=()=>{const {MOD,TL,MIL,LONA}=window.CUPR,SH={out:'Comprar de outro',neg:'Negociar',cont:'Contestar'};
+  const mk=st=>{const m=MOD(st);
+    if(m.none)return {order:['kpi1','chart'],kpi1:{l:'Pago acima da referência',ic:'receipt',v:'R$ 0',c:'nenhuma compra ou serviço acima',tone:'ok'},
+      chart:{t:'Preço pago pela lona Fras-le 4707',hbar:{label:'Preço pago pela lona de freio por fornecedor',max:412,rows:m.item.rows.map(r=>[r[0],r[1],'R$ '+r[1]])}}};
+    const keys=m.keys||['out','neg','cont'],sel=m.sel||(st==='negociar'?'neg':st==='contestar'?'cont':'out'),cur=keys.includes(sel)?sel:keys[0],t=m.tiles[cur];
+    const top=m.rank.length>6?[...m.rank.slice(0,5),['Outros '+(m.rank.length-6+Number((m.rank[m.rank.length-1][0].match(/\d+/)||[1])[0])),m.rank.slice(5).reduce((x,r)=>x+r[1],0),'o']]:m.rank;
+    return {order:['kpi1','k3','list','chart'],note:m.nostd?['Veja quantas horas cada oficina cobra acima do tempo padrão','cadastrando o tempo padrão de cada serviço','Cadastrar o tempo padrão']:null,
+      kpi1:{l:'Pago acima da referência',ic:'receipt',v:'R$ '+m.tot,u:'mil',c:'em '+m.strip,tone:'bad'},
+      k3:keys.length>1?keys.map(k=>({l:SH[k],v:MIL(m.tiles[k].v),s:m.tiles[k].n+' '+TL[k].u,tone:'tp',on:k===cur})):null,
+      list:{t:TL[cur].n,r:'acima da referência',rows:t.rows.map(a=>[a[0],cur==='cont'?(m.nostd&&a[4]?a[4]:a[2]):(a[1]||a[2]),MIL(a[3])]),more:cur==='cont'?`Ver as ${t.n} oficinas`:`Ver as ${t.n} peças`},
+      chart:{t:m.rankT?'Acima da referência por peça':'Acima da referência por fornecedor',minis:m.pe&&m.sv?[['Peças',MIL(m.pe)],['Serviço de oficina',MIL(m.sv)]]:null,
+        hbar:{label:m.rankT||'Pago acima da referência por fornecedor e oficina',rows:top.map(r=>[r[0],r[1],MIL(r[1]),r[2]==='p'?'on':r[2]==='s'?'ext':''])}}};};
+  const alt={};['negociar','contestar','nenhum','sopecas','soserv','semtempo','propria','filtro'].forEach(s=>{alt[s]=mk(s);});
+  return {pil:'Custo',t:'Preço acima da referência',per:PER,states:ST,...mk('ok'),alt};};
+window.MOBDC={cures,cuev,cupq,cuqm,cuvd,kmdet,cupr};
+['cures','cuev','cupq','cuqm','cuvd','cupr'].forEach(k=>MOBD.spec(k,window.MOBDC[k]));
 })();

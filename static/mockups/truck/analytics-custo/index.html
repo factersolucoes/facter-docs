@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="../analytics-shared/fl.css?v=s1218o">
 <link rel="stylesheet" href="../analytics-shared/card.css?v=s1218o">
 <link rel="stylesheet" href="../analytics-shared/charts.css?v=s1218o">
-<link rel="stylesheet" href="cu.css?v=cu68">
-<link rel="stylesheet" href="../analytics-shared/mobd.css?v=md4">
+<link rel="stylesheet" href="cu.css?v=cu69">
+<link rel="stylesheet" href="../analytics-shared/mobd.css?v=md5">
 </head>
 <body>
 <div class="page">
@@ -17,7 +17,7 @@
     <h1>Analytics · Custo</h1>
     <p>O pilar Custo responde <b>quanto a manutenção custa, se o ano fecha no orçamento e onde agir</b>. Primeiro o roteiro, uma página por pergunta, depois o Resumo. Montado com as mesmas peças de Ativos (casca, filtros, cartões, gráficos e estados, em <code>analytics-shared</code>). Números da empresa de demonstração do Truck: R$ 23,1 mi de 1º de janeiro a 17 de dezembro, 10% acima de 2025, fechando o ano entre R$ 23,9 e 24,5 mi contra o orçamento de R$ 23,6 mi.</p>
     <div class="meta"><span>Em revisão · 17/12/2026</span><span>Notebook 1440 e celular 390</span><span>Só tokens do tema Truck, claro e escuro</span></div>
-    <nav class="toc"><a href="#roteiro"><b>C</b>Roteiro</a><a href="#resumo"><b>R</b>Resumo</a><a href="#evitavel"><b>1</b>Custo evitável</a><a href="#subiu"><b>2</b>Variação do custo por km</a><a href="#onde"><b>3</b>Ativos acima do grupo</a><a href="#reparar"><b>4</b>Ponto de troca</a><a href="#mobile"><b>P</b>Celular</a><a href="#metas"><b>M</b>Metas e alertas</a><a href="#decisoes"><b>D</b>O que fica decidido</a></nav>
+    <nav class="toc"><a href="#roteiro"><b>C</b>Roteiro</a><a href="#resumo"><b>R</b>Resumo</a><a href="#evitavel"><b>1</b>Custo evitável</a><a href="#subiu"><b>2</b>Variação do custo por km</a><a href="#onde"><b>3</b>Ativos acima do grupo</a><a href="#reparar"><b>4</b>Ponto de troca</a><a href="#preco"><b>5</b>Preço acima da referência</a><a href="#mobile"><b>P</b>Celular</a><a href="#metas"><b>M</b>Metas e alertas</a><a href="#decisoes"><b>D</b>O que fica decidido</a></nav>
   </div>
 
   <section class="sc" id="roteiro"><h2><span class="tag">C</span>O roteiro, antes das telas</h2>
@@ -57,6 +57,11 @@
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cuvdW" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="2050"><div data-render="cuvd"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cuvdP" class="hub mbd" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Analytics" title="Custo" height="844"><div data-render="cuvd" data-device="phone"></div></fx-app></div></div>
   </section>
 
+  <section class="sc" id="preco"><h2><span class="tag">5</span>Preço acima da referência</h2>
+    <p class="why">Como chegar: no Resumo, pelo cartão de Para entender melhor, ou de Variação do custo por km, nas análises relacionadas. A página responde a decisão do gestor: com quem negociar, de quem deixar de comprar e qual oficina contestar. O número grande são os R$ 412 mil pagos acima da referência de 1º de janeiro a 17 de dezembro, R$ 248 mil em peças e R$ 164 mil em serviço de oficina, dividido nas três ações (R$ 117 mil + R$ 131 mil + R$ 164 mil), cada uma com as 5 que mais pesam e o link para todas. Embaixo, o valor acima da referência por fornecedor e oficina em barras, nas cores das categorias (Peças e Serviço de oficina), e o preço de um item como pontos sobre a faixa da referência: a lona Fras-le 4707 sai R$ 412 na Distribuidora Pantanal contra R$ 318 a R$ 329 nos outros três. A referência fica escrita na página: a mediana que a empresa pagou pela mesma peça ou pelo mesmo serviço nos últimos 12 meses, e conta a diferença das compras mais de 5% acima dela. Fornecedor leva ao preço de contrato em Peças e estoque. Oficina abre a ficha em Parceiros, com as OS para contestar. A lista completa fica fechada no fim, com Exportar planilha. Sem o tempo padrão cadastrado, contestar a oficina compara o valor por serviço com a mediana, e uma linha no topo diz o que se ganha cadastrando (estado "Sem tempo padrão").</p>
+    <div class="states" data-for="cupr"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Comprar de outro</button><button data-s="negociar" aria-pressed="false">Negociar com o fornecedor</button><button data-s="contestar" aria-pressed="false">Contestar a oficina</button><button data-s="tabela" aria-pressed="false">Ver a lista</button><span class="br"></span><span class="sgl">E se não der</span><button data-s="nenhum" aria-pressed="false">Nada acima da referência</button><button data-s="sopecas" aria-pressed="false">Só peças</button><button data-s="soserv" aria-pressed="false">Só serviço de oficina</button><button data-s="semtempo" aria-pressed="false">Sem tempo padrão</button><button data-s="propria" aria-pressed="false">Só frota própria</button><button data-s="filtro" aria-pressed="false">Um fornecedor no filtro</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading" aria-pressed="false">Carregando</button><button data-s="vazio" aria-pressed="false">Sem custo ainda</button><button data-s="perm" aria-pressed="false">Sem permissão de custo</button><button data-s="permenv" aria-pressed="false">Pedido enviado</button><button data-s="erro" aria-pressed="false">Erro ao atualizar</button><button data-s="errosem" aria-pressed="false">Erro sem dados</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cuprW" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="1900"><div data-render="cupr"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cuprP" class="hub mbd" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Analytics" title="Custo" height="844"><div data-render="cupr" data-device="phone"></div></fx-app></div></div>
+  </section>
   <section class="sc" id="mobile"><h2><span class="tag">P</span>Celular</h2>
     <p class="why">O padrão de Analytics no celular (padrões de interface, "Analytics no celular"): a faixa azul sólida com a busca, a folha da página por cima dela, o período que abre os filtros, 4 indicadores compactos em 2 por 2, um cartão de gráfico e no máximo mais um cartão. Os pilares ficam na barra flutuante no pé. Tocar num indicador abre a tela dele, com o mesmo cartão, um gráfico e as 3 linhas que mais pesam. Todas as páginas do Custo e de Ativos usam o mesmo padrão no celular.</p>
     <div class="states" data-for="mobD"><span class="sgl">Tela</span><button data-s="cres" aria-pressed="true">Custo Resumo</button><button data-s="vd" aria-pressed="false">Ponto de troca</button><button data-s="at" aria-pressed="false">Ativos Resumo</button><span class="sgl">Tocou num indicador</span><button data-s="kmdet" aria-pressed="false">Custo por km</button><button data-s="dispdet" aria-pressed="false">Disponibilidade</button></div>
@@ -80,13 +85,13 @@
   </section>
 </div>
 <script src="../_kit/kit.js"></script>
-<script src="../analytics-shared/mobd.js?v=md3"></script>
-<script src="../analytics-shared/mobd-custo.js?v=md2"></script>
+<script src="../analytics-shared/mobd.js?v=md4"></script>
+<script src="../analytics-shared/mobd-custo.js?v=md4"></script>
 <script src="../analytics-shared/mobd-ativos.js?v=md3"></script>
 <script src="../analytics-shared/card.js?v=s1218o"></script>
-<script src="../analytics-shared/hub.js?v=s1218t"></script>
+<script src="../analytics-shared/hub.js?v=s1218u"></script>
 <script src="../analytics-shared/charts.js?v=s1218o"></script>
-<script src="cu.js?v=cu78"></script>
+<script src="cu.js?v=cu80"></script>
 <script src="cu-metas.js?v=mt1"></script>
 </body>
 </html>
