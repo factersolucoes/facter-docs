@@ -132,7 +132,7 @@ const listW=sel=>{const R=rowsOf(sel),mx=R[0][4],c=CZ.find(x=>x.k===sel);
 const listP=sel=>{const R=rowsOf(sel).slice(0,6),mx=R[0][4],go=goOf(sel);
   return `<div class="isl p phc cu-osl"><b class="ph3">OS evitáveis</b><div class="pdchips">${chips(sel,1)}</div>${go?`<div class="cu-go">${go}</div>`:''}</div><div class="pdcds">${R.map(x=>`<div class="isl p pdcd" role="link" title="Abre a OS"><div class="pdct"><b>${x[1]}</b><span class="pddur">${MIL(x[4])}</span></div><span class="pdbar"><i style="width:${(x[4]/mx*100).toFixed(1)}%"></i></span><span class="pdcw">${x[2]}</span><span class="mut">${x[3]}</span><span class="mut">${x[0]} · ${x[5]}</span></div>`).join('')}</div>${more(sel)}`;};
 const REL=[['prevencao','Prevenção','31 ativos com preventiva vencida agora','a causa que mais pesa no evitável','kef'],['oficina','Oficina','Oficina Ribas responde por 4 dos 18 retrabalhos','onde o retrabalho acontece','bars'],['mudou','Custo · Por que subiu','Uso explica R$ 0,16 dos R$ 0,34 a mais por km','o resto da alta do não planejado','fall']];
-const head=()=>'';
+const head=ph=>ph?`<div class="flb">${I('caret-left','s16')}<span>Custo</span></div><h1 class="flh1 ph">O que era evitável</h1>`:`<div class="flhd"><div class="qcr pathcr"><span class="cb">Custo</span></div><h1 class="flh1">O que era evitável</h1></div>`;
 const EMPTY={vazio:{icon:'check-circle',title:'Nada do não planejado era evitável no período',hint:'Nenhuma OS não planejada tinha preventiva vencida, o mesmo serviço há pouco ou peça na garantia'},
   perm:{icon:'lock-simple',title:'O Custo mostra valores que você não pode ver',hint:'Peça a permissão "Ver custos" a quem administra a empresa'},
   erro:{icon:'cloud-x',title:'Não deu para carregar os números agora',hint:'Tente de novo em instantes, com os mesmos filtros',action:'<span class="btn">Tentar de novo</span>'}};
@@ -145,6 +145,5 @@ const phone=s=>{const sel=SEL[s]??null,top=`${head(1)}<div class="flfcs"><span c
   if(EMPTY[s])return `<div class="ph">${top}${FX.empty(EMPTY[s])}</div>`;
   return `<div class="ph">${top}${H.heroX({kpi:KPI,j:J1,side:SIDE})}<div class="isl p phc"><b class="ph3">Evitável por causa</b>${causes(sel,1)}</div>${listP(sel)}</div>`;};
 const SEL={ok:null,cor:'cor',ret:'ret',gar:'gar'};
-const MARK=`<i class="hubon" hidden data-k="custo" data-p="resumo" data-e="Custo" data-t="O que era evitável"></i><i class="phbk" hidden data-hash="cures"></i>`;
-FX.bind({cuev:(st,dev)=>MARK+(dev==='phone'?phone(st):web(st,SEL[st]??null))});
+FX.bind({cuev:(st,dev)=>mk('custo','resumo')+(dev==='phone'?phone(st):web(st,SEL[st]??null))});
 })();
