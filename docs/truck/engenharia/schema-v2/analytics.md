@@ -167,7 +167,7 @@ Plano de engenharia do pilar Custo, começando pelo Resumo do mockup aprovado (`
 | Segunda linha | Ativos que custam mais que o grupo | Custo por km 20% ou mais acima da média do mesmo tipo e faixa de idade; quantos de quantos e o valor a mais que a média do grupo |
 | Gráfico | Gasto por mês | 12 meses, cada mês em planejado e não planejado; a referência de cada mês é o orçamento do mês quando existe, senão o mesmo mês do ano anterior; o mês aberto compara os mesmos dias |
 | Clique no mês | OS não planejadas do mês | Total, contagem de OS, chips por tipo (Corretiva, Socorro, Retrabalho) com o valor, a mais cara primeiro, cursor |
-| Aviso embaixo do gráfico | Evitável do mês | Soma das OS não planejadas com uma causa evitável (abaixo), leva à página O que era evitável |
+| Aviso embaixo do gráfico | Evitável do mês | Soma das OS não planejadas com uma causa evitável (abaixo), leva à página Custo evitável |
 | Filtros | Período, unidade, tipo | Os mesmos de Ativos, com as contagens e as saídas do corte vazio; "Sem o custo de N transportadoras" quando alguma fica de fora (abaixo) |
 
 ### Fatos: o que já está gravado e o que falta

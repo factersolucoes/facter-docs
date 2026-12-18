@@ -56,3 +56,5 @@ fx-app.mbd .fx-navbar,fx-app.mbd .fx-mnav{display:none}fx-app.mbd .fx-status{bac
 .md-k.wide .md-dp{justify-self:start}.md-kl{overflow:hidden;text-overflow:ellipsis}
 .md-kl{display:block;white-space:normal;line-height:1.3;overflow:visible}.md-kl .ic{display:inline-block;vertical-align:-2px;margin-left:4px}
 .md-hbub{top:-1px;transform:none}
+.md-sh h2{white-space:normal;min-width:0;line-height:1.2}
+.md-per{flex:none}
