@@ -63,7 +63,7 @@ const LR={t:'Rever antes de trocar',r:'a mais no ano',rows:[['RVD7C02','Troca da
 const LM={t:'Manter',r:'a mais no ano',rows:[['TRC8A55','Cavalo de 11 anos','R$ 5 mil','2% acima do menor custo'],['TRB4C08','Carreta de 11 anos','R$ 4 mil','3% acima do menor custo'],['RDN2F19','Cavalo de 11 anos','R$ 3 mil','1% acima do menor custo'],['SUZ1D90','Cavalo de 10 anos','R$ 2 mil','1% acima do menor custo'],['VFL6B37','Cavalo de 10 anos','R$ 0','no menor custo']],more:'Ver os 645 ativos'};
 const BAND=`<div class="md-orc" role="img" aria-label="Os 6 primeiros de 15 na ordem de troca, até o orçamento de 2027"><span class="md-orcs">${Array.from({length:15},(_,i)=>`<i class="${i<6?'in':''}"></i>`).join('')}</span><span><span class="mut">6 primeiros</span> <b>R$ 3,55 mi</b> · <span class="mut">Economia</span> <b>R$ 324 mil</b></span></div>`;
 const cuvd=()=>({pil:'Custo',t:'Ponto de troca',per:PER,states:ST,order:['k3','band','list','chart'],band:BAND,k3:VDK('t'),list:TG(LT,0),chart:ECO,
-  alt:{rever:{k3:VDK('r'),list:TG(LR,0),band:null},manter:{k3:VDK('m'),list:TG(LM,1),band:null},semorc:{chart:ECO0,band:`<div class="md-note"><span><b>Veja a ordem de troca contra o orçamento de renovação</b> cadastrando o orçamento do ano</span><span class="lk" role="link">Cadastrar em Metas e alertas</span></div>`}}});
+  alt:{rever:{k3:VDK('r'),list:TG(LR,0),band:null},manter:{k3:VDK('m'),list:TG(LM,1),band:null},semorc:{chart:ECO0,band:`<div class="md-note"><span class="iv"><b>Veja a ordem de troca contra o orçamento</b><span class="mut">Cadastre o orçamento de renovação do ano</span></span><span class="lk" role="link">Cadastrar em Metas e alertas</span></div>`}}});
 /* tapped indicator: Custo por km */
 const kmdet=()=>({pil:'Custo',t:'Custo por km',per:PER,back:'Custo',order:['kpi1','chart','list'],kpi1:K_KM,chart:CH_KM,
   list:{t:'O que explica os R$ 0,18',r:'por km',rows:[['Preço','O mesmo consumo, pago mais caro','+R$ 0,08'],['Uso','Mais peças e horas a cada km','+R$ 0,06'],['Frota e km','Ativos mais velhos, com mais km rodados','+R$ 0,04']],more:'Ver a variação do custo por km'}});
@@ -74,7 +74,7 @@ const cupr=()=>{const {MOD,TL,MIL,LONA}=window.CUPR,SH={out:'Comprar de outro',n
       chart:{t:'Preço pago pela lona Fras-le 4707',hbar:{label:'Preço pago pela lona de freio por fornecedor',max:412,rows:m.item.rows.map(r=>[r[0],r[1],'R$ '+r[1]])}}};
     const keys=m.keys||['out','neg','cont'],sel=m.sel||(st==='negociar'?'neg':st==='contestar'?'cont':'out'),cur=keys.includes(sel)?sel:keys[0],t=m.tiles[cur];
     const top=m.rank.length>6?[...m.rank.slice(0,5),['Outros '+(m.rank.length-6+Number((m.rank[m.rank.length-1][0].match(/\d+/)||[1])[0])),m.rank.slice(5).reduce((x,r)=>x+r[1],0),'o']]:m.rank;
-    return {order:['kpi1','k3','list','chart'],note:m.nostd?['Veja quantas horas cada oficina cobra acima do tempo padrão','cadastrando o tempo padrão de cada serviço','Cadastrar o tempo padrão']:null,
+    return {order:['kpi1','k3','list','chart'],note:m.nostd?['Veja quantas horas cada oficina cobra acima do tempo padrão','Cadastre o tempo padrão de cada serviço','Cadastrar o tempo padrão']:null,
       kpi1:{l:'Pago acima da referência',ic:'receipt',v:'R$ '+m.tot,u:'mil',c:'em '+m.strip,tone:'bad'},
       k3:keys.length>1?keys.map(k=>({l:SH[k],v:MIL(m.tiles[k].v),s:m.tiles[k].n+' '+TL[k].u,tone:'tp',on:k===cur})):null,
       list:{t:TL[cur].n,r:'pago acima',rows:t.rows.map(a=>[a[0],(cur==='cont'?(m.nostd&&a[4]?a[4]:a[2]):(a[1]||a[2]))+window.CUTR.t5(a[0]),MIL(a[3])]),more:cur==='cont'?`Ver as ${t.n} oficinas`:`Ver as ${t.n} peças`},
@@ -89,7 +89,7 @@ const cues=()=>{const {MOD,TL,MIL,HR}=window.CUES,SH={pec:'Repor estoque',ofi:'C
     if(m.none)return {order:['kpi1'],kpi1:{l:'Horas esperando',ic:'hourglass-medium',v:'0',u:'h',c:'nenhum ativo parado esperando',tone:'ok'}};
     const cur=st==='oficina'?'ofi':st==='aprovacao'?'apr':'pec',t=m.t[cur],f=x=>m.nov?HR(x[3]):MIL(x[4]);
     const ix=m.nov?2:3,top=[...m.why.slice(0,5),['Outros motivos','o',m.why.slice(5).reduce((a,r)=>a+r[2],0),m.why.slice(5).reduce((a,r)=>a+r[3],0)]];
-    return {order:['kpi1','k3','list','chart'],note:m.nov?['Veja quanto a espera custa em reais','definindo o valor da hora parada de cada tipo','Definir em Metas e alertas']:null,
+    return {order:['kpi1','k3','list','chart'],note:m.nov?['Veja quanto a espera custa em reais','Defina o valor da hora parada de cada tipo','Definir em Metas e alertas']:null,
       kpi1:m.nov?{l:'Parados esperando',ic:'hourglass-medium',v:m.h.toLocaleString('pt-BR'),u:'h',c:`em ${m.n} paradas`,tone:'bad'}:{l:'Parados esperando',ic:'hourglass-medium',v:'R$ '+m.v,u:'mil',c:`em ${HR(m.h)} parados`,tone:'bad'},
       k3:['pec','ofi','apr'].map(k=>({l:SH[k],v:m.nov?HR(m.t[k].h):MIL(m.t[k].v),s:m.t[k].n+' '+TL[k].u,tone:'tp',on:k===cur})),
       list:{t:TL[cur].n,r:m.nov?'horas esperando':'custo da espera',rows:t.rows.map(x=>[x[0],(x[1]||x[2])+TGP(x[5]),f(x)]),more:t.more},
