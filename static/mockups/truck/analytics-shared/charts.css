@@ -13,7 +13,7 @@
 .cu-surk{background:var(--ac)}
 .lgd i.cu-lyk,.cu-lyk{display:inline-block;width:14px;height:0;border-radius:0;background:none;border-top:2px solid hsl(var(--foreground)/.62)}
 .lgd i.cu-refk,.cu-refk{display:inline-block;width:14px;height:0;border-radius:0;background:none;border-top:2px solid hsl(var(--foreground)/.62)}
-.chart .cu-tv.good{fill:hsl(var(--success-ink))}
+.chart .cu-tv.good{fill:hsl(var(--success-ink))}.chart .cu-tv.strong{font-weight:700}
 .chart .cu-refl.v{font-weight:600;fill:hsl(var(--foreground))}
 /* on the phone the reference of a legend always takes its own line */
 .fx-device.phone .lgd .lgref{flex-basis:100%}
