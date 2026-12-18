@@ -255,6 +255,19 @@ Hoje o custo vem só das OS desta organização. A transportadora que mantém a 
 
 Sem `cost.view` o pilar inteiro responde `403` com o código `COST_VIEW_REQUIRED` (a tela mostra "O Custo mostra valores que você não pode ver"). Escopo B no SQL, base fora do alcance `403 BASE_OUT_OF_SCOPE`, período inválido `422 INVALID_PERIOD`, igual a Ativos. As rotas entram no `RouteAccessAudit` e no `role-matrix`.
 
+### Feito (4.2.5, 17/12/2026)
+
+Módulo `modules/analytics/cost-summary` (domínio puro com teste, repositório Prisma no `AnalyticsUnitOfWork`, três casos de uso, um controller).
+
+- **Valores:** dinheiro sai como texto decimal com centavos (`"4095.50"`), nunca número com vírgula flutuante; custo por km com 2 casas.
+- **Fatos no lugar de `insights`:** a resposta traz os fatos de que as frases precisam (`unplannedRisingSince`, `avoidable` do último mês, `aboveGroup`, `costlessCarriers`, `forecast`), e a web monta o texto pela tradução. Nenhum texto sai da API.
+- **Orçamento:** só no corte da empresa inteira (sem unidade, tipo ou escopo de parceiros); com corte, a referência de cada mês é o ano anterior. Vale a versão vigente no fim do período; antes da primeira versão salva, vale a primeira (orçamento cadastrado em dezembro ainda planeja os meses anteriores). O mês aberto compara com o orçamento proporcional aos dias.
+- **Transportadora sem custo:** a origem vigente no último dia do mês (ou hoje, no mês aberto) vale para o mês inteiro, no gasto, nos km, na lista e nas saídas. Assim a coluna de um mês não mistura duas regras.
+- **Marcador de alta:** 3 ou mais meses seguidos, terminando no último, com não planejado acima do mesmo mês do ano anterior; `unplannedRisingSince` é o primeiro deles.
+- **Card do grupo:** ativo com km e ano de fabricação, em grupo (tipo + faixa de idade 0–2, 3–5, 6–8, 9+) de 2 ou mais; acima quando o custo por km passa de 1,2× o do grupo; `extra` é o que gastou além do custo por km do grupo.
+- **Lista do mês (`/unplanned`):** uma linha por OS, veículo e tipo, da mais cara para a mais barata; cursor `valor~OS~veículo~tipo`, limite até 100; chips por tipo só com os que têm valor; o mesmo mês do ano anterior (os mesmos dias, no mês aberto). Migration 0123 troca o índice da lista para levar a ordem inteira (`amount desc, work_order_id, vehicle_id, unplanned_kind`), sem sort.
+- **Testes:** `cost-summary.http.spec.ts` (números à mão: classes, orçamento × corte, lista e páginas, transportadora sem custo, saídas, 403 `COST_VIEW_REQUIRED`, `BASE_OUT_OF_SCOPE`, `INVALID_PERIOD`), `cost-summary-domain.spec.ts` (previsão, arredondamento, grupo, alta, orçamento até a data), `cost-summary.query-plans.spec.ts` (todas as consultas, com e sem transportadora sem custo) e `cost-summary.performance.spec.ts` (700 ativos, 2 anos, cache frio: p95 medido de ~76 ms no Resumo e ~26 ms na lista). As rotas estão no `role-matrix` e no `RouteAccessAudit` (só dinheiro).
+
 ### Testes e desempenho
 
 - Integração com números feitos à mão: classe de cada valor, mês que cruza o ano, OS aberta num mês e paga no outro, estorno de cobrança, pneu montado, transportadora sem custo, orçamento que muda no meio do ano, previsão sem ano anterior e com menos de 60 dias.
