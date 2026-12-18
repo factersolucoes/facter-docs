@@ -318,3 +318,5 @@ fx-app .fbar:has(.cu-covon){position:relative;z-index:40}
 .vd-orcr{white-space:nowrap}.vd-orcn{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.vd-orcn>.ic{color:hsl(var(--primary))}
 .vd-in{margin-left:8px;padding:1px 7px;border-radius:99px;background:hsl(var(--primary)/.09);color:hsl(var(--primary));font-size:11.5px;font-weight:500;vertical-align:1px}
 .vd-cut{display:flex;align-items:center;gap:10px;margin:8px 0 4px;font-size:12px;color:hsl(var(--muted-foreground))}.vd-cut::before,.vd-cut::after{content:"";flex:1;border-top:1px dashed hsl(var(--border))}
+.vd-orcr{white-space:normal;max-width:430px;text-align:right;line-height:1.4}
+.vd-orc.vd-orc4{grid-template-columns:auto minmax(0,1fr) auto auto;gap:24px}.vd-orcm{display:flex;flex-direction:column;gap:2px}.vd-orcm .mut{font-size:12.5px}.vd-orcm b{font-size:15px;white-space:nowrap}
