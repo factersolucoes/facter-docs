@@ -17,4 +17,3 @@
 .cu-bad{color:hsl(var(--danger-ink))}
 .phc>.mcs.cu-bad{display:block;margin:2px 0 6px}
 .cu-cap{margin:-6px 0 10px;font-size:13px;line-height:19px;color:hsl(var(--muted-foreground))}.cu-cap b{font-weight:600}.ph .cu-cap{margin:2px 0 6px}
-.ph .lgd.cu-lgd{flex-wrap:nowrap;column-gap:10px;font-size:12px}.ph .lgd.cu-lgd span{gap:5px;white-space:nowrap}
