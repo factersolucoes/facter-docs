@@ -41,4 +41,5 @@
 .cu-czt .mut{white-space:nowrap}
 .cu-czr{grid-template-columns:minmax(220px,300px) minmax(0,1fr) 150px 220px 16px}
 .ph .cu-osl .pdchips{margin:10px 0 0;padding-bottom:0;border-bottom:0}
-.cu-czr.cu-nt .cu-czt{display:none}
+.ph .cu-czr.cu-nt .cu-czt{display:none}
+.cu-osl .pddur{min-width:72px}.cu-osl .pdbar{width:96px}.cu-osl th.cu-cst{width:200px}
