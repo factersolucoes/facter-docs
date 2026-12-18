@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="../analytics-shared/hub.css?v=ix1217e">
 <link rel="stylesheet" href="../analytics-shared/fl.css?v=fl109">
 <link rel="stylesheet" href="../analytics-shared/card.css?v=cd7">
-<link rel="stylesheet" href="../analytics-shared/charts.css?v=ch1">
-<link rel="stylesheet" href="cu.css?v=cu20">
+<link rel="stylesheet" href="../analytics-shared/charts.css?v=ch3">
+<link rel="stylesheet" href="cu.css?v=cu21">
 </head>
 <body>
 <div class="page">
@@ -25,7 +25,7 @@
   </section>
 
   <section class="sc" id="resumo"><h2><span class="tag">R</span>Resumo</h2>
-    <p class="why">O Custo responde primeiro a pergunta do dinheiro: quanto já se gastou no ano, se cabe no orçamento e onde vai fechar. O número grande é o gasto do ano, com a previsão de fechamento. Ao lado, o orçamento quando a empresa cadastrou um, ou 2025 no mesmo período quando não. O gráfico principal mostra a distância acumulada até o orçamento (ou até 2025), com o que cada mês somou ou reduziu e a previsão até dezembro. O segundo divide cada mês em planejado e não planejado, porque o não planejado é onde se age, e clicar num mês lista as OS não planejadas dele. O custo por km fica na segunda linha, como eficiência, e leva à página Por que subiu. Mesmos componentes, espaçamento, tipos e cores de Ativos, estrutura própria.</p>
+    <p class="why">O Custo responde primeiro a pergunta do dinheiro: quanto já se gastou no ano, se cabe no orçamento e onde vai fechar. O número grande é o gasto do ano, e a frase embaixo dele diz onde o ano deve fechar. Ao lado, o orçamento quando a empresa cadastrou um, ou 2025 no mesmo período quando não. Um gráfico só, Gasto com manutenção por mês: cada mês dividido em planejado e não planejado, com um traço no mesmo mês de 2025 e, com orçamento, o orçamento do mês em degraus. Dezembro fica tracejado até o dia 17. Clicar num mês lista as OS não planejadas dele, como nas Paradas. O custo por km fica na segunda linha, como eficiência, e leva à página Por que subiu.</p>
     <p class="why"><b>Fatos usados.</b> Peças a preço congelado na data, horas da equipe pelo valor da hora na data, o valor cobrado pelas oficinas de fora e pelo socorro (o que o dono paga), km rodados do período, horas paradas esperando peça ou oficina vezes o custo da hora parada.</p>
     <div class="states" data-for="cures"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Sem orçamento</button><button data-s="orc" aria-pressed="false">Com orçamento</button><button data-s="mes" aria-pressed="false">Clicou em novembro</button><button data-s="orctip" aria-pressed="false">Dica de um mês</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading" aria-pressed="false">Carregando</button><button data-s="vazio" aria-pressed="false">Sem custo ainda</button><button data-s="perm" aria-pressed="false">Sem permissão de custo</button><button data-s="erro" aria-pressed="false">Erro</button></div>
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="curesW" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="2050"><div data-render="cures"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="curesP" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Analytics" title="Custo" height="2000"><div data-render="cures" data-device="phone"></div></fx-app></div></div>
@@ -34,8 +34,8 @@
   <section class="sc" id="decisoes"><h2><span class="tag">D</span>O que fica decidido</h2>
     <div class="why2"><div class="box" style="grid-column:1/-1"><ol>
       <li><b>O número grande é o gasto do ano,</b> com a previsão de fechamento. O custo por km fica na segunda linha, como eficiência, e leva a Por que subiu.</li>
-      <li><b>Sem orçamento, a comparação é com 2025.</b> Com orçamento, a distância até ele vem ao lado do número grande e no gráfico principal.</li>
-      <li><b>Planejado e não planejado em todo mês,</b> porque o não planejado é onde se age. Clicar num mês lista as OS não planejadas dele.</li>
+      <li><b>Sem orçamento, a comparação é com 2025.</b> Com orçamento, ele vem ao lado do número grande e, mês a mês, no gráfico.</li>
+      <li><b>Um gráfico só no Resumo: o gasto de cada mês,</b> dividido em planejado e não planejado, porque o não planejado é onde se age. O mesmo mês de 2025 é um traço e o orçamento do mês, quando existe, uma linha em degraus. Clicar num mês lista as OS não planejadas dele.</li><li><b>A previsão do fim do ano mora só na frase do número grande.</b> Nenhum gráfico repete a previsão.</li>
       <li><b>Custo é o que o dono paga.</b> Oficina de fora pelo valor cobrado, peça pelo preço congelado no dia, mão de obra pelo custo da hora no dia. Nada recalcula o passado.</li>
       <li><b>Sem a permissão de ver custos, o pilar inteiro fica fechado</b> com o motivo, porque todo número dele é custo.</li>
     </ol></div></div>
@@ -44,7 +44,7 @@
 <script src="../_kit/kit.js"></script>
 <script src="../analytics-shared/card.js?v=c1s"></script>
 <script src="../analytics-shared/hub.js?v=fl120"></script>
-<script src="../analytics-shared/charts.js?v=ch1"></script>
-<script src="cu.js?v=cu18"></script>
+<script src="../analytics-shared/charts.js?v=ch3"></script>
+<script src="cu.js?v=cu20"></script>
 </body>
 </html>

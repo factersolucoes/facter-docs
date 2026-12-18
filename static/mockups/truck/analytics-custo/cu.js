@@ -1,40 +1,30 @@
 /* Custo · resumo: Ativos quality (components, spacing, type, colors, states), its own structure.
-   The money question first: spent in the year against the budget, the gap to the reference and the monthly split between planned and not planned */
+   The money question first: spent in the year against the budget, the month split between planned and not planned, against 2025 and the budget */
 (()=>{
 const H=window.HUBX,{I,SP,sk,card,mk,ws,pageM,page,FB,fbar,chipsOf,pctx,heroX,mcard,qcM,pmr,pqs}=H;
 const MI=v=>'R$ '+v.toFixed(1).replace('.',',')+' mi',MI2=v=>'R$ '+v.toFixed(2).replace('.',',')+' mi';
 const MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],MESN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-/* demo money, in R$ mi; December runs to the 17th. Monthly sums give the cumulative */
+/* demo money, in R$ mi; December runs to the 17th. The months sum to the R$ 23,1 mi of the year */
 const P26=[0.76,0.77,0.78,0.76,0.77,0.78,0.77,0.76,0.75,0.76,0.77,0.47],S26=[1.22,1.24,1.19,1.15,1.12,1.10,1.16,1.19,1.27,1.36,1.39,0.81];
 const T26=P26.map((p,i)=>+(p+S26[i]).toFixed(2));
 const T25=[1.87,1.89,1.85,1.77,1.74,1.72,1.76,1.79,1.81,1.88,1.92,1.91],T25D17=1.05;
-const BUDGET=23.6,TODAY=11+17/31,FC=[23.9,24.5];
-const cum=a=>a.reduce((r,v)=>(r.push(+((r.length?r[r.length-1]:0)+v).toFixed(2)),r),[]);
-const C26=cum(T26),C25=cum(T25);
-/* the gap: how far the year runs from the reference (2025 or the budget), cumulative, with what each month added behind it */
-const REF=goal=>goal?MES.map((m,i)=>+(i===11?BUDGET/12*17/31:BUDGET/12).toFixed(3)):[...T25.slice(0,11),T25D17];
-const gapModel=goal=>{const r=REF(goal),d=T26.map((v,i)=>+(v-r[i]).toFixed(3)),cu=cum(d);const restRef=goal?BUDGET/12*14/31:T25[11]-T25D17;
-  return {r,d,cu,fc:[+(cu[11]+0.8-restRef).toFixed(2),+(cu[11]+1.4-restRef).toFixed(2)]};};
-const SGN=v=>(v<0?'− ':'+ ')+MI2(Math.abs(v));
-const gapChart=o=>{const m=gapModel(o.goal),ph=(o.w||1120)<600,f=v=>v.toFixed(1).replace('.',',');
-  return H.gapChart({w:o.w,h:o.h,d:m.d,cu:m.cu,fc:m.fc,open:11,lo:o.goal?-0.3:0,hi:o.goal?0.9:2.75,ticks:o.goal?[-0.3,0,0.3,0.6,0.9]:[0,0.5,1,1.5,2,2.5],
-    fmt:(t,ph)=>t===0?'0':(t>0?'+':'−')+(ph?'':'R$ ')+f(Math.abs(t))+(ph?'':' mi'),bands:[[0,3,'Chuva'],[9,12,'Chuva']],
-    end:`+R$ ${f(m.fc[0])} a ${f(m.fc[1])} mi no fim do ano`,colTitle:(i,v)=>`${MESN[i]}: ${SGN(v)}`,nowTitle:'Até 17 de dezembro',
-    pin:o.pin?{i:8,t:'Não planejado sobe desde setembro, com a chuva',tPh:'Não planejado sobe desde setembro'}:null,
-    tip:o.tip!=null?{i:o.tip,title:MESN[o.tip][0].toUpperCase()+MESN[o.tip].slice(1),lines:[`Gasto no mês ${MI2(T26[o.tip])}`,`${o.goal?'Orçamento do mês':'Mesmo mês de 2025'} ${MI2(m.r[o.tip])}`,`Diferença do mês ${SGN(m.d[o.tip])}`,`Acumulado ${SGN(m.cu[o.tip])}`]}:null});};
-/* the month split: planned at the base, not planned on top, a thin tick at the same months of 2025 */
-const split=(o={})=>H.stackCols({w:o.w,h:o.h,sel:o.sel,base:P26,top:T26,prev:T25,prevOpen:T25D17,open:11,max:2.5,ticks:[0,0.5,1,1.5,2,2.5],names:MESN,
+const BUDGET=23.6;
+const MREF=MES.map((m,i)=>+(BUDGET/12*(i===11?17/31:1)).toFixed(3));
+const CAP=i=>MESN[i][0].toUpperCase()+MESN[i].slice(1);
+/* the one chart: each month split in planned and not planned, the same month of 2025 as a tick, the monthly budget as steps */
+const split=(o={})=>H.stackCols({w:o.w,h:o.h,sel:o.sel,base:P26,top:T26,prev:T25,prevOpen:T25D17,open:11,openNote:'até o dia 17',max:2.5,ticks:[0,0.5,1,1.5,2,2.5],names:MESN,
+  ref:o.goal?MREF:null,refLabel:'Orçamento',pin:o.pin?{i:8,t:'Não planejado sobe desde setembro, com a chuva'}:null,
   fmt:(t,ph)=>ph?t.toFixed(1).replace('.',','):t?'R$ '+t.toFixed(1).replace('.',',')+' mi':'R$ 0',
-  prevTitle:(i,v)=>`${i===11?'1 a 17 de dezembro de 2025':MESN[i]+' de 2025'}: ${MI2(v)}`});
-const LGD_B=(goal,ph)=>`<div class="lgd">${ph?'':`<span><i class="lnk ac"></i>${goal?'Acima do orçamento':'Acima de 2025'}, acumulado</span>`}<span><i class="cu-conek"></i>Previsão</span><span><i class="cu-gk up"></i>${ph?'Somou':'Somou no mês'}</span><span><i class="cu-gk dn"></i>${ph?'Reduziu':'Reduziu no mês'}</span>${ph?'':`<span class="lgi">${SP}O que explica a variação</span>`}</div>`;
-const LGD_S=`<div class="lgd"><span><i class="cu-plank"></i>Planejado</span><span><i class="cu-surk"></i><b class="cu-surt">Não planejado</b></span><span><i class="cu-lyk"></i>2025</span></div>`;
-const burnCard=(goal,s)=>card(goal?'Acima do orçamento no acumulado':'Acima de 2025 no acumulado',LGD_B(goal)+gapChart({goal,pin:1,tip:s==='tip'?10:null}),{table:true});
+  prevTitle:(i,v)=>`${i===11?'1 a 17 de dezembro de 2025':MESN[i]+' de 2025'}: ${MI2(v)}`,
+  tip:o.tip!=null?{i:o.tip,title:o.tip===11?'1 a 17 de dezembro':CAP(o.tip),lines:[`Planejado ${MI2(P26[o.tip])}`,`Não planejado ${MI2(S26[o.tip])}`,`Total ${MI2(T26[o.tip])}`,`2025 ${MI2(o.tip===11?T25D17:T25[o.tip])}`,...(o.goal?[`Orçamento ${MI2(MREF[o.tip])}`]:[])]}:null});
+const LGD=(goal,ph)=>`<div class="lgd"><span><i class="cu-plank"></i>Planejado</span><span><i class="cu-surk"></i><b class="cu-surt">Não planejado</b></span><span><i class="cu-lyk"></i>2025</span>${goal?'<span><i class="cu-refk"></i>Orçamento</span>':''}${ph?'':`<span class="lgi">${SP}O que explica a variação</span>`}</div>`;
+const T_MES='Gasto com manutenção por mês';
 const NOV={sur:1.39,os:438,cz:[['Corretiva','R$ 0,98 mi'],['Socorro','R$ 0,24 mi'],['Retrabalho','R$ 0,17 mi']],
   rows:[['TLS2A80','Reparo de motor','OS 47702 · 10/11 · TransLeste',48.6],['EXP1F47','Reparo de motor','OS 47590 · 04/11 · Expresso Pantanal',41.3],['FPR9A14','Reparo de motor','OS 47911 · 18/11 · Frota própria',36.8],['RVD4A21','Socorro e guincho','OS 47688 · 09/11 · Rota Verde',24.9],['TRC9D20','Troca de cuíca e lona de freio','OS 47544 · 08/11 · TransCerrado',22.1]]};
 const mlist=(ph)=>{const mx=NOV.rows[0][3],clr=`<span class="mclrs"><span class="lk mclr" role="button" title="Esc">Ver o ano todo</span></span>`;
   return `<div class="isl p mlist on ${ph?'phc ph':'mB'}" style="--mx:${((10.5)/12).toFixed(4)}">${ph?'':'<i class="mcon"></i>'}<div class="ch"><div class="cht mlt"><h3>Não planejado em novembro</h3>${clr}</div></div><div class="dsbig"><div class="dsn"><b>${MI2(NOV.sur)}</b><span>em ${NOV.os} OS</span></div><p class="dssub"><span class="tnd">16% acima de novembro de 2025</span></p></div><div class="dshead"><div class="dscs"><span class="dsq on" role="button" aria-pressed="true">Todas</span>${NOV.cz.map(z=>`<span class="dsq" role="button" aria-pressed="false">${z[0]}<span class="dsh">${z[1]}</span></span>`).join('')}</div></div><div class="dsrks">${NOV.rows.map(r=>`<div class="dsrk" role="link" title="Abre a OS"><div class="dsrt"><b><span class="dspl">${r[0]}</span><span class="dsw">${r[1]}</span></b><span class="mut">${r[2]}</span></div><div class="dsrb"><span class="dsbt"><i style="width:${(r[3]/mx*100).toFixed(1)}%"></i></span><span class="dsbv">R$ ${r[3].toFixed(1).replace('.',',')} mil</span></div>${I('caret-right','s14')}</div>`).join('')}</div><div class="dsall"><span class="lk">Ver as ${NOV.os} OS não planejadas em novembro${I('caret-right','s12')}</span></div></div>`;};
 const EVIT=`<div class="cu-evit">${I('warning','s14')}<span><b>R$ 266 mil</b> do não planejado de dezembro era evitável</span><span class="lk">Ver o que era evitável${I('caret-right','s12')}</span></div>`;
-const splitCard=(s)=>card('Planejado e não planejado, mês a mês',LGD_S+split({sel:s==='mes'?10:null})+EVIT,{table:true});
+const splitCard=(goal,s)=>card(T_MES,LGD(goal)+split({h:300,goal,pin:1,sel:s==='mes'?10:null,tip:s==='tip'?10:null})+EVIT,{table:true});
 const FBY=fbar([['1º de janeiro a 17 de dezembro',1],['Todas as unidades'],['Todos os tipos']],{scope:'tudo'}).replace(/<span class="cov"[^>]*>([\s\S]*?)baseado em 7 de 9 transportadoras<\/span>/,'<span class="cov" title="Logística Sul e Cargas MS não concedem o custo por ativo">$1Sem o custo de 2 transportadoras</span>');
 const KPI={n:'Gasto com manutenção em 2026',v:'R$ 23,1',u:'mi',tr:['up','10% vs 2025','1º de janeiro a 17 de dezembro de 2025: R$ 21,0 mi','d'],def:'Peças, mão de obra, pneus, serviços externos e socorro. Dos parceiros entra o valor cobrado',alt:[]};
 const MROW=[{n:'Custo de manutenção por km em 2026',v:'R$ 3,12',tr:['up','6% vs 2025','1º de janeiro a 17 de dezembro de 2025: R$ 2,94','d'],j:['m','7,4 milhões de km rodados'],lk:['Ver por que subiu','x'],def:'Gasto com manutenção dividido pelos km rodados',alt:[]},
@@ -43,9 +33,9 @@ const O=goal=>({k:'custo',fb:FBY,kpi:{...KPI,s:goal?null:'Deve fechar o ano entr
   side:goal?{n:'Orçamento de 2026',v:'R$ 23,6 mi',bar:[['',231,1],['',5,0]],ss:['Sobram <b>R$ 0,5 mi</b> para os últimos 14 dias','<span class="cu-bad">R$ 0,4 mi acima do previsto até hoje</span>']}:{n:'2025 no mesmo período',v:'R$ 21,0 mi',s:'2025 fechou o ano em R$ 21,9 mi'},
   mrow:MROW,qlist:[['garantia','O que era evitável','Corretiva depois de preventiva vencida somou R$ 142 mil em dezembro'],['mudou','Por que subiu','Uso explica R$ 0,16 dos R$ 0,34 a mais por km'],['onde','Quem custa mais do que deveria','12% dos ativos somam 31% do custo'],['sap','O preço que eu pago','A mesma lona de freio sai R$ 87 mais cara num fornecedor']],
   et:'O custo aparece quando as primeiras OS tiverem peças e horas',eh:'Peças, horas da equipe e o valor cobrado pelos parceiros',ea:'Cadastrar o orçamento do ano',ei:'currency-circle-dollar',pt:'O Custo mostra valores que você não pode ver'});
-const web=(o,goal,s)=>ws(`${o.fb}<i class="ntm"></i><div class="mhero one">${heroX(o)}</div><div class="mrow2 two">${o.mrow.map(m=>mcard(m)).join('')}</div>${burnCard(goal,s)}${splitCard(s)}${s==='mes'?mlist(0):''}${qcM(o)}`);
-const phone=(o,goal,s)=>`<div class="ph">${pctx('custo','resumo').replace(/<\/div>$/,`<i class="pdiv"></i>${chipsOf(o.fb)}</div>`)}${heroX(o)}<div class="pml">${o.mrow.map(m=>pmr(m,1)).join('')}</div><div class="isl p phc"><b class="ph3">${goal?'Acima do orçamento no acumulado':'Acima de 2025 no acumulado'}</b>${LGD_B(goal,1)}<span class="mcs cu-bad">${goal?'+R$ 0,3 a 0,9 mi':'+R$ 2,0 a 2,6 mi'} no fim do ano</span>${gapChart({w:340,h:220,goal})}<div class="annn">${SP}<span>Não planejado sobe desde setembro</span></div></div><div class="isl p phc"><b class="ph3">Planejado e não planejado, mês a mês</b>${LGD_S}${split({w:340,h:200,sel:s==='mes'?10:null})}${EVIT}</div>${s==='mes'?mlist(1):''}${pqs('custo',[],q=>q,o.qlist)}</div>`;
-window.CUX={gapChart,split};
+const web=(o,goal,s)=>ws(`${o.fb}<i class="ntm"></i><div class="mhero one">${heroX(o)}</div><div class="mrow2 two">${o.mrow.map(m=>mcard(m)).join('')}</div>${splitCard(goal,s)}${s==='mes'?mlist(0):''}${qcM(o)}`);
+const phone=(o,goal,s)=>`<div class="ph">${pctx('custo','resumo').replace(/<\/div>$/,`<i class="pdiv"></i>${chipsOf(o.fb)}</div>`)}${heroX(o)}<div class="pml">${o.mrow.map(m=>pmr(m,1)).join('')}</div><div class="isl p phc"><b class="ph3">${T_MES}</b>${LGD(goal,1)}${split({w:340,h:220,goal,sel:s==='mes'?10:null})}<div class="annn">${SP}<span>Não planejado sobe desde setembro, com a chuva</span></div>${EVIT}</div>${s==='mes'?mlist(1):''}${pqs('custo',[],q=>q,o.qlist)}</div>`;
+window.CUX={split};
 FX.bind({cures:(st,dev)=>{const goal=/^orc/.test(st),s=st.replace(/^orc/,'')||'ok',o=O(goal);
   if(['loading','vazio','perm','erro'].includes(s))return mk('custo','resumo')+(dev==='phone'?(s==='loading'?`<div class="ph">${sk('100%',40,99)}${sk('100%',120,16)}${sk('100%',90,16)}${sk('100%',220,16)}</div>`:`<div class="ph">${page(s,null,o).replace(FB,'')}</div>`):pageM(s,o));
   return mk('custo','resumo')+(dev==='phone'?phone(o,goal,s):web(o,goal,s));}});
@@ -58,8 +48,7 @@ const BRL2=v=>'R$ '+v.toFixed(2).replace('.',',');
 const S26=[3.10,3.14,3.08,2.98,2.95,2.94,3.01,3.04,3.16,3.32,3.38,3.42],S25=[3.02,3.05,2.98,2.86,2.81,2.78,2.84,2.88,2.92,3.04,3.10,3.08];
 const W=640;
 const v1=()=>{const Y={min:2.7,max:3.5,ticks:[2.8,3.0,3.2,3.4]};return `<div class="lgd"><span><i class="lnk ac"></i>2026</span><span><i class="lnk n2"></i>2025</span><span class="lgi">${SP}O que explica a variação</span></div>`+annChart({endFmt:BRL2,...Y,fy:BRL2,s26:S26,s25:S25,lower:true,noRef:1,w:W,h:230,spanY:Y.min+0.03,pins:[{at:10,w:210,t:'<b>64</b> pneus a mais na chuva',ly:30}]});};
-const split=()=>`<div class="rtg"><div class="rtgh"><b>De 1 a 17 de dezembro, R$ 1,28 mi</b></div>${hbars([['Planejado',470,'R$ 470 mil · preventiva e revisões'],['Não planejado',810,'R$ 810 mil · corretiva, socorro e retrabalho',1]],{max:810,click:true})}<p class="cap">${I('warning','s14')}R$ 266 mil do não planejado era evitável</p></div>`;
-const v0=()=>window.CUX.gapChart({w:W,h:230,goal:1,pin:0})+split();
+const v0=()=>`<div class="rtgh"><b>Gasto com manutenção por mês</b></div>`+window.CUX.split({w:W,h:230,goal:1})+`<p class="cap">${I('warning','s14')}R$ 266 mil do não planejado de dezembro era evitável</p>`;
 const v2=()=>hbars([['Corretiva depois de preventiva vencida',142,'R$ 142 mil · 27 OS',1],['Retrabalho, pago duas vezes',96,'R$ 96 mil · 18 OS',1],['Peça na garantia sem acionar',28,'R$ 28 mil · 7 itens',1]],{max:142,click:true});
 const v3=()=>`<div class="rtwf">${bridge({w:W,h:230,min:2.9,max:3.5,ticks:[2.9,3.1,3.3,3.5],fy:BRL2,from:3.08,fromL:'Dez 2025',fromV:'R$ 3,08',toL:'Dez 2026',toV:'R$ 3,42',steps:[['Preço',.14,'0,14'],['Volume',.16,'0,16'],['Frota e km',.04,'0,04']]})}</div>`;
 const grp=(t,avg,rows)=>`<div class="rtg"><div class="rtgh"><b>${t}</b><span class="mut">média ${BRL2(avg)} por km</span></div>${hbars(rows.map(r=>[r[0],r[1],`${BRL2(r[1])} · ${r[2]}`,r[3]]),{max:4.6,goal:avg,click:true})}</div>`;
@@ -71,7 +60,7 @@ const v6=()=>`<div class="lgd"><span><i class="bandk"></i>Faixa normal</span><sp
 const v7=()=>hbars([['Esperando peça',4070,'4.070 h · lona de freio 2.390 h',1],['Esperando oficina de fora',1910,'1.910 h'],['Esperando aprovação',1320,'1.320 h'],['Esperando box',830,'830 h']],{click:true})+`<div class="rtinv">${I('currency-circle-dollar','s16')}<span>Com o custo do dia parado, as horas viram R$</span><span class="lk">Cadastrar em Metas e alertas${I('caret-right','s12')}</span></div>`;
 const ROWS=[
   {n:'R',p:'Resumo',q:'Quanto gasto, está subindo, o ano fecha no orçamento?',a:'<b>R$ 23,1 mi</b> com manutenção até 17 de dezembro, <b>10%</b> acima de 2025, e deve fechar o ano entre R$ 23,9 e 24,5 mi, <b>1% a 4%</b> acima do orçamento. Em dezembro, <b>R$ 810 mil</b> foi não planejado, e <b>R$ 266 mil</b> dele era evitável.',v:v0,
-    why:'O número grande é o gasto do ano com a previsão de fechamento. O gráfico principal mostra a distância acumulada até o orçamento (ou até 2025), com o que cada mês somou. Embaixo, cada mês dividido em planejado e não planejado, porque o não planejado é onde se age.',
+    why:'O número grande é o gasto do ano, e a frase embaixo diz onde o ano deve fechar. Um gráfico só: o gasto de cada mês dividido em planejado e não planejado, com o mesmo mês de 2025 e, quando a empresa cadastrou, o orçamento do mês. Clicar num mês lista as OS não planejadas dele.',
     go:'"Ver o que era evitável" abre a página 1. O custo por km leva à página 2.',not:'Não abre as causas nem os ativos.'},
   {n:1,p:'O que era evitável',from:'Do não planejado, o que dava para evitar?',q:'Quanto do não planejado eu podia ter evitado?',a:'<b>R$ 266 mil</b> de 1 a 17 de dezembro: <b>R$ 142 mil</b> em corretiva depois de preventiva vencida e <b>R$ 96 mil</b> em retrabalho pago duas vezes.',v:v2,
     why:'Uma barra por causa, em R$ e com a contagem, da maior para a menor: as partes somam os R$ 266 mil. Fatos: preventiva vencida na abertura da OS (migration 0115), retrabalho e garantia dos itens com série. <b>Falta gravar:</b> o vínculo da pane na estrada com o sinal que já estava aberto (checklist ou preventiva). Até lá, a pane na estrada fica fora.',
