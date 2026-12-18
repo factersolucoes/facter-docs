@@ -2,76 +2,49 @@
 <html lang="pt-BR" data-icons="local">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Custo · resumo e por ativo</title>
+<title>Analytics · Custo</title>
 <link rel="stylesheet" href="../_kit/kit.css">
-<link rel="stylesheet" href="../analytics-ativos-fluxos/hub.css?v=ix1217d">
-<link rel="stylesheet" href="../analytics-ativos-fluxos/fl.css?v=fl99">
-<link rel="stylesheet" href="cu.css?v=cu3">
+<link rel="stylesheet" href="../analytics-shared/hub.css?v=ix1217e">
+<link rel="stylesheet" href="../analytics-shared/fl.css?v=fl109">
+<link rel="stylesheet" href="../analytics-shared/card.css?v=cd7">
+<link rel="stylesheet" href="../analytics-shared/charts.css?v=ch1">
+<link rel="stylesheet" href="cu.css?v=cu20">
 </head>
 <body>
 <div class="page">
   <div class="lead">
-    <h1>Custo · resumo e por ativo</h1>
-    <p>O pilar Custo responde <b>onde está o dinheiro e se o mês fecha no orçamento</b>, com a mesma casca, filtros, cartões e gráficos de Ativos. Os números batem com Ativos e com a Ficha: 668 ativos, 1 a 13 de dezembro, o SUZ4E21 a R$ 4,10 por km em 12 meses contra a média de todos os ativos de R$ 3,13.</p>
-    <div class="meta"><span>Em revisão · 17/12/2026</span><span>Notebook 1440 e 1232, celular 390</span><span>Só tokens do tema Truck, claro e escuro</span></div>
-    <nav class="toc"><a href="#resumo"><b>R</b>Custo</a><a href="#por-a"><b>A</b>Por ativo · grupos</a><a href="#por-b"><b>B</b>Por ativo · pontos</a><a href="#lista"><b>L</b>Custo por ativo</a><a href="#planilha"><b>X</b>Planilha</a><a href="#decisoes"><b>D</b>O que fica decidido</a></nav>
+    <h1>Analytics · Custo</h1>
+    <p>O pilar Custo responde <b>quanto a manutenção custa, se o ano fecha no orçamento e onde agir</b>. Primeiro o roteiro, uma página por pergunta, depois o Resumo. Montado com as mesmas peças de Ativos (casca, filtros, cartões, gráficos e estados, em <code>analytics-shared</code>). Números da empresa de demonstração do Truck: R$ 23,1 mi de 1º de janeiro a 17 de dezembro, 10% acima de 2025, fechando o ano entre R$ 23,9 e 24,5 mi contra o orçamento de R$ 23,6 mi.</p>
+    <div class="meta"><span>Em revisão · 17/12/2026</span><span>Notebook 1440 e celular 390</span><span>Só tokens do tema Truck, claro e escuro</span></div>
+    <nav class="toc"><a href="#roteiro"><b>C</b>Roteiro</a><a href="#resumo"><b>R</b>Resumo</a><a href="#decisoes"><b>D</b>O que fica decidido</a></nav>
   </div>
 
-  <section class="sc" id="resumo"><h2><span class="tag">R</span>Custo · resumo, a entrada</h2>
-    <p class="why"><b>Por quê.</b> O gestor abre o Custo para saber quanto a manutenção está custando por km, contra o mesmo período de 2025 e contra a meta quando a empresa cadastrou uma, e se dezembro vai caber no orçamento. O número grande é o custo por km, porque o total cresce com a frota e com os km rodados. À direita, a previsão do mês. Embaixo, um cartão por pergunta: quanto custou, quanto custou esperar e quais ativos fogem do próprio grupo. O resumo explica a distância em R$ por km, parte por parte, somando o total. Clicar num mês mostra as OS dele. Composição e onde concentra fecham a página, cada cartão levando à página que explica.</p>
-    <p class="why"><b>Sem orçamento</b> (o padrão até a empresa cadastrar em Metas e alertas): a comparação é com 2025 e a tela não fala de orçamento, só oferece o cadastro na previsão. <b>Com orçamento</b>: a meta por km julga o número grande e aparece no gráfico, e a previsão do mês ganha a barra contra o orçamento. O resumo da tela troca de comparação junto.</p>
-    <p class="why"><b>Fatos usados.</b> Peças pela baixa com o preço congelado no dia, mão de obra pelas sessões de trabalho vezes o custo do cargo no dia, serviço externo pelo valor que a oficina de fora cobrou (ADR-011), socorro pelo chamado, pneus pela movimentação com custo. Km pelas leituras de hodômetro. Custo da espera pelas pausas esperando peça ou oficina vezes a hora parada de cada tipo. Previsão: custo até hoje mais a média diária dos últimos 30 dias nos dias que faltam.</p>
-    <div class="states" data-for="cures"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Sem orçamento</button><button data-s="orc" aria-pressed="false">Com orçamento</button><button data-s="aberto" aria-pressed="false">Resumo do topo aberto</button><button data-s="mes" aria-pressed="false">Clicou em novembro</button><button data-s="mesorc" aria-pressed="false">Novembro, com orçamento</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading" aria-pressed="false">Carregando</button><button data-s="vazio" aria-pressed="false">Vazio</button><button data-s="poucos" aria-pressed="false">Poucos casos</button><button data-s="perm" aria-pressed="false">Sem permissão de custo</button><button data-s="erro" aria-pressed="false">Erro</button><span class="br"></span><span class="sgl">Sem resultado</span><button data-s="semres" aria-pressed="false">Unidade sem o tipo</button><button data-s="semdia" aria-pressed="false">Primeiro dia do mês</button></div>
-    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="curesW" class="hub" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="2350"><div data-render="cures"></div></fx-app></div><div class="dv full"><div class="devlabel">Notebook · 1232</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="curesN" class="hub" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1232" height="2500"><div data-render="cures"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="curesP" class="hub" device="phone" section="none" console eyebrow="Analytics" title="Custo" height="3300"><div data-render="cures" data-device="phone"></div></fx-app></div></div>
+  <section class="sc" id="roteiro"><h2><span class="tag">C</span>O roteiro, antes das telas</h2>
+    <p class="why">O pilar de Custo como uma história: cada página responde a pergunta que a anterior deixa, com uma frase que responde, o visual escolhido pela pergunta, para onde leva e o que deixa para as outras. Nenhum número aparece em duas páginas, a não ser o que liga uma à outra (os R$ 0,34 do resumo abrem a ponte). Os visuais são os componentes de Ativos, desenhados pequenos. Aprovado o roteiro, cada página é montada com os mesmos componentes do Resumo de Ativos.</p>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="curtW" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="2900"><div data-render="curt"></div></fx-app></div></div>
   </section>
 
-  <section class="sc" id="por-a"><h2><span class="tag">A</span>Por ativo, unidade e transportadora · direção A, grupos que se comparam</h2>
-    <p class="why"><b>Por quê.</b> Custo por km só se compara entre ativos parecidos: um rodotrem de 9 anos sempre custa mais que um cavalo de 3. Por isso o ranking vem em grupos de mesmo tipo e faixa de idade, cada um com a própria média tracejada, e só os grupos que têm ativo fora da curva aparecem. O SUZ4E21 está 16% acima da média dos rodotrens de 8 anos ou mais (R$ 3,52), e 31% acima da média de todos os ativos (R$ 3,13), como diz a Ficha. Por unidade e por transportadora, cada linha se mede contra o esperado para a frota dela, com o mesmo tipo e idade, para a Rota Verde não parecer cara só por ter rodotrem velho. Cada linha abre a Ficha do ativo, e o rodapé leva à lista inteira.</p>
-    <p class="why"><b>Fatos usados.</b> Os mesmos do resumo, em 12 meses até hoje (o filtro já vem escolhido, como na Ficha), mais tipo e ano de fabricação do ativo, unidade e transportadora na data de cada OS.</p>
-    <div class="states" data-for="cupa"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Por ativo</button><button data-s="menu" aria-pressed="false">Agrupar por, aberto</button><button data-s="u" aria-pressed="false">Por unidade</button><button data-s="tr" aria-pressed="false">Por transportadora</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading" aria-pressed="false">Carregando</button><button data-s="poucos" aria-pressed="false">Poucos casos</button><button data-s="perm" aria-pressed="false">Sem permissão de custo</button><button data-s="semres" aria-pressed="false">Sem resultado</button><button data-s="erro" aria-pressed="false">Erro</button></div>
-    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cupaW" class="hub" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="2000"><div data-render="cupa"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cupaP" class="hub" device="phone" section="none" console eyebrow="Analytics" title="Custo" height="2600"><div data-render="cupa" data-device="phone"></div></fx-app></div></div>
-  </section>
-
-  <section class="sc" id="por-b"><h2><span class="tag">B</span>Por ativo, unidade e transportadora · direção B, a curva da idade</h2>
-    <p class="why"><b>Por quê.</b> Em vez de grupos, um ponto por ativo: a idade no eixo de baixo, o custo por km no de cima, um painel para cavalos e outro para rodotrens e carretas, porque não se comparam. O tracejado é a média do mesmo tipo em cada idade. Fica em vermelho só o ativo 25% ou mais acima dela, e os mais distantes levam a placa. A dica de um ponto diz o ativo, o valor e a distância da média da idade dele. Embaixo, a lista dos que estão acima do grupo, da maior distância para a menor, cada linha abrindo a Ficha. Mostra de uma vez como o custo cresce com a idade, e quem foge da curva. Em troca, pede um "Como ler" e não serve para achar um ativo pela placa.</p>
-    <div class="states" data-for="cupb"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Pontos por idade</button><button data-s="tip" aria-pressed="false">Dica no SUZ4E21</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading" aria-pressed="false">Carregando</button><button data-s="perm" aria-pressed="false">Sem permissão de custo</button><button data-s="semres" aria-pressed="false">Sem resultado</button></div>
-    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cupbW" class="hub" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="2000"><div data-render="cupb"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cupbP" class="hub" device="phone" section="none" console eyebrow="Analytics" title="Custo" height="2500"><div data-render="cupb" data-device="phone"></div></fx-app></div></div>
-  </section>
-
-  <section class="sc" id="lista"><h2><span class="tag">L</span>Custo por ativo · a lista inteira</h2>
-    <p class="why">Como chegar: "Ver os 668 ativos" no rodapé da página, nas duas direções. O título fica só na barra do topo. No cartão, o custo de manutenção em número grande e leve, com uma linha discreta: ativos e custo por km. Os chips (Todos, Acima do grupo, Dentro do grupo, Abaixo do grupo) ficam numa linha só, com a contagem em cinza, e Exportar planilha à direita. A tabela tem Ativo, Unidade, Transportadora, Km, Custo, Custo por km com a barra fina e a seta da ordem, e Contra o grupo. Filtrada por uma transportadora só, a coluna Transportadora sai. A próxima página chega no scroll, com "Carregando mais ativos" e os pontos. No celular, um cartão por ativo. Cada linha abre a Ficha do ativo.</p>
-    <div class="states" data-for="culi"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Todos</button><button data-s="acima" aria-pressed="false">Acima do grupo</button><button data-s="rv" aria-pressed="false">Só a Rota Verde</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading" aria-pressed="false">Carregando</button><button data-s="perm" aria-pressed="false">Sem permissão de custo</button><button data-s="erro" aria-pressed="false">Erro</button></div>
-    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="culiW" class="hub" device="web" section="none" console eyebrow="Custo" title="Custo por ativo" width="1440" height="1250"><div data-render="culi"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="culiP" class="hub" device="phone" section="none" console eyebrow="Custo" title="Custo por ativo" height="2000"><div data-render="culi" data-device="phone"></div></fx-app></div></div>
-  </section>
-
-  <section class="sc" id="planilha"><h2><span class="tag">X</span>Exportar planilha</h2>
-    <p class="why">Sai do servidor, com os filtros da tela, na mesma ordem das colunas. A primeira linha diz empresa, período, filtros e quando foi gerada. Valores como número e moeda, uma linha por ativo, cabeçalho travado com filtro, e a aba "Como ler" com a definição de cada coluna. Quem não tem a permissão de custo não vê o botão.</p>
-    <div class="xls"><div class="xtabs"><span class="on">Custo por ativo</span><span>Como ler</span></div><table>
-      <tr class="ctx"><td colspan="8">Suzano · 14/12/2025 a 13/12/2026 · Própria e parceiros · Todas as unidades · Todos os tipos · gerada em 17/12/2026 às 14:32</td></tr>
-      <tr><th>Ativo</th><th>Tipo</th><th>Unidade</th><th>Transportadora</th><th class="r">Km</th><th class="r">Custo de manutenção (R$)</th><th class="r">Custo por km (R$)</th><th class="r">Contra o grupo</th></tr>
-      <tr><td>RVD4A21</td><td>Rodotrem 2016</td><td>Água Clara</td><td>Rota Verde</td><td class="r">58.200</td><td class="r">256.600,00</td><td class="r">4,41</td><td class="r">25%</td></tr>
-      <tr><td>RDN4A10</td><td>Cavalo 2017</td><td>Selvíria</td><td>Rodo Norte</td><td class="r">96.400</td><td class="r">406.800,00</td><td class="r">4,22</td><td class="r">26%</td></tr>
-      <tr><td>SUZ4E21</td><td>Rodotrem 2017</td><td>Água Clara</td><td>Rota Verde</td><td class="r">62.300</td><td class="r">255.400,00</td><td class="r">4,10</td><td class="r">16%</td></tr>
-    </table></div>
+  <section class="sc" id="resumo"><h2><span class="tag">R</span>Resumo</h2>
+    <p class="why">O Custo responde primeiro a pergunta do dinheiro: quanto já se gastou no ano, se cabe no orçamento e onde vai fechar. O número grande é o gasto do ano, com a previsão de fechamento. Ao lado, o orçamento quando a empresa cadastrou um, ou 2025 no mesmo período quando não. O gráfico principal mostra a distância acumulada até o orçamento (ou até 2025), com o que cada mês somou ou reduziu e a previsão até dezembro. O segundo divide cada mês em planejado e não planejado, porque o não planejado é onde se age, e clicar num mês lista as OS não planejadas dele. O custo por km fica na segunda linha, como eficiência, e leva à página Por que subiu. Mesmos componentes, espaçamento, tipos e cores de Ativos, estrutura própria.</p>
+    <p class="why"><b>Fatos usados.</b> Peças a preço congelado na data, horas da equipe pelo valor da hora na data, o valor cobrado pelas oficinas de fora e pelo socorro (o que o dono paga), km rodados do período, horas paradas esperando peça ou oficina vezes o custo da hora parada.</p>
+    <div class="states" data-for="cures"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Sem orçamento</button><button data-s="orc" aria-pressed="false">Com orçamento</button><button data-s="mes" aria-pressed="false">Clicou em novembro</button><button data-s="orctip" aria-pressed="false">Dica de um mês</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading" aria-pressed="false">Carregando</button><button data-s="vazio" aria-pressed="false">Sem custo ainda</button><button data-s="perm" aria-pressed="false">Sem permissão de custo</button><button data-s="erro" aria-pressed="false">Erro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="curesW" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="2050"><div data-render="cures"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="curesP" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Analytics" title="Custo" height="2000"><div data-render="cures" data-device="phone"></div></fx-app></div></div>
   </section>
 
   <section class="sc" id="decisoes"><h2><span class="tag">D</span>O que fica decidido</h2>
     <div class="why2"><div class="box" style="grid-column:1/-1"><ol>
-      <li><b>O número grande é o custo de manutenção por km.</b> O total em R$ fica num cartão menor, porque cresce com a frota e os km. A previsão do mês mora à direita do número grande.</li>
-      <li><b>Sem orçamento, nada de orçamento na tela.</b> A comparação é com os mesmos dias de 2025, e a previsão oferece o cadastro em Metas e alertas. Com orçamento, a meta por km julga o número e a previsão ganha a barra contra o orçamento.</li>
-      <li><b>Custo é o que o dono paga.</b> Oficina de fora entra pelo valor cobrado, peça pelo preço congelado no dia, mão de obra pelo custo do cargo no dia. Nada recalcula o passado.</li>
-      <li><b>Comparar ativo só com o próprio grupo:</b> mesmo tipo e faixa de idade. Unidade e transportadora se medem contra o esperado para a frota delas.</li>
-      <li><b>Sem a permissão "Ver custos", o pilar inteiro fica fechado</b> com o motivo, porque todo número dele é custo. A hora de cada pessoa não aparece no Custo, então a permissão de ver o custo da hora não muda nada aqui.</li>
-      <li><b>Rateio ainda não existe:</b> uma linha discreta embaixo das listas por ativo diz que custos compartilhados não entram. Sai quando o rateio entrar.</li>
-      <li><b>"Unidade", como em Ativos,</b> no lugar de "base", para a mesma palavra valer em filtro, lista, Ficha e planilha.</li>
+      <li><b>O número grande é o gasto do ano,</b> com a previsão de fechamento. O custo por km fica na segunda linha, como eficiência, e leva a Por que subiu.</li>
+      <li><b>Sem orçamento, a comparação é com 2025.</b> Com orçamento, a distância até ele vem ao lado do número grande e no gráfico principal.</li>
+      <li><b>Planejado e não planejado em todo mês,</b> porque o não planejado é onde se age. Clicar num mês lista as OS não planejadas dele.</li>
+      <li><b>Custo é o que o dono paga.</b> Oficina de fora pelo valor cobrado, peça pelo preço congelado no dia, mão de obra pelo custo da hora no dia. Nada recalcula o passado.</li>
+      <li><b>Sem a permissão de ver custos, o pilar inteiro fica fechado</b> com o motivo, porque todo número dele é custo.</li>
     </ol></div></div>
   </section>
 </div>
 <script src="../_kit/kit.js"></script>
-<script src="cu.js?v=cu2"></script>
+<script src="../analytics-shared/card.js?v=c1s"></script>
+<script src="../analytics-shared/hub.js?v=fl120"></script>
+<script src="../analytics-shared/charts.js?v=ch1"></script>
+<script src="cu.js?v=cu18"></script>
 </body>
 </html>

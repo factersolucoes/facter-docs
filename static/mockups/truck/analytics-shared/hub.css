@@ -849,6 +849,8 @@ fx-app.hub :is(h3,h4,b,span,p,div){text-wrap:pretty}
 .ht i{background:var(--n3)}.hbr.emph .ht i{background:var(--ac)}.ht i.w,.hbr.emph .ht i.w{background:var(--n1)}
 .dark .ht i{background:var(--n3)}
 .chart .wf-tot{fill:var(--n1)}.chart .wf-up{fill:var(--ac)}.chart .wf-dn{fill:var(--n3)}
+/* a bridge step is colored by the meaning of the indicator: what moves it the wrong way is danger, what helps is success */
+.chart .wf-bad{fill:hsl(var(--danger))}.chart .wf-good{fill:hsl(var(--success))}
 .lgd .wfk-tot{background:var(--n1)}.lgd .wfk-up{background:var(--ac)}.lgd .wfk-dn{background:var(--n3)}
 .bt .me.good,.lgd .mek.good{background:hsl(var(--success-ink))}.bt .me.bad,.lgd .mek.bad{background:hsl(var(--danger-ink))}
 .hv .tn{display:inline-flex;align-items:center;gap:4px}.hv .tn.d{color:hsl(var(--danger-ink))}.hv .tn.w{color:hsl(var(--warning-ink))}

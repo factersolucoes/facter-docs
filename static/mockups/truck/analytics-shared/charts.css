@@ -1,0 +1,14 @@
+/* gapChart and stackCols: forecast cone, base and top parts, the year-before tick, monthly gaps */
+.chart .cu-cone{fill:hsl(var(--primary)/.1)}
+.chart .cu-plan{fill:hsl(var(--primary)/.22)}.chart .cu-sur{fill:hsl(var(--danger)/.42)}
+.chart .cu-ly{stroke:hsl(var(--foreground)/.7);stroke-width:2}
+.chart .cu-col{cursor:pointer}.chart .cu-col.open .cu-plan,.chart .cu-col.open .cu-sur{fill-opacity:.55;stroke:hsl(var(--muted-foreground));stroke-dasharray:3 3;stroke-width:1}
+.chart .cu-col.dim{opacity:.45}.chart .cu-col:hover .cu-sur{fill:hsl(var(--danger)/.6)}
+.cu-conek{display:inline-block;width:14px;height:10px;border-radius:3px;background:hsl(var(--primary)/.14)}
+.cu-plank,.cu-surk{display:inline-block;width:10px;height:10px;border-radius:3px;background:hsl(var(--primary)/.22)}.cu-surk{background:hsl(var(--danger)/.42)}
+.cu-lyk{display:inline-block;width:12px;height:2px;background:hsl(var(--foreground)/.7)}
+.lgd i.cu-lyk{width:12px;height:2px;border-radius:0}
+.chart .cu-gap{fill:hsl(var(--danger)/.1)}
+.chart .cu-gc.up{fill:hsl(var(--danger)/.28)}.chart .cu-gc.dn{fill:hsl(var(--success)/.35)}.chart .cu-gc.open{fill-opacity:.5}
+.chart .cu-zero{stroke:hsl(var(--foreground)/.45)}
+.cu-gk{display:inline-block;width:6px;height:12px;border-radius:2px;background:hsl(var(--danger)/.28)}.cu-gk.dn{background:hsl(var(--success)/.35)}

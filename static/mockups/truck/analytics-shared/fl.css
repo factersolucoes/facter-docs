@@ -1430,3 +1430,4 @@ html.navm .page{display:none}
 
 /* the insight sentence is text in the bar, not the chart tooltip .tt above */
 .sgt b.tt{position:static;z-index:auto;min-width:0;max-width:none;padding:0;border-radius:0;background:none;box-shadow:none;font:400 14px/20px Inter,system-ui,sans-serif;pointer-events:auto}
+.dsrk .dsbv{white-space:nowrap}

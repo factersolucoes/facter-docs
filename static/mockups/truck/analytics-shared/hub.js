@@ -272,7 +272,7 @@ const bridge=(o)=>{const W=o.w||1120,H=o.h||250,pl=64,pb=34,pt=16,n=o.steps.leng
   const y=v=>pt+(H-pt-pb)*(1-(v-o.min)/(o.max-o.min));let g=o.ticks.map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${o.fy(t)}</text>`).join('');
   const bar=(i,a,b,cls,lab,val)=>{const x=pl+cw*i+(cw-bw)/2,t=Math.min(y(a),y(b)),h=Math.abs(y(a)-y(b));g+=`<rect class="${cls}" x="${x}" y="${t}" width="${bw}" height="${Math.max(2,h)}" rx="3"/><text class="ax" x="${x+bw/2}" y="${H-12}" text-anchor="middle">${lab}</text><text class="bv" x="${x+bw/2}" y="${t-6}" text-anchor="middle">${val}</text>`;return x;};
   bar(0,o.min,o.from,'wf-tot',o.fromL,o.fromV);let acc=o.from;
-  o.steps.forEach((s,i)=>{const x=bar(i+1,acc,acc+s[1],s[1]>0?'wf-up':'wf-dn',s[0],(s[1]>0?'+ ':'− ')+s[2]);g+=`<line class="wf-c" x1="${x-(cw-bw)/2-bw/2+bw}" x2="${x}" y1="${y(acc)}" y2="${y(acc)}"/>`;acc+=s[1];});
+  o.steps.forEach((s,i)=>{const x=bar(i+1,acc,acc+s[1],(s[1]>0?'wf-up':'wf-dn')+((s[1]>0)!==!!o.higherBetter?' wf-bad':' wf-good'),s[0],(s[1]>0?'+ ':'− ')+s[2]);g+=`<line class="wf-c" x1="${x-(cw-bw)/2-bw/2+bw}" x2="${x}" y1="${y(acc)}" y2="${y(acc)}"/>`;acc+=s[1];});
   bar(n-1,o.min,acc,'wf-tot',o.toL,o.toV);
   return `<svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg>`;};
 /* decomposition tree: the heaviest branch opens level by level */
@@ -925,10 +925,10 @@ const annIsCol=t=>{try{return localStorage.getItem(ANN_KEY(t))==='1';}catch(e){r
 let ANN_FORCE=null;
 const annMark=(t,stem,fo,cx,cy,force)=>{const st=force||ANN_FORCE||(annIsCol(t)?'col':'');return `<g class="annm ${st}" data-ann="${ANN_KEY(t).replace(/"/g,'&quot;')}">${stem}${fo}<foreignObject class="annc" x="${cx-14}" y="${cy-14}" width="28" height="28"><span class="annchip" role="button" tabindex="0" aria-label="Abrir: ${t.replace(/<[^>]+>/g,'')}" title="${t.replace(/<[^>]+>/g,'')}">${I('sparkle','s14')}</span></foreignObject></g>`;};
 const annChart=(o={})=>{const W=o.w||1120,H=o.h||260,pl=linePl({w:W,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',','))}),pb=26,pt=12,min=o.min??2.6,max=o.max??3.4,A=o.s26||C26;
-  const x=i=>pl+(W-pl-prOf({w:W,endFmt:o.endFmt,series:[{v:A},{v:o.s25||C25}],ref:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refAt:o.refAt,refPos:o.refPos}))*i/11,y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
+  const x=i=>pl+(W-pl-prOf({w:W,endFmt:o.endFmt,series:[{v:A},{v:o.s25||C25}],ref:o.noRef?null:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refAt:o.refAt,refPos:o.refPos}))*i/11,y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
   const avoid=[];(o.pins||[]).forEach(p=>{const px=x(p.at),py=y(A[p.at]),lx=p.lx??px-p.w-16,ly=p.ly??pt+30;const pw=Math.min(p.w,labelW(p.t,6.8)+36);avoid.push({r:[lx+p.w-pw,ly+2,lx+p.w,ly+26]},[[px,py-6],[lx+p.w,ly+14]]);});
   (o.spans||[]).forEach(s=>{const x0=x(s.a),x1=x(s.b),yy=y(o.spanY??2.7),lx=s.lx??x1-s.w,sw=Math.min(s.w,labelW(s.t,6.8)+36);avoid.push({r:[lx+s.w-sw,yy-32,lx+s.w,yy-8]});if(!s.nb)avoid.push({r:[x0,yy-5,x1,yy]});});
-  const svg=lineM(o.cats||M12,null,{lower:o.lower??(o.ref==null),avoid,endFmt:o.endFmt,w:W,h:H,min,max,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',',')),series:[{v:A,c:'ac'},{v:o.s25||C25,c:o.endFmt?'n2 prev':'n2'}],ref:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refPos:o.refPos,refAt:o.refAt,refDy:o.refDy,bands:o.bands===false?[]:RAIN,every:o.every,brush:o.brush});
+  const svg=lineM(o.cats||M12,null,{lower:o.lower??(o.ref==null),avoid,endFmt:o.endFmt,w:W,h:H,min,max,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',',')),series:[{v:A,c:'ac'},{v:o.s25||C25,c:o.endFmt?'n2 prev':'n2'}],ref:o.noRef?null:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refPos:o.refPos,refAt:o.refAt,refDy:o.refDy,bands:o.bands===false?[]:RAIN,every:o.every,brush:o.brush});
   let a='';
   (o.pins||[]).forEach(p=>{const px=x(p.at),py=y(A[p.at]),lx=p.lx??px-p.w-16,ly=p.ly??pt+30;
     a+=annMark(p.t,`<line class="annl" pathLength="1" x1="${px}" y1="${py-6}" x2="${lx+p.w}" y2="${ly+14}"/><circle class="annp" cx="${px}" cy="${py}" r="5"/>`,annFO(lx,ly,p.w,p.t,'end'+(p.hl?' hl':'')),lx+p.w,ly+14,o.annSt);});
@@ -951,12 +951,12 @@ const quietPh=(n,hi)=>`<div class="youl ph"><span class="lk ${hi?'hi':''}">${n} 
 /* pillar summary model (approved on Custo): summary strip, compact hero with a side card, small cards, the chart against 2025,
    what needs attention as sentence-first cards, the quiet line and the pages to go deeper */
 const cardM=(o,x={})=>mcard({...o.kpi,sp:null,j:o.j},1,x.mh);
-const sideM=o=>{const d=o.side,t=d.bar?d.bar.reduce((a,b)=>a+b[1],0):0;return `<div class="hxr"><span class="mcn">${d.n}</span><b class="hxv">${d.v}</b>${d.bar?`<div class="hxb">${d.bar.map((b,k)=>`<i class="s${k} ${b[2]?'ac':''}" style="width:${(b[1]/t*100).toFixed(1)}%"></i>`).join('')}</div><div class="hxl">${d.bar.map((b,k)=>`<span><i class="s${k} ${b[2]?'ac':''}"></i><b>${b[1]}</b> ${b[0]}</span>`).join('')}</div>`:''}${d.s?`<span class="mcs">${d.s}</span>`:''}</div>`;};
+const sideM=o=>{const d=o.side,t=d.bar?d.bar.reduce((a,b)=>a+b[1],0):0;return `<div class="hxr"><span class="mcn">${d.n}</span><b class="hxv">${d.v}</b>${d.bar?`<div class="hxb">${d.bar.map((b,k)=>`<i class="s${k} ${b[2]?'ac':''}" style="width:${(b[1]/t*100).toFixed(1)}%"></i>`).join('')}</div>${d.bar.some(b=>b[0])?`<div class="hxl">${d.bar.map((b,k)=>`<span><i class="s${k} ${b[2]?'ac':''}"></i><b>${b[3]??b[1]}</b> ${b[0]}</span>`).join('')}</div>`:''}${(d.ss||[]).map(x=>`<span class="mcs">${x}</span>`).join('')}`:''}${d.s?`<span class="mcs">${d.s}</span>`:''}</div>`;};
 const heroX=(o,x={})=>mcard({...o.kpi,sp:null,j:o.j},1,x.mh).replace(/^<div class="mc ([^"]*)"/,'<div class="mc hx $1"').replace(/<\/div>$/,sideM(o)+'</div>');
 const quietL=(xs,ph)=>`<div class="youl ${ph?'ph':''}">${xs.map(x=>`<span class="lk">${x}${I('caret-right','s12')}</span>`).join(ph?'':'<span class="dot">·</span>')}</div>`;
 const qcM=(o)=>{const P=PIL(o.k),orig=P.qs;P.qs=o.qlist||orig.filter(q=>!o.qskip.includes(q[0])).map(o.qfix||(q=>q));const h=qcards(o.k,HOVQ===o.k);P.qs=orig;return h;};
 /* the Ativos needs-attention block is in backlog (17/12): the summary goes without it, like the code with its flag off */
-const ATT_OFF=o=>o.k==='ativos';
+const ATT_OFF=o=>o.k==='ativos'||o.noAtt;
 const attM=(o,s)=>ATT_OFF(o)?'':`<div class="yous"><div class="ath"><h3>Precisa de atenção</h3></div>${s==='nada'?YOUE:`<div class="you2 ${o.exc.length===2?'two':''}">${o.exc.map(c=>exc(c)).join('')}</div>`}${quietL(o.quiet)}</div>`;
 const sumM=(o,s)=>ws(`${s==='selecao'&&o.fbSel?o.fbSel:o.fb}<i class="ntm"></i><div class="mhero one">${heroX(o,{mh:s==='hover'})}</div><div class="mrow2 ${o.mrow.length===2?'two':''}">${o.mrow.map(m=>mcard(m)).join('')}</div>${sgc({...o.rs,open:s==='aberto'})}${o.chartW(s)}${attM(o,s)}${qcM(o)}`);
 const skM=fb=>ws(`${fb}<div class="sgc sk"><div class="sgh"><span class="sgi"></span><div class="sgt"><i class="skv" style="width:55%"></i><i class="skv sm" style="width:25%"></i></div></div></div><div class="mhero">${mcard0({n:'',sk:1},1)}<div class="mproj">${sk(150,14)}${sk(220,30)}${sk(170,12)}</div></div><div class="mrow2">${[0,1,2].map(()=>mcard0({n:'',sk:1})).join('')}</div><div class="isl p">${sk(380,18)}<div style="height:16px"></div>${sk('100%',250,12)}</div><div class="you2 two">${[0,1].map(()=>`<div class="cd-card sk"><div class="cd-top">${sk('80%',16)}${sk(110,34)}${sk('60%',12)}</div><div class="cd-ft">${sk(90,12)}${sk(150,30,99)}</div></div>`).join('')}</div>`);
@@ -2111,6 +2111,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 setTimeout(decorate,50);
 let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{decorate();busy=false;});}).observe(document.documentElement,{childList:true,subtree:true});
+/* the same builders for the other pillars' sections (cu.js): reuse, never restyle */
+window.HUBX={I,SP,sk,card,hbars,bridge,bench,line,annChart,niceY,mk,ws,page,pageM,phM,phChart,FB,AV_FB,M12,fbar,chipsOf,pctx,heroX,mcard,qcM,pmr,pqs,annMark,annFO,labelW};
 })();
 
 /* phone: the sticky month line shows only after the list title scrolls out of view */

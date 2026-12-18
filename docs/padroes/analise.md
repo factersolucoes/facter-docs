@@ -69,8 +69,8 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
   Onde já está: Ativos · fluxos, Reserva por unidade, Faltas no período, Ativos ociosos e Ativos acima da idade.
 - **Gráfico que troca de contexto por uma dimensão usa um chip de seleção na linha do título,** igual aos chips do filtro do topo ("Cavalo ⌄"), à direita do título. O menu lista as opções que a empresa tem, com a contagem que importa em cinza à direita ("23 acima") e a marca na ativa; a contagem mora no menu, não no chip. A cor de alerta fica nos dados. Dentro do cartão, o chip tem borda de 1px (a borda do tema, sem sombra), com a mesma altura e o mesmo raio dos chips do topo, e o hover em fundo cinza: no cartão branco some o contraste da faixa de filtros. No celular, o mesmo chip ao lado do título. Se o filtro do topo já escolheu a dimensão, o chip some. Onde já está: Ativos · fluxos, Idade e renovação.
 - **Linha de uma altura só:** a placa e o tipo na mesma linha, o tipo em cinza depois da placa.
-- **Custo por km de um ativo só se compara com o próprio grupo** → o ranking de ativos vem em grupos de mesmo tipo e faixa de idade, cada um com a média tracejada dele, e unidade ou transportadora se medem contra o esperado para a frota delas (a média de cada grupo pesada pelos km dela) → um rodotrem de 9 anos sempre custa mais que um cavalo de 3, e a média geral faz parecer cara quem só tem frota velha → mockup `analytics-custo` (Por ativo, unidade e transportadora).
-- **Sem orçamento ou meta cadastrada, a tela não fala deles** → a comparação passa a ser com os mesmos dias do ano anterior, o valor do fim do gráfico pinta pela direção contra o ano anterior, e o lugar da referência oferece o cadastro uma vez ("Sem orçamento cadastrado · Cadastrar em Metas e alertas") → julgar contra um número que não existe inventa a régua → mockup `analytics-custo` (resumo, sem e com orçamento).
+- **Custo por km de um ativo só se compara com o próprio grupo** → o ranking de ativos vem em grupos de mesmo tipo e faixa de idade, cada um com a média tracejada dele, e unidade ou transportadora se medem contra o esperado para a frota delas (a média de cada grupo pesada pelos km dela) → um rodotrem de 9 anos sempre custa mais que um cavalo de 3, e a média geral faz parecer cara quem só tem frota velha → mockup `analytics-custo` (roteiro, Quem custa mais do que deveria).
+- **Sem orçamento ou meta cadastrada, a tela não fala deles** → a comparação passa a ser com os mesmos dias do ano anterior, o valor do fim do gráfico pinta pela direção contra o ano anterior → julgar contra um número que não existe inventa a régua → mockup `analytics-custo` (Resumo, sem e com orçamento).
 
 ## 3. Onde agir
 
@@ -364,6 +364,8 @@ Valem as regras de [Copy](./copy.md), com atenção a estas:
 ## 13. Antes de mostrar uma página de pilar
 
 Lista curta para passar em **cada estado** de um resumo ou página de pilar. O detalhe está nas seções indicadas.
+
+- **Cada pilar no próprio mockup, com as peças de um lugar só** → `static/mockups/truck/analytics-<pilar>/` com o conteúdo do pilar, carregando casca, filtros, cartões, estados e gráficos de `analytics-shared/`; gráfico novo nasce em `analytics-shared/charts.js`, não no pilar → um pilar dentro do mockup de outro confunde quem revisa, e peça copiada diverge → `analytics-ativos-fluxos` e `analytics-custo`.
 
 **Fluxo**
 - Resumo: uma pergunta por linha, um número grande e leve com sujeito, período e comparação ([§4](#4-número-grande-indicador)). Cada bloco leva à página dele, e o link diz o destino.

@@ -1,6 +1,6 @@
 /* "Por quê?" from an attention card, and the effect of a decision: the approved frames, numbers of the Truck demo company */
 (function(){
-const ICONS=new URL('icons/',document.currentScript.src).href;
+const ICONS=new URL('../analytics-shared/icons/',document.currentScript.src).href;
 const I=(n,c='s16')=>`<span class="ic ${c}" style="--i:url(${ICONS}${n}.svg)"></span>`;
 const sk=(w,h,r)=>`<span class="skl" style="width:${typeof w==='number'?w+'px':w};height:${h}px;${r?`border-radius:${r}px`:''}"></span>`;
 const MK=`<i class="hubon" hidden data-k="ativos" data-p="resumo" data-e="Analytics" data-t="Ativos"></i>`;
