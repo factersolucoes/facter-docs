@@ -738,3 +738,53 @@ const B=st=>{const k=st.replace(/open$/,''),[d,pil]=SCR[k]||SCR.cres,i=/open$/.t
   return `<div class="mb">${pills(pil)}${chips(d.per,d.fr)}${bpage(i+1,k==='vd'?3:4,p[0],p[1],p[2],p[3],p[4])}</div>`;};
 FX.bind({mobA:(st)=>A(st),mobB:(st)=>B(st)});
 })();
+/* Direction D: the reference structure in our brand. Solid primary band with search, a sheet with a 2x2 of compact indicators,
+   one chart card, one card of guided questions and a floating pillar nav */
+(()=>{
+const {I}=window.HUBX;
+const LOGO=`<svg width="14" viewBox="0 0 207 304" aria-hidden="true"><path fill="currentColor" d="M25.8384 196.911L15.4739 183.729C-10.7189 150.411 0.44781 101.422 38.4895 82.7344L206.266 0.307297V34.2396C206.266 60.1875 191.448 83.8698 168.12 95.2396L56.578 149.594C48.4634 153.547 41.3489 159.344 35.9791 166.609C30.5936 173.901 25.9582 183.906 26.3176 196.526C29.9947 193.609 34.0624 191.026 38.4843 188.854L206.26 106.432V140.359C206.26 166.313 191.437 189.995 168.109 201.365L56.578 255.708C48.4634 259.667 41.3489 265.464 35.9791 272.724C30.4426 280.224 25.6978 290.578 26.3593 303.693L15.4739 289.854C-7.54698 260.568 -1.72407 219.193 25.8384 196.911ZM134.818 266.526L206.208 303.724L206.187 210.802L134.953 246.661C126.828 250.755 126.755 262.323 134.818 266.526Z"/></svg>`;
+const band=()=>`<div class="md-band"><span class="md-logo">${LOGO}</span><span class="md-search">${I('magnifying-glass','s16')}<span>Buscar ativo, peça, pneu ou parceiro</span></span><span class="md-bell">${I('bell','s18')}<i></i></span><span class="md-me">RL</span></div>`;
+const NAVP=[['Ativos','truck'],['Custo','currency-circle-dollar'],['Prevenção','calendar-check'],['Peças','package'],['Parceiros','users-three']];
+const nav=on=>`<nav class="md-nav">${NAVP.map(([l,i])=>l===on?`<span class="md-ni on">${I(i,'s18')}<b>${l}</b></span>`:`<span class="md-ni" aria-label="${l}">${I(i,'s20')}</span>`).join('')}</nav>`;
+const pill=(t,tone,dir)=>`<span class="md-dp ${tone}">${t}${dir?I(dir==='up'?'arrow-up-right':'arrow-down-right','s12'):''}</span>`;
+const kpi=k=>`<div class="md-k" role="button"><span class="md-kic ${k.tone}">${I(k.ic,'s16')}</span><span class="md-kl">${k.l}${I('info','s12')}</span><b class="md-kv">${k.v}${k.u?`<small>${k.u}</small>`:''}</b><span class="md-kc">${k.c}</span>${pill(k.p,k.pt||k.tone,k.dir)}</div>`;
+const head=(t,per)=>`<div class="md-sh"><h2>${t}</h2><span class="md-per" role="button">${I('calendar-blank','s14')}${per}${I('caret-down','s12')}</span></div>`;
+const ctl=t=>`<span class="md-ctl" role="button">${t}${I('caret-down','s12')}</span>`;
+const mini=(l,v,tone,d)=>`<span class="md-mm"><span class="mut">${l}</span><b>${v}</b>${d?`<span class="md-md ${tone}"><i></i>${d}</span>`:''}</span>`;
+/* compact line chart: at most 3 y ticks, month labels, flat soft fill, one tapped point with a value bubble */
+const chart=o=>{const W=326,H=196,L=40,R=8,T=14,B=26,x=i=>L+(W-L-R)*i/(o.cats.length-1),y=v=>T+(H-T-B)*(1-(v-o.min)/(o.max-o.min)),pt=(s,i)=>`${x(i).toFixed(1)},${y(s[i]).toFixed(1)}`,path=s=>s.map((v,i)=>(i?'L':'M')+pt(s,i)).join('');
+  const fill=o.fill==='under'?`${path(o.a)}L${x(o.a.length-1).toFixed(1)},${y(o.min)}L${x(0)},${y(o.min)}Z`:o.fill==='between'?`${path(o.a)}${o.b.map((v,i)=>'L'+pt(o.b,o.b.length-1-i)).join('').replace(/L([\d.]+,[\d.]+)/g,(m)=>m)}Z`:'';
+  const fb=o.fill==='between'?`${path(o.a)}${o.b.slice().reverse().map((v,j)=>'L'+pt(o.b,o.b.length-1-j)).join('')}Z`:fill;
+  const m=o.tap,mx=x(m),my=y(o.a[m]);
+  return `<svg class="md-ch" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${o.label}">${o.ticks.map(t=>`<text class="md-yt" x="0" y="${(y(t[0])+4).toFixed(1)}">${t[1]}</text><line class="md-yl" x1="${L}" x2="${W-R}" y1="${y(t[0]).toFixed(1)}" y2="${y(t[0]).toFixed(1)}"/>`).join('')}
+  ${o.ref!=null?`<line class="md-ref" x1="${L}" x2="${W-R}" y1="${y(o.ref).toFixed(1)}" y2="${y(o.ref).toFixed(1)}"/>`:''}<path class="md-fill ${o.ftone||''}" d="${fb}"/>${o.b?`<path class="md-l2" d="${path(o.b)}"/>`:''}<path class="md-l1" d="${path(o.a)}"/>
+  <line class="md-mk" x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${T}" y2="${H-B}"/><circle class="md-pt" cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="4.5"/>
+  <g transform="translate(${Math.min(Math.max(mx,L+o.bw/2),W-R-o.bw/2).toFixed(1)},${(my-16).toFixed(1)})"><rect class="md-bub" x="${-o.bw/2}" y="-12" width="${o.bw}" height="22" rx="11"/><text class="md-bt" y="3" text-anchor="middle">${o.bubble}</text></g>
+  ${o.cats.map((c,i)=>c?`<text class="md-xt" x="${x(i).toFixed(1)}" y="${H-6}" text-anchor="middle">${c}</text>`:'').join('')}</svg>`;};
+const ccard=(t,ctls,minis,ch,lgd)=>`<div class="md-c"><div class="md-ct"><b>${t}</b><span class="md-ctls">${ctls.map(ctl).join('')}</span></div><div class="md-mms">${minis.join('')}</div>${ch}<div class="md-lg">${lgd}</div></div>`;
+const more=(t,rows)=>`<div class="md-c md-q"><b class="md-qt">${t}</b>${rows.map(r=>`<div class="md-qr" role="link"><span><b>${r[0]}</b><span class="mut">${r[1]}</span></span>${I('caret-right','s14')}</div>`).join('')}</div>`;
+const page=(on,inner)=>`<div class="md">${band()}<div class="md-sheet">${inner}</div>${nav(on)}</div>`;
+const LG=(a,b)=>`<span><i class="md-lgl"></i>${a}</span><span><i class="md-lgl n2"></i>${b}</span>`;
+const S={
+ cres:()=>page('Custo',head('Custo','1º jan a 17 dez')+`<div class="md-kg">${[
+   {l:'Gasto no ano',ic:'currency-circle-dollar',v:'R$ 23,1',u:'mi',c:'+R$ 2,1 mi vs 2025',p:'+10%',tone:'bad',dir:'up'},
+   {l:'Custo por km',ic:'road-horizon',v:'R$ 3,12',c:'+R$ 0,18 vs 2025',p:'+6%',tone:'bad',dir:'up'},
+   {l:'Evitável',ic:'warning',v:'R$ 266',u:'mil',c:'33% do não planejado',p:'Dezembro',tone:'wn',pt:'m'},
+   {l:'Acima do grupo',ic:'truck',v:'41',u:'ativos',c:'R$ 1,8 mi a mais no ano',p:'6% da frota',tone:'wn'}].map(kpi).join('')}</div>`
+   +ccard('Gasto por mês',['6 meses','Gasto'],[mini('Novembro','R$ 2,25 mi','bad','+17%'),mini('Dez até o dia 17','R$ 1,27 mi','bad','+21%')],
+     chart({label:'Gasto por mês, 2026 e 2025',cats:['Jun','Jul','Ago','Set','Out','Nov'],a:[1.79,1.84,1.86,1.98,2.12,2.25],b:[1.72,1.76,1.79,1.81,1.88,1.92],min:1.6,max:2.4,ticks:[[1.6,'R$ 1,6'],[2.0,'R$ 2,0'],[2.4,'R$ 2,4']],fill:'between',tap:5,bubble:'R$ 2,25 mi · +17%',bw:118}),LG('2026','2025'))
+   +more('Para entender melhor',[['O que era evitável','Corretiva depois de preventiva vencida somou R$ 142 mil em dezembro'],['Por que subiu','Preço explica R$ 0,08 dos R$ 0,18 a mais por km'],['Quem custa mais do que deveria','12% dos ativos somam 31% do custo']])),
+ vd:()=>page('Custo',head('Manter ou trocar','1º jan a 17 dez')+`<div class="md-k3">${[['Trocar','15','R$ 560 mil',1,'dg'],['Rever','8','R$ 180 mil',0,'wn'],['Manter','645','no menor custo',0,'ok']].map(d=>`<div class="md-k3i ${d[3]?'on':''}" role="button" aria-pressed="${!!d[3]}"><span class="md-k3l"><i class="md-dot ${d[4]}"></i>${d[0]}</span><b>${d[1]}</b><span class="mut">${d[2]}</span></div>`).join('')}</div>`
+   +`<div class="md-c md-list"><div class="md-ct"><b>Ativos para trocar</b><span class="mut">a mais no ano</span></div>${[['EXP1F47','Rodotrem · 11 anos · Expresso Pantanal','R$ 75 mil'],['RDN4A10','Cavalo · 11 anos · Rodo Norte','R$ 68 mil'],['RVD4A21','Rodotrem · 10 anos · Rota Verde','R$ 67 mil'],['TRB7D43','Carreta · 11 anos · Trans Ribas','R$ 41 mil'],['TLS2A80','Cavalo · 10 anos · TransLeste','R$ 38 mil']].map(r=>`<div class="md-lr" role="link"><span><b>${r[0]}</b><span class="mut">${r[1]}</span></span><b class="md-lv">${r[2]}</b></div>`).join('')}<span class="lk md-all" role="link">Ver os 15 ativos${I('caret-right','s12')}</span></div>`
+   +ccard('Economia estimada com a troca',[],[mini('5 primeiros','R$ 289 mil','ok','52%'),mini('Todos os 15','R$ 560 mil')],
+     chart({label:'Economia acumulada na ordem de troca',cats:['1','','','','5','','','','','10','','','','','15'],a:[75,143,210,251,289,324,358,389,419,448,477,503,525,544,560],min:0,max:600,ticks:[[0,'0'],[300,'300 mil'],[600,'600 mil']],fill:'under',tap:4,bubble:'R$ 289 mil · 52%',bw:116}),'<span class="mut">Ativos na ordem de troca</span>')),
+ at:()=>page('Ativos',head('Ativos','1 a 13 dez')+`<div class="md-kg">${[
+   {l:'Disponibilidade',ic:'gauge',v:'91,4',u:'%',c:'era 92,2% em 2025',p:'−0,8 p.p.',tone:'bad',dir:'down'},
+   {l:'Km por ativo',ic:'road-horizon',v:'8.900',u:'km',c:'−280 km vs 2025',p:'−3%',tone:'bad',dir:'down'},
+   {l:'Km entre falhas',ic:'wrench',v:'18.400',u:'km',c:'+1.100 km vs 2025',p:'+6%',tone:'ok',dir:'up'},
+   {l:'Idade média',ic:'calendar-blank',v:'6,1',u:'anos',c:'era 5,8 anos em 2025',p:'+5%',tone:'bad',dir:'up'}].map(kpi).join('')}</div>`
+   +ccard('Disponibilidade por mês',['6 meses'],[mini('Dezembro','91,4%','bad','−1,6 p.p. da meta'),mini('Meta','93%')],
+     chart({label:'Disponibilidade por mês contra a meta de 93%',cats:['Jul','Ago','Set','Out','Nov','Dez'],a:[94.1,93.8,93.5,92.6,91.9,91.4],b:[93.9,93.6,93.4,92.9,92.3,92.2],min:90,max:96,ticks:[[90,'90%'],[93,'93%'],[96,'96%']],ref:93,fill:'under',ftone:'soft',tap:5,bubble:'91,4%',bw:56}),LG('2026','2025')+'<span><i class="md-lgr"></i>Meta 93%</span>')
+   +more('Para entender melhor',[['Disponibilidade por transportadora','Rota Verde em 88,2%, a mais baixa entre as transportadoras'],['Idade e renovação','Cavalos de 2016 e 2017 param o dobro dos mais novos'],['Confiabilidade','Freio dos rodotrens 2017 lidera as panes']]))};
+FX.bind({mobD:st=>(S[st]||S.cres)()});
+})();

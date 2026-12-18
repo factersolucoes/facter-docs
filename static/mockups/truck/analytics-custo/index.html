@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../analytics-shared/fl.css?v=s1218o">
 <link rel="stylesheet" href="../analytics-shared/card.css?v=s1218o">
 <link rel="stylesheet" href="../analytics-shared/charts.css?v=s1218o">
-<link rel="stylesheet" href="cu.css?v=cu65">
+<link rel="stylesheet" href="cu.css?v=cu66">
 </head>
 <body>
 <div class="page">
@@ -16,7 +16,7 @@
     <h1>Analytics · Custo</h1>
     <p>O pilar Custo responde <b>quanto a manutenção custa, se o ano fecha no orçamento e onde agir</b>. Primeiro o roteiro, uma página por pergunta, depois o Resumo. Montado com as mesmas peças de Ativos (casca, filtros, cartões, gráficos e estados, em <code>analytics-shared</code>). Números da empresa de demonstração do Truck: R$ 23,1 mi de 1º de janeiro a 17 de dezembro, 10% acima de 2025, fechando o ano entre R$ 23,9 e 24,5 mi contra o orçamento de R$ 23,6 mi.</p>
     <div class="meta"><span>Em revisão · 17/12/2026</span><span>Notebook 1440 e celular 390</span><span>Só tokens do tema Truck, claro e escuro</span></div>
-    <nav class="toc"><a href="#roteiro"><b>C</b>Roteiro</a><a href="#resumo"><b>R</b>Resumo</a><a href="#evitavel"><b>1</b>O que era evitável</a><a href="#subiu"><b>2</b>Por que subiu</a><a href="#onde"><b>3</b>Quem custa mais</a><a href="#reparar"><b>4</b>Manter ou trocar</a><a href="#mobile"><b>P</b>Celular · duas direções</a><a href="#metas"><b>M</b>Metas e alertas</a><a href="#decisoes"><b>D</b>O que fica decidido</a></nav>
+    <nav class="toc"><a href="#roteiro"><b>C</b>Roteiro</a><a href="#resumo"><b>R</b>Resumo</a><a href="#evitavel"><b>1</b>O que era evitável</a><a href="#subiu"><b>2</b>Por que subiu</a><a href="#onde"><b>3</b>Quem custa mais</a><a href="#reparar"><b>4</b>Manter ou trocar</a><a href="#mobile"><b>P</b>Celular</a><a href="#metas"><b>M</b>Metas e alertas</a><a href="#decisoes"><b>D</b>O que fica decidido</a></nav>
   </div>
 
   <section class="sc" id="roteiro"><h2><span class="tag">C</span>O roteiro, antes das telas</h2>
@@ -56,11 +56,15 @@
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cuvdW" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="2050"><div data-render="cuvd"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cuvdP" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Analytics" title="Custo" height="1900"><div data-render="cuvd" data-device="phone"></div></fx-app></div></div>
   </section>
 
-  <section class="sc" id="mobile"><h2><span class="tag">P</span>Celular · duas direções</h2>
-    <p class="why">O celular hoje é a página do notebook espremida numa coluna. Aqui, duas direções lado a lado, nas mesmas três telas (Custo Resumo, Manter ou trocar e Ativos Resumo), com os mesmos números do notebook. As telas de celular existentes continuam como estão até a escolha. <b>A · Respostas em cartões:</b> a página abre em 4 cartões de resposta (rótulo, número grande leve, uma frase com a comparação e no máximo um visual pequeno). Tocar num cartão abre uma folha com um gráfico só e as 3 linhas que mais pesam. Os pilares ficam numa fileira de pílulas e os filtros em chips fixos no topo, com o resto em Filtros. <b>B · Uma pergunta por tela:</b> páginas de largura inteira para deslizar, com a pergunta, a resposta com o número em negrito, um gráfico que ocupa a largura e uma ação no pé, como um briefing. Nas duas: sem eixo e sem grade, rótulo direto na marca, barras deitadas, no máximo 6 marcas e o resto em Outros, toque no lugar do mouse com uma dica escura e compacta, listas de até 3 linhas.</p>
+  <section class="sc" id="mobile"><h2><span class="tag">P</span>Celular</h2>
+    <p class="why"><b>D · estrutura da referência.</b> A faixa azul sólida no topo com a busca, o sino e o avatar, e a folha da página por cima dela com cantos arredondados. No cabeçalho da folha, o pilar e o período, que abre os outros filtros. Depois, 4 indicadores compactos em 2 por 2 (rótulo, valor, comparação e a variação na cor do significado), um cartão de gráfico com dois números de apoio e no máximo um cartão de perguntas. Os pilares ficam numa barra flutuante no pé. Os mesmos números do notebook.</p>
+    <div class="states" data-for="mobD"><span class="sgl">D · estrutura da referência</span><button data-s="cres" aria-pressed="true">Custo Resumo</button><button data-s="vd" aria-pressed="false">Manter ou trocar</button><button data-s="at" aria-pressed="false">Ativos Resumo</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv"><div class="devlabel">D · estrutura da referência</div><fx-app frame="mobD" class="hub mbd" data-hub="custo:resumo" device="phone" section="none" height="844"><div data-render="mobD" data-device="phone"></div></fx-app></div></div>
+    <h3 class="sub">Recusadas</h3>
+    <p class="why">A, cartões de resposta grandes, e B, uma pergunta por tela, ficaram com cara amadora e com números grandes demais para o celular. Ficam aqui só como referência.</p>
     <div class="states" data-for="mobA"><span class="sgl">A · Respostas em cartões</span><button data-s="cres" aria-pressed="true">Custo Resumo</button><button data-s="cresopen" aria-pressed="false">Cartão aberto</button><button data-s="vd" aria-pressed="false">Manter ou trocar</button><button data-s="vdopen" aria-pressed="false">Cartão aberto</button><button data-s="at" aria-pressed="false">Ativos Resumo</button><button data-s="atopen" aria-pressed="false">Cartão aberto</button></div>
     <div class="states" data-for="mobB"><span class="sgl">B · Uma pergunta por tela</span><button data-s="cres" aria-pressed="true">Custo Resumo</button><button data-s="cresopen" aria-pressed="false">Segunda pergunta</button><button data-s="vd" aria-pressed="false">Manter ou trocar</button><button data-s="vdopen" aria-pressed="false">Segunda pergunta</button><button data-s="at" aria-pressed="false">Ativos Resumo</button><button data-s="atopen" aria-pressed="false">Segunda pergunta</button></div>
-    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv"><div class="devlabel">A · Respostas em cartões</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="mobA" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Facter Truck" title="Analytics" height="844"><div data-render="mobA" data-device="phone"></div></fx-app></div><div class="dv"><div class="devlabel">B · Uma pergunta por tela</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="mobB" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Facter Truck" title="Analytics" height="844"><div data-render="mobB" data-device="phone"></div></fx-app></div></div>
+    <div class="devices"><div class="dv"><div class="devlabel">A · Respostas em cartões · recusada</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="mobA" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Facter Truck" title="Analytics" height="844"><div data-render="mobA" data-device="phone"></div></fx-app></div><div class="dv"><div class="devlabel">B · Uma pergunta por tela · recusada</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="mobB" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Facter Truck" title="Analytics" height="844"><div data-render="mobB" data-device="phone"></div></fx-app></div></div>
   </section>
 
   <section class="sc" id="metas"><h2><span class="tag">M</span>Metas e alertas · orçamento e custo das transportadoras</h2>
@@ -83,7 +87,7 @@
 <script src="../analytics-shared/card.js?v=s1218o"></script>
 <script src="../analytics-shared/hub.js?v=s1218s"></script>
 <script src="../analytics-shared/charts.js?v=s1218o"></script>
-<script src="cu.js?v=cu74"></script>
+<script src="cu.js?v=cu75"></script>
 <script src="cu-metas.js?v=mt1"></script>
 </body>
 </html>
