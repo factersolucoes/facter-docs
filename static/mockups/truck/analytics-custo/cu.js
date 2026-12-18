@@ -1,3 +1,30 @@
+/* Custo · full-page states, the same on every page: the ghost of the page (neutral shapes, never data) with the next action over it,
+   the last data with a banner when a refresh fails, the frozen skeleton with a retry when there is nothing to show */
+(()=>{
+const {I}=window.HUBX;
+const gb=(w,h,r)=>`<i class="cu-gb" style="width:${typeof w==='number'?w+'px':w};height:${h}px;${r!=null?`border-radius:${r}px`:''}"></i>`;
+const GLINE=(w,h)=>`<svg class="cu-gl" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="M0 ${h*.62} C ${w*.12} ${h*.45}, ${w*.22} ${h*.7}, ${w*.36} ${h*.58} S ${w*.6} ${h*.4}, ${w*.74} ${h*.5} S ${w*.9} ${h*.3}, ${w} ${h*.34}"/></svg>`;
+/* the page drawn in neutral shapes: hero with the month line, the split bar, two cards */
+const ghost=ph=>ph?`<div class="cu-ghb ph"><div class="isl p">${gb('45%',12)}${gb('55%',36,8)}${gb('35%',12)}${GLINE(320,90)}</div><div class="isl p">${gb('50%',14)}${gb('100%',28,8)}${gb('70%',12)}</div><div class="isl p">${gb('45%',14)}${[0,1,2,3].map(()=>gb('100%',12)).join('')}</div></div>`
+  :`<div class="cu-ghb"><div class="isl p cu-ghh"><div>${gb(220,12)}${gb(260,44,8)}${gb(180,12)}</div><div>${gb(200,12)}${GLINE(560,120)}</div></div><div class="isl p">${gb(240,14)}${gb('100%',30,8)}<div class="cu-ghr">${[0,1,2].map(()=>gb(120,12)).join('')}</div></div><div class="cu-two w2"><div class="isl p">${gb(200,14)}${[0,1,2,3,4].map(()=>gb('100%',12)).join('')}</div><div class="isl p">${gb(160,14)}${gb(140,32,8)}${[0,1,2].map(()=>gb('100%',12)).join('')}</div></div></div>`;
+const over=(card,ph)=>`<div class="cu-gh ${ph?'cu-m':''}">${ghost(ph)}<div class="cu-ghc ${ph?'cu-m':''}">${card}</div></div>`;
+/* new company: the steps that make the Custo appear, each with its state and where to solve it */
+const STEPS=[['receipt','Custo nas OS fechadas','0 de 412 OS com custo','Ver as OS fechadas',0],['handshake','Custo das transportadoras','2 de 9 sem fonte de custo','Configurar em Metas e alertas',0],['target','Orçamento do ano','R$ 23,6 mi cadastrado · opcional','Ver em Metas e alertas',1]];
+const setup=ph=>over(`<div class="cu-ghh2"><b>Para o Custo aparecer</b><span class="cu-ghp">${STEPS.filter(s=>s[4]).length} de ${STEPS.length}</span></div><p class="mut cu-ghs">O Custo abre quando a primeira OS fechar com custo</p><div class="cu-stp">${STEPS.map(s=>`<div class="cu-st ${s[4]?'ok':''}"><span class="cu-sti">${I(s[4]?'check':s[0],'s16')}</span><span class="cu-stt"><b>${s[1]}</b><span class="mut">${s[2]}</span></span><span class="lk sm" role="link">${s[3]}${I('caret-right','s12')}</span></div>`).join('')}</div>`,ph);
+/* no cost permission: generic shapes only, so nothing leaks; the request goes to the person who administers */
+const perm=(ph,sent)=>over(sent?`<div class="cu-ghm"><span class="cu-ghi ok">${I('check-circle','s20')}</span><b>Pedido enviado a Roberto Lima</b><p class="mut">Você recebe um aviso quando ele responder</p></div>`
+  :`<div class="cu-ghm"><span class="cu-ghi">${I('lock-simple','s20')}</span><b>O Custo aparece para quem tem a permissão Ver custos</b><p class="mut">Roberto Lima administra a empresa</p><span class="btn">Enviar pedido a Roberto Lima</span></div>`,ph);
+/* failed refresh with data on screen: keep the data, say since when */
+const banner=ph=>`<div class="cu-errb ${ph?'cu-m':''}">${I('warning','s16')}<span>Não deu para atualizar agora. Mostrando os dados das 14:32</span><span class="lk sm" role="button">Tentar de novo</span></div>`;
+const withBanner=(html,ph)=>ph?html.replace('<div class="ph">','<div class="ph">'+banner(1)):html.replace('<div class="fbar">',banner()+'<div class="fbar">');
+/* failed first load: the skeleton stops and the retry sits over it */
+const frozen=(skel,ph)=>`<div class="cu-gh ${ph?'cu-m':''}"><div class="cu-frz">${skel}</div><div class="cu-ghc ${ph?'cu-m':''}"><div class="cu-ghm"><span class="cu-ghi">${I('cloud-x','s20')}</span><b>Não deu para carregar o Custo</b><p class="mut">Tente de novo em instantes, com os mesmos filtros</p><span class="btn">Tentar de novo</span></div></div></div>`;
+const sk=(w,h)=>`<span class="skl" style="width:${typeof w==='number'?w+'px':w};height:${h}px"></span>`;
+const skel=ph=>ph?`<div class="isl p">${sk('50%',12)}${sk('60%',36)}${sk('100%',90)}</div><div class="isl p">${sk('50%',14)}${sk('100%',28)}</div><div class="isl p">${sk('45%',14)}${sk('100%',120)}</div>`
+  :`<div class="isl p">${sk('35%',14)}${sk(220,44)}${sk('30%',14)}</div><div class="isl p">${sk(240,18)}${sk('100%',200)}</div><div class="isl p">${sk(260,18)}${sk('100%',180)}</div>`;
+window.CUST={setup,perm,withBanner,frozen,skel};
+})();
+
 /* Custo · resumo: Ativos quality (components, spacing, type, colors, states), its own structure.
    The money question first: spent in the year against the budget, the month split between planned and not planned, against 2025 and the budget */
 (()=>{
@@ -49,7 +76,12 @@ const web=(o,goal,s)=>ws(`${o.fb}<i class="ntm"></i><div class="mhero one">${her
 const phone=(o,goal,s)=>`<div class="ph">${pctx('custo','resumo').replace(/<\/div>$/,`<i class="pdiv"></i>${chipsOf(o.fb)}</div>`)}${heroX(o)}<div class="pml">${o.mrow.map(m=>pmr(m,1)).join('')}</div><div class="isl p phc"><b class="ph3">${T_MES}</b>${CAPL(goal,1)}${LGD(goal,1)}${split({w:340,h:220,goal,sel:s==='mes'?10:null})}<div class="annn">${SP}<span>Não planejado sobe desde setembro</span></div>${evit(s)}</div>${s==='mes'?mlist(1):''}${pqs('custo',[],q=>q,o.qlist)}</div>`;
 window.CUX={split};
 FX.bind({cures:(st,dev)=>{const goal=/^orc/.test(st),s=st.replace(/^orc/,'')||'ok',o0=O(goal),o=s==='semevit'?{...o0,qlist:o0.qlist.filter(q=>q[0]!=='garantia')}:s==='estavel'?{...o0,mrow:[{...MROW[0],v:'R$ 2,98',tr:['eq','1% vs 2025','1º de janeiro a 17 de dezembro de 2025: R$ 2,94','m'],j:['m','7,8 milhões de km rodados'],lk:null},MROW[1]],qlist:o0.qlist.filter(q=>q[0]!=='mudou')}:o0;
-  if(['loading','vazio','perm','erro'].includes(s))return mk('custo','resumo')+(dev==='phone'?(s==='loading'?`<div class="ph">${sk('100%',40,99)}${sk('100%',120,16)}${sk('100%',90,16)}${sk('100%',220,16)}</div>`:`<div class="ph">${page(s,null,o).replace(FB,'')}</div>`):pageM(s,o));
+  const C=window.CUST,ph=dev==='phone';
+  if(s==='vazio')return mk('custo','resumo')+(ph?`<div class="ph">${C.setup(1)}</div>`:ws(C.setup()));
+  if(s==='perm'||s==='permenv')return mk('custo','resumo')+(ph?`<div class="ph">${C.perm(1,s==='permenv')}</div>`:ws(C.perm(0,s==='permenv')));
+  if(s==='erro')return mk('custo','resumo')+(ph?C.withBanner(phone(o,goal,'ok'),1):C.withBanner(web(o,goal,'ok')));
+  if(s==='errosem')return mk('custo','resumo')+(ph?`<div class="ph">${C.frozen(C.skel(1),1)}</div>`:ws(o.fb+C.frozen(C.skel())));
+  if(s==='loading')return mk('custo','resumo')+(dev==='phone'?(s==='loading'?`<div class="ph">${sk('100%',40,99)}${sk('100%',120,16)}${sk('100%',90,16)}${sk('100%',220,16)}</div>`:`<div class="ph">${page(s,null,o).replace(FB,'')}</div>`):pageM(s,o));
   return mk('custo','resumo')+(dev==='phone'?phone(o,goal,s):web(o,goal,s));}});
 })();
 
@@ -133,9 +165,6 @@ const listP=(sel,t)=>{const R=rowsOf(sel,t).slice(0,6),mx=R[0][4];
   return `<div class="isl p phc cu-osl">${osHead(sel,t,1,1)}<div class="pdchips cu-fade">${chips(sel,t)}</div></div><div class="pdcds">${R.map(x=>`<div class="isl p pdcd" role="link" title="Abre a OS"><div class="pdct"><b>${x[1]}</b><span class="pddur">${MIL(x[4])}</span></div><span class="pdbar"><i style="width:${(x[4]/mx*100).toFixed(1)}%"></i></span><span class="pdcw">${x[2]}</span>${ev(x)}<span class="mut">${noTr(t)?x[0]:`${x[0]} · ${x[5]}`}</span></div>`).join('')}</div>${more(sel,t)}`;};
 const REL=[['mudou','Custo · Para onde foi e por que subiu','Preço explica R$ 0,08 dos R$ 0,18 a mais por km','o resto da alta do custo por km','fall'],['onde','Custo · Quem custa mais do que deveria','41 ativos custam 20% ou mais que o próprio grupo','onde o evitável se repete','dotplot'],['preco','Custo · O preço que eu pago','A mesma lona de freio sai R$ 87 mais cara num fornecedor','o que a garantia cobriria','kef']];
 const head=ph=>ph?`<div class="flb">${I('caret-left','s16')}<span>Custo</span></div><h1 class="flh1 ph">O que era evitável</h1>`:`<div class="flhd"><div class="qcr pathcr"><span class="cb">Custo</span></div><h1 class="flh1">O que era evitável</h1></div>`;
-const EMPTY={vazio:{icon:'currency-circle-dollar',title:'O evitável aparece com as primeiras OS com custo',hint:'Peças, horas e serviços das OS fechadas'},
-  perm:{icon:'lock-simple',title:'O Custo mostra valores que você não pode ver',hint:'Peça a permissão "Ver custos" a quem administra a empresa'},
-  erro:{icon:'cloud-x',title:'Não deu para carregar os números agora',hint:'Tente de novo em instantes, com os mesmos filtros',action:'<span class="btn">Tentar de novo</span>'}};
 /* the story in visuals: the model of the whole period and of one carrier (a carrier click filters every block) */
 const M=t=>t==='Rota Verde'?{n:64,sur:156,pct:41,who:' da Rota Verde',sh:[33,32,34,31,30,31,32,33,35,37,38,41],os:13,
     parts:[['cor',38,7],['ret',23,5],['gar',3,1]],rest:92,restOS:118,prev:9,rec:3.1,recT:'R$ 3,1 mil',late:0,
@@ -219,22 +248,32 @@ const row2=(m,t)=>{if(onlyGar(m))return card('Garantia para cobrar',garV({...m,g
   if(wide)return left+GAROK();
   return `<div class="cu-two w2">${left}${card('Garantia para cobrar',garV(m))}</div>`;};
 const FBTL=fbar([['1 a 17 de dezembro',1],['Três Lagoas'],['Todos os tipos']],{scope:'tudo'}).replace(/<span class="cov"[^>]*>([\s\S]*?)baseado em 7 de 9 transportadoras<\/span>/,'<span class="cov">$1Sem o custo de 2 transportadoras</span>');
-/* a filter left nothing avoidable: the same hero with the unit's own months, and the not planned as one gray bar */
-const TL_SH=[7,9,5,4,0,3,6,2,0,0,0,0],TL_NP=54,TL_OS=38;
+/* a filter left nothing avoidable: the same hero with the unit's own months, then the unit against the others; the units sum the company's R$ 266 mil of R$ 810 mil */
+const TL_SH=[7,9,5,4,0,3,6,2,0,0,0,0],TL_OS=38;
+const UNITS=[['Ribas do Rio Pardo',37,'R$ 118 mil',118],['Mucuri',36,'R$ 94 mil',94],['Curitiba',31,'R$ 54 mil',54],['Três Lagoas',0,'R$ 0',0.1]];
 const NADA=ph=>{const m={cz:CZ.map(zero),n:0,pct:0,sh:TL_SH,who:'',pin:0};
-  return heroV(m,ph)+(ph?`<div class="isl p phc"><b class="ph3">Para onde foi o não planejado</b>`:`<div class="isl p"><div class="ch"><div class="cht"><h3>Para onde foi o não planejado</h3></div></div>`)+H.stackBar({ph,fmt:v=>'R$ '+v+' mil',parts:[{k:'resto',n:'Sem sinal antes',v:TL_NP,sub:`${TL_OS} OS`,tone:0}]})+'</div>';};
-const web=(s,sel,t)=>{const m0=MS(s),m=fixSogar(m0)||M(t);SC=m0?m:null;const top=s==='perm'?head(0):`${s==='nada'?FBTL:fbT(t,m0)}${head(0)}`;
+  const dots=H.dotRows({ph,w:ph?340:1120,rows:UNITS,avg:33,min:0,max:ph?45:40,ticks:[0,10,20,30,40],sel:'Três Lagoas'});
+  const foot=`<p class="cu-unf mut">${TL_OS} OS não planejadas em Três Lagoas, nenhuma com sinal antes</p>`;
+  const lgd=`<div class="lgd"><span><i class="cu-avg"></i>Média da empresa 33%</span><span><i class="cu-dk"></i>Do tamanho do valor evitável</span></div>`;
+  return heroV(m,ph)+(ph?`<div class="isl p phc cu-unit"><b class="ph3">Parte evitável por unidade</b>${lgd}${dots}${foot}</div>`:card('Parte evitável por unidade',lgd+dots+foot,{cls:'cu-unit',right:`<span class="mut cu-hint">${I('cursor-click','s14')}Clique numa unidade para trocar o filtro</span>`}));};
+const web=(s,sel,t)=>{const m0=MS(s),m=fixSogar(m0)||M(t);SC=m0?m:null;const C=window.CUST,bare=['perm','permenv','vazio'].includes(s),top=bare?head(0):`${s==='nada'?FBTL:fbT(t,m0)}${head(0)}`;
   if(s==='nada')return ws(`${top}${NADA()}`);
+  if(s==='vazio')return ws(top+C.setup());
+  if(bare)return ws(top+C.perm(0,s==='permenv'));
+  if(s==='erro')return C.withBanner(web('ok',null,null));
+  if(s==='errosem')return ws(top+C.frozen(C.skel()));
   if(s==='loading')return ws(`${top}<div class="isl p">${sk('40%',14)}<div style="height:12px"></div>${sk(220,44,8)}<div style="height:10px"></div>${sk('30%',14)}</div><div class="cu-acts">${[0,1,2].map(()=>sk('100%',58,14)).join('')}</div><div class="isl p">${sk(240,18)}<div style="height:16px"></div>${sk('100%',34,8)}<div style="height:14px"></div>${sk('70%',30)}</div><div class="isl p">${sk(280,18)}<div style="height:16px"></div>${[0,1,2,3,4,5].map(()=>`<div style="padding:9px 0">${sk('100%',16)}</div>`).join('')}</div>`);
-  if(EMPTY[s])return ws(`${top}<div class="isl tall">${FX.empty({...EMPTY[s],canvas:1})}</div>`);
   const tbl=sel||s==='tabela'?listW(sel,t):osBar(m,t);
   const hist=card(`Para onde foi o não planejado${HOW(s==='como')}`,splitV(m,sel));
   return ws(`${top}${heroV(m)}${ACTS(m)}${hist}${dumbCard(m,t)}${row2(m,t)}${tbl}${relW(REL)}`);};
 const phone=s=>{const sel=SEL[s]??null,t=TSEL[s]??null,m0=MS(s),m=fixSogar(m0)||M(t);SC=m0?m:null;
-  const top=s==='perm'?head(1):`${head(1)}<div class="flfcs"><span class="flfc"><span>1 a 17 de dezembro</span></span>${s==='nada'?'<span class="flfc"><span>Três Lagoas</span></span>':''}${t?`<span class="flfc"><span>${t}</span><span class="cx">${I('x','s12')}</span></span>`:''}</div>`;
+  const C=window.CUST,bare=['perm','permenv','vazio'].includes(s),top=bare?head(1):`${head(1)}<div class="flfcs"><span class="flfc"><span>1 a 17 de dezembro</span></span>${s==='nada'?'<span class="flfc"><span>Três Lagoas</span></span>':''}${t?`<span class="flfc"><span>${t}</span><span class="cx">${I('x','s12')}</span></span>`:''}</div>`;
   if(s==='loading')return `<div class="ph">${top}${sk('100%',200,16)}${sk('100%',150,16)}${sk('100%',200,16)}${sk('100%',58,14)}</div>`;
-  if(EMPTY[s])return `<div class="ph">${top}<div class="isl tall">${FX.empty({...EMPTY[s],canvas:1})}</div></div>`;
   if(s==='nada')return `<div class="ph">${top}${NADA(1)}</div>`;
+  if(s==='vazio')return `<div class="ph">${top}${C.setup(1)}</div>`;
+  if(bare)return `<div class="ph">${top}${C.perm(1,s==='permenv')}</div>`;
+  if(s==='erro')return C.withBanner(phone('ok'),1);
+  if(s==='errosem')return `<div class="ph">${top}${C.frozen(C.skel(1),1)}</div>`;
   const tbl=sel||s==='tabela'?listP(sel,t):osBar(m,t,1);
   return `<div class="ph">${top}${heroV(m,1)}${ACTS(m,1)}<div class="isl p phc"><b class="ph3">Para onde foi o não planejado${HOW(s==='como')}</b>${splitV(m,sel,1)}</div>${dumbCard(m,t,1)}${onlyGar(m)?'':`<div class="isl p phc"><b class="ph3">${dotsTitle(m)}</b><span class="mut cu-psub">${dotsSub(m,1)}</span>${dotsV(t,1,m)}${covNote(m)}${tyNote(m)}</div>`}${garEmpty(m)?GAROK(1):`<div class="isl p phc"><b class="ph3">Garantia para cobrar</b>${garV(m,1)}</div>`}${tbl}</div>`;};
 const SEL={ok:null,cor:'cor',ret:'ret',gar:'gar',como:null,tra:null,tabela:null},TSEL={tra:'Rota Verde'};
@@ -321,20 +360,23 @@ const lineC=(m,w,h,ph,open)=>{const svg=lineC0(m,w,h,ph).replace(/<text class="p
   return `<div class="cu-lw">${svg}${zones}</div>`;};
 const REL=[['garantia','Custo · O que era evitável','R$ 266 mil do não planejado de dezembro era evitável','o uso que dava para evitar','bars'],['onde','Custo · Quem custa mais do que deveria','41 ativos custam 20% ou mais que o próprio grupo','onde a frota mais velha pesa','dotplot'],['preco','Custo · O preço que eu pago','A mesma lona de freio sai R$ 87 mais cara num fornecedor','o preço que mais subiu','kef']];
 const head=(m,ph)=>ph?`<div class="flb">${I('caret-left','s16')}<span>Custo</span></div><h1 class="flh1 ph">${m.title}</h1>`:`<div class="flhd"><div class="qcr pathcr"><span class="cb">Custo</span></div><h1 class="flh1">${m.title}</h1></div>`;
-const EMPTY={vazio:{icon:'chart-line-up',title:'O custo por km aparece com o primeiro mês de OS e km',hint:'Gasto das OS dividido pelos km rodados'},
-  perm:{icon:'lock-simple',title:'O Custo mostra valores que você não pode ver',hint:'Peça a permissão "Ver custos" a quem administra a empresa'},
-  erro:{icon:'cloud-x',title:'Não deu para carregar os números agora',hint:'Tente de novo em instantes, com os mesmos filtros',action:'<span class="btn">Tentar de novo</span>'}};
 const hero=m=>H.heroX({kpi:{...m.kpi},j:['m',`<span>${m.j}</span>`],side:m.side});
 /* the OS behind the number, closed under the charts: the same strip as page 1 */
 const osBar=(m,ph)=>`<div class="isl p cu-osc ${ph?'phc':''}"><div class="cu-osh ${ph?'ph':''}" role="button" aria-expanded="false" tabindex="0"><span class="cu-ost"><b class="${ph?'ph3':''}">OS do período</b><span class="mut">${m.os[0]} OS · ${m.os[1]}</span></span><span class="cu-osa"><span class="tbl-l">${I('download-simple','s14')}Exportar planilha</span><span class="cu-osd">Ver as ${m.os[0]} OS${I('caret-down','s14')}</span></span></div></div>`;
 const lineCard=(m,st)=>card('Custo de manutenção por km',LG(m)+lineC(m,1120,280,0,st==='tip'?10:null),{table:true});
-const web=st=>{const m=MOD(st),top=st==='perm'?head(m,0):`${fbOf(m)}${head(m,0)}`;
+const web=st=>{const C=window.CUST,bare=['perm','permenv','vazio'].includes(st),m=MOD(st),top=bare?head(m,0):`${fbOf(m)}${head(m,0)}`;
   if(st==='loading')return ws(`${top}<div class="isl p">${sk('35%',14)}<div style="height:12px"></div>${sk(200,44,8)}<div style="height:10px"></div>${sk('30%',14)}</div><div class="isl p">${sk(220,18)}<div style="height:16px"></div>${sk('100%',240,12)}</div><div class="isl p">${sk(260,18)}<div style="height:16px"></div>${sk('100%',220,12)}</div>`);
-  if(EMPTY[st])return ws(`${top}<div class="isl tall">${FX.empty({...EMPTY[st],canvas:1})}</div>`);
+  if(st==='vazio')return ws(top+C.setup());
+  if(bare)return ws(top+C.perm(0,st==='permenv'));
+  if(st==='erro')return C.withBanner(web('ok'));
+  if(st==='errosem')return ws(top+C.frozen(C.skel()));
   return ws(`${top}<div class="mhero one">${hero(m)}</div>${m.nocmp?catCard():brCard(m)}${lineCard(m,st)}${osBar(m)}${relW(REL)}`);};
-const phone=st=>{const m=MOD(st),top=st==='perm'?head(m,1):`${head(m,1)}<div class="flfcs"><span class="flfc"><span>1º de janeiro a 17 de dezembro</span></span>${st==='propria'?'<span class="flfc"><span>Própria</span></span>':''}</div>`;
+const phone=st=>{const C=window.CUST,bare=['perm','permenv','vazio'].includes(st),m=MOD(st),top=bare?head(m,1):`${head(m,1)}<div class="flfcs"><span class="flfc"><span>1º de janeiro a 17 de dezembro</span></span>${st==='propria'?'<span class="flfc"><span>Própria</span></span>':''}</div>`;
   if(st==='loading')return `<div class="ph">${top}${sk('100%',120,16)}${sk('100%',240,16)}${sk('100%',200,16)}</div>`;
-  if(EMPTY[st])return `<div class="ph">${top}<div class="isl tall">${FX.empty({...EMPTY[st],canvas:1})}</div></div>`;
+  if(st==='vazio')return `<div class="ph">${top}${C.setup(1)}</div>`;
+  if(bare)return `<div class="ph">${top}${C.perm(1,st==='permenv')}</div>`;
+  if(st==='erro')return C.withBanner(phone('ok'),1);
+  if(st==='errosem')return `<div class="ph">${top}${C.frozen(C.skel(1),1)}</div>`;
   return `<div class="ph">${top}${hero(m)}${m.nocmp?catCard(1):brCard(m,1)}<div class="isl p phc"><b class="ph3">Custo de manutenção por km</b>${LG(m,1)}${lineC(m,340,220,1)}${m.ann?`<div class="annn">${SP}<span>${m.ann}</span></div>`:''}</div>${osBar(m,1)}</div>`;};
 FX.bind({cupq:(st,dev)=>mk('custo','resumo')+(dev==='phone'?phone(st):web(st))});
 })();

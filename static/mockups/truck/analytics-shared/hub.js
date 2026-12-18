@@ -152,7 +152,7 @@ const fromAug=g=>{const m=g.match(/<path class="ln ac" d="([^"]*)"/);if(!m)retur
 const young=h=>h.replace(/<span><i class="bandk"><\/i>[^<]*<\/span>/g,'').replace(/<span class="lgi"><span class="isp">(?:<span[^>]*><\/span>)?<\/span>[^<]*<\/span>/g,'').replace(/<span class="trd [^"]*">[\s\S]*?<span class="trtip">[^<]*<\/span><\/span>/g,'').replace(/<span><i class="n2"><\/i>2025<\/span>/g,'').replace(/<path class="ln n2"[^>]*\/>/g,'').replace(/<svg[\s\S]*?<\/svg>/g,g=>/>Jan<\/text>/.test(g)?fromAug(g):g).replace('<span class="upd">',HIST+'<span class="upd">');
 const page=(s,ok,o)=>{
   if(s==='loading') return loading();
-  if(s==='vazio') return ws(`${FB}<div class="isl tall">${FX.empty({icon:o.ei||'chart-line-up',title:o.et,hint:o.eh,action:o.ea?`<span class="btn">${o.ea}</span>`:'',canvas:1})}</div>`);
+  if(s==='vazio') return ws(`<div class="isl tall">${FX.empty({icon:o.ei||'chart-line-up',title:o.et,hint:o.eh,action:o.ea?`<span class="btn">${o.ea}</span>`:'',canvas:1})}</div>`);
   if(s==='perm') return ws(`<div class="isl tall">${FX.empty({icon:'lock-simple',title:o.pt||'Este pilar mostra valores que você não pode ver',hint:o.ph||'Peça a permissão "Ver custos" a quem administra a empresa',canvas:1})}</div>`);
   if(s==='erro') return ws(`${FB}<div class="isl tall">${FX.empty({icon:'cloud-x',title:'Não deu para carregar os números agora',hint:'Tente de novo em instantes, com os mesmos filtros',action:'<span class="btn">Tentar de novo</span>',canvas:1})}</div>`);
   let html=ok(s);
