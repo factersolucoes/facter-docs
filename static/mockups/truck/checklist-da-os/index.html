@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Começar checklist vindo da OS · três modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.mut{color:hsl(var(--muted-foreground))}
+.grow{flex:1}
+.cardx{border:1px solid hsl(var(--border));border-radius:16px;background:hsl(var(--card));overflow:hidden}
+.back{display:inline-flex;align-items:center;gap:6px;height:40px;font:600 14px Inter;color:hsl(var(--muted-foreground))}
+.back b{color:hsl(var(--foreground));font-weight:600}
+.eyeb{font:600 11.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--primary))}
+.h1x{font:700 26px Sora;letter-spacing:-.01em;margin:4px 0 2px}
+.sub{font-size:14px;color:hsl(var(--muted-foreground))}
+.q{font:600 11.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--muted-foreground));margin:0 0 8px}
+.report{border-left:3px solid hsl(var(--border));padding:2px 0 2px 10px;font-size:14px;font-style:italic;color:hsl(var(--foreground)/.85)}
+/* the set as it is coupled */
+.train{display:flex;align-items:stretch;gap:0}
+.unit{flex:1;min-width:0;border:1.5px solid hsl(var(--border));border-radius:12px;padding:10px 12px;background:hsl(var(--card));position:relative}
+.unit.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft)/.45)}
+.unit .pos{position:absolute;right:10px;top:8px;font:600 11px Inter;color:hsl(var(--muted-foreground))}
+.unit b{font:700 15px ui-monospace,monospace;display:block}
+.unit small{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.link{width:14px;align-self:center;border-top:2px dashed hsl(var(--border));flex:none}
+.chk{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:5px;background:hsl(var(--primary));color:#fff;position:absolute;left:10px;top:-8px}
+/* template choice */
+.tpl{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;border:1.5px solid hsl(var(--border));border-radius:12px;margin-top:8px}
+.tpl.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft)/.35)}
+.rad{width:18px;height:18px;border-radius:99px;border:2px solid hsl(var(--border));flex:none}
+.tpl.on .rad{border:5px solid hsl(var(--primary))}
+.tpl b{font:600 15px Inter;display:block}.tpl small{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.tag2{margin-left:auto;font:600 11.5px Inter;padding:3px 8px;border-radius:99px;background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.btnx{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:12px;font:600 15px Inter;border:1px solid hsl(var(--border));background:hsl(var(--card))}
+.btnx.pri{background:hsl(var(--primary));border-color:hsl(var(--primary));color:#fff}
+.btnx.sm{height:40px;font-size:14px;padding:0 16px;border-radius:10px}
+.foot{display:flex;align-items:center;gap:12px;padding:14px 24px;border-top:1px solid hsl(var(--border));background:hsl(var(--card))}
+.foot .sum b{display:block;font:600 15px Inter}.foot .sum small{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.other{font:600 13.5px Inter;color:hsl(var(--primary));display:inline-flex;gap:6px;align-items:center;height:40px}
+/* C1 */
+.c1{display:flex;flex-direction:column;height:100%}
+.c1 .body{flex:1;overflow:auto;padding:22px 28px;display:flex;flex-direction:column;gap:20px;max-width:880px;width:100%;margin:0 auto}
+/* C2 dialog over the OS */
+.osbg{position:relative;height:100%;overflow:hidden}
+.osbg .fake{padding:18px;display:flex;flex-direction:column;gap:12px;filter:saturate(.7)}
+.fakebar{height:74px;border-radius:14px;background:hsl(var(--primary-soft)/.6);border:1px solid hsl(var(--primary)/.25)}
+.fakerow{height:46px;border-radius:10px;background:hsl(var(--muted)/.7)}
+.scrim{position:absolute;inset:0;background:hsl(233 30% 10%/.45);display:grid;place-items:center;padding:16px}
+.dlgx{width:560px;max-width:100%;border-radius:16px;background:hsl(var(--card));box-shadow:0 30px 70px -20px rgb(0 0 0/.45);overflow:hidden}
+.dlgx .hd{padding:18px 22px 4px}.dlgx .hd h3{font:700 19px Sora;margin:0}.dlgx .hd p{margin:4px 0 0;font-size:13.5px;color:hsl(var(--muted-foreground))}
+.dlgx .bd{padding:14px 22px;display:flex;flex-direction:column;gap:16px}
+.dlgx .ft{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid hsl(var(--border))}
+/* C3 */
+.c3{display:grid;grid-template-columns:340px minmax(0,1fr);height:100%}
+.c3 .left{border-right:1px solid hsl(var(--border));padding:16px;display:flex;flex-direction:column;gap:14px;background:hsl(var(--muted)/.25)}
+.pin{border:1.5px solid hsl(var(--primary));border-radius:14px;background:hsl(var(--card));padding:14px}
+.pin .eyeb{font-size:11px}
+.pin b{font:700 18px Sora;display:block;margin:3px 0}
+.pin .vs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pin .vs span{font:700 12px ui-monospace,monospace;padding:3px 7px;border-radius:6px;background:hsl(var(--muted))}
+.swap{font:600 13.5px Inter;color:hsl(var(--muted-foreground));display:flex;gap:6px;align-items:center;height:40px;border-top:1px solid hsl(var(--border))}
+.c3 .right{display:flex;flex-direction:column;min-height:0}
+.c3 .right .body{flex:1;overflow:auto;padding:22px 26px;display:flex;flex-direction:column;gap:18px}
+/* phone */
+.ph{display:flex;flex-direction:column;height:100%}
+.ph .body{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:16px}
+.ph .h1x{font-size:22px}
+.ph .train{flex-direction:column;gap:8px}.ph .link{display:none}
+.ph .foot{padding:12px 16px;flex-direction:column;align-items:stretch}
+.ph .foot .btnx{width:100%;height:52px}
+.ph .dlgx{width:100%;align-self:end;border-radius:18px 18px 0 0}
+.ph .scrim{place-items:end stretch;padding:0}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.legend div{border:1px solid hsl(var(--border));border-radius:10px;padding:10px 12px;font-size:13px;background:hsl(var(--card))}
+.legend b{display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Começar checklist vindo da OS · três modelos</h1>
+    <p>Hoje, ao tocar em Começar checklist na OS, a tela abre com a lista <b>Na fila da oficina</b> ao lado, com outros conjuntos, e a seta <b>← Manutenção</b> leva para a pergunta "Por que vai inspecionar?", não de volta para a OS. Não fica claro que o checklist é <b>daquele conjunto</b>. Nos três modelos, quem vem da OS não vê a lista de outras OS, o título diz o conjunto e a OS, os veículos aparecem na ordem de engate, o botão diz o que vai começar e <b>voltar leva para a OS</b>. Quem começa pelo menu Checklists continua com a tela de hoje.</p>
+    <div class="meta"><span>Em escolha · 18/12/2026</span><span>Notebook e celular</span><span>OS → Checklist → Começar checklist</span></div>
+  </div>
+  <nav class="tabs"><a href="#c1"><b>C1</b> Tela da OS, sem lista</a><a href="#c2"><b>C2</b> Diálogo sobre a OS</a><a href="#c3"><b>C3</b> Lista trocada pela OS</a></nav>
+
+  <section class="sc" id="c1"><h2><span class="tag">C1</span>Tela da OS, sem lista · recomendado</h2>
+    <p class="why">A tela inteira é do conjunto: "← OS-000014" no alto volta para a OS, o título "Checklist do conjunto 22210", o relato, os três reboques na ordem de engate e o modelo. O botão diz "Começar checklist do 22210". Para inspecionar outra coisa, um link discreto no rodapé leva à tela de hoje.</p>
+    <div class="states" data-for="c1"><button data-s="one" aria-pressed="true">Um modelo serve</button><button data-s="many" aria-pressed="false">Dois modelos servem</button><button data-s="single" aria-pressed="false">Veículo sozinho</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="checklists" console eyebrow="Checklists" title="Começar checklist" height="620"><div data-render="c1" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="checklists"><div data-render="c1" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="c2"><h2><span class="tag">C2</span>Diálogo sobre a OS</h2>
+    <p class="why">Não sai da OS: Começar checklist abre um diálogo por cima, com o conjunto, os reboques e o modelo. Cancelar fecha e você continua na OS. Começar abre o checklist. É o caminho mais curto, mas o diálogo fica cheio quando há vários modelos.</p>
+    <div class="states" data-for="c2"><button data-s="one" aria-pressed="true">Um modelo serve</button><button data-s="many" aria-pressed="false">Dois modelos servem</button><button data-s="single" aria-pressed="false">Veículo sozinho</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014 · Mecânica" title="22210" height="620"><div data-render="c2" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="c2" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="c3"><h2><span class="tag">C3</span>Lista trocada pela OS</h2>
+    <p class="why">Mantém as duas colunas de hoje, mas a esquerda deixa de ser a lista de OS: mostra só a OS escolhida, fixa, com "Trocar" embaixo para quem quer outra. A seta volta para a OS. É a menor mudança, mas a coluna da esquerda ocupa espaço só para dizer o que já está no título.</p>
+    <div class="states" data-for="c3"><button data-s="one" aria-pressed="true">Um modelo serve</button><button data-s="many" aria-pressed="false">Dois modelos servem</button><button data-s="single" aria-pressed="false">Veículo sozinho</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="checklists" console eyebrow="Checklists" title="Começar checklist" height="620"><div data-render="c3" data-device="web"></div></fx-app></div>
+    </div>
+  </section>
+
+  <div class="legend">
+    <div><b>C1 · Tela da OS, sem lista</b>Clara e com espaço para o conjunto. Voltar leva para a OS.</div>
+    <div><b>C2 · Diálogo sobre a OS</b>Não sai da OS. Fica apertado com vários modelos.</div>
+    <div><b>C3 · Lista trocada pela OS</b>Menor mudança. A coluna da esquerda repete o título.</div>
+  </div>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+const SET = [['PTK7C37', '1º', 'Semirreboque'], ['PTK8C38', '2º', 'Semirreboque'], ['PTK9C39', '3º', 'Semirreboque']];
+const SINGLE = [['RTB7F30', '', 'Caminhão toco']];
+const TPL = [['Plano de Manutenção 60 dias', '39 itens · versão 6 de 14/12/2026', 'Usado na última OS'], ['Entrada na oficina', '18 itens · versão 2 de 02/12/2026', '']];
+const ctx = (s) => (s === 'single'
+  ? { title: 'Checklist do RTB7F30', what: 'RTB7F30', os: 'OS-000021', units: SINGLE, report: 'Barulho na suspensão dianteira.', meta: 'frota 812 · Box 2' }
+  : { title: 'Checklist do conjunto 22210', what: '22210', os: 'OS-000014', units: SET, report: 'Folga e desgaste vistos na portaria.', meta: 'em manutenção há 18 dias · Box 6 · Elétrica' });
+const train = (units) => `<div class="train">${units.map(([pl, pos, k], i) => `${i ? '<span class="link"></span>' : ''}<div class="unit on"><span class="chk">${I('check', 's12')}</span>${pos ? `<span class="pos">${pos}</span>` : ''}<b>${pl}</b><small>${k}</small></div>`).join('')}</div>`;
+const tpls = (s) => (s === 'many' ? TPL : TPL.slice(0, 1)).map(([n, f, tag], i) => `<div class="tpl ${i === 0 ? 'on' : ''}"><span class="rad"></span><span><b>${n}</b><small>${f}</small></span>${tag ? `<span class="tag2">${tag}</span>` : ''}</div>`).join('');
+const units = (c) => `<div><p class="q">${c.units.length > 1 ? `Vai ser inspecionado · ${c.units.length} reboques, na ordem de engate` : 'Vai ser inspecionado'}</p>${train(c.units)}</div>`;
+const template = (s) => `<div><p class="q">${s === 'many' ? 'Qual checklist?' : 'Checklist'}</p>${tpls(s)}</div>`;
+const startLabel = (c) => `${I('play', 's16', 1)}Começar checklist do ${c.what}`;
+
+/* C1 */
+const renderC1 = (s, dev) => {
+  const c = ctx(s);
+  const head = `<a class="back">${I('arrow-left', 's16')}Voltar para a <b>${c.os}</b></a><div><div class="eyeb">${c.os} · Em manutenção</div><div class="h1x">${c.title}</div><div class="sub">${c.meta}</div></div><div class="report">${c.report}</div>`;
+  const foot = `<div class="foot">${dev === 'phone' ? '' : `<a class="other">${I('magnifying-glass', 's14')}Inspecionar outro veículo</a><span class="grow"></span>`}<span class="btnx pri">${startLabel(c)}</span>${dev === 'phone' ? `<a class="other" style="justify-content:center">Inspecionar outro veículo</a>` : ''}</div>`;
+  return `<div class="${dev === 'phone' ? 'ph' : 'c1'}"><div class="body">${head}${units(c)}${template(s)}</div>${foot}</div>`;
+};
+
+/* C2 */
+const fakeOs = () => `<div class="fake"><div class="fakebar"></div>${[1, 2, 3, 4, 5].map(() => '<div class="fakerow"></div>').join('')}</div>`;
+const renderC2 = (s, dev) => {
+  const c = ctx(s);
+  return `<div class="${dev === 'phone' ? 'ph osbg' : 'osbg'}">${fakeOs()}<div class="scrim"><div class="dlgx"><div class="hd"><h3>${c.title}</h3><p>${c.os} · ${c.report}</p></div><div class="bd">${units(c)}${template(s)}</div><div class="ft"><span class="btnx sm">Cancelar</span><span class="btnx sm pri">${I('play', 's14', 1)}Começar</span></div></div></div></div>`;
+};
+
+/* C3 */
+const renderC3 = (s) => {
+  const c = ctx(s);
+  return `<div class="c3"><div class="left"><a class="back">${I('arrow-left', 's16')}Voltar para a <b>${c.os}</b></a><div class="pin"><div class="eyeb">${c.os} · Em manutenção</div><b>${c.units.length > 1 ? 'Conjunto 22210' : c.units[0][0]}</b><div class="sub">${c.meta}</div><div class="vs">${c.units.map(([pl]) => `<span>${pl}</span>`).join('')}</div></div><a class="swap">${I('arrows-left-right', 's14')}Trocar o que vai ser inspecionado</a></div><div class="right"><div class="body"><div><div class="h1x" style="font-size:22px">${c.title}</div><div class="report" style="margin-top:6px">${c.report}</div></div>${units(c)}${template(s)}</div><div class="foot"><span class="grow"></span><span class="btnx pri">${startLabel(c)}</span></div></div></div>`;
+};
+
+F.bind({ c1: renderC1, c2: renderC2, c3: renderC3 });
+</script>
+</body>
+</html>
