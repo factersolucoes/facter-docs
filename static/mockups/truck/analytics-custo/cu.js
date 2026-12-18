@@ -9,18 +9,20 @@ const P26=[0.76,0.77,0.78,0.76,0.77,0.78,0.77,0.76,0.75,0.76,0.77,0.47],S26=[1.2
 const T26=P26.map((p,i)=>+(p+S26[i]).toFixed(2));
 const T25=[1.87,1.89,1.85,1.77,1.74,1.72,1.76,1.79,1.81,1.88,1.92,1.91],T25D17=1.05;
 const BUDGET=23.6;
-const MREF=MES.map((m,i)=>+(BUDGET/12*(i===11?17/31:1)).toFixed(3));
+/* the budget of each month, seasonal: higher in the rainy months; the twelve sum R$ 23,6 mi, December counts up to the 17th */
+const BMES=[1.93,1.96,1.92,1.93,1.91,1.90,1.94,1.96,1.97,2.03,2.06,2.09];
+const MREF=BMES.map((v,i)=>+(i===11?v*17/31:v).toFixed(3));
 const CAP=i=>MESN[i][0].toUpperCase()+MESN[i].slice(1);
 /* the one chart: each month split in planned and not planned, the same month of 2025 as a tick, the monthly budget as steps */
 const JUDGE=goal=>goal?MREF:[...T25.slice(0,11),T25D17];
 const OVER=(goal,i)=>T26[i]-JUDGE(goal)[i];
 const DIFF=d=>(Math.abs(d)>=0.1?MI(Math.abs(d)):MI2(Math.abs(d)));
-const split=(o={})=>H.stackCols({w:o.w,h:o.h,sel:o.sel,judge:JUDGE(o.goal),base:P26,top:T26,prev:o.goal?null:T25,prevOpen:T25D17,open:11,openNote:'até o dia 17',fmtV:v=>v.toFixed(1).replace('.',','),max:2.5,ticks:[0,0.5,1,1.5,2,2.5],names:MESN,
-  ref:o.goal?MREF:null,pin:o.pin?{i:8,t:'Não planejado sobe desde setembro, com a chuva'}:null,
+const split=(o={})=>H.stackCols({w:o.w,h:o.h,sel:o.sel,judge:JUDGE(o.goal),base:P26,top:T26,prev:o.goal?MREF:T25,prevOpen:o.goal?MREF[11]:T25D17,open:11,openNote:'até o dia 17',fmtV:v=>v.toFixed(1).replace('.',','),max:2.5,ticks:[0,0.5,1,1.5,2,2.5],names:MESN,
+  pin:o.pin?{i:8,t:'Não planejado sobe desde setembro, com a chuva'}:null,
   fmt:(t,ph)=>ph?t.toFixed(1).replace('.',','):t?'R$ '+t.toFixed(1).replace('.',',')+' mi':'R$ 0',
-  prevTitle:(i,v)=>`${i===11?'1 a 17 de dezembro de 2025':MESN[i]+' de 2025'}: ${MI2(v)}`,
+  prevTitle:(i,v)=>o.goal?`Orçamento de ${i===11?'1 a 17 de dezembro':MESN[i]}: ${MI2(v)}`:`${i===11?'1 a 17 de dezembro de 2025':MESN[i]+' de 2025'}: ${MI2(v)}`,
   tip:o.tip!=null?{i:o.tip,title:o.tip===11?'1 a 17 de dezembro':CAP(o.tip),lines:[`Planejado ${MI2(P26[o.tip])}`,`Não planejado ${MI2(S26[o.tip])}`,`Total ${MI2(T26[o.tip])}`,`2025 ${MI2(o.tip===11?T25D17:T25[o.tip])}`,...(o.goal?[`Orçamento ${MI2(MREF[o.tip])}`]:[]),`${DIFF(OVER(o.goal,o.tip))} ${OVER(o.goal,o.tip)>0?'acima':'abaixo'} ${o.goal?'do orçamento':'de 2025'}`]}:null});
-const LGD=(goal,ph)=>`<div class="lgd"><span><i class="cu-surk"></i>Não planejado</span><span><i class="cu-plank"></i>Planejado</span>${goal?`<span class="lgref"><i class="cu-refk"></i>Orçamento ${MI2(BUDGET/12)}${ph?'':' por mês'}</span>`:'<span class="lgref"><i class="cu-lyk"></i>2025 no mesmo mês</span>'}${ph?'':`<span class="lgi">${SP}O que explica a variação</span>`}</div>`;
+const LGD=(goal,ph)=>`<div class="lgd"><span><i class="cu-surk"></i>Não planejado</span><span><i class="cu-plank"></i>Planejado</span>${goal?'<span class="lgref"><i class="cu-lyk"></i>Orçamento do mês</span>':'<span class="lgref"><i class="cu-lyk"></i>2025 no mesmo mês</span>'}${ph?'':`<span class="lgi">${SP}O que explica a variação</span>`}</div>`;
 const T_MES='Gasto com manutenção por mês';
 const CAPL=(goal,ph)=>{const n=MES.slice(0,11).filter((m,i)=>OVER(goal,i)>0).length,y=T26.reduce((a,v,i)=>a+OVER(goal,i),0);return `<p class="cu-cap"><b class="cu-bad">${n} de 11 meses</b> acima ${goal?'do orçamento':'de 2025'}${ph?'':` · <b class="cu-bad">${MI(y)}</b> acima no ano`}</p>`;};
 const NOV={sur:1.39,os:438,cz:[['Corretiva','R$ 0,98 mi'],['Socorro','R$ 0,24 mi'],['Retrabalho','R$ 0,17 mi']],
