@@ -29,12 +29,14 @@ const shell=(pil,inner)=>`<div class="md">${band()}<div class="md-sheet">${inner
 /* a page: head, then the blocks in order (kpis, k3, chart, list, more) */
 const page=p=>shell(p.pil,head(p.t,p.per,p.back)+(p.banner?`<div class="md-err">${I('warning','s16')}<span>Não deu para atualizar agora. Mostrando os dados das 14:32</span><span class="lk" role="button">Tentar de novo</span></div>`:'')+(p.order||['kpis','k3','kpi1','chart','list','more']).map(b=>!p[b]?'':b==='kpis'?`<div class="md-kg">${p.kpis.map(k=>kpi(k)).join('')}</div>`:b==='kpi1'?kpi(p.kpi1,1):b==='k3'?k3(p.k3):b==='chart'?ccard(p.chart):b==='list'?list(p.list):more(p.more)).join(''));
 /* full-page states: the message in the hero slot, the page's own blocks as grey ghosts behind */
-const ghost=`<div class="md-ghost" aria-hidden="true"><div class="md-kg">${'<div class="md-k md-gk"><i></i><i></i><i></i></div>'.repeat(4)}</div><div class="md-c md-gc"><i></i><i></i><svg viewBox="0 0 326 120" width="100%"><path d="M0 96 L60 80 L120 86 L180 60 L240 52 L326 30"/></svg></div></div>`;
+/* behind a full-page message: the page's real cards as quiet outlines with their real titles, fading out (loading alone uses grey pills) */
+const ghost=p=>{const ks=p.kpis||(p.k3||[]).map(k=>({l:k.l}))||[];const ct=p.chart?p.chart.t:p.list?p.list.t:'';
+  return `<div class="md-ghost" aria-hidden="true">${ks.length?`<div class="md-kg ${p.k3&&!p.kpis?'md-g3':''}">${ks.map(k=>`<div class="md-k md-gk"><span class="md-kl">${k.l}</span></div>`).join('')}</div>`:''}${ct?`<div class="md-c md-gc"><b>${ct}</b><svg viewBox="0 0 326 120" width="100%"><path d="M0 96 L60 80 L120 86 L180 60 L240 52 L326 30"/></svg></div>`:''}</div>`;};
 const msg=(icon,tone,title,line,act)=>`<div class="md-c md-msg"><span class="md-msgi ${tone||''}">${I(icon,'s20')}</span><b>${title}</b><span class="mut">${line}</span>${act?`<span class="btn md-btn">${act}</span>`:''}</div>`;
 const steps=s=>`<div class="md-c md-msg md-steps"><b>${s.t}</b><span class="mut">${s.done} de ${s.rows.length} feito</span>${s.rows.map((r,i)=>`<div class="md-st ${r[3]?'ok':''}"><span class="md-stn">${r[3]?I('check','s14'):i+1}</span><span><b>${r[0]}</b>${r[1]?`<span class="mut">${r[1]}</span>`:''}</span></div>`).join('')}${s.act?`<span class="btn md-btn">${s.act}</span>`:''}</div>`;
 const skel=`<div class="md-kg">${'<div class="md-k md-sk"><i></i><i></i><i></i></div>'.repeat(4)}</div><div class="md-c md-skc"><i></i><i></i><i></i></div>`;
 const state=(p,st)=>{const S=p.states||{},o=S[st];
-  const body=st==='loading'?skel:(o?(o.steps?steps(o):msg(o.icon,o.tone,o.title,o.line,o.act)):'')+ghost;
+  const body=st==='loading'?skel:(o?(o.steps?steps(o):msg(o.icon,o.tone,o.title,o.line,o.act)):'')+ghost(p);
   return shell(p.pil,head(p.t,p.per,p.back)+body);};
 const render=(p,st)=>{const S=p.states||{};if(typeof S[st]==='string')st=S[st];return st==='loading'||S[st]?state(p,st):page({...p,...((p.alt&&p.alt[st])||{}),banner:st==='errosem'});};
 const SPEC={};
