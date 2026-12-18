@@ -104,8 +104,8 @@
 .cu-garl{display:flex;flex-direction:column}
 .cu-garr{display:grid;grid-template-columns:minmax(0,1fr) auto 76px;align-items:center;gap:12px;padding:8px 0;font-size:13px;cursor:pointer}
 .cu-garr+.cu-garr{border-top:1px solid hsl(var(--border)/.5)}.cu-garr>span:first-child{display:flex;gap:8px;min-width:0}.cu-garr>b{text-align:right;font-variant-numeric:tabular-nums}
-.cu-osh{display:flex;align-items:center;gap:16px}.cu-osh>b{font-size:15px;font-weight:600;margin-right:auto}
-.ph .cu-osh .btn{height:40px}
+
+
 .ph .cu-garr{font-size:14.5px}
 /* page 2 month line: one hover zone per month with the Ativos tooltip */
 .cu-lw{position:relative}.cu-lw>.chart{display:block}
@@ -155,3 +155,15 @@
 .cu-bg{align-content:start}.mpfsb .cu-bg{flex:none}
 .fx-device.phone .cu-bg .cu-bf .inp.cu-bin{width:100%;height:44px;font-size:15px}
 .cu-bg .cu-bf.mtf{width:auto}
+/* OS strip: summary on the left, export and the disclosure on the right, the whole strip opens */
+.cu-osc{padding-top:16px;padding-bottom:16px}
+.cu-osh{display:flex;align-items:center;gap:16px;margin:-8px -10px;padding:8px 10px;border-radius:10px;cursor:pointer;transition:background .15s}
+.cu-osh:hover{background:hsl(var(--muted)/.5)}
+.cu-osl .cu-osh{margin-bottom:6px}
+.cu-ost{display:flex;align-items:baseline;gap:10px;min-width:0;margin-right:auto}.cu-ost>b{font:600 15px Sora,sans-serif;white-space:nowrap}.cu-ost .mut{font-size:13px;white-space:nowrap}
+.cu-osa{display:flex;align-items:center;gap:18px;flex:none}
+.cu-osd{display:inline-flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;color:hsl(var(--primary));white-space:nowrap}
+.cu-osd .ic{transition:transform .2s ease-out}.cu-osh.open .cu-osd .ic{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.cu-osd .ic,.cu-osh{transition:none}}
+.cu-osh.ph{flex-direction:column;align-items:stretch;gap:10px}.cu-osh.ph .cu-ost{flex-direction:column;gap:2px;margin-right:0}.cu-osh.ph .cu-ost .mut{font-size:14px}
+.cu-osh.ph .cu-osa{justify-content:space-between;gap:12px}.cu-osh.ph .cu-osd,.cu-osh.ph .tbl-l{font-size:14px;min-height:40px}
