@@ -258,3 +258,20 @@ fx-app .fbar:has(.cu-covon){position:relative;z-index:40}
 .qd-r.qv-rest{cursor:pointer;color:hsl(var(--muted-foreground))}.qd-r.qv-rest .qp-l{display:inline-flex;align-items:center;gap:6px}
 .qp.cu-m .qp-r.qd-r{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l t" "v v" "b b" "d d";row-gap:5px}.qp.cu-m .qd-r .qd-t{grid-area:t}.qp.cu-m .qd-r .qv-d{grid-area:d;white-space:normal}.qp.cu-m .qd-r .qp-l .mut{display:none}
 .qp.cu-m .qp-r.qd-r.qv-rest{grid-template-areas:"l v"}.qp.cu-m .qd-r.qv-rest .qp-b,.qp.cu-m .qd-r.qv-rest .qd-t,.qp.cu-m .qd-r.qv-rest .qv-d{display:none}.qp.cu-m .qd-r.qv-rest .qp-v{text-align:right}
+
+/* page 4 · the decision: choice tiles, the five that weigh most, what replacing solves, the curve on demand */
+.vd-card{display:flex;flex-direction:column;gap:6px}
+.vd-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:10px}.vd-tiles:has(>.vd-tile:only-child){grid-template-columns:minmax(0,360px)}
+.vd-tile{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i n" "v v" "d d";align-items:center;column-gap:10px;row-gap:6px;padding:14px 16px;border-radius:14px;background:hsl(var(--muted)/.45);box-shadow:inset 0 0 0 1px transparent;cursor:pointer}
+.vd-tile:hover{background:hsl(var(--muted)/.75)}.vd-tile.on{background:hsl(var(--card));box-shadow:inset 0 0 0 1.5px hsl(var(--foreground)/.7)}
+.vd-ic{grid-area:i;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;background:hsl(var(--card))}.vd-ic.dg{color:hsl(var(--danger-ink))}.vd-ic.wn{color:hsl(var(--warning-ink))}.vd-ic.ok{color:hsl(var(--success-ink))}
+.vd-tn{grid-area:n;font-weight:600;font-size:14px}.vd-tv{grid-area:v;display:flex;align-items:baseline;gap:10px}.vd-tv b{font-size:34px;font-weight:300;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}.vd-tv span{font-size:14px;font-weight:600;color:hsl(var(--foreground))}.vd-td{grid-area:d;font-size:13px}
+.vd-r{display:grid;grid-template-columns:minmax(160px,240px) minmax(0,1fr) auto;align-items:center;gap:16px;padding:10px 8px;margin:0 -8px;border-radius:8px;font-size:13.5px;cursor:pointer}.vd-r+.vd-r{box-shadow:0 -1px 0 hsl(var(--border)/.6)}.vd-r:hover{background:hsl(var(--muted)/.5)}
+.vd-p{display:flex;gap:8px;white-space:nowrap;min-width:0}.vd-p b{font-weight:600}.vd-p .mut{overflow:hidden;text-overflow:ellipsis}.vd-w{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vd-m{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.vd-more{display:inline-flex;align-self:flex-start;margin-top:6px}
+.vd-tiles.cu-m{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.vd-tile.cu-m{grid-template-columns:1fr;grid-template-areas:"i" "n" "v" "d";padding:10px;row-gap:4px;align-items:start}.vd-tile.cu-m .vd-ic{width:28px;height:28px}.vd-tile.cu-m .vd-tn{font-size:12.5px;line-height:1.25}.vd-tile.cu-m .vd-tv{flex-direction:column;gap:2px;align-items:flex-start}.vd-tile.cu-m .vd-tv b{font-size:26px}.vd-tile.cu-m .vd-tv span{font-size:12px}.vd-tile.cu-m .vd-td{display:none}
+.vd-r.cu-m{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"p m" "w w";row-gap:2px}.vd-r.cu-m .vd-p{grid-area:p}.vd-r.cu-m .vd-m{grid-area:m}.vd-r.cu-m .vd-w{grid-area:w;white-space:normal;font-size:13px}.vd-r.cu-m .vd-p .mut{display:none}
+.chart.vd-cum .vd-cb0{fill:hsl(var(--muted-foreground)/.18)}.chart.vd-cum .vd-cb1{fill:hsl(var(--muted-foreground)/.5)}.chart.vd-cum .vd-cb.on .vd-cb1{fill:hsl(var(--primary))}.chart.vd-cum .vd-cb{cursor:pointer}.chart.vd-cum .vd-cb:hover .vd-cb1{fill:hsl(var(--primary)/.8)}
+.chart.vd-cum .cu-cvl{font-size:12px;font-weight:600;fill:hsl(var(--foreground))}.chart.vd-cum rect.b1{fill:hsl(var(--primary))}.chart.vd-cum rect.b0{fill:hsl(var(--muted-foreground)/.35)}
+.lgd i.vd-k1{background:hsl(var(--primary))}.lgd i.vd-k0{background:hsl(var(--muted-foreground)/.18)}
+.vd-cl{display:flex;align-items:center;gap:10px;cursor:pointer;color:hsl(var(--muted-foreground))}.vd-cx{margin-left:12px}.cu-cvfew .vd-cx{margin-left:8px}
