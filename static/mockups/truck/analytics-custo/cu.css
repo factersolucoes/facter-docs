@@ -308,3 +308,5 @@ fx-app .fbar:has(.cu-covon){position:relative;z-index:40}
 .vd-r.r2{grid-template-columns:minmax(0,300px) minmax(0,1fr) auto}.r2 .vd-p{flex-direction:column;gap:2px;white-space:normal}.r2 .vd-p .mut{font-size:12.5px}.vd-r.r2.cu-m .vd-p .mut{display:block}
 .cu-gar .vd-r.r2{grid-template-columns:minmax(0,1fr) auto auto;margin:0 -10px}.cu-garl,.cu-garl2{display:flex;flex-direction:column}
 .vd-cap{text-align:right;font-size:12px;padding:0 0 4px}
+.cu-tg{display:inline-flex;align-items:center;gap:3px;margin-left:10px;font-size:12.5px;font-weight:500;white-space:nowrap;color:hsl(var(--muted-foreground))}.cu-tg.bad{color:hsl(var(--danger-ink))}.cu-tg.good{color:hsl(var(--success-ink))}td>.cu-tg{margin-left:0}.md-lr .cu-tg{display:flex;margin:2px 0 0}
+.vd-w .cu-tg{display:inline;vertical-align:baseline}.vd-w .cu-tg .ic{vertical-align:-2px;margin-right:3px}
