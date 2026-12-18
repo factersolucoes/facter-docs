@@ -688,3 +688,53 @@ const phone=st=>{const C=window.CUST,m=MOD(st),bare=['perm','permenv','vazio'].i
   return `<div class="ph">${top}${st==='v1'?body(m,'ok',1):body2(m,st,1)}</div>`;};
 FX.bind({cuvd:(st,dev)=>mk('custo','resumo')+(dev==='phone'?phone(st):web(st))});
 })();
+
+/* Analytics on the phone, two directions side by side: A answers in cards (a tap opens one chart in a sheet),
+   B one question per screen (swipe through a short briefing). Phone charts: no axis, no grid, labels on the marks, at most six marks */
+(()=>{
+const {I}=window.HUBX;
+const SPK=(v,w=96,h=28)=>{const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;return `<svg class="mb-spk" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><path d="${v.map((z,i)=>`${i?'L':'M'}${(i/(v.length-1)*(w-6)+3).toFixed(1)} ${(h-4-(z-mn)/r*(h-8)).toFixed(1)}`).join(' ')}"/><circle cx="${w-3}" cy="${(h-4-(v[v.length-1]-mn)/r*(h-8)).toFixed(1)}" r="3"/></svg>`;};
+/* horizontal bars: label and value on one line, the bar under it; rows [label, size, value, tone] with tone 1 = the one that matters */
+const HB=(rows,o={})=>{const mx=o.max||Math.max(...rows.filter(r=>r[1]!=null).map(r=>Math.abs(r[1])));return `<div class="mb-hb">${rows.map((r,i)=>`<div class="mb-hr ${o.tip===i?'tap':''}" role="button"><span class="mb-hl">${r[0]}</span><b class="mb-hv ${r[3]==='bad'?'bad':r[3]==='ok'?'ok':''}">${r[2]}</b>${r[1]==null?'':`<span class="mb-hbar"><i class="${r[3]===1?'on':r[3]==='bad'?'bad':r[3]==='ok'?'ok':''}" style="width:${Math.max(2,Math.abs(r[1])/mx*100).toFixed(1)}%"></i></span>`}${o.tip===i?`<span class="mb-tip">${o.tipT}</span>`:''}</div>`).join('')}</div>`;};
+const STK=(parts,tot)=>`<div class="mb-stk">${parts.map(p=>`<i class="${p[2]||''}" style="width:${(p[1]/tot*100).toFixed(1)}%"></i>`).join('')}</div>`;
+const pills=on=>`<div class="mb-pills">${['Ativos','Custo','Prevenção','Peças e estoque','Pneus'].map(p=>`<span class="mb-pill ${p===on?'on':''}">${p}</span>`).join('')}</div>`;
+const chips=(per,fr)=>`<div class="mb-chips"><span class="mb-chip">${I('calendar-blank','s14')}${per}${I('caret-down','s12')}</span><span class="mb-chip">${fr}${I('caret-down','s12')}</span><span class="mb-chip mb-flt">${I('sliders-horizontal','s14')}Filtros</span></div>`;
+const acard=(c,tap)=>`<div class="mb-ac ${tap?'tap':''}" role="button"><span class="mb-al">${c.l}</span><span class="mb-an"><b>${c.v}</b>${c.u?`<span>${c.u}</span>`:''}</span><span class="mb-as">${c.s}</span>${c.viz||''}${I('caret-right','s16')}</div>`;
+const sheet=(t,sent,chart,rows,more)=>`<div class="mb-sheet"><span class="mb-grab"></span><div class="mb-shh"><b>${t}</b>${I('x','s18')}</div><p class="mb-sent">${sent}</p>${chart}${rows?`<div class="mb-rows">${rows.map(r=>`<div class="mb-row" role="link"><span class="mb-rp"><b>${r[0]}</b><span class="mut">${r[1]}</span></span><b class="mb-rv">${r[2]}</b></div>`).join('')}</div>`:''}<span class="lk mb-more" role="link">${more}${I('caret-right','s12')}</span></div>`;
+/* B: one question per screen; the next one peeks at the edge */
+const bpage=(n,of,q,a,chart,act,next)=>`<div class="mb-b"><div class="mb-bi"><span class="mb-dots">${Array.from({length:of},(_,i)=>`<i class="${i===n-1?'on':''}"></i>`).join('')}</span><span class="mut">${n} de ${of}</span></div><div class="mb-bt"><div class="mb-bp"><h2 class="mb-q">${q}</h2><p class="mb-a">${a}</p>${chart}<span class="btn mb-act">${act}</span></div><div class="mb-bp mb-peek" aria-hidden="true"><h2 class="mb-q">${next}</h2></div></div></div>`;
+/* the screens */
+const CR={per:'1º jan a 17 dez',fr:'Toda a frota',
+  cards:[{l:'Gasto com manutenção em 2026',v:'R$ 23,1',u:'mi',s:'<b>10% acima</b> de 2025 no mesmo período',viz:SPK([2.14,2.08,2.14,1.86,1.77,1.79,1.84,1.86,1.98,2.12,2.25])},
+    {l:'Custo por km em 2026',v:'R$ 3,12',s:'<b>6% acima</b> de 2025, que fechou em R$ 2,94'},
+    {l:'Evitável em dezembro',v:'R$ 266',u:'mil',s:'<b>33%</b> do não planejado até o dia 17'},
+    {l:'Ativos que custam mais que o grupo',v:'41',u:'de 668',s:'<b>R$ 1,8 mi</b> a mais que a média do grupo'}],
+  sheet:()=>sheet('Gasto com manutenção por mês','O gasto de 2026 passou o de 2025 em <b>todos os meses desde setembro</b>, com a chuva',HB([['Julho',1.84,'R$ 1,84 mi'],['Agosto',1.86,'R$ 1,86 mi'],['Setembro',1.98,'R$ 1,98 mi'],['Outubro',2.12,'R$ 2,12 mi'],['Novembro',2.25,'R$ 2,25 mi',1],['Dezembro até o dia 17',1.27,'R$ 1,27 mi']],{max:2.4,tip:4,tipT:'Novembro · R$ 2,25 mi · 17% acima de novembro de 2025'}),
+    [['Novembro','17% acima de 2025','R$ 2,25 mi'],['Outubro','13% acima de 2025','R$ 2,12 mi'],['Setembro','9% acima de 2025','R$ 1,98 mi']],'Ver os 12 meses'),
+  b:[['Quanto gastamos em 2026?','<b>R$ 23,1 mi</b> até 17 de dezembro, 10% acima de 2025. Deve fechar o ano entre R$ 23,9 e 24,5 mi',HB([['2025 no mesmo período',21.0,'R$ 21,0 mi'],['2026 até 17 de dezembro',23.1,'R$ 23,1 mi',1],['2026 no fim do ano',24.5,'R$ 23,9 a 24,5 mi']],{max:25}),'Ver o gasto de cada mês','O custo por km subiu por quê?'],
+    ['O custo por km subiu por quê?','<b>R$ 0,18</b> a mais por km que em 2025. Preço explica R$ 0,08',HB([['Preço',0.08,'+R$ 0,08',1],['Uso',0.06,'+R$ 0,06'],['Frota e km',0.04,'+R$ 0,04']],{max:0.1}),'Ver por que subiu','O que dava para evitar?']]};
+const VD={per:'1º jan a 17 dez',fr:'Toda a frota',
+  cards:[{l:'Ativos para trocar',v:'15',u:'de 668',s:'<b>R$ 560 mil</b> a mais que no menor custo',viz:STK([['',15,'on'],['',8,'mid']],23)},
+    {l:'Rever antes de trocar',v:'8',s:'<b>R$ 180 mil</b>, um reparo grande pesa'},
+    {l:'Economia estimada com a troca',v:'R$ 289',u:'mil',s:'Os <b>5 primeiros</b> somam 52% do total',viz:SPK([75,143,210,251,289,324,358,389,419,448,477,503,525,544,560])},
+    {l:'Manter',v:'645',s:'perto do menor custo do tipo'}],
+  sheet:()=>sheet('Ativos para trocar','<b>15 ativos</b> ficaram acima do menor custo do tipo quase todo mês',HB([['EXP1F47 · Rodotrem',75,'R$ 75 mil',1],['RDN4A10 · Cavalo',68,'R$ 68 mil',1],['RVD4A21 · Rodotrem',67,'R$ 67 mil',1],['TRB7D43 · Carreta',41,'R$ 41 mil',1],['TLS2A80 · Cavalo',38,'R$ 38 mil',1],['Outros 10',null,'R$ 271 mil']],{max:75,tip:2,tipT:'RVD4A21 · 10 anos · acima do mínimo em 11 dos 12 meses'}),
+    null,'Ver os 15 ativos'),
+  b:[['Quantos ativos trocar?','<b>15 ativos</b> para trocar, R$ 560 mil a mais que no menor custo. Os 5 primeiros somam R$ 289 mil',HB([['EXP1F47 · Rodotrem',75,'R$ 75 mil',1],['RDN4A10 · Cavalo',68,'R$ 68 mil',1],['RVD4A21 · Rodotrem',67,'R$ 67 mil',1],['TRB7D43 · Carreta',41,'R$ 41 mil',1],['TLS2A80 · Cavalo',38,'R$ 38 mil',1],['Outros 10',null,'R$ 271 mil']],{max:75}),'Ver os 15 ativos','Algum dá para salvar?'],
+    ['Algum dá para salvar?','<b>8 ativos</b> pesam por um reparo grande e podem voltar ao custo normal',HB([['RVD7C02 · caixa de câmbio',33,'R$ 33 mil',1],['TLS6F09 · retífica do motor',27,'R$ 27 mil',1],['SUZ7A33 · diferencial',26,'R$ 26 mil',1],['TRC4K55 · retífica do motor',26,'R$ 26 mil',1],['EXP5D18 · embreagem',21,'R$ 21 mil',1],['Outros 3',null,'R$ 47 mil']],{max:33}),'Ver os 8 para rever','Quais manter?']]};
+const AT={per:'1 a 13 dez',fr:'Toda a frota',
+  cards:[{l:'Disponibilidade de todos os ativos',v:'91,4',u:'%',s:'<b>1,6 p.p.</b> abaixo da meta de 93%',viz:SPK([93.4,93.1,93.6,93.8,94.0,93.9,93.7,93.5,93.2,92.4,91.8,91.4])},
+    {l:'Parados agora',v:'38',u:'de 668',s:'<b>14</b> esperando peça',viz:STK([['',17,''],['',14,'on'],['',7,'']],38)},
+    {l:'Km entre falhas',v:'18.400',u:'km',s:'<b>8%</b> abaixo da meta de 20 mil km'},
+    {l:'Utilização',v:'8.900',u:'km por ativo',s:'<b>17</b> ativos ociosos'}],
+  sheet:()=>sheet('O que explica os 1,6 p.p.','A Rota Verde parada por lona e os cavalos acima da idade de renovação levam <b>1,6 p.p.</b>',HB([['Rota Verde parada por lona',0.9,'−0,9 p.p.','bad'],['Cavalos acima da idade',0.7,'−0,7 p.p.','bad'],['Chuva',0.3,'−0,3 p.p.','bad'],['Outros',0.3,'+0,3 p.p.','ok']],{max:0.9,tip:2,tipT:'Estradas internas fechadas em 6 dias'}),
+    [['Rota Verde','7 rodotrens esperando lona','−0,9 p.p.'],['Cavalos de 2016 e 2017','23 acima da idade de renovação','−0,7 p.p.'],['Trans Ribas','90,6%, abaixo do contrato de 92%','−0,2 p.p.']],'Ver a variação da disponibilidade'),
+  b:[['Os ativos estão disponíveis?','<b>91,4%</b> de 1 a 13 de dezembro, 1,6 p.p. abaixo da meta de 93%',HB([['Rota Verde parada por lona',0.9,'−0,9 p.p.','bad'],['Cavalos acima da idade',0.7,'−0,7 p.p.','bad'],['Chuva',0.3,'−0,3 p.p.','bad'],['Outros',0.3,'+0,3 p.p.','ok']],{max:0.9}),'Ver a variação da disponibilidade','O que está parado agora?'],
+    ['O que está parado agora?','<b>38 de 668</b> ativos parados, 14 deles esperando peça',HB([['Em corretiva',17,'17'],['Esperando peça',14,'14',1],['Pane na estrada',7,'7']],{max:17}),'Ver os 38 parados','As falhas estão caindo?']]};
+const SCR={cres:[CR,'Custo'],vd:[VD,'Custo'],at:[AT,'Ativos']};
+const A=st=>{const k=st.replace(/open$/,''),[d,pil]=SCR[k]||SCR.cres,open=/open$/.test(st);
+  return `<div class="mb ${open?'mb-dim':''}">${pills(pil)}${chips(d.per,d.fr)}<div class="mb-acs">${d.cards.map((c,i)=>acard(c,open&&i===0)).join('')}</div>${open?d.sheet():''}</div>`;};
+const B=st=>{const k=st.replace(/open$/,''),[d,pil]=SCR[k]||SCR.cres,i=/open$/.test(st)?1:0,p=d.b[i];
+  return `<div class="mb">${pills(pil)}${chips(d.per,d.fr)}${bpage(i+1,k==='vd'?3:4,p[0],p[1],p[2],p[3],p[4])}</div>`;};
+FX.bind({mobA:(st)=>A(st),mobB:(st)=>B(st)});
+})();
