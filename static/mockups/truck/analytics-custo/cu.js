@@ -439,7 +439,8 @@ const MX=4.8;
    and the twelve months, filled where the asset was 20% or more above its group */
 const strip=a=>`<span class="qp-m" title="${monthsOf(a)} de 12 meses">${[...a[5]].map(c=>`<i class="${c==='1'?'on':''}"></i>`).join('')}</span>`;
 const rowH=(m,a,ph)=>{const av=avgOf(m,a),p=pctOf(m,a),on=m.sel===a[0];
-  const bar=`<span class="qp-b"><i class="qp-base" style="width:${(Math.min(a[3],av)/MX*100).toFixed(2)}%"></i>${a[3]>av?`<i class="qp-up ${p>=20?'hi':''}" style="left:${(av/MX*100).toFixed(2)}%;width:${((a[3]-av)/MX*100).toFixed(2)}%"></i>`:''}<em style="left:${(av/MX*100).toFixed(2)}%"></em></span>`;
+  const tip=`Custo por km ${BRL2(a[3])} · média do grupo ${BRL2(av)}${m.near||a[3]<=av?'':` · R$ ${moneyOf(m,a)} mil a mais`}`;
+  const bar=`<span class="qp-b" title="${tip}"><i class="qp-base" style="width:${(Math.min(a[3],av)/MX*100).toFixed(2)}%"></i>${a[3]>av?`<i class="qp-up ${p>=20?'hi':''}" style="left:${(av/MX*100).toFixed(2)}%;width:${((a[3]-av)/MX*100).toFixed(2)}%"></i>`:''}<em style="left:${(av/MX*100).toFixed(2)}%"></em></span>`;
   const val=`<span class="qp-v"><b>${BRL2(a[3])}</b> por km · <b class="${p>=20?'cu-bad':''}">${p>0?'+':''}${p}%</b>${m.near?'':` · R$ ${moneyOf(m,a)} mil a mais`}</span>`;
   const lab=`<span class="qp-l"><b>${a[0]}</b>${m.one?'':`<span class="mut">${a[1]}</span>`}</span>`;
   const mo=`<span class="qp-mo">${strip(a)}<span class="mut">${monthsOf(a)} de 12 meses</span></span>`;
@@ -456,7 +457,7 @@ const hero=(m,ph)=>{const big=mcard({n:m.one?'Ativos da frota própria que custa
     :`<span class="mcn">Maior distância da média, por grupo</span>${H.hbars([['Rodotrem · 8 anos ou mais',16,'16% · SUZ4E21',1],['Cavalo · 8 anos ou mais',15,'15% · RDN4A10'],['Bitrem · 5 a 7 anos',12,'12% · TRC9D20'],['Cavalo · 5 a 7 anos',9,'9% · FPR6D12'],['Carreta · 8 anos ou mais',7,'7% · TRB7D43']],{click:false,max:20})}`;
   return `<div class="isl p cu-hero cu-qh ${ph?'ph cu-catp':''}"><div class="cu-hl">${big}${m.n?`<p class="cu-par mut">${m.pareto}</p>`:''}</div><div class="cu-hr">${right}</div></div>`;};
 /* the extra by category: one bar of the whole in the category colors, then one row per category with the why */
-const catBar=(rows,tot,fmt,ph)=>`<div class="qc ${ph?'cu-m':''}"><div class="qc-b">${rows.map(r=>`<i class="cat-${r[0]}" style="width:${(r[2]/tot*100).toFixed(2)}%" title="${r[1]}"></i>`).join('')}</div><div class="qc-l">${rows.map(r=>`<div class="qc-r"><i class="cat-${r[0]}"></i><b>${r[1]}</b><span class="mut">${r[3]}</span><b class="qc-v">${fmt(r[2])}</b></div>`).join('')}</div></div>`;
+const catBar=(rows,tot,fmt,ph)=>`<div class="qc ${ph?'cu-m':''}"><div class="qc-b">${rows.map(r=>`<i class="cat-${r[0]}" style="width:${(r[2]/tot*100).toFixed(2)}%"></i>`).join('')}</div><div class="qc-l">${rows.map(r=>`<div class="qc-r"><i class="cat-${r[0]}"></i><b>${r[1]}</b><span class="mut">${r[3]}</span><b class="qc-v">${fmt(r[2])}</b></div>`).join('')}</div></div>`;
 const catCard=(m,ph)=>{const one=m.sel&&m.as.find(a=>a[0]===m.sel),t='Custo a mais por categoria';
   const lead=one?`<p class="cu-lead">${one[0]} · ${one[1]} · ${one[2]} · <b class="cu-bad">+R$ ${(one[3]-avgOf(m,one)).toFixed(2).replace('.',',')}</b> por km acima da média, ${monthsOf(one)} de 12 meses acima</p>`:'';
   const body=one?catBar(CAT1,one[3]-avgOf(m,one),v=>'+R$ '+v.toFixed(2).replace('.',',')+' por km',ph)+`<div class="cu-covn">${I('truck','s14')}<span>Cavalo de 2016 com 1,1 milhão de km</span><span class="lk sm" role="link">Abrir a Ficha do ${one[0]}${I('caret-right','s12')}</span></div>`
