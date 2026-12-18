@@ -21,7 +21,7 @@ const G={
   /* category bars from the left */
   hb:w=>{let g='';[.9,.5,.42,.32,.18].forEach((f,i)=>{g+=`<rect class="${i?'f1b':'f1'}" x="${w*.32}" y="${i*26+4}" width="${w*.5*f}" height="12" rx="3"/><line class="g" x1="0" x2="${w}" y1="${i*26+24}" y2="${i*26+24}"/>`;});return `<svg class="cu-gs" viewBox="0 0 ${w} 132">${g}</svg>`;},
   /* a type's cost over the asset's life: falling, then rising, with the bottom marked */
-  curve:(w,h)=>{const y=f=>(h*f).toFixed(1);return `<svg class="cu-gs" viewBox="0 0 ${w} ${h}">${[.2,.5,.8].map(f=>`<line class="g" x1="0" x2="${w}" y1="${y(f)}" y2="${y(f)}"/>`).join('')}<path class="s2" d="M0 ${y(.75)} C ${w*.3} ${y(.6)}, ${w*.6} ${y(.45)}, ${w} ${y(.2)}"/><path class="s1" d="M0 ${y(.1)} C ${w*.25} ${y(.55)}, ${w*.45} ${y(.6)}, ${w*.55} ${y(.55)} S ${w*.85} ${y(.3)}, ${w} ${y(.05)}"/><line class="avg" x1="${w*.5}" x2="${w*.5}" y1="0" y2="${h}"/></svg>`;},
+  curve:(w,h)=>{const y=f=>(h*f).toFixed(1);return `<svg class="cu-gs" viewBox="0 0 ${w} ${h}">${[.2,.5,.8].map(f=>`<line class="g" x1="0" x2="${w}" y1="${y(f)}" y2="${y(f)}"/>`).join('')}<path class="s2" d="M0 ${y(.75)} C ${w*.3} ${y(.6)}, ${w*.6} ${y(.45)}, ${w} ${y(.2)}"/><path class="s1" d="M0 ${y(.1)} C ${w*.25} ${y(.55)}, ${w*.45} ${y(.6)}, ${w*.55} ${y(.55)} S ${w*.85} ${y(.3)}, ${w} ${y(.05)}"/><line class="avg" x1="${w*.5}" x2="${w*.5}" y1="0" y2="${h}"/>${[.04,.1,.16,.22,.3,.36,.42,.5,.58,.64,.7,.78,.86,.92].map((f,i)=>`<circle class="d" cx="${(w*f).toFixed(1)}" cy="${(h*(.3+.25*Math.sin(f*3.1)+(i%3-1)*.05)).toFixed(1)}" r="4"/>`).join('')}</svg>`;},
   /* the bridge from one year to the other in three steps */
   bridge:(w,h)=>{const cw=w/5,bw=Math.min(64,cw*.5),xs=i=>i*cw+(cw-bw)/2;
     return `<svg class="cu-gs" viewBox="0 0 ${w} ${h}"><line class="g" x1="0" x2="${w}" y1="${h-1}" y2="${h-1}"/><rect class="f2" x="${xs(0)}" y="${h*.45}" width="${bw}" height="${h*.55-1}" rx="3"/><rect class="f1" x="${xs(1)}" y="${h*.3}" width="${bw}" height="${h*.15}" rx="3"/><rect class="f1b" x="${xs(2)}" y="${h*.18}" width="${bw}" height="${h*.12}" rx="3"/><rect class="f1c" x="${xs(3)}" y="${h*.1}" width="${bw}" height="${h*.08}" rx="3"/><rect class="f2" x="${xs(4)}" y="${h*.1}" width="${bw}" height="${h*.9-1}" rx="3"/></svg>`;}};
@@ -29,9 +29,9 @@ const gc=(t,body)=>`<div class="isl p cu-gcard"><span class="cu-gt">${t}</span>$
 /* each page's own charts, in its order */
 const PAGE={
   res:ph=>`<div class="cu-two w2">${gc('Custo de manutenção por km',G.line(ph?340:540,ph?80:110))}${gc('Ativos que custam mais que o grupo',G.dots(ph?340:540,3))}</div>`+gc('Gasto com manutenção por mês',G.bars(ph?340:1120,ph?150:220)),
-  ev:ph=>gc('Parte evitável do não planejado, mês a mês',G.line(ph?340:1120,ph?90:130))+gc('Para onde foi o não planejado',G.stack(ph?340:1120))+`<div class="cu-two w2">${gc('Evitável por transportadora',G.dots(ph?340:640,ph?5:6))}${gc('Garantia para cobrar',G.time(ph?340:400))}</div>`,
+  ev:ph=>gc('Parte evitável do não planejado',G.line(ph?340:1120,ph?90:130))+gc('Para onde foi o não planejado',G.stack(ph?340:1120))+`<div class="cu-two w2">${gc('Evitável por transportadora',G.dots(ph?340:640,ph?5:6))}${gc('Garantia para cobrar',G.time(ph?340:400))}</div>`,
   qm:ph=>gc('Custo por km acima do grupo',G.hb(ph?340:1120)+G.hb(ph?340:1120))+gc('Custo a mais por categoria',G.stack(ph?340:1120)),
-  vd:ph=>gc('Custo total por km, por idade',G.curve(ph?340:1120,ph?150:220))+gc('Custo total por km acima do menor custo',G.hb(ph?340:1120)),
+  vd:ph=>gc('Custo por km ao longo da vida',G.curve(ph?340:1120,ph?150:220))+gc('Custo a mais depois da idade de menor custo',G.hb(ph?340:1120)),
   pq:ph=>gc('Variação do custo por km',G.bridge(ph?340:1120,ph?150:200))+gc('Custo de manutenção por km',G.line(ph?340:1120,ph?90:150))};
 const page=(card,ph,kind)=>`<div class="cu-gh ${ph?'cu-m':''}">${card}<div class="cu-ghb ${ph?'cu-m':''}" aria-hidden="true">${PAGE[kind||'ev'](ph)}</div></div>`;
 /* new company: the steps that make the Custo appear; the first pending one is the action */
@@ -75,7 +75,7 @@ const TIP=(goal,i)=>{const r=JUDGE(goal)[i],d=T26[i]/r-1,n=Math.abs(Math.round(d
   const row=(sw,l,v)=>`<div class="tt-row">${sw?`<i class="tt-sw ${sw}"></i>`:'<i></i>'}<span>${l}</span><b>${v}</b></div>`;
   return `<div class="tt cu-tt" role="tooltip"><div class="tt-h"><span>${i===11?'1 a 17 de dezembro':CAP(i)}</span></div><div class="cu-verd ${tone}">${n}% ${d<0?'abaixo':'acima'} ${goal?'do orçamento do mês':'do mesmo mês de 2025'} · ${DIFF(OVER(goal,i))}</div><div class="tt-rows">${row('','Total',MI2(T26[i]))}${goal?row('','Orçamento do mês',MI2(MREF[i])):''}${row('','2025',MI2(i===11?T25D17:T25[i]))}</div><div class="tt-rows">${row('ac','Não planejado',MI2(S26[i]))}${row('n3','Planejado',MI2(P26[i]))}</div></div>`;};
 const split=(o={})=>H.stackCols({w:o.w,h:o.h,sel:o.sel,judge:JUDGE(o.goal),base:P26,top:T26,prev:o.goal?MREF:T25,prevOpen:o.goal?MREF[11]:T25D17,open:11,openNote:'até o dia 17',fmtV:(v,r)=>PCT(v/r-1),max:2.5,ticks:[0,0.5,1,1.5,2,2.5],names:MESN,
-  pin:o.pin?{i:8,t:'Não planejado sobe desde setembro, com a chuva'}:null,
+  pin:o.pin?{i:8,t:'Não planejado sobe com a chuva desde setembro'}:null,
   fmt:(t,ph)=>ph?t.toFixed(1).replace('.',','):t?'R$ '+t.toFixed(1).replace('.',',')+' mi':'R$ 0',
   prevTitle:(i,v)=>o.goal?`Orçamento de ${i===11?'1 a 17 de dezembro':MESN[i]}: ${MI2(v)}`:`${i===11?'1 a 17 de dezembro de 2025':MESN[i]+' de 2025'}: ${MI2(v)}`,
   tip:o.tip!=null?{i:o.tip,html:TIP(o.goal,o.tip)}:null});
@@ -124,8 +124,8 @@ const grp=(t,avg,rows)=>`<div class="rtg"><div class="rtgh"><b>${t}</b><span cla
 const v4=()=>grp('Rodotrem · 8 anos ou mais',3.52,[['RVD4A21 · Rota Verde',4.41,'25% acima',1],['RVD7C02 · Rota Verde',4.30,'22% acima',1],['SUZ4E21 · Frota própria',4.10,'16% acima']])+grp('Cavalo · 8 anos ou mais',3.36,[['RDN4A10 · Rodo Norte',4.22,'26% acima',1],['RNT1B77 · Rodo Norte',4.10,'22% acima',1]]);
 const AGES=['1','2','3','4','5','6','7','8','9','10'];
 const U_DEP=[2.10,1.55,1.22,1.00,0.85,0.74,0.66,0.60,0.55,0.51,0.48,0.45],U_MAN=[2.20,2.28,2.38,2.48,2.58,2.70,2.74,2.92,3.15,3.40,3.68,3.98],U_TOT=U_DEP.map((d,i)=>+(d+U_MAN[i]).toFixed(2));
-const v5=()=>`<div class="lgd"><span><i class="lnk ac"></i>Custo total por km</span><span><i class="lnk n2"></i>Manutenção acumulada por km</span><span><i class="lnk n2"></i>Depreciação por km</span></div>`+line(['1','2','3','4','5','6','7','8','9','10','11','12'].map(a=>a+(a==='1'?' ano':' anos')),null,{w:W,h:230,min:0,max:4.8,ticks:[0,1.2,2.4,3.6,4.8],fy:BRL2,series:[{v:U_TOT,c:'ac'},{v:U_MAN,c:'n2'},{v:U_DEP,c:'n2 prev'}],mark:6,markTip:'<b>Melhor hora de trocar</b><span>7 anos, R$ 3,40 por km no total</span>'})+grp('Passaram do ponto · rodotrens',3.40,[['SUZ4E21 · 9 anos',3.70,'R$ 0,30 acima do mínimo',1],['RVD4A21 · 10 anos',3.91,'R$ 0,51 acima do mínimo',1]]);
-const v6=()=>`<div class="lgd"><span><i class="bandk"></i>Faixa normal</span><span><i class="mdk"></i>Referência</span><span><i class="dotk hot"></i>O que pagamos</span></div><div class="rtgh"><b>Lona de freio Fras-le 4707, por fornecedor</b></div>`+bench([['Distribuidora Pantanal',30,60,45,74,'R$ 455 · 16% acima',0],['Freios MS',30,60,45,50,'R$ 412 · 5% acima',1],['Auto Peças Ribas',30,60,45,38,'R$ 368 · 6% abaixo',1]])+`<div class="rtgh"><b>Horas cobradas no mesmo serviço, por oficina</b></div>`+bench([['Oficina Bandeirantes',30,60,45,79,'18% acima',0],['Vale das Carretas',30,60,45,47,'1% acima',1],['Diesel Center',30,60,45,42,'3% abaixo',1]]);
+const v5=()=>`<div class="lgd"><span><i class="lnk ac"></i>Custo total por km</span><span><i class="lnk n2"></i>Manutenção acumulada por km</span><span><i class="lnk n2"></i>Depreciação por km</span></div>`+line(['1','2','3','4','5','6','7','8','9','10','11','12'].map(a=>a+(a==='1'?' ano':' anos')),null,{w:W,h:230,min:0,max:4.8,ticks:[0,1.2,2.4,3.6,4.8],fy:BRL2,series:[{v:U_TOT,c:'ac'},{v:U_MAN,c:'n2'},{v:U_DEP,c:'n2 prev'}],mark:6,markTip:'<b>Melhor hora de trocar</b><span>R$ 3,40 por km no total aos 7 anos</span>'})+grp('Passaram do ponto · rodotrens',3.40,[['SUZ4E21 · 9 anos',3.70,'R$ 0,30 acima do mínimo',1],['RVD4A21 · 10 anos',3.91,'R$ 0,51 acima do mínimo',1]]);
+const v6=()=>`<div class="lgd"><span><i class="bandk"></i>Faixa normal</span><span><i class="mdk"></i>Referência</span><span><i class="dotk hot"></i>O que pagamos</span></div><div class="rtgh"><b>Preço da lona de freio Fras-le 4707</b></div>`+bench([['Distribuidora Pantanal',30,60,45,74,'R$ 455 · 16% acima',0],['Freios MS',30,60,45,50,'R$ 412 · 5% acima',1],['Auto Peças Ribas',30,60,45,38,'R$ 368 · 6% abaixo',1]])+`<div class="rtgh"><b>Horas cobradas no mesmo serviço</b></div>`+bench([['Oficina Bandeirantes',30,60,45,79,'18% acima',0],['Vale das Carretas',30,60,45,47,'1% acima',1],['Diesel Center',30,60,45,42,'3% abaixo',1]]);
 const v7=()=>hbars([['Esperando peça',4070,'4.070 h · lona de freio 2.390 h',1],['Esperando oficina de fora',1910,'1.910 h'],['Esperando aprovação',1320,'1.320 h'],['Esperando box',830,'830 h']],{click:true})+`<div class="rtinv">${I('currency-circle-dollar','s16')}<span>Com o custo do dia parado, as horas viram R$</span><span class="lk">Cadastrar em Metas e alertas${I('caret-right','s12')}</span></div>`;
 const ROWS=[
   {n:'R',p:'Resumo',q:'Quanto gasto, está subindo, o ano fecha no orçamento?',a:'<b>R$ 23,1 mi</b> com manutenção até 17 de dezembro, <b>10%</b> acima de 2025, e deve fechar o ano entre R$ 23,9 e 24,5 mi, <b>1% a 4%</b> acima do orçamento. Em dezembro, <b>R$ 810 mil</b> foi não planejado, e <b>R$ 266 mil</b> dele era evitável.',v:v0,
@@ -141,8 +141,8 @@ const ROWS=[
     why:'Lista de barras dentro de grupos do mesmo tipo e idade, com a média do grupo marcada: o gestor age pela placa e pela transportadora. A concentração (Pareto) vai na frase, sem curva.',
     go:'Cada linha abre a Ficha do ativo. A transportadora leva a Parceiros.',not:'Não repete as causas das páginas 1 e 2.'},
   {n:4,p:'Reparar ou trocar',from:'E esses ativos, ainda compensam?',q:'Vale manter ou trocar?',a:'Um rodotrem custa menos por km aos <b>7 anos</b> (<b>R$ 3,40</b> somando manutenção e depreciação). O SUZ4E21, com 9 anos, já está <b>R$ 0,30</b> acima desse mínimo, e <b>23</b> ativos passaram do ponto.',v:v5,
-    why:'Curva do custo total por km ao longo da vida: a manutenção acumulada sobe, a depreciação cai, e o fundo da curva é a hora certa de trocar, ao lado da idade de renovação da política. Embaixo, os ativos que passaram do ponto. <b>Falta gravar:</b> o valor de compra de cada ativo e o valor de venda por idade. Sem eles, a curva mostra só a manutenção.',
-    go:'Leva à Ficha, com reparar, reformar ou substituir lado a lado, e a Idade e renovação em Ativos.',not:'Não refaz o ranking da página 3. Olha a vida do ativo.'},
+    why:'Curva do custo por km ao longo da vida de um tipo, com cada ativo do tipo como um ponto na idade dele: o total escuro, manutenção e depreciação finas, o menor custo e a idade de renovação da política marcados, e em azul os que passaram do ponto (passaram da idade de menor custo e custam 5% ou mais acima desse mínimo). Embaixo, os que passaram do ponto agrupados pela decisão. <b>Proposta de regra:</b> Trocar quando o ativo fica acima do mínimo do tipo em 9 ou mais dos últimos 12 meses, com os 12 meses na linha. Rever antes de trocar quando uma OS é 40% ou mais do custo a mais, com o reparo nomeado e a parte dele na barra. Se as duas valem, Rever vem primeiro. <b>Falta gravar:</b> o valor de compra de cada ativo e o valor de venda por idade. Sem eles, a curva mostra só a manutenção.',
+    go:'Cada ativo abre a Ficha, com reparar, reformar ou trocar lado a lado. Idade e renovação, em Ativos, para mudar a política de cada tipo.',not:'Não refaz o ranking da página 3. Olha a vida do ativo.'},
   {n:5,p:'O preço que eu pago',from:'Pago caro pelo que compro?',q:'Pago mais que o normal pela mesma peça e pelo mesmo serviço?',a:'A mesma lona de freio sai <b>R$ 87</b> mais cara na Distribuidora Pantanal, e a Oficina Bandeirantes cobra <b>18%</b> acima do tempo padrão do serviço.',v:v6,
     why:'Pontos sobre a faixa normal: o que pagamos contra a referência, por fornecedor e por oficina. A distância e a referência aparecem juntas, sem tabela.',
     go:'Fornecedor leva ao preço de contrato em Peças e estoque. Oficina abre a ficha em Parceiros, com as OS para contestar.',not:'Não fala de volume nem de ativos. É só preço.'},
@@ -233,13 +233,13 @@ const axis=v=>{const st=Math.max(...v)-Math.min(...v)>16?10:5,lo=Math.max(0,Math
 const heroV=(m,ph)=>{const base=!m.cz,ax=base?{min:m.pct>36?28:22,max:m.pct>36?44:36,ticks:m.pct>36?[30,35,40]:[25,30,35]}:axis(m.sh);
   const pin=(base||m.pin)?{i:8,t:'Corretiva depois de preventiva vencida sobe desde setembro'}:null;
   const nada=m.cz&&!m.n;
-  const big=nada?mcard({n:'Evitável em dezembro, até o dia 17',v:'R$ 0',u:'',j:['m',`<span><b>0%</b> do não planejado</span>`],def:'OS não planejadas que tinham um sinal antes: preventiva vencida, o mesmo serviço feito há até 30 dias ou a peça ainda na garantia',alt:[]},1)
+  const big=nada?mcard({n:'Evitável de 1º a 17 de dezembro',v:'R$ 0',u:'',j:['m',`<span><b>0%</b> do não planejado</span>`],def:'OS não planejadas que tinham um sinal antes: preventiva vencida, o mesmo serviço feito há até 30 dias ou a peça ainda na garantia',alt:[]},1)
     :mcard({n:`Evitável${m.who} em dezembro, até o dia 17`,v:'R$ '+m.n,u:'mil',j:['m',`<span><b>${m.pct}%</b> do não planejado${m.who}</span>`],def:'OS não planejadas que tinham um sinal antes: preventiva vencida, o mesmo serviço feito há até 30 dias ou a peça ainda na garantia',alt:[]},1);
-  return `<div class="isl p cu-hero ${ph?'ph':''}"><div class="cu-hl">${big}</div><div class="cu-hr"><span class="mcn">Parte evitável do não planejado, mês a mês</span>${H.shareLine({v:m.sh,open:10,min:ax.min,max:ax.max,ticks:ax.ticks,fy:t=>t+'%',end:v=>v+'%',w:ph?340:560,h:ph?150:150,pin})}</div></div>`;};
+  return `<div class="isl p cu-hero ${ph?'ph':''}"><div class="cu-hl">${big}</div><div class="cu-hr"><span class="mcn">Parte evitável do não planejado</span>${H.shareLine({v:m.sh,open:10,min:ax.min,max:ax.max,ticks:ax.ticks,fy:t=>t+'%',end:v=>v+'%',w:ph?340:560,h:ph?150:150,pin})}</div></div>`;};
 const ACTS=(m,ph)=>`<div class="cu-acts ${ph?'ph':''}">${[['shield-check',`${m.prev} ativos${m.who} com preventiva vencida agora`,'Prevenção'],['wrench','Retrabalho por oficina','Oficina'],m.rec?['seal-check',`${m.recT} ainda dá para cobrar da garantia`,'Garantia não acionada']:['seal-check','Prazo de garantia por fornecedor','Peças e estoque']].map(a=>`<span class="cu-act" role="link">${I(a[0],'s16')}<span><b>${a[1]}</b><span class="mut">${a[2]}</span></span>${I('caret-right','s14')}</span>`).join('')}</div>`;
 const splitV=(m,sel,ph)=>`${H.stackBar({ph,sel,fmt:v=>'R$ '+v+' mil',bracket:m.n?`Evitável R$ ${m.n} mil · ${m.pct}%`:null,parts:[...m.parts.map(p=>({k:p[0],n:CZN[p[0]],v:p[1],sub:`${p[2]} OS`,tone:['cor','ret','gar'].indexOf(p[0])+1})),{k:'resto',n:'Sem sinal antes',v:m.rest,sub:`${m.restOS} OS`,tone:0}]})}<p class="cu-czx">${I('info','s14')}<span>Panes na estrada ainda não entram: falta o socorro registrar o aviso que já estava aberto</span></p>`;
-const LGD_DB=`<div class="lgd"><span><i class="cu-dk o"></i>Sinal aberto</span><span><i class="cu-dk"></i>Quebra ou OS, do tamanho do custo</span><span><i class="t1 cu-sq"></i>Preventiva vencida</span><span><i class="t2 cu-sq"></i>Retrabalho</span></div>`;
-const LGD_RET=`<div class="lgd"><span><i class="cu-dk o"></i>Primeiro conserto</span><span><i class="cu-dk"></i>O mesmo serviço de novo, do tamanho do custo</span></div>`;
+const LGD_DB=`<div class="lgd"><span><i class="cu-dk o"></i>Sinal aberto</span><span><i class="cu-dk"></i>Quebra ou OS (o tamanho é o custo)</span><span><i class="t1 cu-sq"></i>Preventiva vencida</span><span><i class="t2 cu-sq"></i>Retrabalho</span></div>`;
+const LGD_RET=`<div class="lgd"><span><i class="cu-dk o"></i>Primeiro conserto</span><span><i class="cu-dk"></i>O mesmo serviço de novo (o tamanho é o custo)</span></div>`;
 const dumbV=(m,ph)=>H.dumbbell({ph,w:ph?340:1120,max:30,ticks:ph?[30,15,0]:[30,20,10,0],fv:v=>MIL(v),rows:m.db.slice(0,ph?6:10).map(r=>({l:r[0],s:r[1],d:r[2],gap:r[3],v:r[4],tone:r[5]}))});
 const avgDays=m=>Math.round(m.db.reduce((a,r)=>a+r[2],0)/m.db.length);
 const onlyRet=m=>m.cz&&!m.cz[0].v&&m.cz[1].v;
@@ -456,8 +456,8 @@ const rankCard=(m,ph)=>{const t='Custo por km acima do grupo',fact=m.chronic&&!m
 /* part of the whole: the group size in gray, the assets above highlighted, one scale for all groups */
 const groupsV=m=>{const mx=Math.max(...m.gr.map(g=>g[3]));return `<div class="qg">${m.gr.map(g=>`<div class="qg-r"><span class="qg-l">${g[0]}</span><span class="qg-b"><i class="qg-all" style="width:${(g[3]/mx*100).toFixed(1)}%"></i><i class="qg-on" style="width:${(g[1]/mx*100).toFixed(1)}%"></i></span><span class="qg-v"><b>${g[1]} de ${g[3]}</b> · ${MI(g[2])}</span></div>`).join('')}</div>`;};
 const hero=(m,ph)=>{const big=mcard({n:m.one?'Ativos da frota própria que custam 20% ou mais que o próprio grupo':'Ativos que custam 20% ou mais que o próprio grupo',v:String(m.n),u:'de '+m.of,j:m.n?['w',`<span><b>${MI(m.mi)}</b> a mais que a média do grupo</span>`]:['m','<span>Nenhum passou de 20% acima do próprio grupo</span>'],def:'Custo por km 20% ou mais acima da média do mesmo tipo e idade, de 1º de janeiro a 17 de dezembro',alt:[]},1);
-  const right=m.n?`<span class="mcn">Ativos acima do grupo, por grupo</span>${groupsV(m)}`
-    :`<span class="mcn">Maior distância da média, por grupo</span>${H.hbars([['Rodotrem · 8 anos ou mais',16,'16% · SUZ4E21',1],['Cavalo · 8 anos ou mais',15,'15% · RDN4A10'],['Bitrem · 5 a 7 anos',12,'12% · TRC9D20'],['Cavalo · 5 a 7 anos',9,'9% · FPR6D12'],['Carreta · 8 anos ou mais',7,'7% · TRB7D43']],{click:false,max:20})}`;
+  const right=m.n?`<span class="mcn">Ativos acima do grupo</span>${groupsV(m)}`
+    :`<span class="mcn">Maior distância da média do grupo</span>${H.hbars([['Rodotrem · 8 anos ou mais',16,'16% · SUZ4E21',1],['Cavalo · 8 anos ou mais',15,'15% · RDN4A10'],['Bitrem · 5 a 7 anos',12,'12% · TRC9D20'],['Cavalo · 5 a 7 anos',9,'9% · FPR6D12'],['Carreta · 8 anos ou mais',7,'7% · TRB7D43']],{click:false,max:20})}`;
   return `<div class="isl p cu-hero cu-qh ${ph?'ph cu-catp':''}"><div class="cu-hl">${big}${m.n?`<p class="cu-par mut">${m.pareto}</p>`:''}</div><div class="cu-hr">${right}</div></div>`;};
 /* the extra by category: one bar of the whole in the category colors, then one row per category with the why */
 const catBar=(rows,tot,fmt,ph)=>`<div class="qc ${ph?'cu-m':''}"><div class="qc-b">${rows.map(r=>`<i class="cat-${r[0]}" style="width:${(r[2]/tot*100).toFixed(2)}%"></i>`).join('')}</div><div class="qc-l">${rows.map(r=>`<div class="qc-r"><i class="cat-${r[0]}"></i><b>${r[1]}</b><span class="mut">${r[3]}</span><b class="qc-v">${fmt(r[2])}</b></div>`).join('')}</div></div>`;
@@ -495,8 +495,8 @@ const phone=st=>{const C=window.CUST,m=MOD(st),bare=['perm','permenv','vazio'].i
 FX.bind({cuqm:(st,dev)=>mk('custo','resumo')+(dev==='phone'?phone(st):web(st))});
 })();
 
-/* Custo · page 4, Reparar ou trocar: the total cost per km of a type over the asset's life (maintenance rising, depreciation falling);
-   the bottom of the curve is the age of least cost, the policy's renewal age beside it, and the assets already past that age */
+/* Custo · page 4, Reparar ou trocar: the cost per km of a type over the asset's life with its real assets on it, and the assets past
+   the age of least cost grouped by what they call for: replace (above the minimum almost every month) or review first (one big repair weighs) */
 (()=>{
 const H=window.HUBX,{I,sk,card,mk,ws,fbar,mcard}=H,{relW}=window.HUBFL;
 const BRL2=v=>'R$ '+v.toFixed(2).replace('.',',');
@@ -504,101 +504,116 @@ const MONEY=v=>v>=1000?'R$ '+(v/1000).toFixed(2).replace('.',',')+' mi':'R$ '+v+
 const YRS=n=>n===1?'1 ano':n+' anos';
 const COV=f=>f.replace(/<span class="cov"[^>]*>([\s\S]*?)baseado em 7 de 9 transportadoras<\/span>/,'<span class="cov" title="Logística Sul e Cargas MS não concedem o custo por ativo">$1Sem o custo de 2 transportadoras</span>');
 const FB=COV(fbar([['1º de janeiro a 17 de dezembro',1],['Todas as unidades'],['Todos os tipos']],{scope:'tudo'}));
-/* each type: assets in the fleet, renewal age from the policy, depreciation and total cost per km from 1 to 12 years; maintenance = total − depreciation */
+const NEAR=0.05;
+/* each type: assets by age (1 to 12 years), renewal age from the policy, depreciation and total cost per km by age (null where the type has no asset) */
 const T={
-  Cavalo:{n:280,renew:8,dep:[1.80,1.33,1.05,0.86,0.73,0.64,0.57,0.52,0.47,0.44,0.41,0.39],tot:[3.90,3.50,3.28,3.12,3.02,2.96,2.93,2.91,2.90,3.04,3.22,3.45],tk:[0,1,2,3,4]},
-  Rodotrem:{n:96,renew:8,dep:[2.10,1.55,1.22,1.00,0.85,0.74,0.66,0.60,0.55,0.51,0.48,0.45],tot:[4.30,3.86,3.65,3.53,3.46,3.42,3.40,3.52,3.70,3.91,4.16,4.43],tk:[0,1,2,3,4,5]},
-  Bitrem:{n:132,renew:8,dep:[1.90,1.40,1.10,0.90,0.77,0.67,0.60,0.54,0.50,0.46,0.43,0.41],tot:[3.95,3.48,3.25,3.12,3.07,3.05,3.13,3.27,3.45,3.66,3.90,4.16],tk:[0,1,2,3,4,5]},
-  Carreta:{n:160,renew:12,dep:[0.90,0.68,0.55,0.46,0.40,0.36,0.33,0.31,0.29,0.28,0.27,0.26],tot:[2.20,1.93,1.78,1.68,1.61,1.58,1.56,1.55,1.60,1.68,1.79,1.92],tk:[0,0.5,1,1.5,2,2.5]}};
-Object.values(T).forEach(t=>{t.man=t.tot.map((v,i)=>+(v-t.dep[i]).toFixed(2));t.minI=t.tot.indexOf(Math.min(...t.tot));t.min=t.tot[t.minI];t.minAge=t.minI+1;});
-/* the assets past the age of least cost: [plate, carrier, type, age, total R$/km in the period, km in the period (thousand)] */
-const AS=[['RDN4A10','Rodo Norte','Cavalo',11,3.38,141],['TLS2A80','TransLeste','Cavalo',10,3.22,118],['RNT1B77','Rodo Norte','Cavalo',10,3.15,136],['SUZ7A33','Frota própria','Cavalo',10,3.30,64],
-  ['EXP1F47','Expresso Pantanal','Rodotrem',11,4.12,104],['RVD4A21','Rota Verde','Rodotrem',10,3.91,132],['RVD7C02','Rota Verde','Rodotrem',9,3.66,128],['SUZ4E21','Frota própria','Rodotrem',9,3.70,98],['FPR2C51','Frota própria','Rodotrem',9,3.74,52],
-  ['TRC9D20','TransCerrado','Bitrem',8,3.41,96],['VFL7G49','Via Florestal','Bitrem',8,3.33,102],['TRB7D43','Trans Ribas','Carreta',11,1.84,140]];
-const over=a=>+(a[4]-T[a[2]].min).toFixed(2),money=a=>Math.round(over(a)*a[5]),past=a=>a[3]-T[a[2]].minAge;
-/* by type: [type, past the point, R$ thousand above]; the hidden rows close each type's total */
+  Cavalo:{n:280,renew:8,ages:[30,32,35,34,33,32,31,30,10,9,4,0],dep:[1.80,1.33,1.05,0.86,0.73,0.64,0.57,0.52,0.47,0.44,0.41,0.39],tot:[3.90,3.50,3.28,3.12,3.02,2.96,2.93,2.91,2.90,3.11,3.16,null],tk:[0,1,2,3,4]},
+  Rodotrem:{n:96,renew:8,ages:[8,9,10,9,8,8,13,25,4,1,1,0],dep:[2.10,1.55,1.22,1.00,0.85,0.74,0.66,0.60,0.55,0.51,0.48,0.45],tot:[4.30,3.86,3.65,3.53,3.46,3.42,3.40,3.47,3.67,3.91,4.12,null],tk:[0,1,2,3,4,5]},
+  Bitrem:{n:132,renew:8,ages:[14,15,16,15,14,14,24,20,0,0,0,0],dep:[1.90,1.40,1.10,0.90,0.77,0.67,0.60,0.54,0.50,0.46,0.43,0.41],tot:[3.95,3.48,3.25,3.12,3.07,3.05,3.13,3.27,null,null,null,null],tk:[0,1,2,3,4,5]},
+  Carreta:{n:160,renew:12,ages:[16,17,18,17,16,16,15,20,12,8,5,0],dep:[0.90,0.68,0.55,0.46,0.40,0.36,0.33,0.31,0.29,0.28,0.27,0.26],tot:[2.20,1.93,1.78,1.68,1.61,1.58,1.56,1.55,1.58,1.62,1.66,null],tk:[0,0.5,1,1.5,2,2.5]}};
+Object.values(T).forEach(t=>{const v=t.tot.filter(x=>x!=null);t.man=t.tot.map((x,i)=>x==null?null:+(x-t.dep[i]).toFixed(2));t.min=Math.min(...v);t.minI=t.tot.indexOf(t.min);t.minAge=t.minI+1;});
+/* the 23 past the point: [plate, carrier, type, age, R$/km above the type's least cost, R$ thousand above in the period, decision, months above the minimum | big repair] */
+const AS=[
+  ['EXP1F47','Expresso Pantanal','Rodotrem',11,0.72,75,'t','111111111111'],['RDN4A10','Rodo Norte','Cavalo',11,0.48,68,'t','011111111111'],['RVD4A21','Rota Verde','Rodotrem',10,0.51,67,'t','011111111111'],
+  ['TRB7D43','Trans Ribas','Carreta',11,0.29,41,'t','101111111111'],['TLS2A80','TransLeste','Cavalo',10,0.32,38,'t','000111111111'],['TRC9D20','TransCerrado','Bitrem',8,0.36,35,'t','111111111111'],
+  ['RNT1B77','Rodo Norte','Cavalo',10,0.25,34,'t','001111111111'],['RDN8C31','Rodo Norte','Cavalo',10,0.27,31,'t','011101111111'],['VFL1A93','Via Florestal','Bitrem',7,0.31,30,'t','000111111111'],
+  ['SUZ4E21','Frota própria','Rodotrem',9,0.30,29,'t','001111111110'],['VFL7G49','Via Florestal','Bitrem',8,0.28,29,'t','000011111111'],['VFL3K72','Via Florestal','Cavalo',10,0.24,26,'t','010111110111'],
+  ['RVD2E40','Rota Verde','Rodotrem',9,0.19,22,'t','000111111101'],['TRC2H64','TransCerrado','Cavalo',10,0.16,19,'t','000101111111'],['EXP9B26','Expresso Pantanal','Rodotrem',8,0.18,16,'t','000011111111'],
+  ['RVD7C02','Rota Verde','Rodotrem',9,0.26,33,'r',['Troca da caixa de câmbio em junho',16]],['TLS6F09','TransLeste','Cavalo',11,0.36,27,'r',['Retífica do motor em setembro',14]],
+  ['SUZ7A33','Frota própria','Cavalo',10,0.40,26,'r',['Troca do diferencial em agosto',12]],['TRC4K55','TransCerrado','Bitrem',8,0.29,26,'r',['Retífica do motor em abril',12]],
+  ['EXP5D18','Expresso Pantanal','Cavalo',10,0.19,21,'r',['Embreagem e volante em outubro',9]],['FPR2C51','Frota própria','Rodotrem',9,0.34,18,'r',['Reforma do chassi em maio',8]],
+  ['TRB2M30','Trans Ribas','Carreta',10,0.14,17,'r',['Eixo e cubos em março',8]],['TRB9P71','Trans Ribas','Carreta',9,0.10,12,'r',['Troca do assoalho em maio',5]]];
 const BY=[['Cavalo',9,290],['Rodotrem',7,260],['Bitrem',4,120],['Carreta',3,70]];
-const BASE={n:23,of:'668',k:740,by:BY,as:AS,show:{Cavalo:3,Rodotrem:3,Bitrem:2,Carreta:1},pick:'Rodotrem',fb:FB,
-  par:'Pela idade de renovação da política, são 29',def:'Idade em que o custo total por km do tipo é o menor, somando manutenção e depreciação, com o custo de 1º de janeiro a 17 de dezembro'};
-const OWN=AS.filter(a=>a[1]==='Frota própria');
+const SEC={t:['Trocar','custo acima do mínimo quase todo mês'],r:['Rever antes de trocar','um reparo grande pesa no custo']},SECV={t:['Trocar','manutenção acima da idade de renovação quase todo mês'],r:SEC.r};
+const BASE={n:23,of:'668',k:740,by:BY,as:AS,pick:'Rodotrem',fb:FB,show:{t:8,r:8},
+  par:'Pela idade de renovação da política, são 29',def:'Passou da idade de menor custo do tipo e custa 5% ou mais acima desse mínimo por km, somando manutenção e depreciação, de 1º de janeiro a 17 de dezembro'};
+const OWN=AS.filter(a=>a[1]==='Frota própria'),ROD=AS.filter(a=>a[2]==='Rodotrem');
+/* without the purchase value: past the renewal age, maintenance per km above the type's maintenance at that age */
+const SV=AS.filter(a=>a[3]>T[a[2]].renew).map(a=>{const t=T[a[2]],cost=t.min+a[4],km=a[5]/a[4],ex=+((cost-t.dep[a[3]-1])-t.man[t.renew-1]).toFixed(2);return [a[0],a[1],a[2],a[3],ex,Math.round(ex*km),a[6],a[7]];});
 const SC={
   cavalo:{pick:'Cavalo'},menu:{open:1},
-  propria:{n:3,of:'142',k:73,by:[['Rodotrem',2,47,30],['Cavalo',1,26,64]],as:OWN,show:{Rodotrem:2,Cavalo:1},one:1,fb:fbar([['1º de janeiro a 17 de dezembro',1],['Todas as unidades'],['Todos os tipos']],{scope:'propria'}),
+  propria:{n:3,of:'142',k:73,by:[['Rodotrem',2,47,30],['Cavalo',1,26,64]],as:OWN,one:1,fb:fbar([['1º de janeiro a 17 de dezembro',1],['Todas as unidades'],['Todos os tipos']],{scope:'propria'}),
     note:'A curva usa todos os rodotrens da empresa, da própria e dos parceiros',par:'Pela idade de renovação da política, são 5'},
-  filtro:{n:7,of:'96',k:260,fixed:'Rodotrem',by:[['Rota Verde',2,100,18],['Expresso Pantanal',1,75,12],['Frota própria',2,47,30],['Outras transportadoras',2,38,36]],byCarrier:1,as:AS.filter(a=>a[2]==='Rodotrem'),show:{Rodotrem:5},
+  filtro:{n:7,of:'96',k:260,fixed:'Rodotrem',by:[['Rota Verde',3,122,18],['Expresso Pantanal',2,91,12],['Frota própria',2,47,30]],byCarrier:1,as:ROD,
     fb:COV(fbar([['1º de janeiro a 17 de dezembro',1],['Todas as unidades'],['Rodotrem']],{scope:'tudo'})),par:'Pela idade de renovação da política, são 6'},
-  nenhum:{n:0,k:0,next:[['Cavalo',31,280],['Rodotrem',12,96],['Bitrem',9,132],['Carreta',6,160]]},
+  nenhum:{n:0,k:0,as:[],next:[['Cavalo',31,280],['Rodotrem',12,96],['Bitrem',9,132],['Carreta',6,160]]},
   pouco:{pick:'Dolly'},
-  semvalor:{nov:1,n:29,k:610,by:[['Cavalo',23,380],['Rodotrem',6,230],['Bitrem',0,0],['Carreta',0,0]],show:{Cavalo:3,Rodotrem:3},
+  semvalor:{nov:1,n:29,k:764,by:[['Cavalo',23,520],['Rodotrem',6,244],['Bitrem',0,0],['Carreta',0,0]],as:SV,tot:{t:[20,574],r:[9,190]},
     def:'Idade de renovação de cada tipo, definida em Metas e alertas, com a manutenção de 1º de janeiro a 17 de dezembro'},
   semtr:{cov:1}};
 const MOD=st=>({...BASE,...(SC[st]||{})});
-/* without the purchase value: past the renewal age, maintenance per km against the type's maintenance at that age */
-const manOver=a=>{const t=T[a[2]];return +((a[4]-t.dep[a[3]-1])-t.man[t.renew-1]).toFixed(2);};
-const rowsOf=m=>m.nov?AS.filter(a=>a[3]>T[a[2]].renew):m.as;
-const exOf=(m,a)=>m.nov?manOver(a):over(a),monOf=(m,a)=>Math.round(exOf(m,a)*a[5]);
-/* the curve of one type: total highlighted, maintenance and depreciation in gray, the least cost marked, the policy's renewal age dashed */
-const curve=(tp,ph,nov)=>{const t=T[tp],W=ph?340:1120,Hh=ph?230:290,pl=ph?50:62,pr=ph?10:24,pt=30,pb=26,tk=t.tk,max=tk[tk.length-1];
+/* every asset of the type as a dot: the ones past the point from the list, the rest near the curve (past the point, near the minimum) */
+const CARR=['Rota Verde','Rodo Norte','TransLeste','TransCerrado','Via Florestal','Expresso Pantanal','Trans Ribas','Frota própria'];
+const rnd=seed=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+const dotsOf=(tp,m)=>{const t=T[tp],r=rnd(tp.length*7919+13),hot=m.as.filter(a=>a[2]===tp),out=[];
+  t.ages.forEach((n,i)=>{const age=i+1,h=hot.filter(a=>a[3]===age);
+    h.forEach(a=>out.push({p:a[0],c:a[1],age,v:m.nov?t.man[t.renew-1]+a[4]:t.min+a[4],hot:1}));
+    for(let k=h.length;k<n;k++){const late=m.nov?age>t.renew:age>t.minAge,base=m.nov?t.man[i]:t.tot[i];
+      const v=late&&!m.nov?t.min*(1-0.03+r()*(NEAR+0.025)):late?t.man[t.renew-1]*(1-0.03+r()*(NEAR+0.025)):base*(0.93+r()*0.14);
+      out.push({p:String.fromCharCode(65+Math.floor(r()*26),65+Math.floor(r()*26),65+Math.floor(r()*26))+Math.floor(r()*10)+String.fromCharCode(65+Math.floor(r()*26))+Math.floor(10+r()*89),c:CARR[Math.floor(r()*CARR.length)],age,v,hot:0});}});
+  return out;};
+const PLR={Cavalo:'cavalos',Rodotrem:'rodotrens',Bitrem:'bitrens',Carreta:'carretas'};
+/* the curve of one type: the total in dark, maintenance and depreciation thin and muted, the least cost marked, the policy's renewal age dashed */
+const curve=(tp,m,ph)=>{const t=T[tp],nov=m.nov,W=ph?340:1120,Hh=ph?256:300,pl=ph?50:62,pr=ph?10:24,pt=ph?46:30,pb=26,tk=t.tk,max=tk[tk.length-1];
   const x=i=>pl+(W-pl-pr)*i/11,y=v=>pt+(Hh-pt-pb)*(1-v/max),fy=v=>Number.isInteger(v)?'R$ '+v:BRL2(v);
   let g=tk.map(v=>`<line class="gr${v===0?' b0':''}" x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax tk" x="0" y="${y(v)+4}">${fy(v)}</text>`).join('');
-  t.tot.forEach((_,i)=>{if(!ph||i%2===0)g+=`<text class="ax tk" x="${x(i)}" y="${Hh-8}" text-anchor="middle">${YRS(i+1)}</text>`;});
-  const path=(v,c)=>`<path class="ln ${c}" d="${v.map((n,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(n).toFixed(1)}`).join(' ')}"/>`;
-  g+=nov?path(t.man,'ac'):path(t.dep,'n2 prev')+path(t.man,'n2')+path(t.tot,'ac');
-  const rx=x(t.renew-1);g+=`<line class="goal" x1="${rx}" x2="${rx}" y1="${pt-14}" y2="${Hh-pb}"/><text class="gl" x="${rx+150>W?rx-6:rx+6}" y="${pt-4}" text-anchor="${rx+150>W?'end':'start'}">Renovar aos ${t.renew} anos</text>`;
-  if(!nov){const mx=x(t.minI),my=y(t.min),lab=`Menor custo aos ${t.minAge} anos: ${BRL2(t.min)} por km`;
-    g+=`<line class="xh" x1="${mx}" x2="${mx}" y1="${my+8}" y2="${Hh-pb}"/><circle class="dot s1" cx="${mx}" cy="${my}" r="5"/><text class="cu-cvl" x="${mx}" y="${my-14}" text-anchor="${ph&&mx>W-110?'end':'middle'}">${ph?`${t.minAge} anos: ${BRL2(t.min)}`:lab}</text>`;}
-  const cw=(W-pl-pr)/11;t.tot.forEach((v,i)=>{const tip=nov?`${YRS(i+1)} · manutenção ${BRL2(t.man[i])} por km`:`${YRS(i+1)} · total ${BRL2(v)} · manutenção ${BRL2(t.man[i])} · depreciação ${BRL2(t.dep[i])} por km`;
+  t.ages.forEach((_,i)=>{if(!ph||i%2===0)g+=`<text class="ax tk" x="${x(i)}" y="${Hh-8}" text-anchor="middle">${YRS(i+1)}</text>`;});
+  const path=(v,c)=>`<path class="ln ${c}" d="${v.map((n,i)=>n==null?'':`${i&&v[i-1]!=null?'L':'M'}${x(i).toFixed(1)} ${y(n).toFixed(1)}`).join(' ')}"/>`;
+  const cw=(W-pl-pr)/11;t.tot.forEach((v,i)=>{if(v==null)return;const tip=nov?`${YRS(i+1)} · manutenção ${BRL2(t.man[i])} por km`:`${YRS(i+1)} · total ${BRL2(v)} · manutenção ${BRL2(t.man[i])} · depreciação ${BRL2(t.dep[i])} por km`;
     g+=`<rect class="cu-hit" data-tip="${tip}" x="${(x(i)-cw/2).toFixed(1)}" y="${pt}" width="${cw.toFixed(1)}" height="${Hh-pt-pb}"/>`;});
+  g+=nov?path(t.man,'cu-tot'):path(t.dep.map((v,i)=>t.tot[i]==null?null:v),'cu-thin d')+path(t.man,'cu-thin')+path(t.tot,'cu-tot');
+  const rx=x(t.renew-1),polL=!nov&&t.minI>t.renew-1||rx+150>W;g+=`<line class="goal" x1="${rx}" x2="${rx}" y1="${pt-14}" y2="${Hh-pb}"/><text class="gl" x="${polL?rx-6:rx+6}" y="${pt-4}" text-anchor="${polL?'end':'start'}">Renovar aos ${t.renew} anos</text>`;
+  const js=rnd(tp.length*31+7),dw=Math.min(cw*0.62,ph?16:46);
+  dotsOf(tp,m).sort((a,b)=>a.hot-b.hot).forEach(d=>{const dx=x(d.age-1)+(js()-0.5)*dw;g+=`<circle class="cu-dot ${d.hot?'hot':''}" cx="${dx.toFixed(1)}" cy="${y(d.v).toFixed(1)}" r="${d.hot?(ph?4:5):(ph?2.6:3.4)}" data-tip="${d.p} · ${d.c} · ${YRS(d.age)} · ${BRL2(d.v)} por km${nov?' de manutenção':''}"${d.hot?' role="link"':''}/>`;});
+  if(!nov){const mx=x(t.minI),my=y(t.min);g+=`<line class="xh" x1="${mx}" x2="${mx}" y1="${ph?pt-20:pt-14}" y2="${Hh-pb}"/><text class="cu-cvl" x="${ph?(mx>W/2?mx+6:mx-6):t.minI<t.renew-1?mx-6:mx+6}" y="${ph?pt-24:pt-4}" text-anchor="${ph?(mx>W/2?'end':'start'):t.minI<t.renew-1?'end':'start'}">${ph?`Menor custo ${BRL2(t.min)} aos ${t.minAge} anos`:`Menor custo ${BRL2(t.min)} por km aos ${t.minAge} anos`}</text>`;}
   return `<svg class="chart cu-cv" viewBox="0 0 ${W} ${Hh}">${g}</svg>`;};
-const LGC=nov=>nov?`<div class="lgd"><span><i class="cu-lk a"></i>Manutenção por km</span></div>`
-  :`<div class="lgd"><span><i class="cu-lk a"></i>Custo total por km</span><span><i class="cu-lk m"></i>Manutenção por km</span><span><i class="cu-lk m d"></i>Depreciação por km</span></div>`;
-/* chip select on the title row, the count that matters in the menu */
+const LGC=nov=>`<div class="lgd"><span><i class="cu-lk"></i>${nov?'Manutenção por km do tipo':'Custo total por km do tipo'}</span><span><i class="cu-dk"></i>Ativo</span><span><i class="cu-dk hot"></i>${nov?'Acima da idade de renovação':'Passou do ponto'}</span></div>`;
 const PICK=[['Cavalo','9 passaram'],['Rodotrem','7 passaram'],['Bitrem','4 passaram'],['Carreta','3 passaram'],['Dolly','sem curva']];
-const pick=(m)=>m.fixed?'':`<span class="flpka"><span class="fc flselc">${m.pick}${I('caret-down','s12')}</span>${m.open?`<div class="flmenu">${PICK.map(p=>`<div class="flmi ${p[0]===m.pick?'on':''}"><span>${p[0]}</span><span class="mut">${p[1]}</span>${p[0]===m.pick?I('check','s14'):'<i></i>'}</div>`).join('')}</div>`:''}</span>`;
-const curveCard=(m,ph)=>{const tp=m.fixed||m.pick,t=m.nov?'Manutenção por km, por idade':'Custo total por km, por idade';
+const pick=m=>m.fixed?'':`<span class="flpka"><span class="fc flselc">${m.pick}${I('caret-down','s12')}</span>${m.open?`<div class="flmenu">${PICK.map(p=>`<div class="flmi ${p[0]===m.pick?'on':''}"><span>${p[0]}</span><span class="mut">${p[1]}</span>${p[0]===m.pick?I('check','s14'):'<i></i>'}</div>`).join('')}</div>`:''}</span>`;
+/* the fact the dots can't say at a glance: how many of the old ones still cost close to the minimum */
+const fact=(tp,m)=>{if(m.nov||m.one)return '';const t=T[tp],old=t.ages.slice(t.minAge).reduce((s,n)=>s+n,0),hot=m.as.filter(a=>a[2]===tp).length,pl=PLR[tp];
+  return `<p class="cu-unf mut">${hot?`Dos ${old} ${pl} com ${t.minAge+1} anos ou mais, ${old-hot} ainda custam perto do mínimo`:`Os ${old} ${pl} com ${t.minAge+1} anos ou mais ainda custam perto do mínimo`}</p>`;};
+const curveCard=(m,ph)=>{const tp=m.fixed||m.pick,t=m.nov?'Manutenção por km ao longo da vida':'Custo por km ao longo da vida';
   if(tp==='Dolly')return `<div class="isl p cu-garline cu-cvfew">${I('info','s16')}<span><b>Dolly não tem curva:</b> são 14 ativos, e a curva pede 30 ou mais do tipo, em 5 idades ou mais</span>${pick(m)}</div>`;
   const note=m.note?`<p class="cu-unf mut">${m.note}</p>`:'';
-  const body=LGC(m.nov)+curve(tp,ph,m.nov)+note;
+  const body=LGC(m.nov)+curve(tp,m,ph)+fact(tp,m)+note;
   return ph?`<div class="isl p phc"><span class="flphh"><b class="ph3">${t}</b>${pick(m)}</span>${body}</div>`:card(t,body,{right:pick(m)});};
-/* part of the whole by type (or by carrier when the type is fixed): the type in gray, the assets past the point highlighted */
 const partsV=m=>{const rows=m.by.map(b=>[b[0],b[1],b[2],b[3]||T[b[0]].n]),mx=Math.max(...rows.map(r=>r[3]));
   return `<div class="qg">${rows.map(r=>`<div class="qg-r"><span class="qg-l">${r[0]}</span><span class="qg-b"><i class="qg-all" style="width:${(r[3]/mx*100).toFixed(1)}%"></i><i class="qg-on" style="width:${(r[1]/mx*100).toFixed(1)}%"></i></span><span class="qg-v"><b>${r[1]} de ${r[3]}</b>${r[2]?` · ${MONEY(r[2])}`:''}</span></div>`).join('')}</div>`;};
 const nextV=m=>{const mx=Math.max(...m.next.map(r=>r[2]));return `<div class="qg">${m.next.map(r=>`<div class="qg-r"><span class="qg-l">${r[0]}</span><span class="qg-b"><i class="qg-all" style="width:${(r[2]/mx*100).toFixed(1)}%"></i><i class="qg-on cu-soft" style="width:${(r[1]/mx*100).toFixed(1)}%"></i></span><span class="qg-v"><b>${r[1]} de ${r[2]}</b></span></div>`).join('')}</div>`;};
 const hero=(m,ph)=>{const n=m.nov?'Ativos acima da idade de renovação':m.one?'Ativos da frota própria que passaram da idade de menor custo':m.fixed?'Rodotrens que passaram da idade de menor custo':'Ativos que passaram da idade de menor custo';
   const j=m.n?['w',`<span><b>${MONEY(m.k)}</b> ${m.nov?'de manutenção a mais que na idade de renovação':'a mais que no menor custo do tipo'}</span>`]:['m','<span>Nenhum ativo passou da idade de menor custo do tipo</span>'];
   const big=mcard({n,v:String(m.n),u:'de '+(m.of||'668'),j,def:m.def,alt:[]},1);
-  const right=m.n?`<span class="mcn">${m.nov?'Acima da idade de renovação, por tipo':m.byCarrier?'Passaram da idade de menor custo, por transportadora':'Passaram da idade de menor custo, por tipo'}</span>${partsV(m)}`
-    :`<span class="mcn">Chegam à idade de menor custo em 2027, por tipo</span>${nextV(m)}`;
+  const right=m.n?`<span class="mcn">${m.nov?'Acima da idade de renovação':'Passaram da idade de menor custo'}</span>${partsV(m)}`
+    :`<span class="mcn">Chegam à idade de menor custo em 2027</span>${nextV(m)}`;
   return `<div class="isl p cu-hero cu-qh ${ph?'ph cu-catp':''}"><div class="cu-hl">${big}${m.par&&!m.nov&&m.n?`<p class="cu-par mut">${m.par}</p>`:''}</div><div class="cu-hr">${right}</div></div>`;};
 const noValue=m=>m.nov?`<div class="isl p cu-garline">${I('info','s16')}<span><b>Veja em que idade cada tipo custa menos por km</b> <span class="mut">cadastrando o valor de compra dos ativos</span></span><span class="lk sm" role="link">Cadastrar o valor de compra${I('caret-right','s12')}</span></div>`:'';
-/* the assets past the point, one band per type: the bar is the cost per km above the type's least cost, from zero, one scale for all */
-/* the money above the type's least cost in the period: one scale for every type, the rest of each type closes its total */
-const PL={Cavalo:['cavalo','cavalos'],Rodotrem:['rodotrem','rodotrens'],Bitrem:['bitrem','bitrens'],Carreta:['carreta','carretas']};
-const refOf=(m,a)=>m.nov?T[a[2]].man[T[a[2]].renew-1]:T[a[2]].min;
-const rowH=(m,a,ph,mx)=>{const ex=exOf(m,a),pc=Math.round(ex/refOf(m,a)*100),mo=monOf(m,a);
-  return `<div class="qp-r qv-r ${ph?'cu-m':''}" role="link" title="Abrir a Ficha do ${a[0]}"><span class="qp-l"><b>${a[0]}</b>${m.one?'':`<span class="mut">${a[1]}</span>`}</span><span class="qp-b"><i class="qp-up hi" style="left:0;width:${(mo/mx*100).toFixed(2)}%"></i></span><span class="qp-v"><b>${MONEY(mo)} a mais</b> · +${BRL2(ex)} por km (${pc}% acima)</span><span class="qv-a">${YRS(a[3])}</span></div>`;};
-const restH=(tp,n,k,ph)=>n>0?`<div class="qp-r qv-r qv-rest ${ph?'cu-m':''}" role="button"><span class="qp-l">${n===1?`Outro ${PL[tp][0]}`:`Outros ${n} ${PL[tp][1]}`}${I('caret-down','s12')}</span><span class="qp-b"></span><span class="qp-v">${MONEY(k)}</span><span class="qv-a"></span></div>`:'';
-const listCard=(m,ph)=>{const rows=rowsOf(m),t=m.nov?'Manutenção a mais depois da idade de renovação':'Custo a mais depois da idade de menor custo';
-  const types=m.fixed?[m.fixed]:Object.keys(T).filter(tp=>rows.some(a=>a[2]===tp)).sort((p,q)=>m.by.findIndex(b=>b[0]===p)-m.by.findIndex(b=>b[0]===q));
-  const shown=tp=>rows.filter(a=>a[2]===tp).sort((p,q)=>monOf(m,q)-monOf(m,p)).slice(0,ph?2:(m.show[tp]||3));
-  const mx=Math.max(...types.flatMap(tp=>shown(tp).map(a=>monOf(m,a))));
-  const body=`<div class="lgd"><span><i class="qp-k1"></i>${m.nov?'Manutenção a mais que na idade de renovação':'Custo a mais que no menor custo do tipo'}</span></div><div class="qp ${ph?'cu-m':''}">${types.map(tp=>{const tt=T[tp],rs=shown(tp);
-    const cnt=m.fixed?m.n:(m.by.find(x=>x[0]===tp)||[])[1],tot=m.fixed?m.k:(m.by.find(x=>x[0]===tp)||[])[2],of=m.one?(m.by.find(x=>x[0]===tp)||[])[3]:tt.n;
-    const head=m.fixed?'':`<div class="qp-gh"><b>${tp}</b><span class="mut">${m.nov?`renovação aos ${tt.renew} anos, manutenção de ${BRL2(tt.man[tt.renew-1])} por km`:`menor custo aos ${tt.minAge} anos, ${BRL2(tt.min)} por km`} · ${cnt} de ${of} ${m.nov?'acima':'passaram'} · ${MONEY(tot)}</span></div>`;
-    const sum=rs.reduce((s,a)=>s+monOf(m,a),0);
-    return `<div class="qp-g">${head}${rs.map(a=>rowH(m,a,ph,mx)).join('')}${restH(tp,cnt-rs.length,tot-sum,ph)}</div>`;}).join('')}</div>`;
+/* the assets past the point by the decision they call for; the bar is the money above, one scale for both sections */
+const strip=s=>`<span class="qp-mo"><span class="qp-m">${[...s].map(c=>`<i class="${c==='1'?'on':''}"></i>`).join('')}</span><span class="mut">${[...s].filter(c=>c==='1').length} de 12 meses</span></span>`;
+const pct=(m,a)=>Math.round(a[4]/(m.nov?T[a[2]].man[T[a[2]].renew-1]:T[a[2]].min)*100);
+const rowH=(m,a,ph,mx)=>{const rep=a[6]==='r'?a[7]:null,w=a[5]/mx*100,rw=rep?Math.min(rep[1],a[5])/mx*100:0;
+  const bar=`<span class="qp-b">${rep?`<i class="qv-rep" style="left:0;width:${rw.toFixed(2)}%"></i>`:''}<i class="qp-up hi" style="left:${rw.toFixed(2)}%;width:${(w-rw).toFixed(2)}%"></i></span>`;
+  const det=rep?`<span class="qv-d"><span>${rep[0]}</span> · <b>${MONEY(rep[1])}</b></span>`:`<span class="qv-d">${strip(a[7])}</span>`;
+  return `<div class="qp-r qd-r ${ph?'cu-m':''}" role="link" title="Abrir a Ficha do ${a[0]}"><span class="qp-l"><b>${a[0]}</b>${m.one?'':`<span class="mut">${a[1]}</span>`}</span><span class="qd-t mut">${m.fixed?YRS(a[3]):`${a[2]} · ${YRS(a[3])}`}</span>${bar}<span class="qp-v"><b>${MONEY(a[5])} a mais</b> · +${BRL2(a[4])} por km (${pct(m,a)}% acima)</span>${det}</div>`;};
+const restH=(n,k,ph)=>n>0?`<div class="qp-r qd-r qv-rest ${ph?'cu-m':''}" role="button"><span class="qp-l">${n===1?'Outro ativo':`Outros ${n} ativos`}${I('caret-down','s12')}</span><span class="qd-t"></span><span class="qp-b"></span><span class="qp-v">${MONEY(k)}</span><span class="qv-d"></span></div>`:'';
+const listCard=(m,ph)=>{const t=m.nov?'Manutenção a mais depois da idade de renovação':'Custo a mais depois da idade de menor custo';
+  const secs=['t','r'].map(k=>{const rows=m.as.filter(a=>a[6]===k).sort((p,q)=>q[5]-p[5]),cnt=m.tot?m.tot[k][0]:rows.length,sum=m.tot?m.tot[k][1]:rows.reduce((s,a)=>s+a[5],0);
+    return {k,rows:rows.slice(0,ph?4:m.show?m.show[k]||8:8),cnt,sum};}).filter(s=>s.cnt);
+  const mx=Math.max(...secs.flatMap(s=>s.rows.map(a=>a[5])));
+  const lg=`<div class="lgd"><span><i class="qp-k1"></i>${m.nov?'Manutenção a mais que na idade de renovação':'Custo a mais que no menor custo do tipo'}</span><span><i class="qv-kr"></i>Parte do reparo grande</span><span><i class="qp-km"></i>Mês acima do mínimo do tipo</span></div>`;
+  const body=lg+`<div class="qp ${ph?'cu-m':''}">${secs.map(s=>{const shown=s.rows.reduce((x,a)=>x+a[5],0);
+    return `<div class="qp-g"><div class="qp-gh qd-${s.k}"><b>${(m.nov?SECV:SEC)[s.k][0]}</b><span class="mut">${(m.nov?SECV:SEC)[s.k][1]} · ${s.cnt} ${s.cnt===1?'ativo':'ativos'} · ${MONEY(s.sum)}</span></div>${s.rows.map(a=>rowH(m,a,ph,mx)).join('')}${restH(s.cnt-s.rows.length,s.sum-shown,ph)}</div>`;}).join('')}</div>`;
   const hint=ph?'':`<span class="mut cu-hint">${I('cursor-click','s14')}Clique num ativo para abrir a Ficha dele</span>`;
   return ph?`<div class="isl p phc"><b class="ph3">${t}</b>${body}</div>`:card(t,body,{right:hint});};
 const strip2=(m,ph,open)=>{const t=m.nov?'Ativos acima da idade de renovação':'Ativos que passaram da idade de menor custo';
   return `<div class="isl p cu-osc ${ph?'phc':''}"><div class="cu-osh ${open?'open':''} ${ph?'ph':''}" role="button" aria-expanded="${open?'true':'false'}" tabindex="0"><span class="cu-ost"><b class="${ph?'ph3':''}">${t}</b><span class="mut">${m.n} ativos · ${MONEY(m.k)} a mais</span></span><span class="cu-osa"><span class="tbl-l">${I('download-simple','s14')}Exportar planilha</span><span class="cu-osd">${open?'Fechar a lista':`Ver os ${m.n} ativos`}${I('caret-down','s14')}</span></span></div>${open?table(m):''}</div>`;};
-const table=m=>{const rows=rowsOf(m).sort((p,q)=>monOf(m,q)-monOf(m,p));
-  return `<table class="tbl fltbl pdtbl cu-qt"><thead><tr><th>Ativo</th><th>Tipo</th>${m.one?'':'<th>Transportadora</th>'}<th class="num">Idade</th><th class="num">Custo total por km</th><th class="num">Menor custo do tipo</th><th class="num">Acima do menor custo</th><th class="num">A mais</th></tr></thead><tbody>${rows.map(a=>`<tr role="link"><td><b>${a[0]}</b></td><td class="mut">${a[2]}</td>${m.one?'':`<td class="mut">${a[1]}</td>`}<td class="num">${YRS(a[3])}</td><td class="num">${BRL2(a[4])}</td><td class="num mut">${BRL2(T[a[2]].min)} aos ${T[a[2]].minAge} anos</td><td class="num"><b>+${BRL2(over(a))}</b></td><td class="num">${MONEY(money(a))}</td></tr>`).join('')}</tbody></table>${m.n>rows.length?`<span class="lk sm cu-qmore" role="button">Mostrar os outros ${m.n-rows.length} ativos${I('caret-down','s12')}</span>`:''}`;};
+const table=m=>{const rows=[...m.as].sort((p,q)=>q[5]-p[5]);
+  return `<table class="tbl fltbl pdtbl cu-qt"><thead><tr><th>Ativo</th><th>Tipo</th>${m.one?'':'<th>Transportadora</th>'}<th class="num">Idade</th><th>Sugestão</th><th class="num">Acima do mínimo por km</th><th class="num">A mais</th></tr></thead><tbody>${rows.map(a=>`<tr role="link"><td><b>${a[0]}</b></td><td class="mut">${a[2]}</td>${m.one?'':`<td class="mut">${a[1]}</td>`}<td class="num">${YRS(a[3])}</td><td>${a[6]==='t'?'Trocar':'Rever antes de trocar'}</td><td class="num"><b>+${BRL2(a[4])}</b></td><td class="num">${MONEY(a[5])}</td></tr>`).join('')}</tbody></table>${m.n>rows.length?`<span class="lk sm cu-qmore" role="button">Mostrar os outros ${m.n-rows.length} ativos${I('caret-down','s12')}</span>`:''}`;};
 const covNote=m=>m.cov?`<div class="cu-covn">${I('handshake','s14')}<span>Logística Sul e Cargas MS ficam de fora da curva e da lista: o custo delas não vem para o Truck</span><span class="lk sm">Mudar em Metas e alertas${I('caret-right','s12')}</span></div>`:'';
 const REL=[['idade','Ativos · Idade e renovação','29 ativos passaram da idade de renovação','a política de renovação de cada tipo','age'],['onde','Custo · Quem custa mais do que deveria','41 ativos custam 20% ou mais que o próprio grupo','os que custam mais que o grupo','dotplot'],['garantia','Custo · O que era evitável','R$ 266 mil do não planejado de dezembro era evitável','o que dava para evitar nesses ativos','bars']];
 const head=ph=>ph?`<div class="flb">${I('caret-left','s16')}<span>Custo</span></div><h1 class="flh1 ph">Reparar ou trocar</h1>`:`<div class="flhd"><div class="qcr pathcr"><span class="cb">Custo</span></div><h1 class="flh1">Reparar ou trocar</h1></div>`;
 const K='vd';
-const body=(m,st,ph)=>{const list=m.n?listCard(m,ph):'',cc=curveCard(m,ph);
-  return `${hero(m,ph)}${noValue(m)}${cc}${covNote(m)}${list}${m.n?strip2(m,ph,st==='tabela'):''}`;};
+const body=(m,st,ph)=>`${hero(m,ph)}${noValue(m)}${curveCard(m,ph)}${covNote(m)}${m.n?listCard(m,ph)+strip2(m,ph,st==='tabela'):''}`;
 const web=st=>{const C=window.CUST,m=MOD(st),bare=['perm','permenv','vazio'].includes(st),top=bare?head(0):`${m.fb}${head(0)}`;
   if(st==='loading')return ws(`${top}<div class="isl p">${sk('35%',14)}<div style="height:12px"></div>${sk(200,44,8)}<div style="height:10px"></div>${sk('30%',14)}</div><div class="isl p">${sk(260,18)}<div style="height:16px"></div>${sk('100%',260,12)}</div><div class="isl p">${sk(240,18)}<div style="height:16px"></div>${sk('100%',200,12)}</div>`);
   if(st==='vazio')return ws(top+C.setup(0,K));
