@@ -22,6 +22,11 @@ const writeBaseline = args.includes('--write-baseline');
 
 const GENERIC_LINKS = ['ver mais', 'ver a análise completa', 'clique aqui', 'saiba mais', 'ver detalhes'];
 const SYSTEM_WORDS = ['registros', 'poucos dados', 'alta confiança'];
+// Analytics shows fact and reference; the decision is the manager's (padroes/copy.md, "Analytics indica, não decide").
+const VERDICT_WORDS = ['cabem', 'cabe no', 'deveria', 'deve trocar', 'precisa trocar', 'recomendamos', 'vale a pena', 'o ideal é'];
+// Page title is the simple name of the indicator (padroes/analise.md, the "título de verdade" rule).
+const TITLE_OPENERS = /^(o que|quem|quanto|quanta|quantos|quantas|para onde|por que|como|qual|quais|onde|quando)\b/i;
+const FIRST_PERSON = /(^|[^a-zà-ú])(eu|meu|minha|meus|minhas|nós|nosso|nossa)([^a-zà-ú]|$)/i;
 const PERIOD = '(?:em\\s+)?(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|este mês|esse mês|o mês|este ano|o ano|esta semana|a semana|o trimestre|este trimestre|hoje|ontem)';
 const VERBS = '(?:deve fechar|fechou|fecha|subiu|caiu|sobe|cai)';
 const INDICATORS = ['custo', 'gasto', 'disponibilidade', 'retrabalho', 'mtbf', 'mttr', 'consumo', 'km', 'falha', 'falhas', 'parada', 'paradas', 'os', 'estoque', 'pneu', 'pneus', 'peça', 'peças', 'socorro', 'chamados', 'mão de obra', 'orçamento', 'frota', 'preventiva', 'manutenção', 'espera', 'giro', 'cobertura', 'conformidade', 'produtividade', 'horas', 'tempo', 'conciliação'];
@@ -131,11 +136,12 @@ function isProse(t) {
   return /\s/.test(t) || /[à-úÀ-Ú]/.test(t);
 }
 
-function check(text) {
+function check(text, screen) {
   const low = text.toLowerCase();
   const hits = [];
   if (/;\s/.test(text) || /;$/.test(text)) hits.push('ponto e vírgula');
   if (text.includes('—')) hits.push('travessão');
+  if (screen && !/\?\s*$/.test(text)) for (const w of VERDICT_WORDS) if (new RegExp(`(^|[^a-zà-ú])${w}([^a-zà-ú]|$)`).test(low)) hits.push(`veredito "${w}" (Analytics indica, não decide: copy.md)`);
   for (const g of GENERIC_LINKS) if (new RegExp(`(^|[^a-zà-ú])${g}([^a-zà-ú]|$)`).test(low)) hits.push(`link genérico "${g}"`);
   for (const w of SYSTEM_WORDS) if (new RegExp(`(^|[^a-zà-ú])${w}([^a-zà-ú]|$)`).test(low)) hits.push(`palavra de sistema "${w}"`);
   if (/(^|[^a-zà-ú])puxad[oa]s?\b/.test(low)) hits.push('causa sem tamanho ("puxado por")');
@@ -145,6 +151,39 @@ function check(text) {
     if (m && !INDICATORS.some((n) => new RegExp(`(^|[^a-zà-ú])${n}([^a-zà-ú]|$)`, 'i').test(m[1]))) hits.push('número sem sujeito (período + verbo sem o indicador)');
   }
   return hits;
+}
+
+// Title and list rules read from the markup shape, so they only look at the analytics mockups.
+//  - page title: <h1>…</h1> and the phone pattern D spec (pil:'…',t:'…')
+//  - card and chart titles: card('…'), gc('…'), <h3>…</h3>, class="ph3">…, the phone chart and list t:'…'
+//  - repeated value suffix: a template in a .map( row that renders ${value} followed by the same word on every row
+// A comma between two digits is a decimal separator, not a clause break.
+const HAS_COMMA = /(?<!\d),|,(?!\d)/;
+function structural(src, isJs) {
+  const out = [];
+  const at = (i) => lineAt(src, i);
+  const plain = (t) => t.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+  for (const m of (isJs ? src.matchAll(/<h1\b[^>]*>([^<$`]+)<\/h1>|pil:'[^']*',t:'([^']+)'/g) : [])) {
+    const t = plain(m[1] || m[2]);
+    if (!t) continue;
+    const bad = [];
+    if (t.includes('?')) bad.push('pergunta');
+    if (FIRST_PERSON.test(t)) bad.push('primeira pessoa');
+    if (TITLE_OPENERS.test(t)) bad.push('começa por pergunta ou verbo');
+    if (/(^|\s)\d[\d.,]*(\s|$)/.test(t)) bad.push('contagem');
+    if (HAS_COMMA.test(t)) bad.push('vírgula');
+    if (bad.length) out.push({ line: at(m.index), rule: `título da página: ${bad.join(', ')} (o nome simples do indicador, analise.md)`, text: t });
+  }
+  const cardRe = /\b(?:H\.)?card\(\s*['`]([^'`$]+)['`$]|\bgc\(\s*'([^']+)'|<h3>([^<$]+)<\/h3>|class="ph3">([^<$]+)<|(?:chart|list):\{t:'([^']+)'/g;
+  for (const m of src.matchAll(cardRe)) {
+    const t = plain(m.slice(1).find(Boolean) || '');
+    if (HAS_COMMA.test(t)) out.push({ line: at(m.index), rule: 'título de cartão ou gráfico com vírgula', text: t });
+  }
+  for (const m of src.matchAll(/\}\s+(acima|a mais|abaixo|de economia)(?=\s*<)/g)) {
+    const before = src.slice(Math.max(0, m.index - 600), m.index), expr = before.slice(before.lastIndexOf('${'));
+    if (before.includes('.map(') && /MIL|MONEY|BRL|R\$/.test(expr)) out.push({ line: at(m.index), rule: `sufixo repetido em cada linha ("${m[1]}"): o valor fica só com o dinheiro e a legenda da coluna aparece uma vez`, text: src.slice(Math.max(0, m.index - 60), m.index + m[0].length).replace(/\s+/g, ' ') });
+  }
+  return out;
 }
 
 const violations = [];
@@ -159,8 +198,9 @@ for (const file of listFiles()) {
   }
   for (const p of found) {
     if (!isProse(p.text)) continue;
-    for (const rule of check(p.text)) violations.push({ file, line: p.line, rule, text: p.text });
+    for (const rule of check(p.text, file.includes('/analytics-') && file.endsWith('.js'))) violations.push({ file, line: p.line, rule, text: p.text });
   }
+  if (file.includes('/analytics-')) for (const v of structural(src, file.endsWith('.js'))) violations.push({ file, ...v });
 }
 
 const key = (v) => `${v.file}|${v.rule}|${v.text}`;
