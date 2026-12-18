@@ -211,3 +211,13 @@ fx-app .fbar:has(.cu-covon){position:relative;z-index:40}
 .cu-ghi{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));flex:none}.cu-ghi.ok{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
 .cu-errb{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:hsl(var(--warning-soft));color:hsl(var(--warning-ink));font-size:13.5px}.cu-errb .lk{margin-left:auto;white-space:nowrap}
 .cu-errb.cu-m{flex-wrap:wrap;align-items:flex-start}.cu-errb.cu-m>span:nth-child(2){flex:1;min-width:0}.cu-errb.cu-m .lk{margin-left:26px}
+/* page 3 · the asset against its group */
+.chart.lolli .dbl{font:13px Inter;fill:hsl(var(--foreground))}.chart.lolli .dbv{font:13px Inter;fill:hsl(var(--muted-foreground))}.chart.lolli .lp-p{font-weight:600;fill:hsl(var(--foreground))}.chart.lolli .lpr.hi .lp-p{fill:hsl(var(--danger-ink))}
+.chart .lp-th{stroke:hsl(var(--danger)/.6);stroke-width:1.5;stroke-dasharray:4 4}.chart .lp-s{stroke:hsl(var(--primary)/.35);stroke-width:2}.chart .lp-0{fill:hsl(var(--card));stroke:hsl(var(--primary));stroke-width:2}
+.chart .lp-d{fill:hsl(var(--primary)/.5)}.chart .lpr.hi .lp-d{fill:hsl(var(--primary))}.chart .lpr{cursor:pointer}.chart .lpr:hover .dbh{fill:hsl(var(--muted)/.5)}.chart .lpr.on .dbh{fill:hsl(var(--muted))}.chart .lpr.dim{opacity:.45}
+.lp-k{display:inline-block;width:14px;height:0;border-top:1.5px dashed hsl(var(--danger)/.6);vertical-align:middle}
+.cu-dvr1{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 150px}.cu-dvt1:before{left:0}.cu-dvt1 i.up{left:0}
+.cu-dv.ph .cu-dvr1{grid-template-columns:minmax(0,1fr) auto}
+.cu-par{margin:10px 0 0;font-size:13px}
+.cu-qt{margin-top:12px;font-size:13px}.cu-qt th{font-weight:500;color:hsl(var(--muted-foreground));text-align:left;padding:8px 10px;border-bottom:1px solid hsl(var(--border))}.cu-qt td{padding:9px 10px;border-bottom:1px solid hsl(var(--border)/.5)}.cu-qt .num{text-align:right;font-variant-numeric:tabular-nums}.cu-qt tr[role=link]{cursor:pointer}.cu-qt tr[role=link]:hover td{background:hsl(var(--muted)/.4)}
+.cu-qmore{display:inline-flex;margin-top:10px}
