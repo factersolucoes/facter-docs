@@ -5,7 +5,7 @@
 <title>Ativos · fluxos de aprofundamento</title>
 <link rel="stylesheet" href="../_kit/kit.css">
 <link rel="stylesheet" href="../analytics-shared/hub.css?v=ix1217e">
-<link rel="stylesheet" href="../analytics-shared/fl.css?v=fl109">
+<link rel="stylesheet" href="../analytics-shared/fl.css?v=fl111">
 <link rel="stylesheet" href="pq.css?v=pq15">
 <link rel="stylesheet" href="../analytics-shared/card.css?v=cd7">
 <link rel="stylesheet" href="fd.css?v=fd5">
@@ -81,8 +81,8 @@
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="flfichaW" class="hub" data-hub="ativos:ficha" device="web" section="none" console eyebrow="Analytics" title="Ativos" width="1440" height="1400"><div data-render="flficha"></div></fx-app></div><div class="dv full"><div class="devlabel">Notebook · 1232</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="flfichaN" class="hub" data-hub="ativos:ficha" device="web" section="none" console eyebrow="Analytics" title="Ativos" width="1232" height="1400"><div data-render="flficha"></div></fx-app></div><div class="dv"><div class="devlabel">Celular · 390</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="flfichaP" class="hub" data-hub="ativos:ficha" device="phone" section="none" console eyebrow="Analytics" title="Ativos" height="2040"><div data-render="flficha" data-device="phone"></div></fx-app></div></div>
   </section>
   <section class="sc" id="marcador"><h2><span class="tag">6b</span>Marcador de leitura nos gráficos</h2>
-    <p class="why">Vale para todo gráfico com marcador roxo (Disponibilidade, Ficha, Confiabilidade, Custo). Quando a linha termina de desenhar, a haste cresce a partir do ponto e o marcador entra devagar. Com movimento reduzido no sistema, ele só aparece. O × dentro do marcador recolhe a leitura e deixa só o ícone no alto da haste. Passar o mouse ou focar o ícone mostra a leitura de novo, e clicar reabre. Quem recolheu volta e encontra recolhido, e uma leitura nova chega aberta. No celular, tocar no ícone reabre.</p>
-    <div class="states" data-for="flann"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Aberto</button><button data-s="col" aria-pressed="false">Recolhido</button><button data-s="peek" aria-pressed="false">Mouse sobre o recolhido</button></div>
+    <p class="why">Vale para todo gráfico com marcador roxo (Disponibilidade, Ficha, Confiabilidade, Custo). O marcador chega fechado: só o ícone no alto da haste, sobre o ponto ou a coluna, e a legenda "O que explica a variação" diz o que ele é. Passar o mouse ou focar o ícone abre a leitura ao lado, do lado que cabe no cartão, numa linha só, e tirar o mouse fecha. No celular, tocar no ícone abre e fecha, e tocar fora fecha. Nada fica guardado. Com movimento reduzido no sistema, ela só aparece.</p>
+    <div class="states" data-for="flann"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Fechado</button><button data-s="hover" aria-pressed="false">Mouse em cima</button><button data-s="tap" aria-pressed="false">Celular tocado</button></div>
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="flannW" class="hub" data-hub="ativos:ficha" device="web" section="none" console eyebrow="Analytics" title="Ativos" width="1440" height="1400"><div data-render="flann"></div></fx-app></div><div class="dv"><div class="devlabel">Celular · 390</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="flannP" class="hub" data-hub="ativos:ficha" device="phone" section="none" console eyebrow="Analytics" title="Ativos" height="2040"><div data-render="flann" data-device="phone"></div></fx-app></div></div>
   </section>
   <section class="sc" id="ficha-mes"><h2><span class="tag">6b</span>Ficha do ativo: clicar num mês filtra as paradas</h2>
@@ -151,7 +151,7 @@
 </div>
 <script src="../_kit/kit.js"></script>
 <script src="../analytics-shared/card.js?v=c1s"></script>
-<script src="../analytics-shared/hub.js?v=fl120"></script>
+<script src="../analytics-shared/hub.js?v=fl121"></script>
 <script src="pq.js?v=pq17s"></script>
 <script src="cd.js?v=cd13s"></script>
 <script src="fd.js?v=fd12s"></script>

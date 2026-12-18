@@ -5,25 +5,25 @@
 const H=window.HUBX,{labelW,annMark,annFO}=H;
 const MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 /* o: {base, top (totals), prev, prevOpen, open, openNote, ref, refLabel, sel, max, ticks, fmt(tick, phone), fmtV(total), names,
-   prevTitle(i, v), pin: {i, t}, tip: {i, title, lines}, w, h} */
+   prevTitle(i, v), judge: the reference each month is judged against, pin: {i, t}, tip: {i, title, lines}, w, h} */
 const topPath=(x,y0,w,h,r)=>{r=Math.min(r,h,w/2);return `M${x} ${y0+h}V${y0+r}Q${x} ${y0} ${x+r} ${y0}H${x+w-r}Q${x+w} ${y0} ${x+w} ${y0+r}V${y0+h}Z`;};
-const stackCols=o=>{const W=o.w||1120,Hh=o.h||240,ph=W<600,pl=ph?32:56,pt=o.pin&&!ph?58:20,pb=o.openNote&&!ph?40:26,pr=8,cw=(W-pl-pr)/12,bw=cw*.6,y=v=>pt+(Hh-pt-pb)*(1-v/o.max);
+const stackCols=o=>{const W=o.w||1120,Hh=o.h||240,ph=W<600,pl=ph?32:56,pt=o.pin&&!ph?30:20,pb=o.openNote&&!ph?40:26,pr=8,cw=(W-pl-pr)/12,bw=cw*.6,y=v=>pt+(Hh-pt-pb)*(1-v/o.max);
   let g='';o.ticks.forEach(t=>g+=`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}"/><text class="ax tk" x="${ph?pl-6:0}" y="${y(t)+4}" text-anchor="${ph?'end':'start'}">${o.fmt(t,ph)}</text>`);
   if(o.sel!=null)g+=`<rect class="mband sel" x="${pl+cw*o.sel}" width="${cw}" y="${pt-18}" height="${Hh-pb-pt+18}" rx="8"/>`;
   let lab='';
   MES.forEach((m,i)=>{const x0=pl+cw*i+(cw-bw)/2,cx=x0+bw/2,open=i===o.open,dim=o.sel!=null&&o.sel!==i,b=o.base[i],t=o.top[i];
     g+=`<g class="cu-col ${open?'open':''} ${dim?'dim':''}" role="button" aria-label="${o.names?o.names[i]:m}"><rect class="cu-plan" x="${x0}" y="${y(b)}" width="${bw}" height="${y(0)-y(b)}"/><path class="cu-sur" d="${topPath(x0,y(t),bw,y(b)-y(t)-1,4)}"/>`;
-    if(o.prev){const ly=open&&o.prevOpen!=null?o.prevOpen:o.prev[i];g+=`<line class="cu-ly" x1="${x0-5}" x2="${x0+bw+5}" y1="${y(ly)}" y2="${y(ly)}">${o.prevTitle?`<title>${o.prevTitle(i,ly)}</title>`:''}</line>`;}
+    if(o.prev){const ly=open&&o.prevOpen!=null?o.prevOpen:o.prev[i];g+=`<line class="cu-ly" x1="${x0-6}" x2="${x0+bw+6}" y1="${y(ly)}" y2="${y(ly)}">${o.prevTitle?`<title>${o.prevTitle(i,ly)}</title>`:''}</line>`;}
     g+='</g>';
-    if(o.fmtV&&!ph)lab+=`<text class="cu-tv${o.ref&&t>o.ref[i]?' bad':''}${dim?' dim':''}" x="${cx}" y="${y(t)-6-(i===0&&o.ref&&o.refLabel?16:0)}" text-anchor="middle">${o.fmtV(t)}</text>`;
+    if(o.fmtV&&!ph){const r=o.judge?o.judge[i]:null;lab+=`<text class="cu-tv${r!=null&&t>r?' bad':r!=null&&t<=r*.95?' good':''}${dim?' dim':''}" x="${cx}" y="${y(t)-6-(i===0&&o.ref&&o.refLabel?16:0)}" text-anchor="middle">${o.fmtV(t)}</text>`;}
     if(open&&o.openNote&&!ph)g+=`<text class="ax tk cu-note" x="${Math.min(cx,W-34)}" y="${Hh-8}" text-anchor="middle">${o.openNote}</text>`;
     if(!ph||i%3===0)g+=`<text class="ax tk" x="${cx}" y="${Hh-pb+18}" text-anchor="middle">${ph?m[0]:m}</text>`;});
   if(o.ref){const d=o.ref.map((v,i)=>`${i?'L':'M'}${(pl+cw*i).toFixed(1)} ${y(v).toFixed(1)} L${(pl+cw*(i+1)).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
     g+=`<path class="cu-ref" d="${d}"/>`;}
   g+=lab;
   if(o.ref&&o.refLabel)g+=`<text class="gl cu-refl" x="${pl+4}" y="${y(o.ref[0])-6}">${o.refLabel}</text>`;
-  if(o.pin&&!ph){const i=o.pin.i,px=pl+cw*(i+.5),py=y(o.top[i])-20,t=o.pin.t,w=Math.ceil(labelW(t,6.9))+44,lx=Math.max(pl+8,px-w+26),ly=2;
-    g+=annMark(t,`<line class="annl" pathLength="1" x1="${px}" y1="${ly+28}" x2="${px}" y2="${py}"/>`,annFO(lx,ly,w,t,'end'),px,ly+14);}
+  if(o.pin&&!ph){const i=o.pin.i,px=pl+cw*(i+.5),cy=y(o.top[i])-50,t=o.pin.t,w=Math.ceil(labelW(t,6.9))+24;
+    g+=annMark(t,`<line class="annl" pathLength="1" x1="${px}" y1="${cy+14}" x2="${px}" y2="${y(o.top[i])-20}"/>`,annFO(px-14-6-w,cy-14,w,t,''),px,cy);}
   if(o.tip){const i=o.tip.i,cx=pl+cw*(i+.5),ty=y(o.top[i]),left=cx>W/2;g+=`<foreignObject x="${left?cx-cw/2-256:cx+cw/2+8}" y="${ty}" width="248" height="${24+o.tip.lines.length*22}"><div class="ttip"><b>${o.tip.title}</b>${o.tip.lines.map(l=>`<span>${l}</span>`).join('')}</div></foreignObject>`;}
   return `<svg class="chart" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="xMidYMid meet">${g}</svg>`;};
 Object.assign(H,{stackCols});

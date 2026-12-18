@@ -917,13 +917,19 @@ const RS={t:'O que explica os <b>4%</b> acima da meta: pneus e peças, quase tud
 const rsCard=(open,o={})=>`<div class="rsw">${sgc({...RS,open,...o})}</div>`;
 
 /* chart pointers: soft pills on the series */
-const annFO=(x,y,w,t,cls='')=>`<foreignObject class="annfo" x="${/\bend\b/.test(cls)?x-26:x}" y="${y}" width="${w+26}" height="28"><div class="ann ${cls}">${SP}<span>${t}</span><span class="annx" role="button" tabindex="0" aria-label="Recolher" title="Recolher">${I('x','s12')}</span></div></foreignObject>`;
-/* an insight marker: the stem grows from the point, then the pill comes in; x collapses it to the sparkle at the top of the stem,
-   remembered per viewer and insight, so the same insight stays collapsed and a new one opens */
+const annFO=(x,y,w,t,cls='')=>`<foreignObject class="annfo" x="${/\bend\b/.test(cls)?x-26:x}" y="${y}" width="${w+26}" height="28"><div class="ann ${cls.replace(/\bend\b/,'')}" title="${t.replace(/<[^>]+>/g,'')}"><span>${t}</span></div></foreignObject>`;
+/* an insight marker: closed by default, only the sparkle at the top of the stem; hover or focus opens the pill beside it,
+   tap toggles it on the phone. The pill is placed when it opens, on the side that keeps it inside the chart */
 const ANN_KEY=t=>'fx-ann:'+t.replace(/<[^>]+>/g,'');
-const annIsCol=t=>{try{return localStorage.getItem(ANN_KEY(t))==='1';}catch(e){return false;}};
 let ANN_FORCE=null;
-const annMark=(t,stem,fo,cx,cy,force)=>{const st=force||ANN_FORCE||(annIsCol(t)?'col':'');return `<g class="annm ${st}" data-ann="${ANN_KEY(t).replace(/"/g,'&quot;')}">${stem}${fo}<foreignObject class="annc" x="${cx-14}" y="${cy-14}" width="28" height="28"><span class="annchip" role="button" tabindex="0" aria-label="Abrir: ${t.replace(/<[^>]+>/g,'')}" title="${t.replace(/<[^>]+>/g,'')}">${I('sparkle','s14')}</span></foreignObject></g>`;};
+const annOpen=v=>/\b(open|peek)\b/.test(v||'');
+const annMark=(t,stem,fo,cx,cy,force)=>{const st=annOpen(force)||annOpen(ANN_FORCE)?'open':'';return `<g class="annm ${st}" data-ann="${ANN_KEY(t).replace(/"/g,'&quot;')}" data-cx="${cx}" data-cy="${cy}">${stem}${fo}<foreignObject class="annc" x="${cx-14}" y="${cy-14}" width="28" height="28"><span class="annchip" role="button" tabindex="0" aria-label="${t.replace(/<[^>]+>/g,'')}" aria-expanded="${st?'true':'false'}">${I('sparkle','s14')}</span></foreignObject></g>`;};
+const ANN_GAP=6;
+const annPlace=g=>{const svg=g.ownerSVGElement,fo=g.querySelector('.annfo'),pill=fo&&fo.querySelector('.ann');if(!svg||!pill)return;
+  const W=svg.viewBox.baseVal.width||svg.getBoundingClientRect().width,cx=+g.dataset.cx,cy=+g.dataset.cy;
+  fo.setAttribute('x','0');fo.setAttribute('width',String(W));pill.style.maxWidth='none';const pw=Math.ceil(pill.scrollWidth)+2;
+  const left=cx-14-ANN_GAP,right=W-(cx+14+ANN_GAP),onLeft=pw<=left||(pw>right&&left>=right),room=Math.max(0,onLeft?left:right),w=Math.min(pw,room);
+  fo.setAttribute('width',String(w));fo.setAttribute('x',String(onLeft?left-w:cx+14+ANN_GAP));fo.setAttribute('y',String(cy-14));pill.style.maxWidth=w+'px';g.classList.toggle('flip',!onLeft);};
 const annChart=(o={})=>{const W=o.w||1120,H=o.h||260,pl=linePl({w:W,ticks:o.ticks||[2.6,2.8,3.0,3.2],fy:o.fy||(t=>'R$ '+t.toFixed(2).replace('.',','))}),pb=26,pt=12,min=o.min??2.6,max=o.max??3.4,A=o.s26||C26;
   const x=i=>pl+(W-pl-prOf({w:W,endFmt:o.endFmt,series:[{v:A},{v:o.s25||C25}],ref:o.noRef?null:o.ref??3,refLabel:o.refLabel||'Meta R$ 3,00',refAt:o.refAt,refPos:o.refPos}))*i/11,y=v=>pt+(H-pt-pb)*(1-(v-min)/(max-min));
   const avoid=[];(o.pins||[]).forEach(p=>{const px=x(p.at),py=y(A[p.at]),lx=p.lx??px-p.w-16,ly=p.ly??pt+30;const pw=Math.min(p.w,labelW(p.t,6.8)+36);avoid.push({r:[lx+p.w-pw,ly+2,lx+p.w,ly+26]},[[px,py-6],[lx+p.w,ly+14]]);});
@@ -2001,7 +2007,7 @@ const FLR0={
   fltam:FR({ok:['tam'],tele:['tam?tele=1'],tipo:['tam?by=tipo'],menu:['tam?gm=1'],loading:['tam','loading'],vazio:['tam','vazio'],erro:['tam','erro'],primeiro:['tam','primeiro']}),
   flpar:FR({ok:['paradas?by=t&mes=10&from=disp%3Fmes%3D10'],peca:['paradas?by=t&mes=10&cz=peca&from=disp%3Fmes%3D10%26cz%3Dpeca'],row:['paradas?by=t&sel=Rota Verde&mes=10&from=disp%3Fsel%3DRota%2520Verde%26mes%3D10'],ano:['paradas?by=t&from=disp'],loading:['paradas?by=t&mes=10&from=disp%3Fmes%3D10','loading'],vazio:['paradas?by=t&sel=Rodo Norte&mes=6&from=disp'],semres:['paradas?by=t&sel=Rodo Norte&mes=10&cz=ofi&from=disp'],erro:['paradas?by=t&mes=10&from=disp','erro'],perm:['paradas?by=t&mes=10&from=disp','perm']}),
   flrec:FR({ok:[CH_RV],peca:['recorte?m=peca'],ocio:['recorte?k=ocio&from=tam'],cav:['recorte?k=cav23&t=Rodo Norte&from=idade'],rv17:['recorte?k=rv17&from=conf'],aet:['recorte?k=aet'],voltou:[CH_RV,'voltou'],vazio:['recorte?t=TransLeste&m=lona&from=disp'],loading:[CH_RV,'loading'],erro:[CH_RV,'erro']}),
-  flann:FR({ok:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV)],col:['ficha?pl=SUZ4E21&ann=col&from='+encodeURIComponent(CH_RV)],peek:['ficha?pl=SUZ4E21&ann=col peek&from='+encodeURIComponent(CH_RV)]}),
+  flann:FR({ok:['ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV)],hover:['ficha?pl=SUZ4E21&ann=open&from='+encodeURIComponent(CH_RV)],tap:['ficha?pl=SUZ4E21&ann=open&from='+encodeURIComponent(CH_RV)]}),
   flficha:(s,dev)=>{const v='';const F='ficha?pl=SUZ4E21'+v+'&from='+encodeURIComponent(CH_RV);return FR({ok:[F],run:[F+'&stt=run'],near:[F+'&ano=2015'],maint:[F+'&stt=maint'],perm:[F,'perm'],primeiro:['ficha?pl=TRK5A10'+v,'primeiro'],loading:[F,'loading'],sis:['sistema?pl=SUZ4E21&from='+encodeURIComponent(F)]})(s,dev);},
   flfm:(s,dev,el)=>{const b='ficha?pl=SUZ4E21&from='+encodeURIComponent(CH_RV)+(el&&el.dataset.v==='b'?'&vx=b':'');return FR({ok:[b],hov:[b+'&hv=2'],mes:[b+'&m=2'],fev:[b+'&m=1'],dez:[b+'&m=11'],limpo:[b+'&foc=2']})(s,dev);},
   flpecas:FR({ok:['pecas?t=Rota Verde&lona=1&from='+encodeURIComponent(CH_RV)],semlona:['pecas?t=Rota Verde&from='+encodeURIComponent(CH_RV)],tudo:['pecas?from='+encodeURIComponent(CH_RV)],voltou:[CH_RV,'voltou']}),
@@ -2009,10 +2015,13 @@ const FLR0={
   fltip:(s,dev)=>mkA('ativos','disp')+tipScreen(dev),
   flagir:FR({dlg:[CH_RV+'&agir=1'],feito:['resumo?acted=rv'],anda:['andamento?acted=rv&from='+encodeURIComponent('resumo?acted=rv')]}),
 };
-/* collapse and reopen an insight marker; the choice is kept per viewer */
-const annSet=(g,col)=>{g.classList.toggle('col',col);g.classList.remove('peek');try{col?localStorage.setItem(g.dataset.ann,'1'):localStorage.removeItem(g.dataset.ann);}catch(e){}};
-document.addEventListener('click',e=>{const x=e.target.closest('.annx'),c=!x&&e.target.closest('.annm.col');if(!x&&!c)return;e.preventDefault();e.stopPropagation();annSet(x?x.closest('.annm'):c,!!x);},true);
-document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const x=e.target.closest&&e.target.closest('.annx,.annchip');if(!x)return;e.preventDefault();annSet(x.closest('.annm'),x.classList.contains('annx'));});
+/* insight markers: place the pill on open; tap toggles on the phone, tap outside closes */
+const annShow=g=>{annPlace(g);g.querySelector('.annchip')?.setAttribute('aria-expanded','true');};
+document.addEventListener('mouseover',e=>{const g=e.target.closest&&e.target.closest('.annm');if(g&&!g.contains(e.relatedTarget))annShow(g);});
+document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.closest('.annm');if(g)annShow(g);});
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.annchip');document.querySelectorAll('.annm.open').forEach(g=>{if(!c||!g.contains(c))g.classList.remove('open');});
+  if(!c)return;const g=c.closest('.annm');const on=g.classList.toggle('open');if(on)annShow(g);c.setAttribute('aria-expanded',String(on));e.preventDefault();e.stopPropagation();},true);
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;document.querySelectorAll('.annm.open').forEach(g=>g.classList.remove('open'));if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.annm'))document.activeElement.blur();});
 /* a frame whose content changes height with the state (the stops card) takes the height of its content */
 const FIT_PAD={web:32,phone:44};
 const fitFrame=app=>{if(!app)return;const sc=app.querySelector('.fx-screen'),m=app.querySelector('.mlist');if(!sc||!m)return;let c=m;while(c.parentElement&&!/^(ws|ph)\b/.test(c.parentElement.className))c=c.parentElement;const w=c.parentElement;if(!w)return;
@@ -2110,7 +2119,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   fit();addEventListener('resize',fit);
 });
 setTimeout(decorate,50);
-let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{decorate();busy=false;});}).observe(document.documentElement,{childList:true,subtree:true});
+let busy=false;new MutationObserver(()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{decorate();document.querySelectorAll('.annm.open').forEach(annPlace);busy=false;});}).observe(document.documentElement,{childList:true,subtree:true});
 /* the same builders for the other pillars' sections (cu.js): reuse, never restyle */
 window.HUBX={I,SP,sk,card,hbars,bridge,bench,line,annChart,niceY,mk,ws,page,pageM,phM,phChart,FB,AV_FB,M12,fbar,chipsOf,pctx,heroX,mcard,qcM,pmr,pqs,annMark,annFO,labelW};
 })();

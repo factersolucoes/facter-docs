@@ -1343,21 +1343,20 @@ html.navm .page{display:none}
 .fidb:not(.ph) .mc{padding-top:0}
 /* insight markers: the stem grows from the point, then the pill comes in; x collapses to the sparkle at the top of the stem */
 .annm .annl{stroke-dasharray:1;animation:annGrow .2s ease-out .25s both}
-.annm .annfo .ann{animation:annIn .18s ease-out .45s both}
+.annm .annchip{animation:annIn .18s ease-out .45s both}
 @keyframes annGrow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes annIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.annm .annl,.annm .annfo .ann{animation:none}}
-.annx{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin:0 -8px 0 2px;border-radius:99px;color:hsl(var(--muted-foreground));cursor:pointer;flex:none}
-.annx .ic{width:12px;height:12px}
-.annx:hover,.annx:focus-visible{background:hsl(var(--foreground)/.06);color:hsl(var(--foreground))}
-.annm.col .annfo{display:none}
-.annm:not(.col) .annc{display:none}
-.annm.col:hover .annfo,.annm.col:focus-within .annfo,.annm.col.peek .annfo{display:block}
-.annm.col:hover .annc,.annm.col.peek .annc{display:none}
+@media (prefers-reduced-motion:reduce){.annm .annl,.annm .annchip,.annm .annfo .ann{animation:none!important;transition:none!important}}
+/* closed by default: the chip only; the pill opens beside it on hover, focus or tap */
+.annm .annfo{visibility:hidden;overflow:visible}
+.annm:is(.open,:hover,:focus-within) .annfo{visibility:visible}
+.annm .annfo .ann{float:none;max-width:none;overflow:hidden;opacity:0;transform:translateX(4px);transition:opacity .16s ease-out,transform .16s ease-out}
+.annm.flip .annfo .ann{transform:translateX(-4px)}
+.annm:is(.open,:hover,:focus-within) .annfo .ann{opacity:1;transform:none;box-shadow:inset 0 0 0 1px hsl(var(--insight)/.3),0 2px 8px hsl(var(--foreground)/.08)}
+.annm .annfo .ann span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .annchip{display:flex;align-items:center;justify-content:center;width:28px;height:28px;box-sizing:border-box;border-radius:99px;background:hsl(var(--insight-soft));color:hsl(var(--insight));box-shadow:inset 0 0 0 1px hsl(var(--insight)/.18);cursor:pointer}
-.annchip:hover,.annchip:focus-visible{box-shadow:inset 0 0 0 1px hsl(var(--insight)/.45)}
-.annm.col:hover .ann,.annm.col.peek .ann,.annm.col:focus-within .ann{box-shadow:inset 0 0 0 1px hsl(var(--insight)/.4),0 2px 8px hsl(var(--foreground)/.08);cursor:pointer}
-.annm.col .annx{visibility:hidden}
+.annchip:hover,.annchip:focus-visible,.annm.open .annchip{box-shadow:inset 0 0 0 1px hsl(var(--insight)/.45)}
+.annm .annchip{cursor:pointer}
 /* a small base reads as the counted fact, in amber, with no icon (the hourglass belongs to the stopped status) */
 .nt.p.few.sb{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
 .nt.p.few.sb b{color:hsl(var(--warning-ink))}
@@ -1431,3 +1430,4 @@ html.navm .page{display:none}
 /* the insight sentence is text in the bar, not the chart tooltip .tt above */
 .sgt b.tt{position:static;z-index:auto;min-width:0;max-width:none;padding:0;border-radius:0;background:none;box-shadow:none;font:400 14px/20px Inter,system-ui,sans-serif;pointer-events:auto}
 .dsrk .dsbv{white-space:nowrap}
+.annm .annfo .ann{padding:0 12px}

@@ -1,7 +1,7 @@
 /* stackCols: the part that matters in the accent, the rest in neutral grey, the year before and the budget in quiet strokes */
 .chart .cu-plan{fill:var(--n3)}
 .chart .cu-sur{fill:var(--ac)}
-.chart .cu-ly{stroke:var(--n1);stroke-width:1.5;stroke-linecap:round}
+.chart .cu-ly{stroke:hsl(var(--foreground)/.62);stroke-width:2;stroke-linecap:round}
 .chart .cu-col{cursor:pointer}.chart .cu-col.open .cu-plan,.chart .cu-col.open .cu-sur{fill-opacity:.45}
 .chart .cu-col.dim{opacity:.4}.chart .cu-col:hover .cu-sur{fill:hsl(var(--primary-ink))}
 .chart .cu-ref{fill:none;stroke:hsl(var(--muted-foreground)/.55);stroke-width:1;stroke-dasharray:4 3}
@@ -11,5 +11,6 @@
 .chart .cu-note{font-size:11px}
 .cu-plank,.cu-surk{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--n3)}
 .cu-surk{background:var(--ac)}
-.lgd i.cu-lyk,.cu-lyk{display:inline-block;width:12px;height:0;border-radius:0;background:none;border-top:1.5px solid var(--n1)}
+.lgd i.cu-lyk,.cu-lyk{display:inline-block;width:14px;height:0;border-radius:0;background:none;border-top:2px solid hsl(var(--foreground)/.62)}
 .lgd i.cu-refk,.cu-refk{display:inline-block;width:14px;height:0;border-radius:0;background:none;border-top:1px dashed hsl(var(--muted-foreground)/.7)}
+.chart .cu-tv.good{fill:hsl(var(--success-ink))}
