@@ -2094,6 +2094,7 @@ if(NAVQ.has('nav')){
   let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(devOf()!==dev||dev==='web')build();},200);});
 }
 
+window.HUBFL={relW};
 return FLR0;})();
 
 const R={resK,resA,resB,resAC,resBC,dec,decT,decC:(s)=>cel(s),rel,relSave:(s)=>rel(s),relDet:(s)=>rel(s),relCopy:(s)=>rel(s),relC,ativos:ativosR,atv,custo:custoR,cst,ofi:ofiR,ofp,prev:prevR,pvp,pecas:pecasR,pcp,parc:parcR,pap,drill,ficha,ent,cfg,cel,celFix};

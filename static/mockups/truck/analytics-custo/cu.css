@@ -17,3 +17,28 @@
 .cu-bad{color:hsl(var(--danger-ink))}
 .phc>.mcs.cu-bad{display:block;margin:2px 0 6px}
 .cu-cap{margin:-6px 0 10px;font-size:13px;line-height:19px;color:hsl(var(--muted-foreground))}.cu-cap b{font-weight:600}.ph .cu-cap{margin:2px 0 6px}
+/* page 1: one row per cause, the OS list below in the Paradas pattern */
+.cu-cz{display:flex;flex-direction:column}
+.cu-czr{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr) 150px 190px 16px;align-items:center;gap:16px;padding:12px 8px;margin:0 -8px;border-radius:10px;cursor:pointer;font-size:13.5px}
+.cu-czr:hover{background:hsl(var(--muted)/.5)}
+.cu-czr.on{background:hsl(var(--muted))}
+.cu-czr+.cu-czr{border-top:1px solid hsl(var(--border)/.5)}.cu-czr.on,.cu-czr.on+.cu-czr{border-top-color:transparent}
+.cu-czn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cu-czb{height:14px;border-radius:3px;background:transparent}.cu-czb i{display:block;height:100%;border-radius:3px;background:hsl(var(--primary))}
+.cu-czv{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums;white-space:nowrap}.cu-czv b{font-weight:600}
+.cu-czt{display:flex;align-items:center;gap:8px;font-size:12.5px;white-space:nowrap}
+.cu-czr>.ic{color:hsl(var(--muted-foreground))}
+.cu-spk{display:block;flex:none}.cu-spk path{fill:none;stroke:hsl(var(--primary));stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.cu-spk circle{fill:hsl(var(--primary))}
+.cu-czx{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding-top:12px;border-top:1px solid hsl(var(--border)/.6);font-size:13px;color:hsl(var(--muted-foreground))}.cu-czx .ic{flex:none}
+.cu-cz.ph .cu-czr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "b b" "t t";row-gap:8px;padding:12px 8px;font-size:15px}
+.cu-cz.ph .cu-czn{grid-area:n;white-space:normal}.cu-cz.ph .cu-czv{grid-area:v}.cu-cz.ph .cu-czb{grid-area:b;height:8px}.cu-cz.ph .cu-czt{grid-area:t;font-size:13.5px}.cu-cz.ph .cu-czt:empty{display:none}
+.ph .cu-czx{align-items:flex-start;font-size:14px}.ph .cu-czx .ic{margin-top:2px}
+.cu-osl .cha{display:flex;align-items:center;gap:16px}
+.cu-osl .pdchips{margin-top:4px}
+.cu-why{max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cu-go{margin-top:12px}.cu-go .btn{width:100%;justify-content:center;height:44px}
+.cu-cz.ph .cu-czr.cu-nt{grid-template-areas:"n v" "b b"}
+.cu-czt .mut{white-space:nowrap}
+.cu-czr{grid-template-columns:minmax(220px,300px) minmax(0,1fr) 150px 220px 16px}
+.ph .cu-osl .pdchips{margin:10px 0 0;padding-bottom:0;border-bottom:0}
+.cu-czr.cu-nt .cu-czt{display:none}

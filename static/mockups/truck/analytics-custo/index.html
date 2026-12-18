@@ -4,11 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analytics · Custo</title>
 <link rel="stylesheet" href="../_kit/kit.css">
-<link rel="stylesheet" href="../analytics-shared/hub.css?v=s1218i">
-<link rel="stylesheet" href="../analytics-shared/fl.css?v=s1218i">
-<link rel="stylesheet" href="../analytics-shared/card.css?v=s1218i">
-<link rel="stylesheet" href="../analytics-shared/charts.css?v=s1218i">
-<link rel="stylesheet" href="cu.css?v=cu31">
+<link rel="stylesheet" href="../analytics-shared/hub.css?v=s1218k">
+<link rel="stylesheet" href="../analytics-shared/fl.css?v=s1218k">
+<link rel="stylesheet" href="../analytics-shared/card.css?v=s1218k">
+<link rel="stylesheet" href="../analytics-shared/charts.css?v=s1218k">
+<link rel="stylesheet" href="cu.css?v=cu35">
 </head>
 <body>
 <div class="page">
@@ -16,7 +16,7 @@
     <h1>Analytics · Custo</h1>
     <p>O pilar Custo responde <b>quanto a manutenção custa, se o ano fecha no orçamento e onde agir</b>. Primeiro o roteiro, uma página por pergunta, depois o Resumo. Montado com as mesmas peças de Ativos (casca, filtros, cartões, gráficos e estados, em <code>analytics-shared</code>). Números da empresa de demonstração do Truck: R$ 23,1 mi de 1º de janeiro a 17 de dezembro, 10% acima de 2025, fechando o ano entre R$ 23,9 e 24,5 mi contra o orçamento de R$ 23,6 mi.</p>
     <div class="meta"><span>Em revisão · 17/12/2026</span><span>Notebook 1440 e celular 390</span><span>Só tokens do tema Truck, claro e escuro</span></div>
-    <nav class="toc"><a href="#roteiro"><b>C</b>Roteiro</a><a href="#resumo"><b>R</b>Resumo</a><a href="#decisoes"><b>D</b>O que fica decidido</a></nav>
+    <nav class="toc"><a href="#roteiro"><b>C</b>Roteiro</a><a href="#resumo"><b>R</b>Resumo</a><a href="#evitavel"><b>1</b>O que era evitável</a><a href="#decisoes"><b>D</b>O que fica decidido</a></nav>
   </div>
 
   <section class="sc" id="roteiro"><h2><span class="tag">C</span>O roteiro, antes das telas</h2>
@@ -31,6 +31,13 @@
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="curesW" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="2050"><div data-render="cures"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="curesP" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Analytics" title="Custo" height="2000"><div data-render="cures" data-device="phone"></div></fx-app></div></div>
   </section>
 
+  <section class="sc" id="evitavel"><h2><span class="tag">1</span>O que era evitável</h2>
+    <p class="why">Como chegar: no Resumo, "Ver o que era evitável", embaixo do gráfico mês a mês, ou pelo cartão de Para entender melhor. O período vem junto (1 a 17 de dezembro). A pergunta é o nome do número grande: R$ 266 mil, 33% dos R$ 810 mil não planejados do período. Embaixo, uma linha por causa, em R$ e com a contagem, da maior para a menor, somando os R$ 266 mil. A tendência mês a mês aparece só na causa que mudou (corretiva depois de preventiva vencida sobe desde setembro). Retrabalho e garantia ficaram estáveis no ano e não ganham traço. Clicar numa causa escolhe a mesma causa na lista de OS, no padrão das Paradas: chips com o valor, a coluna do aviso que já existia, o custo com barra fina, Exportar planilha e a ação da causa (preventivas vencidas agora, retrabalho por oficina, acionar a garantia).</p>
+    <p class="why"><b>Fatos usados.</b> Preventiva vencida na abertura da OS (migration 0115), retrabalho pelo mesmo serviço no mesmo ativo em até 30 dias, garantia dos itens com série. <b>Falta gravar:</b> o vínculo do socorro com o aviso que já estava aberto (checklist reprovado ou preventiva). Até lá, a pane na estrada fica fora, e a linha apagada embaixo das causas diz quando ela entra, como a média que mostra o que falta (Análise, seção 3).</p>
+    <div class="states" data-for="cuev"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Todas as causas</button><button data-s="cor" aria-pressed="false">Clicou em preventiva vencida</button><button data-s="ret" aria-pressed="false">Retrabalho</button><button data-s="gar" aria-pressed="false">Garantia</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading" aria-pressed="false">Carregando</button><button data-s="vazio" aria-pressed="false">Nada evitável</button><button data-s="perm" aria-pressed="false">Sem permissão de custo</button><button data-s="erro" aria-pressed="false">Erro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cuevW" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="1700"><div data-render="cuev"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cuevP" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Analytics" title="Custo" height="1900"><div data-render="cuev" data-device="phone"></div></fx-app></div></div>
+  </section>
+
   <section class="sc" id="decisoes"><h2><span class="tag">D</span>O que fica decidido</h2>
     <div class="why2"><div class="box" style="grid-column:1/-1"><ol>
       <li><b>O número grande é o gasto do ano,</b> com a previsão de fechamento. O custo por km fica na segunda linha, como eficiência, e leva a Por que subiu.</li>
@@ -42,9 +49,9 @@
   </section>
 </div>
 <script src="../_kit/kit.js"></script>
-<script src="../analytics-shared/card.js?v=s1218i"></script>
-<script src="../analytics-shared/hub.js?v=s1218i"></script>
-<script src="../analytics-shared/charts.js?v=s1218i"></script>
-<script src="cu.js?v=cu37"></script>
+<script src="../analytics-shared/card.js?v=s1218k"></script>
+<script src="../analytics-shared/hub.js?v=s1218k"></script>
+<script src="../analytics-shared/charts.js?v=s1218k"></script>
+<script src="cu.js?v=cu40"></script>
 </body>
 </html>

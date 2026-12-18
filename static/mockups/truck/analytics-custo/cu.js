@@ -5,12 +5,12 @@ const H=window.HUBX,{I,SP,sk,card,mk,ws,pageM,page,FB,fbar,chipsOf,pctx,heroX,mc
 const MI=v=>'R$ '+v.toFixed(1).replace('.',',')+' mi',MI2=v=>'R$ '+v.toFixed(2).replace('.',',')+' mi';
 const MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],MESN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 /* demo money, in R$ mi; December runs to the 17th. The months sum to the R$ 23,1 mi of the year */
-const P26=[0.76,0.77,0.78,0.76,0.77,0.78,0.77,0.76,0.75,0.76,0.77,0.47],S26=[1.22,1.24,1.19,1.15,1.12,1.10,1.16,1.19,1.27,1.36,1.39,0.81];
+const P26=[0.77,0.76,0.78,0.76,0.75,0.76,0.77,0.76,0.75,0.77,0.78,0.46],S26=[1.37,1.32,1.36,1.10,1.02,1.03,1.07,1.10,1.23,1.35,1.47,0.81];
 const T26=P26.map((p,i)=>+(p+S26[i]).toFixed(2));
 const T25=[1.87,1.89,1.85,1.77,1.74,1.72,1.76,1.79,1.81,1.88,1.92,1.91],T25D17=1.05;
 const BUDGET=23.6;
-/* the budget of each month; the twelve sum R$ 23,6 mi, December counts up to the 17th. Chosen so the demo shows every color band */
-const BMES=[1.90,1.98,1.86,1.97,2.01,1.96,1.95,1.97,1.96,2.02,2.00,2.02];
+/* the budget of each month, higher in the rainy months; the twelve sum R$ 23,6 mi, December counts up to the 17th */
+const BMES=[2.06,2.04,2.02,1.92,1.88,1.86,1.86,1.88,1.92,2.02,2.08,2.06];
 const MREF=BMES.map((v,i)=>+(i===11?v*17/31:v).toFixed(3));
 const CAP=i=>MESN[i][0].toUpperCase()+MESN[i].slice(1);
 /* the one chart: each month split in planned and not planned, the same month of 2025 as a tick, the monthly budget as steps */
@@ -30,7 +30,7 @@ const split=(o={})=>H.stackCols({w:o.w,h:o.h,sel:o.sel,judge:JUDGE(o.goal),base:
 const LGD=(goal,ph)=>`<div class="lgd"><span><i class="cu-surk"></i>Não planejado</span><span><i class="cu-plank"></i>Planejado</span>${goal?'<span class="lgref"><i class="cu-lyk"></i>Orçamento do mês</span>':'<span class="lgref"><i class="cu-lyk"></i>2025 no mesmo mês</span>'}${ph?'':`<span class="lgi">${SP}O que explica a variação</span>`}</div>`;
 const T_MES='Gasto com manutenção por mês';
 const CAPL=(goal,ph)=>{const n=MES.slice(0,11).filter((m,i)=>OVER(goal,i)>0).length,y=T26.reduce((a,v,i)=>a+OVER(goal,i),0);return `<p class="cu-cap"><b class="cu-bad">${n} de 11 meses</b> acima ${goal?'do orçamento':'de 2025'}${ph?'':` · <b class="cu-bad">${MI(y)}</b> acima no ano`}</p>`;};
-const NOV={sur:1.39,os:438,cz:[['Corretiva','R$ 0,98 mi'],['Socorro','R$ 0,24 mi'],['Retrabalho','R$ 0,17 mi']],
+const NOV={sur:1.47,os:463,cz:[['Corretiva','R$ 1,04 mi'],['Socorro','R$ 0,26 mi'],['Retrabalho','R$ 0,17 mi']],
   rows:[['TLS2A80','Reparo de motor','OS 47702 · 10/11 · TransLeste',48.6],['EXP1F47','Reparo de motor','OS 47590 · 04/11 · Expresso Pantanal',41.3],['FPR9A14','Reparo de motor','OS 47911 · 18/11 · Frota própria',36.8],['RVD4A21','Socorro e guincho','OS 47688 · 09/11 · Rota Verde',24.9],['TRC9D20','Troca de cuíca e lona de freio','OS 47544 · 08/11 · TransCerrado',22.1]]};
 const mlist=(ph)=>{const mx=NOV.rows[0][3],clr=`<span class="mclrs"><span class="lk mclr" role="button" title="Esc">Ver o ano todo</span></span>`;
   return `<div class="isl p mlist on ${ph?'phc ph':'mB'}" style="--mx:${((10.5)/12).toFixed(4)}">${ph?'':'<i class="mcon"></i>'}<div class="ch"><div class="cht mlt"><h3>Não planejado em novembro</h3>${clr}</div></div><div class="dsbig"><div class="dsn"><b>${MI2(NOV.sur)}</b><span>em ${NOV.os} OS</span></div><p class="dssub"><span class="tnd">16% acima de novembro de 2025</span></p></div><div class="dshead"><div class="dscs"><span class="dsq on" role="button" aria-pressed="true">Todas</span>${NOV.cz.map(z=>`<span class="dsq" role="button" aria-pressed="false">${z[0]}<span class="dsh">${z[1]}</span></span>`).join('')}</div></div><div class="dsrks">${NOV.rows.map(r=>`<div class="dsrk" role="link" title="Abre a OS"><div class="dsrt"><b><span class="dspl">${r[0]}</span><span class="dsw">${r[1]}</span></b><span class="mut">${r[2]}</span></div><div class="dsrb"><span class="dsbt"><i style="width:${(r[3]/mx*100).toFixed(1)}%"></i></span><span class="dsbv">R$ ${r[3].toFixed(1).replace('.',',')} mil</span></div>${I('caret-right','s14')}</div>`).join('')}</div><div class="dsall"><span class="lk">Ver as ${NOV.os} OS não planejadas em novembro${I('caret-right','s12')}</span></div></div>`;};
@@ -93,4 +93,57 @@ const ROWS=[
     go:'"Ver as 412 paradas esperando" abre as Paradas em Ativos. Lona leva ao mínimo de estoque em Peças.',not:'Não entra no custo de manutenção nem no custo por km.'}];
 const row=r=>`<div class="isl p rtrow"><div class="rtl"><div class="rth"><span class="rtn">${r.n}</span><span class="mut">${r.p}</span>${r.from?`<span class="rtf">${I('arrow-right','s12')}${r.from}</span>`:''}</div><h3 class="rtq">${r.q}</h3><p class="rta">${r.a}</p><dl class="rtd"><dt>O visual</dt><dd>${r.why}</dd><dt>Leva a</dt><dd>${r.go}</dd><dt>Não repete</dt><dd>${r.not}</dd></dl></div><div class="rtv">${r.v()}</div></div>`;
 FX.bind({curt:()=>mk('custo','resumo')+ws(`<div class="rtlead"><b>Custo · o roteiro</b><span class="mut">O dinheiro se divide em planejado e não planejado, e o não planejado é onde se age. Cada página responde a pergunta que a anterior deixa</span></div>${ROWS.map(row).join('')}`)});
+})();
+
+/* Custo · page 1, O que era evitável: the share of the not planned that had a sign before, by cause, and the OS of each cause */
+(()=>{
+const H=window.HUBX,{I,sk,card,mk,ws,fbar,mcard}=H,{relW}=window.HUBFL;
+const MIL=v=>'R$ '+(v>=10?v.toFixed(1):v.toFixed(1)).replace('.',',')+' mil';
+const CZ=[
+  {k:'cor',n:'Corretiva depois de preventiva vencida',v:142,os:27,col:'Preventiva vencida',trend:[118,112,124,96,88,90,95,104,162,198,236],trendT:'Sobe desde setembro',
+    go:['Ver as preventivas vencidas agora','prevencao'],
+    rows:[['14/12','RVD4A21','Reparo de freio','Preventiva de freio vencida há 3.200 km',14.8,'Rota Verde'],['09/12','TLS2A80','Troca de embreagem','Preventiva de 50 mil km vencida há 18 dias',12.6,'TransLeste'],['05/12','SUZ4E21','Reparo de suspensão','Preventiva de suspensão vencida há 2.100 km',11.9,'Frota própria'],['11/12','TRC9D20','Troca de cuíca e lona de freio','Preventiva de freio vencida há 1.800 km',9.4,'TransCerrado'],['03/12','EXP1F47','Reparo de arrefecimento','Preventiva de 25 mil km vencida há 9 dias',8.2,'Expresso Pantanal'],['15/12','RDN4A10','Reparo de rolamento de roda','Lubrificação vencida há 4.000 km',7.1,'Rodo Norte'],['07/12','RVD7C02','Reparo de freio','Preventiva de freio vencida há 1.200 km',6.6,'Rota Verde'],['12/12','TLS4D31','Troca de mangueira de ar','Preventiva de 25 mil km vencida há 6 dias',6.0,'TransLeste']]},
+  {k:'ret',n:'Retrabalho',v:96,os:18,col:'Primeiro conserto',
+    go:['Ver o retrabalho por oficina','oficina'],
+    rows:[['02/12','FPR9A14','Reparo de motor','O mesmo serviço na OS 47911, 14 dias antes',16.4,'Frota própria'],['08/12','TRB7D43','Regulagem de freio','O mesmo serviço na OS 47544, 21 dias antes',9.8,'Trans Ribas'],['12/12','VFL7G49','Reparo de chicote elétrico','O mesmo serviço na OS 47610, 12 dias antes',8.6,'Via Florestal'],['06/12','EXP7B95','Troca de lona de freio','O mesmo serviço na OS 47320, 26 dias antes',7.4,'Expresso Pantanal'],['10/12','TRC3A55','Reparo de suspensão','O mesmo serviço na OS 47702, 30 dias antes',6.8,'TransCerrado'],['04/12','RVD2B18','Reparo de alternador','O mesmo serviço na OS 47488, 19 dias antes',5.9,'Rota Verde'],['13/12','TLS8C40','Reparo de pneus e rodagem','O mesmo serviço na OS 47830, 9 dias antes',5.2,'TransLeste'],['16/12','FPR5K78','Regulagem de freio','O mesmo serviço na OS 48011, 11 dias antes',4.6,'Frota própria']]},
+  {k:'gar',n:'Garantia não acionada',v:28,os:7,col:'Garantia',
+    go:['Acionar a garantia','garantia'],
+    rows:[['13/12','TRC4E45','Troca de turbina','Turbina na garantia até junho de 2027',8.4,'TransCerrado'],['10/12','TLS6B16','Troca de alternador','Alternador na garantia até março de 2027',6.9,'TransLeste'],['04/12','RTV8J76','Troca de mola de retorno','Mola na garantia até fevereiro de 2027',3.1,'Rota Verde'],['08/12','VFL2H74','Troca de bomba d’água','Bomba na garantia até abril de 2027',3.0,'Via Florestal'],['11/12','TRB3C18','Troca de compressor de ar','Compressor na garantia até maio de 2027',2.6,'Trans Ribas'],['05/12','RDN1F09','Troca de motor de partida','Motor de partida na garantia até janeiro de 2027',2.2,'Rodo Norte'],['15/12','SUZ7A33','Troca de sensor ABS','Sensor na garantia até março de 2027',1.8,'Frota própria']]}];
+const TOT=CZ.reduce((a,c)=>a+c.v,0),OS=CZ.reduce((a,c)=>a+c.os,0),SUR=810;
+const ALL=CZ.flatMap(c=>c.rows.map(r=>[...r,c.n])).sort((a,b)=>b[4]-a[4]).slice(0,12);
+const MESAB=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov'];
+const spark=v=>{const W=84,Hh=22,mn=Math.min(...v),mx=Math.max(...v),x=i=>2+i/(v.length-1)*(W-4),y=z=>Hh-3-(z-mn)/(mx-mn)*(Hh-6);
+  return `<svg class="cu-spk" viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" aria-hidden="true"><path d="${v.map((z,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(z).toFixed(1)}`).join(' ')}"/><circle cx="${x(v.length-1).toFixed(1)}" cy="${y(v[v.length-1]).toFixed(1)}" r="2.4"/></svg>`;};
+const trendTip=c=>`${c.n}, de janeiro a novembro: ${c.trend.map((t,i)=>`${MESAB[i]} R$ ${t} mil`).join(', ')}`;
+/* one row per cause: name, bar, value with the count, the month trend only when it moves */
+const causes=(sel,ph)=>`<div class="cu-cz ${ph?'ph':''}">${CZ.map(c=>`<div class="cu-czr ${sel===c.k?'on':''} ${c.trend?'':'cu-nt'}" role="button" aria-pressed="${sel===c.k}" title="Mostra as OS desta causa"><span class="cu-czn">${c.n}</span><span class="cu-czb"><i style="width:${(c.v/CZ[0].v*100).toFixed(1)}%"></i></span><span class="cu-czv"><b>${MIL(c.v).replace(',0 mil',' mil')}</b><span class="mut">${c.os} OS</span></span><span class="cu-czt">${c.trend?`<span title="${trendTip(c)}">${spark(c.trend)}</span><span class="mut">${c.trendT}</span>`:''}</span>${ph?'':I('caret-right','s14')}</div>`).join('')}</div><p class="cu-czx">${I('info','s14')}<span>Panes na estrada entram quando o socorro guardar o aviso que já estava aberto, do checklist ou da preventiva</span></p>`;
+const FB1=ph=>fbar([['1 a 17 de dezembro',1],['Todas as unidades'],['Todos os tipos']],{scope:'tudo'}).replace(/<span class="cov"[^>]*>([\s\S]*?)baseado em 7 de 9 transportadoras<\/span>/,'<span class="cov" title="Logística Sul e Cargas MS não concedem o custo por ativo">$1Sem o custo de 2 transportadoras</span>');
+const J1=['m','<span><b>33%</b> do não planejado</span>'];
+const SIDE={n:'Não planejado',v:`R$ ${SUR} mil`,bar:[['evitável',266,1,'R$ 266 mil'],['sem aviso antes',SUR-266,0,`R$ ${SUR-266} mil`]]};
+const KPI={n:'Quanto do não planejado dava para evitar?',v:'R$ 266',u:'mil',j:J1,def:'OS não planejadas que tinham um aviso antes: preventiva vencida, o mesmo serviço feito há até 30 dias ou a peça ainda na garantia',alt:[]};
+const chips=(sel,ph)=>`<div class="dscs">${[['Todas',null,null],...CZ.map(c=>[c.n,c.k,MIL(c.v).replace(',0 mil',' mil')])].map(x=>`<span class="dsq ${sel===x[1]?'on':''}" role="button" aria-pressed="${sel===x[1]}">${x[0]}${x[2]?`<span class="dsh">${x[2]}</span>`:''}</span>`).join('')}</div>`;
+const exp=`<span class="tbl-l">${I('download-simple','s14')}Exportar planilha</span>`;
+const rowsOf=sel=>sel?CZ.find(c=>c.k===sel).rows:ALL;
+const countOf=sel=>sel?CZ.find(c=>c.k===sel).os:OS;
+const more=sel=>countOf(sel)>rowsOf(sel).length?`<div class="dsld" role="status"><span class="dots-ld"><i></i><i></i><i></i></span>Carregando mais OS</div>`:'';
+const goOf=sel=>{const c=CZ.find(x=>x.k===sel);return c?(c.k==='gar'?`<span class="btn grey sm">${I('seal-check','s14')}${c.go[0]}</span>`:`<span class="lk">${c.go[0]}${I('caret-right','s12')}</span>`):'';};
+const listW=sel=>{const R=rowsOf(sel),mx=R[0][4],c=CZ.find(x=>x.k===sel);
+  return `<div class="isl p pdcard cu-osl"><div class="ch"><div class="cht"><h3>OS evitáveis</h3></div><div class="cha">${goOf(sel)}${exp}</div></div><div class="pdchips">${chips(sel)}</div><table class="tbl fltbl pdtbl"><thead><tr><th>Abertura</th><th>Ativo</th><th>Serviço</th><th>${c?c.col:'Aviso antes'}</th><th class="r srt on" title="A mais cara primeiro">Custo${I('arrow-down','s12')}</th><th class="pdc">Transportadora</th><th class="r flcar"></th></tr></thead><tbody>${R.map(x=>`<tr class="clk" title="Abre a OS"><td class="mut">${x[0]}</td><td class="pdpl">${x[1]}</td><td>${x[2]}</td><td class="mut cu-why" title="${x[3]}">${x[3]}</td><td class="r"><span class="pddc"><span class="pdbar"><i style="width:${(x[4]/mx*100).toFixed(1)}%"></i></span><span class="pddur">${MIL(x[4])}</span></span></td><td class="mut pdc">${x[5]}</td><td class="r flcar">${I('caret-right','s14')}</td></tr>`).join('')}</tbody></table>${more(sel)}</div>`;};
+const listP=sel=>{const R=rowsOf(sel).slice(0,6),mx=R[0][4],go=goOf(sel);
+  return `<div class="isl p phc cu-osl"><b class="ph3">OS evitáveis</b><div class="pdchips">${chips(sel,1)}</div>${go?`<div class="cu-go">${go}</div>`:''}</div><div class="pdcds">${R.map(x=>`<div class="isl p pdcd" role="link" title="Abre a OS"><div class="pdct"><b>${x[1]}</b><span class="pddur">${MIL(x[4])}</span></div><span class="pdbar"><i style="width:${(x[4]/mx*100).toFixed(1)}%"></i></span><span class="pdcw">${x[2]}</span><span class="mut">${x[3]}</span><span class="mut">${x[0]} · ${x[5]}</span></div>`).join('')}</div>${more(sel)}`;};
+const REL=[['prevencao','Prevenção','31 ativos com preventiva vencida agora','a causa que mais pesa no evitável','kef'],['oficina','Oficina','Oficina Ribas responde por 4 dos 18 retrabalhos','onde o retrabalho acontece','bars'],['mudou','Custo · Por que subiu','Uso explica R$ 0,16 dos R$ 0,34 a mais por km','o resto da alta do não planejado','fall']];
+const head=ph=>ph?`<div class="flb">${I('caret-left','s16')}<span>Custo</span></div><h1 class="flh1 ph">O que era evitável</h1>`:`<div class="flhd"><div class="qcr pathcr"><span class="cb">Custo</span></div><h1 class="flh1">O que era evitável</h1></div>`;
+const EMPTY={vazio:{icon:'check-circle',title:'Nada do não planejado era evitável no período',hint:'Nenhuma OS não planejada tinha preventiva vencida, o mesmo serviço há pouco ou peça na garantia'},
+  perm:{icon:'lock-simple',title:'O Custo mostra valores que você não pode ver',hint:'Peça a permissão "Ver custos" a quem administra a empresa'},
+  erro:{icon:'cloud-x',title:'Não deu para carregar os números agora',hint:'Tente de novo em instantes, com os mesmos filtros',action:'<span class="btn">Tentar de novo</span>'}};
+const web=(s,sel)=>{const top=`${FB1()}${head(0)}`;
+  if(s==='loading')return ws(`${top}<div class="isl p">${sk('40%',14)}<div style="height:12px"></div>${sk(220,44,8)}<div style="height:10px"></div>${sk('30%',14)}</div><div class="isl p">${sk(200,18)}<div style="height:18px"></div>${[0,1,2].map(()=>`<div style="padding:9px 0">${sk('100%',18)}</div>`).join('')}</div><div class="isl p">${sk(160,18)}<div style="height:14px"></div>${sk('60%',32,99)}${[0,1,2,3,4,5].map(()=>`<div style="padding:11px 0">${sk('100%',16)}</div>`).join('')}</div>`);
+  if(EMPTY[s])return ws(`${top}<div class="isl tall">${FX.empty({...EMPTY[s],canvas:1})}</div>`);
+  return ws(`${top}<div class="mhero one">${H.heroX({kpi:KPI,j:J1,side:SIDE})}</div>${card('Evitável por causa',causes(sel))}${listW(sel)}${relW(REL)}`);};
+const phone=s=>{const sel=SEL[s]??null,top=`${head(1)}<div class="flfcs"><span class="flfc"><span>1 a 17 de dezembro</span></span></div>`;
+  if(s==='loading')return `<div class="ph">${top}${sk('100%',110,16)}${sk('100%',200,16)}${sk('100%',58,14)}${sk('100%',58,14)}</div>`;
+  if(EMPTY[s])return `<div class="ph">${top}${FX.empty(EMPTY[s])}</div>`;
+  return `<div class="ph">${top}${H.heroX({kpi:KPI,j:J1,side:SIDE})}<div class="isl p phc"><b class="ph3">Evitável por causa</b>${causes(sel,1)}</div>${listP(sel)}</div>`;};
+const SEL={ok:null,cor:'cor',ret:'ret',gar:'gar'};
+FX.bind({cuev:(st,dev)=>mk('custo','resumo')+(dev==='phone'?phone(st):web(st,SEL[st]??null))});
 })();
