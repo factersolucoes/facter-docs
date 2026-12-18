@@ -1,13 +1,15 @@
-/* stackCols: base and top parts in soft tones, the year-before tick, the budget step line, the open month */
-.chart .cu-plan{fill:hsl(var(--primary-soft));stroke:hsl(var(--primary)/.35);stroke-width:1}
-.chart .cu-sur{fill:hsl(var(--danger-soft));stroke:hsl(var(--danger)/.45);stroke-width:1}
-.chart .cu-ly{stroke:hsl(var(--foreground)/.7);stroke-width:2}
-.chart .cu-col{cursor:pointer}.chart .cu-col.open .cu-plan,.chart .cu-col.open .cu-sur{stroke-dasharray:3 3}
-.chart .cu-col.dim{opacity:.45}.chart .cu-col:hover .cu-sur{fill:hsl(var(--danger)/.25)}
-.chart .cu-ref{fill:none}
+/* stackCols: the part that matters in the accent, the rest in neutral grey, the year before and the budget in quiet strokes */
+.chart .cu-plan{fill:var(--n3)}
+.chart .cu-sur{fill:var(--ac)}
+.chart .cu-ly{stroke:var(--n1);stroke-width:1.5;stroke-linecap:round}
+.chart .cu-col{cursor:pointer}.chart .cu-col.open .cu-plan,.chart .cu-col.open .cu-sur{fill-opacity:.45}
+.chart .cu-col.dim{opacity:.4}.chart .cu-col:hover .cu-sur{fill:hsl(var(--primary-ink))}
+.chart .cu-ref{fill:none;stroke:hsl(var(--muted-foreground)/.55);stroke-width:1;stroke-dasharray:4 3}
+.chart .cu-refl{font:500 11px Inter,sans-serif;fill:hsl(var(--muted-foreground))}
+.chart .cu-tv{font:500 11px Inter,sans-serif;fill:hsl(var(--muted-foreground));paint-order:stroke;stroke:hsl(var(--card));stroke-width:3px;stroke-linejoin:round}
+.chart .cu-tv.bad{fill:hsl(var(--danger-ink))}.chart .cu-tv.dim{opacity:.4}
 .chart .cu-note{font-size:11px}
-.cu-plank,.cu-surk{display:inline-block;width:10px;height:10px;border-radius:3px;background:hsl(var(--primary-soft));box-shadow:inset 0 0 0 1px hsl(var(--primary)/.35)}
-.cu-surk{background:hsl(var(--danger-soft));box-shadow:inset 0 0 0 1px hsl(var(--danger)/.45)}
-.cu-lyk{display:inline-block;width:12px;height:2px;background:hsl(var(--foreground)/.7)}
-.lgd i.cu-lyk{width:12px;height:2px;border-radius:0}
-.lgd i.cu-refk,.cu-refk{display:inline-block;width:14px;height:0;border-radius:0;background:none;border-top:1.5px dashed hsl(var(--muted-foreground))}
+.cu-plank,.cu-surk{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--n3)}
+.cu-surk{background:var(--ac)}
+.lgd i.cu-lyk,.cu-lyk{display:inline-block;width:12px;height:0;border-radius:0;background:none;border-top:1.5px solid var(--n1)}
+.lgd i.cu-refk,.cu-refk{display:inline-block;width:14px;height:0;border-radius:0;background:none;border-top:1px dashed hsl(var(--muted-foreground)/.7)}

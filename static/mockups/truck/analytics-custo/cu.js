@@ -12,12 +12,12 @@ const BUDGET=23.6;
 const MREF=MES.map((m,i)=>+(BUDGET/12*(i===11?17/31:1)).toFixed(3));
 const CAP=i=>MESN[i][0].toUpperCase()+MESN[i].slice(1);
 /* the one chart: each month split in planned and not planned, the same month of 2025 as a tick, the monthly budget as steps */
-const split=(o={})=>H.stackCols({w:o.w,h:o.h,sel:o.sel,base:P26,top:T26,prev:T25,prevOpen:T25D17,open:11,openNote:'até o dia 17',max:2.5,ticks:[0,0.5,1,1.5,2,2.5],names:MESN,
+const split=(o={})=>H.stackCols({w:o.w,h:o.h,sel:o.sel,base:P26,top:T26,prev:T25,prevOpen:T25D17,open:11,openNote:'até o dia 17',fmtV:v=>v.toFixed(1).replace('.',','),max:2.5,ticks:[0,0.5,1,1.5,2,2.5],names:MESN,
   ref:o.goal?MREF:null,refLabel:'Orçamento',pin:o.pin?{i:8,t:'Não planejado sobe desde setembro, com a chuva'}:null,
   fmt:(t,ph)=>ph?t.toFixed(1).replace('.',','):t?'R$ '+t.toFixed(1).replace('.',',')+' mi':'R$ 0',
   prevTitle:(i,v)=>`${i===11?'1 a 17 de dezembro de 2025':MESN[i]+' de 2025'}: ${MI2(v)}`,
   tip:o.tip!=null?{i:o.tip,title:o.tip===11?'1 a 17 de dezembro':CAP(o.tip),lines:[`Planejado ${MI2(P26[o.tip])}`,`Não planejado ${MI2(S26[o.tip])}`,`Total ${MI2(T26[o.tip])}`,`2025 ${MI2(o.tip===11?T25D17:T25[o.tip])}`,...(o.goal?[`Orçamento ${MI2(MREF[o.tip])}`]:[])]}:null});
-const LGD=(goal,ph)=>`<div class="lgd"><span><i class="cu-plank"></i>Planejado</span><span><i class="cu-surk"></i><b class="cu-surt">Não planejado</b></span><span><i class="cu-lyk"></i>2025</span>${goal&&!ph?'<span><i class="cu-refk"></i>Orçamento</span>':''}${ph?'':`<span class="lgi">${SP}O que explica a variação</span>`}</div>`;
+const LGD=(goal,ph)=>`<div class="lgd"><span><i class="cu-surk"></i>Não planejado</span><span><i class="cu-plank"></i>Planejado</span><span><i class="cu-lyk"></i>2025</span>${goal&&!ph?'<span><i class="cu-refk"></i>Orçamento</span>':''}${ph?'':`<span class="lgi">${SP}O que explica a variação</span>`}</div>`;
 const T_MES='Gasto com manutenção por mês';
 const NOV={sur:1.39,os:438,cz:[['Corretiva','R$ 0,98 mi'],['Socorro','R$ 0,24 mi'],['Retrabalho','R$ 0,17 mi']],
   rows:[['TLS2A80','Reparo de motor','OS 47702 · 10/11 · TransLeste',48.6],['EXP1F47','Reparo de motor','OS 47590 · 04/11 · Expresso Pantanal',41.3],['FPR9A14','Reparo de motor','OS 47911 · 18/11 · Frota própria',36.8],['RVD4A21','Socorro e guincho','OS 47688 · 09/11 · Rota Verde',24.9],['TRC9D20','Troca de cuíca e lona de freio','OS 47544 · 08/11 · TransCerrado',22.1]]};
