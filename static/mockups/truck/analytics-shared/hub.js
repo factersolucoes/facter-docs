@@ -272,7 +272,7 @@ const bridge=(o)=>{const W=o.w||1120,H=o.h||250,pl=64,pb=34,pt=16,n=o.steps.leng
   const y=v=>pt+(H-pt-pb)*(1-(v-o.min)/(o.max-o.min));let g=o.ticks.map(t=>`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${pl-8}" y="${y(t)+4}" text-anchor="end">${o.fy(t)}</text>`).join('');
   const bar=(i,a,b,cls,lab,val)=>{const x=pl+cw*i+(cw-bw)/2,t=Math.min(y(a),y(b)),h=Math.abs(y(a)-y(b));g+=`<rect class="${cls}" x="${x}" y="${t}" width="${bw}" height="${Math.max(2,h)}" rx="3"/><text class="ax" x="${x+bw/2}" y="${H-12}" text-anchor="middle">${lab}</text><text class="bv" x="${x+bw/2}" y="${t-6}" text-anchor="middle">${val}</text>`;return x;};
   bar(0,o.min,o.from,'wf-tot',o.fromL,o.fromV);let acc=o.from;
-  o.steps.forEach((s,i)=>{const x=bar(i+1,acc,acc+s[1],(s[1]>0?'wf-up':'wf-dn')+((s[1]>0)!==!!o.higherBetter?' wf-bad':' wf-good')+(o.sel==null?'':o.sel===i?' wf-on':' wf-dim'),s[0],(s[1]>0?'+ ':'− ')+s[2]);g+=`<line class="wf-c" x1="${x-(cw-bw)/2-bw/2+bw}" x2="${x}" y1="${y(acc)}" y2="${y(acc)}"/>`;acc+=s[1];});
+  o.steps.forEach((s,i)=>{const x=bar(i+1,acc,acc+s[1],(s[1]===0?'wf-zero':(s[1]>0?'wf-up':'wf-dn')+((s[1]>0)!==!!o.higherBetter?' wf-bad':' wf-good'))+(o.sel==null||s[1]===0?'':o.sel===i?' wf-on':' wf-dim'),s[0],(s[1]>0?'+ ':s[1]<0?'− ':'')+s[2]);g+=`<line class="wf-c" x1="${x-(cw-bw)/2-bw/2+bw}" x2="${x}" y1="${y(acc)}" y2="${y(acc)}"/>`;acc+=s[1];});
   bar(n-1,o.min,acc,'wf-tot',o.toL,o.toV);
   if(o.brk){const yb=y(o.min)-10,zig=(x0,w)=>{let d=`M${x0-2} ${yb+3}`;for(let k=0,st=w/6;k<=6;k++)d+=`L${(x0+k*st).toFixed(1)} ${k%2?yb-3:yb+3}`;return d;};
     [0,n-1].forEach(i=>{const x=pl+cw*i+(cw-bw)/2;g+=`<path class="wf-brk" d="${zig(x,bw)}"/>`;});

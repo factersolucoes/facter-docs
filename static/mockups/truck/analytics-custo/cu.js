@@ -48,7 +48,7 @@ const O=goal=>({k:'custo',fb:FBY,kpi:{...KPI,s:goal?null:'Deve fechar o ano entr
 const web=(o,goal,s)=>ws(`${o.fb}<i class="ntm"></i><div class="mhero one">${heroX(o)}</div><div class="mrow2 two">${o.mrow.map(m=>mcard(m)).join('')}</div>${splitCard(goal,s)}${s==='mes'?mlist(0):''}${qcM(o)}`);
 const phone=(o,goal,s)=>`<div class="ph">${pctx('custo','resumo').replace(/<\/div>$/,`<i class="pdiv"></i>${chipsOf(o.fb)}</div>`)}${heroX(o)}<div class="pml">${o.mrow.map(m=>pmr(m,1)).join('')}</div><div class="isl p phc"><b class="ph3">${T_MES}</b>${CAPL(goal,1)}${LGD(goal,1)}${split({w:340,h:220,goal,sel:s==='mes'?10:null})}<div class="annn">${SP}<span>Não planejado sobe desde setembro</span></div>${evit(s)}</div>${s==='mes'?mlist(1):''}${pqs('custo',[],q=>q,o.qlist)}</div>`;
 window.CUX={split};
-FX.bind({cures:(st,dev)=>{const goal=/^orc/.test(st),s=st.replace(/^orc/,'')||'ok',o0=O(goal),o=s==='semevit'?{...o0,qlist:o0.qlist.filter(q=>q[0]!=='garantia')}:o0;
+FX.bind({cures:(st,dev)=>{const goal=/^orc/.test(st),s=st.replace(/^orc/,'')||'ok',o0=O(goal),o=s==='semevit'?{...o0,qlist:o0.qlist.filter(q=>q[0]!=='garantia')}:s==='estavel'?{...o0,mrow:[{...MROW[0],v:'R$ 2,98',tr:['eq','1% vs 2025','1º de janeiro a 17 de dezembro de 2025: R$ 2,94','m'],j:['m','7,8 milhões de km rodados'],lk:null},MROW[1]],qlist:o0.qlist.filter(q=>q[0]!=='mudou')}:o0;
   if(['loading','vazio','perm','erro'].includes(s))return mk('custo','resumo')+(dev==='phone'?(s==='loading'?`<div class="ph">${sk('100%',40,99)}${sk('100%',120,16)}${sk('100%',90,16)}${sk('100%',220,16)}</div>`:`<div class="ph">${page(s,null,o).replace(FB,'')}</div>`):pageM(s,o));
   return mk('custo','resumo')+(dev==='phone'?phone(o,goal,s):web(o,goal,s));}});
 })();
@@ -245,9 +245,9 @@ FX.bind({cuev:(st,dev)=>mk('custo','resumo')+(dev==='phone'?phone(st):web(st,SEL
 (()=>{
 const H=window.HUBX,{I,SP,sk,card,mk,ws,fbar,mcard,bridge,annChart}=H,{relW}=window.HUBFL;
 const BRL2=v=>'R$ '+v.toFixed(2).replace('.',',');
-const SG=v=>(v>0?'+':v<0?'−':'')+'R$ '+Math.abs(v).toFixed(2).replace('.',',');
+const SG=v=>(v>0?'+':v<0?'−':'')+'R$\u00a0'+Math.abs(v).toFixed(2).replace('.',',');
+const r2=v=>Math.round(v*100)/100;
 /* demo, R$ per km, 1 January to 17 December: 2,94 in 2025, 3,12 in 2026; the steps sum the R$ 0,18 */
-const FROM=2.94,TO=3.12;
 const ST=[
   {k:'preco',n:'Preço',t:'Preço por categoria',d:0.08,lead:'O mesmo consumo, pago mais caro',
     rows:[['Peças',0.04,'Lona e pastilha de freio 11% mais caras'],['Mão de obra',0.02,'Hora da equipe 7% mais cara desde abril'],['Pneus',0.02,'Pneu novo 6% mais caro'],['Serviços externos',0.01,'Oficinas de fora 4% mais caras'],['Socorro',-0.01,'Novo contrato de guincho com preço fixo']]},
@@ -256,46 +256,85 @@ const ST=[
   {k:'frota',n:'Frota e km',t:'Frota e km por categoria',d:0.04,lead:'Ativos mais velhos, com mais km rodados segurando parte',
     rows:[['Peças',0.03,'Ativos com 8 anos ou mais trocam mais peças'],['Mão de obra',0.01,'Mais horas nos ativos mais velhos'],['Pneus',0.01,'Mais recapagem nos rodotrens antigos'],['Socorro',0.01,'Mais panes nos ativos mais velhos'],['Serviços externos',-0.02,'Menos km por ativo fora da garantia']]}];
 const S26=[3.33,3.45,3.23,2.98,2.75,2.83,2.82,2.85,3.13,3.30,3.45,3.53],S25=[3.01,3.24,2.89,2.94,2.80,2.81,2.79,2.84,2.96,3.02,3.04,3.01];
-const FB2=fbar([['1º de janeiro a 17 de dezembro',1],['Todas as unidades'],['Todos os tipos']],{scope:'tudo'}).replace(/<span class="cov"[^>]*>([\s\S]*?)baseado em 7 de 9 transportadoras<\/span>/,'<span class="cov" title="Logística Sul e Cargas MS não concedem o custo por ativo">$1Sem o custo de 2 transportadoras</span>');
-const KPI={n:'Custo de manutenção por km em 2026',v:'R$ 3,12',tr:['up','6% vs 2025','1º de janeiro a 17 de dezembro de 2025: R$ 2,94','d'],def:'Gasto com manutenção dividido pelos km rodados',alt:[]};
-const J2=['d','<span><b>R$ 0,18</b> a mais por km que 2025</span>'];
-const SIDE={n:'2025 no mesmo período',v:'R$ 2,94 por km',s:'R$ 21,0 mi em 7,2 milhões de km'};
-const SIDE26='R$ 23,1 mi em 7,4 milhões de km';
-const brg=(sel,w,h,ph)=>bridge({brk:1,w,h,min:2.8,max:3.2,ticks:ph?[2.8,3.0,3.2]:[2.8,2.9,3.0,3.1,3.2],fy:ph?(t=>t.toFixed(2).replace('.',',')):BRL2,from:FROM,fromL:'2025',fromV:'R$ 2,94',toL:'2026',toV:'R$ 3,12',sel,steps:ST.map(s=>[ph&&s.k==='frota'?'Frota':s.n,s.d,s.d.toFixed(2).replace('.',',')])});
-const FACT=`<p class="cu-czx">${I('info','s14')}<span>Os km rodados subiram 3% sobre 2025 e seguraram R$ 0,03 do custo por km</span></p>`;
+const COV=f=>f.replace(/<span class="cov"[^>]*>([\s\S]*?)baseado em 7 de 9 transportadoras<\/span>/,'<span class="cov" title="Logística Sul e Cargas MS não concedem o custo por ativo">$1Sem o custo de 2 transportadoras</span>');
+const FB2=COV(fbar([['1º de janeiro a 17 de dezembro',1],['Todas as unidades'],['Todos os tipos']],{scope:'tudo'}));
+const PER='1º de janeiro a 17 de dezembro de 2025: ';
+const BASE={title:'Para onde foi e por que subiu',fb:FB2,
+  kpi:{n:'Custo de manutenção por km em 2026',v:'R$ 3,12',tr:['up','6% vs 2025',PER+'R$ 2,94','d'],def:'Gasto com manutenção dividido pelos km rodados',alt:[]},
+  j:'R$ 23,1 mi em 7,4 milhões de km',side:{n:'2025 no mesmo período',v:'R$ 2,94 por km',s:'R$ 21,0 mi em 7,1 milhões de km'},
+  from:2.94,to:3.12,steps:ST,sel:0,bmin:2.8,bmax:3.2,btk:[2.8,2.9,3.0,3.1,3.2],btkP:[2.8,3.0,3.2],
+  fact:'Os km rodados subiram 4% sobre 2025 e seguraram R$ 0,03 do custo por km',
+  s26:S26,s25:S25,lmin:2.6,lmax:3.6,ltk:[2.6,2.8,3.0,3.2,3.4,3.6],pin:{at:10,w:220,t:'<b>64</b> pneus a mais na chuva',ly:95},ann:'64 pneus a mais na chuva de novembro',
+  os:['11.240','R$ 23,1 mi']};
+const scl=(a,k)=>a.map(v=>r2(v*k));
+/* the "e se não der" states: the same page with other facts in the period */
+const SC={
+  caiu:{title:'Para onde foi e por que caiu',
+    kpi:{...BASE.kpi,v:'R$ 2,86',tr:['down','3% vs 2025',PER+'R$ 2,94','s']},j:'R$ 21,2 mi em 7,4 milhões de km',to:2.86,sel:2,bmin:2.8,bmax:3.0,btk:[2.8,2.9,3.0],btkP:[2.8,2.9,3.0],
+    steps:[{k:'preco',n:'Preço',t:'Preço por categoria',d:0.03,lead:'O mesmo consumo, pago mais caro',rows:[['Peças',0.02,'Lona e pastilha de freio 6% mais caras'],['Mão de obra',0.01,'Hora da equipe 4% mais cara desde abril'],['Pneus',0.01,'Pneu novo 3% mais caro'],['Socorro',-0.01,'Novo contrato de guincho com preço fixo']]},
+      {k:'uso',n:'Uso',t:'Uso por categoria',d:-0.03,lead:'Menos peças e horas a cada km',rows:[['Pneus',-0.02,'38 pneus a menos na chuva'],['Peças',-0.01,'Menos trocas de lona por km'],['Socorro',-0.01,'22 chamados a menos'],['Serviços externos',0.01,'Mais serviço mandado para fora']]},
+      {k:'frota',n:'Frota e km',t:'Frota e km por categoria',d:-0.08,lead:'Frota renovada, com mais km rodados',rows:[['Peças',-0.04,'Os 42 cavalos novos trocam menos peças'],['Pneus',-0.02,'Pneus de fábrica nos cavalos novos'],['Socorro',-0.02,'Menos panes nos cavalos novos'],['Mão de obra',-0.01,'Menos horas por OS nos ativos novos'],['Serviços externos',0.01,'Revisões na concessionária, pela garantia de fábrica']]}],
+    fact:'Os 42 cavalos novos entraram em março e seguem na garantia de fábrica',
+    s26:scl(S26,2.86/3.12),s25:S25,lmin:2.4,lmax:3.4,ltk:[2.4,2.6,2.8,3.0,3.2,3.4],pin:null,ann:null,os:['11.180','R$ 21,2 mi']},
+  sopreco:{steps:[{...ST[0],d:0.18,rows:[['Peças',0.08,'Lona e pastilha de freio 11% mais caras'],['Mão de obra',0.04,'Hora da equipe 7% mais cara desde abril'],['Pneus',0.04,'Pneu novo 6% mais caro'],['Serviços externos',0.03,'Oficinas de fora 4% mais caras'],['Socorro',-0.01,'Novo contrato de guincho com preço fixo']]},{...ST[1],d:0,rows:[]},{...ST[2],d:0,rows:[]}],
+    fact:null},
+  sem2025:{title:'Para onde foi o custo por km',kpi:{...BASE.kpi,tr:null},side:{n:'Comparação com o ano anterior',v:'A partir de 2027',s:'2026 é o primeiro ano com OS e km no Truck'},nocmp:1,pin:null,ann:null},
+  semtr:{cov:1},
+  propria:{fb:fbar([['1º de janeiro a 17 de dezembro',1],['Todas as unidades'],['Todos os tipos']],{scope:'propria'}),
+    kpi:{...BASE.kpi,n:'Custo de manutenção por km da frota própria em 2026',v:'R$ 3,02',tr:['up','4% vs 2025',PER+'R$ 2,90','d']},j:'R$ 6,2 mi em 2,05 milhões de km',side:{n:'2025 no mesmo período',v:'R$ 2,90 por km',s:'R$ 5,5 mi em 1,9 milhão de km'},
+    from:2.90,to:3.02,
+    steps:[{...ST[0],d:0.07,rows:[['Peças',0.04,'Lona e pastilha de freio 11% mais caras'],['Mão de obra',0.02,'Hora da equipe 7% mais cara desde abril'],['Pneus',0.01,'Pneu novo 6% mais caro'],['Serviços externos',0.01,'Oficinas de fora 4% mais caras'],['Socorro',-0.01,'Novo contrato de guincho com preço fixo']]},
+      {...ST[1],d:0.02,rows:[['Pneus',0.02,'18 pneus a mais na chuva'],['Peças',0.01,'Mais trocas de lona por km'],['Socorro',-0.01,'9 chamados a menos']]},
+      {...ST[2],d:0.03,rows:[['Peças',0.02,'Cavalos com 8 anos ou mais trocam mais peças'],['Mão de obra',0.01,'Mais horas nos ativos mais velhos']]}],
+    fact:'Os km rodados da frota própria subiram 8% sobre 2025 e seguraram R$ 0,05 do custo por km',
+    s26:scl(S26,3.02/3.12),s25:scl(S25,2.90/2.94),pin:{at:10,w:220,t:'<b>18</b> pneus a mais na chuva',ly:95},ann:'18 pneus a mais na chuva de novembro',os:['3.020','R$ 6,2 mi']}};
+const MOD=st=>({...BASE,...(SC[st]||{}),sel:SC[st]&&SC[st].sel!=null?SC[st].sel:st==='uso'?1:st==='frota'?2:0});
+const brg=(m,w,h,ph)=>bridge({brk:1,w,h,min:m.bmin,max:m.bmax,ticks:ph?m.btkP:m.btk,fy:ph?(t=>t.toFixed(2).replace('.',',')):BRL2,from:m.from,fromL:'2025',fromV:BRL2(m.from),toL:'2026',toV:BRL2(m.to),sel:m.sel,steps:m.steps.map(s=>[ph&&s.k==='frota'?'Frota':s.n,s.d,Math.abs(s.d).toFixed(2).replace('.',',')])});
+const FACT=m=>m.fact?`<p class="cu-czx">${I('info','s14')}<span>${m.fact}</span></p>`:'';
+const covNote=m=>m.cov?`<div class="cu-covn">${I('handshake','s14')}<span>Logística Sul e Cargas MS ficam de fora: o custo e os km delas não entram no custo por km</span><span class="lk sm">Mudar em Metas e alertas${I('caret-right','s12')}</span></div>`:'';
+const COVTIP=`<div class="tt cu-covtip" role="tooltip"><div class="tt-h"><span>Sem o custo de 2 transportadoras</span></div><div class="tt-rows"><div class="tt-row"><i></i><span>Logística Sul</span><b>desde 01/01/2026</b></div><div class="tt-row"><i></i><span>Cargas MS</span><b>desde 01/04/2026</b></div></div><div class="tt-ref">Os ativos delas ficam fora do gasto e dos km do Custo</div></div>`;
+const fbOf=m=>m.cov?m.fb.replace(/(<span class="cov"[^>]*>[\s\S]*?Sem o custo de 2 transportadoras)<\/span>/,'$1'+COVTIP+'</span>').replace('<span class="cov"','<span class="cov cu-covon"'):m.fb;
 /* each category's share of the chosen step, a bar from the middle: up costs more (danger), down costs less (success) */
 const dv=(s,ph)=>{const mx=Math.max(...s.rows.map(r=>Math.abs(r[1])));return `<div class="cu-dv ${ph?'ph':''}">${s.rows.map(r=>`<div class="cu-dvr"><span class="cu-dvn"><b>${r[0]}</b><span class="mut" title="${r[2]}">${r[2]}</span></span><span class="cu-dvt"><i class="${r[1]>0?'up':'dn'}" style="width:${(Math.abs(r[1])/mx*50).toFixed(1)}%"></i></span><b class="cu-dvv ${r[1]>0?'cu-bad':'cu-good'}">${SG(r[1])}</b></div>`).join('')}</div>`;};
-const brCard=(sel,ph)=>{const s=ST[sel],hint=ph?'':`<span class="mut cu-hint">${I('cursor-click','s14')}Clicar num passo mostra as categorias dele</span>`;
-  return ph?`<div class="isl p phc"><b class="ph3">Variação do custo por km</b>${brg(sel,340,220,1)}${FACT}</div><div class="isl p phc"><b class="ph3">${s.t}</b><p class="cu-lead">${s.lead} · <b class="cu-bad">${SG(s.d)}</b> por km</p>${dv(s,1)}</div>`
-   :card('Variação do custo por km',brg(sel,1120,260)+FACT+`<div class="cu-step"><div class="cu-steph"><b>${s.t}</b><span class="mut">${s.lead} · <b class="cu-bad">${SG(s.d)}</b> por km</span></div>${dv(s)}</div>`,{right:hint});};
-const LG=ph=>`<div class="lgd"><span><i class="lnk ac"></i>2026</span><span><i class="lnk n2"></i>2025</span>${ph?'':`<span class="lgi">${SP}O que explica a variação</span>`}</div>`;
+const stepHead=s=>`${s.lead} · <b class="${s.d>0?'cu-bad':'cu-good'}">${SG(s.d)}</b> por km`;
+const brCard=(m,ph)=>{const s=m.steps[m.sel],hint=ph?'':`<span class="mut cu-hint">${I('cursor-click','s14')}Clique num passo para detalhar</span>`;
+  return ph?`<div class="isl p phc"><b class="ph3">Variação do custo por km</b>${brg(m,340,220,1)}${FACT(m)}${covNote(m)}</div><div class="isl p phc"><b class="ph3">${s.t}</b><p class="cu-lead">${stepHead(s)}</p>${dv(s,1)}</div>`
+   :card('Variação do custo por km',brg(m,1120,260)+FACT(m)+covNote(m)+`<div class="cu-step"><div class="cu-steph"><b>${s.t}</b><span class="mut">${stepHead(s)}</span></div>${dv(s)}</div>`,{right:hint});};
+/* first year in the Truck: where each real per km went, by category; the sum is the R$ 3,12 */
+const CAT=[['Peças',1.28,41],['Mão de obra',0.74,24],['Pneus',0.58,18],['Serviços externos',0.31,10],['Socorro',0.21,7]];
+const catCard=ph=>{const b=H.hbars(CAT.map((c,i)=>[c[0],c[1],`${BRL2(c[1])} · ${c[2]}%`,i===0]),{click:false});
+  return ph?`<div class="isl p phc cu-catp"><b class="ph3">Custo por km por categoria</b>${b}</div>`:card('Custo por km por categoria',b);};
+const LG=(m,ph)=>`<div class="lgd"><span><i class="lnk ac"></i>2026</span>${m.nocmp?'':'<span><i class="lnk n2"></i>2025</span>'}${ph||!m.pin?'':`<span class="lgi">${SP}O que explica a variação</span>`}</div>`;
 /* the month line shows only the end value; each month opens the Ativos tooltip on hover or focus (tap on the phone) */
 const MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-const LH={min:2.6,max:3.6,pt:12,pb:26};
-const TT=i=>{const d=S26[i]/S25[i]-1,n=Math.abs(Math.round(d*100)),tone=Math.abs(d)<=.02?'n':d>0?'d':'s',name=i===11?'1 a 17 de dezembro':MN[i];
+const TT=(m,i)=>{const d=m.s26[i]/m.s25[i]-1,n=Math.abs(Math.round(d*100)),tone=Math.abs(d)<=.02?'n':d>0?'d':'s',name=i===11?'1 a 17 de dezembro':MN[i];
   const row=(sw,l,v)=>`<div class="tt-row"><i class="tt-sw ${sw}"></i><span>${l}</span><b>${v}</b></div>`;
-  return `<div class="tt cu-tt" role="tooltip"><div class="tt-h"><span>${name}</span></div><div class="cu-verd ${tone}">${n}% ${d<0?'abaixo':'acima'} de ${i===11?'1 a 17 de dezembro':MN[i].toLowerCase()} de 2025</div><div class="tt-rows">${row('ac','2026',BRL2(S26[i]))}${row('n3','2025',BRL2(S25[i]))}</div></div>`;};
-const lineC=(w,h,ph,open)=>{const svg=lineC0(w,h,ph).replace(/<text class="pv[^"]*"[^>]*>[^<]*<\/text>/g,(t,k)=>/R\$/.test(t)?t:'');
+  return `<div class="tt cu-tt" role="tooltip"><div class="tt-h"><span>${name}</span></div><div class="cu-verd ${tone}">${n}% ${d<0?'abaixo':'acima'} de ${i===11?'1 a 17 de dezembro':MN[i].toLowerCase()} de 2025</div><div class="tt-rows">${row('ac','2026',BRL2(m.s26[i]))}${row('n3','2025',BRL2(m.s25[i]))}</div></div>`;};
+const lineC0=(m,w,h,ph)=>{const g=annChart({endFmt:BRL2,min:m.lmin,max:m.lmax,ticks:m.ltk,fy:BRL2,s26:m.s26,s25:m.s25,lower:true,noRef:1,w,h,pins:ph||!m.pin?[]:[m.pin]});
+  return m.nocmp?g.replace(/<path class="ln n2[^"]*"[^>]*\/>/g,'').replace(/<circle class="[^"]*n2[^"]*"[^>]*(\/>|>[\s\S]*?<\/circle>)/g,''):g;};
+const lineC=(m,w,h,ph,open)=>{const svg=lineC0(m,w,h,ph).replace(/<text class="pv[^"]*"[^>]*>[^<]*<\/text>/g,(t)=>/R\$/.test(t)&&!(m.nocmp&&/n2/.test(t))?t:'');
+  if(m.nocmp)return svg;
   const xs=[];svg.replace(/<text class="ax[^"]*" x="([\d.]+)"[^>]*>(Jan|Fev|Mar|Abr|Mai|Jun|Jul|Ago|Set|Out|Nov|Dez|J|F|M|A|S|O|N|D)<\/text>/g,(t,x)=>{xs.push(+x);return t;});
   if(xs.length!==12)return svg;
-  const st=xs[1]-xs[0],y=v=>LH.pt+(h-LH.pt-LH.pb)*(1-(v-LH.min)/(LH.max-LH.min));
-  const zones=xs.map((x,i)=>`<div class="cu-mz ${x>w*.62?'r':''} ${open===i?'open':''}" tabindex="0" role="button" aria-label="${MN[i]}: ${BRL2(S26[i])} por km" style="left:${((x-st/2)/w*100).toFixed(2)}%;width:${(st/w*100).toFixed(2)}%"><i class="cu-pd" style="top:${(y(S26[i])/h*100).toFixed(2)}%"></i>${TT(i)}</div>`).join('');
+  const st=xs[1]-xs[0],pt=12,pb=26,y=v=>pt+(h-pt-pb)*(1-(v-m.lmin)/(m.lmax-m.lmin));
+  const zones=xs.map((x,i)=>`<div class="cu-mz ${x>w*.62?'r':''} ${open===i?'open':''}" tabindex="0" role="button" aria-label="${MN[i]}: ${BRL2(m.s26[i])} por km" style="left:${((x-st/2)/w*100).toFixed(2)}%;width:${(st/w*100).toFixed(2)}%"><i class="cu-pd" style="top:${(y(m.s26[i])/h*100).toFixed(2)}%"></i>${TT(m,i)}</div>`).join('');
   return `<div class="cu-lw">${svg}${zones}</div>`;};
-const lineC0=(w,h,ph)=>annChart({endFmt:BRL2,min:2.6,max:3.6,ticks:[2.6,2.8,3.0,3.2,3.4,3.6],fy:BRL2,s26:S26,s25:S25,lower:true,noRef:1,w,h,pins:ph?[]:[{at:10,w:220,t:'<b>64</b> pneus a mais na chuva',ly:95}]});
 const REL=[['garantia','Custo · O que era evitável','R$ 266 mil do não planejado de dezembro era evitável','o uso que dava para evitar','bars'],['onde','Custo · Quem custa mais do que deveria','41 ativos custam 20% ou mais que o próprio grupo','onde a frota mais velha pesa','dotplot'],['preco','Custo · O preço que eu pago','A mesma lona de freio sai R$ 87 mais cara num fornecedor','o preço que mais subiu','kef']];
-const head=ph=>ph?`<div class="flb">${I('caret-left','s16')}<span>Custo</span></div><h1 class="flh1 ph">Para onde foi e por que subiu</h1>`:`<div class="flhd"><div class="qcr pathcr"><span class="cb">Custo</span></div><h1 class="flh1">Para onde foi e por que subiu</h1></div>`;
+const head=(m,ph)=>ph?`<div class="flb">${I('caret-left','s16')}<span>Custo</span></div><h1 class="flh1 ph">${m.title}</h1>`:`<div class="flhd"><div class="qcr pathcr"><span class="cb">Custo</span></div><h1 class="flh1">${m.title}</h1></div>`;
 const EMPTY={vazio:{icon:'chart-line-up',title:'O custo por km aparece com o primeiro mês de OS e km',hint:'Gasto das OS dividido pelos km rodados'},
   perm:{icon:'lock-simple',title:'O Custo mostra valores que você não pode ver',hint:'Peça a permissão "Ver custos" a quem administra a empresa'},
   erro:{icon:'cloud-x',title:'Não deu para carregar os números agora',hint:'Tente de novo em instantes, com os mesmos filtros',action:'<span class="btn">Tentar de novo</span>'}};
-const hero=()=>H.heroX({kpi:{...KPI},j:['m',`<span>${SIDE26}</span>`],side:SIDE});
-const SEL={ok:0,uso:1,frota:2,tip:0};
-const web=st=>{const top=`${FB2}${head(0)}`;
+const hero=m=>H.heroX({kpi:{...m.kpi},j:['m',`<span>${m.j}</span>`],side:m.side});
+/* the OS behind the number, closed under the charts: the same strip as page 1 */
+const osBar=(m,ph)=>`<div class="isl p cu-osc ${ph?'phc':''}"><div class="cu-osh ${ph?'ph':''}" role="button" aria-expanded="false" tabindex="0"><span class="cu-ost"><b class="${ph?'ph3':''}">OS do período</b><span class="mut">${m.os[0]} OS · ${m.os[1]}</span></span><span class="cu-osa"><span class="tbl-l">${I('download-simple','s14')}Exportar planilha</span><span class="cu-osd">Ver as ${m.os[0]} OS${I('caret-down','s14')}</span></span></div></div>`;
+const lineCard=(m,st)=>card('Custo de manutenção por km',LG(m)+lineC(m,1120,280,0,st==='tip'?10:null),{table:true});
+const web=st=>{const m=MOD(st),top=st==='perm'?head(m,0):`${fbOf(m)}${head(m,0)}`;
   if(st==='loading')return ws(`${top}<div class="isl p">${sk('35%',14)}<div style="height:12px"></div>${sk(200,44,8)}<div style="height:10px"></div>${sk('30%',14)}</div><div class="isl p">${sk(220,18)}<div style="height:16px"></div>${sk('100%',240,12)}</div><div class="isl p">${sk(260,18)}<div style="height:16px"></div>${sk('100%',220,12)}</div>`);
   if(EMPTY[st])return ws(`${top}<div class="isl tall">${FX.empty({...EMPTY[st],canvas:1})}</div>`);
-  return ws(`${top}<div class="mhero one">${hero()}</div>${brCard(SEL[st]??0)}${card('Custo de manutenção por km',LG()+lineC(1120,280,0,st==='tip'?10:null),{table:true})}${relW(REL)}`);};
-const phone=st=>{const top=`${head(1)}<div class="flfcs"><span class="flfc"><span>1º de janeiro a 17 de dezembro</span></span></div>`;
+  return ws(`${top}<div class="mhero one">${hero(m)}</div>${m.nocmp?catCard():brCard(m)}${lineCard(m,st)}${osBar(m)}${relW(REL)}`);};
+const phone=st=>{const m=MOD(st),top=st==='perm'?head(m,1):`${head(m,1)}<div class="flfcs"><span class="flfc"><span>1º de janeiro a 17 de dezembro</span></span>${st==='propria'?'<span class="flfc"><span>Própria</span></span>':''}</div>`;
   if(st==='loading')return `<div class="ph">${top}${sk('100%',120,16)}${sk('100%',240,16)}${sk('100%',200,16)}</div>`;
-  if(EMPTY[st])return `<div class="ph">${top}${FX.empty(EMPTY[st])}</div>`;
-  return `<div class="ph">${top}${hero()}${brCard(SEL[st]??0,1)}<div class="isl p phc"><b class="ph3">Custo de manutenção por km</b>${LG(1)}${lineC(340,220,1)}<div class="annn">${SP}<span>64 pneus a mais na chuva de novembro</span></div></div></div>`;};
+  if(EMPTY[st])return `<div class="ph">${top}<div class="isl tall">${FX.empty({...EMPTY[st],canvas:1})}</div></div>`;
+  return `<div class="ph">${top}${hero(m)}${m.nocmp?catCard(1):brCard(m,1)}<div class="isl p phc"><b class="ph3">Custo de manutenção por km</b>${LG(m,1)}${lineC(m,340,220,1)}${m.ann?`<div class="annn">${SP}<span>${m.ann}</span></div>`:''}</div>${osBar(m,1)}</div>`;};
 FX.bind({cupq:(st,dev)=>mk('custo','resumo')+(dev==='phone'?phone(st):web(st))});
 })();

@@ -186,3 +186,4 @@ fx-app .fbar:has(.cu-covon){position:relative;z-index:40}
 .ph .isl.tall .fx-empty.canvas{padding:40px 20px}
 .cu-garline{display:flex;align-items:center;gap:10px;font-size:13.5px}.cu-garline>.ic{color:hsl(var(--success));flex:none}.cu-garline b{font-weight:600}
 .cu-garw .cu-garl{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.cu-garw .cu-garr:nth-child(2){border-top:0}
+.cu-catp .hbr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;font-size:14px}.cu-catp .ht{grid-column:1/-1;grid-row:2}
