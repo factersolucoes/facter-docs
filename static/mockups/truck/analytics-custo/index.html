@@ -4,11 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analytics · Custo</title>
 <link rel="stylesheet" href="../_kit/kit.css">
-<link rel="stylesheet" href="../analytics-shared/hub.css?v=s1218k">
-<link rel="stylesheet" href="../analytics-shared/fl.css?v=s1218k">
-<link rel="stylesheet" href="../analytics-shared/card.css?v=s1218k">
-<link rel="stylesheet" href="../analytics-shared/charts.css?v=s1218k">
-<link rel="stylesheet" href="cu.css?v=cu36">
+<link rel="stylesheet" href="../analytics-shared/hub.css?v=s1218n">
+<link rel="stylesheet" href="../analytics-shared/fl.css?v=s1218n">
+<link rel="stylesheet" href="../analytics-shared/card.css?v=s1218n">
+<link rel="stylesheet" href="../analytics-shared/charts.css?v=s1218n">
+<link rel="stylesheet" href="cu.css?v=cu42">
 </head>
 <body>
 <div class="page">
@@ -16,11 +16,11 @@
     <h1>Analytics · Custo</h1>
     <p>O pilar Custo responde <b>quanto a manutenção custa, se o ano fecha no orçamento e onde agir</b>. Primeiro o roteiro, uma página por pergunta, depois o Resumo. Montado com as mesmas peças de Ativos (casca, filtros, cartões, gráficos e estados, em <code>analytics-shared</code>). Números da empresa de demonstração do Truck: R$ 23,1 mi de 1º de janeiro a 17 de dezembro, 10% acima de 2025, fechando o ano entre R$ 23,9 e 24,5 mi contra o orçamento de R$ 23,6 mi.</p>
     <div class="meta"><span>Em revisão · 17/12/2026</span><span>Notebook 1440 e celular 390</span><span>Só tokens do tema Truck, claro e escuro</span></div>
-    <nav class="toc"><a href="#roteiro"><b>C</b>Roteiro</a><a href="#resumo"><b>R</b>Resumo</a><a href="#evitavel"><b>1</b>O que era evitável</a><a href="#decisoes"><b>D</b>O que fica decidido</a></nav>
+    <nav class="toc"><a href="#roteiro"><b>C</b>Roteiro</a><a href="#resumo"><b>R</b>Resumo</a><a href="#evitavel"><b>1</b>O que era evitável</a><a href="#subiu"><b>2</b>Por que subiu</a><a href="#decisoes"><b>D</b>O que fica decidido</a></nav>
   </div>
 
   <section class="sc" id="roteiro"><h2><span class="tag">C</span>O roteiro, antes das telas</h2>
-    <p class="why">O pilar de Custo como uma história: cada página responde a pergunta que a anterior deixa, com uma frase que responde, o visual escolhido pela pergunta, para onde leva e o que deixa para as outras. Nenhum número aparece em duas páginas, a não ser o que liga uma à outra (os R$ 0,34 do resumo abrem a ponte). Os visuais são os componentes de Ativos, desenhados pequenos. Aprovado o roteiro, cada página é montada com os mesmos componentes do Resumo de Ativos.</p>
+    <p class="why">O pilar de Custo como uma história: cada página responde a pergunta que a anterior deixa, com uma frase que responde, o visual escolhido pela pergunta, para onde leva e o que deixa para as outras. Nenhum número aparece em duas páginas, a não ser o que liga uma à outra (os R$ 3,12 por km do resumo abrem a ponte). Os visuais são os componentes de Ativos, desenhados pequenos. Aprovado o roteiro, cada página é montada com os mesmos componentes do Resumo de Ativos.</p>
     <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="curtW" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="2900"><div data-render="curt"></div></fx-app></div></div>
   </section>
 
@@ -32,10 +32,16 @@
   </section>
 
   <section class="sc" id="evitavel"><h2><span class="tag">1</span>O que era evitável</h2>
-    <p class="why">Como chegar: no Resumo, "Ver o que era evitável", embaixo do gráfico mês a mês, ou pelo cartão de Para entender melhor. O período vem junto (1 a 17 de dezembro). O número grande diz o período: R$ 266 mil evitáveis em dezembro, até o dia 17, 33% dos R$ 810 mil não planejados do período. Embaixo, uma linha por causa, em R$ e com a contagem, da maior para a menor, somando os R$ 266 mil. A tendência mês a mês aparece só na causa que mudou (corretiva depois de preventiva vencida sobe desde setembro). Retrabalho e garantia ficaram estáveis no ano e não ganham traço. Clicar numa causa escolhe a mesma causa na lista de OS, no padrão das Paradas: chips com o valor, a coluna do aviso que já existia, o custo com barra fina, Exportar planilha e a ação da causa (preventivas vencidas agora, retrabalho por oficina, acionar a garantia).</p>
-    <p class="why"><b>Fatos usados.</b> Preventiva vencida na abertura da OS (migration 0115), retrabalho pelo mesmo serviço no mesmo ativo em até 30 dias, garantia dos itens com série. <b>Falta gravar:</b> o vínculo do socorro com o aviso que já estava aberto (checklist reprovado ou preventiva). Até lá, a pane na estrada fica fora, e a linha apagada embaixo das causas diz quando ela entra, como a média que mostra o que falta (Análise, seção 3).</p>
-    <div class="states" data-for="cuev"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Todas as causas</button><button data-s="cor" aria-pressed="false">Clicou em preventiva vencida</button><button data-s="ret" aria-pressed="false">Retrabalho</button><button data-s="gar" aria-pressed="false">Garantia</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading" aria-pressed="false">Carregando</button><button data-s="vazio" aria-pressed="false">Nada evitável</button><button data-s="perm" aria-pressed="false">Sem permissão de custo</button><button data-s="erro" aria-pressed="false">Erro</button></div>
-    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cuevW" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="1700"><div data-render="cuev"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cuevP" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Analytics" title="Custo" height="1900"><div data-render="cuev" data-device="phone"></div></fx-app></div></div>
+    <p class="why">Como chegar: no Resumo, "Ver o que era evitável", embaixo do gráfico mês a mês, ou pelo cartão de Para entender melhor. O período vem junto (1 a 17 de dezembro). A história é contada por gráficos, e a lista de OS fica recolhida no fim. O número grande é o evitável do período (R$ 266 mil, 33% do não planejado), com a parte evitável mês a mês ao lado e o marcador fechado em setembro. Embaixo, onde agir agora: as preventivas vencidas, o retrabalho por oficina e a garantia que ainda dá para cobrar. Para onde foi o não planejado: uma barra dos R$ 810 mil dividida pelas três causas e pelo que não tinha sinal antes, cada parte abrindo as OS dela. Quanto tempo o sinal ficou aberto: um caso por linha, do sinal (preventiva vencida ou primeiro conserto) até a quebra, com os dias e o custo. Por transportadora, a parte evitável de cada uma contra a média, e clicar numa filtra a página inteira. A garantia para cobrar mostra os prazos, o mais próximo primeiro.</p>
+    <p class="why"><b>Fatos usados.</b> Preventiva vencida na abertura da OS (migration 0115), retrabalho pelo mesmo serviço no mesmo ativo em até 30 dias, com a oficina do primeiro conserto, e garantia dos itens com série e prazo. Os km de atraso da preventiva viram dias pelo uso médio do ativo. <b>Falta gravar:</b> o vínculo do socorro com o aviso que já estava aberto (checklist reprovado ou preventiva). Até lá, a pane na estrada fica fora, e a linha apagada embaixo da barra diz isso, como a média que mostra o que falta (Análise, seção 3).</p>
+    <div class="states" data-for="cuev"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Todas as causas</button><button data-s="cor" aria-pressed="false">Clicou em preventiva vencida</button><button data-s="ret" aria-pressed="false">Retrabalho</button><button data-s="gar" aria-pressed="false">Garantia</button><button data-s="tra" aria-pressed="false">Clicou na Rota Verde</button><button data-s="como" aria-pressed="false">Como contamos</button><button data-s="tabela" aria-pressed="false">Ver as OS</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading" aria-pressed="false">Carregando</button><button data-s="vazio" aria-pressed="false">Nada evitável</button><button data-s="perm" aria-pressed="false">Sem permissão de custo</button><button data-s="erro" aria-pressed="false">Erro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cuevW" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="2300"><div data-render="cuev"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cuevP" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Analytics" title="Custo" height="1900"><div data-render="cuev" data-device="phone"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="subiu"><h2><span class="tag">2</span>Para onde foi e por que subiu</h2>
+    <p class="why">Como chegar: no Resumo, "Ver por que subiu" no cartão do custo por km, ou pelo cartão de Para entender melhor. O número grande é o mesmo do Resumo: R$ 3,12 por km, 6% acima de 2025, com o gasto e os km do ano embaixo e 2025 no mesmo período ao lado. A ponte leva os R$ 2,94 de 2025 aos R$ 3,12 de 2026 em três passos que somam R$ 0,18: preço (o mesmo consumo pago mais caro), uso (mais peças e horas a cada km) e frota e km (ativos mais velhos, com mais km rodados segurando parte). Vermelho o que encareceu, verde o que barateou. O passo que mais pesa abre sozinho, e clicar em outro mostra as categorias dele (peças, mão de obra, pneus, serviços externos e socorro), cada uma com o quanto somou ao custo por km e o porquê em cinza. A linha apagada embaixo da ponte diz o que muda a leitura (os km rodados subiram 3% e seguraram R$ 0,03). Em segundo, o custo por km mês a mês contra 2025, no padrão da linha de Ativos, com as faixas de chuva e o marcador fechado.</p>
+    <div class="states" data-for="cupq"><span class="sgl">Tela</span><button data-s="ok" aria-pressed="true">Preço, o que mais pesa</button><button data-s="uso" aria-pressed="false">Clicou em uso</button><button data-s="frota" aria-pressed="false">Clicou em frota e km</button><span class="br"></span><span class="sgl">Estados</span><button data-s="loading" aria-pressed="false">Carregando</button><button data-s="vazio" aria-pressed="false">Sem custo ainda</button><button data-s="perm" aria-pressed="false">Sem permissão de custo</button><button data-s="erro" aria-pressed="false">Erro</button></div>
+    <div class="themebar"><button data-t="light" aria-pressed="true">Tema claro</button><button data-t="dark" aria-pressed="false">Tema escuro</button></div><div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1440</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cupqW" class="hub" data-hub="custo:resumo" device="web" section="none" console eyebrow="Analytics" title="Custo" width="1440" height="1750"><div data-render="cupq"></div></fx-app></div><div class="dv"><div class="devlabel">Celular</div><fx-app search="Buscar ativo, peça, pneu ou parceiro" frame="cupqP" class="hub" data-hub="custo:resumo" device="phone" section="none" console eyebrow="Analytics" title="Custo" height="1900"><div data-render="cupq" data-device="phone"></div></fx-app></div></div>
   </section>
 
   <section class="sc" id="decisoes"><h2><span class="tag">D</span>O que fica decidido</h2>
@@ -49,9 +55,9 @@
   </section>
 </div>
 <script src="../_kit/kit.js"></script>
-<script src="../analytics-shared/card.js?v=s1218k"></script>
-<script src="../analytics-shared/hub.js?v=s1218k"></script>
-<script src="../analytics-shared/charts.js?v=s1218k"></script>
-<script src="cu.js?v=cu42"></script>
+<script src="../analytics-shared/card.js?v=s1218n"></script>
+<script src="../analytics-shared/hub.js?v=s1218n"></script>
+<script src="../analytics-shared/charts.js?v=s1218n"></script>
+<script src="cu.js?v=cu50"></script>
 </body>
 </html>
