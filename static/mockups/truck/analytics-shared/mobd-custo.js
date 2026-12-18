@@ -80,6 +80,20 @@ const cupr=()=>{const {MOD,TL,MIL,LONA}=window.CUPR,SH={out:'Comprar de outro',n
         hbar:{label:m.rankT||'Pago acima da referência por fornecedor e oficina',rows:top.map(r=>[r[0],r[1],MIL(r[1]),r[2]==='p'?'on':r[2]==='s'?'ext':''])}}};};
   const alt={};['negociar','contestar','nenhum','sopecas','soserv','semtempo','propria','filtro'].forEach(s=>{alt[s]=mk(s);});
   return {pil:'Custo',t:'Preço acima da referência',per:PER,states:ST,...mk('ok'),alt};};
-window.MOBDC={cures,cuev,cupq,cuqm,cuvd,kmdet,cupr};
-['cures','cuev','cupq','cuqm','cuvd','cupr'].forEach(k=>MOBD.spec(k,window.MOBDC[k]));
+/* 6 · Custo da espera: built from the notebook data (window.CUES) */
+const cues=()=>{const {MOD,TL,MIL,HR}=window.CUES,SH={pec:'Repor estoque',ofi:'Cobrar oficina',apr:'Aprovação'};
+  const J=window.HUBX.I,TGP=k=>k==='up'?`<span class="cu-tg bad">${J('arrow-up','s12')}piorando</span>`:k==='dn'?`<span class="cu-tg good">${J('arrow-down','s12')}melhorando</span>`:'<span class="cu-tg">estável</span>';
+  const mk=st=>{const m=MOD(st);
+    if(m.none)return {order:['kpi1'],kpi1:{l:'Horas esperando',ic:'hourglass-medium',v:'0',u:'h',c:'nenhum ativo parado esperando',tone:'ok'}};
+    const cur=st==='oficina'?'ofi':st==='aprovacao'?'apr':'pec',t=m.t[cur],f=x=>m.nov?HR(x[3]):MIL(x[4]);
+    const ix=m.nov?2:3,top=[...m.why.slice(0,5),['Outros motivos','o',m.why.slice(5).reduce((a,r)=>a+r[2],0),m.why.slice(5).reduce((a,r)=>a+r[3],0)]];
+    return {order:['kpi1','k3','list','chart'],note:m.nov?['Veja quanto a espera custa em reais','definindo o valor da hora parada de cada tipo','Definir em Metas e alertas']:null,
+      kpi1:m.nov?{l:'Parados esperando',ic:'hourglass-medium',v:m.h.toLocaleString('pt-BR'),u:'h',c:`em ${m.n} paradas`,tone:'bad'}:{l:'Parados esperando',ic:'hourglass-medium',v:'R$ '+m.v,u:'mil',c:`em ${HR(m.h)} parados`,tone:'bad'},
+      k3:['pec','ofi','apr'].map(k=>({l:SH[k],v:m.nov?HR(m.t[k].h):MIL(m.t[k].v),s:m.t[k].n+' '+TL[k].u,tone:'tp',on:k===cur})),
+      list:{t:TL[cur].n,r:m.nov?'horas esperando':'custo da espera',rows:t.rows.map(x=>[x[0],(x[1]||x[2])+TGP(x[5]),f(x)]),more:t.more},
+      chart:{t:m.nov?'Horas esperando por motivo':'Custo da espera por motivo',hbar:{label:m.nov?'Horas esperando por motivo':'Custo da espera por motivo',rows:top.map(r=>[r[0].replace(/^Esperando (.)/,(x,y)=>y.toUpperCase()),m.nov?r[2]:r[3],m.nov?HR(r[2]):MIL(r[3]),r[1]==='o'?'':'on'])}}};};
+  const alt={};['oficina','aprovacao','semvalor','nenhum','propria','filtro'].forEach(s=>{alt[s]=mk(s);});
+  return {pil:'Custo',t:'Custo da espera',per:'1 a 17 dez',states:ST,...mk('ok'),alt};};
+window.MOBDC={cures,cuev,cupq,cuqm,cuvd,kmdet,cupr,cues};
+['cures','cuev','cupq','cuqm','cuvd','cupr','cues'].forEach(k=>MOBD.spec(k,window.MOBDC[k]));
 })();
