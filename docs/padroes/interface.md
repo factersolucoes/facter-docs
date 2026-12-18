@@ -551,3 +551,7 @@ Ver também [Análise e dados na tela](./analise.md) e "Celular com a qualidade 
 
 **Onde já está:** mockup `facter-docs/static/mockups/truck/analytics-custo/#mobile` (Custo Resumo, Ponto de troca, Ativos Resumo e o detalhe de um indicador).
 
+## Lista curta dentro de cartão de análise
+
+- **Lista curta dentro de cartão de análise** (as 5 que mais pesam, o que cobrar) → item em duas linhas (o nome em negrito e o contexto apagado embaixo), o motivo apagado no meio e o valor à direita em negrito; o valor sem sufixo repetido ("R$ 27,1 mil", não "R$ 27,1 mil acima") e a legenda da coluna uma vez, apagada e alinhada à direita sobre os valores ("Pago acima", "Custo a mais"); mesma altura de linha e o mesmo hover suave em todas → a pessoa lê o nome, entende o porquê e compara os valores numa coluna limpa, sem a mesma palavra em cada linha → mockup `analytics-custo` (Ponto de troca e Preço acima da referência, e a Garantia para cobrar do Custo evitável); no celular, a lista do padrão D já traz a legenda uma vez ("a mais no ano").
+

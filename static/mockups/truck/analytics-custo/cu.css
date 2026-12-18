@@ -305,4 +305,6 @@ fx-app .fbar:has(.cu-covon){position:relative;z-index:40}
 .pr-dv{position:absolute;top:50%;transform:translate(12px,-50%);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.pr-dv.hi{color:hsl(var(--danger-ink))}
 .pr-dd.up{background:hsl(var(--danger-ink))}.pr-dv.up{color:hsl(var(--danger-ink))}
 .pr-dots{width:calc(100% - 340px);padding-top:34px}.pr-band,.pr-ref{top:28px}.pr-ref span{top:-24px;white-space:nowrap!important}
-.vd-r.pr-r{grid-template-columns:minmax(0,300px) minmax(0,1fr) auto}.pr-r .vd-p{flex-direction:column;gap:2px;white-space:normal}.pr-r .vd-p .mut{font-size:12.5px}
+.vd-r.r2{grid-template-columns:minmax(0,300px) minmax(0,1fr) auto}.r2 .vd-p{flex-direction:column;gap:2px;white-space:normal}.r2 .vd-p .mut{font-size:12.5px}.vd-r.r2.cu-m .vd-p .mut{display:block}
+.cu-gar .vd-r.r2{grid-template-columns:minmax(0,1fr) auto auto;margin:0 -10px}.cu-garl,.cu-garl2{display:flex;flex-direction:column}
+.vd-cap{text-align:right;font-size:12px;padding:0 0 4px}

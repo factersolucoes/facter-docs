@@ -58,7 +58,7 @@ const ECO={t:'Economia estimada com a troca',minis:[['5 primeiros','R$ 289 mil',
   line:{label:'Economia acumulada na ordem de troca',cats:['1','','','','5','','','','','10','','','','','15'],a:[75,143,210,251,289,324,358,389,419,448,477,503,525,544,560],min:0,max:600,ticks:[[0,'0'],[300,'300 mil'],[600,'600 mil']],fill:'under',tap:4,bubble:'R$ 289 mil · 52%',bw:116},lg:'<span class="mut">Ativos na ordem de troca</span>'};
 const LT={t:'Ativos para trocar',r:'a mais no ano',rows:[['EXP1F47','Rodotrem de 11 anos','R$ 75 mil'],['RDN4A10','Cavalo de 11 anos','R$ 68 mil'],['RVD4A21','Rodotrem de 10 anos','R$ 67 mil'],['TRB7D43','Carreta de 11 anos','R$ 41 mil'],['TLS2A80','Cavalo de 10 anos','R$ 38 mil']],more:'Ver os 15 ativos'};
 const LR={t:'Rever antes de trocar',r:'a mais no ano',rows:[['RVD7C02','Troca da caixa de câmbio em junho','R$ 33 mil'],['TLS6F09','Retífica do motor em setembro','R$ 27 mil'],['SUZ7A33','Troca do diferencial em agosto','R$ 26 mil'],['TRC4K55','Retífica do motor em abril','R$ 26 mil'],['EXP5D18','Embreagem e volante em outubro','R$ 21 mil']],more:'Ver os 8 ativos'};
-const LM={t:'Manter',r:'a mais no ano',rows:[['TRC8A55','Cavalo de 11 anos','R$ 5 mil','2% acima do menor custo'],['TRB4C08','Carreta de 11 anos','R$ 4 mil','3% acima do menor custo'],['RDN2F19','Cavalo de 11 anos','R$ 3 mil','1% acima do menor custo'],['SUZ1D90','Cavalo de 10 anos','R$ 2 mil','1% acima do menor custo'],['VFL6B37','Cavalo de 10 anos','nada a mais','no menor custo']],more:'Ver os 645 ativos'};
+const LM={t:'Manter',r:'a mais no ano',rows:[['TRC8A55','Cavalo de 11 anos','R$ 5 mil','2% acima do menor custo'],['TRB4C08','Carreta de 11 anos','R$ 4 mil','3% acima do menor custo'],['RDN2F19','Cavalo de 11 anos','R$ 3 mil','1% acima do menor custo'],['SUZ1D90','Cavalo de 10 anos','R$ 2 mil','1% acima do menor custo'],['VFL6B37','Cavalo de 10 anos','R$ 0','no menor custo']],more:'Ver os 645 ativos'};
 const cuvd=()=>({pil:'Custo',t:'Ponto de troca',per:PER,states:ST,order:['k3','list','chart'],k3:VDK('t'),list:LT,chart:ECO,
   alt:{rever:{k3:VDK('r'),list:LR},manter:{k3:VDK('m'),list:LM}}});
 /* tapped indicator: Custo por km */
@@ -74,7 +74,7 @@ const cupr=()=>{const {MOD,TL,MIL,LONA}=window.CUPR,SH={out:'Comprar de outro',n
     return {order:['kpi1','k3','list','chart'],note:m.nostd?['Veja quantas horas cada oficina cobra acima do tempo padrão','cadastrando o tempo padrão de cada serviço','Cadastrar o tempo padrão']:null,
       kpi1:{l:'Pago acima da referência',ic:'receipt',v:'R$ '+m.tot,u:'mil',c:'em '+m.strip,tone:'bad'},
       k3:keys.length>1?keys.map(k=>({l:SH[k],v:MIL(m.tiles[k].v),s:m.tiles[k].n+' '+TL[k].u,tone:'tp',on:k===cur})):null,
-      list:{t:TL[cur].n,r:'acima da referência',rows:t.rows.map(a=>[a[0],cur==='cont'?(m.nostd&&a[4]?a[4]:a[2]):(a[1]||a[2]),MIL(a[3])]),more:cur==='cont'?`Ver as ${t.n} oficinas`:`Ver as ${t.n} peças`},
+      list:{t:TL[cur].n,r:'pago acima',rows:t.rows.map(a=>[a[0],cur==='cont'?(m.nostd&&a[4]?a[4]:a[2]):(a[1]||a[2]),MIL(a[3])]),more:cur==='cont'?`Ver as ${t.n} oficinas`:`Ver as ${t.n} peças`},
       chart:{t:m.rankT?'Acima da referência por peça':'Acima da referência por fornecedor',minis:m.pe&&m.sv?[['Peças',MIL(m.pe)],['Serviço de oficina',MIL(m.sv)]]:null,
         hbar:{label:m.rankT||'Pago acima da referência por fornecedor e oficina',rows:top.map(r=>[r[0],r[1],MIL(r[1]),r[2]==='p'?'on':r[2]==='s'?'ext':''])}}};};
   const alt={};['negociar','contestar','nenhum','sopecas','soserv','semtempo','propria','filtro'].forEach(s=>{alt[s]=mk(s);});
