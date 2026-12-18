@@ -4,7 +4,7 @@
 (()=>{
 const H=window.HUBX,{labelW,annMark,annFO}=H;
 const MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-/* o: {base, top (totals), prev, prevOpen, open, openNote, ref, refLabel, sel, max, ticks, fmt(tick, phone), fmtV(total), names,
+/* o: {base, top (totals), prev, prevLabel, prevOpen, open, openNote, ref, refLabel: [first line, second line] or text, sel, max, ticks, fmt(tick, phone), fmtV(total), names,
    prevTitle(i, v), judge: the reference each month is judged against, pin: {i, t}, tip: {i, title, lines}, w, h} */
 const topPath=(x,y0,w,h,r)=>{r=Math.min(r,h,w/2);return `M${x} ${y0+h}V${y0+r}Q${x} ${y0} ${x+r} ${y0}H${x+w-r}Q${x+w} ${y0} ${x+w} ${y0+r}V${y0+h}Z`;};
 const stackCols=o=>{const W=o.w||1120,Hh=o.h||240,ph=W<600,pl=ph?32:56,pt=o.pin&&!ph?30:20,pb=o.openNote&&!ph?40:26,pr=8,cw=(W-pl-pr)/12,bw=cw*.6,y=v=>pt+(Hh-pt-pb)*(1-v/o.max);
@@ -15,13 +15,14 @@ const stackCols=o=>{const W=o.w||1120,Hh=o.h||240,ph=W<600,pl=ph?32:56,pt=o.pin&
     g+=`<g class="cu-col ${open?'open':''} ${dim?'dim':''}" role="button" aria-label="${o.names?o.names[i]:m}"><rect class="cu-plan" x="${x0}" y="${y(b)}" width="${bw}" height="${y(0)-y(b)}"/><path class="cu-sur" d="${topPath(x0,y(t),bw,y(b)-y(t)-1,4)}"/>`;
     if(o.prev){const ly=open&&o.prevOpen!=null?o.prevOpen:o.prev[i];g+=`<line class="cu-ly" x1="${x0-6}" x2="${x0+bw+6}" y1="${y(ly)}" y2="${y(ly)}">${o.prevTitle?`<title>${o.prevTitle(i,ly)}</title>`:''}</line>`;}
     g+='</g>';
-    if(o.fmtV&&!ph){const r=o.judge?o.judge[i]:null;lab+=`<text class="cu-tv${r!=null&&t>r?' bad':r!=null&&t<=r*.95?' good':''}${dim?' dim':''}" x="${cx}" y="${y(t)-6-(i===0&&o.ref&&o.refLabel?16:0)}" text-anchor="middle">${o.fmtV(t)}</text>`;}
+    if(o.fmtV&&!ph){const r=o.judge?o.judge[i]:null;lab+=`<text class="cu-tv${r!=null&&t>r?' bad':r!=null&&t<=r*.95?' good':''}${dim?' dim':''}" x="${cx}" y="${y(t)-6-(i===0&&o.ref&&o.refLabel&&!ph?32:0)}" text-anchor="middle">${o.fmtV(t)}</text>`;}
     if(open&&o.openNote&&!ph)g+=`<text class="ax tk cu-note" x="${Math.min(cx,W-34)}" y="${Hh-8}" text-anchor="middle">${o.openNote}</text>`;
     if(!ph||i%3===0)g+=`<text class="ax tk" x="${cx}" y="${Hh-pb+18}" text-anchor="middle">${ph?m[0]:m}</text>`;});
   if(o.ref){const d=o.ref.map((v,i)=>`${i?'L':'M'}${(pl+cw*i).toFixed(1)} ${y(v).toFixed(1)} L${(pl+cw*(i+1)).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
     g+=`<path class="cu-ref" d="${d}"/>`;}
   g+=lab;
-  if(o.ref&&o.refLabel)g+=`<text class="gl cu-refl" x="${pl+4}" y="${y(o.ref[0])-6}">${o.refLabel}</text>`;
+  if(o.ref&&o.refLabel){const L=[].concat(o.refLabel),ry=y(o.ref[0])-6;g+=ph?`<text class="gl cu-refl" x="${pl+4}" y="${ry}">${L.join(' ')}</text>`:L.map((l,k)=>`<text class="gl cu-refl${k?' v':''}" x="${pl+4}" y="${ry-(L.length-1-k)*14}">${l}</text>`).join('');}
+  if(o.prev&&o.prevLabel){const x0=pl+(cw-bw)/2;g+=`<text class="gl cu-refl" x="${x0-9}" y="${y(o.prev[0])+4}" text-anchor="end">${o.prevLabel}</text>`;}
   if(o.pin&&!ph){const i=o.pin.i,px=pl+cw*(i+.5),cy=y(o.top[i])-50,t=o.pin.t,w=Math.ceil(labelW(t,6.9))+24;
     g+=annMark(t,`<line class="annl" pathLength="1" x1="${px}" y1="${cy+14}" x2="${px}" y2="${y(o.top[i])-20}"/>`,annFO(px-14-6-w,cy-14,w,t,''),px,cy);}
   if(o.tip){const i=o.tip.i,cx=pl+cw*(i+.5),ty=y(o.top[i]),left=cx>W/2;g+=`<foreignObject x="${left?cx-cw/2-256:cx+cw/2+8}" y="${ty}" width="248" height="${24+o.tip.lines.length*22}"><div class="ttip"><b>${o.tip.title}</b>${o.tip.lines.map(l=>`<span>${l}</span>`).join('')}</div></foreignObject>`;}
