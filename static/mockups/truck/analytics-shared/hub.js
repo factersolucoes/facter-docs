@@ -1578,7 +1578,7 @@ const tamO=(r,dev)=>{const ph=dev==='phone',by=r.p.get('by')||'u',tele=r.p.get('
   const kmBlock={t:tele?(by==='tipo'?'Km por ativo por tipo':'Km por ativo por unidade'):gmK.t,half:1,w:()=>rankLgd()+rank(krow,{min:0,max:12000,ticks:[0,3000,6000,9000,12000],fy:fk,unit:'km',ph,goal:KAVG})+kAvg,p:()=>rank(krow,{min:0,max:12000,ticks:[],fy:fk,unit:'km',ph:1,goal:KAVG})+rankLgd()+kAvg,table:!ph};
   const UTN={n:'Utilização de todos os ativos',v:'<span class="mcnos">Sem o movimento diário</span>',s:`${I('plugs','s12')} Conectar telemetria ou viagens do SAP`,def:'Dias rodando sobre dias disponíveis',alt:[]};
   const KMK={n:'Km por ativo de todos os ativos',v:'8.900',u:'km',tr:['down','3% vs 2025','1 a 13 de dezembro de 2025: 9.180 km','d'],s:'Nos 640 de 668 ativos com km lido no período',def:'Km rodados divididos pela quantidade de ativos',alt:[]};
-  const RSK={n:'Reserva',v:'12',u:'de 18 planejados',j:['d','<span>Falta em <b>2</b> unidades</span>'],def:'',alt:[]};
+  const RSK={n:'Reserva',v:'12',u:'de 18 planejados',j:['d','<span>Falta em <b>4</b> unidades</span>'],def:'',alt:[]};
   if(!tele)return {c:['Três Lagoas roda 15% menos por ativo que a média de todos os ativos','7.600 km por ativo contra 8.900 km'],c2:['Ribas do Rio Pardo está sem reserva: 0 de 4 planejados'],
     k:[UTN,KMK,RSK],sheet:gmK.sheet,
     blocks:[kmBlock,{t:'Reserva por unidade',half:1,w:()=>resvRank(0),p:()=>resvRank(1)}],
@@ -1586,7 +1586,7 @@ const tamO=(r,dev)=>{const ph=dev==='phone',by=r.p.get('by')||'u',tele=r.p.get('
     et:'O km por ativo aparece com 30 dias de km lido',eh:'A reserva sai da reserva planejada de cada unidade',ei:'truck'};
   return {c:['Três Lagoas tem 7 dos 17 ociosos','Mandar 4 de Três Lagoas completa a reserva de Ribas do Rio Pardo sem comprar'],
   k:[UTK,{...KMK,s:null,j:['m','<span title="7.600 km contra 8.900 km da média de todos os ativos, 1 a 13 de dezembro">Km por ativo em Três Lagoas: 15% abaixo da média de todos os ativos</span>']},
-    {n:'Reserva',v:'12',u:'de 18 planejados',j:['d','<span>Falta em <b>2</b> unidades</span>'],def:'',alt:[]}],
+    {n:'Reserva',v:'12',u:'de 18 planejados',j:['d','<span>Falta em <b>4</b> unidades</span>'],def:'',alt:[]}],
   sheet:gmU.sheet,
   blocks:[{t:gmU.t,cg:'pontos',w:()=>`<div class="flcrow">${rankLgd(null,1)}</div>`+rank(prow,{min:55,max:95,ticks:[55,65,75,85,95],fy:v=>v+'%',ph,ann:annU(0)}),cgv:cgvU,p:()=>rank(prow,{min:55,max:95,ticks:[],fy:v=>v+'%',ph:1,ann:annU(1)})+rankLgd(null,1),table:!ph},
     kmBlock,

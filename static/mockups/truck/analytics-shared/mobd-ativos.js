@@ -45,7 +45,7 @@ const flidade=()=>({pil:'Ativos',t:'Idade e renovação',per:PER,
 /* 4 · Utilização e tamanho da frota */
 const fltam=()=>({pil:'Ativos',t:'Utilização e tamanho',per:PER,
   states:{vazio:{icon:'road-horizon',title:'O km por ativo aparece com 30 dias de km lido',line:'A reserva sai da reserva planejada de cada unidade'},erro:ERRO},
-  kpis:[{l:'Km por ativo',ic:'road-horizon',v:'8.900',u:'km',c:'−280 km vs 2025',p:'−3%',tone:'bad',dir:'down'},{l:'Reserva',ic:'truck',v:'12',u:'de 18',c:'Ribas do Rio Pardo sem reserva',tone:'bad'},{l:'Três Lagoas',ic:'warning',v:'7.600',u:'km',c:'por ativo',p:'15% abaixo da média',tone:'bad'},{l:'Abaixo da média',ic:'gauge',v:'2',u:'de 5',c:'Três Lagoas e Selvíria',tone:'wn'}],
+  kpis:[{l:'Km por ativo',ic:'road-horizon',v:'8.900',u:'km',c:'−280 km vs 2025',p:'−3%',tone:'bad',dir:'down'},{l:'Reserva',ic:'truck',v:'12',u:'de 18',c:'falta em 4 unidades',tone:'bad'},{l:'Três Lagoas',ic:'warning',v:'7.600',u:'km',c:'por ativo',p:'15% abaixo da média',tone:'bad'},{l:'Abaixo da média',ic:'gauge',v:'2',u:'de 5',c:'Três Lagoas e Selvíria',tone:'wn'}],
   chart:{t:'Km por ativo por unidade',minis:[['Média','8.900 km'],['Três Lagoas','7.600 km','bad','−15%']],
     hbar:{label:'Km por ativo por unidade',max:10400,tap:4,bubble:'era 7.900 km em 2025',rows:[['Ribas do Rio Pardo',10400,'10.400 km','on'],['Água Clara',9600,'9.600 km','on'],['Inocência',9100,'9.100 km','on'],['Selvíria',8700,'8.700 km','on'],['Três Lagoas',7600,'7.600 km','bad']]}},
   list:{t:'Reserva por unidade',rows:[['Ribas do Rio Pardo','0 de 4 planejados','falta 4','','bad'],['Água Clara','3 de 4 planejados','falta 1'],['Inocência','2 de 3 planejados','falta 1']],more:'Ver as 5 unidades'}});

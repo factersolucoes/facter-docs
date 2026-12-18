@@ -145,7 +145,7 @@ const ROWS=[
     why:'Lista de barras dentro de grupos do mesmo tipo e idade, com a média do grupo marcada: o gestor age pela placa e pela transportadora. A concentração (Pareto) vai na frase, sem curva.',
     go:'Cada linha abre a Ficha do ativo. A transportadora leva a Parceiros.',not:'Não repete as causas das páginas 1 e 2.'},
   {n:4,p:'Manter ou trocar',from:'E esses ativos, ainda compensam?',q:'Vale manter ou trocar?',a:'<b>15</b> ativos para trocar, com <b>R$ 560 mil</b> a mais que no menor custo do tipo. Os 5 primeiros somam <b>R$ 289 mil</b>, 52% disso.',v:v5,
-    why:'Três escolhas lado a lado: Trocar, Rever antes de trocar e Manter, cada uma com quantos e quanto. A escolhida mostra só os 5 que mais pesam, com o motivo em palavras. Embaixo, a economia estimada com a troca, somando na ordem de troca (do mais caro ao mais barato), com o ponto em que a soma passa da metade: é o "quantos trocar" do orçamento de renovação. A conta supõe que o ativo trocado volta ao menor custo por km do tipo. A curva de custo por idade, que define o ponto, fica atrás de um link. <b>Proposta de regra:</b> passou do ponto é passar da idade de menor custo e custar 5% ou mais acima desse mínimo. Trocar quando fica acima do mínimo em 9 ou mais dos últimos 12 meses. Rever antes de trocar quando uma OS é 40% ou mais do custo a mais. Se as duas valem, Rever vem primeiro. <b>Falta gravar:</b> o valor de compra de cada ativo e o valor de venda por idade. Sem eles, a economia estimada conta só a manutenção, contra a idade de renovação.',
+    why:'Três escolhas lado a lado: Trocar, Rever antes de trocar e Manter, cada uma com quantos e quanto. A escolhida mostra só os 5 que mais pesam, com o motivo em palavras. Embaixo, a economia estimada com a troca, somando na ordem de troca (do mais caro ao mais barato), com o ponto em que a soma passa da metade: é o "quantos trocar" do orçamento de renovação. A conta supõe que o ativo trocado volta ao menor custo por km do tipo. A curva de custo por idade, que define o ponto, fica atrás de um link. <b>Regras decididas:</b> Trocar quando o ativo fica acima do mínimo do tipo em 9 ou mais dos últimos 12 meses. Rever antes de trocar quando uma OS é 40% ou mais do custo a mais. Se as duas valem, Rever vem primeiro. Passou do ponto é passar da idade de menor custo e custar 5% ou mais acima desse mínimo. A curva só aparece com 30 ou mais ativos do tipo em 5 ou mais idades. Os quadros usam os tons de perigo (Trocar), atenção (Rever) e sucesso (Manter). <b>Falta gravar:</b> o valor de compra de cada ativo e o valor de venda por idade. Sem eles, a economia estimada conta só a manutenção, contra a idade de renovação.',
     go:'Cada ativo abre a Ficha, com reparar, reformar ou trocar lado a lado. A curva leva a Idade e renovação, em Ativos, para mudar a política de cada tipo.',not:'Não refaz o ranking da página 3. Olha a vida do ativo.'},
   {n:5,p:'O preço que eu pago',from:'Pago caro pelo que compro?',q:'Pago mais que o normal pela mesma peça e pelo mesmo serviço?',a:'A mesma lona de freio sai <b>R$ 87</b> mais cara na Distribuidora Pantanal, e a Oficina Bandeirantes cobra <b>18%</b> acima do tempo padrão do serviço.',v:v6,
     why:'Pontos sobre a faixa normal: o que pagamos contra a referência, por fornecedor e por oficina. A distância e a referência aparecem juntas, sem tabela.',
@@ -641,8 +641,17 @@ const tilesCard=(m,ph,sel,d)=>{const keys=d.tn||d.rn?['t','r','m']:['m'],cur=key
   const tv={t:[d.tn,MONEY(d.tk)],r:[d.rn,MONEY(d.rk)],m:[d.mn,'']};
   const rows=cur==='m'?KEEP.filter(a=>!m.fixed||a[2]===m.fixed).slice(0,5).map(a=>`<div class="vd-r ${ph?'cu-m':''}" role="link"><span class="vd-p"><b>${a[0]}</b><span class="mut">${a[1]}</span></span><span class="vd-w mut">${a[2]} · ${YRS(a[3])} · ${a[4]?`${a[4]}% acima do menor custo`:'no menor custo'}</span><span class="vd-m">${a[5]?MONEY(a[5])+' a mais':'nada a mais'}</span></div>`)
     :(cur==='t'?d.t:d.r).slice(0,5).map(a=>`<div class="vd-r ${ph?'cu-m':''}" role="link"><span class="vd-p"><b>${a[0]}</b>${m.one?'':`<span class="mut">${a[1]}</span>`}</span><span class="vd-w mut">${why(m,a)}</span><span class="vd-m">${MONEY(a[5])} a mais</span></div>`);
+  const split=splitOf(m,cur,d),foot=m.par&&!m.nov&&d.tn?`<p class="cu-par mut vd-foot">${m.par}</p>`:'';
   const cnt=cur==='t'?d.tn:cur==='r'?d.rn:d.mn,more=cur==='m'?`Ver os ${cnt} ativos em Ativos`:cnt===1?'Ver o ativo na lista':`Ver os ${cnt} ativos`;
-  return `<div class="isl p vd-card ${ph?'phc':''}"><div class="vd-tiles ${ph?'cu-m':''}">${keys.map(k=>tile(m,k,tv[k][0],tv[k][1],k===cur,ph)).join('')}</div><div class="vd-rows">${rows.join('')}</div><span class="lk sm vd-more" role="button">${more}${I('caret-right','s12')}</span></div>`;};
+  return `<div class="isl p vd-card ${ph?'phc':''}"><div class="vd-tiles ${ph?'cu-m':''}">${keys.map(k=>tile(m,k,tv[k][0],tv[k][1],k===cur,ph)).join('')}</div>${split?`<p class="vd-split mut">${split}</p>`:''}<div class="vd-rows">${rows.join('')}</div><span class="lk sm vd-more" role="button">${more}${I('caret-right','s12')}</span>${foot}</div>`;};
+/* the selected tile split by type (by carrier when the page is filtered to one type); shown only when the parts sum the tile */
+const splitOf=(m,cur,d)=>{const by=m.byCarrier?1:2,sum=a=>a.reduce((x,y)=>x+y[1],0),line=a=>a.filter(b=>b[1]).map(b=>`${b[0]} ${b[1]}`).join(' · ');
+  const grp=rows=>{const o={};rows.forEach(a=>{o[a[by]]=(o[a[by]]||0)+1;});return Object.entries(o).sort((x,y)=>y[1]-x[1]);};
+  if(cur==='t'){const t=TBY(m).map(b=>[b[0],b[1]]);return sum(t)===d.tn?line(t):'';}
+  if(cur==='r'){const r=grp(d.r);return sum(r)===d.rn?line(r):'';}
+  if(m.one||m.byCarrier||m.fixed)return '';
+  const t=TBY(m),r=grp(d.r),mm=Object.keys(T).map(k=>[k,T[k].n-((t.find(b=>b[0]===k)||[0,0])[1])-((r.find(b=>b[0]===k)||[0,0])[1])]).sort((x,y)=>y[1]-x[1]);
+  return sum(mm)===d.mn?line(mm):'';};
 /* what replacing solves: the money above the minimum avoided, adding one asset at a time from the most expensive;
    assumes a replaced asset goes back to the type's least cost per km */
 const cumCard=(m,ph,d)=>{const rows=d.t;if(rows.length<3)return '';
@@ -669,7 +678,7 @@ const curveLink=(m,ph,open)=>{if(!open)return `<div class="isl p vd-cl ${ph?'phc
   return ph?`<div class="isl p phc"><span class="flphh"><b class="ph3">${t}</b>${pick(m)}</span>${body}${close}</div>`:card(t,body,{right:pick(m)+close});};
 const strip3=(m,ph,open)=>m.n?strip2(m,ph,open):'';
 const body2=(m,st,ph)=>{const d=D2(m),sel=st==='rever'?'r':st==='manter'?'m':'t',open=st==='curva'||st==='pouco'||st==='menu'||st==='cavalo';
-  return `${hero2(m,ph,d)}${noValue(m)}${covNote(m)}${tilesCard(m,ph,sel,d)}${cumCard(m,ph,d)}${curveLink(m,ph,open)}${strip3(m,ph,st==='tabela')}`;};
+  return `${d.tn||d.rn?'':hero2(m,ph,d)}${noValue(m)}${covNote(m)}${tilesCard(m,ph,sel,d)}${cumCard(m,ph,d)}${curveLink(m,ph,open)}${strip3(m,ph,st==='tabela')}`;};
 const K='vd';
 const body=(m,st,ph)=>`${hero(m,ph)}${noValue(m)}${curveCard(m,ph)}${covNote(m)}${m.n?listCard(m,ph)+strip2(m,ph,st==='tabela'):''}`;
 const web=st=>{const C=window.CUST,m=MOD(st),bare=['perm','permenv','vazio'].includes(st),top=bare?head(0):`${m.fb}${head(0)}`;

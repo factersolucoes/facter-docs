@@ -288,3 +288,4 @@ fx-app .fbar:has(.cu-covon){position:relative;z-index:40}
 .vd-rows{display:flex;flex-direction:column;gap:2px}
 .vd-r+.vd-r{box-shadow:none}.vd-r{padding:9px 10px;margin:0 -10px;transition:background .15s ease-out}.vd-r:hover{background:hsl(var(--muted)/.5)}
 @media (prefers-reduced-motion:reduce){.vd-tile,.vd-r{transition:none}.vd-tile:hover{transform:none}}
+.vd-split{margin:2px 0 -2px;font-size:13px}.vd-foot{margin:12px 0 0;padding-top:10px;border-top:1px solid hsl(var(--border)/.6)}
