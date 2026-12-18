@@ -167,3 +167,20 @@
 @media (prefers-reduced-motion:reduce){.cu-osd .ic,.cu-osh{transition:none}}
 .cu-osh.ph{flex-direction:column;align-items:stretch;gap:10px}.cu-osh.ph .cu-ost{flex-direction:column;gap:2px;margin-right:0}.cu-osh.ph .cu-ost .mut{font-size:14px}
 .cu-osh.ph .cu-osa{justify-content:space-between;gap:12px}.cu-osh.ph .cu-osd,.cu-osh.ph .tbl-l{font-size:14px;min-height:40px}
+/* page 1 · "e se não der" states */
+.cu-okn{display:inline-flex;align-items:center;gap:6px;color:hsl(var(--success-ink))}
+.cu-calm{display:flex;align-items:flex-start;gap:10px;padding:4px 0 2px;font-size:13.5px}.cu-calm>.ic{color:hsl(var(--success));margin-top:2px;flex:none}.cu-calm>span{display:flex;flex-direction:column;gap:2px}.cu-calm b{font-weight:600}
+.cu-covn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid hsl(var(--border)/.5);font-size:12.5px;color:hsl(var(--muted-foreground))}.cu-covn .lk{margin-left:auto}
+.cu-garz{color:hsl(var(--muted-foreground)) !important}
+.cu-garlost{display:flex;align-items:flex-start;gap:8px;margin:8px 0 4px;padding:10px 12px;border-radius:10px;background:hsl(var(--warning-soft));color:hsl(var(--warning-ink));font-size:13px}.cu-garlost .ic{margin-top:2px;flex:none}
+.cu-garok{flex:1;align-items:center;justify-content:center;text-align:center;gap:6px;padding:12px 16px}.cu-garok b{font:600 14.5px Inter,sans-serif;max-width:300px;text-wrap:pretty}.cu-garok .mut{font-size:13px;max-width:300px;text-wrap:pretty}
+.cu-oki{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:hsl(var(--success-soft));color:hsl(var(--success-ink));margin-bottom:4px}
+.cov.cu-covon{position:relative;background:hsl(var(--muted))}
+.cu-covtip{position:absolute;top:calc(100% + 8px);right:0;z-index:30;width:290px;pointer-events:none;text-align:left;white-space:normal}
+.ph .cu-garok{padding:20px 8px}
+.cu-garl2{display:flex;flex-direction:column}
+.cu-garr2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;font-size:13px;cursor:pointer}.cu-garr2+.cu-garr2{border-top:1px solid hsl(var(--border)/.5)}.cu-garr2>span:last-child{grid-column:1/-1;font-size:12.5px}.cu-garr2>b{text-align:right;font-variant-numeric:tabular-nums}
+.cu-garft{margin-top:auto;align-self:flex-start;padding-top:10px}
+.cu-evit0>.ic{color:hsl(var(--success))}
+fx-app .fbar:has(.cu-covon){position:relative;z-index:40}
+.ph .isl.tall .fx-empty.canvas{padding:40px 20px}
