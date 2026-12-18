@@ -214,7 +214,9 @@ Mesmo motor de fatos (ADR-025): o consumidor marca os dias de placa tocados (mov
 - **Fatos:** migration 0120; `POST /work-orders/:id/charges` (`work_order.finish` na rota e `cost.view` no caso de uso, `Idempotency-Key`; o veículo é o da OS ou o informado quando ela tem várias; socorro só em OS aberta por parada na estrada, `breakdown`, `accident` ou `tire`; OS cancelada recusa) e `POST /work-orders/:id/charges/:chargeId/reverse`. Erros: `WORK_ORDER_CHARGE_INVALID_AMOUNT`, `…_NOT_ROADSIDE`, `…_VEHICLE_REQUIRED`, `…_VEHICLE_NOT_IN_ORDER`, `…_PARTNER_NOT_FOUND`, `…_NOT_FOUND`, `…_ALREADY_REVERSED` (409, inclusive quando duas pessoas estornam juntas). `POST /carriers/:id/cost-source` (`indicator.goal_manage`) e o `costSource` de cada transportadora no quadro de Metas. As portas de mão de obra e serviço trazem a OS, o serviço e o retrabalho.
 - **Modelo de leitura:** migration 0121 (`asset_day_costs`, `cost_month_rollup`, `work_order_cost_months`, `cost_other` em `asset_day_facts`, `fleet_day_rollup` e `asset_month_facts`). O motor grava os valores do dia junto com o dia e refaz os meses tocados (`rebuildCostMonths`). Os dias já calculados ganham os custos com `pnpm analytics:rebuild`.
 - **Testes:** `cost-class.spec.ts` e `vehicle-day.spec.ts` (classe e soma do dia), `cost-facts.http.spec.ts` (frota conhecida com socorro, serviço de fora estornado e as duas vidas de um pneu; eventos = rebuild; RLS; restrições), `work-order-charges.http.spec.ts` (comando, permissão, idempotência, concorrência, restrições do estorno), `value-assurance` (KPI-6), testes de plano das consultas novas.
-- **Falta:** a tela de lançar a cobrança (mockup antes), a Ficha ler o total com `cost_other`, as leituras do Resumo (4.2.4 em diante) e o gerador de demo e de carga.
+- **Falta:** a tela de lançar a cobrança (mockup antes) e as leituras do Resumo (4.2.5 em diante).
+- **Ficha (17/12/2026):** a Ficha, as leituras da análise e o porquê de um item de atenção somam `cost_parts + cost_labor + cost_other`, então o custo por km é o mesmo nas duas telas (`assets-sheet.http.spec.ts`).
+- **Demo e carga (4.2.7, parte de dados):** `pnpm db:seed-dev-costs` (depois de `db:seed-dev-history` e de `db:seed-dev-tires`) grava o guincho de toda OS de socorro, serviço de fora em parte das corretivas (uma lançada errada, estornada e lançada de novo), vidas de pneu novas e recapadas, o orçamento de 2026 sazonal (definido em janeiro, revisto em julho) e duas transportadoras sem custo. O gerador `db:seed-load` grava o mesmo em volume. Falta medir o p95 das leituras do Resumo, que ainda não existem.
 
 ### Orçamento (Metas e alertas)
 
@@ -222,10 +224,11 @@ Segue o ADR-026 (vigência, só insert e fechamento, `version`):
 
 | Tabela | Dono do período | Vigência | O que guarda |
 | --- | --- | --- | --- |
-| `cost_budgets` | `(org_id, year, base_key)` | `tstzrange` | O orçamento de um ano em 12 valores mensais (`months numeric(14,2)[]`, check de 12 posições e nenhum negativo) com `currency`; `base_id` opcional (FK composta), `base_key` gerada como em `partner_commitments` |
+| `cost_budgets` | `(org_id, year)` | `tstzrange` | O orçamento da empresa num ano em 12 valores mensais (`months numeric(14,2)[]`, check de 12 posições, sem nulo e nenhum negativo) com `currency`. Sem orçamento por unidade nesta fase (decisão 6) |
 
-- Escrever: `PUT /analytics/goals/budgets/:year` (`indicator.goal_manage` e `cost.view`, `Idempotency-Key`, `version` lida; fecha o período aberto e insere o novo na mesma transação). Ler: `GET /analytics/goals/budgets?year` (`cost.view`). Histórico de quem mudou e quando fica visível.
-- O Resumo usa o orçamento vigente no fim do período. Leitor de uma unidade só vê orçamento quando existe o da unidade dele; senão compara com o ano anterior.
+- Escrever: `POST /analytics/goals/budgets/:year` com `{ value: [12 valores], version }` (comando é rota de ação; `indicator.goal_manage` na rota e `cost.view` no caso de uso, `Idempotency-Key`, `version` lida; vale a partir do instante salvo; fecha o período aberto e insere o novo na mesma transação). Ler: `GET /analytics/goals/budgets/:year` (`indicator.view` na rota e `cost.view` no caso de uso; sem ele, 403 `COST_VIEW_REQUIRED`, porque a resposta é só dinheiro). A resposta traz os 12 meses, o total, quem definiu, desde quando, a `version` e o histórico de versões com o fim de cada uma. Valor fora de 0 a 1 bilhão por mês, com fração de centavo, ano fora de 2000 a 2100 ou outra quantidade de meses: `GOAL_VALUE_OUT_OF_RANGE`.
+- **Feito (backend, 17/12/2026):** migration 0122 (exclusão por `(org_id, year)`, versão única, `goal_period_guard`, RLS forçado); testes em `goals.http.spec.ts` (caminho feliz, revisão com histórico, recusas, permissão, outra empresa, concorrência), `goals.constraints.spec.ts`, `goals.query-plans.spec.ts`, `goal-domain.spec.ts` e a matriz de papéis. A seção no Metas e alertas espera o mockup.
+- O Resumo usa o orçamento vigente no fim do período. Leitor de uma unidade compara com o ano anterior, porque o orçamento é da empresa.
 - A tela de cadastro no Metas e alertas precisa de mockup antes do código.
 
 ### Previsão do fim do ano
