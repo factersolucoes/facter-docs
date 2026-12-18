@@ -184,7 +184,7 @@ const KPI={n:'Custo de manutenção por km em 2026',v:'R$ 3,12',tr:['up','6% vs 
 const J2=['d','<span><b>R$ 0,18</b> a mais por km que 2025</span>'];
 const SIDE={n:'2025 no mesmo período',v:'R$ 2,94 por km',s:'R$ 21,0 mi em 7,2 milhões de km'};
 const SIDE26='R$ 23,1 mi em 7,4 milhões de km';
-const brg=(sel,w,h,ph)=>bridge({w,h,min:2.8,max:3.2,ticks:ph?[2.8,3.0,3.2]:[2.8,2.9,3.0,3.1,3.2],fy:ph?(t=>t.toFixed(2).replace('.',',')):BRL2,from:FROM,fromL:'2025',fromV:'R$ 2,94',toL:'2026',toV:'R$ 3,12',sel,steps:ST.map(s=>[ph&&s.k==='frota'?'Frota':s.n,s.d,s.d.toFixed(2).replace('.',',')])});
+const brg=(sel,w,h,ph)=>bridge({brk:1,w,h,min:2.8,max:3.2,ticks:ph?[2.8,3.0,3.2]:[2.8,2.9,3.0,3.1,3.2],fy:ph?(t=>t.toFixed(2).replace('.',',')):BRL2,from:FROM,fromL:'2025',fromV:'R$ 2,94',toL:'2026',toV:'R$ 3,12',sel,steps:ST.map(s=>[ph&&s.k==='frota'?'Frota':s.n,s.d,s.d.toFixed(2).replace('.',',')])});
 const FACT=`<p class="cu-czx">${I('info','s14')}<span>Os km rodados subiram 3% sobre 2025 e seguraram R$ 0,03 do custo por km</span></p>`;
 /* each category's share of the chosen step, a bar from the middle: up costs more (danger), down costs less (success) */
 const dv=(s,ph)=>{const mx=Math.max(...s.rows.map(r=>Math.abs(r[1])));return `<div class="cu-dv ${ph?'ph':''}">${s.rows.map(r=>`<div class="cu-dvr"><span class="cu-dvn"><b>${r[0]}</b><span class="mut" title="${r[2]}">${r[2]}</span></span><span class="cu-dvt"><i class="${r[1]>0?'up':'dn'}" style="width:${(Math.abs(r[1])/mx*50).toFixed(1)}%"></i></span><b class="cu-dvv ${r[1]>0?'cu-bad':'cu-good'}">${SG(r[1])}</b></div>`).join('')}</div>`;};
@@ -192,7 +192,11 @@ const brCard=(sel,ph)=>{const s=ST[sel],hint=ph?'':`<span class="mut cu-hint">${
   return ph?`<div class="isl p phc"><b class="ph3">Variação do custo por km</b>${brg(sel,340,220,1)}${FACT}</div><div class="isl p phc"><b class="ph3">${s.t}</b><p class="cu-lead">${s.lead} · <b class="cu-bad">${SG(s.d)}</b> por km</p>${dv(s,1)}</div>`
    :card('Variação do custo por km',brg(sel,1120,260)+FACT+`<div class="cu-step"><div class="cu-steph"><b>${s.t}</b><span class="mut">${s.lead} · <b class="cu-bad">${SG(s.d)}</b> por km</span></div>${dv(s)}</div>`,{right:hint});};
 const LG=ph=>`<div class="lgd"><span><i class="lnk ac"></i>2026</span><span><i class="lnk n2"></i>2025</span>${ph?'':`<span class="lgi">${SP}O que explica a variação</span>`}</div>`;
-const lineC=(w,h,ph)=>annChart({endFmt:BRL2,min:2.6,max:3.6,ticks:[2.6,2.8,3.0,3.2,3.4,3.6],fy:BRL2,s26:S26,s25:S25,lower:true,noRef:1,w,h,pins:ph?[]:[{at:10,w:220,t:'<b>64</b> pneus a mais na chuva',ly:95}]});
+/* the month line shows only the end value; each month's values live in the point's tooltip */
+const MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const onlyEnd=svg=>{let i=0;return svg.replace(/<text class="pv[^"]*" x="([\d.]+)" y="([\d.]+)"[^>]*>[^<]*<\/text>/g,(t,x,y)=>{const k=i++;return k>10?t:`<circle class="pvh" cx="${x}" cy="${(+y+10).toFixed(1)}" r="12"><title>${MN[k]}: ${BRL2(S26[k])} por km, 2025: ${BRL2(S25[k])}</title></circle>`;});};
+const lineC=(w,h,ph)=>onlyEnd(lineC0(w,h,ph));
+const lineC0=(w,h,ph)=>annChart({endFmt:BRL2,min:2.6,max:3.6,ticks:[2.6,2.8,3.0,3.2,3.4,3.6],fy:BRL2,s26:S26,s25:S25,lower:true,noRef:1,w,h,pins:ph?[]:[{at:10,w:220,t:'<b>64</b> pneus a mais na chuva',ly:95}]});
 const REL=[['garantia','Custo · O que era evitável','R$ 266 mil do não planejado de dezembro era evitável','o uso que dava para evitar','bars'],['onde','Custo · Quem custa mais do que deveria','41 ativos custam 20% ou mais que o próprio grupo','onde a frota mais velha pesa','dotplot'],['preco','Custo · O preço que eu pago','A mesma lona de freio sai R$ 87 mais cara num fornecedor','o preço que mais subiu','kef']];
 const head=ph=>ph?`<div class="flb">${I('caret-left','s16')}<span>Custo</span></div><h1 class="flh1 ph">Para onde foi e por que subiu</h1>`:`<div class="flhd"><div class="qcr pathcr"><span class="cb">Custo</span></div><h1 class="flh1">Para onde foi e por que subiu</h1></div>`;
 const EMPTY={vazio:{icon:'chart-line-up',title:'O custo por km aparece com o primeiro mês de OS e km',hint:'Gasto das OS e km rodados dos ativos, lidos a cada abastecimento ou checklist'},

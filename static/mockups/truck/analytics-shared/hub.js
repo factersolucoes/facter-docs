@@ -274,6 +274,9 @@ const bridge=(o)=>{const W=o.w||1120,H=o.h||250,pl=64,pb=34,pt=16,n=o.steps.leng
   bar(0,o.min,o.from,'wf-tot',o.fromL,o.fromV);let acc=o.from;
   o.steps.forEach((s,i)=>{const x=bar(i+1,acc,acc+s[1],(s[1]>0?'wf-up':'wf-dn')+((s[1]>0)!==!!o.higherBetter?' wf-bad':' wf-good')+(o.sel==null?'':o.sel===i?' wf-on':' wf-dim'),s[0],(s[1]>0?'+ ':'− ')+s[2]);g+=`<line class="wf-c" x1="${x-(cw-bw)/2-bw/2+bw}" x2="${x}" y1="${y(acc)}" y2="${y(acc)}"/>`;acc+=s[1];});
   bar(n-1,o.min,acc,'wf-tot',o.toL,o.toV);
+  if(o.brk){const yb=y(o.min)-10,zig=(x0,w)=>{let d=`M${x0-2} ${yb+3}`;for(let k=0,st=w/6;k<=6;k++)d+=`L${(x0+k*st).toFixed(1)} ${k%2?yb-3:yb+3}`;return d;};
+    [0,n-1].forEach(i=>{const x=pl+cw*i+(cw-bw)/2;g+=`<path class="wf-brk" d="${zig(x,bw)}"/>`;});
+    g+=`<path class="wf-brk ax" d="M${pl-4} ${yb+5}l8 -6M${pl-4} ${yb+10}l8 -6"/>`;}
   return `<svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg>`;};
 /* decomposition tree: the heaviest branch opens level by level */
 const dtree=(levels)=>`<div class="dtree">${levels.map((lv,li)=>`<div class="dtc"><span class="eb">${lv.t}</span>${lv.n.map(nd=>`<div class="dtn ${nd[2]?'on':''}"><div class="dtl"><span>${nd[0]}</span><b>${nd[1]}</b></div><span class="dtb"><i style="width:${nd[3]}%"></i></span></div>`).join('')}${lv.more?`<span class="mut sm">${lv.more}</span>`:''}</div>${li<levels.length-1?`<span class="dta">${I('caret-right','s16')}</span>`:''}`).join('')}</div>`;

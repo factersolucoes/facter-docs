@@ -65,3 +65,6 @@
 .chart .dll{font:600 12px Inter;fill:hsl(var(--success-ink))}
 .stbk>span{white-space:nowrap;width:max-content}
 .lgd i.cu-dk{border-radius:50%}
+/* bridge with a cut axis: the total bars carry the break so their height is not read as proportion */
+.chart .wf-brk{fill:none;stroke:hsl(var(--card));stroke-width:4;stroke-linejoin:round}.chart .wf-brk.ax{stroke:hsl(var(--muted-foreground));stroke-width:1.5}
+.chart .pvh{fill:transparent;cursor:default}
