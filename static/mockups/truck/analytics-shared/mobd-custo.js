@@ -54,14 +54,15 @@ const cuqm=()=>({pil:'Custo',t:'Ativos acima do grupo',per:PER,states:ST,
   list:{t:'Ativos que mais custam a mais',r:'no ano',rows:[['RDN4A10','Cavalo de 8 anos ou mais','R$ 121 mil','R$ 4,22 por km'],['RVD4A21','Rodotrem de 8 anos ou mais','R$ 117 mil','R$ 4,41 por km'],['TLS2A80','Cavalo de 8 anos ou mais','R$ 111 mil','R$ 4,30 por km']],more:'Ver os 41 ativos'}});
 /* 4 · Ponto de troca */
 const VDK=on=>[{l:'Trocar',v:'15',s:'R$ 560 mil',tone:'dg',on:on==='t'},{l:'Rever',v:'8',s:'R$ 180 mil',tone:'wn',on:on==='r'},{l:'Manter',v:'645',s:'no menor custo',tone:'ok',on:on==='m'}];
-const ECO={t:'Economia estimada com a troca',minis:[['5 primeiros','R$ 289 mil','ok','52%'],['Todos os 15','R$ 560 mil']],
+const ECO0={t:'Economia estimada com a troca',minis:[['5 primeiros','R$ 289 mil','ok','52%'],['Todos os 15','R$ 560 mil']],
   line:{label:'Economia acumulada na ordem de troca',cats:['1','','','','5','','','','','10','','','','','15'],a:[75,143,210,251,289,324,358,389,419,448,477,503,525,544,560],min:0,max:600,ticks:[[0,'0'],[300,'300 mil'],[600,'600 mil']],fill:'under',tap:4,bubble:'R$ 289 mil · 52%',bw:116},lg:'<span class="mut">Ativos na ordem de troca</span>'};
+const ECO={...ECO0,minis:[['Cabem 6 no orçamento','R$ 324 mil','ok','58%'],['Todos os 15','R$ 560 mil']],line:{...ECO0.line,cats:['1','','','','','6','','','','10','','','','','15'],tap:5,bubble:'R$ 324 mil · 6 ativos',bw:150}};
 const TG=(L,keep)=>({...L,rows:L.rows.map(r=>[r[0],r[1]+window.CUTR.t4(r[0],keep),...r.slice(2)])});
 const LT={t:'Ativos para trocar',r:'a mais no ano',rows:[['EXP1F47','Rodotrem de 11 anos','R$ 75 mil'],['RDN4A10','Cavalo de 11 anos','R$ 68 mil'],['RVD4A21','Rodotrem de 10 anos','R$ 67 mil'],['TRB7D43','Carreta de 11 anos','R$ 41 mil'],['TLS2A80','Cavalo de 10 anos','R$ 38 mil']],more:'Ver os 15 ativos'};
 const LR={t:'Rever antes de trocar',r:'a mais no ano',rows:[['RVD7C02','Troca da caixa de câmbio em junho','R$ 33 mil'],['TLS6F09','Retífica do motor em setembro','R$ 27 mil'],['SUZ7A33','Troca do diferencial em agosto','R$ 26 mil'],['TRC4K55','Retífica do motor em abril','R$ 26 mil'],['EXP5D18','Embreagem e volante em outubro','R$ 21 mil']],more:'Ver os 8 ativos'};
 const LM={t:'Manter',r:'a mais no ano',rows:[['TRC8A55','Cavalo de 11 anos','R$ 5 mil','2% acima do menor custo'],['TRB4C08','Carreta de 11 anos','R$ 4 mil','3% acima do menor custo'],['RDN2F19','Cavalo de 11 anos','R$ 3 mil','1% acima do menor custo'],['SUZ1D90','Cavalo de 10 anos','R$ 2 mil','1% acima do menor custo'],['VFL6B37','Cavalo de 10 anos','R$ 0','no menor custo']],more:'Ver os 645 ativos'};
 const cuvd=()=>({pil:'Custo',t:'Ponto de troca',per:PER,states:ST,order:['k3','list','chart'],k3:VDK('t'),list:TG(LT,0),chart:ECO,
-  alt:{rever:{k3:VDK('r'),list:TG(LR,0)},manter:{k3:VDK('m'),list:TG(LM,1)}}});
+  alt:{rever:{k3:VDK('r'),list:TG(LR,0)},manter:{k3:VDK('m'),list:TG(LM,1)},semorc:{chart:ECO0,note:['Veja quantos cabem no orçamento de renovação','cadastrando o orçamento do ano','Cadastrar em Metas e alertas']}}});
 /* tapped indicator: Custo por km */
 const kmdet=()=>({pil:'Custo',t:'Custo por km',per:PER,back:'Custo',order:['kpi1','chart','list'],kpi1:K_KM,chart:CH_KM,
   list:{t:'O que explica os R$ 0,18',r:'por km',rows:[['Preço','O mesmo consumo, pago mais caro','+R$ 0,08'],['Uso','Mais peças e horas a cada km','+R$ 0,06'],['Frota e km','Ativos mais velhos, com mais km rodados','+R$ 0,04']],more:'Ver a variação do custo por km'}});

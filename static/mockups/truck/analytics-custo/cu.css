@@ -310,3 +310,5 @@ fx-app .fbar:has(.cu-covon){position:relative;z-index:40}
 .vd-cap{text-align:right;font-size:12px;padding:0 0 4px}
 .cu-tg{display:inline-flex;align-items:center;gap:3px;margin-left:10px;font-size:12.5px;font-weight:500;white-space:nowrap;color:hsl(var(--muted-foreground))}.cu-tg.bad{color:hsl(var(--danger-ink))}.cu-tg.good{color:hsl(var(--success-ink))}td>.cu-tg{margin-left:0}.md-lr .cu-tg{display:flex;margin:2px 0 0}
 .vd-w .cu-tg{display:inline;vertical-align:baseline}.vd-w .cu-tg .ic{vertical-align:-2px;margin-right:3px}
+.vd-cb.out .vd-cb1{fill:hsl(var(--muted-foreground)/.45)}
+.cu-cvl.mut{fill:hsl(var(--muted-foreground));font-weight:400}
