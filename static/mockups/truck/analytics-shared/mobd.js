@@ -36,8 +36,7 @@ const skel=`<div class="md-kg">${'<div class="md-k md-sk"><i></i><i></i><i></i><
 const state=(p,st)=>{const S=p.states||{},o=S[st];
   const body=st==='loading'?skel:(o?(o.steps?steps(o):msg(o.icon,o.tone,o.title,o.line,o.act)):'')+ghost;
   return shell(p.pil,head(p.t,p.per,p.back)+body);};
-const FULL=['loading','vazio','perm','permenv','erro','primeiro'];
-const render=(p,st)=>FULL.includes(st)&&(st==='loading'||(p.states&&p.states[st]))?state(p,st):page({...p,...((p.alt&&p.alt[st])||{}),banner:st==='errosem'});
+const render=(p,st)=>{const S=p.states||{};if(typeof S[st]==='string')st=S[st];return st==='loading'||S[st]?state(p,st):page({...p,...((p.alt&&p.alt[st])||{}),banner:st==='errosem'});};
 const SPEC={};
 const ob=FX.bind;FX.bind=function(r){const w={};Object.keys(r).forEach(k=>{w[k]=(st,dev,el)=>dev==='phone'&&SPEC[k]&&el&&el.closest&&el.closest('fx-app.mbd')?render(SPEC[k](),st):r[k](st,dev,el);});return ob.call(this,w);};
 window.MOBD={spec:(k,f)=>{SPEC[k]=f;},page,render,kpi,shell,head,LG};
