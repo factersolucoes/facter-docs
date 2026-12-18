@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressão da OS com uma folha por reboque · três modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+/* print: A4 sheets in black and gray, side by side as the printer gives them */
+.pr-row{display:flex;gap:18px;align-items:flex-start;overflow-x:auto;padding:4px 2px 18px}
+.pr-cap{font:600 11px Inter;color:hsl(var(--muted-foreground));text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px 2px}
+.pr-sheet{width:794px;height:1123px;flex:none;background:#fff;color:#111;box-shadow:0 10px 40px -10px rgb(0 0 0/.25);border:1px solid #ddd;padding:36px 42px;font:12px/1.45 Inter,Arial,sans-serif;zoom:.5;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.pr-sheet h3{font:700 11px Inter;text-transform:uppercase;letter-spacing:.06em;color:#555;margin:0 0 6px}
+.pr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:10px;border-bottom:2px solid #111}
+.pr-org b{font:700 14px Inter;display:block}.pr-org span{color:#555;font-size:11px}
+.pr-no{text-align:right}.pr-no b{font:800 22px Sora,Inter;display:block}.pr-no span{font-size:11px;color:#555}
+.pr-qr{width:58px;height:58px;border:1px solid #111;display:grid;place-items:center;font:600 9px Inter;color:#555;background:repeating-linear-gradient(45deg,#fff 0 4px,#eee 4px 8px)}
+.pr-veh{display:flex;align-items:center;gap:14px;border:2px solid #111;border-radius:6px;padding:10px 14px}
+.pr-veh .pos{font:800 30px Sora,Inter;line-height:1}
+.pr-veh .pl{font:700 22px ui-monospace,Consolas,monospace;letter-spacing:.02em}
+.pr-veh .k{color:#555;font-size:12px}
+.pr-veh .pg{margin-left:auto;text-align:right;font-size:11px;color:#555}.pr-veh .pg b{display:block;font:700 14px Inter;color:#111}
+.pr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #bbb;border-radius:4px}
+.pr-grid>div{padding:6px 9px;border-right:1px solid #ddd;border-bottom:1px solid #ddd}
+.pr-grid>div:nth-child(4n){border-right:0}
+.pr-grid span{display:block;font-size:10px;color:#666;text-transform:uppercase;letter-spacing:.04em}.pr-grid b{font-weight:600;font-size:12.5px}
+.pr-t{width:100%;border-collapse:collapse;font-size:11.5px}
+.pr-t th{text-align:left;font:600 10px Inter;text-transform:uppercase;letter-spacing:.04em;color:#555;border-bottom:1.5px solid #111;padding:5px 6px}
+.pr-t td{border-bottom:1px solid #ddd;padding:6px;vertical-align:top}
+.pr-t td.c{text-align:center}.pr-t .mono{font:600 11px ui-monospace,Consolas,monospace}
+.pr-box{width:13px;height:13px;border:1.5px solid #111;border-radius:2px;display:inline-block}
+.pr-line{border-bottom:1px solid #999;height:18px}
+.pr-note{border:1px solid #bbb;border-radius:4px;padding:7px 10px;min-height:40px}
+.pr-cont{font-size:11px;color:#555;text-align:right;font-style:italic}
+.pr-sign{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:auto;padding-top:24px}
+.pr-sign div{border-top:1px solid #111;padding-top:5px;font-size:11px;color:#444;text-align:center}
+.pr-foot{display:flex;justify-content:space-between;font-size:10px;color:#777;border-top:1px solid #ddd;padding-top:6px}
+.pr-sign+.pr-foot{margin-top:10px}
+.grow{margin-top:auto}
+.side{max-width:880px;font-size:13.5px;line-height:1.55;color:hsl(var(--foreground)/.85);margin:4px 0 12px}
+.side li{margin:4px 0 0 18px}
+/* print dialog */
+.dlg{width:420px;border:1px solid hsl(var(--border));border-radius:14px;background:hsl(var(--card));box-shadow:0 20px 50px -20px rgb(0 0 0/.3);padding:18px 20px}
+.dlg h4{font:700 16px Sora;margin:0 0 4px}.dlg p{margin:0 0 12px;font-size:13px;color:hsl(var(--muted-foreground))}
+.dlg .opt{display:flex;align-items:center;gap:10px;height:40px;border-top:1px solid hsl(var(--border));font-size:13.5px}
+.dlg .opt:first-of-type{border-top:0}
+.dlg .ck{width:18px;height:18px;border-radius:5px;border:1.5px solid hsl(var(--border-strong,var(--border)));display:grid;place-items:center}
+.dlg .ck.on{background:hsl(var(--primary));border-color:hsl(var(--primary));color:#fff}
+.dlg .mono{font:700 13px ui-monospace,monospace}
+.dlg .mut{color:hsl(var(--muted-foreground));font-size:12.5px;margin-left:auto}
+.dlg .ft{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.dlg .bt{height:36px;padding:0 14px;border-radius:8px;font:600 13.5px Inter;display:inline-flex;align-items:center;gap:6px;border:1px solid hsl(var(--border))}
+.dlg .bt.pri{background:hsl(var(--primary));color:#fff;border-color:hsl(var(--primary))}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.legend div{border:1px solid hsl(var(--border));border-radius:10px;padding:10px 12px;font-size:13px;background:hsl(var(--card))}
+.legend b{display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Impressão da OS com uma folha por reboque · três modelos</h1>
+    <p>Hoje a impressão desenhada põe a OS inteira numa folha. Num conjunto em que um reboque tem muito serviço, a folha estoura e o papel de um reboque se mistura com o do outro. Nos três modelos, <b>cada reboque sai na sua folha</b>, com a placa grande no topo, e um reboque com muito serviço <b>continua na folha seguinte</b> com "continua" e "folha 2 de 2 do 1º reboque". Reboque sem serviço não sai. O <b>Imprimir</b> fica no menu ⋯ da OS e pergunta quais reboques imprimir (todos marcados).</p>
+    <div class="meta"><span>Em escolha · 18/12/2026</span><span>Impressão A4, preto e cinza</span><span>OS → ⋯ → Imprimir</span></div>
+  </div>
+  <nav class="tabs"><a href="#r1"><b>R1</b> Ficha por reboque</a><a href="#r2"><b>R2</b> Capa e folhas</a><a href="#r3"><b>R3</b> Folha do mecânico por reboque</a><a href="#dlg">Imprimir</a></nav>
+
+  <section class="sc" id="r1"><h2><span class="tag">R1</span>Ficha por reboque · recomendado</h2>
+    <p class="why">Cada folha é uma ficha completa daquele reboque: cabeçalho da OS, a placa em destaque, o relato, os serviços com executor e situação, as peças dele e as assinaturas. Dá para separar as folhas e cada uma vale sozinha.</p>
+    <div class="states" data-for="r1"><button data-s="normal" aria-pressed="true">Conjunto 22210 · 3 reboques</button><button data-s="many" aria-pressed="false">1º reboque com 22 serviços</button></div>
+    <div data-render="r1" data-device="print"></div>
+  </section>
+
+  <section class="sc" id="r2"><h2><span class="tag">R2</span>Capa da OS e uma folha por reboque</h2>
+    <p class="why">A primeira folha é a capa: dados da OS, relato, tempos e uma linha por reboque com quanto falta. Depois vem uma folha por reboque, mais curta, só com os serviços e as peças dele. As assinaturas ficam só na capa.</p>
+    <div class="states" data-for="r2"><button data-s="normal" aria-pressed="true">Conjunto 22210 · 3 reboques</button><button data-s="many" aria-pressed="false">1º reboque com 22 serviços</button></div>
+    <div data-render="r2" data-device="print"></div>
+  </section>
+
+  <section class="sc" id="r3"><h2><span class="tag">R3</span>Folha do mecânico por reboque</h2>
+    <p class="why">Uma folha de box por reboque, para entregar a quem vai trabalhar nele: quadrado para marcar, início, fim e observação em cada serviço, linhas em branco para serviço achado no box e para as peças usadas. Sem custos nem tempos.</p>
+    <div class="states" data-for="r3"><button data-s="normal" aria-pressed="true">Conjunto 22210 · 3 reboques</button><button data-s="many" aria-pressed="false">1º reboque com 22 serviços</button></div>
+    <div data-render="r3" data-device="print"></div>
+  </section>
+
+  <section class="sc" id="dlg"><h2>Imprimir · igual nos três</h2>
+    <p class="why">No menu ⋯ da OS, Imprimir abre esta pergunta. Os reboques com serviço vêm marcados, o que não tem serviço aparece apagado. Imprimir abre a impressão do navegador já com uma folha por reboque marcado.</p>
+    <div data-render="dlg" data-device="print"></div>
+  </section>
+
+  <div class="legend">
+    <div><b>R1 · Ficha por reboque</b>Cada folha vale sozinha, com assinatura. Repete o cabeçalho e o relato.</div>
+    <div><b>R2 · Capa e folhas</b>Uma folha a mais, mas a visão do conjunto fica junta na capa.</div>
+    <div><b>R3 · Folha do mecânico</b>Para o box: marcar e escrever. Não serve de registro.</div>
+  </div>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+
+const NAMES = ['Troca de lona de freio', 'Regular freio', 'Substituir cuíca', 'Trocar mola', 'Lubrificar quinta roda', 'Trocar pastilha', 'Calibrar pneu', 'Conferir folga de roda', 'Reapertar grampo de mola', 'Trocar válvula niveladora', 'Substituir fueiro', 'Reposicionar fueiro', 'Soldar suporte da lanterna', 'Trocar lona do eixo', 'Revisar rolamento', 'Trocar retentor', 'Trocar bucha da mola', 'Engraxar pino-rei', 'Trocar mangueira de ar', 'Regular catraca', 'Trocar lanterna', 'Revisar chicote'];
+const PLACES = ['Eixo 1 · LE', 'Eixo 1 · LD', 'Eixo 2 · LE', 'Eixo 2 · LD', 'Eixo 3 · LE', 'Eixo 3 · LD', 'Posição 2 · Esquerdo', 'Traseira', '—'];
+const STATES = [['André Luiz', 'Concluído', '1h 40min'], ['André Luiz', 'Concluído', '35min'], ['André Luiz', 'Em execução', '1h 05min'], ['—', 'Na fila', '—']];
+const svc = (n, i) => ({ name: NAMES[i % NAMES.length], place: PLACES[(i * 3) % PLACES.length], who: STATES[Math.min(i, 3)][0], st: STATES[Math.min(i, 3)][1], tm: STATES[Math.min(i, 3)][2] });
+const TRAILERS = (many) => [
+  { pos: '1º', plate: 'PTK7C37', kind: 'Semirreboque', services: Array.from({ length: many ? 22 : 5 }, svc), parts: [['Lona de freio 4707', 'SP-00412', '2 jogos', 'Entregue'], ['Cuíca 30/30', 'SP-00291', '1 un', 'Aguardando']] },
+  { pos: '2º', plate: 'PTK8C38', kind: 'Semirreboque', services: [{ name: 'Reparar chicote da lanterna', place: 'Traseira', who: '—', st: 'Na fila', tm: '—' }], parts: [] },
+  { pos: '3º', plate: 'PTK9C39', kind: 'Semirreboque', services: [], parts: [] },
+];
+const PER_SHEET = 14;
+const chunk = (list, n) => (list.length ? Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n)) : []);
+
+const prTop = (title) => `<div class="pr-top"><div class="pr-org"><b>Transportadora Demo</b><span>CNPJ 00.000.000/0001-91 · Base Curitiba</span><div style="font:700 15px Inter;margin-top:8px">${title}</div></div><div style="display:flex;gap:12px;align-items:flex-start"><div class="pr-no"><b>OS-000014</b><span>Conjunto 22210 · Mecânica geral</span><br><span>Aberta 30/11/2026, 13:43</span></div><div class="pr-qr">QR</div></div></div>`;
+const vehBand = (t, page, pages) => `<div class="pr-veh"><span class="pos">${t.pos}</span><span><span class="pl">${t.plate}</span><div class="k">${t.kind} · ${t.services.length} serviços</div></span><span class="pg">${pages > 1 ? `<b>Folha ${page} de ${pages}</b>deste reboque` : '<b>Folha única</b>deste reboque'}</span></div>`;
+const facts = `<div class="pr-grid"><div><span>Cavalo que trouxe</span><b>QRT4B22 · 412.380 km</b></div><div><span>Box</span><b>Box 3</b></div><div><span>Transportadora</span><b>JSL</b></div><div><span>Base</span><b>Curitiba</b></div></div>`;
+const report = `<div><h3>O que o motorista relatou</h3><div class="pr-note">Puxando para a direita ao frear, vazamento de ar na terceira carreta.</div></div>`;
+const foot = (n, total) => `<div class="pr-foot"><span>Impresso em 18/12/2026, 09:12 por Gestor Demo</span><span>Facter Truck · página ${n} de ${total}</span></div>`;
+const svcTable = (list, start) => `<table class="pr-t"><thead><tr><th style="width:22px">#</th><th>Serviço</th><th>Posição</th><th>Executor</th><th style="width:84px">Situação</th><th style="width:60px">Tempo</th></tr></thead><tbody>${list.map((s, i) => `<tr><td>${start + i + 1}</td><td><b>${s.name}</b></td><td>${s.place}</td><td>${s.who}</td><td>${s.st}</td><td>${s.tm}</td></tr>`).join('')}</tbody></table>`;
+const partsTable = (parts) => (parts.length ? `<div><h3>Peças deste reboque</h3><table class="pr-t"><thead><tr><th>Peça</th><th style="width:90px">NI</th><th style="width:80px">Quantidade</th><th style="width:90px">Situação</th></tr></thead><tbody>${parts.map(([n, ni, q, st]) => `<tr><td>${n}</td><td class="mono">${ni}</td><td>${q}</td><td>${st}</td></tr>`).join('')}</tbody></table></div>` : `<div><h3>Peças deste reboque</h3><div style="color:#666">Nenhuma peça pedida.</div></div>`);
+const sheet = (cap, body) => `<div><div class="pr-cap">${cap}</div><div class="pr-sheet">${body}</div></div>`;
+const row = (sheets, note) => `<div class="side"><ul>${note.map((x) => `<li>${x}</li>`).join('')}</ul></div><div class="pr-row">${sheets.join('')}</div>`;
+
+function pagesOf(trailers, renderPage, cover) {
+  const plan = [];
+  if (cover) plan.push(cover);
+  for (const t of trailers.filter((x) => x.services.length)) {
+    const parts = chunk(t.services, PER_SHEET);
+    parts.forEach((list, i) => plan.push({ t, list, page: i + 1, pages: parts.length, start: i * PER_SHEET }));
+  }
+  return plan.map((p, i) => (p.cover ? sheet(`Folha ${i + 1} · capa`, p.cover(i + 1, plan.length)) : sheet(`Folha ${i + 1} · ${p.t.pos} reboque ${p.t.plate}${p.pages > 1 ? ` (${p.page}/${p.pages})` : ''}`, renderPage(p, i + 1, plan.length))));
+}
+
+const renderR1 = (s) => {
+  const trailers = TRAILERS(s === 'many');
+  const sheets = pagesOf(trailers, (p, n, total) => {
+    const last = p.page === p.pages;
+    return `${prTop('Ordem de serviço · por reboque')}${vehBand(p.t, p.page, p.pages)}${p.page === 1 ? facts + report : ''}<div><h3>Serviços</h3>${svcTable(p.list, p.start)}${last ? '' : '<div class="pr-cont">continua na próxima folha</div>'}</div>${last ? partsTable(p.t.parts) + '<div><h3>Observações</h3><div class="pr-note"></div></div><div class="pr-sign"><div>Responsável da oficina</div><div>Motorista / cliente</div></div>' : '<div class="grow"></div>'}${foot(n, total)}`;
+  });
+  return row(sheets, ['Uma folha por reboque com serviço. O 3º, PTK9C39, não tem serviço e não sai.', s === 'many' ? 'O 1º reboque tem 22 serviços: a lista quebra em 14 por folha e continua na folha seguinte, que repete a placa e diz "folha 2 de 2". Peças e assinaturas ficam na última folha dele.' : 'Cada folha repete o cabeçalho da OS e o relato, para valer sozinha se for separada.']);
+};
+
+const renderR2 = (s) => {
+  const trailers = TRAILERS(s === 'many');
+  const cover = { cover: (n, total) => `${prTop('Ordem de serviço')}${facts}<div class="pr-grid"><div><span>Fila</span><b>1h 20min</b></div><div><span>Manutenção</span><b>5h 15min</b></div><div><span>Pausada</span><b>45min</b></div><div><span>No total</span><b>7h 20min</b></div></div>${report}<div><h3>Reboques</h3><table class="pr-t"><thead><tr><th>Reboque</th><th>Situação</th><th style="width:90px">Serviços</th><th style="width:90px">Folhas</th></tr></thead><tbody>${trailers.map((t) => `<tr><td class="mono">${t.pos} ${t.plate}</td><td>${t.services.length ? 'Em manutenção' : 'Sem serviço'}</td><td>${t.services.length ? `2 de ${t.services.length}` : '—'}</td><td>${t.services.length ? Math.ceil(t.services.length / PER_SHEET) : '—'}</td></tr>`).join('')}</tbody></table></div><div><h3>Observações</h3><div class="pr-note" style="min-height:60px"></div></div><div class="pr-sign"><div>Responsável da oficina</div><div>Motorista / cliente</div></div>${foot(n, total)}` };
+  const sheets = pagesOf(trailers, (p, n, total) => {
+    const last = p.page === p.pages;
+    return `<div class="pr-top" style="padding-bottom:8px"><div class="pr-org"><b>OS-000014 · Conjunto 22210</b><span>Folha do reboque</span></div><div class="pr-qr" style="width:44px;height:44px">QR</div></div>${vehBand(p.t, p.page, p.pages)}<div><h3>Serviços</h3>${svcTable(p.list, p.start)}${last ? '' : '<div class="pr-cont">continua na próxima folha</div>'}</div>${last ? partsTable(p.t.parts) : ''}<div class="grow"></div>${foot(n, total)}`;
+  }, cover);
+  return row(sheets, ['A capa traz o conjunto todo e as assinaturas. As folhas dos reboques são curtas: placa, serviços e peças.', s === 'many' ? 'Com 22 serviços, o 1º reboque ocupa duas folhas depois da capa.' : 'O 3º reboque aparece na capa como "Sem serviço" e não ganha folha.']);
+};
+
+const renderR3 = (s) => {
+  const trailers = TRAILERS(s === 'many');
+  const sheets = pagesOf(trailers, (p, n, total) => {
+    const last = p.page === p.pages;
+    const blank = last ? [1, 2].map(() => '<tr><td class="c"><span class="pr-box"></span></td><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td></tr>').join('') : '';
+    return `${prTop('Folha de serviço do mecânico')}${vehBand(p.t, p.page, p.pages)}<div class="pr-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><span>Box</span><b>Box 3</b></div><div><span>Mecânico</span><b>&nbsp;</b></div><div><span>Data</span><b>&nbsp;</b></div></div><div><h3>Serviços</h3><table class="pr-t"><thead><tr><th style="width:28px">Feito</th><th>Serviço</th><th>Posição</th><th style="width:62px">Início</th><th style="width:62px">Fim</th><th style="width:170px">Observação</th></tr></thead><tbody>${p.list.map((x) => `<tr><td class="c"><span class="pr-box" style="${x.st === 'Concluído' ? 'background:#111' : ''}"></span></td><td><b>${x.name}</b></td><td>${x.place}</td><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td></tr>`).join('')}${blank}</tbody></table>${last ? '' : '<div class="pr-cont">continua na próxima folha</div>'}</div>${last ? `<div><h3>Peças usadas</h3><table class="pr-t"><thead><tr><th>Peça</th><th style="width:90px">Quantidade</th></tr></thead><tbody>${[1, 2, 3].map(() => '<tr><td><div class="pr-line"></div></td><td><div class="pr-line"></div></td></tr>').join('')}</tbody></table></div><div class="pr-sign"><div>Mecânico</div><div>Encarregado do box</div></div>` : '<div class="grow"></div>'}${foot(n, total)}`;
+  });
+  return row(sheets, ['Uma folha de box por reboque com serviço, para entregar a quem vai trabalhar nele.', s === 'many' ? 'Com 22 serviços, o 1º reboque ganha duas folhas. As linhas em branco e as peças usadas ficam só na última.' : 'Serviço já concluído sai com o quadrado preenchido.']);
+};
+
+const renderDlg = () => `<div class="dlg"><h4>Imprimir OS-000014</h4><p>Cada reboque sai numa folha.</p>
+  <div class="opt"><span class="ck on">${I('check', 's12')}</span><span class="mono">1º PTK7C37</span><span class="mut">5 serviços</span></div>
+  <div class="opt"><span class="ck on">${I('check', 's12')}</span><span class="mono">2º PTK8C38</span><span class="mut">1 serviço</span></div>
+  <div class="opt" style="opacity:.5"><span class="ck"></span><span class="mono">3º PTK9C39</span><span class="mut">sem serviço</span></div>
+  <div class="ft"><span class="bt">Cancelar</span><span class="bt pri">${I('printer', 's16')}Imprimir 2 folhas</span></div></div>`;
+
+F.bind({ r1: renderR1, r2: renderR2, r3: renderR3, dlg: renderDlg });
+</script>
+</body>
+</html>
