@@ -570,17 +570,23 @@ const hero=(m,ph)=>{const n=m.nov?'Ativos acima da idade de renovação':m.one?'
   const right=m.n?`<span class="mcn">${m.nov?'Acima da idade de renovação, por tipo':m.byCarrier?'Passaram da idade de menor custo, por transportadora':'Passaram da idade de menor custo, por tipo'}</span>${partsV(m)}`
     :`<span class="mcn">Chegam à idade de menor custo em 2027, por tipo</span>${nextV(m)}`;
   return `<div class="isl p cu-hero cu-qh ${ph?'ph cu-catp':''}"><div class="cu-hl">${big}${m.par&&!m.nov&&m.n?`<p class="cu-par mut">${m.par}</p>`:''}</div><div class="cu-hr">${right}</div></div>`;};
-const noValue=m=>m.nov?`<div class="isl p cu-garline">${I('info','s16')}<span><b>Falta o valor de compra dos ativos:</b> sem ele, a curva mostra só a manutenção e o ponto de troca segue a idade de renovação</span><span class="lk sm" role="link">Cadastrar na carteira de ativos${I('caret-right','s12')}</span></div>`:'';
+const noValue=m=>m.nov?`<div class="isl p cu-garline">${I('info','s16')}<span><b>Veja em que idade cada tipo custa menos por km</b> <span class="mut">cadastrando o valor de compra dos ativos</span></span><span class="lk sm" role="link">Cadastrar o valor de compra${I('caret-right','s12')}</span></div>`:'';
 /* the assets past the point, one band per type: the bar is the cost per km above the type's least cost, from zero, one scale for all */
-const MX=0.8;
-const rowH=(m,a,ph)=>{const ex=exOf(m,a),yrs=m.nov?a[3]-T[a[2]].renew:past(a);
-  return `<div class="qp-r qv-r ${ph?'cu-m':''}" role="link" title="Abrir a Ficha do ${a[0]}"><span class="qp-l"><b>${a[0]}</b>${m.one?'':`<span class="mut">${a[1]}</span>`}</span><span class="qp-b"><i class="qp-up hi" style="left:0;width:${(ex/MX*100).toFixed(2)}%"></i></span><span class="qp-v"><b>+${BRL2(ex)}</b> por km · ${MONEY(monOf(m,a))} a mais</span><span class="qv-a">${YRS(a[3])} · <b>${YRS(yrs)}</b> ${m.nov?'depois da renovação':'depois do menor custo'}</span></div>`;};
-const listCard=(m,ph)=>{const rows=rowsOf(m),t=m.nov?'Manutenção por km acima da idade de renovação':'Custo total por km acima do menor custo';
-  const types=Object.keys(T).filter(tp=>rows.some(a=>a[2]===tp)).sort((p,q)=>m.by.findIndex(b=>b[0]===p)-m.by.findIndex(b=>b[0]===q));
-  const body=`<div class="lgd"><span><i class="qp-k1"></i>${m.nov?'Acima da manutenção na idade de renovação':'Acima do menor custo do tipo'}</span></div><div class="qp ${ph?'cu-m':''}">${(m.fixed?[m.fixed]:types).map(tp=>{const tt=T[tp],b=m.by.find(x=>x[0]===tp),cnt=b?b[1]:rows.filter(a=>a[2]===tp).length;
-    const rs=rows.filter(a=>a[2]===tp).sort((p,q)=>monOf(m,q)-monOf(m,p)).slice(0,ph?2:(m.show[tp]||3));
-    const head=m.fixed?'':`<div class="qp-gh"><b>${tp}</b><span class="mut">${m.nov?`renovação aos ${tt.renew} anos, manutenção de ${BRL2(tt.man[tt.renew-1])} por km`:`menor custo aos ${tt.minAge} anos, ${BRL2(tt.min)} por km`} · ${cnt} de ${m.one?(m.by.find(x=>x[0]===tp)||[])[3]:tt.n} ${m.nov?'acima':'passaram'}</span></div>`;
-    return `<div class="qp-g">${head}${rs.map(a=>rowH(m,a,ph)).join('')}</div>`;}).join('')}</div>`;
+/* the money above the type's least cost in the period: one scale for every type, the rest of each type closes its total */
+const PL={Cavalo:['cavalo','cavalos'],Rodotrem:['rodotrem','rodotrens'],Bitrem:['bitrem','bitrens'],Carreta:['carreta','carretas']};
+const refOf=(m,a)=>m.nov?T[a[2]].man[T[a[2]].renew-1]:T[a[2]].min;
+const rowH=(m,a,ph,mx)=>{const ex=exOf(m,a),pc=Math.round(ex/refOf(m,a)*100),mo=monOf(m,a);
+  return `<div class="qp-r qv-r ${ph?'cu-m':''}" role="link" title="Abrir a Ficha do ${a[0]}"><span class="qp-l"><b>${a[0]}</b>${m.one?'':`<span class="mut">${a[1]}</span>`}</span><span class="qp-b"><i class="qp-up hi" style="left:0;width:${(mo/mx*100).toFixed(2)}%"></i></span><span class="qp-v"><b>${MONEY(mo)} a mais</b> · +${BRL2(ex)} por km (${pc}% acima)</span><span class="qv-a">${YRS(a[3])}</span></div>`;};
+const restH=(tp,n,k,ph)=>n>0?`<div class="qp-r qv-r qv-rest ${ph?'cu-m':''}" role="button"><span class="qp-l">${n===1?`Outro ${PL[tp][0]}`:`Outros ${n} ${PL[tp][1]}`}${I('caret-down','s12')}</span><span class="qp-b"></span><span class="qp-v">${MONEY(k)}</span><span class="qv-a"></span></div>`:'';
+const listCard=(m,ph)=>{const rows=rowsOf(m),t=m.nov?'Manutenção a mais depois da idade de renovação':'Custo a mais depois da idade de menor custo';
+  const types=m.fixed?[m.fixed]:Object.keys(T).filter(tp=>rows.some(a=>a[2]===tp)).sort((p,q)=>m.by.findIndex(b=>b[0]===p)-m.by.findIndex(b=>b[0]===q));
+  const shown=tp=>rows.filter(a=>a[2]===tp).sort((p,q)=>monOf(m,q)-monOf(m,p)).slice(0,ph?2:(m.show[tp]||3));
+  const mx=Math.max(...types.flatMap(tp=>shown(tp).map(a=>monOf(m,a))));
+  const body=`<div class="lgd"><span><i class="qp-k1"></i>${m.nov?'Manutenção a mais que na idade de renovação':'Custo a mais que no menor custo do tipo'}</span></div><div class="qp ${ph?'cu-m':''}">${types.map(tp=>{const tt=T[tp],rs=shown(tp);
+    const cnt=m.fixed?m.n:(m.by.find(x=>x[0]===tp)||[])[1],tot=m.fixed?m.k:(m.by.find(x=>x[0]===tp)||[])[2],of=m.one?(m.by.find(x=>x[0]===tp)||[])[3]:tt.n;
+    const head=m.fixed?'':`<div class="qp-gh"><b>${tp}</b><span class="mut">${m.nov?`renovação aos ${tt.renew} anos, manutenção de ${BRL2(tt.man[tt.renew-1])} por km`:`menor custo aos ${tt.minAge} anos, ${BRL2(tt.min)} por km`} · ${cnt} de ${of} ${m.nov?'acima':'passaram'} · ${MONEY(tot)}</span></div>`;
+    const sum=rs.reduce((s,a)=>s+monOf(m,a),0);
+    return `<div class="qp-g">${head}${rs.map(a=>rowH(m,a,ph,mx)).join('')}${restH(tp,cnt-rs.length,tot-sum,ph)}</div>`;}).join('')}</div>`;
   const hint=ph?'':`<span class="mut cu-hint">${I('cursor-click','s14')}Clique num ativo para abrir a Ficha dele</span>`;
   return ph?`<div class="isl p phc"><b class="ph3">${t}</b>${body}</div>`:card(t,body,{right:hint});};
 const strip2=(m,ph,open)=>{const t=m.nov?'Ativos acima da idade de renovação':'Ativos que passaram da idade de menor custo';
