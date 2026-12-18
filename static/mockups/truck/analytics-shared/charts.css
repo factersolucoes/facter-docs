@@ -4,7 +4,7 @@
 .chart .cu-ly{stroke:hsl(var(--foreground)/.62);stroke-width:2;stroke-linecap:round}
 .chart .cu-col{cursor:pointer}.chart .cu-col.open .cu-plan,.chart .cu-col.open .cu-sur{fill-opacity:.45}
 .chart .cu-col.dim{opacity:.4}.chart .cu-col:hover .cu-sur{fill:hsl(var(--primary-ink))}
-.chart .cu-ref{fill:none;stroke:hsl(var(--muted-foreground)/.55);stroke-width:1;stroke-dasharray:4 3}
+.chart .cu-ref{fill:none;stroke:hsl(var(--foreground)/.62);stroke-width:2;stroke-linejoin:round}
 .chart .cu-refl{font:500 11px Inter,sans-serif;fill:hsl(var(--muted-foreground))}
 .chart .cu-tv{font:500 11px Inter,sans-serif;fill:hsl(var(--muted-foreground));paint-order:stroke;stroke:hsl(var(--card));stroke-width:3px;stroke-linejoin:round}
 .chart .cu-tv.bad{fill:hsl(var(--danger-ink))}.chart .cu-tv.dim{opacity:.4}
@@ -12,5 +12,5 @@
 .cu-plank,.cu-surk{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--n3)}
 .cu-surk{background:var(--ac)}
 .lgd i.cu-lyk,.cu-lyk{display:inline-block;width:14px;height:0;border-radius:0;background:none;border-top:2px solid hsl(var(--foreground)/.62)}
-.lgd i.cu-refk,.cu-refk{display:inline-block;width:14px;height:0;border-radius:0;background:none;border-top:1px dashed hsl(var(--muted-foreground)/.7)}
+.lgd i.cu-refk,.cu-refk{display:inline-block;width:14px;height:0;border-radius:0;background:none;border-top:2px solid hsl(var(--foreground)/.62)}
 .chart .cu-tv.good{fill:hsl(var(--success-ink))}
