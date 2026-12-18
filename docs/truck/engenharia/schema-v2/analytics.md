@@ -154,7 +154,7 @@ Fatia 4.1.13, funcionalidade `analytics/part-shortages`, migration 0112. A tela 
 
 ## Custo (plano, 4.2.1 a 4.2.7)
 
-Plano de engenharia do pilar Custo, começando pelo Resumo do mockup aprovado (`static/mockups/truck/analytics-custo/`, seção R). Ainda não há código: as perguntas em aberto estão no fim desta seção e travam as fatias marcadas.
+Plano de engenharia do pilar Custo, começando pelo Resumo do mockup aprovado (`static/mockups/truck/analytics-custo/`, seção R). As perguntas de produto foram respondidas em 17/12/2026 (Decisões, no fim desta seção).
 
 ### O que o Resumo pede
 
@@ -251,18 +251,20 @@ Sem `cost.view` o pilar inteiro responde `403` com o código `COST_VIEW_REQUIRED
 - Carga: o gerador do `_load` ganha cobranças, socorro e pneus; p95 < 300 ms com o cache frio para o Resumo (este mês, 12 meses, ano) e < 200 ms para a lista do mês.
 - Demo: `db:seed-dev-history` ganha cobranças de fora e socorro, o orçamento de 2026 por mês e duas transportadoras sem custo; `analytics:rebuild` depois.
 
-### Perguntas em aberto (produto)
+### Decisões (17/12/2026, revisáveis)
 
-1. Quem lança o valor cobrado por oficina de fora e pelo socorro, e em que tela (na OS, pela oficina; ou no recebimento da nota)? É uma tela de operação nova.
-2. Pneu: o custo da vida vai para o ativo na primeira montagem (proposta) ou espalhado pelos km rodados?
-3. Socorro: a OS aberta para a quebra na estrada conta inteira como Socorro, ou só o guincho cobrado, e o conserto como Corretiva?
-4. Inspeção e reforma (`inspection`, `overhaul`) contam como planejado?
-5. Faixa de idade do grupo em "Ativos que custam mais que o grupo": 0 a 2, 3 a 5, 6 a 8 e 9 anos ou mais?
-6. Orçamento por unidade entra já, ou só o da empresa nesta fase? Com os dois, qual vale para a empresa: o cadastrado ou a soma das unidades?
-7. Transportadora sem custo: a empresa marca à mão (proposta) até o compartilhamento existir?
-8. Os links "Ver por que subiu" e "Ver os 41 ativos" levam a páginas que ainda não existem: escondemos até elas chegarem?
-9. O marcador "Não planejado sobe desde setembro": a regra é 3 meses seguidos acima do mesmo mês do ano anterior?
-10. Permissão para lançar cobrança: `cost.manage` nova, ou a de editar a OS?
+As perguntas de produto do plano, respondidas. Cada uma é **decisão, revisável**: a usuária pode mudar ao ver as telas.
+
+1. **Cobrança de fora e socorro:** lançada na OS por quem fecha o serviço de fora, não no recebimento da nota; o ERP entra depois, pelo outbox. É um campo novo de operação: mockup no `facter-docs` antes do código da tela; fatos e modelo de leitura vêm antes.
+2. **Pneu:** o custo da vida vai para o ativo na primeira montagem daquela vida. O fato (montagem e custo da vida) fica gravado, então a regra de atribuição pode mudar sem perder nada.
+3. **Socorro** é só o valor do guincho ou atendimento cobrado; o conserto da quebra é Corretiva.
+4. **Inspeção e reforma** (`inspection`, `overhaul`) são planejado.
+5. **Grupo** de "Ativos que custam mais que o grupo": tipo + faixa de idade 0 a 2, 3 a 5, 6 a 8 e 9 anos ou mais.
+6. **Orçamento** só da empresa nesta fase (sem unidade).
+7. **Transportadora sem custo:** marcada à mão, com vigência (`carrier_cost_sources`).
+8. **Links para páginas que ainda não existem** ("Ver por que subiu", "Ver os N ativos") ficam escondidos até as páginas chegarem.
+9. **Marcador "Não planejado sobe desde …":** 3 meses seguidos acima do mesmo mês do ano anterior.
+10. **Permissão para lançar cobrança:** nenhuma nova; editar a OS + `cost.view`.
 
 ## Carga e desempenho (4.1.14)
 
