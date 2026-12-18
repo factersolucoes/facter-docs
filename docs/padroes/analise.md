@@ -69,6 +69,8 @@ Antes de desenhar uma tela com dados: **leia esta página e repita o padrão.** 
   Onde já está: Ativos · fluxos, Reserva por unidade, Faltas no período, Ativos ociosos e Ativos acima da idade.
 - **Gráfico que troca de contexto por uma dimensão usa um chip de seleção na linha do título,** igual aos chips do filtro do topo ("Cavalo ⌄"), à direita do título. O menu lista as opções que a empresa tem, com a contagem que importa em cinza à direita ("23 acima") e a marca na ativa; a contagem mora no menu, não no chip. A cor de alerta fica nos dados. Dentro do cartão, o chip tem borda de 1px (a borda do tema, sem sombra), com a mesma altura e o mesmo raio dos chips do topo, e o hover em fundo cinza: no cartão branco some o contraste da faixa de filtros. No celular, o mesmo chip ao lado do título. Se o filtro do topo já escolheu a dimensão, o chip some. Onde já está: Ativos · fluxos, Idade e renovação.
 - **Linha de uma altura só:** a placa e o tipo na mesma linha, o tipo em cinza depois da placa.
+- **Custo por km de um ativo só se compara com o próprio grupo** → o ranking de ativos vem em grupos de mesmo tipo e faixa de idade, cada um com a média tracejada dele, e unidade ou transportadora se medem contra o esperado para a frota delas (a média de cada grupo pesada pelos km dela) → um rodotrem de 9 anos sempre custa mais que um cavalo de 3, e a média geral faz parecer cara quem só tem frota velha → mockup `analytics-custo` (Por ativo, unidade e transportadora).
+- **Sem orçamento ou meta cadastrada, a tela não fala deles** → a comparação passa a ser com os mesmos dias do ano anterior, o valor do fim do gráfico pinta pela direção contra o ano anterior, e o lugar da referência oferece o cadastro uma vez ("Sem orçamento cadastrado · Cadastrar em Metas e alertas") → julgar contra um número que não existe inventa a régua → mockup `analytics-custo` (resumo, sem e com orçamento).
 
 ## 3. Onde agir
 
@@ -358,3 +360,37 @@ Valem as regras de [Copy](./copy.md), com atenção a estas:
    8. o título de cada gráfico é o nome do indicador, sem verbo, número ou período, e a conclusão, quando existe, está numa pílula que bate com os pontos.
 4. **Trava antes de subir:** `npm run check:mockups` (e o gancho de pre-push do `facter-docs`) recusa ponto e vírgula, travessão, link genérico, palavra de sistema ("registros", "poucos casos", "alta confiança"), "puxado por" e frase que começa pelo período sem o indicador. O resto da lista acima é revisão de quem desenha.
 5. **Tela de que a pessoa não gostou** ganha duas direções em mockup antes de qualquer remendo.
+
+## 13. Antes de mostrar uma página de pilar
+
+Lista curta para passar em **cada estado** de um resumo ou página de pilar. O detalhe está nas seções indicadas.
+
+**Fluxo**
+- Resumo: uma pergunta por linha, um número grande e leve com sujeito, período e comparação ([§4](#4-número-grande-indicador)). Cada bloco leva à página dele, e o link diz o destino.
+- Profundidade por perguntas guiadas. A camada mais funda é a mais simples: uma frase que responde, uma lista, linhas que levam aonde se age ([§2](#2-aprofundar-sem-se-perder)).
+- Clicar num mês de linha mostra a lista do mês embaixo, no padrão das Paradas ([§2](#2-aprofundar-sem-se-perder)).
+- Cartão = 5 primeiros em lista de barras + "Ver as N …" (N segue os filtros). A página inteira: título só na barra do topo, chips numa linha, Exportar planilha à direita, números à direita com barra fina e seta da ordem, coluna some quando o filtro deixa um valor só, scroll infinito com "Carregando mais …", cartões no celular.
+- Linhas levam à Ficha do ativo ou à OS.
+
+**Números**
+- Porcentagem → p.p., valor → %, contagem pequena → a própria unidade. Cor pelo significado do indicador. Sem comparação dentro de ±5% ou com base pequena ([§5](#5-comparações-qual-usar), [§6](#6-bom-e-ruim-cor-de-tom)).
+- Comparação curta com a referência no tooltip. Título e detalhe com a mesma comparação. Partes somam o todo ou "Outros". O mesmo número com o mesmo valor em toda tela ([§12](#12-antes-de-mostrar-uma-tela-de-dados)).
+- Base pequena: "Só N … até agora" com o triângulo âmbar ([§3](#3-onde-agir)).
+- Vocabulário de gestão, uma palavra por conceito em cartão, lista, Ficha e planilha ([§11](#11-texto-em-tela-de-dados)).
+
+**Gráficos e tabelas**
+- Linha mensal no padrão do `YoYLineChart`: mês aberto tracejado e vazado, valor do fim só na série principal e pela direção, Meta à esquerda, domínio justo ([§2](#2-aprofundar-sem-se-perder), [§7](#7-gráficos)).
+- Parte de um todo → primário (categorias de custo com a cor fixa). Contribuição para uma distância → perigo ou sucesso. Violeta só no insight.
+- Nada de lista simples: ranking vira lista de barras, grupos que não se comparam ficam separados, a referência aparece ([§2](#2-aprofundar-sem-se-perder), seis pontos).
+
+**Filtros e estados**
+- Menu de filtro só com opções que têm dado, contagem à direita. Sem resultado: canvas pontilhado, ilha de 580 px e cartões de escolha com prévia. Mês que começou hoje: um cartão "Mês passado inteiro".
+- Todo estado: carregando, vazio, sem resultado, sem permissão (diz uma vez o que está escondido), poucos casos, erro, celular, escuro.
+
+**Visual e texto**
+- Ilhas suaves no fundo cinza, sem borda nítida em tudo, neutros na maior parte, primário em três níveis, botões cheio, suave ou texto. Sem barra lateral colorida, sem degradê.
+- [Copy](./copy.md): benefício primeiro, sem travessão, sem "X, não Y", palavra que importa primeiro, nada que a tela já mostra.
+
+**Planilha e processo**
+- XLSX com os filtros na primeira linha e a aba "Como ler", na ordem da tela ([§10](#10-relatórios)).
+- "E se não der?" em cada estado, comparar com o pilar já aprovado, números coerentes com a demonstração.

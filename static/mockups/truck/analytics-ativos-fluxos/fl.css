@@ -1427,3 +1427,6 @@ html.navm .page{display:none}
 .nrw.n1 .nrcl{grid-area:l}.nrw.n1 .nrcs{grid-area:s;min-height:0}.nrw.n1 .nrcv{grid-area:v}.nrw.n1 .nrcm{grid-area:m}
 .nores.nrcanvas:not(.ph) .nrw.n1 .spk{grid-area:k;justify-self:end;margin:0 0 2px}
 .nores.nrcanvas:not(.ph) .nrw.n1 .nrcgo{grid-area:g;position:static;align-self:end}
+
+/* the insight sentence is text in the bar, not the chart tooltip .tt above */
+.sgt b.tt{position:static;z-index:auto;min-width:0;max-width:none;padding:0;border-radius:0;background:none;box-shadow:none;font:400 14px/20px Inter,system-ui,sans-serif;pointer-events:auto}
