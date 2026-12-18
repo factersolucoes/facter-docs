@@ -6,17 +6,17 @@ const H=window.HUBX,{labelW,annMark,annFO}=H;
 const MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 /* o: {base, top (totals), prev, prevOpen, open, openNote, ref, refLabel, sel, max, ticks, fmt(tick, phone), names,
    prevTitle(i, v), pin: {i, t}, tip: {i, title, lines}, w, h} */
-const stackCols=o=>{const W=o.w||1120,Hh=o.h||240,ph=W<600,pl=ph?32:56,pt=o.pin&&!ph?44:12,pb=26,pr=8,cw=(W-pl-pr)/12,bw=Math.min(40,cw*.56),y=v=>pt+(Hh-pt-pb)*(1-v/o.max);
+const stackCols=o=>{const W=o.w||1120,Hh=o.h||240,ph=W<600,pl=ph?32:56,pt=o.pin&&!ph?44:12,pb=o.openNote&&!ph?40:26,pr=8,cw=(W-pl-pr)/12,bw=Math.min(40,cw*.56),y=v=>pt+(Hh-pt-pb)*(1-v/o.max);
   let g='';o.ticks.forEach(t=>g+=`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}"/><text class="ax tk" x="${ph?pl-6:0}" y="${y(t)+4}" text-anchor="${ph?'end':'start'}">${o.fmt(t,ph)}</text>`);
   if(o.sel!=null)g+=`<rect class="mband sel" x="${pl+cw*o.sel}" width="${cw}" y="${pt-8}" height="${Hh-pb-pt+8}" rx="8"/>`;
   MES.forEach((m,i)=>{const x0=pl+cw*i+(cw-bw)/2,open=i===o.open,dim=o.sel!=null&&o.sel!==i,b=o.base[i],t=o.top[i];
     g+=`<g class="cu-col ${open?'open':''} ${dim?'dim':''}" role="button" aria-label="${o.names?o.names[i]:m}"><rect class="cu-plan" x="${x0}" y="${y(b)}" width="${bw}" height="${y(0)-y(b)}"/><rect class="cu-sur" x="${x0}" y="${y(t)}" width="${bw}" height="${y(b)-y(t)-1}" rx="4"/>`;
     if(o.prev){const ly=open&&o.prevOpen!=null?o.prevOpen:o.prev[i];g+=`<line class="cu-ly" x1="${x0-4}" x2="${x0+bw+4}" y1="${y(ly)}" y2="${y(ly)}">${o.prevTitle?`<title>${o.prevTitle(i,ly)}</title>`:''}</line>`;}
     g+='</g>';
-    if(open&&o.openNote&&!ph)g+=`<text class="ax tk cu-note" x="${x0+bw+4}" y="${y(Math.max(t,o.ref?o.ref[i]:0))-10}" text-anchor="end">${o.openNote}</text>`;
-    if(!ph||i%3===0)g+=`<text class="ax tk" x="${x0+bw/2}" y="${Hh-8}" text-anchor="middle">${ph?m[0]:m}</text>`;});
+    if(open&&o.openNote&&!ph)g+=`<text class="ax tk cu-note" x="${Math.min(x0+bw/2,W-34)}" y="${Hh-8}" text-anchor="middle">${o.openNote}</text>`;
+    if(!ph||i%3===0)g+=`<text class="ax tk" x="${x0+bw/2}" y="${Hh-pb+18}" text-anchor="middle">${ph?m[0]:m}</text>`;});
   if(o.ref){const d=o.ref.map((v,i)=>`${i?'L':'M'}${(pl+cw*i).toFixed(1)} ${y(v).toFixed(1)} L${(pl+cw*(i+1)).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
-    g+=`<path class="goal cu-ref" d="${d}"/>${ph?'':`<text class="gl" x="${pl+6}" y="${y(o.ref[0])-6}">${o.refLabel||''}</text>`}`;}
+    g+=`<path class="goal cu-ref" d="${d}"/>${o.refLabel?`<text class="gl" x="${pl+6}" y="${y(o.ref[0])-6}">${o.refLabel}</text>`:''}`;}
   if(o.pin&&!ph){const i=o.pin.i,px=pl+cw*(i+.5),py=y(o.top[i])-4,t=o.pin.t,w=Math.ceil(labelW(t,6.9))+44,lx=Math.max(pl+8,px-w-40),ly=4;
     g+=annMark(t,`<line class="annl" pathLength="1" x1="${px}" y1="${py}" x2="${lx+w}" y2="${ly+14}"/><circle class="annp" cx="${px}" cy="${py}" r="4"/>`,annFO(lx,ly,w,t,'end'),lx+w,ly+14);}
   if(o.tip){const i=o.tip.i,cx=pl+cw*(i+.5),ty=y(o.top[i]),left=cx>W/2;g+=`<foreignObject x="${left?cx-cw/2-256:cx+cw/2+8}" y="${ty}" width="248" height="${24+o.tip.lines.length*22}"><div class="ttip"><b>${o.tip.title}</b>${o.tip.lines.map(l=>`<span>${l}</span>`).join('')}</div></foreignObject>`;}
