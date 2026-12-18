@@ -36,7 +36,7 @@ const cuev=()=>({pil:'Custo',t:'Custo evitável',per:'1 a 17 dez',states:ST,
 /* 2 · Variação do custo por km */
 const STEPS={preco:['Preço por categoria',[['Peças','Lona e pastilha de freio 11% mais caras','+R$ 0,04'],['Mão de obra','Hora da equipe 7% mais cara desde abril','+R$ 0,02'],['Pneus','Pneu novo 6% mais caro','+R$ 0,02']]],
   uso:['Uso por categoria',[['Pneus','64 pneus a mais na chuva','+R$ 0,03'],['Peças','Mais trocas de lona por km','+R$ 0,02'],['Socorro','31 chamados a mais','+R$ 0,02']]],
-  frota:['Frota e km por categoria',[['Peças','Ativos com 8 anos ou mais trocam mais peças','+R$ 0,03'],['Mão de obra','Mais horas nos ativos mais velhos','+R$ 0,01'],['Pneus','Mais recapagem nos rodotrens antigos','+R$ 0,01']]]};
+  frota:['Frota e km por categoria',[['Peças','Ativos com 9 anos ou mais trocam mais peças','+R$ 0,03'],['Mão de obra','Mais horas nos ativos mais velhos','+R$ 0,01'],['Pneus','Mais recapagem nos rodotrens antigos','+R$ 0,01']]]};
 const step=k=>({list:{t:STEPS[k][0],r:'por km',rows:STEPS[k][1],more:'Ver as 5 categorias'}});
 const CH_KM={t:'Custo por km por mês',ctls:['6 meses'],minis:[['Novembro','R$ 3,45','bad','+13%'],['Dez até o dia 17','R$ 3,53','bad','+17%']],
   line:{label:'Custo por km por mês, 2026 e 2025',cats:['Jun','Jul','Ago','Set','Out','Nov'],a:[2.83,2.82,2.85,3.13,3.30,3.45],b:[2.81,2.79,2.84,2.96,3.02,3.04],min:2.6,max:3.6,ticks:[[2.6,'R$ 2,6'],[3.1,'R$ 3,1'],[3.6,'R$ 3,6']],fill:'between',tap:5,bubble:'R$ 3,45 · +13%',bw:104},lg:LG(['2026'],['2025','b'])};
@@ -49,9 +49,9 @@ const cuqm=()=>({pil:'Custo',t:'Ativos acima do grupo',per:PER,states:ST,
     {l:'A mais no ano',ic:'currency-circle-dollar',v:'R$ 1,80',u:'mi',c:'sobre a média do grupo',tone:'bad'},
     {l:'Há 6 meses',ic:'calendar-blank',v:'27',u:'de 41',c:'acima do grupo todo mês',p:'66% dos 41',tone:'wn'},
     {l:'Parte do custo',ic:'chart-bar',v:'31%',c:'em 12% dos ativos',tone:'m'}],
-  chart:{t:'A mais por tipo e idade',ctls:['Valor'],minis:[['Rodotrem de 8 anos ou mais','R$ 0,68 mi','bad','38% do total'],['Peças','R$ 0,74 mi']],
-    hbar:{label:'Custo a mais que o grupo por tipo e idade',max:0.68,tap:0,bubble:'14 ativos',rows:[['Rodotrem de 8 anos ou mais',0.68,'R$ 0,68 mi','on'],['Cavalo de 8 anos ou mais',0.52,'R$ 0,52 mi','on'],['Bitrem de 5 a 7 anos',0.28,'R$ 0,28 mi','on'],['Cavalo de 5 a 7 anos',0.20,'R$ 0,20 mi','on'],['Carreta de 8 anos ou mais',0.12,'R$ 0,12 mi','on']]}},
-  list:{t:'Ativos que mais custam a mais',r:'no ano',rows:[['RDN4A10','Cavalo de 8 anos ou mais','R$ 121 mil','R$ 4,22 por km'],['RVD4A21','Rodotrem de 8 anos ou mais','R$ 117 mil','R$ 4,41 por km'],['TLS2A80','Cavalo de 8 anos ou mais','R$ 111 mil','R$ 4,30 por km']],more:'Ver os 41 ativos'}});
+  chart:{t:'Custo a mais que o grupo',ctls:['Valor'],minis:[['Rodotrem com 9 anos ou mais','R$ 0,68 mi','bad','38% do total'],['Peças','R$ 0,74 mi']],
+    hbar:{label:'Custo a mais que o grupo por tipo e idade',max:0.68,tap:0,bubble:'14 ativos',rows:[['Rodotrem com 9 anos ou mais',0.68,'R$ 0,68 mi','on'],['Cavalo com 9 anos ou mais',0.52,'R$ 0,52 mi','on'],['Bitrem de 6 a 8 anos',0.28,'R$ 0,28 mi','on'],['Cavalo de 6 a 8 anos',0.20,'R$ 0,20 mi','on'],['Carreta com 9 anos ou mais',0.12,'R$ 0,12 mi','on']]}},
+  list:{t:'Ativos que mais custam a mais',r:'a mais no ano',rows:[['RDN4A10','Cavalo com 9 anos ou mais','R$ 121 mil'],['RVD4A21','Rodotrem com 9 anos ou mais','R$ 117 mil'],['TLS2A80','Cavalo com 9 anos ou mais','R$ 111 mil']],more:'Ver os 41 ativos'}});
 /* 4 · Ponto de troca */
 const VDK=on=>[{l:'Trocar',v:'15',s:'R$ 560 mil',tone:'dg',on:on==='t'},{l:'Rever',v:'8',s:'R$ 180 mil',tone:'wn',on:on==='r'},{l:'Manter',v:'645',s:'no menor custo',tone:'ok',on:on==='m'}];
 const ECO0={t:'Economia estimada com a troca',minis:[['5 primeiros','R$ 289 mil','ok','52%'],['Todos os 15','R$ 560 mil']],
