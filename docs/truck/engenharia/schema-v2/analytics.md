@@ -186,13 +186,16 @@ Plano de engenharia do pilar Custo, começando pelo Resumo do mockup aprovado (`
 | Evitável: pane com aviso aberto | Nada liga o socorro ao checklist reprovado ou à preventiva | **Falta** (já dito no mockup); fica fora nesta fase |
 | Transportadora sem custo | Nada; hoje todo custo é o das OS desta organização | **Falta.** Proposta abaixo |
 
-**Regra de classe (uma função só, pura, com teste):** um valor é **planejado** quando a OS é `preventive`, `inspection` ou `overhaul` e o serviço não é retrabalho; o resto é **não planejado**, com o tipo na ordem `rework` (serviço com `rework_of_id`), `roadside` (OS aberta para uma parada na estrada, inclusive o socorro cobrado) e `corrective`. As partes somam o total do mês.
+**Regra de classe (uma função só, pura, com teste: `classifyCost`, em `analytics/facts/domain/cost-class.ts`):** na ordem, o socorro cobrado é **não planejado** `roadside` (decisão 3: o conserto da quebra é Corretiva); o serviço com `rework_of_id` é **não planejado** `rework`, evitável por retrabalho, mesmo numa OS preventiva; a vida do pneu e todo valor de OS `preventive`, `inspection` ou `overhaul` são **planejado** (decisão 4); o resto é **não planejado** `corrective`, evitável quando uma preventiva do sistema do serviço estava vencida ou adiada no início da parada da OS (o mesmo juízo da falha, `preventiveOverdueAt`). As partes somam o total do mês.
 
 **Tabela nova de fato (histórico, só insert, correção por estorno):**
 
 | Tabela | Chave | O que guarda |
 | --- | --- | --- |
-| `work_order_charges` | `id`; único `(org_id, idempotency_key)` | O que alguém de fora cobrou numa OS: `kind` (`external_service`, `roadside`), fornecedor ou oficina (FK), documento, `amount numeric(14,2)` + `currency`, `charged_on date`, autor; `reverses_id` para o estorno (o par soma zero, check). Evento `work_order.charge_recorded` no outbox |
+| `work_order_charges` (migration 0120) | `id`; FK `(org_id, work_order_id, vehicle_id)` para a frente da OS | O que alguém de fora cobrou numa OS: `kind` (`external_service`, `roadside`), fornecedor ou oficina (FK, no máximo um), documento, `amount numeric(14,2)` + `currency`, `charged_at` (relógio do servidor), autor; `reverses_id` para o estorno: o valor só é negativo no estorno (check), o estorno repete OS, veículo, tipo e moeda com o valor oposto (gatilho `WORK_ORDER_CHARGE_REVERSAL_MISMATCH`) e cada cobrança tem no máximo um (índice único). A repetição do pedido é barrada pelo `Idempotency-Key` da plataforma. A aplicação só tem `select, insert`. Evento `work_order.charge_recorded` no outbox |
+| `carrier_cost_sources` (migration 0120) | `(org_id, carrier_id)`, `daterange`, `version` (ADR-026) | De onde vem o custo dos ativos da transportadora: `this_org` (padrão, sem linha) ou `none`. Mesmo desenho de `partner_commitments` (exclusão por período, `goal_period_guard`) |
+
+A montagem de pneu passa a publicar `serialized_item.installed` por gatilho em `serialized_item_events` (como `stock_movement.recorded`), para o dia do ativo ser recalculado. O custo da vida é lido na porta `StockFacts.tireLifeCosts`: a vida começa na compra (`acquisition_cost`) e de novo em cada `retreaded` (o `cost` do evento); a primeira montagem depois desse começo leva o valor; vida sem custo conhecido fica fora.
 
 ### Modelo de leitura
 
@@ -202,9 +205,16 @@ Mesmo motor de fatos (ADR-025): o consumidor marca os dias de placa tocados (mov
 | --- | --- | --- |
 | `asset_day_costs` | único `(org_id, vehicle_id, day, work_order_id, work_order_service_id, category)` com `nulls not distinct` | Cada valor do dia por OS e serviço (serviço nulo para cobrança da OS inteira): `category` (`parts`, `labor`, `tires`, `external`, `roadside`), `class` (`planned`, `unplanned`), `unplanned_kind`, `avoidable_cause` (`preventive_overdue`, `rework`, nulo), o retrato do dia (tipo, unidade, transportadora, oficina, ano) e `amount`. Refeito com o dia |
 | `cost_month_rollup` | único `(org_id, month, base_id, carrier_id, workshop_id, asset_type, class, unplanned_kind, category, currency)` com `nulls not distinct` | Os dias somados por mês e corte, para o Resumo ler 24 meses em poucas linhas; as pontas do período vêm de `asset_day_costs` |
-| `work_order_cost_months` | único `(org_id, month, work_order_id, vehicle_id)`; índice `(org_id, month, class, amount desc, work_order_id)` | O valor de cada OS num mês, com o tipo não planejado e o retrato, para a lista do mês sair ordenada do índice, sem sort |
+| `work_order_cost_months` | único `(org_id, month, work_order_id, vehicle_id, class, unplanned_kind, asset_type, base_id, carrier_id, workshop_id, currency)` com `nulls not distinct`; índice `(org_id, month, class, amount desc, work_order_id)` | O valor de cada OS num mês por tipo não planejado e corte (uma OS com conserto e socorro tem duas linhas, para os chips por tipo somarem), com o evitável e o primeiro dia, para a lista do mês sair ordenada do índice, sem sort |
 
 `asset_day_facts.cost_parts` e `cost_labor` continuam como estão e passam a ser a soma de `asset_day_costs` daquelas categorias (invariante novo, KPI-6, testado no `value-assurance`); a Ficha passa a ler o total de todas as categorias, para o custo por km ser o mesmo nas duas telas. O custo por veículo no mês para "Ativos que custam mais que o grupo" vem de `asset_month_facts` com uma coluna nova `cost_other` (pneus, fora e socorro).
+
+### Feito (4.2.2 e 4.2.3, 17/12/2026)
+
+- **Fatos:** migration 0120; `POST /work-orders/:id/charges` (`work_order.finish` na rota e `cost.view` no caso de uso, `Idempotency-Key`; o veículo é o da OS ou o informado quando ela tem várias; socorro só em OS aberta por parada na estrada, `breakdown`, `accident` ou `tire`; OS cancelada recusa) e `POST /work-orders/:id/charges/:chargeId/reverse`. Erros: `WORK_ORDER_CHARGE_INVALID_AMOUNT`, `…_NOT_ROADSIDE`, `…_VEHICLE_REQUIRED`, `…_VEHICLE_NOT_IN_ORDER`, `…_PARTNER_NOT_FOUND`, `…_NOT_FOUND`, `…_ALREADY_REVERSED` (409, inclusive quando duas pessoas estornam juntas). `POST /carriers/:id/cost-source` (`indicator.goal_manage`) e o `costSource` de cada transportadora no quadro de Metas. As portas de mão de obra e serviço trazem a OS, o serviço e o retrabalho.
+- **Modelo de leitura:** migration 0121 (`asset_day_costs`, `cost_month_rollup`, `work_order_cost_months`, `cost_other` em `asset_day_facts`, `fleet_day_rollup` e `asset_month_facts`). O motor grava os valores do dia junto com o dia e refaz os meses tocados (`rebuildCostMonths`). Os dias já calculados ganham os custos com `pnpm analytics:rebuild`.
+- **Testes:** `cost-class.spec.ts` e `vehicle-day.spec.ts` (classe e soma do dia), `cost-facts.http.spec.ts` (frota conhecida com socorro, serviço de fora estornado e as duas vidas de um pneu; eventos = rebuild; RLS; restrições), `work-order-charges.http.spec.ts` (comando, permissão, idempotência, concorrência, restrições do estorno), `value-assurance` (KPI-6), testes de plano das consultas novas.
+- **Falta:** a tela de lançar a cobrança (mockup antes), a Ficha ler o total com `cost_other`, as leituras do Resumo (4.2.4 em diante) e o gerador de demo e de carga.
 
 ### Orçamento (Metas e alertas)
 
