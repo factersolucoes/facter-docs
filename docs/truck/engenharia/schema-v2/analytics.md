@@ -152,6 +152,118 @@ Fatia 4.1.13, funcionalidade `analytics/part-shortages`, migration 0112. A tela 
 - **Testes:** `part-shortages.http.spec.ts` (números exatos, filtros, cursor, sem `cost.view`, escopo de base, outra organização, ficha), `facts.http.spec.ts` (pausa → `asset_day_part_waits` e `part_wait_parts`, estoque pelo evento e pelo rebuild, KPI-5), `part-shortages.query-plans.spec.ts` e `part-shortages.performance.spec.ts` (700 ativos em 12 meses, p95 < 300 ms com o cache frio).
 - **Demo local:** `pnpm db:seed-dev-shortages` (só banco local, idempotente) e depois `pnpm analytics:rebuild`.
 
+## Custo (plano, 4.2.1 a 4.2.7)
+
+Plano de engenharia do pilar Custo, começando pelo Resumo do mockup aprovado (`static/mockups/truck/analytics-custo/`, seção R). Ainda não há código: as perguntas em aberto estão no fim desta seção e travam as fatias marcadas.
+
+### O que o Resumo pede
+
+| Bloco | Número | Regra |
+| --- | --- | --- |
+| Número grande | Gasto com manutenção no período | Peças + mão de obra + pneus + serviços de fora + socorro, o que o dono paga; comparado com os mesmos dias de um ano antes (`comparisonRange`, igual a Ativos) |
+| Frase do número | Onde o ano deve fechar | Faixa da previsão (abaixo) e, com orçamento, a distância em % para ele |
+| Ao lado | Orçamento do ano ou o ano anterior | Com orçamento: o do ano, quanto sobra para os dias que faltam e quanto o gasto está acima ou abaixo do previsto até hoje (meses inteiros + o mês aberto pelos dias). Sem orçamento: o ano anterior no mesmo período e como ele fechou |
+| Segunda linha | Custo de manutenção por km | Gasto ÷ km do mesmo recorte (`fleet_day_rollup`), contra o ano anterior; km rodados como contexto |
+| Segunda linha | Ativos que custam mais que o grupo | Custo por km 20% ou mais acima da média do mesmo tipo e faixa de idade; quantos de quantos e o valor a mais que a média do grupo |
+| Gráfico | Gasto por mês | 12 meses, cada mês em planejado e não planejado; a referência de cada mês é o orçamento do mês quando existe, senão o mesmo mês do ano anterior; o mês aberto compara os mesmos dias |
+| Clique no mês | OS não planejadas do mês | Total, contagem de OS, chips por tipo (Corretiva, Socorro, Retrabalho) com o valor, a mais cara primeiro, cursor |
+| Aviso embaixo do gráfico | Evitável do mês | Soma das OS não planejadas com uma causa evitável (abaixo), leva à página O que era evitável |
+| Filtros | Período, unidade, tipo | Os mesmos de Ativos, com as contagens e as saídas do corte vazio; "Sem o custo de N transportadoras" quando alguma fica de fora (abaixo) |
+
+### Fatos: o que já está gravado e o que falta
+
+| Fato | Onde está | Situação |
+| --- | --- | --- |
+| Peças | `stock_movements` das requisições da OS (entregue − devolvido), `unit_cost` congelado na movimentação; `StockFacts.partCosts` já traz a OS | Gravado. Vai para o dia da movimentação |
+| Mão de obra | `work_sessions.labor_cost` com `hourly_cost` congelado do cargo na data (ADR-009); `MaintenanceFacts.laborCosts` | Gravado. Vai para o dia em que a sessão termina. Falta trazer a OS e o serviço da sessão na porta (hoje só veículo e valor) |
+| Serviço de fora (oficina parceira) | Nada | **Falta.** Valor cobrado por OS (ADR-011, decisão 5: o dono usa o valor cobrado). Proposta: `work_order_charges` (abaixo), lançado na OS por quem tem `cost.manage` (ou permissão nova) |
+| Socorro | Nada. A quebra na estrada é reconhecida pelo motivo da parada (`breakdown`, `accident`, `tire`) | **Falta.** Mesmo `work_order_charges` com `kind = 'roadside'`, ligado à OS da parada |
+| Pneus | `serialized_items.acquisition_cost` na entrada e `tire_retread_batch_items.cost` na volta da recapagem; a montagem (`serialized_item_events.installed`) não leva OS nem custo | **Falta atribuir ao ativo.** Proposta: o custo da vida do pneu (compra na vida 0, recapagem nas outras) vai para o ativo no dia da primeira montagem daquela vida; pneu que sai por requisição da OS já está em Peças e não conta duas vezes |
+| Planejado × não planejado | Tipo da OS (`preventive`, `inspection`, `overhaul`, `corrective`, `emergency`), serviço de retrabalho (`work_order_services.rework_of_id`), parada na estrada | Gravado. Regra abaixo |
+| Evitável: corretiva depois de preventiva vencida | `asset_day_failures.preventive_overdue` (migration 0115), por OS e sistema | Gravado. O custo é o dos serviços daquele sistema naquela OS |
+| Evitável: retrabalho | `rework_of_id` e a falha que voltou da 0115 (mesmo sistema no mesmo ativo depois do conserto) | Gravado. O custo é o do serviço refeito |
+| Evitável: garantia não acionada | `serialized_items.warranty_until`; troca do item (`removed`, `scrapped`) sem OS | **Falta:** o evento de garantia acionada e o vínculo da troca com a OS. Até lá a causa fica fora, com a linha apagada que diz quando entra |
+| Evitável: pane com aviso aberto | Nada liga o socorro ao checklist reprovado ou à preventiva | **Falta** (já dito no mockup); fica fora nesta fase |
+| Transportadora sem custo | Nada; hoje todo custo é o das OS desta organização | **Falta.** Proposta abaixo |
+
+**Regra de classe (uma função só, pura, com teste):** um valor é **planejado** quando a OS é `preventive`, `inspection` ou `overhaul` e o serviço não é retrabalho; o resto é **não planejado**, com o tipo na ordem `rework` (serviço com `rework_of_id`), `roadside` (OS aberta para uma parada na estrada, inclusive o socorro cobrado) e `corrective`. As partes somam o total do mês.
+
+**Tabela nova de fato (histórico, só insert, correção por estorno):**
+
+| Tabela | Chave | O que guarda |
+| --- | --- | --- |
+| `work_order_charges` | `id`; único `(org_id, idempotency_key)` | O que alguém de fora cobrou numa OS: `kind` (`external_service`, `roadside`), fornecedor ou oficina (FK), documento, `amount numeric(14,2)` + `currency`, `charged_on date`, autor; `reverses_id` para o estorno (o par soma zero, check). Evento `work_order.charge_recorded` no outbox |
+
+### Modelo de leitura
+
+Mesmo motor de fatos (ADR-025): o consumidor marca os dias de placa tocados (movimentação, sessão, cobrança, montagem de pneu, mudança de classe da OS) e o drain recalcula. Nada de varredura na requisição.
+
+| Tabela | Chave | O que guarda |
+| --- | --- | --- |
+| `asset_day_costs` | único `(org_id, vehicle_id, day, work_order_id, work_order_service_id, category)` com `nulls not distinct` | Cada valor do dia por OS e serviço (serviço nulo para cobrança da OS inteira): `category` (`parts`, `labor`, `tires`, `external`, `roadside`), `class` (`planned`, `unplanned`), `unplanned_kind`, `avoidable_cause` (`preventive_overdue`, `rework`, nulo), o retrato do dia (tipo, unidade, transportadora, oficina, ano) e `amount`. Refeito com o dia |
+| `cost_month_rollup` | único `(org_id, month, base_id, carrier_id, workshop_id, asset_type, class, unplanned_kind, category, currency)` com `nulls not distinct` | Os dias somados por mês e corte, para o Resumo ler 24 meses em poucas linhas; as pontas do período vêm de `asset_day_costs` |
+| `work_order_cost_months` | único `(org_id, month, work_order_id, vehicle_id)`; índice `(org_id, month, class, amount desc, work_order_id)` | O valor de cada OS num mês, com o tipo não planejado e o retrato, para a lista do mês sair ordenada do índice, sem sort |
+
+`asset_day_facts.cost_parts` e `cost_labor` continuam como estão e passam a ser a soma de `asset_day_costs` daquelas categorias (invariante novo, KPI-6, testado no `value-assurance`); a Ficha passa a ler o total de todas as categorias, para o custo por km ser o mesmo nas duas telas. O custo por veículo no mês para "Ativos que custam mais que o grupo" vem de `asset_month_facts` com uma coluna nova `cost_other` (pneus, fora e socorro).
+
+### Orçamento (Metas e alertas)
+
+Segue o ADR-026 (vigência, só insert e fechamento, `version`):
+
+| Tabela | Dono do período | Vigência | O que guarda |
+| --- | --- | --- | --- |
+| `cost_budgets` | `(org_id, year, base_key)` | `tstzrange` | O orçamento de um ano em 12 valores mensais (`months numeric(14,2)[]`, check de 12 posições e nenhum negativo) com `currency`; `base_id` opcional (FK composta), `base_key` gerada como em `partner_commitments` |
+
+- Escrever: `PUT /analytics/goals/budgets/:year` (`indicator.goal_manage` e `cost.view`, `Idempotency-Key`, `version` lida; fecha o período aberto e insere o novo na mesma transação). Ler: `GET /analytics/goals/budgets?year` (`cost.view`). Histórico de quem mudou e quando fica visível.
+- O Resumo usa o orçamento vigente no fim do período. Leitor de uma unidade só vê orçamento quando existe o da unidade dele; senão compara com o ano anterior.
+- A tela de cadastro no Metas e alertas precisa de mockup antes do código.
+
+### Previsão do fim do ano
+
+Simples e explicável, uma função pura com teste:
+
+- **No ritmo recente:** gasto até hoje + média por dia dos últimos 90 dias × dias que faltam.
+- **Como no ano anterior:** gasto até hoje + o que o ano anterior gastou nos dias que faltam × (gasto do ano até hoje ÷ o mesmo período do ano anterior).
+- A faixa vai da menor à maior das duas, arredondada a 0,1 mi (ou a 10 mil abaixo de 1 mi). Sem ano anterior, só o ritmo recente, valor único. Menos de 60 dias de custo no ano: sem previsão, a frase some.
+- Com orçamento: a distância em % de cada ponta da faixa para ele ("1% a 4% acima do orçamento").
+
+### Transportadoras sem custo
+
+Hoje o custo vem só das OS desta organização. A transportadora que mantém a frota fora (e, depois, a que não concede o nível "valores cobrados" pelo ADR-011) deixa os ativos dela com custo zero, o que puxa o custo por km para baixo. Proposta: uma política por transportadora com vigência, `carrier_cost_sources` (`(org_id, carrier_id)`, `daterange`, `source` = `this_org` ou `none`), padrão `this_org`. Ativos de transportadora com `none` saem do gasto **e** dos km do Resumo, e a barra de filtros diz "Sem o custo de N transportadoras" com os nomes no tooltip. Quando o compartilhamento existir, a concessão com nível `billed` ou `full` passa a valer como fonte.
+
+### API
+
+| Rota | Permissão | O que devolve |
+| --- | --- | --- |
+| `GET /analytics/cost/summary?period&from&to&scope&baseId&assetType` | `indicator.view` e `cost.view` | Gasto do período e do ano anterior, como o ano anterior fechou, previsão, orçamento (anual, até hoje, sobra), custo por km e km, ativos acima do grupo, a série de 12 meses (planejado, não planejado, referência e o tipo dela), evitável do mês do fim do período, transportadoras de fora, filtros com contagem, `insights` como `{ kind, params }`, `dataAsOf` |
+| `GET /analytics/cost/unplanned?month&kind&cursor&limit` | as mesmas | A lista do mês clicado: total, OS, chips por tipo com valor, linhas por cursor (placa, serviço principal, OS, dia, transportadora, valor) |
+| `GET /analytics/cost/ways-out` | as mesmas | As saídas do corte vazio, como em Ativos, com o gasto como prévia |
+| `GET` e `PUT /analytics/goals/budgets` | acima | Orçamento |
+
+Sem `cost.view` o pilar inteiro responde `403` com o código `COST_VIEW_REQUIRED` (a tela mostra "O Custo mostra valores que você não pode ver"). Escopo B no SQL, base fora do alcance `403 BASE_OUT_OF_SCOPE`, período inválido `422 INVALID_PERIOD`, igual a Ativos. As rotas entram no `RouteAccessAudit` e no `role-matrix`.
+
+### Testes e desempenho
+
+- Integração com números feitos à mão: classe de cada valor, mês que cruza o ano, OS aberta num mês e paga no outro, estorno de cobrança, pneu montado, transportadora sem custo, orçamento que muda no meio do ano, previsão sem ano anterior e com menos de 60 dias.
+- Restrições: estorno soma zero, orçamento com 12 meses e sem sobreposição (GOAL-1, GOAL-2), `asset_day_costs` com FK para o dia.
+- `value-assurance`: categorias somam `cost_parts` + `cost_labor` do dia (KPI-6), mês = soma dos dias, eventos + drain = rebuild; `value-indicators` com Custo.
+- Plano: cada consulta nova sem seq scan e sem sort; índices na mesma migration.
+- Carga: o gerador do `_load` ganha cobranças, socorro e pneus; p95 < 300 ms com o cache frio para o Resumo (este mês, 12 meses, ano) e < 200 ms para a lista do mês.
+- Demo: `db:seed-dev-history` ganha cobranças de fora e socorro, o orçamento de 2026 por mês e duas transportadoras sem custo; `analytics:rebuild` depois.
+
+### Perguntas em aberto (produto)
+
+1. Quem lança o valor cobrado por oficina de fora e pelo socorro, e em que tela (na OS, pela oficina; ou no recebimento da nota)? É uma tela de operação nova.
+2. Pneu: o custo da vida vai para o ativo na primeira montagem (proposta) ou espalhado pelos km rodados?
+3. Socorro: a OS aberta para a quebra na estrada conta inteira como Socorro, ou só o guincho cobrado, e o conserto como Corretiva?
+4. Inspeção e reforma (`inspection`, `overhaul`) contam como planejado?
+5. Faixa de idade do grupo em "Ativos que custam mais que o grupo": 0 a 2, 3 a 5, 6 a 8 e 9 anos ou mais?
+6. Orçamento por unidade entra já, ou só o da empresa nesta fase? Com os dois, qual vale para a empresa: o cadastrado ou a soma das unidades?
+7. Transportadora sem custo: a empresa marca à mão (proposta) até o compartilhamento existir?
+8. Os links "Ver por que subiu" e "Ver os 41 ativos" levam a páginas que ainda não existem: escondemos até elas chegarem?
+9. O marcador "Não planejado sobe desde setembro": a regra é 3 meses seguidos acima do mesmo mês do ano anterior?
+10. Permissão para lançar cobrança: `cost.manage` nova, ou a de editar a OS?
+
 ## Carga e desempenho (4.1.14)
 
 Medido em 17/12/2026 num banco local separado (`facter_truck_v2_load`), com `pnpm db:seed-load`: uma organização com 700 ativos (260 cavalos, 120 caminhões, 220 semirreboques, 60 dollies, 40 reboques; 40 conjuntos rodotrem), 6 bases, 9 transportadoras, 2 oficinas, 100 mil OS em 25 meses com paradas, pausas esperando peça, sessões, requisições, movimentações de estoque e leituras de km semanais. O gerador só roda em banco local cujo nome termina em `_load` e nunca com `NODE_ENV=production`.

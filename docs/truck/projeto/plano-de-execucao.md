@@ -132,6 +132,13 @@ Saída: metas de performance atingidas e nenhum achado crítico aberto.
 | 4.1.14 | Fatia 14: endurecimento | Carga com 100 mil OS, p95 das leituras, revisão de cópia e acessos; garantia de valores (frota calculada à mão, referência minuto a minuto, consistência entre endpoints, demo de 18 meses; ver schema-v2/analytics.md) | ✅ |
 | 4.1.17 | Truck consulta as feature flags do Hub | Helper `flag()` passa a avaliar no Hub, como o facter-shop-api hub-client; autenticação Truck↔Hub | ⬜ |
 | 4.2 | Telas de gestão no notebook: filtros por frota, veículo, transportadora e período, exportação CSV; detalhe da transportadora com custo por km, paradas e OS do período dela (decidido em 27/09/2026: só com os números, mockup nessa hora) | Nunca é a tela do tablet esticada | ⬜ |
+| 4.2.1 | Analytics Custo, fatia 1: plano e decisões | [Plano do Custo](../engenharia/schema-v2/analytics.md#custo-plano-421-a-427) aprovado, perguntas de produto respondidas, invariante KPI-6 escrito | 🟡 plano escrito em 17/12/2026, aguardando as respostas |
+| 4.2.2 | Custo, fatia 2: fatos que faltam | `work_order_charges` (serviço de fora e socorro, estorno), custo da vida do pneu no ativo, a OS e o serviço na porta de mão de obra, transportadoras sem custo com vigência; a tela de operação para lançar a cobrança com mockup aprovado | ⬜ |
+| 4.2.3 | Custo, fatia 3: modelo de leitura | `asset_day_costs`, `cost_month_rollup`, `work_order_cost_months`, `asset_month_facts.cost_other`; classe planejado × não planejado e causa evitável numa função só; KPI-6 no `value-assurance`; `analytics:rebuild` | ⬜ |
+| 4.2.4 | Custo, fatia 4: orçamento | `cost_budgets` com vigência (GOAL-1, GOAL-2), `GET`/`PUT /analytics/goals/budgets`, seção no Metas e alertas com mockup aprovado | ⬜ |
+| 4.2.5 | Custo, fatia 5: Resumo (API) | `GET /analytics/cost/summary`, `/unplanned`, `/ways-out`; previsão do fim do ano; teste de plano, de acesso e de desempenho | ⬜ |
+| 4.2.6 | Custo, fatia 6: Resumo (tela) | `/analytics/cost` igual ao mockup aprovado, todos os estados (com e sem orçamento, mês clicado, dica, carregando, sem custo, sem permissão, erro, sem resultado), notebook, celular e escuro | ⬜ |
+| 4.2.7 | Custo, fatia 7: demo e carga | Demo com cobranças, socorro, pneus, orçamento de 2026 e duas transportadoras sem custo; gerador do `_load` com custos; p95 medido | ⬜ |
 | 4.3 | Rateio completo com fechamento de período | Custo por veículo inclui o compartilhado; período fechado não muda | ⬜ |
 | 4.4 | Resumo semanal por e-mail para donos e chefias | Chega toda segunda com os números da semana | ⬜ |
 | 4.5 | Playwright nas jornadas críticas | Rodando no CI | ⬜ |
