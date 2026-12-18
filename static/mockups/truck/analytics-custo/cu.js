@@ -450,14 +450,15 @@ const strip=a=>`<span class="qp-m" title="${monthsOf(a)} de 12 meses">${[...a[5]
 const rowH=(m,a,ph)=>{const av=avgOf(m,a),p=pctOf(m,a),on=m.sel===a[0];
   const tip=`Custo por km ${BRL2(a[3])} · média do grupo ${BRL2(av)}${m.near||a[3]<=av?'':` · R$ ${moneyOf(m,a)} mil a mais`}`;
   const bar=`<span class="qp-b" title="${tip}"><i class="qp-base" style="width:${(Math.min(a[3],av)/MX*100).toFixed(2)}%"></i>${a[3]>av?`<i class="qp-up ${p>=20?'hi':''}" style="left:${(av/MX*100).toFixed(2)}%;width:${((a[3]-av)/MX*100).toFixed(2)}%"></i>`:''}<em style="left:${(av/MX*100).toFixed(2)}%"></em></span>`;
-  const val=`<span class="qp-v"><b>${BRL2(a[3])}</b> por km · <b class="${p>=20?'cu-bad':''}">${p>0?'+':''}${p}%</b>${m.near?'':` · R$ ${moneyOf(m,a)} mil a mais`}</span>`;
+  const val=`<span class="qp-v"><b>${BRL2(a[3])}</b> · <b class="${p>=20?'cu-bad':''}">${p>0?'+':''}${p}%</b>${m.near?'':` · R$ ${moneyOf(m,a)} mil`}</span>`;
   const lab=`<span class="qp-l"><b>${a[0]}</b>${m.one?'':`<span class="mut">${a[1]}</span>`}</span>`;
-  const mo=`<span class="qp-mo">${strip(a)}<span class="mut">${monthsOf(a)} de 12 meses</span></span>`;
+  const mo=`<span class="qp-mo">${strip(a)}<span class="mut">${monthsOf(a)} de 12</span></span>`;
   return `<div class="qp-r ${on?'on':''} ${m.sel&&!on?'dim':''} ${ph?'cu-m':''}" role="link">${lab}${bar}${val}${mo}</div>`;};
 const rank=(m,ph)=>{const take=ph?6:10,rows=m.as.slice(0,take);
-  return `<div class="qp ${ph?'cu-m':''}">${m.gr.filter(g=>rows.some(a=>a[2]===g[0])).map(g=>`<div class="qp-g"><div class="qp-gh"><b>${g[0]}</b><span class="mut">média ${BRL2(g[4])} por km${m.near?'':` · ${g[1]} de ${g[3]} acima`}</span></div>${rows.filter(a=>a[2]===g[0]).map(a=>rowH(m,a,ph)).join('')}</div>`).join('')}</div>`;};
+  const cap=`<div class="qp-r qp-cap ${ph?'cu-m':''}" aria-hidden="true"><span class="qp-l"></span><span class="qp-b"></span><span class="qp-v">Custo por km · acima da média${m.near?'':' · a mais'}</span><span class="qp-mo">Meses acima</span></div>`;
+  return `<div class="qp ${ph?'cu-m':''}">${cap}${m.gr.filter(g=>rows.some(a=>a[2]===g[0])).map(g=>`<div class="qp-g"><div class="qp-gh"><b>${g[0]}</b><span class="mut">média ${BRL2(g[4])} por km${m.near?'':` · ${g[1]} de ${g[3]} acima`}</span></div>${rows.filter(a=>a[2]===g[0]).map(a=>rowH(m,a,ph)).join('')}</div>`).join('')}</div>`;};
 const LGD=m=>`<div class="lgd"><span><i class="qp-k0"></i>Custo por km</span><span><i class="qp-k1"></i>Acima da média do grupo</span><span><i class="qp-ka"></i>Média do grupo</span><span><i class="qp-km"></i>Mês 20% ou mais acima do grupo</span></div>`;
-const rankCard=(m,ph)=>{const t='Custo por km acima do grupo',fact=m.chronic&&!m.near?`<p class="cu-unf mut">${m.chronic}</p>`:'',hint=ph||m.near?'':`<span class="mut cu-hint">${I('cursor-click','s14')}Clique num ativo para ver o custo a mais dele</span>`;
+const rankCard=(m,ph)=>{const t='Custo por km acima do grupo',fact=m.chronic&&!m.near&&m.as.some(a=>monthsOf(a)>=6)?`<p class="cu-unf mut">${m.chronic}</p>`:'',hint=ph||m.near?'':`<span class="mut cu-hint">${I('cursor-click','s14')}Clique num ativo para ver o custo a mais dele</span>`;
   return ph?`<div class="isl p phc"><b class="ph3">${t}</b>${LGD(m)}${rank(m,1)}${fact}${covNote(m)}</div>`:card(t,LGD(m)+rank(m)+fact+covNote(m),{right:hint});};
 /* part of the whole: the group size in gray, the assets above highlighted, one scale for all groups */
 const groupsV=m=>{const mx=Math.max(...m.gr.map(g=>g[3]));return `<div class="qg">${m.gr.map(g=>`<div class="qg-r"><span class="qg-l">${g[0]}</span><span class="qg-b"><i class="qg-all" style="width:${(g[3]/mx*100).toFixed(1)}%"></i><i class="qg-on" style="width:${(g[1]/mx*100).toFixed(1)}%"></i></span><span class="qg-v"><b>${g[1]} de ${g[3]}</b> · ${MI(g[2])}</span></div>`).join('')}</div>`;};
