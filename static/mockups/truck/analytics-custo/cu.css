@@ -236,3 +236,11 @@ fx-app .fbar:has(.cu-covon){position:relative;z-index:40}
 .isl.phc .lgd{column-gap:14px;row-gap:4px}.qp.cu-m .qp-gh{flex-direction:column;align-items:flex-start;gap:2px}
 .lgd i.qp-ka{width:0;margin:0 2px 0 4px}
 .qp.cu-m .qp-r{margin:0 -8px 0 4px;grid-template-columns:minmax(0,1fr);grid-template-areas:"l" "v" "b" "m";row-gap:4px}.qp.cu-m .qp-v{text-align:left;white-space:normal}.qp.cu-m .qp-b{margin-top:4px}
+
+/* page 4 · repair or replace */
+.chart.cu-cv .cu-cvl{font-size:12px;font-weight:600;fill:hsl(var(--foreground))}.chart.cu-cv .cu-hit{fill:transparent}.chart.cu-cv .cu-hit:hover{fill:hsl(var(--muted)/.35)}
+.qp-r.qv-r{grid-template-columns:minmax(150px,200px) minmax(120px,1fr) 250px 270px}.qv-a{white-space:nowrap;color:hsl(var(--muted-foreground));font-variant-numeric:tabular-nums}.qv-a b{color:hsl(var(--foreground));font-weight:600}
+.qp.cu-m .qp-r.qv-r{grid-template-columns:minmax(0,1fr);grid-template-areas:"l" "v" "b" "m"}.qp.cu-m .qv-a{grid-area:m;white-space:normal;font-size:12.5px}
+.qg-on.cu-soft{background:hsl(var(--primary)/.38)}
+.cu-cvfew .flpka{margin-left:auto}
+.lgd i.cu-lk{display:inline-block;width:16px;height:0;border-radius:0;background:none!important;border-top:2.5px solid hsl(var(--primary));vertical-align:3px}.lgd i.cu-lk.m{border-top-color:hsl(var(--muted-foreground)/.6);border-top-width:2px}.lgd i.cu-lk.d{border-top-style:dashed}
