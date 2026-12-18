@@ -192,10 +192,18 @@ const brCard=(sel,ph)=>{const s=ST[sel],hint=ph?'':`<span class="mut cu-hint">${
   return ph?`<div class="isl p phc"><b class="ph3">Variação do custo por km</b>${brg(sel,340,220,1)}${FACT}</div><div class="isl p phc"><b class="ph3">${s.t}</b><p class="cu-lead">${s.lead} · <b class="cu-bad">${SG(s.d)}</b> por km</p>${dv(s,1)}</div>`
    :card('Variação do custo por km',brg(sel,1120,260)+FACT+`<div class="cu-step"><div class="cu-steph"><b>${s.t}</b><span class="mut">${s.lead} · <b class="cu-bad">${SG(s.d)}</b> por km</span></div>${dv(s)}</div>`,{right:hint});};
 const LG=ph=>`<div class="lgd"><span><i class="lnk ac"></i>2026</span><span><i class="lnk n2"></i>2025</span>${ph?'':`<span class="lgi">${SP}O que explica a variação</span>`}</div>`;
-/* the month line shows only the end value; each month's values live in the point's tooltip */
+/* the month line shows only the end value; each month opens the Ativos tooltip on hover or focus (tap on the phone) */
 const MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-const onlyEnd=svg=>{let i=0;return svg.replace(/<text class="pv[^"]*" x="([\d.]+)" y="([\d.]+)"[^>]*>[^<]*<\/text>/g,(t,x,y)=>{const k=i++;return k>10?t:`<circle class="pvh" cx="${x}" cy="${(+y+10).toFixed(1)}" r="12"><title>${MN[k]}: ${BRL2(S26[k])} por km, 2025: ${BRL2(S25[k])}</title></circle>`;});};
-const lineC=(w,h,ph)=>onlyEnd(lineC0(w,h,ph));
+const LH={min:2.6,max:3.6,pt:12,pb:26};
+const TT=i=>{const d=S26[i]/S25[i]-1,n=Math.abs(Math.round(d*100)),tone=Math.abs(d)<=.02?'n':d>0?'d':'s',name=i===11?'1 a 17 de dezembro':MN[i];
+  const row=(sw,l,v)=>`<div class="tt-row"><i class="tt-sw ${sw}"></i><span>${l}</span><b>${v}</b></div>`;
+  return `<div class="tt cu-tt" role="tooltip"><div class="tt-h"><span>${name}</span></div><div class="cu-verd ${tone}">${n}% ${d<0?'abaixo':'acima'} de ${i===11?'1 a 17 de dezembro':MN[i].toLowerCase()} de 2025</div><div class="tt-rows">${row('ac','2026',BRL2(S26[i]))}${row('n3','2025',BRL2(S25[i]))}</div></div>`;};
+const lineC=(w,h,ph,open)=>{const svg=lineC0(w,h,ph).replace(/<text class="pv[^"]*"[^>]*>[^<]*<\/text>/g,(t,k)=>/R\$/.test(t)?t:'');
+  const xs=[];svg.replace(/<text class="ax[^"]*" x="([\d.]+)"[^>]*>(Jan|Fev|Mar|Abr|Mai|Jun|Jul|Ago|Set|Out|Nov|Dez|J|F|M|A|S|O|N|D)<\/text>/g,(t,x)=>{xs.push(+x);return t;});
+  if(xs.length!==12)return svg;
+  const st=xs[1]-xs[0],y=v=>LH.pt+(h-LH.pt-LH.pb)*(1-(v-LH.min)/(LH.max-LH.min));
+  const zones=xs.map((x,i)=>`<div class="cu-mz ${x>w*.62?'r':''} ${open===i?'open':''}" tabindex="0" role="button" aria-label="${MN[i]}: ${BRL2(S26[i])} por km" style="left:${((x-st/2)/w*100).toFixed(2)}%;width:${(st/w*100).toFixed(2)}%"><i class="cu-pd" style="top:${(y(S26[i])/h*100).toFixed(2)}%"></i>${TT(i)}</div>`).join('');
+  return `<div class="cu-lw">${svg}${zones}</div>`;};
 const lineC0=(w,h,ph)=>annChart({endFmt:BRL2,min:2.6,max:3.6,ticks:[2.6,2.8,3.0,3.2,3.4,3.6],fy:BRL2,s26:S26,s25:S25,lower:true,noRef:1,w,h,pins:ph?[]:[{at:10,w:220,t:'<b>64</b> pneus a mais na chuva',ly:95}]});
 const REL=[['garantia','Custo · O que era evitável','R$ 266 mil do não planejado de dezembro era evitável','o uso que dava para evitar','bars'],['onde','Custo · Quem custa mais do que deveria','41 ativos custam 20% ou mais que o próprio grupo','onde a frota mais velha pesa','dotplot'],['preco','Custo · O preço que eu pago','A mesma lona de freio sai R$ 87 mais cara num fornecedor','o preço que mais subiu','kef']];
 const head=ph=>ph?`<div class="flb">${I('caret-left','s16')}<span>Custo</span></div><h1 class="flh1 ph">Para onde foi e por que subiu</h1>`:`<div class="flhd"><div class="qcr pathcr"><span class="cb">Custo</span></div><h1 class="flh1">Para onde foi e por que subiu</h1></div>`;
@@ -203,11 +211,11 @@ const EMPTY={vazio:{icon:'chart-line-up',title:'O custo por km aparece com o pri
   perm:{icon:'lock-simple',title:'O Custo mostra valores que você não pode ver',hint:'Peça a permissão "Ver custos" a quem administra a empresa'},
   erro:{icon:'cloud-x',title:'Não deu para carregar os números agora',hint:'Tente de novo em instantes, com os mesmos filtros',action:'<span class="btn">Tentar de novo</span>'}};
 const hero=()=>H.heroX({kpi:{...KPI},j:['m',`<span>${SIDE26}</span>`],side:SIDE});
-const SEL={ok:0,uso:1,frota:2};
+const SEL={ok:0,uso:1,frota:2,tip:0};
 const web=st=>{const top=`${FB2}${head(0)}`;
   if(st==='loading')return ws(`${top}<div class="isl p">${sk('35%',14)}<div style="height:12px"></div>${sk(200,44,8)}<div style="height:10px"></div>${sk('30%',14)}</div><div class="isl p">${sk(220,18)}<div style="height:16px"></div>${sk('100%',240,12)}</div><div class="isl p">${sk(260,18)}<div style="height:16px"></div>${sk('100%',220,12)}</div>`);
   if(EMPTY[st])return ws(`${top}<div class="isl tall">${FX.empty({...EMPTY[st],canvas:1})}</div>`);
-  return ws(`${top}<div class="mhero one">${hero()}</div>${brCard(SEL[st]??0)}${card('Custo de manutenção por km',LG()+lineC(1120,280),{table:true})}${relW(REL)}`);};
+  return ws(`${top}<div class="mhero one">${hero()}</div>${brCard(SEL[st]??0)}${card('Custo de manutenção por km',LG()+lineC(1120,280,0,st==='tip'?10:null),{table:true})}${relW(REL)}`);};
 const phone=st=>{const top=`${head(1)}<div class="flfcs"><span class="flfc"><span>1º de janeiro a 17 de dezembro</span></span></div>`;
   if(st==='loading')return `<div class="ph">${top}${sk('100%',120,16)}${sk('100%',240,16)}${sk('100%',200,16)}</div>`;
   if(EMPTY[st])return `<div class="ph">${top}${FX.empty(EMPTY[st])}</div>`;

@@ -107,3 +107,11 @@
 .cu-osh{display:flex;align-items:center;gap:16px}.cu-osh>b{font-size:15px;font-weight:600;margin-right:auto}
 .ph .cu-osh .btn{height:40px}
 .ph .cu-garr{font-size:14.5px}
+/* page 2 month line: one hover zone per month with the Ativos tooltip */
+.cu-lw{position:relative}.cu-lw>.chart{display:block}
+.cu-mz{position:absolute;top:0;bottom:22px;border-radius:8px;outline:none;cursor:default}
+.cu-mz:hover,.cu-mz:focus,.cu-mz.open{background:hsl(var(--muted)/.35)}
+.cu-mz .cu-pd{display:none;position:absolute;left:50%;width:10px;height:10px;border-radius:50%;background:hsl(var(--primary));box-shadow:0 0 0 2px hsl(var(--card));transform:translate(-50%,-50%)}
+.cu-mz .tt{display:none;position:absolute;top:12%;left:calc(50% + 14px);width:240px;z-index:4}
+.cu-mz.r .tt{left:auto;right:calc(50% + 14px)}
+.cu-mz:hover .tt,.cu-mz:focus .tt,.cu-mz.open .tt,.cu-mz:hover .cu-pd,.cu-mz:focus .cu-pd,.cu-mz.open .cu-pd{display:block}
