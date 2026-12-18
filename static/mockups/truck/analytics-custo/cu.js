@@ -16,11 +16,11 @@ const JUDGE=goal=>goal?MREF:[...T25.slice(0,11),T25D17];
 const OVER=(goal,i)=>T26[i]-JUDGE(goal)[i];
 const DIFF=d=>(Math.abs(d)>=0.1?MI(Math.abs(d)):MI2(Math.abs(d)));
 const split=(o={})=>H.stackCols({w:o.w,h:o.h,sel:o.sel,judge:JUDGE(o.goal),base:P26,top:T26,prev:o.goal?null:T25,prevOpen:T25D17,open:11,openNote:'até o dia 17',fmtV:v=>v.toFixed(1).replace('.',','),max:2.5,ticks:[0,0.5,1,1.5,2,2.5],names:MESN,
-  ref:o.goal?MREF:null,refLabel:['Orçamento',`${MI2(BUDGET/12)} por mês`],prevLabel:'2025',pin:o.pin?{i:8,t:'Não planejado sobe desde setembro, com a chuva'}:null,
+  ref:o.goal?MREF:null,pin:o.pin?{i:8,t:'Não planejado sobe desde setembro, com a chuva'}:null,
   fmt:(t,ph)=>ph?t.toFixed(1).replace('.',','):t?'R$ '+t.toFixed(1).replace('.',',')+' mi':'R$ 0',
   prevTitle:(i,v)=>`${i===11?'1 a 17 de dezembro de 2025':MESN[i]+' de 2025'}: ${MI2(v)}`,
   tip:o.tip!=null?{i:o.tip,title:o.tip===11?'1 a 17 de dezembro':CAP(o.tip),lines:[`Planejado ${MI2(P26[o.tip])}`,`Não planejado ${MI2(S26[o.tip])}`,`Total ${MI2(T26[o.tip])}`,`2025 ${MI2(o.tip===11?T25D17:T25[o.tip])}`,...(o.goal?[`Orçamento ${MI2(MREF[o.tip])}`]:[]),`${DIFF(OVER(o.goal,o.tip))} ${OVER(o.goal,o.tip)>0?'acima':'abaixo'} ${o.goal?'do orçamento':'de 2025'}`]}:null});
-const LGD=(goal,ph)=>`<div class="lgd"><span><i class="cu-surk"></i>Não planejado</span><span><i class="cu-plank"></i>Planejado</span>${goal?(ph?'':'<span><i class="cu-refk"></i>Orçamento</span>'):'<span><i class="cu-lyk"></i>2025</span>'}${ph?'':`<span class="lgi">${SP}O que explica a variação</span>`}</div>`;
+const LGD=(goal,ph)=>`<div class="lgd"><span><i class="cu-surk"></i>Não planejado</span><span><i class="cu-plank"></i>Planejado</span>${goal?`<span><i class="cu-refk"></i>Orçamento ${MI2(BUDGET/12)} por mês</span>`:'<span><i class="cu-lyk"></i>2025 no mesmo mês</span>'}${ph?'':`<span class="lgi">${SP}O que explica a variação</span>`}</div>`;
 const T_MES='Gasto com manutenção por mês';
 const CAPL=(goal,ph)=>{const n=MES.slice(0,11).filter((m,i)=>OVER(goal,i)>0).length,y=T26.reduce((a,v,i)=>a+OVER(goal,i),0);return `<p class="cu-cap"><b class="cu-bad">${n} de 11 meses</b> acima ${goal?'do orçamento':'de 2025'}${ph?'':` · <b class="cu-bad">${MI(y)}</b> acima no ano`}</p>`;};
 const NOV={sur:1.39,os:438,cz:[['Corretiva','R$ 0,98 mi'],['Socorro','R$ 0,24 mi'],['Retrabalho','R$ 0,17 mi']],
