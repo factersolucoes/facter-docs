@@ -526,3 +526,28 @@ Ver também [Análise e dados na tela](./analise.md), seção 11.
 **Por quê:** o celular do Socorro é o padrão que a equipe aprovou para tela de toque. Repetir as medidas dá a mesma qualidade em todo produto.
 
 **Onde já está:** mockup `facter-docs/static/mockups/truck/socorro/` (motorista, socorrista, despachante e gestor no celular). As medidas estão no bloco `phone` do `socorro.css`..
+
+## Analytics no celular: faixa azul, 2 por 2, um gráfico
+
+Ver também [Análise e dados na tela](./analise.md) e "Celular com a qualidade do Socorro" acima, que vale para o resto.
+
+**Quando:** qualquer página de Analytics ou de gestão aberta no celular (resumo, página de um pilar, detalhe de um indicador).
+
+**O que usar:**
+
+| Parte | O que usar |
+| --- | --- |
+| Topo | Faixa `primary` sólida, inclusive no tema escuro, sem degradê e sem tom claro. Nela, a marca num círculo branco de 36 px, a busca em pílula (`white/.16`, 36 px, texto cortado com reticências), o sino e o avatar em círculos de 36 px. |
+| Folha | O conteúdo sobe 18 px sobre a faixa, com raio 24 em cima e respiro de 16 nas laterais. |
+| Cabeçalho da folha | O nome do pilar ou da página em 22 px 600 à esquerda e o chip do período à direita (`primary`, 34 px, ícone de calendário e seta). O chip abre a folha de baixo com os outros filtros. Sem fileira de chips. |
+| Indicadores | Grade de 2 por 2 com 4 cartões compactos: rótulo de 13 px com ícone de informação, valor de 24 px 600 `tabular-nums` com a unidade em 13 px, uma linha de comparação de 12 px em `muted` ("+R$ 2,1 mi vs 2025") e o selo da variação no tom do significado do indicador (custo que sobe e disponibilidade que cai em `danger`), com seta. Chip de ícone de 28 px no tom `-soft` no canto. Escolha entre 3 opções vira 3 cartões selecionáveis lado a lado, com o anel do escolhido. |
+| Gráfico | Um cartão só: título com o nome do indicador e até 2 pílulas de controle à direita ("6 meses ▾"), 2 números de apoio em linha com o ponto da variação, e o gráfico de uns 200 px com no máximo 3 marcas no eixo, meses embaixo, preenchimento liso e o ponto tocado com balão quase preto. Legenda numa linha embaixo. |
+| Para entender melhor | Um cartão com 3 linhas compactas: a pergunta em 14 px 500, a conclusão de hoje em 12,5 px `muted` e chevron. |
+| Navegação | Pílula `primary` flutuante no pé (`sticky`, 14 px da borda) com os ícones dos pilares; o pilar aberto vira pílula branca com o nome. O conteúdo rola por baixo, com folga no fim. |
+| Detalhe | Tocar num indicador abre a tela dele: voltar nativo e o nome do indicador no topo, o mesmo cartão do indicador, um gráfico compacto e um cartão branco com as 3 linhas que mais pesam e "Ver todos". |
+| Não usar | Números gigantes e leves (os 44 px do Socorro são para a tela de tarefa, não para análise), um cartão grande por resposta, uma pergunta por tela para deslizar, a página do notebook espremida numa coluna. |
+
+**Por quê:** no celular o gestor confere e não investiga; a faixa azul dá a cara do produto, 4 números compactos se leem num olhar e um gráfico só responde a pergunta da página sem rolar três telas. Os cartões grandes e o roteiro de uma pergunta por tela foram mostrados e recusados por parecerem amadores.
+
+**Onde já está:** mockup `facter-docs/static/mockups/truck/analytics-custo/#mobile` (Custo Resumo, Manter ou trocar, Ativos Resumo e o detalhe de um indicador).
+
