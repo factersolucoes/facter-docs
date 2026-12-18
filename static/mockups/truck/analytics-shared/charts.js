@@ -5,7 +5,7 @@
 const H=window.HUBX,{labelW,annMark,annFO}=H;
 const MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 /* o: {base, top (totals), prev, prevLabel, prevOpen, open, openNote, ref, refLabel: [first line, second line] or text, sel, max, ticks, fmt(tick, phone), fmtV(total, reference): the label above the column, names,
-   prevTitle(i, v), judge: the reference each month is judged against, pin: {i, t}, tip: {i, title, lines}, w, h} */
+   prevTitle(i, v), judge: the reference each month is judged against, pin: {i, t}, tip: {i, html}, w, h} */
 const topPath=(x,y0,w,h,r)=>{r=Math.min(r,h,w/2);return `M${x} ${y0+h}V${y0+r}Q${x} ${y0} ${x+r} ${y0}H${x+w-r}Q${x+w} ${y0} ${x+w} ${y0+r}V${y0+h}Z`;};
 const stackCols=o=>{const W=o.w||1120,Hh=o.h||240,ph=W<600,pl=ph?32:56,pt=o.pin&&!ph?30:20,pb=o.openNote&&!ph?40:26,pr=8,cw=(W-pl-pr)/12,bw=cw*.6,y=v=>pt+(Hh-pt-pb)*(1-v/o.max);
   let g='';o.ticks.forEach(t=>g+=`<line class="gr${t===0?' b0':''}" x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}"/><text class="ax tk" x="${ph?pl-6:0}" y="${y(t)+4}" text-anchor="${ph?'end':'start'}">${o.fmt(t,ph)}</text>`);
@@ -25,7 +25,10 @@ const stackCols=o=>{const W=o.w||1120,Hh=o.h||240,ph=W<600,pl=ph?32:56,pt=o.pin&
   g+=lab;
   if(o.ref&&o.refLabel){const L=[].concat(o.refLabel),ry=y(o.ref[0])-6;g+=ph?`<text class="gl cu-refl" x="${pl+4}" y="${ry}">${L.join(' ')}</text>`:L.map((l,k)=>`<text class="gl cu-refl${k?' v':''}" x="${pl+4}" y="${ry-(L.length-1-k)*14}">${l}</text>`).join('');}
   if(o.prev&&o.prevLabel){const x0=pl+(cw-bw)/2;g+=`<text class="gl cu-refl" x="${x0-9}" y="${y(o.prev[0])+4}" text-anchor="end">${o.prevLabel}</text>`;}
-  if(o.tip){const i=o.tip.i,cx=pl+cw*(i+.5),ty=y(o.top[i]),left=cx>W/2;g+=`<foreignObject x="${left?cx-cw/2-288:cx+cw/2+8}" y="${ty}" width="280" height="${24+o.tip.lines.length*22}"><div class="ttip"><b>${o.tip.title}</b>${o.tip.lines.map(l=>`<span>${l}</span>`).join('')}</div></foreignObject>`;}
-  return `<svg class="chart" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="xMidYMid meet">${g}</svg>`;};
+  const svgOut=`<svg class="chart" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="xMidYMid meet">${g}</svg>`;
+  if(!o.tip)return svgOut;
+  /* the tooltip is the Ativos one, beside the hovered column and never over it, on the side with room */
+  const i=o.tip.i,cx=pl+cw*(i+.5),right=cx<W*.62,top=Math.min(Math.max(0,y(Math.max(o.top[i],o.prev?o.prev[i]:0))/Hh*100),40),side=right?`left:${((cx+bw/2+12)/W*100).toFixed(2)}%`:`right:${((W-(cx-bw/2-12))/W*100).toFixed(2)}%`;
+  return `<div class="cu-cw">${svgOut}<div class="cu-tip" style="${side};top:${top.toFixed(2)}%">${o.tip.html}</div></div>`;};
 Object.assign(H,{stackCols});
 })();

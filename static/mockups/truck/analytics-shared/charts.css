@@ -17,3 +17,11 @@
 .chart .cu-refl.v{font-weight:600;fill:hsl(var(--foreground))}
 /* on the phone the reference of a legend always takes its own line */
 .fx-device.phone .lgd .lgref{flex-basis:100%}
+/* the month tooltip sits beside its column, in the Ativos tooltip */
+.cu-cw{position:relative}
+.cu-tip{position:absolute;z-index:6;pointer-events:none}
+.cu-tip .tt{position:static;min-width:240px;max-width:none}
+.cu-verd{margin-top:6px;font:600 13px/18px Inter,sans-serif;white-space:nowrap}
+.cu-verd.d{color:hsl(var(--danger-ink))}.cu-verd.s{color:hsl(var(--success-ink))}.cu-verd.n{color:hsl(var(--muted-foreground))}
+.cu-tt .tt-rows+.tt-rows{margin-top:8px}
+.tt-sw.n3{background:var(--n3)}
