@@ -60,3 +60,4 @@ fx-app.mbd .fx-navbar,fx-app.mbd .fx-mnav{display:none}fx-app.mbd .fx-status{bac
 .md-per{flex:none}
 .md-k3.sm .md-k3i b{font-size:16px}.md-dot.tp{background:hsl(var(--primary))}.md-hbar i.ext{background:hsl(220 9% 62%)}
 .md-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 12px;border-radius:12px;background:hsl(var(--card));font-size:13px;line-height:1.4}.md-note>.ic{color:hsl(var(--primary))}.md-note>span:nth-of-type(2){flex:1 1 200px}.md-note .lk{font-size:13px}
+.md-orc{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:14px;background:hsl(var(--muted)/.55);font-size:13.5px}.md-orcs{display:grid;grid-template-columns:repeat(15,1fr);gap:3px}.md-orcs i{height:10px;border-radius:3px;background:hsl(var(--muted-foreground)/.22)}.md-orcs i.in{background:hsl(var(--primary))}

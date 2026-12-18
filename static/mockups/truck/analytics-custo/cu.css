@@ -312,3 +312,9 @@ fx-app .fbar:has(.cu-covon){position:relative;z-index:40}
 .vd-w .cu-tg{display:inline;vertical-align:baseline}.vd-w .cu-tg .ic{vertical-align:-2px;margin-right:3px}
 .vd-cb.out .vd-cb1{fill:hsl(var(--muted-foreground)/.45)}
 .cu-cvl.mut{fill:hsl(var(--muted-foreground));font-weight:400}
+.vd-orc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;margin:2px 0 12px;padding:12px 16px;border-radius:12px;background:hsl(var(--muted)/.45);font-size:13.5px}
+.vd-orcl{display:flex;flex-direction:column;gap:2px}.vd-orcl .mut{font-size:12.5px}.vd-orcl b{font-size:15px}
+.vd-orcs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;cursor:default}.vd-orcs i{height:12px;border-radius:3px;background:hsl(var(--muted-foreground)/.2)}.vd-orcs i.in{background:hsl(var(--primary))}
+.vd-orcr{white-space:nowrap}.vd-orcn{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.vd-orcn>.ic{color:hsl(var(--primary))}
+.vd-in{margin-left:8px;padding:1px 7px;border-radius:99px;background:hsl(var(--primary)/.09);color:hsl(var(--primary));font-size:11.5px;font-weight:500;vertical-align:1px}
+.vd-cut{display:flex;align-items:center;gap:10px;margin:8px 0 4px;font-size:12px;color:hsl(var(--muted-foreground))}.vd-cut::before,.vd-cut::after{content:"";flex:1;border-top:1px dashed hsl(var(--border))}

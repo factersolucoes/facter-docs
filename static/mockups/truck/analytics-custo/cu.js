@@ -560,7 +560,7 @@ const SC={
   pouco:{pick:'Dolly'},
   semvalor:{nov:1,n:29,k:764,by:[['Cavalo',23,520],['Rodotrem',6,244],['Bitrem',0,0],['Carreta',0,0]],as:SV,tot:{t:[20,574],r:[9,190]},
     def:'Idade de renovação de cada tipo, definida em Metas e alertas, com a manutenção de 1º de janeiro a 17 de dezembro'},
-  semtr:{cov:1},semorc:{noorc:1}};
+  semtr:{cov:1},semorc:{noorc:1},todos:{all:1}};
 const MOD=st=>({...BASE,...(SC[st]||{})});
 /* every asset of the type as a dot: the ones past the point from the list, the rest near the curve (past the point, near the minimum) */
 const CARR=['Rota Verde','Rodo Norte','TransLeste','TransCerrado','Via Florestal','Expresso Pantanal','Trans Ribas','Frota própria'];
@@ -607,10 +607,13 @@ const hero=(m,ph)=>{const n=m.nov?'Ativos acima da idade de renovação':m.one?'
   const right=m.n?`<span class="mcn">${m.nov?'Acima da idade de renovação':'Passaram da idade de menor custo'}</span>${partsV(m)}`
     :`<span class="mcn">Chegam à idade de menor custo em 2027</span>${nextV(m)}`;
   return `<div class="isl p cu-hero cu-qh ${ph?'ph cu-catp':''}"><div class="cu-hl">${big}${m.par&&!m.nov&&m.n?`<p class="cu-par mut">${m.par}</p>`:''}</div><div class="cu-hr">${right}</div></div>`;};
-const noValue=m=>m.nov?`<div class="isl p cu-garline">${I('info','s16')}<span><b>Veja em que idade cada tipo custa menos e quantos cabem no orçamento de renovação</b> <span class="mut">cadastrando o valor de compra e o preço do ativo novo de cada tipo</span></span><span class="lk sm" role="link">Cadastrar na política do tipo${I('caret-right','s12')}</span></div>`:m.noorc?`<div class="isl p cu-garline">${I('info','s16')}<span><b>Veja quantos cabem no orçamento de renovação</b> <span class="mut">cadastrando o orçamento de renovação do ano</span></span><span class="lk sm" role="link">Cadastrar em Metas e alertas${I('caret-right','s12')}</span></div>`:'';
+const noValue=m=>m.nov?`<div class="isl p cu-garline">${I('info','s16')}<span><b>Veja em que idade cada tipo custa menos e quantos cabem no orçamento de renovação</b> <span class="mut">cadastrando o valor de compra e o preço do ativo novo de cada tipo</span></span><span class="lk sm" role="link">Cadastrar na política do tipo${I('caret-right','s12')}</span></div>`:'';
 /* the renewal budget: the new asset price of each type (type policy) spent in the replacement order; shown on the whole fleet only */
 const ORC={v:3600,y:2027,price:{Cavalo:720,Rodotrem:640,Bitrem:520,Carreta:310}};
 const hasOrc=m=>!m.nov&&!m.noorc&&!m.one&&!m.fixed;
+const orcBand=d=>{const fit=fitOf(d.t),cum=d.t.slice(0,fit).reduce((x,a)=>x+a[5],0),pc=Math.round(cum/d.tk*100),by={};d.t.slice(0,fit).forEach(a=>{by[a[2]]=(by[a[2]]||0)+1;});
+  const tip=Object.entries(by).sort((x,y)=>y[1]-x[1]).map(x=>`${x[0]} ${x[1]}`).join(' · ');
+  return `<div class="vd-orc"><span class="vd-orcl"><span class="mut">Orçamento de renovação ${ORC.y}</span><b>R$ ${String(ORC.v/1000).replace('.',',')} mi</b></span><span class="vd-orcs" data-tip="Os ${fit} que cabem: ${tip}" role="img" aria-label="Cabem ${fit} dos ${d.t.length}">${d.t.map((a,i)=>`<i class="${i<fit?'in':''}"></i>`).join('')}</span><span class="vd-orcr">Cabem <b>${fit}</b> · resolvem <b>${MONEY(cum)}</b> (${pc}%)</span></div>`;};
 const fitOf=rows=>{let c=0,k=0;for(const a of rows){c+=ORC.price[a[2]]||0;if(c>ORC.v)break;k++;}return k;};
 /* the assets past the point by the decision they call for; the bar is the money above, one scale for both sections */
 const strip=s=>`<span class="qp-mo"><span class="qp-m">${[...s].map(c=>`<i class="${c==='1'?'on':''}"></i>`).join('')}</span><span class="mut">${[...s].filter(c=>c==='1').length} de 12 meses</span></span>`;
@@ -661,10 +664,10 @@ const ctx=(m,a)=>`${a[2]} · ${YRS(a[3])}${m.one?'':` · ${a[1]}`}`;
 const tilesCard=(m,ph,sel,d)=>{const keys=d.tn||d.rn?['t','r','m']:['m'],cur=keys.includes(sel)?sel:keys[0];
   const tv={t:[d.tn,MONEY(d.tk)],r:[d.rn,MONEY(d.rk)],m:[d.mn,'']};
   const rows=cur==='m'?KEEP.filter(a=>!m.fixed||a[2]===m.fixed).slice(0,5).map(a=>`<div class="vd-r r2 ${ph?'cu-m':''}" role="link"><span class="vd-p"><b>${a[0]}</b><span class="mut">${ctx(m,a)}</span></span><span class="vd-w mut">${a[4]?`${a[4]}% acima do menor custo`:'no menor custo'}${window.CUTR.t4(a[0],1)}</span><span class="vd-m">${a[5]?MONEY(a[5]):'R$ 0'}</span></div>`)
-    :(cur==='t'?d.t:d.r).slice(0,5).map(a=>`<div class="vd-r r2 ${ph?'cu-m':''}" role="link"><span class="vd-p"><b>${a[0]}</b><span class="mut">${ctx(m,a)}</span></span><span class="vd-w mut">${why(m,a)}${window.CUTR.t4(a[0])}</span><span class="vd-m">${MONEY(a[5])}</span></div>`);
+    :(cur==='t'?d.t:d.r).slice(0,cur==='t'&&m.all?d.t.length:5).map((a,i)=>`${cur==='t'&&m.all&&hasOrc(m)&&i===fitOf(d.t)?`<div class="vd-cut"><span>Fora do orçamento de ${ORC.y}</span></div>`:''}<div class="vd-r r2 ${ph?'cu-m':''}" role="link"><span class="vd-p"><b>${a[0]}${cur==='t'&&hasOrc(m)&&i<fitOf(d.t)?'<span class="vd-in">no orçamento</span>':''}</b><span class="mut">${ctx(m,a)}</span></span><span class="vd-w mut">${why(m,a)}${window.CUTR.t4(a[0])}</span><span class="vd-m">${MONEY(a[5])}</span></div>`);
   const split=splitOf(m,cur,d),foot=m.par&&!m.nov&&d.tn?`<p class="cu-par mut vd-foot">${m.par}</p>`:'';
-  const cnt=cur==='t'?d.tn:cur==='r'?d.rn:d.mn,more=cur==='m'?`Ver os ${cnt} ativos em Ativos`:cnt===1?'Ver o ativo na lista':`Ver os ${cnt} ativos`;
-  return `<div class="isl p vd-card ${ph?'phc':''}"><div class="vd-tiles ${ph?'cu-m':''}">${keys.map(k=>tile(m,k,tv[k][0],tv[k][1],k===cur,ph)).join('')}</div>${split?`<p class="vd-split mut">${split}</p>`:''}${cur==='t'&&hasOrc(m)&&d.t.length>=3?`<p class="vd-split mut">Cabem ${fitOf(d.t)} dos ${d.tn} no orçamento de renovação de ${ORC.y}</p>`:''}<div class="vd-rows"><div class="vd-cap mut">Custo a mais</div>${rows.join('')}</div><span class="lk sm vd-more" role="button">${more}${I('caret-right','s12')}</span>${foot}</div>`;};
+  const cnt=cur==='t'?d.tn:cur==='r'?d.rn:d.mn,more=cur==='m'?`Ver os ${cnt} ativos em Ativos`:cnt===1?'Ver o ativo na lista':cur==='t'&&m.all?'Mostrar só os 5 primeiros':`Ver os ${cnt} ativos`;
+  return `<div class="isl p vd-card ${ph?'phc':''}"><div class="vd-tiles ${ph?'cu-m':''}">${keys.map(k=>tile(m,k,tv[k][0],tv[k][1],k===cur,ph)).join('')}</div>${cur==='t'&&hasOrc(m)&&d.t.length>=3?orcBand(d):cur==='t'&&m.noorc?`<div class="vd-orc vd-orcn">${I('info','s16')}<span><b>Veja quantos cabem no orçamento de renovação</b> <span class="mut">cadastrando o orçamento de renovação do ano</span></span><span class="lk sm" role="link">Cadastrar em Metas e alertas${I('caret-right','s12')}</span></div>`:split?`<p class="vd-split mut">${split}</p>`:''}<div class="vd-rows"><div class="vd-cap mut">Custo a mais</div>${rows.join('')}</div><span class="lk sm vd-more" role="button">${more}${I('caret-right','s12')}</span>${foot}</div>`;};
 /* the selected tile split by type (by carrier when the page is filtered to one type); shown only when the parts sum the tile */
 const splitOf=(m,cur,d)=>{const by=m.byCarrier?1:2,sum=a=>a.reduce((x,y)=>x+y[1],0),line=a=>a.filter(b=>b[1]).map(b=>`${b[0]} ${b[1]}`).join(' · ');
   const grp=rows=>{const o={};rows.forEach(a=>{o[a[by]]=(o[a[by]]||0)+1;});return Object.entries(o).sort((x,y)=>y[1]-x[1]);};
