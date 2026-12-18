@@ -184,3 +184,4 @@
 .cu-evit0>.ic{color:hsl(var(--success))}
 fx-app .fbar:has(.cu-covon){position:relative;z-index:40}
 .ph .isl.tall .fx-empty.canvas{padding:40px 20px}
+.cu-garline{display:flex;align-items:center;gap:10px;font-size:13.5px}.cu-garline>.ic{color:hsl(var(--success));flex:none}.cu-garline b{font-weight:600}

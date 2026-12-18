@@ -197,8 +197,8 @@ const dumbCard=(m,t,ph)=>!m.db.length?(ph?`<div class="isl p phc"><b class="ph3"
   :card(onlyRet(m)?'Quanto tempo até o mesmo serviço de novo':'Quanto tempo o sinal ficou aberto',(onlyRet(m)?LGD_RET:LGD_DB)+dumbV(m),{sub:dbSub(m,t)});
 /* the notebook shows the six biggest and the rest as one row, so the card ends with the warranty card beside it; the parts still sum to the evitável */
 const TR6=top6(TR);
-const dotsV=(t,ph,m)=>{const rows=m&&m.tr?(ph?m.trAll||m.tr:m.tr):(ph?TR:TR6),avg=m&&m.cz?m.pct:33,ax=m&&m.cz?axis(rows.map(r=>r[2]).concat(avg)):{min:15,max:45,ticks:[15,25,35,45]};
-  return H.dotRows({ph,w:ph?340:640,rows:rows.map(x=>[x[0],x[2],MIL0(x[1]),x[1]]),avg,min:ax.min,max:ph&&m&&m.cz&&Math.max(...rows.map(r=>r[2]))>ax.max-4?ax.max+5:ax.max,ticks:ax.ticks,sel:t});};
+const dotsV=(t,ph,m,wide)=>{const rows=m&&m.tr?(ph?m.trAll||m.tr:m.tr):(ph?TR:TR6),avg=m&&m.cz?m.pct:33,ax=m&&m.cz?axis(rows.map(r=>r[2]).concat(avg)):{min:15,max:45,ticks:[15,25,35,45]};
+  return H.dotRows({ph,w:ph?340:wide?1120:640,rows:rows.map(x=>[x[0],x[2],MIL0(x[1]),x[1]]),avg,min:ax.min,max:ph&&m&&m.cz&&Math.max(...rows.map(r=>r[2]))>ax.max-4?ax.max+5:ax.max,ticks:ax.ticks,sel:t});};
 const dotsTitle=m=>m&&m.one?'Evitável por tipo de ativo':'Evitável por transportadora';
 const dotsSub=(m,ph)=>`Parte do não planejado de cada ${m&&m.one?'tipo':'uma'}${ph?`, média ${m&&m.cz?m.pct:33}%`:''}`;
 const tyNote=m=>m&&m.one?`<div class="cu-covn">${I('truck','s14')}<span>Cavalo e rodotrem somam R$ 192 mil, 72% do evitável</span><span class="lk sm">Ver por ativo em Ativos${I('caret-right','s12')}</span></div>`:'';
@@ -213,7 +213,11 @@ const COVTIP=`<div class="tt cu-covtip" role="tooltip"><div class="tt-h"><span>S
 const fbT=(t,m)=>{if(m&&m.one)return fbar([['1 a 17 de dezembro',1],['Todas as unidades'],['Todos os tipos']],{scope:false});
   let f=t?FB1.replace('</div><div class="fr">',`<i class="flsep"></i><span class="flfc"><span>${t}</span><span class="cx" title="Tirar este filtro">${I('x','s12')}</span></span></div><div class="fr">`):FB1;
   return m&&m.cov?f.replace(/(<span class="cov"[^>]*>[\s\S]*?Sem o custo de 2 transportadoras)<\/span>/,'$1'+COVTIP+'</span>').replace('<span class="cov"','<span class="cov cu-covon"'):f;};
-const row2=(m,t)=>{const left=card(dotsTitle(m),`<div class="lgd"><span><i class="cu-avg"></i>Média ${m.cz?m.pct:33}%</span><span><i class="cu-dk"></i>Do tamanho do valor evitável</span></div>`+dotsV(t,0,m)+covNote(m)+tyNote(m),{sub:dotsSub(m)});
+/* nothing to claim: the carriers take the row and the warranty is one calm line under it, never a near-empty card */
+const GAROK=ph=>`<div class="isl p cu-garline ${ph?'phc':''}">${I('seal-check','s16')}<span><b>Nenhuma peça na garantia ficou sem pedido em dezembro</b></span></div>`;
+const garEmpty=m=>!m.rec&&!m.late;
+const row2=(m,t)=>{const wide=garEmpty(m),left=card(dotsTitle(m),`<div class="lgd"><span><i class="cu-avg"></i>Média ${m.cz?m.pct:33}%</span><span><i class="cu-dk"></i>Do tamanho do valor evitável</span></div>`+dotsV(t,0,m,wide)+covNote(m)+tyNote(m),{sub:dotsSub(m)});
+  if(wide)return left+GAROK();
   return `<div class="cu-two w2">${left}${card('Garantia para cobrar',garV(m))}</div>`;};
 const FBTL=fbar([['1 a 17 de dezembro',1],['Três Lagoas'],['Todos os tipos']],{scope:'tudo'}).replace(/<span class="cov"[^>]*>([\s\S]*?)baseado em 7 de 9 transportadoras<\/span>/,'<span class="cov">$1Sem o custo de 2 transportadoras</span>');
 const NADA=ph=>`<div class="isl tall">${FX.empty({icon:'check-circle',title:'Nada do não planejado era evitável em Três Lagoas',hint:'De 1 a 17 de dezembro, nenhuma das 38 OS não planejadas tinha preventiva vencida, o mesmo serviço há pouco ou peça na garantia',action:`<span class="lk" role="link">${I('caret-left','s12')}Voltar ao Resumo do Custo</span>`,canvas:1})}</div>`;
@@ -230,7 +234,7 @@ const phone=s=>{const sel=SEL[s]??null,t=TSEL[s]??null,m0=MS(s),m=fixSogar(m0)||
   if(EMPTY[s])return `<div class="ph">${top}<div class="isl tall">${FX.empty({...EMPTY[s],canvas:1})}</div></div>`;
   if(s==='nada')return `<div class="ph">${top}${NADA(1)}</div>`;
   const tbl=sel||s==='tabela'?listP(sel,t):osBar(m,t,1);
-  return `<div class="ph">${top}${heroV(m,1)}${ACTS(m,1)}<div class="isl p phc"><b class="ph3">Para onde foi o não planejado${HOW(s==='como')}</b>${splitV(m,sel,1)}</div>${dumbCard(m,t,1)}<div class="isl p phc"><b class="ph3">${dotsTitle(m)}</b><span class="mut cu-psub">${dotsSub(m,1)}</span>${dotsV(t,1,m)}${covNote(m)}${tyNote(m)}</div><div class="isl p phc"><b class="ph3">Garantia para cobrar</b>${garV(m,1)}</div>${tbl}</div>`;};
+  return `<div class="ph">${top}${heroV(m,1)}${ACTS(m,1)}<div class="isl p phc"><b class="ph3">Para onde foi o não planejado${HOW(s==='como')}</b>${splitV(m,sel,1)}</div>${dumbCard(m,t,1)}<div class="isl p phc"><b class="ph3">${dotsTitle(m)}</b><span class="mut cu-psub">${dotsSub(m,1)}</span>${dotsV(t,1,m)}${covNote(m)}${tyNote(m)}</div>${garEmpty(m)?GAROK(1):`<div class="isl p phc"><b class="ph3">Garantia para cobrar</b>${garV(m,1)}</div>`}${tbl}</div>`;};
 const SEL={ok:null,cor:'cor',ret:'ret',gar:'gar',como:null,tra:null,tabela:null},TSEL={tra:'Rota Verde'};
 FX.bind({cuev:(st,dev)=>mk('custo','resumo')+(dev==='phone'?phone(st):web(st,SEL[st]??null,TSEL[st]??null))});
 })();
