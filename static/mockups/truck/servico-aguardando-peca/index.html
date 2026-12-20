@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Serviço a fazer esperando peça · três modelos · mockups</title>
+<title>Serviço a fazer aguardando peça · E1 aprovado · mockups</title>
 <link rel="stylesheet" href="../_kit/kit.css">
 <style>
 .dv.full{flex:1 1 100%;min-width:0;max-width:100%}
@@ -217,27 +217,27 @@
 <body>
 <div class="page">
   <div class="lead">
-    <h1>Serviço a fazer esperando peça · três modelos</h1>
-    <p>Hoje só o serviço <b>em andamento</b> pode ser pausado por <b>Esperando peça</b>. Um serviço que nem começa porque a peça não chegou fica como <b>A fazer</b>, igual aos outros: a linha não diz que ele está travado nem por qual peça, e a espera não é gravada. Nos três modelos, o serviço a fazer passa a mostrar <b>Esperando peça</b> com a peça e há quanto tempo foi pedida, a espera é gravada desde o pedido, e quando a peça é separada a linha avisa que pode começar. O que muda é <b>quem diz</b> que o serviço espera a peça.</p>
-    <div class="meta"><span>Em escolha · 20/12/2026</span><span>Tablet deitado (operação)</span><span>OS → Serviços → serviço A fazer</span></div>
+    <h1>Serviço a fazer aguardando peça · E1 aprovado</h1>
+    <p>Hoje só o serviço <b>em andamento</b> pode ser pausado por <b>Aguardando peça</b>. Um serviço que nem começa porque a peça não chegou fica como <b>A fazer</b>, igual aos outros: a linha não diz que ele está travado nem por qual peça, e a espera não é gravada. Nos três modelos, o serviço a fazer passa a mostrar <b>Aguardando peça</b> com a peça e há quanto tempo foi pedida, a espera é gravada desde o pedido, e quando a peça é separada a linha avisa que pode começar. O que muda é <b>quem diz</b> que o serviço espera a peça.</p>
+    <div class="meta"><span>E1 aprovado e implementado · 20/12/2026 · E2 e E3 descartados</span><span>Tablet deitado (operação)</span><span>OS → Serviços → serviço A fazer</span></div>
   </div>
   <nav class="tabs"><a href="#e1"><b>E1</b> Marcar no ⋯ do serviço</a><a href="#e2"><b>E2</b> Automático pelo pedido</a><a href="#e3"><b>E3</b> Ao pedir a peça</a></nav>
 
-  <section class="sc" id="e1"><h2><span class="tag">E1</span>Marcar no ⋯ do serviço · recomendado</h2>
+  <section class="sc" id="e1"><h2><span class="tag">E1</span>Marcar no ⋯ do serviço · aprovado</h2>
     <p class="why">O ⋯ do serviço a fazer ganha <b>Aguardar peça</b>. O diálogo é o mesmo da pausa: as peças pedidas para o serviço e ainda não entregues vêm marcadas; sem pedido, <b>Aguardar e pedir peça</b> abre a tela de pedir com o serviço escolhido. Não precisa designar mecânico nem começar. Quem decide é quem conhece o serviço, e só quando ele de fato não pode começar.</p>
-    <div class="states" data-for="e1"><button data-s="menu" aria-pressed="true">Menu ⋯</button><button data-s="dialogo" aria-pressed="false">Diálogo</button><button data-s="vazio" aria-pressed="false">Sem peça pedida</button><button data-s="esperando" aria-pressed="false">Esperando</button><button data-s="chegou" aria-pressed="false">A peça chegou</button></div>
+    <div class="states" data-for="e1"><button data-s="menu" aria-pressed="true">Menu ⋯</button><button data-s="dialogo" aria-pressed="false">Diálogo</button><button data-s="vazio" aria-pressed="false">Sem peça pedida</button><button data-s="esperando" aria-pressed="false">Aguardando</button><button data-s="chegou" aria-pressed="false">A peça chegou</button></div>
     <div class="devices"><div class="dv full"><div class="devlabel">Tablet deitado</div><fx-app frame="e1-tablet" device="tablet-l" section="os" console eyebrow="OS-000006 · Plano de manutenção 30D" title="22202"><div data-render="e1" data-device="tablet"></div></fx-app></div></div>
   </section>
 
-  <section class="sc" id="e2"><h2><span class="tag">E2</span>Automático pelo pedido</h2>
-    <p class="why">Ninguém marca nada: o serviço a fazer que tem peça pedida e ainda não entregue mostra <b>Esperando peça</b> sozinho, e a espera conta desde o pedido. É o mais rápido, mas erra quando a peça não impede o começo (a pastilha pedida para o fim do serviço, por exemplo): a linha diz que espera e ele poderia começar. Por isso o ⋯ ganha <b>Não precisa esperar</b>.</p>
-    <div class="states" data-for="e2"><button data-s="esperando" aria-pressed="true">Esperando</button><button data-s="nao" aria-pressed="false">Não precisa esperar</button><button data-s="chegou" aria-pressed="false">A peça chegou</button></div>
+  <section class="sc" id="e2"><h2><span class="tag">E2</span>Automático pelo pedido · descartado</h2>
+    <p class="why">Ninguém marca nada: o serviço a fazer que tem peça pedida e ainda não entregue mostra <b>Aguardando peça</b> sozinho, e a espera conta desde o pedido. É o mais rápido, mas erra quando a peça não impede o começo (a pastilha pedida para o fim do serviço, por exemplo): a linha diz que espera e ele poderia começar. Por isso o ⋯ ganha <b>Não precisa esperar</b>.</p>
+    <div class="states" data-for="e2"><button data-s="esperando" aria-pressed="true">Aguardando</button><button data-s="nao" aria-pressed="false">Não precisa esperar</button><button data-s="chegou" aria-pressed="false">A peça chegou</button></div>
     <div class="devices"><div class="dv full"><div class="devlabel">Tablet deitado</div><fx-app frame="e2-tablet" device="tablet-l" section="os" console eyebrow="OS-000006 · Plano de manutenção 30D" title="22202"><div data-render="e2" data-device="tablet"></div></fx-app></div></div>
   </section>
 
-  <section class="sc" id="e3"><h2><span class="tag">E3</span>Ao pedir a peça</h2>
+  <section class="sc" id="e3"><h2><span class="tag">E3</span>Ao pedir a peça · descartado</h2>
     <p class="why">A decisão fica no pedido: ao pedir peça para um serviço a fazer, cada item traz <b>O serviço só começa com esta peça</b>, ligado. Pediu, o serviço já fica esperando. Não tem passo a mais, mas a pergunta aparece a cada pedido, e para peça já pedida antes não tem onde marcar.</p>
-    <div class="states" data-for="e3"><button data-s="pedido" aria-pressed="true">Pedindo a peça</button><button data-s="esperando" aria-pressed="false">Esperando</button><button data-s="chegou" aria-pressed="false">A peça chegou</button></div>
+    <div class="states" data-for="e3"><button data-s="pedido" aria-pressed="true">Pedindo a peça</button><button data-s="esperando" aria-pressed="false">Aguardando</button><button data-s="chegou" aria-pressed="false">A peça chegou</button></div>
     <div class="devices"><div class="dv full"><div class="devlabel">Tablet deitado</div><fx-app frame="e3-tablet" device="tablet-l" section="os" console eyebrow="OS-000006 · Plano de manutenção 30D" title="22202"><div data-render="e3" data-device="tablet"></div></fx-app></div></div>
   </section>
 
@@ -292,25 +292,25 @@ const OTHERS=[
 const head=()=>`<div class="svc-h"><h2>Serviços</h2><small>3 serviços</small></div><div class="sr-cols"><span>Serviço</span><span>Veículo</span><span>Peças</span><span>Mecânico</span><span></span></div>`;
 const page=(main,extra='')=>`<div class="os" style="position:relative">${strip(false,'tablet')}${tabs()}<div class="svc" style="position:relative">${head()}${main}${OTHERS.join('')}</div>${extra}</div>`;
 const todoRow=(o={})=>row({...MAIN,place:PLACE,tag:['todo','A fazer','circle'],...o});
-const waitLine=`<span class="wl">${I('package','s14')}<span>Esperando disco de freio 410 mm · pedido há 3 dias</span></span>`;
-const waitRow=(o={})=>row({...MAIN,wait:waitLine,tag:['wait','Esperando peça','hourglass-medium'],...o});
-const arrived=(label)=>`<div class="nudge"><span style="color:hsl(var(--success))">${I('check-circle','s20',1)}</span><span class="t"><b>Disco de freio 410 mm separado</b><small>Esperou 3 dias e 4 h. Pronto para retirar no almoxarifado</small></span>${B(label,{action:1,icon:'play'})}</div>`;
+const waitLine=`<span class="wl">${I('package','s14')}<span>Aguardando disco de freio 410 mm · pedido há 3 dias</span></span>`;
+const waitRow=(o={})=>row({...MAIN,wait:waitLine,tag:['wait','Aguardando peça','hourglass-medium'],...o});
+const arrived=(label)=>`<div class="nudge"><span style="color:hsl(var(--success))">${I('check-circle','s20',1)}</span><span class="t"><b>Disco de freio 410 mm chegou</b><small>Entregue às 09:40 por Marcos Prado</small></span>${B(label,{action:1,icon:'play'})}</div>`;
 const arrivedRow=(label)=>row({...MAIN,place:PLACE,tag:['done','Peça chegou','check'],after:arrived(label)});
 const dlgParts=(empty)=>empty
-  ? `<div class="sec"><div class="sec-h"><h4>Esperando por</h4></div><div class="wp-empty"><b>Nenhuma peça pedida para este serviço</b><small>Peça agora e ela entra na espera.</small></div></div>`
-  : `<div class="sec"><div class="sec-h"><h4>Esperando por</h4><small>1 peça</small></div><div class="wp">${partRow(DIO,true,'tablet')}</div></div>`;
+  ? `<div class="sec"><div class="sec-h"><h4>Aguardando</h4></div><div class="wp-empty"><b>Nenhuma peça pedida para este serviço</b><small>Peça agora e ela entra na espera.</small></div></div>`
+  : `<div class="sec"><div class="sec-h"><h4>Aguardando</h4><small>1 peça</small></div><div class="wp">${partRow(DIO,true,'tablet')}</div></div>`;
 function waitDialog(empty){
-  const body=`<div class="ctx"><b>${NAME}</b><small>${PLACE} · ainda não começou</small></div>${dlgParts(empty)}`;
-  const foot=empty?`<div class="fx-dfb">${B('Cancelar',{variant:'outline'})}${B('Só aguardar',{variant:'outline'})}${B('Aguardar e pedir peça',{action:1,icon:'package'})}</div>`:`<div class="fx-dfb">${B('Cancelar',{variant:'outline'})}${B('Aguardar peça',{action:1,icon:'hourglass-medium'})}</div>`;
-  return FX.dialog({eyebrow:'Ordem de serviço · OS-000006',title:'Aguardar peça',body,consequence:'O serviço não começa até a peça chegar. A espera conta desde o pedido',consequenceIcon:'info',foot,size:'lg'});
+  const body=dlgParts(empty);
+  const foot=empty?`<div class="fx-dfb">${B('Só aguardar',{variant:'outline'})}${B('Aguardar e pedir peça',{action:1,icon:'package'})}</div>`:`<div class="fx-dfb">${B('Cancelar',{variant:'outline'})}${B('Aguardar peça',{action:1,icon:'hourglass-medium'})}</div>`;
+  return FX.dialog({title:'Aguardar peça',desc:`${NAME} · ${PLACE}`,body,consequence:'O serviço não começa até a peça chegar. A espera conta desde o pedido',consequenceIcon:'info',foot,size:'lg'});
 }
 const menu=(items)=>`<div class="menu">${items.map(([t,i,c])=>`<span class="${c||''}">${I(i,'s16')}${t}</span>`).join('')}</div>`;
 
 function rE1(s){
-  if(s==='menu') return page(todoRow({open:1,after:menu([['Designar','plus'],['Aguardar peça','hourglass-medium','on'],['Pedir peça','package'],['Cancelar serviço','x','dg']])}));
+  if(s==='menu') return page(todoRow({open:1,after:menu([['Designar','plus'],['Aguardar peça','hourglass-medium','on'],['Cancelar serviço','x','dg']])}));
   if(s==='dialogo') return page(todoRow())+waitDialog(false);
   if(s==='vazio') return page(todoRow())+waitDialog(true);
-  if(s==='esperando') return page(waitRow());
+  if(s==='esperando') return page(waitRow({open:1,after:menu([['Designar','plus'],['Não aguardar mais','play','on'],['Cancelar serviço','x','dg']])}));
   return page(arrivedRow('Designar e começar'));
 }
 function rE2(s){
