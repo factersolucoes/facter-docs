@@ -33,7 +33,19 @@
 .svc-h h2{font:700 15px Inter;letter-spacing:-.01em}
 .svc-h small{font-size:12.5px;color:hsl(var(--muted-foreground))}
 .sr{position:relative;border-top:1px solid hsl(var(--border)/.6)}
-.sr-m{display:grid;grid-template-columns:minmax(0,1fr) 150px 90px auto;gap:16px;align-items:center;min-height:72px;padding:14px 18px}
+.sr-m,.sr-cols{display:grid;grid-template-columns:minmax(0,1fr) 116px 150px 158px 132px;gap:16px;align-items:center}
+.sr-m{min-height:72px;padding:12px 18px}
+.sr-cols{padding:9px 18px;border-top:1px solid hsl(var(--border)/.6);background:hsl(var(--muted)/.3);font:600 11px Inter;letter-spacing:.04em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.sr-cols span:last-child{text-align:right}
+.veh{min-width:0}
+.veh b{display:block;font:700 13px ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.veh small{display:block;margin-top:2px;font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcs{justify-self:start;display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:4px 7px;font-size:12px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.pcs b{font-weight:600;color:hsl(var(--foreground))}
+.pcs.ask{color:hsl(var(--primary));font-weight:500}
+.end-c{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.kb{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;border:1px solid hsl(var(--input));background:hsl(var(--card));color:hsl(var(--foreground));flex:none}
+.kb.on{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.15)}
 .sr-n{min-width:0}
 .sr-n b{display:block;font:500 14.5px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sr-n .pl{display:block;font-size:12px;color:hsl(var(--muted-foreground));margin-top:2px}
@@ -44,6 +56,7 @@
 .tag.todo{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
 .who{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0}
 .who .av{display:grid;place-items:center;width:28px;height:28px;border-radius:99px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font:700 10.5px Inter;flex:none}
+.who .av.add{background:transparent;border:1.5px dashed hsl(var(--border));color:hsl(var(--muted-foreground))}
 .who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tm{text-align:right;font:700 15px Inter;font-variant-numeric:tabular-nums}
 .tm small{display:block;font:400 11.5px Inter;color:hsl(var(--muted-foreground))}
@@ -186,7 +199,7 @@
 .sw.on i{background:hsl(var(--primary))}.sw.on i:after{left:19px}
 .ctx{display:flex;flex-direction:column;gap:2px;border:1px solid hsl(var(--border));border-radius:12px;padding:10px 13px;background:hsl(var(--muted)/.35)}
 .ctx b{font:600 14px Inter}.ctx small{font-size:12.5px;color:hsl(var(--muted-foreground))}
-.menu{position:absolute;right:18px;top:58px;z-index:5;width:250px;border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));box-shadow:0 18px 40px -16px rgb(0 0 0/.35);padding:6px}
+.menu{position:absolute;right:18px;top:132px;z-index:5;width:250px;border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));box-shadow:0 18px 40px -16px rgb(0 0 0/.35);padding:6px}
 .menu span{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:8px;font:500 14px Inter}
 .menu span.on{background:hsl(var(--warning-soft)/.7);color:hsl(var(--warning-ink))}
 .menu span.dg{color:hsl(var(--danger-ink))}
@@ -254,11 +267,14 @@ function strip(paused,dev){
 }
 const tabs=()=>`<div class="tabsr"><span>Visão geral</span><span class="on">Serviços <i>3</i></span><span>Peças <i>3</i></span><span>Checklist</span><span>Histórico</span></div>`;
 function row(o){
+  const who=o.who?`<span class="av">${o.who.split(' ').map(w=>w[0]).join('')}</span><span>${o.who}</span>`:`<span class="av add">${I('plus','s14')}</span><span class="mut">Designar</span>`;
+  const parts=o.parts?`<span class="pcs">${I('package','s14')}<b>Peças</b><span class="num">${o.parts}</span>${I('caret-right','s12')}</span>`:`<span class="pcs ask">${I('plus','s14')}Pedir peça</span>`;
   return `<div class="sr"><span class="tag ${o.tag[0]}">${I(o.tag[2]||'circle','s12')}${o.tag[1]}</span>
     <div class="sr-m"><div class="sr-n"><b title="${o.name}">${o.name}</b>${o.wait||`<span class="pl">${o.place}</span>`}</div>
-    <div class="who">${o.who?`<span class="av">${o.who.split(' ').map(w=>w[0]).join('')}</span><span>${o.who}</span>`:'<span class="mut">Sem mecânico</span>'}</div>
-    <div class="tm">${o.time}<small>trabalhadas</small></div>
-    <div class="acts">${o.acts||''}</div></div>${o.after||''}</div>`;
+    <div class="veh"><b>${o.plate}</b><small>${o.loc}</small></div>
+    ${parts}
+    <div class="who">${who}</div>
+    <div class="end-c">${o.time?`<div class="tm">${o.time}<small>trabalhadas</small></div>`:''}<span class="kb ${o.open?'on':''}">${I('dots-three','s18',1)}</span></div></div>${o.after||''}</div>`;
 }
 const svcHead=()=>`<div class="svc-h"><h2>Serviços</h2><small>3 serviços</small></div>`;
 function partRow(p,on=true,dev){
@@ -267,18 +283,19 @@ function partRow(p,on=true,dev){
 }
 const DIO={name:'Disco de freio 410 mm',qty:'2 un',st:['warning','Comprando','clock'],ago:'pedido há 3 dias'};
 const NAME='Trocar disco de freio do 2º eixo';
-const PLACE='2º eixo · LE · PTK8B28';
+const PLACE='Disco de freio · 2º eixo · LE';
+const MAIN={name:'Trocar disco de freio do 2º eixo',plate:'PTK8B28',loc:'Reboque 2',parts:1};
 const OTHERS=[
-  row({name:'Soldar suporte do amortecedor',place:'1º eixo · LD · PTK9B29',tag:['run','Em execução','play'],who:'Ana Lima',time:'1h 10min',acts:B('Pausar',{variant:'outline',icon:'pause'})}),
-  row({name:'Reposicionar fueiro',place:'Posição 3 · Esquerdo · PTK8B28',tag:['todo','A fazer','circle'],time:'—',acts:B('Designar',{variant:'outline',icon:'plus'})}),
+  row({name:'Soldar suporte do amortecedor',place:'Suporte do amortecedor · LD',plate:'PTK9B29',loc:'Reboque 1',tag:['run','Em execução','play'],who:'Ana Lima',time:'1h 10min'}),
+  row({name:'Reposicionar fueiro',place:'Fueiro · posição 3 · LE',plate:'PTK8B28',loc:'Reboque 2',tag:['todo','A fazer','circle']}),
 ];
-const head=()=>`<div class="svc-h"><h2>Serviços</h2><small>3 serviços</small></div>`;
+const head=()=>`<div class="svc-h"><h2>Serviços</h2><small>3 serviços</small></div><div class="sr-cols"><span>Serviço</span><span>Veículo</span><span>Peças</span><span>Mecânico</span><span></span></div>`;
 const page=(main,extra='')=>`<div class="os" style="position:relative">${strip(false,'tablet')}${tabs()}<div class="svc" style="position:relative">${head()}${main}${OTHERS.join('')}</div>${extra}</div>`;
-const todoRow=(o={})=>row({name:NAME,place:PLACE,tag:['todo','A fazer','circle'],time:'—',acts:B('Designar',{variant:'outline',icon:'plus'}),...o});
+const todoRow=(o={})=>row({...MAIN,place:PLACE,tag:['todo','A fazer','circle'],...o});
 const waitLine=`<span class="wl">${I('package','s14')}<span>Esperando disco de freio 410 mm · pedido há 3 dias</span></span>`;
-const waitRow=(o={})=>row({name:NAME,wait:waitLine,tag:['wait','Esperando peça','hourglass-medium'],time:'—',acts:'',...o});
+const waitRow=(o={})=>row({...MAIN,wait:waitLine,tag:['wait','Esperando peça','hourglass-medium'],...o});
 const arrived=(label)=>`<div class="nudge"><span style="color:hsl(var(--success))">${I('check-circle','s20',1)}</span><span class="t"><b>Disco de freio 410 mm separado</b><small>Esperou 3 dias e 4 h. Pronto para retirar no almoxarifado</small></span>${B(label,{action:1,icon:'play'})}</div>`;
-const arrivedRow=(label)=>row({name:NAME,place:PLACE,tag:['done','Peça chegou','check'],time:'—',acts:'',after:arrived(label)});
+const arrivedRow=(label)=>row({...MAIN,place:PLACE,tag:['done','Peça chegou','check'],after:arrived(label)});
 const dlgParts=(empty)=>empty
   ? `<div class="sec"><div class="sec-h"><h4>Esperando por</h4></div><div class="wp-empty"><b>Nenhuma peça pedida para este serviço</b><small>Peça agora e ela entra na espera.</small></div></div>`
   : `<div class="sec"><div class="sec-h"><h4>Esperando por</h4><small>1 peça</small></div><div class="wp">${partRow(DIO,true,'tablet')}</div></div>`;
@@ -290,14 +307,14 @@ function waitDialog(empty){
 const menu=(items)=>`<div class="menu">${items.map(([t,i,c])=>`<span class="${c||''}">${I(i,'s16')}${t}</span>`).join('')}</div>`;
 
 function rE1(s){
-  if(s==='menu') return page(todoRow({after:menu([['Designar','plus'],['Aguardar peça','hourglass-medium','on'],['Solicitar peça','package'],['Cancelar serviço','x','dg']])}));
+  if(s==='menu') return page(todoRow({open:1,after:menu([['Designar','plus'],['Aguardar peça','hourglass-medium','on'],['Pedir peça','package'],['Cancelar serviço','x','dg']])}));
   if(s==='dialogo') return page(todoRow())+waitDialog(false);
   if(s==='vazio') return page(todoRow())+waitDialog(true);
-  if(s==='esperando') return page(waitRow({acts:B('Não esperar mais',{variant:'outline'})}));
+  if(s==='esperando') return page(waitRow());
   return page(arrivedRow('Designar e começar'));
 }
 function rE2(s){
-  if(s==='esperando') return page(waitRow({after:menu([['Designar','plus'],['Não precisa esperar','play','on'],['Cancelar serviço','x','dg']])}));
+  if(s==='esperando') return page(waitRow({open:1,after:menu([['Designar','plus'],['Não precisa esperar','play','on'],['Cancelar serviço','x','dg']])}));
   if(s==='nao') return page(todoRow({wait:`<span class="wl mt">${I('package','s14')}<span>Disco de freio 410 mm pedido · não impede começar</span></span>`}));
   return page(arrivedRow('Designar e começar'));
 }
@@ -310,7 +327,7 @@ function rE3(s){
       <div class="blk"><span class="sw on"><i></i>O serviço só começa com esta peça</span><small>Ele fica esperando até a peça ser separada</small></div></div></div>
       <div class="col-f">${B('Enviar pedido',{action:1})}</div></div></div></div>`;
   }
-  if(s==='esperando') return page(waitRow({acts:B('Não esperar mais',{variant:'outline'})}));
+  if(s==='esperando') return page(waitRow());
   return page(arrivedRow('Designar e começar'));
 }
 FX.bind({e1:rE1,e2:rE2,e3:rE3});
