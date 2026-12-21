@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pátio com 10 boxes na tela · três modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:hsl(var(--muted-foreground))}
+.mut{color:hsl(var(--muted-foreground))}
+.bx-ctl{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter}
+.bx-live{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:hsl(var(--muted-foreground));margin-left:12px}
+.bx-live i{width:8px;height:8px;border-radius:99px;background:hsl(var(--success))}
+.fx-body{position:relative}
+
+/* the board around the boxes, as the yard draws it today */
+.yd{display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid hsl(var(--border));border-radius:18px;background:hsl(var(--card))}
+.kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid hsl(var(--border))}
+.kp>div{display:flex;align-items:center;gap:10px;padding:9px 16px;border-left:1px solid hsl(var(--border))}
+.kp>div:first-child{border-left:0}
+.kp .ki{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;flex:none}
+.kp b{display:block;font:800 19px Sora,Inter;line-height:1}
+.kp small{display:block;font-size:11.5px;color:hsl(var(--muted-foreground));margin-top:2px}
+.ki.w{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}.ki.p{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.ki.s{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}.ki.m{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.yb{flex:1;min-height:0;display:grid;grid-template-columns:236px minmax(0,1fr);gap:16px;padding:14px 16px}
+.yb.wide{grid-template-columns:minmax(0,1fr)}
+.sec-t{display:flex;align-items:center;gap:8px;margin-bottom:8px;font:700 11px Sora,Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.sec-t .n{border-radius:99px;background:hsl(var(--muted));padding:1px 7px;color:hsl(var(--foreground)/.7)}
+.sec-t .sp{margin-left:auto;display:flex;gap:10px;text-transform:none;letter-spacing:0;font:500 11.5px Inter}
+.sec-t .sp span{display:inline-flex;align-items:center;gap:5px}
+.sec-t .sp i{width:8px;height:8px;border-radius:3px}
+
+/* left queue, compact: no truck drawing */
+.q-tabs{display:flex;gap:3px;border-radius:11px;background:hsl(var(--muted)/.6);padding:3px;margin-bottom:8px}
+.q-tabs span{flex:1;text-align:center;padding:6px 0;border-radius:8px;font:700 12px Sora,Inter;color:hsl(var(--muted-foreground))}
+.q-tabs span.on{background:hsl(var(--card));color:hsl(var(--foreground));box-shadow:0 1px 2px rgb(0 0 0/.08)}
+.q{display:flex;flex-direction:column;gap:7px}
+.qc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;border:1px solid hsl(var(--border));border-radius:12px;padding:8px 10px}
+.qc b{font:700 13.5px Sora,Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qc small{font-size:11.5px;color:hsl(var(--muted-foreground));grid-column:1}
+.qc .fx-btn{grid-row:1/3;grid-column:2;height:32px;padding:0 10px;font-size:12.5px}
+.src{font:600 11px Inter}
+.src.tow{color:hsl(var(--danger-ink))}.src.in{color:hsl(var(--success-ink))}
+.plate{display:inline-flex;align-items:center;height:18px;padding:0 5px;border:1.5px solid hsl(var(--foreground)/.75);border-top-width:4px;border-top-color:hsl(var(--primary));border-radius:4px;font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.05em;color:hsl(var(--foreground));background:hsl(var(--card));vertical-align:middle}
+
+/* ---------- B1 · cards, 5 x 2 ---------- */
+.g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;height:calc(100% - 26px)}
+.bc{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0;border:1px solid hsl(var(--border));border-radius:14px;padding:10px 11px 10px 13px;background:hsl(var(--card));overflow:hidden}
+.bc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--edge,transparent)}
+.bc.run{--edge:hsl(var(--primary))}.bc.wait{--edge:hsl(var(--warning));background:hsl(var(--warning-soft)/.35)}
+.bc.done{--edge:hsl(var(--success));background:hsl(var(--success-soft)/.35)}.bc.hot{--edge:hsl(var(--danger))}
+.bc.free{border-style:dashed;border-width:1.5px;background:hsl(var(--muted)/.25);align-items:center;justify-content:center;text-align:center}
+.bc.sel{box-shadow:0 0 0 2px hsl(var(--primary))}
+.bh{display:flex;align-items:center;gap:6px}
+.bn{font:800 12px Sora,Inter;letter-spacing:.04em;color:hsl(var(--muted-foreground))}
+.bn big{font-size:20px;color:hsl(var(--foreground));letter-spacing:-.01em;margin-left:3px}
+.chip{margin-left:auto;display:inline-flex;align-items:center;gap:5px;height:21px;padding:0 8px;border-radius:99px;font:700 10.5px Inter;white-space:nowrap}
+.chip i{width:6px;height:6px;border-radius:99px;background:currentColor}
+.chip.run{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}.chip.wait{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.chip.done{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}.chip.free{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.chip.hot{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))}
+.vn{font:700 14px Sora,Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs{font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{display:flex;align-items:baseline;gap:6px;margin-top:auto}
+.tm b{font:800 22px Sora,Inter;font-variant-numeric:tabular-nums;line-height:1}
+.tm small{font-size:11px;color:hsl(var(--muted-foreground))}
+.tm.hot b{color:hsl(var(--danger-ink))}
+.pr{display:flex;align-items:center;gap:7px;font-size:11px;color:hsl(var(--muted-foreground))}
+.pr .bar{flex:1;height:5px;border-radius:99px;background:hsl(var(--muted));overflow:hidden}
+.pr .bar i{display:block;height:100%;border-radius:99px;background:hsl(var(--primary))}
+.done .pr .bar i{background:hsl(var(--success))}
+.bf{display:flex;align-items:center;gap:6px;min-width:0}
+.avs{display:flex}.avs .fx-av{width:24px;height:24px;font-size:9.5px;margin-left:-6px;border:2px solid hsl(var(--card))}.avs .fx-av:first-child{margin-left:0}
+.os{margin-left:auto;display:inline-flex;align-items:center;border-radius:6px;background:hsl(var(--primary-soft));padding:2px 7px;font:700 10.5px Sora,Inter;color:hsl(var(--primary-ink));white-space:nowrap}
+.why2{display:flex;align-items:center;gap:5px;font:600 11.5px Inter;color:hsl(var(--warning-ink));min-width:0}
+.why2 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.free .fb{font:800 30px Sora,Inter;color:hsl(var(--muted-foreground)/.5);line-height:1}
+.free b{font:700 13px Inter}.free small{font-size:11.5px;color:hsl(var(--muted-foreground))}
+.free .fx-btn{height:30px;font-size:12px;padding:0 10px;margin-top:4px}
+
+/* box detail: a side panel over the board */
+.pnl{position:absolute;right:14px;top:14px;bottom:14px;width:330px;z-index:6;display:flex;flex-direction:column;border:1px solid hsl(var(--border));border-radius:16px;background:hsl(var(--card));box-shadow:0 24px 60px -20px rgb(0 0 0/.4);overflow:hidden}
+.pnl-h{padding:14px 16px;border-bottom:1px solid hsl(var(--border));background:linear-gradient(135deg,hsl(var(--primary-soft)),hsl(var(--card)))}
+.pnl-h .top{display:flex;align-items:center;gap:8px}
+.pnl-h .top .chip{margin-left:0}
+.pnl-h .top .x{margin-left:auto}
+.pnl-h h3{font:800 18px Sora,Inter;margin-top:6px}
+.pnl-h small{font-size:12px;color:hsl(var(--muted-foreground))}
+.pnl-b{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:14px}
+.pnl-b h4{font:700 11px Sora,Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground));margin-bottom:6px}
+.vr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid hsl(var(--border)/.6);font-size:13px}
+.vr:first-of-type{border-top:0}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;padding:7px 0;border-top:1px solid hsl(var(--border)/.6);font-size:13px}
+.sv:first-of-type{border-top:0}
+.sv small{grid-column:1/3;font-size:11.5px;color:hsl(var(--muted-foreground))}
+.pnl-f{display:flex;gap:8px;padding:12px 16px;border-top:1px solid hsl(var(--border))}
+.pnl-f .fx-btn{flex:1}
+
+/* ---------- B2 · one line per box ---------- */
+.ls{border:1px solid hsl(var(--border));border-radius:14px;overflow:hidden;height:calc(100% - 26px);display:flex;flex-direction:column}
+.lr{display:grid;grid-template-columns:40px 150px minmax(0,1.2fr) minmax(0,1.4fr) 110px 86px 92px 32px;gap:12px;align-items:center;flex:1;min-height:0;padding:0 14px;border-top:1px solid hsl(var(--border)/.6);font-size:13px;position:relative}
+.lr:first-child{border-top:0}
+.lr.hd{flex:none;height:32px;background:hsl(var(--muted)/.35);font:700 10.5px Sora,Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.lr:not(.hd):before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:0 3px 3px 0;background:var(--edge,transparent)}
+.lr.run{--edge:hsl(var(--primary))}.lr.wait{--edge:hsl(var(--warning));background:hsl(var(--warning-soft)/.3)}.lr.done{--edge:hsl(var(--success));background:hsl(var(--success-soft)/.3)}.lr.hot{--edge:hsl(var(--danger))}
+.lr.free{color:hsl(var(--muted-foreground));background:repeating-linear-gradient(135deg,transparent 0 10px,hsl(var(--muted)/.35) 10px 20px)}
+.lr.sel{box-shadow:inset 0 0 0 2px hsl(var(--primary))}
+.lr .bxn{font:800 18px Sora,Inter}
+.lr .chip{margin:0;justify-self:start}
+.lr .cell{min-width:0}
+.lr .cell b{display:block;font:700 13.5px Sora,Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr .cell .o{font:500 13px Inter}
+.lr .cell small{display:block;font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr .cell small.w{color:hsl(var(--warning-ink));font-weight:600}
+.lr .t{text-align:right;font:800 16px Sora,Inter;font-variant-numeric:tabular-nums}
+.lr .t small{display:block;font:400 10.5px Inter;color:hsl(var(--muted-foreground))}
+.lr .t.hot{color:hsl(var(--danger-ink))}
+.kb{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;border:1px solid hsl(var(--input));color:hsl(var(--foreground));background:hsl(var(--card))}
+
+/* ---------- B3 · shop floor plan ---------- */
+.fl{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:14px;height:100%;min-height:0}
+.lane{display:flex;flex-direction:column;gap:7px;min-height:0;overflow:hidden}
+.lane .qc{grid-template-columns:minmax(0,1fr);padding:7px 9px}
+.lane .qc .fx-btn{grid-row:auto;grid-column:1;width:100%;margin-top:4px;height:28px}
+.hall{display:grid;grid-template-rows:minmax(0,1fr) 40px minmax(0,1fr);gap:8px;min-height:0}
+.row5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;min-height:0}
+.aisle{display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-radius:10px;background:repeating-linear-gradient(90deg,hsl(var(--muted)/.7) 0 18px,transparent 18px 30px);font:700 11px Sora,Inter;letter-spacing:.08em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.aisle span{display:inline-flex;align-items:center;gap:6px;background:hsl(var(--card));padding:3px 8px;border-radius:6px}
+.tl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;border-radius:14px;border:1.5px solid var(--edge,hsl(var(--border)));background:var(--fill,hsl(var(--card)));padding:8px;text-align:center}
+.tl.run{--edge:hsl(var(--primary)/.55);--fill:hsl(var(--primary-soft)/.45)}.tl.wait{--edge:hsl(var(--warning)/.7);--fill:hsl(var(--warning-soft)/.6)}
+.tl.done{--edge:hsl(var(--success)/.6);--fill:hsl(var(--success-soft)/.6)}.tl.hot{--edge:hsl(var(--danger)/.6);--fill:hsl(var(--danger-soft)/.5)}
+.tl.free{border-style:dashed;--fill:transparent;color:hsl(var(--muted-foreground))}
+.tl.sel{box-shadow:0 0 0 3px hsl(var(--primary))}
+.tl .no{position:absolute;left:10px;top:8px;font:800 15px Sora,Inter;color:hsl(var(--foreground)/.6)}
+.tl .ring{position:relative;width:64px;height:64px}
+.tl .ring svg{width:64px;height:64px;transform:rotate(-90deg)}
+.tl .ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 14px Sora,Inter;font-variant-numeric:tabular-nums}
+.tl .lbl{font:700 11px Inter}
+.tl .lbl.w{color:hsl(var(--warning-ink))}.tl .lbl.h{color:hsl(var(--danger-ink))}.tl .lbl.d{color:hsl(var(--success-ink))}.tl .lbl.r{color:hsl(var(--primary-ink))}
+
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.legend div{border:1px solid hsl(var(--border));border-radius:10px;padding:10px 12px;font-size:13px;background:hsl(var(--card))}
+.legend b{display:block;margin-bottom:4px}
+
+/* phone: the cards two by two */
+.ph{display:flex;flex-direction:column;gap:10px}
+.ph .kp{grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid hsl(var(--border));border-radius:14px}
+.ph .kp>div{padding:8px 10px;gap:8px}
+.ph .kp .ki{width:26px;height:26px}
+.ph .g{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;height:auto}
+.ph .bc{min-height:170px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Pátio com 10 boxes na tela · três modelos</h1>
+    <p>Hoje cada box é uma faixa com o desenho do veículo visto de cima, no comprimento real: num dia cheio cabem três boxes na tela e o resto fica para baixo. Nos três modelos o desenho sai e <b>cada box é um componente só</b>, todos do mesmo tamanho, com o que importa no pátio: o número do box, a situação, o veículo ou conjunto, a OS, quanto tempo está no box, quantos serviços faltam, quem está trabalhando e, se parou, por quê. Os <b>10 boxes cabem numa tela de notebook</b> (1366 × 768) sem rolar. A fila de entrada e a saída continuam, mais compactas. Um clique no box abre o detalhe ao lado, sem sair do pátio.</p>
+    <div class="meta"><span>Em escolha · 21/12/2026</span><span>Notebook 1366 × 768 (Recepção e líder da oficina)</span><span>Pátio · Base Curitiba · 10 boxes</span></div>
+  </div>
+  <nav class="tabs"><a href="#b1"><b>B1</b> Cartões 5 × 2</a><a href="#b2"><b>B2</b> Uma linha por box</a><a href="#b3"><b>B3</b> Planta do galpão</a></nav>
+
+  <section class="sc" id="b1"><h2><span class="tag">B1</span>Cartões 5 × 2 · recomendado</h2>
+    <p class="why">Cada box é um cartão, em duas fileiras de cinco, na ordem dos boxes. A faixa colorida à esquerda e a etiqueta dizem a situação: <b>em manutenção</b>, <b>aguardando peça</b> ou outra pausa (com o motivo), <b>pronto para liberar</b>, <b>acima do previsto</b> (o tempo fica vermelho) e <b>livre</b> (tracejado, com <b>Colocar veículo</b>). O número grande é o tempo no box. Lê-se de longe e serve também numa TV da oficina.</p>
+    <div class="states" data-for="b1"><button data-s="cheio" aria-pressed="true">Dia cheio</button><button data-s="detalhe" aria-pressed="false">Box aberto</button><button data-s="carregando" aria-pressed="false">Carregando</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1366 × 768</div><fx-app device="web" width="1366" height="768" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span><span class='bx-live'><i></i>ao vivo</span>"><div data-render="b1" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv"><div class="devlabel">Celular</div><fx-app device="phone" section="yard" console title="Pátio" eyebrow="Base Curitiba · ao vivo"><div data-render="b1p" data-device="phone"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="b2"><h2><span class="tag">B2</span>Uma linha por box</h2>
+    <p class="why">Os 10 boxes como uma tabela, uma linha cada: box, situação, veículo, OS e serviço, progresso, equipe e tempo no box. É o mais denso e o mais fácil de comparar (quem está há mais tempo, quem está parado). Perde o olhar de pátio: de longe é uma lista.</p>
+    <div class="states" data-for="b2"><button data-s="cheio" aria-pressed="true">Dia cheio</button><button data-s="detalhe" aria-pressed="false">Box aberto</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1366 × 768</div><fx-app device="web" width="1366" height="768" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span><span class='bx-live'><i></i>ao vivo</span>"><div data-render="b2" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="b3"><h2><span class="tag">B3</span>Planta do galpão</h2>
+    <p class="why">Os boxes como estão no galpão: cinco de cada lado do corredor, a entrada à esquerda (fila) e a saída à direita (pronto para retirada). Cada box mostra o número, a placa e o tempo dentro de um anel que enche com os serviços feitos, na cor da situação. É o mais visual, mas mostra menos por box: OS, equipe e motivo ficam no clique.</p>
+    <div class="states" data-for="b3"><button data-s="cheio" aria-pressed="true">Dia cheio</button><button data-s="detalhe" aria-pressed="false">Box aberto</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1366 × 768</div><fx-app device="web" width="1366" height="768" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span><span class='bx-live'><i></i>ao vivo</span>"><div data-render="b3" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <div class="legend">
+    <div><b>B1 · Cartões 5 × 2</b>Lê-se de longe, cada box com tudo que importa. Cartão estreito: nome longo corta, com dica.</div>
+    <div><b>B2 · Uma linha por box</b>O mais denso e comparável. De longe é uma lista.</div>
+    <div><b>B3 · Planta do galpão</b>O mais visual, como o galpão é. Menos por box: o resto no clique.</div>
+  </div>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const I=(n,c='s16',f)=>FX.ic(n,c,f);
+const B=(label,o={})=>{const {icon,...rest}=o;return FX.btn(icon?I(icon)+label:label,rest);};
+const P=(p)=>`<span class="plate">${p}</span>`;
+
+/* ---------- data: Base Curitiba, 10 boxes on a full day ---------- */
+const BOXES=[
+  {n:'01',st:'run',name:'Conjunto FRT-1234',sub:'3 veículos · RTF6K38',plate:'RTF6K38',os:'OS-001045',svc:'Freio + suspensão',time:'2h40',plan:'previsto 4h',done:1,total:3,team:['Ana Lima','Carlos Souza']},
+  {n:'02',st:'run',name:'Frota 812',plate:'QRT4B22',sub:'Cavalo · Volvo FH 540',os:'OS-001043',svc:'Freio · lona do 3º eixo',time:'1h12',plan:'previsto 2h',done:0,total:2,team:['Marcos Reis']},
+  {n:'03',st:'wait',name:'Conjunto FRT-5678',sub:'2 veículos · PTK8B28',plate:'PTK8B28',os:'OS-001047',svc:'Pneu + eixo',time:'0h50',plan:'parado há 3h',done:1,total:2,team:[],why:'Aguardando disco de freio 410 mm',part:1},
+  {n:'04',st:'run',name:'Frota 455',plate:'POI9K44',sub:'Cavalo · Scania R450',os:'OS-001049',svc:'Elétrica',time:'0h25',plan:'previsto 1h30',done:0,total:1,team:['João Pires']},
+  {n:'05',st:'free',since:'livre há 40 min'},
+  {n:'06',st:'hot',name:'Frota 212',plate:'JKL4C55',sub:'Cavalo · Volvo FH 460',os:'OS-001051',svc:'Plano de manutenção 30D',time:'3h05',plan:'previsto 2h',done:4,total:6,team:['Ana Lima','Rita Souza','Marcos Reis']},
+  {n:'07',st:'done',name:'Frota 640',plate:'ORS1E08',sub:'Cavalo · DAF XF',os:'OS-001040',svc:'Serviços concluídos',time:'2h20',plan:'pronto há 20 min',done:3,total:3,team:['Carlos Souza']},
+  {n:'08',st:'wait',name:'Frota B-318',plate:'RTB7F19',sub:'Semirreboque · Randon',os:'OS-001052',svc:'Solda do para-choque',time:'1h30',plan:'parado há 40 min',done:0,total:1,team:[],why:'Sem pessoal'},
+  {n:'09',st:'run',name:'Conjunto FRT-9012',sub:'2 veículos · PTK7C37',plate:'PTK7C37',os:'OS-001053',svc:'Solda + fueiro',time:'0h15',plan:'previsto 3h',done:0,total:4,team:['Carlos Souza']},
+  {n:'10',st:'free',since:'livre há 2h10'},
+];
+const ST={run:'Em manutenção',wait:'Pausada',done:'Pronto para liberar',hot:'Acima do previsto',free:'Livre'};
+const stLabel=(b)=>b.part?'Aguardando peça':ST[b.st];
+const ARRIVALS=[['Frota 733','MNB2D91','in','Check-in','chegou há 1 min'],['Frota 290','HJK3L45','tow','Guincho','chegou há 8 min'],['Frota 518','BNM6Q12','in','Check-in','chegou há 15 min'],['Frota 604','TYU8P33','in','Check-in','chegou há 22 min'],['Frota 147','GHJ2W70','in','Check-in','chegou há 40 min']];
+const READY=[['Frota 120','QWE1A23','pronto há 35 min'],['Frota 377','ASD4F56','pronto há 1h05'],['Frota 918','ZXC7V89','pronto há 2h20']];
+
+const kpis=(compact)=>`<div class="kp">${[
+  ['w','sign-in','5','Aguardando OS'],['p','wrench','5','Em manutenção'],['w','pause','2','Pausadas'],['s','sign-out','3','Pronto para retirada'],['m','warehouse','2/10','Boxes livres'],
+].filter((k,i)=>!compact||[0,1,4].includes(i)).map(([t,i,v,l])=>`<div><span class="ki ${t}">${I(i,'s16')}</span><span><b>${v}</b><small>${l}</small></span></div>`).join('')}</div>`;
+const queue=()=>`<div><div class="q-tabs"><span class="on">Em fila · 5</span><span>Liberadas · 3</span></div><div class="q">${ARRIVALS.map(([n,p,k,src,w])=>`<div class="qc"><b>${n} ${P(p)}</b><small><span class="src ${k}">● ${src}</span> · ${w}</small>${B('Abrir OS',{action:1})}</div>`).join('')}</div></div>`;
+const summary=`<span class="sp"><span><i style="background:hsl(var(--primary))"></i>5 em manutenção</span><span><i style="background:hsl(var(--warning))"></i>2 pausados</span><span><i style="background:hsl(var(--success))"></i>1 pronto</span><span><i style="border:1px dashed hsl(var(--muted-foreground))"></i>2 livres</span></span>`;
+const boxesTitle=(withSummary=true)=>`<div class="sec-t">${I('wrench','s14')}Oficina · boxes <span class="n">10</span>${withSummary?summary:''}</div>`;
+const avs=(team)=>team.length?`<span class="avs">${team.slice(0,3).map(n=>FX.avatar(n)).join('')}</span>`:`<span class="mut" style="font-size:11.5px">Sem mecânico</span>`;
+const vname=(b)=>b.name.startsWith('Conjunto')?b.name:`${b.name} ${P(b.plate)}`;
+
+/* ---------- B1 ---------- */
+function card(b,sel){
+  if(b.st==='free') return `<div class="bc free"><span class="fb">${b.n}</span><b>Livre</b><small>${b.since}</small>${B('Colocar veículo',{variant:'outline',icon:'plus'})}</div>`;
+  const pct=Math.round(b.done/b.total*100);
+  const mid=b.why?`<span class="why2">${I(b.part?'package':'pause','s14')}<span title="${b.why}">${b.why}</span></span>`:`<span class="vs" title="${b.svc}">${b.svc}</span>`;
+  return `<div class="bc ${b.st} ${sel?'sel':''}">
+    <div class="bh"><span class="bn">BOX<big>${b.n}</big></span><span class="os">${b.os}</span></div>
+    <span class="chip ${b.st}" style="margin:0;align-self:flex-start"><i></i>${stLabel(b)}</span>
+    <div><div class="vn" title="${b.name}">${vname(b)}</div><div class="vs">${b.sub}</div></div>
+    ${mid}
+    <div class="tm ${b.st==='hot'?'hot':''}"><b>${b.time}</b><small>${b.plan}</small></div>
+    <div class="pr"><span class="bar"><i style="width:${pct}%"></i></span>${b.done} de ${b.total}</div>
+    <div class="bf">${avs(b.team)}</div>
+  </div>`;
+}
+function panel(b){
+  const svcs=b.n==='03'
+    ?[['Trocar pneu do 2º eixo','Concluído · Ana Lima · 0h50','success','Concluído'],['Trocar disco de freio do 2º eixo','Aguardando disco de freio 410 mm · pedido há 3h','warning','Aguardando peça']]
+    :[['Trocar lona de freio do 3º eixo','Concluído · Ana Lima · 1h10','success','Concluído'],['Revisar amortecedor traseiro','Carlos Souza · 0h40','primary','Em andamento'],['Regular folga do freio','Sem mecânico','muted','A fazer']];
+  const vehicles=b.name.startsWith('Conjunto')?[['1º',b.plate,'Semirreboque · Randon'],['2º','PTK9B29','Semirreboque · Randon']]:[['',b.plate,b.sub]];
+  return `<div class="pnl"><div class="pnl-h"><div class="top"><span class="bn">BOX<big>${b.n}</big></span><span class="chip ${b.st}"><i></i>${stLabel(b)}</span><span class="x">${I('x','s16')}</span></div>
+    <h3>${b.name}</h3><small>${b.os} · Corretiva · no box há ${b.time} · ${b.plan}</small></div>
+    <div class="pnl-b">
+      <div><h4>Veículos</h4>${vehicles.map(([p,pl,k])=>`<div class="vr">${p?`<span class="mut" style="width:22px">${p}</span>`:''}${P(pl)}<span class="mut">${k}</span></div>`).join('')}</div>
+      <div><h4>Serviços · ${b.done} de ${b.total}</h4>${svcs.map(([n,s,v,l])=>`<div class="sv"><span>${n}</span>${FX.badge(l,{variant:v,shape:'label'})}<small>${s}</small></div>`).join('')}</div>
+      <div><h4>Equipe</h4><div class="bf">${b.team.length?avs(b.team)+`<span class="mut" style="font-size:12.5px">${b.team.join(', ')}</span>`:'<span class="mut" style="font-size:12.5px">Ninguém trabalhando agora</span>'}</div></div>
+    </div>
+    <div class="pnl-f">${B('Abrir a OS',{variant:'outline'})}${B(b.st==='wait'?'Retomar OS':'Pausar OS',{variant:'outline',icon:b.st==='wait'?'play':'pause'})}</div></div>`;
+}
+function board(inner){return `<div class="yd">${kpis()}<div class="yb">${queue()}<div style="min-width:0;min-height:0">${boxesTitle()}${inner}</div></div></div>`;}
+function rB1(s){
+  if(s==='carregando') return board(`<div class="g">${BOXES.map(()=>`<div class="bc" style="gap:10px">${FX.sk(64,18)}${FX.sk('80%',16)}${FX.sk('60%',12)}<span style="margin-top:auto">${FX.sk(70,24)}</span>${FX.sk('100%',6)}</div>`).join('')}</div>`);
+  return board(`<div class="g">${BOXES.map(b=>card(b,s==='detalhe'&&b.n==='01')).join('')}</div>`)+(s==='detalhe'?panel(BOXES[0]):'');
+}
+function rB1p(){
+  return `<div class="ph">${kpis(true)}${boxesTitle(false)}<div class="g">${BOXES.map(b=>card(b)).join('')}</div></div>`;
+}
+
+/* ---------- B2 ---------- */
+function line(b,sel){
+  if(b.st==='free') return `<div class="lr free"><span class="bxn">${b.n}</span><span class="chip free"><i></i>Livre</span><span class="cell"><small>${b.since}</small></span><span></span><span></span><span></span><span></span><span class="kb">${I('plus','s16')}</span></div>`;
+  const pct=Math.round(b.done/b.total*100);
+  return `<div class="lr ${b.st} ${sel?'sel':''}"><span class="bxn">${b.n}</span><span class="chip ${b.st}"><i></i>${stLabel(b)}</span>
+    <span class="cell"><b title="${b.name}">${vname(b)}</b><small>${b.sub}</small></span>
+    <span class="cell"><b class="o">${b.os} · ${b.svc}</b>${b.why?`<small class="w">${b.why}</small>`:`<small>${b.team.length?b.team.join(', '):'Sem mecânico'}</small>`}</span>
+    <span class="pr"><span class="bar"><i style="width:${pct}%"></i></span>${b.done} de ${b.total}</span>
+    <span>${avs(b.team)}</span>
+    <span class="t ${b.st==='hot'?'hot':''}">${b.time}<small>${b.plan}</small></span>
+    <span class="kb">${I('dots-three-vertical','s16')}</span></div>`;
+}
+function rB2(s){
+  const head=`<div class="lr hd"><span>Box</span><span>Situação</span><span>Veículo</span><span>OS e serviço</span><span>Serviços</span><span>Equipe</span><span style="text-align:right">No box</span><span></span></div>`;
+  return board(`<div class="ls">${head}${BOXES.map(b=>line(b,s==='detalhe'&&b.n==='06')).join('')}</div>`)+(s==='detalhe'?panel(BOXES[5]):'');
+}
+
+/* ---------- B3 ---------- */
+function ring(b){
+  const r=27,c=2*Math.PI*r,pct=b.done/b.total;
+  const col=b.st==='wait'?'var(--warning)':b.st==='done'?'var(--success)':b.st==='hot'?'var(--danger)':'var(--primary)';
+  return `<span class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" fill="none" stroke="hsl(var(--muted))" stroke-width="5"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="hsl(${col})" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(c*pct).toFixed(1)} ${c.toFixed(1)}"/></svg><b>${b.time}</b></span>`;
+}
+function tile(b,sel){
+  if(b.st==='free') return `<div class="tl free"><span class="no">${b.n}</span>${I('plus','s20')}<b style="font:700 13px Inter">Livre</b><span class="vs">${b.since}</span></div>`;
+  const tone={run:'r',wait:'w',done:'d',hot:'h'}[b.st];
+  return `<div class="tl ${b.st} ${sel?'sel':''}"><span class="no">${b.n}</span>${ring(b)}${P(b.plate)}<span class="lbl ${tone}">${b.part?'Aguardando peça':b.why||stLabel(b)}</span></div>`;
+}
+function rB3(s){
+  const sel=s==='detalhe'?'03':null;
+  const inLane=`<div class="lane"><div class="sec-t">${I('sign-in','s14')}Entrada <span class="n">5</span></div>${ARRIVALS.map(([n,p,k,src,w])=>`<div class="qc"><b>${n}</b><small>${P(p)} <span class="src ${k}">${src}</span></small><small>${w}</small>${B('Abrir OS',{action:1})}</div>`).join('')}</div>`;
+  const outLane=`<div class="lane"><div class="sec-t">${I('sign-out','s14')}Saída <span class="n">3</span></div>${READY.map(([n,p,w])=>`<div class="qc"><b>${n}</b><small>${P(p)}</small><small>${w}</small>${B('Liberar',{variant:'outline'})}</div>`).join('')}</div>`;
+  const hall=`<div class="hall"><div class="row5">${BOXES.slice(0,5).map(b=>tile(b,b.n===sel)).join('')}</div><div class="aisle"><span>${I('arrow-right','s14')}Entrada</span><span>Corredor</span><span>Saída ${I('arrow-right','s14')}</span></div><div class="row5">${BOXES.slice(5).map(b=>tile(b,b.n===sel)).join('')}</div></div>`;
+  return `<div class="yd">${kpis()}<div class="yb wide"><div class="fl">${inLane}${hall}${outLane}</div></div></div>`+(sel?panel(BOXES[2]):'');
+}
+FX.bind({b1:rB1,b1p:rB1p,b2:rB2,b3:rB3});
+</script>
+</body>
+</html>
