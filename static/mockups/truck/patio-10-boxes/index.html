@@ -157,6 +157,44 @@
 .br.free{border-style:dashed;color:hsl(var(--muted-foreground))}
 .br.free .no{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
 
+/* ---------- E · the boxes as a list with a progress bar ---------- */
+.e{display:grid;grid-template-rows:auto minmax(0,1fr) 168px;gap:9px;height:100%}
+.lst{display:flex;flex-direction:column;padding:4px 12px 6px;min-height:0}
+.lh,.lw{display:grid;grid-template-columns:34px 150px 46px 56px 90px 74px minmax(0,1fr) 120px;gap:12px;align-items:center}
+.lh{height:24px;font:700 9.5px Sora,Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.lw{position:relative;flex:1;min-height:0;border-top:1px solid hsl(var(--border)/.6);font-size:12.5px}
+.lw .no{display:grid;place-items:center;width:28px;height:26px;border-radius:7px;background:hsl(var(--foreground));color:hsl(var(--background));font:800 13px Sora,Inter}
+.lw .fr{display:flex;align-items:center;gap:6px;font:800 14px Sora,Inter;min-width:0}
+.lw .tt{font:800 15px Sora,Inter;text-align:right}
+.lw .pvc{text-align:right;line-height:1.15}
+.lw .pvc b{display:block;font:700 12px Inter}
+.lw .pvc small{font-size:10.5px;color:hsl(var(--muted-foreground))}
+.lw.free{color:hsl(var(--muted-foreground))}
+.lw.free .no{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.lw.late .tt{color:hsl(var(--danger-ink))}.lw.near .tt{color:hsl(var(--warning-ink))}
+.pb{display:flex;align-items:center;gap:8px}
+.pb .bar2{position:relative;flex:1;height:12px;border-radius:99px;background:hsl(var(--muted));overflow:hidden}
+.pb .bar2 i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:hsl(var(--primary))}
+.pb .bar2 i.late{background:hsl(var(--danger))}.pb .bar2 i.near{background:hsl(var(--warning))}.pb .bar2 i.pvb{background:hsl(var(--success))}
+.pb .pc{width:36px;text-align:right;font:800 12px Sora,Inter}
+/* E2: the row itself fills */
+.lw.fill{border-top:0;margin-top:4px;border-radius:9px;background:hsl(var(--muted)/.45);overflow:hidden}
+.lw.fill:before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:var(--fc,hsl(var(--primary-soft)));border-right:3px solid var(--fe,hsl(var(--primary)));z-index:0}
+.lw.fill>*{position:relative;z-index:1}
+.lw.fill.late{--fc:hsl(var(--danger-soft));--fe:hsl(var(--danger))}.lw.fill.near{--fc:hsl(var(--warning-soft));--fe:hsl(var(--warning))}
+.lw.fill.free{background:transparent;border:1px dashed hsl(var(--border))}
+.lh.e2,.lw.e2{grid-template-columns:34px 170px 46px 56px 100px minmax(0,1fr) 90px 120px}
+/* E3: one segment per service */
+.segs{display:flex;gap:3px;flex:1}
+.segs i{flex:1;height:12px;border-radius:4px;background:hsl(var(--muted))}
+.segs i.d{background:hsl(var(--success))}.segs i.w{background:hsl(var(--primary));background-image:repeating-linear-gradient(135deg,transparent 0 5px,hsl(0 0% 100%/.35) 5px 10px)}
+.segs i.p{background:hsl(var(--warning))}
+.lh.e3,.lw.e3{grid-template-columns:34px 150px 46px 56px 74px minmax(0,1fr) 150px 120px}
+.lw .cur{font-size:11.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw .cur small{display:block;font-size:10.5px;color:hsl(var(--muted-foreground))}
+.e-bot{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.75fr) minmax(0,1.1fr);gap:9px;min-height:0}
+.e-bot .cd{padding:8px 10px;overflow:hidden}
+.e-bot .tb td{padding:4px 6px}
 .legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
 .legend div{border:1px solid hsl(var(--border));border-radius:10px;padding:10px 12px;font-size:13px;background:hsl(var(--card))}
 .legend b{display:block;margin-bottom:4px}
@@ -181,8 +219,26 @@
       <li>10 boxes (o painel atual tem 8), boxes livres à vista</li>
       <li>Abrir OS na fila é um botão pequeno; o painel é para olhar</li></ul></div>
   </div>
-  <p class="old">Os modelos C1, C2 e C3 (tempos médios por tipo do Facter, sem metas nem previsão) e B1 a B3 foram descartados em 21/12/2026.</p>
-  <nav class="tabs"><a href="#d1"><b>D1</b> Metas e boxes</a><a href="#d2"><b>D2</b> Linha do tempo do dia</a><a href="#d3"><b>D3</b> Fluxo da oficina</a></nav>
+  <p class="old">Os modelos D1 a D3 (boxes em cartões, linha do tempo e fluxo) ficaram abaixo como referência: a escolha foi a lista com barra de progresso. Os modelos C1, C2 e C3 (tempos médios por tipo do Facter, sem metas nem previsão) e B1 a B3 foram descartados em 21/12/2026.</p>
+  <nav class="tabs"><a href="#e1"><b>E1</b> Lista · barra do tempo</a><a href="#e2"><b>E2</b> Lista · a linha enche</a><a href="#e3"><b>E3</b> Lista · barra dos serviços</a><a href="#d1"><b>D1</b> Metas e boxes</a><a href="#d2"><b>D2</b> Linha do tempo do dia</a><a href="#d3"><b>D3</b> Fluxo da oficina</a></nav>
+
+  <section class="sc" id="e1"><h2><span class="tag">E1</span>Lista com a barra do tempo · recomendado</h2>
+    <p class="why">Os boxes em lista, um por linha, na ordem do galpão: box, frota e placa, empresa, tipo, entrada, tempo de manutenção, a <b>barra de progresso da entrada até a previsão</b> com a porcentagem, e a previsão com o "faltam" ou "atrasado". A barra é azul no prazo, laranja a menos de 1 hora da previsão e vermelha quando passa. Em volta, o mesmo do D1: hora, totais e metas em cima; fila, lavador e pátio, e finalizadas embaixo.</p>
+    <div class="states" data-for="e1"><button data-s="cheio" aria-pressed="true">Agora</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook ou TV · 1366 × 768</div><fx-app device="web" width="1366" height="768" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span><span class='bx-live'><i></i>ao vivo</span>"><div data-render="e1" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="e2"><h2><span class="tag">E2</span>Lista em que a linha enche</h2>
+    <p class="why">A própria linha do box é a barra: o fundo enche da esquerda para a direita conforme o tempo passa até a previsão, na cor do prazo. Lê-se de longe como uma régua de dez faixas; a porcentagem e a previsão ficam à direita.</p>
+    <div class="states" data-for="e2"><button data-s="cheio" aria-pressed="true">Agora</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook ou TV · 1366 × 768</div><fx-app device="web" width="1366" height="768" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span><span class='bx-live'><i></i>ao vivo</span>"><div data-render="e2" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="e3"><h2><span class="tag">E3</span>Lista com a barra dos serviços</h2>
+    <p class="why">A barra conta os <b>serviços da OS</b> em vez do tempo: um pedaço por serviço, verde quando concluído, azul listrado o que está em andamento, laranja o que aguarda peça e cinza o que falta. Ao lado, o serviço de agora e quem está nele. O tempo e a previsão continuam na linha.</p>
+    <div class="states" data-for="e3"><button data-s="cheio" aria-pressed="true">Agora</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook ou TV · 1366 × 768</div><fx-app device="web" width="1366" height="768" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span><span class='bx-live'><i></i>ao vivo</span>"><div data-render="e3" data-device="web"></div></fx-app></div></div>
+  </section>
 
   <section class="sc" id="d1"><h2><span class="tag">D1</span>Metas e boxes · recomendado</h2>
     <p class="why">Em cima, a hora, os totais e as três médias contra a meta. No meio, os 10 boxes como cartões: frota e placa grandes, empresa, tipo, tempo de manutenção e a barra da entrada até a previsão. Embaixo, a fila de espera, o lavador e o pátio, e as finalizadas. É o painel atual reorganizado para ser lido de longe.</p>
@@ -311,7 +367,36 @@ function rD3(){
   const done=`<div class="cd stage">${stageHead('check-circle','Finalizadas','3','hoje · CO 2 · PV 1')}<div class="stage-b">${DONE.map(([f,p,e,t,o,w])=>`<div class="it"><span class="a">${f}${T(t)}</span><span class="t num">${w}</span><small>${P(p)} ${e} · saiu ${o}</small></div>`).join('')}</div></div>`;
   return `<div class="d3"><div class="d3-top">${clock()}${GOALS.map(goal).join('')}${released()}</div><div class="flow">${queue}${arrow}${shop}${arrow}${mid}${arrow}${done}</div></div>`;
 }
-FX.bind({d1:rD1,d2:rD2,d3:rD3});
+/* ---------- E ---------- */
+const SVC={1:['ddwtt','Trocar lona de freio','Ana Lima'],2:['dwt','Revisar suspensão','Marcos Reis'],4:['dddwtt','Regular freios','João Pires'],5:['wt','Diagnóstico elétrico','Carlos Souza'],6:['ddpw','Aguardando disco de freio','Rita Souza'],7:['ddddw','Lavar e lubrificar','Ana Lima'],9:['wtt','Solda do para-choque','Carlos Souza'],10:['dddw','Calibrar pneus','João Pires']};
+const pct=(b)=>Math.round(progress(b));
+const tone=(b)=>b.s==='late'?'late':b.s==='near'?'near':'';
+const fc=(b)=>b.s==='late'?'late':b.s==='near'?'near':'ok';
+const forecast=(b)=>`<span class="pvc"><b class="${fc(b)}">${b.left}</b><small>previsão ${b.pvL}</small></span>`;
+const who=(b)=>`<span class="fr">${b.fr}${P(b.pl)}</span><span class="em">${b.em}</span><span>${T(b.ty)}</span>`;
+const freeRow=(b,cls)=>`<div class="lw free ${cls}"><span class="no">${b.n}</span><span style="font:700 12.5px Inter">Livre</span><span></span><span></span><span style="grid-column:5/-1">${b.free}</span></div>`;
+const shell=(list)=>`<div class="e">
+  <div class="d1-top">${clock()}${inQueue()}${released()}${GOALS.map(goal).join('')}</div>
+  <div class="cd lst"><div class="hd" style="padding:6px 0 2px">${I('wrench','s14')}Oficina <span class="n">8 de 10 ocupados</span><span class="r"><span class="late">● 1 atrasado</span> · <span class="near">● 1 perto da previsão</span></span></div>${list}</div>
+  <div class="e-bot"><div class="cd"><div class="hd">${I('hourglass-medium','s14')}Fila de espera <span class="n">3</span></div>${queueTable(true)}</div><div class="cd">${washYard()}</div><div class="cd"><div class="hd">${I('check-circle','s14')}Finalizadas hoje <span class="n">3</span></div>${doneTable()}</div></div>
+</div>`;
+function rE1(){
+  const head=`<div class="lh"><span>Box</span><span>Frota</span><span>Empresa</span><span>Tipo</span><span>Entrada</span><span style="text-align:right">Tempo</span><span>Progresso até a previsão</span><span style="text-align:right">Previsão</span></div>`;
+  return shell(head+BOXES.map(b=>b.free?freeRow(b,''):`<div class="lw ${tone(b)}"><span class="no">${b.n}</span>${who(b)}<span class="num">${b.inL}</span><span class="tt num">${b.el}</span><span class="pb"><span class="bar2"><i class="${tone(b)}" style="width:${pct(b)}%"></i></span><span class="pc num ${tone(b)}">${b.s==='late'?'+'+18+'m':pct(b)+'%'}</span></span>${forecast(b)}</div>`).join(''));
+}
+function rE2(){
+  const head=`<div class="lh e2"><span>Box</span><span>Frota</span><span>Empresa</span><span>Tipo</span><span>Entrada</span><span></span><span style="text-align:right">Tempo</span><span style="text-align:right">Previsão</span></div>`;
+  return shell(head+BOXES.map(b=>b.free?freeRow(b,'fill e2'):`<div class="lw fill e2 ${tone(b)}" style="--p:${pct(b)}%"><span class="no">${b.n}</span>${who(b)}<span class="num">${b.inL}</span><span style="font:800 12px Sora,Inter;text-align:right" class="${tone(b)}">${b.s==='late'?'passou':pct(b)+'%'}</span><span class="tt num">${b.el}</span>${forecast(b)}</div>`).join(''));
+}
+function rE3(){
+  const head=`<div class="lh e3"><span>Box</span><span>Frota</span><span>Empresa</span><span>Tipo</span><span style="text-align:right">Tempo</span><span>Serviços</span><span>Agora</span><span style="text-align:right">Previsão</span></div>`;
+  return shell(head+BOXES.map(b=>{
+    if(b.free) return freeRow(b,'e3');
+    const [segs,cur,mech]=SVC[b.n];const done=[...segs].filter(c=>c==='d').length;
+    return `<div class="lw e3 ${tone(b)}"><span class="no">${b.n}</span>${who(b)}<span class="tt num">${b.el}</span><span class="pb"><span class="segs">${[...segs].map(c=>`<i class="${c==='t'?'':c}"></i>`).join('')}</span><span class="pc num" style="width:40px">${done}/${segs.length}</span></span><span class="cur">${cur}<small>${mech}</small></span>${forecast(b)}</div>`;
+  }).join(''));
+}
+FX.bind({e1:rE1,e2:rE2,e3:rE3,d1:rD1,d2:rD2,d3:rD3});
 </script>
 </body>
 </html>
