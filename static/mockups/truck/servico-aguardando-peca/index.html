@@ -310,7 +310,7 @@ function rE1(s){
   if(s==='menu') return page(todoRow({open:1,after:menu([['Designar','plus'],['Aguardar peça','hourglass-medium','on'],['Cancelar serviço','x','dg']])}));
   if(s==='dialogo') return page(todoRow())+waitDialog(false);
   if(s==='vazio') return page(todoRow())+waitDialog(true);
-  if(s==='esperando') return page(waitRow({open:1,after:menu([['Designar','plus'],['Não aguardar mais','play','on'],['Cancelar serviço','x','dg']])}));
+  if(s==='esperando') return page(waitRow({open:1,after:menu([['Designar','plus'],['Retomar serviço','play','on'],['Cancelar serviço','x','dg']])}));
   return page(arrivedRow('Designar e começar'));
 }
 function rE2(s){
