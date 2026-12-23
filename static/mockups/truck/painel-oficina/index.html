@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da oficina · três modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{min-height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:hsl(var(--muted-foreground))}
+.mut{color:hsl(var(--muted-foreground))}
+.num{font-variant-numeric:tabular-nums}
+.bx-ctl{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter}
+
+.plate{display:inline-flex;align-items:center;height:17px;padding:0 4px;border:1.5px solid hsl(var(--foreground)/.75);border-top-width:4px;border-top-color:hsl(var(--primary));border-radius:4px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.04em;color:hsl(var(--foreground));background:hsl(var(--card));white-space:nowrap}
+.tp{display:inline-flex;align-items:center;height:19px;padding:0 6px;border-radius:5px;font:800 10.5px Sora,Inter;white-space:nowrap}
+.tp.pv{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}.tp.co{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+
+/* hero band */
+.po{display:flex;flex-direction:column;gap:14px}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:20px 24px;color:#fff;background:linear-gradient(135deg,hsl(var(--primary)) 0%,hsl(var(--primary)/.82) 55%,hsl(var(--primary-ink)) 100%);box-shadow:0 18px 40px -22px hsl(var(--primary)/.8)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:hsl(0 0% 100%/.07)}
+.hero:before{width:320px;height:320px;right:-80px;top:-140px}.hero:after{width:200px;height:200px;right:180px;bottom:-130px}
+.hero-t{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero-t h2{font:800 26px Sora,Inter;letter-spacing:-.01em}
+.hero-t .dt{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:99px;background:hsl(0 0% 100%/.16);font:600 12.5px Inter}
+.hero-t .live{display:inline-flex;align-items:center;gap:6px;font:600 12.5px Inter}
+.hero-t .live i{width:8px;height:8px;border-radius:99px;background:hsl(var(--success));box-shadow:0 0 0 3px hsl(var(--success)/.35)}
+.hero-t .clock{margin-left:auto;font:800 30px Sora,Inter;font-variant-numeric:tabular-nums}
+.hero p{position:relative;margin-top:4px;font-size:14px;color:hsl(0 0% 100%/.8)}
+.glass{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.gc{border:1px solid hsl(0 0% 100%/.2);border-radius:14px;background:hsl(0 0% 100%/.1);padding:10px 14px;backdrop-filter:blur(4px)}
+.gc .h{display:flex;align-items:center;gap:8px;font:600 12.5px Inter;color:hsl(0 0% 100%/.88)}
+.gc .h span{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:hsl(0 0% 100%/.16)}
+.gc b{display:block;margin-top:6px;font:800 24px Sora,Inter;line-height:1;font-variant-numeric:tabular-nums}
+.gc small{display:block;margin-top:5px;font-size:11.5px;color:hsl(0 0% 100%/.72)}
+.gc .hb{display:block;height:5px;border-radius:99px;background:hsl(0 0% 100%/.2);margin-top:8px;overflow:hidden}
+.gc .hb i{display:block;height:100%;border-radius:99px;background:#fff}
+.gc .hb i.over{background:hsl(var(--danger))}
+
+/* white metric cards */
+.mc-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mc{border:1px solid hsl(var(--border));border-radius:16px;background:hsl(var(--card));padding:14px 16px;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.mc .h{display:flex;align-items:flex-start;justify-content:space-between}
+.tile{display:grid;place-items:center;width:38px;height:38px;border-radius:11px}
+.tile.p{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}.tile.s{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.tile.w{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}.tile.d{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))}
+.trend{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:99px;font:700 11px Inter}
+.trend.s{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}.trend.d{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))}.trend.w{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}.trend.p{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.mc b.v{display:block;margin-top:10px;font:800 26px Sora,Inter;line-height:1;font-variant-numeric:tabular-nums}
+.mc .l{font:600 13px Inter;margin-top:4px}
+.mc .sub{font-size:11.5px;color:hsl(var(--muted-foreground))}
+.mc .pg{display:flex;justify-content:space-between;margin-top:10px;font-size:11.5px;color:hsl(var(--muted-foreground))}
+.mc .pg b{color:hsl(var(--foreground))}
+.trk{display:block;height:6px;border-radius:99px;background:hsl(var(--muted));margin-top:5px;overflow:hidden}
+.trk i{display:block;height:100%;border-radius:99px}
+.trk i.p{background:linear-gradient(90deg,hsl(var(--primary)/.75),hsl(var(--primary)))}.trk i.s{background:linear-gradient(90deg,hsl(var(--success)/.7),hsl(var(--success)))}
+.trk i.d{background:linear-gradient(90deg,hsl(var(--danger)/.7),hsl(var(--danger)))}.trk i.w{background:linear-gradient(90deg,hsl(var(--warning)/.7),hsl(var(--warning)))}
+.mc .ft{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid hsl(var(--border)/.7);font-size:11.5px;color:hsl(var(--muted-foreground))}
+.mc .ft b{color:hsl(var(--foreground))}
+
+/* panels */
+.pn{border:1px solid hsl(var(--border));border-radius:18px;background:hsl(var(--card));padding:16px 18px;box-shadow:0 1px 2px rgb(0 0 0/.04);min-width:0;min-height:0}
+.pn-h{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.pn-h h3{font:700 16px Sora,Inter}
+.pn-h p{font-size:12.5px;color:hsl(var(--muted-foreground));margin-top:2px}
+.pn-h .r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pill-live{display:inline-flex;align-items:center;gap:6px;font:700 12px Inter;color:hsl(var(--success-ink))}
+.pill-live i{width:7px;height:7px;border-radius:99px;background:hsl(var(--success))}
+.cnt{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;font:700 12px Inter}
+.cnt.d{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))}
+.cnt.d i{width:7px;height:7px;border-radius:99px;background:hsl(var(--danger))}
+
+/* fat box bars */
+.fb{display:flex;flex-direction:column;gap:12px}
+.fb-r .t{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12.5px;min-width:0}
+.fb-r .t .bx{font:800 13.5px Sora,Inter;white-space:nowrap}
+.fb-r .t .fr{font:700 13px Inter;white-space:nowrap}
+.fb-r .t .em{font-size:12px;color:hsl(var(--muted-foreground))}
+.fb-r .t .r{margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.fb-r .t .el{font:800 13.5px Sora,Inter;font-variant-numeric:tabular-nums}
+.fat{position:relative;height:30px;border-radius:10px;background:hsl(var(--muted)/.7);overflow:hidden}
+.fat i{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;border-radius:10px;font:800 11.5px Sora,Inter;color:#fff;background:linear-gradient(90deg,hsl(var(--primary)/.85),hsl(var(--primary)))}
+.fat i.w{background:linear-gradient(90deg,hsl(var(--warning)/.8),hsl(var(--warning)))}
+.fat i.d{background:linear-gradient(90deg,hsl(var(--danger)/.8),hsl(var(--danger)))}
+.fat .pv{position:absolute;right:10px;top:0;bottom:0;display:flex;align-items:center;font:600 11px Inter;color:hsl(var(--muted-foreground))}
+.fat.free{background:repeating-linear-gradient(135deg,hsl(var(--muted)/.5) 0 8px,transparent 8px 16px);border:1.5px dashed hsl(var(--border))}
+.fat.free span{position:absolute;left:12px;top:0;bottom:0;display:flex;align-items:center;font:600 12px Inter;color:hsl(var(--muted-foreground))}
+.fb.two{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.fb.tight{gap:7px 22px}.fb.tight .fat{height:24px}.fb.tight .fb-r .t{margin-bottom:3px}
+
+/* box stat tiles under the bars */
+.st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid hsl(var(--border)/.7)}
+.st4 div{display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:12px;padding:12px 8px;text-align:center}
+.st4 b{font:800 20px Sora,Inter;font-variant-numeric:tabular-nums}
+.st4 small{font-size:11.5px;color:hsl(var(--muted-foreground))}
+.st4 .p{background:hsl(var(--primary-soft)/.7);color:hsl(var(--primary-ink))}.st4 .s{background:hsl(var(--success-soft)/.7);color:hsl(var(--success-ink))}
+.st4 .w{background:hsl(var(--warning-soft)/.7);color:hsl(var(--warning-ink))}.st4 .d{background:hsl(var(--danger-soft)/.7);color:hsl(var(--danger-ink))}
+
+/* live feed */
+.feed{display:flex;flex-direction:column}
+.fe{display:flex;gap:10px;padding:10px 0;border-top:1px solid hsl(var(--border)/.6)}
+.fe:first-child{border-top:0;padding-top:0}
+.fe .fic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;flex:none}
+.fe .fic.p{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}.fe .fic.s{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.fe .fic.w{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}.fe .fic.d{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))}
+.fe .tx{font-size:12.5px;line-height:1.4;min-width:0}
+.fe .tx b{font-weight:700}
+.fe .tx small{display:block;font-size:11px;color:hsl(var(--muted-foreground))}
+.fe .tx .hl{font-weight:700;color:hsl(var(--success-ink))}
+.link{display:block;text-align:center;margin-top:8px;font:600 13px Inter;color:hsl(var(--primary))}
+
+/* queue/released lists */
+.ql{display:flex;flex-direction:column;gap:8px}
+.qi{display:flex;align-items:center;gap:10px;border-radius:12px;background:hsl(var(--muted)/.4);padding:9px 12px}
+.qi .av{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;font:800 12px Sora,Inter;color:#fff;flex:none}
+.qi .av.p{background:linear-gradient(135deg,hsl(var(--primary)/.7),hsl(var(--primary)))}.qi .av.s{background:linear-gradient(135deg,hsl(var(--success)/.7),hsl(var(--success)))}.qi .av.d{background:linear-gradient(135deg,hsl(var(--danger)/.7),hsl(var(--danger)))}
+.qi .m{min-width:0}
+.qi .m b{display:flex;align-items:center;gap:6px;font:700 13px Inter}
+.qi .m small{font-size:11.5px;color:hsl(var(--muted-foreground))}
+.qi .r{margin-left:auto;text-align:right}
+.qi .r b{display:block;font:800 14px Sora,Inter;font-variant-numeric:tabular-nums}
+.qi .r small{font-size:11px;color:hsl(var(--muted-foreground))}
+.sbtn{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:7px;border:1px solid hsl(var(--input));background:hsl(var(--card));font:600 12px Inter;color:hsl(var(--primary));white-space:nowrap;margin-left:8px}
+
+/* pending cards */
+.pd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pc{position:relative;border-radius:16px;padding:16px;border:1px solid}
+.pc.w{background:linear-gradient(160deg,hsl(var(--warning-soft)),hsl(var(--card)));border-color:hsl(var(--warning)/.3)}
+.pc.p{background:linear-gradient(160deg,hsl(var(--primary-soft)),hsl(var(--card)));border-color:hsl(var(--primary)/.25)}
+.pc.d{background:linear-gradient(160deg,hsl(var(--danger-soft)),hsl(var(--card)));border-color:hsl(var(--danger)/.3)}
+.pc .h{display:flex;justify-content:space-between;align-items:center}
+.pc .ib{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;color:#fff}
+.pc.w .ib,.pc.w .n{background:hsl(var(--warning))}.pc.p .ib,.pc.p .n{background:hsl(var(--primary))}.pc.d .ib,.pc.d .n{background:hsl(var(--danger))}
+.pc .n{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:99px;color:#fff;font:800 15px Sora,Inter}
+.pc h4{font:700 15px Sora,Inter;margin-top:12px}
+.pc p{font-size:12.5px;color:hsl(var(--muted-foreground));margin-top:3px}
+.pc .go{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;margin-top:12px;border-radius:10px;color:#fff;font:700 13px Inter}
+.pc.w .go{background:hsl(var(--warning))}.pc.p .go{background:hsl(var(--primary))}.pc.d .go{background:hsl(var(--danger))}
+.pc.sm{padding:10px 12px;display:flex;align-items:center;gap:10px}
+.pc.sm .ib{width:32px;height:32px}
+.pc.sm .tx{min-width:0}.pc.sm .tx b{display:block;font:700 13px Inter}.pc.sm .tx small{font-size:11.5px;color:hsl(var(--muted-foreground))}
+.pc.sm .n{margin-left:auto;min-width:28px;height:28px;font-size:13px}
+
+/* box cards (P3) */
+.bc-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.bc{border:1px solid hsl(var(--border));border-radius:14px;background:hsl(var(--card));padding:11px 12px;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.bc .h{display:flex;align-items:center;justify-content:space-between}
+.bc .no{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;font:800 14px Sora,Inter}
+.bc .no.p{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}.bc .no.w{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}.bc .no.d{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))}.bc .no.m{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.bc b.v{display:block;margin-top:8px;font:800 21px Sora,Inter;line-height:1;font-variant-numeric:tabular-nums}
+.bc .l{display:flex;align-items:center;gap:5px;margin-top:5px;font:700 12.5px Inter}
+.bc .sub{font-size:11px;color:hsl(var(--muted-foreground))}
+.bc .pg{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:hsl(var(--muted-foreground))}
+.bc .pg b{color:hsl(var(--foreground))}
+.bc.free{border-style:dashed;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:hsl(var(--muted-foreground))}
+.bc.late{border-color:hsl(var(--danger)/.45)}.bc.near{border-color:hsl(var(--warning)/.5)}
+
+.po.fit{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;height:100%}
+.po.fit .g-main{min-height:0}.po.fit .pn{overflow:hidden}
+.g-main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px}
+.g-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.seg2{display:flex;gap:4px}
+.seg2>span{height:30px;display:inline-flex;align-items:center;gap:5px;padding:0 12px;border-radius:9px;border:1px solid hsl(var(--input));font:600 12.5px Inter;background:hsl(var(--card))}
+.seg2>span.on{background:hsl(var(--primary));border-color:hsl(var(--primary));color:#fff}
+.seg2 span .kn{font-size:11px;opacity:.8}
+
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.legend div{border:1px solid hsl(var(--border));border-radius:10px;padding:10px 12px;font-size:13px;background:hsl(var(--card))}
+.legend b{display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Painel da oficina · três modelos</h1>
+    <p>Na linguagem da referência enviada: uma faixa azul no topo com os números do momento em cartões translúcidos, cartões brancos com ícone, selo de variação, número grande e barra de progresso, <b>barras grossas com a porcentagem dentro</b> para os boxes, uma coluna <b>Ao vivo</b> com o que acabou de acontecer e cartões coloridos de <b>pendências</b> com contador. O conteúdo é o do painel da oficina: fila, boxes, lavador, liberadas, tempos médios contra a meta e previsão de cada box.</p>
+    <div class="meta"><span>Em escolha · 23/12/2026</span><span>Notebook 1366 · TV da oficina</span><span>Base Curitiba · 10 boxes · 14:48</span></div>
+  </div>
+  <nav class="tabs"><a href="#p1"><b>P1</b> Painel completo</a><a href="#p2"><b>P2</b> Uma tela, para TV</a><a href="#p3"><b>P3</b> Boxes em cartões</a></nav>
+
+  <section class="sc" id="p1"><h2><span class="tag">P1</span>Painel completo, rolando</h2>
+    <p class="why">O desenho da referência inteiro: faixa com os totais, quatro cartões de metas, os 10 boxes em barras grossas (o tempo até a previsão, com a porcentagem dentro), a coluna Ao vivo, a fila de espera e as finalizadas, e no fim as pendências que pedem ação (atrasados, aguardando peça, fila acima da meta). No notebook rola; numa TV mostra só a parte de cima.</p>
+    <div class="states" data-for="p1"><button data-s="cheio" aria-pressed="true">Agora</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1366 de largura, página inteira</div><fx-app device="web" width="1366" height="1920" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span>"><div data-render="p1" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="p2"><h2><span class="tag">P2</span>Uma tela só, para a TV · recomendado</h2>
+    <p class="why">A mesma linguagem, apertada para caber em 1366 × 768 sem rolar: a faixa traz os totais e as metas juntos, os 10 boxes ficam em barras grossas em duas colunas, e à direita uma coluna troca entre <b>Ao vivo</b>, <b>Fila</b> e <b>Finalizadas</b>, com as pendências em cima. Serve na TV da oficina e no notebook.</p>
+    <div class="states" data-for="p2"><button data-s="vivo" aria-pressed="true">Ao vivo</button><button data-s="fila" aria-pressed="false">Fila</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook ou TV · 1366 × 768</div><fx-app device="web" width="1366" height="768" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span>"><div data-render="p2" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="p3"><h2><span class="tag">P3</span>Boxes em cartões</h2>
+    <p class="why">Cada box vira um cartão no estilo dos cartões de métrica da referência: número do box num quadrado colorido, selo do prazo, tempo grande, frota, e a barra até a previsão com a porcentagem. Cinco por linha, duas linhas, com a coluna Ao vivo ao lado.</p>
+    <div class="states" data-for="p3"><button data-s="cheio" aria-pressed="true">Agora</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook ou TV · 1366 × 768</div><fx-app device="web" width="1366" height="768" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span>"><div data-render="p3" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <div class="legend">
+    <div><b>P1 · Completo</b>Tudo à vista, igual à referência. Rola: numa TV fica só a parte de cima.</div>
+    <div><b>P2 · Uma tela</b>Os 10 boxes, metas e o ao vivo de uma vez. Fila e finalizadas numa aba.</div>
+    <div><b>P3 · Cartões</b>Cada box com mais destaque. Menos espaço para o resto.</div>
+  </div>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const I=(n,c='s16',f)=>FX.ic(n,c,f);
+const P=(p)=>`<span class="plate">${p}</span>`;
+const T=(t)=>`<span class="tp ${t==='CO'?'co':'pv'}">${t}</span>`;
+
+const BOXES=[
+  {n:1,fr:'22342',pl:'LRP8I99',em:'TAB',ty:'PV60',el:'5h48',p:64,left:'faltam 3h12',pv:'18:00'},
+  {n:2,fr:'22352',pl:'ROP6J01',em:'TEC',ty:'PV60',el:'4h37',p:52,left:'faltam 4h12',pv:'19:00'},
+  {n:3,free:'livre há 1h10'},
+  {n:4,fr:'22477',pl:'SKL0G66',em:'AL',ty:'PV30',el:'8h38',p:51,left:'faltam 8h12',pv:'23:00'},
+  {n:5,fr:'22392',pl:'SMX3B61',em:'TEC',ty:'CO',el:'2h38',p:39,left:'faltam 4h12',pv:'19:00'},
+  {n:6,fr:'22447',pl:'PTI7I63',em:'TEC',ty:'CO',el:'7h31',p:74,left:'faltam 2h42',pv:'17:30'},
+  {n:7,fr:'22471',pl:'ROB0A80',em:'AL',ty:'PV90',el:'3d 0h01',p:98,left:'faltam 1h42',pv:'16:30'},
+  {n:8,free:'livre há 25 min'},
+  {n:9,fr:'22501',pl:'QWE2R44',em:'3T',ty:'CO',el:'1h43',p:71,left:'faltam 42 min',pv:'15:30',s:'w'},
+  {n:10,fr:'22512',pl:'TYU5K21',em:'TDL',ty:'PV30',el:'3h28',p:100,left:'atrasado 18 min',pv:'14:30',s:'d'},
+];
+const QUEUE=[['22452','SMP8A72','AL','PV60','05:07','9h41','d'],['22349','GFZ0I27','3T','CO','13:40','1h08','p'],['22410','HJK3L45','TEC','PV30','14:20','0h28','p']];
+const DONE=[['22357','LMN4T20','AL','PV90','09:56','3d 4h44'],['22404','SKL8D44','TDL','CO','10:10','5h10'],['22435','ROM1I95','TEC','CO','14:40','9h36']];
+const FEED=[
+  ['d','warning','<b>22512</b> passou da previsão no box 10','há 18 min'],
+  ['p','arrows-left-right','<b>22471</b> mudou do box 7 para o box 3 · alinhamento','há 16 min'],
+  ['s','check-circle','<b>22435</b> finalizada · total <span class="hl">9h36</span>','há 8 min'],
+  ['w','package','Chegou o disco de freio de <b>22447</b>','há 6 min'],
+  ['p','sign-in','<b>22410</b> entrou na fila · check-in','há 28 min'],
+];
+
+const hero=(withGoals)=>`<div class="hero"><div class="hero-t"><h2>Oficina agora</h2><span class="dt">Quarta, 23/12/2026</span><span class="live"><i></i>ao vivo</span><span class="clock">14:48</span></div>
+  <p>Base Curitiba · 8 de 10 boxes ocupados · 1 veículo no lavador</p>
+  <div class="glass">${(withGoals?[
+    ['hourglass-medium','Na fila','3','a mais antiga há 9h41',null],
+    ['timer','Média na fila','5h25','meta 8h · dentro',68],
+    ['wrench','Média preventiva','22h46','meta 17h · 5h46 acima',100,'over'],
+    ['lightning','Média corretiva','5h05','meta 7h · dentro',73],
+  ]:[
+    ['hourglass-medium','Na fila','3','a mais antiga há 9h41'],
+    ['wrench','Em manutenção','8 de 10','2 boxes livres'],
+    ['drop','No lavador','1','desde 14:30'],
+    ['check-circle','Liberadas hoje','3','2 corretivas · 1 preventiva'],
+  ]).map(([i,l,v,s,b,o])=>`<div class="gc"><div class="h"><span>${I(i,'s16')}</span>${l}</div><b>${v}</b>${b!=null?`<span class="hb"><i class="${o||''}" style="width:${b}%"></i></span>`:''}<small>${s}</small></div>`).join('')}</div></div>`;
+
+const goalCards=()=>`<div class="mc-row">${[
+  ['p','timer','s','▼ 2h35','5h25','Tempo médio na fila','da chegada ao box','Da meta',68,'s','meta','8h'],
+  ['d','wrench','d','▲ 5h46','22h46','Tempo médio preventiva','PV30, PV60 e PV90','Da meta',134,'d','meta','17h'],
+  ['s','lightning','s','▼ 1h55','5h05','Tempo médio corretiva','do box à saída','Da meta',73,'s','meta','7h'],
+  ['w','warehouse','p','8 de 10','80%','Boxes ocupados','2 livres agora','Ocupação',80,'p','média hoje','72%'],
+].map(([t,i,tt,tv,v,l,sub,pl,pct,tone,fl,fv])=>`<div class="mc"><div class="h"><span class="tile ${t}">${I(i,'s20')}</span><span class="trend ${tt}">${tv}</span></div><b class="v">${v}</b><div class="l">${l}</div><div class="sub">${sub}</div><div class="pg"><span>${pl}</span><b>${pct}%</b></div><span class="trk"><i class="${tone}" style="width:${Math.min(100,pct)}%"></i></span><div class="ft"><span>${fl}</span><b>${fv}</b></div></div>`).join('')}</div>`;
+
+const trendOf=(b)=>b.s==='d'?'d':b.s==='w'?'w':'s';
+function fatRow(b){
+  if(b.free) return `<div class="fb-r"><div class="t"><span class="bx">Box ${b.n}</span></div><div class="fat free"><span>Livre · ${b.free}</span></div></div>`;
+  return `<div class="fb-r"><div class="t"><span class="bx">Box ${b.n}</span><span class="fr">${b.fr}</span>${P(b.pl)}${T(b.ty)}<span class="em">${b.em}</span><span class="r"><span class="trend ${trendOf(b)}">${b.left}</span><span class="el">${b.el}</span></span></div><div class="fat"><i class="${b.s||''}" style="width:${Math.max(b.p,14)}%">${b.p}%</i>${b.p<85?`<span class="pv">previsão ${b.pv}</span>`:''}</div></div>`;
+}
+const boxesPanel=(o={})=>`<div class="pn"><div class="pn-h"><div><h3>Boxes</h3><p>Tempo de cada um até a previsão de saída</p></div><span class="r"><span class="cnt d"><i></i>1 atrasado</span></span></div>
+  <div class="fb ${o.two?'two tight':''}">${(o.two?[0,5,1,6,2,7,3,8,4,9].map(i=>BOXES[i]):BOXES).map(fatRow).join('')}</div>
+  ${o.stats?`<div class="st4"><div class="p"><b>8</b><small>Em manutenção</small></div><div class="s"><b>3</b><small>Liberadas hoje</small></div><div class="w"><b>1</b><small>Perto da previsão</small></div><div class="d"><b>1</b><small>Atrasado</small></div></div>`:''}</div>`;
+
+const feed=(n=5)=>`<div class="feed">${FEED.slice(0,n).map(([t,i,tx,w])=>`<div class="fe"><span class="fic ${t}">${I(i,'s16')}</span><span class="tx">${tx}<small>${w}</small></span></div>`).join('')}</div>`;
+const livePanel=()=>`<div class="pn"><div class="pn-h"><div><h3>Ao vivo</h3><p>O que acabou de acontecer</p></div><span class="r pill-live"><i></i>ao vivo</span></div>${feed()}<span class="link">Ver tudo de hoje</span></div>`;
+
+const queueList=(btn)=>`<div class="ql">${QUEUE.map(([f,p,e,t,i,w,tone])=>`<div class="qi"><span class="av ${tone}">${e}</span><span class="m"><b>${f} ${P(p)} ${T(t)}</b><small>chegou às ${i}</small></span><span class="r"><b class="${tone==='d'?'late':''}" style="${tone==='d'?'color:hsl(var(--danger-ink))':''}">${w}</b><small>na fila</small></span>${btn?'<span class="sbtn">'+I('plus','s12')+'Abrir OS</span>':''}</div>`).join('')}</div>`;
+const doneList=()=>`<div class="ql">${DONE.map(([f,p,e,t,o,w])=>`<div class="qi"><span class="av s">${e}</span><span class="m"><b>${f} ${P(p)} ${T(t)}</b><small>saiu às ${o}</small></span><span class="r"><b>${w}</b><small>total</small></span></div>`).join('')}</div>`;
+
+const pending=(sm)=>{
+  const items=[['d','warning','Atrasados','1','Box 10 passou da previsão há 18 min','Ver box'],['w','package','Aguardando peça','2','Serviços esperando a peça chegar','Ver peças'],['p','hourglass-medium','Fila acima da meta','1','22452 espera há 9h41; a meta é 8h','Abrir OS']];
+  if(sm) return `<div style="display:flex;flex-direction:column;gap:8px">${items.map(([t,i,h,n,p])=>`<div class="pc sm ${t}"><span class="ib">${I(i,'s16')}</span><span class="tx"><b>${h}</b><small>${p}</small></span><span class="n">${n}</span></div>`).join('')}</div>`;
+  return `<div class="pn"><div class="pn-h"><div><h3>Pendências</h3><p>O que pede ação agora</p></div><span class="r"><span class="cnt d"><i></i>4 pendentes</span></span></div><div class="pd">${items.map(([t,i,h,n,p,go])=>`<div class="pc ${t}"><div class="h"><span class="ib">${I(i,'s20')}</span><span class="n">${n}</span></div><h4>${h}</h4><p>${p}</p><span class="go">${go} ${I('caret-right','s14')}</span></div>`).join('')}</div></div>`;
+};
+
+/* ---------- P1 ---------- */
+function rP1(){
+  return `<div class="po">${hero(false)}${goalCards()}
+    <div class="g-main">${boxesPanel({stats:1})}${livePanel()}</div>
+    <div class="g-two"><div class="pn"><div class="pn-h"><div><h3>Fila de espera</h3><p>Chegaram e esperam um box</p></div></div>${queueList(true)}</div><div class="pn"><div class="pn-h"><div><h3>Finalizadas hoje</h3><p>Saíram da oficina</p></div></div>${doneList()}</div></div>
+    ${pending(false)}</div>`;
+}
+/* ---------- P2 ---------- */
+function rP2(s){
+  const tabs=`<div class="seg2"><span class="${s==='vivo'?'on':''}">Ao vivo</span><span class="${s==='fila'?'on':''}">Fila <span class="kn">3</span></span><span>Finalizadas <span class="kn">3</span></span></div>`;
+  const side=`<div class="pn" style="display:flex;flex-direction:column;gap:12px;overflow:hidden">${pending(true)}${tabs}${s==='fila'?queueList(true):feed(3)}</div>`;
+  return `<div class="po fit">${hero(true).replace('class="hero"','class="hero" style="padding:16px 20px"').replace('class="glass"','class="glass" style="margin-top:12px"')}<div class="g-main" style="grid-template-columns:minmax(0,1fr) 360px">${boxesPanel({two:1})}${side}</div></div>`;
+}
+/* ---------- P3 ---------- */
+function card(b){
+  if(b.free) return `<div class="bc free"><span class="no m" style="display:grid;place-items:center;width:32px;height:32px;border-radius:10px;font:800 14px Sora,Inter;background:hsl(var(--muted))">${b.n}</span><b style="font:700 13px Inter">Livre</b><small style="font-size:11px">${b.free}</small></div>`;
+  const tone=b.s==='d'?'d':b.s==='w'?'w':'p';
+  return `<div class="bc ${b.s==='d'?'late':b.s==='w'?'near':''}"><div class="h"><span class="no ${tone}">${b.n}</span><span class="trend ${trendOf(b)}">${b.left}</span></div><b class="v">${b.el}</b><div class="l">${b.fr} ${P(b.pl)}</div><div class="sub">${b.ty} · ${b.em}</div><div class="pg"><span>até ${b.pv}</span><b>${b.p}%</b></div><span class="trk"><i class="${b.s==='d'?'d':b.s==='w'?'w':'p'}" style="width:${b.p}%"></i></span></div>`;
+}
+function rP3(){
+  return `<div class="po fit">${hero(true).replace('class="hero"','class="hero" style="padding:16px 20px"').replace('class="glass"','class="glass" style="margin-top:12px"')}
+    <div class="g-main"><div class="pn" style="padding:14px"><div class="pn-h" style="margin-bottom:10px"><div><h3>Boxes</h3><p>Tempo no box e quanto falta para a previsão</p></div><span class="r"><span class="cnt d"><i></i>1 atrasado</span></span></div><div class="bc-g">${BOXES.map(card).join('')}</div></div>
+    <div class="pn" style="overflow:hidden"><div class="pn-h"><div><h3>Ao vivo</h3><p>Fila 3 · lavador 1 · liberadas 3</p></div><span class="r pill-live"><i></i>ao vivo</span></div>${feed(4)}</div></div></div>`;
+}
+FX.bind({p1:rP1,p2:rP2,p3:rP3});
+</script>
+</body>
+</html>
