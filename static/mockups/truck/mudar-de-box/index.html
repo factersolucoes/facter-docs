@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mudar de box · três modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:hsl(var(--muted-foreground))}
+.mut{color:hsl(var(--muted-foreground))}
+.fx-body{position:relative}
+.bx-ctl{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter}
+.bx-live{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:hsl(var(--muted-foreground));margin-left:12px}
+.bx-live i{width:8px;height:8px;border-radius:99px;background:hsl(var(--success))}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px;font-size:13px}
+.rules div{border:1px solid hsl(var(--border));border-radius:12px;padding:12px 14px;background:hsl(var(--card))}
+.rules b{display:block;margin-bottom:4px}
+
+.plate{display:inline-flex;align-items:center;height:18px;padding:0 5px;border:1.5px solid hsl(var(--foreground)/.75);border-top-width:4px;border-top-color:hsl(var(--primary));border-radius:4px;font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.04em;color:hsl(var(--foreground));background:hsl(var(--card));white-space:nowrap}
+.tp{display:inline-flex;align-items:center;height:19px;padding:0 6px;border-radius:5px;font:800 10.5px Sora,Inter;white-space:nowrap}
+.tp.pv{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}.tp.co{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.ok{color:hsl(var(--success-ink))}.late{color:hsl(var(--danger-ink))}.near{color:hsl(var(--warning-ink))}
+
+/* the yard list behind (as in E1) */
+.mb-y{position:relative;display:flex;flex-direction:column;height:100%;border:1px solid hsl(var(--border));border-radius:16px;background:hsl(var(--card));padding:8px 14px;overflow:hidden}
+.mb-hd{display:flex;align-items:center;gap:7px;padding:4px 0 6px;font:700 11px Sora,Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.mb-hd .n{border-radius:99px;background:hsl(var(--muted));padding:1px 7px;color:hsl(var(--foreground)/.75)}
+.mb-lh,.mb-r{display:grid;grid-template-columns:22px 34px 300px 56px 80px minmax(0,1fr) 120px 34px;gap:12px;align-items:center}
+.mb-lh{height:24px;font:700 9.5px Sora,Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.mb-r{position:relative;flex:1;min-height:0;border-top:1px solid hsl(var(--border)/.6);font-size:12.5px}
+.mb-r .no{display:grid;place-items:center;width:30px;height:28px;border-radius:7px;background:hsl(var(--foreground));color:hsl(var(--background));font:800 13px Sora,Inter}
+.mb-r .fr{display:flex;align-items:center;gap:6px;font:800 14px Sora,Inter;min-width:0}
+.mb-r .tt{font:800 15px Sora,Inter;text-align:right;font-variant-numeric:tabular-nums}
+.mb-r .pvc{text-align:right;line-height:1.15}.mb-r .pvc b{display:block;font:700 12px Inter}.mb-r .pvc small{font-size:10.5px;color:hsl(var(--muted-foreground))}
+.mb-r .kb{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid hsl(var(--input));background:hsl(var(--card))}
+.mb-r .kb.on{background:hsl(var(--muted))}
+.mb-r .grip{color:hsl(var(--muted-foreground)/.6);display:grid;place-items:center}
+.mb-r.free{color:hsl(var(--muted-foreground))}
+.mb-r.free .no{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.mb-r.free .mb-note{grid-column:3/-2}
+.mb-r.moved{background:hsl(var(--primary-soft)/.5)}
+.mb-r .came{display:block;font:600 10.5px Inter;color:hsl(var(--primary-ink))}
+.bar2{position:relative;height:10px;border-radius:99px;background:hsl(var(--muted));overflow:hidden}
+.bar2 i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:hsl(var(--primary))}
+.bar2 i.near{background:hsl(var(--warning))}.bar2 i.late{background:hsl(var(--danger))}
+/* drag (M3) */
+.mb-r.lift{z-index:4;background:hsl(var(--card));box-shadow:0 18px 40px -14px rgb(0 0 0/.45);border-radius:10px;border:1px solid hsl(var(--primary)/.5);transform:translate(10px,8px) rotate(-.6deg)}
+.mb-r.ghost{opacity:.3}
+.mb-r.drop{outline:2px dashed hsl(var(--primary));outline-offset:-2px;border-radius:10px;background:hsl(var(--primary-soft)/.55)}
+.mb-r.drop.swap{outline-color:hsl(var(--warning));background:hsl(var(--warning-soft)/.6)}
+.mb-r .droplbl{grid-column:3/-2;font:700 12.5px Inter;color:hsl(var(--primary-ink))}
+.mb-r.swap .droplbl{color:hsl(var(--warning-ink))}
+
+/* the ⋯ menu */
+.mb-menu{position:absolute;z-index:8;right:30px}
+.mb-menu .fx-menu .it{gap:10px}
+
+/* the box grid inside the dialog */
+.mb-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.mb-b{position:relative;display:flex;flex-direction:column;gap:2px;min-height:66px;border:1.5px solid hsl(var(--input));border-radius:12px;padding:8px 9px;background:hsl(var(--card))}
+.mb-b b{font:800 16px Sora,Inter}
+.mb-b small{font-size:11px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb-b.free small{color:hsl(var(--success-ink));font-weight:600}
+.mb-b.busy{background:hsl(var(--muted)/.5);border-color:hsl(var(--border));color:hsl(var(--muted-foreground))}
+.mb-b.busy b{color:hsl(var(--muted-foreground))}
+.mb-b.here{border-style:dashed;background:transparent}
+.mb-b.here small{color:hsl(var(--primary-ink));font-weight:600}
+.mb-b.sel{border-color:hsl(var(--primary));background:hsl(var(--primary-soft));box-shadow:0 0 0 3px hsl(var(--primary)/.18)}
+.mb-b.sel:after{content:"";position:absolute;right:8px;top:8px;width:16px;height:16px;background:hsl(var(--primary));-webkit-mask:url(../_kit/icons/check-circle.svg) center/contain no-repeat;mask:url(../_kit/icons/check-circle.svg) center/contain no-repeat}
+.mb-b.swap{border-color:hsl(var(--warning));background:hsl(var(--warning-soft))}
+.mb-b.swap small{color:hsl(var(--warning-ink));font-weight:600}
+.mb-b.taken{border-color:hsl(var(--danger)/.6);background:hsl(var(--danger-soft)/.6)}
+.mb-b.busy.can{background:hsl(var(--card));color:inherit;border-color:hsl(var(--input))}
+.mb-b.busy.can b{color:hsl(var(--foreground))}
+.mb-lbl{font:600 13px Inter;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.mb-lbl span{font-weight:400;color:hsl(var(--muted-foreground))}
+.mb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mb-ch{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:99px;border:1px solid hsl(var(--input));font:500 13px Inter;background:hsl(var(--card))}
+.mb-ch.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font-weight:600}
+.mb-warn{display:flex;gap:8px;align-items:flex-start;border-radius:10px;padding:10px 12px;background:hsl(var(--danger-soft));color:hsl(var(--danger-ink));font-size:13px}
+.mb-swap{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;border-radius:12px;padding:10px 12px;background:hsl(var(--warning-soft)/.6);font-size:13px}
+.mb-swap .s{display:flex;flex-direction:column;gap:2px}
+.mb-swap .s b{font:800 14px Sora,Inter}
+.mb-swap .s small{color:hsl(var(--muted-foreground))}
+
+/* toast */
+.mb-toast{position:absolute;z-index:9;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;border-radius:12px;background:hsl(var(--foreground));color:hsl(var(--background));padding:10px 14px;font-size:13.5px;box-shadow:0 18px 40px -12px rgb(0 0 0/.5);white-space:nowrap}
+.mb-toast .u{font-weight:700;color:hsl(var(--primary-soft));margin-left:6px}
+
+/* drop popover (M3) */
+.mb-pop{position:absolute;z-index:9;width:380px;border:1px solid hsl(var(--border));border-radius:14px;background:hsl(var(--popover));box-shadow:0 22px 50px -16px rgb(0 0 0/.45);padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.mb-pop h4{font:600 15px Inter}
+.mb-pop p{font-size:12.5px;color:hsl(var(--muted-foreground));margin-top:2px}
+.mb-pop .f{display:flex;gap:8px;justify-content:flex-end}
+
+/* the OS history */
+.mb-os{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;height:100%}
+.mb-card{border:1px solid hsl(var(--border));border-radius:16px;background:hsl(var(--card));padding:16px 18px;min-height:0;overflow:hidden}
+.mb-card h4{font:700 11px Sora,Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground));margin-bottom:10px}
+.mb-osh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.mb-osh b{font:800 20px Sora,Inter}
+.mb-boxpill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:8px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font:700 13px Inter}
+.mb-tl{display:flex;flex-direction:column}
+.mb-st{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:10px 0;border-top:1px solid hsl(var(--border)/.6)}
+.mb-st:first-of-type{border-top:0}
+.mb-st .no{display:grid;place-items:center;width:40px;height:34px;border-radius:9px;background:hsl(var(--foreground));color:hsl(var(--background));font:800 14px Sora,Inter}
+.mb-st.past .no{background:hsl(var(--muted));color:hsl(var(--foreground)/.7)}
+.mb-st b{font:700 13.5px Inter}
+.mb-st small{display:block;font-size:12px;color:hsl(var(--muted-foreground))}
+.mb-st .d{font:800 14px Sora,Inter;text-align:right;font-variant-numeric:tabular-nums}
+.mb-why{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:99px;background:hsl(var(--muted));font:600 11px Inter;margin-top:3px}
+.mb-ev{display:flex;gap:10px;padding:9px 0;border-top:1px solid hsl(var(--border)/.6);font-size:13px}
+.mb-ev:first-of-type{border-top:0}
+.mb-ev .t{width:44px;flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.mb-ev small{display:block;font-size:12px;color:hsl(var(--muted-foreground))}
+
+/* phone sheet */
+.mb-ph{display:flex;flex-direction:column;gap:8px}
+.mb-ph .mb-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mb-ph .mb-b{min-height:58px}
+
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.legend div{border:1px solid hsl(var(--border));border-radius:10px;padding:10px 12px;font-size:13px;background:hsl(var(--card))}
+.legend b{display:block;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Mudar de box · três modelos</h1>
+    <p>A carreta fez a manutenção no box 7 e precisa ir para o box 3 para o alinhamento. Hoje o único caminho é pausar a OS e retomar em outro box: vira uma pausa que não existiu e o box anterior se perde. Nos três modelos, <b>Mudar de box</b> é uma ação própria: a OS continua em manutenção, os serviços, os mecânicos trabalhando e os cronômetros seguem como estão, e cada passagem por um box fica registrada (box, entrada, saída, quem mudou e o motivo).</p>
+    <div class="meta"><span>Em escolha · 23/12/2026</span><span>Pátio (notebook) e OS; tablet do líder</span><span>Exemplo: frota 22471 · OS-001045 · box 7 → box 3</span></div>
+  </div>
+  <div class="rules">
+    <div><b>Nada se perde</b>Serviços, sessões de trabalho, peças pedidas e o tempo da OS seguem iguais. Não é pausa: o tempo parado não muda.</div>
+    <div><b>Tudo registrado</b>Cada passagem por um box vira uma linha com entrada, saída, quem mudou e o motivo; a OS mostra "Box 7 → Box 3 · Alinhamento · Carlos Souza · 14:32".</div>
+    <div><b>Duas pessoas ao mesmo tempo</b>Se alguém ocupa o box escolhido antes, a segunda mudança é recusada e o diálogo pede outro box, sem perder o motivo escolhido.</div>
+  </div>
+  <nav class="tabs"><a href="#m1"><b>M1</b> Diálogo · só boxes livres</a><a href="#m2"><b>M2</b> Diálogo · mudar ou trocar</a><a href="#m3"><b>M3</b> Arrastar na lista</a></nav>
+
+  <section class="sc" id="m1"><h2><span class="tag">M1</span>Diálogo com os boxes livres · recomendado</h2>
+    <p class="why">No ⋯ do box no Pátio (e no ⋯ da OS), <b>Mudar de box</b> abre um diálogo com os 10 boxes na ordem do galpão: os livres para escolher, os ocupados apagados mostrando quem está neles, e o atual tracejado. O motivo é um toque nos chips e é opcional. Confirmou, a linha do box 7 fica livre e a do box 3 passa a mostrar a carreta, com "veio do box 7".</p>
+    <div class="states" data-for="m1"><button data-s="menu" aria-pressed="true">Menu do box</button><button data-s="dialogo" aria-pressed="false">Diálogo</button><button data-s="escolhido" aria-pressed="false">Box escolhido</button><button data-s="ocupado" aria-pressed="false">Box ocupado por outro</button><button data-s="depois" aria-pressed="false">Depois</button><button data-s="historico" aria-pressed="false">Na OS</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1366 × 768</div><fx-app device="web" width="1366" height="768" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span><span class='bx-live'><i></i>ao vivo</span>"><div data-render="m1" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv"><div class="devlabel">Celular ou tablet do líder</div><fx-app device="phone" section="yard" console title="Pátio" eyebrow="Base Curitiba"><div data-render="m1p" data-device="phone"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="m2"><h2><span class="tag">M2</span>Diálogo · mudar ou trocar</h2>
+    <p class="why">O mesmo diálogo, mas os boxes ocupados também podem ser escolhidos: aí a ação vira <b>Trocar</b>, e os dois veículos trocam de lugar numa ação só (as duas OS ganham a passagem registrada). Serve quando a oficina está cheia e o box de alinhamento está com outro carro que pode ir para o lugar deste.</p>
+    <div class="states" data-for="m2"><button data-s="livre" aria-pressed="true">Box livre</button><button data-s="troca" aria-pressed="false">Box ocupado: trocar</button><button data-s="depois" aria-pressed="false">Depois da troca</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1366 × 768</div><fx-app device="web" width="1366" height="768" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span><span class='bx-live'><i></i>ao vivo</span>"><div data-render="m2" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="m3"><h2><span class="tag">M3</span>Arrastar na lista do Pátio</h2>
+    <p class="why">No notebook, a linha do box tem uma alça: arrasta a carreta até a linha do box de destino e solta. Abre um balão pequeno ali mesmo com o motivo e <b>Mudar</b>. Soltar num box ocupado oferece <b>Trocar</b>. No tablet e no celular, onde arrastar é ruim, fica o ⋯ com o diálogo do M1.</p>
+    <div class="states" data-for="m3"><button data-s="arrastando" aria-pressed="true">Arrastando</button><button data-s="soltou" aria-pressed="false">Soltou no box 3</button><button data-s="troca" aria-pressed="false">Soltou num ocupado</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1366 × 768</div><fx-app device="web" width="1366" height="768" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span><span class='bx-live'><i></i>ao vivo</span>"><div data-render="m3" data-device="web"></div></fx-app></div></div>
+  </section>
+
+  <div class="legend">
+    <div><b>M1 · Só boxes livres</b>Simples, sem surpresa: um box escolhido, um motivo, confirmar. Troca vira duas mudanças.</div>
+    <div><b>M2 · Mudar ou trocar</b>Resolve a oficina cheia numa ação. Uma regra a mais para entender.</div>
+    <div><b>M3 · Arrastar</b>O mais rápido no notebook. No tablet volta ao diálogo; arrastar sem querer pede o balão.</div>
+  </div>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const I=(n,c='s16',f)=>FX.ic(n,c,f);
+const P=(p)=>`<span class="plate">${p}</span>`;
+const T=(t)=>`<span class="tp ${t==='CO'?'co':'pv'}">${t}</span>`;
+
+const BOXES=[
+  {n:1,fr:'22342',pl:'LRP8I99',ty:'PV60',el:'5h48',p:64,left:'faltam 3h12',pv:'18:00'},
+  {n:2,fr:'22352',pl:'ROP6J01',ty:'PV60',el:'4h37',p:52,left:'faltam 4h12',pv:'19:00'},
+  {n:3,free:'livre há 1h10'},
+  {n:4,fr:'22477',pl:'SKL0G66',ty:'PV30',el:'8h38',p:51,left:'faltam 8h12',pv:'23:00'},
+  {n:5,fr:'22392',pl:'SMX3B61',ty:'CO',el:'2h38',p:39,left:'faltam 4h12',pv:'19:00'},
+  {n:6,fr:'22447',pl:'PTI7I63',ty:'CO',el:'7h31',p:74,left:'faltam 2h42',pv:'17:30'},
+  {n:7,fr:'22471',pl:'ROB0A80',ty:'PV90',el:'3d 0h01',p:98,left:'faltam 1h42',pv:'16:30'},
+  {n:8,free:'livre há 25 min'},
+  {n:9,fr:'22501',pl:'QWE2R44',ty:'CO',el:'1h43',p:71,left:'faltam 42 min',pv:'15:30',s:'near'},
+  {n:10,fr:'22512',pl:'TYU5K21',ty:'PV30',el:'3h28',p:100,left:'atrasado 18 min',pv:'14:30',s:'late'},
+];
+const REASONS=['Alinhamento','Balanceamento','Lavagem','Precisa de vala ou elevador','Liberar o box','Outro'];
+
+/* the yard list; opts: moved {from,to}, swap {a,b}, menuOn, grip, lift, drop, dropSwap */
+function yard(o={}){
+  let rows=BOXES.map(b=>({...b}));
+  if(o.moved){const f=rows.find(r=>r.n===o.moved.from),t=rows.find(r=>r.n===o.moved.to);const v={...f,n:t.n,came:`veio do box ${f.n} · ${o.moved.why}`};rows=rows.map(r=>r.n===t.n?v:r.n===f.n?{n:f.n,free:'livre agora'}:r);}
+  if(o.swap){const a=rows.find(r=>r.n===o.swap.a),b=rows.find(r=>r.n===o.swap.b);rows=rows.map(r=>r.n===a.n?{...b,n:a.n,came:`trocou com o box ${b.n}`}:r.n===b.n?{...a,n:b.n,came:`trocou com o box ${a.n} · ${o.swap.why}`}:r);}
+  const head=`<div class="mb-lh"><span></span><span>Box</span><span>Frota</span><span>Tipo</span><span style="text-align:right">Tempo</span><span>Progresso até a previsão</span><span style="text-align:right">Previsão</span><span></span></div>`;
+  const row=(b)=>{
+    const grip=`<span class="grip">${o.grip?I('dots-six-vertical','s16'):''}</span>`;
+    if(o.drop===b.n) return `<div class="mb-r drop ${o.dropSwap?'swap':''}">${grip}<span class="no">${b.n}</span><span class="droplbl">${o.dropSwap?`Soltar aqui troca com ${b.fr}`:'Soltar aqui: 22471 vai para o box '+b.n}</span><span></span></div>`;
+    if(b.free) return `<div class="mb-r free">${grip}<span class="no">${b.n}</span><span class="mb-note">Livre · ${b.free}</span><span></span></div>`;
+    const cls=[o.moved&&b.came&&!o.swap?'moved':'',o.swap&&b.came?'moved':'',o.lift===b.n?'ghost':''].join(' ');
+    return `<div class="mb-r ${cls}">${grip}<span class="no">${b.n}</span><span class="fr">${b.fr}${P(b.pl)}${b.came?`<span class="came">${b.came}</span>`:''}</span><span>${T(b.ty)}</span><span class="tt">${b.el}</span><span class="bar2"><i class="${b.s||''}" style="width:${b.p}%"></i></span><span class="pvc"><b class="${b.s||'ok'}">${b.left}</b><small>previsão ${b.pv}</small></span><span class="kb ${o.menuOn===b.n?'on':''}">${I('dots-three-vertical','s16')}</span></div>`;
+  };
+  const lifted=o.lift?(()=>{const b=BOXES.find(x=>x.n===o.lift);return `<div class="mb-r lift" style="position:absolute;left:14px;right:14px;top:${o.liftTop}px;height:52px">${`<span class="grip">${I('dots-six-vertical','s16')}</span>`}<span class="no">${b.n}</span><span class="fr">${b.fr}${P(b.pl)}</span><span>${T(b.ty)}</span><span class="tt">${b.el}</span><span class="bar2"><i style="width:${b.p}%"></i></span><span class="pvc"><b class="ok">${b.left}</b><small>previsão ${b.pv}</small></span><span></span></div>`;})():'';
+  return `<div class="mb-y"><div class="mb-hd">${I('wrench','s14')}Oficina <span class="n">8 de 10 ocupados</span></div>${head}${rows.map(row).join('')}${lifted}</div>`;
+}
+
+function grid(o={}){
+  return `<div class="mb-grid">${BOXES.map(b=>{
+    if(b.n===7) return `<div class="mb-b here"><b>${b.n}</b><small>Está aqui</small></div>`;
+    if(o.taken&&b.n===o.taken) return `<div class="mb-b busy taken"><b>${b.n}</b><small>22501 acabou de entrar</small></div>`;
+    if(b.free) return `<div class="mb-b free ${o.sel===b.n?'sel':''}"><b>${b.n}</b><small>Livre</small></div>`;
+    if(o.swapOk) return `<div class="mb-b busy can ${o.sel===b.n?'swap':''}"><b>${b.n}</b><small>${o.sel===b.n?'Trocar':b.fr+' · '+b.ty}</small></div>`;
+    return `<div class="mb-b busy"><b>${b.n}</b><small>${b.fr} · ${b.ty}</small></div>`;
+  }).join('')}</div>`;
+}
+const chips=(on)=>`<div class="mb-chips">${REASONS.map(r=>`<span class="mb-ch ${r===on?'on':''}">${r}</span>`).join('')}</div>`;
+const reasonBlock=(on)=>`<div><div class="mb-lbl">Por que está mudando? <span>(opcional)</span></div>${chips(on)}</div>`;
+
+function moveDialog(o={}){
+  const body=`${o.warn?`<div class="mb-warn">${I('warning-circle','s16')}<span>O box 3 acabou de ser ocupado pela frota 22501. Escolha outro box; o motivo continua marcado.</span></div>`:''}
+    <div><div class="mb-lbl">Para qual box?</div>${grid(o)}</div>
+    ${o.swapView?`<div class="mb-swap"><span class="s"><small>Box 7 → box 1</small><b>22471</b><small>PV90 · OS-001045</small></span>${I('arrows-left-right','s20')}<span class="s" style="text-align:right"><small>Box 1 → box 7</small><b>22342</b><small>PV60 · OS-001041</small></span></div>`:''}
+    ${reasonBlock(o.why)}`;
+  const action=o.swapView?'Trocar os dois de box':o.sel?`Mudar para o box ${o.sel}`:'Mudar de box';
+  const consequence=o.swapView?'Os dois continuam em manutenção, com serviços e mecânicos como estão.':'A OS continua em manutenção: serviços, mecânicos e tempo seguem como estão.';
+  return FX.dialog({title:'Mudar de box',desc:'Frota 22471 · OS-001045 · no box 7 há 3d 0h01',body,action,actionIcon:o.swapView?'arrows-left-right':'arrow-right',disabled:!o.sel,consequence,consequenceIcon:'info'});
+}
+const menu=()=>`<div class="mb-menu" style="top:490px">${FX.menu([{items:[{label:I('file-text','s16')+'Abrir a OS'},{label:I('arrows-left-right','s16')+'Mudar de box',hl:1},{label:I('pause','s16')+'Pausar OS'}]}])}</div>`;
+const toast=(text)=>`<div class="mb-toast">${I('check-circle','s16')}${text}<span class="u">Desfazer</span></div>`;
+
+function osHistory(){
+  return `<div class="mb-os"><div class="mb-card">
+      <div class="mb-osh"><b>OS-001045</b>${T('PV90')}<span class="mb-boxpill">${I('warehouse','s14')}Box 3</span><span class="mut" style="font-size:13px">Frota 22471 · ${P('ROB0A80')} · Em manutenção</span></div>
+      <p class="mut" style="font-size:13px;margin-bottom:14px">O cabeçalho da OS mostra o box de agora; o ⋯ da OS também tem Mudar de box.</p>
+      <h4>Linha do tempo</h4>
+      <div class="mb-ev"><span class="t">14:32</span><span><b>Mudou do box 7 para o box 3</b><small>Alinhamento · Carlos Souza</small></span></div>
+      <div class="mb-ev"><span class="t">14:05</span><span><b>Serviço concluído: Lubrificar quinta roda</b><small>Ana Lima · 0h40</small></span></div>
+      <div class="mb-ev"><span class="t">18/12</span><span><b>Começou no box 7</b><small>Recepção · Marcos Prado · 14:47</small></span></div>
+    </div>
+    <div class="mb-card"><h4>Passagens por box</h4><div class="mb-tl">
+      <div class="mb-st"><span class="no">3</span><span><b>Box 3 · agora</b><small>desde 14:32 de hoje</small><span class="mb-why">Alinhamento</span></span><span class="d">0h16</span></div>
+      <div class="mb-st past"><span class="no">7</span><span><b>Box 7</b><small>18/12 14:47 até hoje 14:32</small><span class="mb-why">Começou aqui</span></span><span class="d">2d 23h45</span></div>
+    </div><p class="mut" style="font-size:12px;margin-top:12px">Cada passagem é um registro que não se apaga: box, entrada, saída, quem mudou e o motivo.</p></div></div>`;
+}
+
+/* ---------- M1 ---------- */
+function rM1(s){
+  if(s==='menu') return yard({menuOn:7})+menu();
+  if(s==='dialogo') return yard()+moveDialog({});
+  if(s==='escolhido') return yard()+moveDialog({sel:3,why:'Alinhamento'});
+  if(s==='ocupado') return yard()+moveDialog({taken:3,why:'Alinhamento'});
+  if(s==='depois') return yard({moved:{from:7,to:3,why:'alinhamento'}})+toast('22471 foi para o box 3');
+  return osHistory();
+}
+function rM1p(){
+  return `<div class="mb-ph" style="opacity:.35">${FX.sk('100%',40)}${FX.sk('100%',40)}${FX.sk('100%',40)}</div>
+  <div class="fx-overlay fx-bottom"><div class="fx-sheet"><span class="fx-grab"></span><div class="fx-dh"><h3>Mudar de box</h3><p>Frota 22471 · no box 7 há 3d 0h01</p><span class="fx-x">${I('x','s16')}</span></div>
+  <div class="fx-db mb-ph"><div><div class="mb-lbl">Para qual box?</div>${grid({sel:3})}</div>${reasonBlock('Alinhamento')}</div>
+  <div class="fx-df">${FX.btn('Cancelar',{variant:'outline',size:'lg'})}${FX.btn('Mudar para o box 3',{size:'lg',action:1})}</div></div></div>`;
+}
+
+/* ---------- M2 ---------- */
+function rM2(s){
+  if(s==='livre') return yard()+moveDialog({swapOk:1,sel:3,why:'Alinhamento'});
+  if(s==='troca') return yard()+moveDialog({swapOk:1,sel:1,swapView:1,why:'Alinhamento'});
+  return yard({swap:{a:7,b:1,why:'alinhamento'}})+toast('22471 e 22342 trocaram de box');
+}
+
+/* ---------- M3 ---------- */
+function rM3(s){
+  if(s==='arrastando') return yard({grip:1,lift:7,liftTop:236,drop:3});
+  if(s==='soltou') return yard({grip:1,moved:{from:7,to:3,why:'alinhamento'}})+`<div class="mb-pop" style="left:330px;top:310px"><div><h4>Mudar 22471 para o box 3?</h4><p>Sai do box 7. A OS continua em manutenção.</p></div>${chips('Alinhamento')}<div class="f">${FX.btn('Voltar',{variant:'outline'})}${FX.btn('Mudar para o box 3',{action:1})}</div></div>`;
+  return yard({grip:1,lift:7,liftTop:78,drop:1,dropSwap:1})+`<div class="mb-pop" style="left:330px;top:190px"><div><h4>Trocar 22471 e 22342 de box?</h4><p>22471 vai para o box 1 e 22342 para o box 7. Os dois continuam em manutenção.</p></div>${chips('Alinhamento')}<div class="f">${FX.btn('Voltar',{variant:'outline'})}${FX.btn('Trocar de box',{action:1,icon:'arrows-left-right'})}</div></div>`;
+}
+FX.bind({m1:rM1,m1p:rM1p,m2:rM2,m3:rM3});
+</script>
+</body>
+</html>
