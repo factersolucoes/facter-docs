@@ -120,6 +120,15 @@ Aprovado em 26/09/2026, com as propostas das seis perguntas do fim da página (r
 
 [Ver o mockup](/telas/truck/adicionar-servico)
 
+### Quantas posições o serviço tem · 3 modelos
+
+**Em escolha (24/12/2026).** Hoje a localização **Estrutural** sempre pede uma posição de 1 a 4. Serviços como **Soldar balão de ar** (1º e 2º balão) têm só duas, e a OS oferece quatro. Nos três modelos o tipo de serviço diz **quantas posições tem**, de 1 a 4, com 4 já preenchido (os tipos que existem não mudam). Na OS, no checklist e no plano aparecem só as posições do tipo, e a API recusa uma posição a mais. As OS já abertas ficam como estão. Os modelos:
+- **A · Lista ao lado** (recomendado): o campo Posições ao lado da Localização, apagado com “Não se aplica” sem Estrutural; o diálogo não muda de tamanho.
+- **B · Botões de 1 a 4**: uma linha com botões baixos, que aparece quando entra o Estrutural.
+- **C · Contador com prévia**: − 2 + e as posições como a OS vai mostrar.
+
+[Ver o mockup](/telas/truck/posicoes-do-servico)
+
 ### Tipos de manutenção · modelo do V1
 
 **Aprovado e implementado (10/12/2026).** O cadastro do Facter V1 sem a categoria de manutenção: nome e prefixo (gera o código da OS) obrigatórios, descrição, intervalos em dias, horas e km e "Requer agendamento?". Seção própria em Configurações, lista em tabela como no V1, desativar em vez de apagar. O tipo padrão saiu da tela em 11/12/2026 (sem “Tornar padrão” nem etiqueta); fica só no sistema, para a OS que nasce sozinha. Os cinco tipos fixos saem da tela; corretiva × preventiva vem da origem da OS. Substitui os modelos A, B e C, descartados a pedido.

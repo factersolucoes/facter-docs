@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantas posições o serviço tem · 3 modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%;position:relative}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.mut{color:hsl(var(--muted-foreground))}
+.behind{display:flex;flex-direction:column;gap:10px}
+.behind .r{height:58px;border-radius:12px;border:1px solid hsl(var(--border));background:hsl(var(--card))}
+.fx-dialog .fx-db,.fx-sheet .fx-db{gap:16px;padding:16px 20px 18px}
+.fx-dialog .fx-dh,.fx-sheet .fx-dh{padding:16px 20px 14px}
+.fx-dh p{margin:4px 0 0;font-size:13px;color:hsl(var(--muted-foreground))}
+.fx-input .val{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-input.off{opacity:.5}
+.fx-input>.ic.chev{left:auto;right:12px}
+.fx-dialog.menu-open,.fx-dialog.menu-open .fx-db{overflow:visible}
+.ps-hint{margin-top:6px;font-size:12px;color:hsl(var(--muted-foreground))}
+.ps-hint b{font-weight:600;color:hsl(var(--foreground))}
+.ps-before{font-weight:500;color:hsl(var(--muted-foreground))}
+.ps-chips{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.ps-chips>span{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:6px;background:hsl(var(--muted));font:500 12.5px Inter}
+.ps-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ps-g3{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:10px}
+.fx-sheet .ps-g2{grid-template-columns:1fr}
+.fx-sheet .ps-g3{grid-template-columns:1fr 1fr}.fx-sheet .ps-g3>:first-child{grid-column:1/-1}
+.fx-sheet .fx-df{display:flex;flex-wrap:nowrap;gap:8px}.fx-sheet .fx-df .fx-btn{flex:1}
+
+/* B · low buttons 1 to 4 */
+.ps-row{display:flex;flex-direction:column;gap:6px}
+.ps-row>.l{font:500 12px Inter}
+.ps-seg{display:flex;gap:6px}
+.ps-seg>span{display:inline-flex;align-items:center;justify-content:center;width:44px;height:32px;border-radius:8px;border:1px solid hsl(var(--border));background:hsl(var(--card));font:500 13px Inter}
+.ps-seg>span.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));box-shadow:0 0 0 2px hsl(var(--primary)/.12)}
+.fx-sheet .ps-seg>span{flex:1;height:40px}
+
+/* C · counter with the OS preview */
+.ps-box{display:flex;align-items:center;gap:14px;padding:12px;border-radius:10px;background:hsl(var(--muted)/.45)}
+.ps-box .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ps-box .txt>.l{font:500 12.5px Inter}
+.ps-step{display:flex;align-items:center;border:1px solid hsl(var(--border));border-radius:8px;background:hsl(var(--card));overflow:hidden}
+.ps-step>span{display:grid;place-items:center;width:34px;height:34px}
+.ps-step>span.off{opacity:.35}
+.ps-step>b{display:grid;place-items:center;min-width:34px;height:34px;border-left:1px solid hsl(var(--border));border-right:1px solid hsl(var(--border));font:600 14px Inter}
+.ps-box.none{color:hsl(var(--muted-foreground));font-size:12.5px}
+.fx-sheet .ps-box{flex-direction:column;align-items:stretch}
+.fx-sheet .ps-step{align-self:flex-start}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Quantas posições o serviço tem · 3 modelos</h1>
+    <p>Hoje o tipo de serviço com localização <b>Estrutural</b> sempre pede uma posição de 1 a 4. Serviços como <b>Soldar balão de ar</b> (1º e 2º balão) têm só duas, e a OS oferece quatro. Nos três modelos o tipo de serviço passa a dizer <b>quantas posições tem</b>, de 1 a 4, com 4 já preenchido. Assim os tipos que existem não mudam. Na OS, no checklist e no plano de preventiva aparecem só as posições do tipo, e a API recusa uma posição a mais. As OS já abertas ficam como estão. A localização Estrutural continua pedindo também o lado.</p>
+    <div class="meta"><span>Em escolha · 24/12/2026</span><span>Notebook e tablet, celular</span><span>Catálogos → Tipos de serviço → Novo ou Editar</span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Lista ao lado</a><a href="#b"><b>B</b> Botões de 1 a 4</a><a href="#c"><b>C</b> Contador com prévia</a><a href="#os"><b>Na OS</b> O que muda ao adicionar</a></nav>
+
+  <section class="sc" id="a"><h2><span class="tag">A</span>Lista ao lado</h2>
+    <p class="why">Ao lado da <b>Localização</b> fica sempre o campo <b>Posições</b>, uma lista de 1 a 4. Quando a localização não tem Estrutural, o campo fica apagado com “Não se aplica”, e o diálogo não muda de tamanho, como no Adicionar serviço aprovado. É o mais enxuto e usa só o Select do DS. Em troca, escolher custa dois toques: abrir a lista e escolher.</p>
+    <div class="states" data-for="a"><button data-s="none" aria-pressed="false">Sem Estrutural</button><button data-s="four" aria-pressed="false">Estrutural · 4 (padrão)</button><button data-s="open" aria-pressed="false">Lista aberta</button><button data-s="two" aria-pressed="true">Duas posições</button><button data-s="edit" aria-pressed="false">Editar: de 4 para 2</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="cadastros" console eyebrow="Catálogos" title="Tipos de serviço" height="700"><div data-render="a" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="cadastros"><div data-render="a" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Botões de 1 a 4</h2>
+    <p class="why">Quando a Localização ganha <b>Estrutural</b>, aparece logo abaixo a linha <b>Posições</b> com quatro botões baixos (32 px; 40 px no celular). Um toque escolhe, e a dica embaixo diz o que a OS vai mostrar. Sem Estrutural, a linha não existe. É o mais rápido no tablet, mas o diálogo cresce uma linha quando o Estrutural entra.</p>
+    <div class="states" data-for="b"><button data-s="none" aria-pressed="false">Sem Estrutural</button><button data-s="four" aria-pressed="false">Estrutural · 4 (padrão)</button><button data-s="two" aria-pressed="true">Duas posições</button><button data-s="edit" aria-pressed="false">Editar: de 4 para 2</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="cadastros" console eyebrow="Catálogos" title="Tipos de serviço" height="700"><div data-render="b" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="cadastros"><div data-render="b" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="c"><h2><span class="tag">C</span>Contador com prévia</h2>
+    <p class="why">Um quadro abaixo da Localização com um <b>contador</b> (− 2 +), que para em 1 e em 4. Ao lado aparece a prévia do que a OS vai oferecer: “Posição 1 · Posição 2”. Quem cadastra vê na hora o resultado. É o que mais explica, mas é o maior e precisa de um contador que o DS ainda não tem.</p>
+    <div class="states" data-for="c"><button data-s="none" aria-pressed="false">Sem Estrutural</button><button data-s="four" aria-pressed="false">Estrutural · 4 (padrão)</button><button data-s="two" aria-pressed="true">Duas posições</button><button data-s="edit" aria-pressed="false">Editar: de 4 para 2</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="cadastros" console eyebrow="Catálogos" title="Tipos de serviço" height="700"><div data-render="c" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="cadastros"><div data-render="c" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="os"><h2><span class="tag">OS</span>Na OS: o que muda ao adicionar o serviço</h2>
+    <p class="why">É igual nos três modelos. O <b>Adicionar serviço</b> aprovado (campos lado a lado) não muda de forma. A lista de <b>Posição</b> traz só as posições do tipo. Para Soldar balão de ar, só Posição 1 e Posição 2. Um tipo com 4 continua como hoje. No plano de preventiva, “todas as posições” vira as duas.</p>
+    <div class="states" data-for="os"><button data-s="before" aria-pressed="false">Hoje: 4 posições</button><button data-s="after" aria-pressed="true">Depois: 2 posições</button><button data-s="filled" aria-pressed="false">Preenchido</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-001052 · Mecânica geral" title="Conjunto 22471" height="560"><div data-render="os" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="os" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+const behind = () => `<div class="behind">${[1, 2, 3, 4, 5, 6, 7].map(() => '<div class="r"></div>').join('')}</div>`;
+
+/* what each state holds: structural chosen, how many positions, editing */
+const ST = {
+  none: { struct: false, n: null },
+  four: { struct: true, n: 4 },
+  open: { struct: true, n: 4, menu: true },
+  two: { struct: true, n: 2 },
+  edit: { struct: true, n: 2, edit: true },
+};
+const positionsText = (n) => Array.from({ length: n }, (_, i) => `Posição ${i + 1}`).join(', ');
+
+const field = (label, val, o = {}) => `<div class="fx-input ${o.off ? 'off' : ''} ${o.focus ? 'focus' : ''}"><label>${label}${o.before ? `<span class="ps-before"> · antes: ${o.before}</span>` : ''}</label>${val ? `<span class="val">${val}</span>` : `<span class="ph">${o.ph || 'Escolha'}</span>`}${o.select ? I('caret-down', 's16 chev') : ''}</div>`;
+const multi = (label, chips, hint) => `<div><div class="fx-input"><label>${label}</label><div class="ps-chips">${chips.map((c) => `<span>${c}${I('x', 's12')}</span>`).join('')}</div>${I('caret-down', 's16 chev')}</div>${hint ? `<div class="ps-hint">${hint}</div>` : ''}</div>`;
+
+function head(s) {
+  const p = ST[s];
+  return `<div class="fx-dh"><h3>${p.edit ? 'Editar Soldar balão de ar' : 'Novo tipo de serviço'}</h3><p>${p.edit ? 'Nome, categoria, componente sugerido e localização.' : 'O que a oficina faz num veículo. Amarra a categoria, o componente sugerido e onde o serviço marca.'}</p><span class="fx-x">${I('x')}</span></div>`;
+}
+function foot(s, dev) {
+  const p = ST[s];
+  const cons = p.edit
+    ? `<span class="fx-cons2">${I('pencil-simple', 's16')}<span><b>1 alteração</b> · as OS já abertas ficam como estão</span></span>`
+    : `<span class="fx-cons2">${I('info', 's16')}<span>Fica disponível para adicionar na OS, já com o componente sugerido.</span></span>`;
+  const btns = `<div class="fx-dfb" style="${dev === 'phone' ? 'width:100%' : ''}">${F.btn('Cancelar', { variant: 'outline' })}${F.btn(p.edit ? 'Salvar' : 'Criar')}</div>`;
+  return `<div class="fx-df">${dev === 'phone' ? '' : cons}${btns}</div>`;
+}
+const shell = (s, dev, body, cls = '') => dev === 'phone'
+  ? `${behind()}<div class="fx-overlay fx-bottom"><div class="fx-sheet"><i class="fx-grab"></i>${head(s)}<div class="fx-db">${body}</div>${foot(s, dev)}</div></div>`
+  : `${behind()}<div class="fx-overlay"><div class="fx-dialog ${cls}" style="width:min(600px,100%)">${head(s)}<div class="fx-db">${body}</div>${foot(s, dev)}</div></div>`;
+
+const top3 = (s) => `${field('Nome', ST[s].struct ? 'Soldar balão de ar' : 'Substituir válvula relé')}<div class="ps-g2">${field('Categoria', 'Suspensão', { select: 1 })}${field('Componente sugerido', ST[s].struct ? 'Balão de ar' : 'Válvula relé', { select: 1 })}</div>`;
+const locChips = (s) => ST[s].struct ? ['Estrutural'] : ['Veículo'];
+const applies = multi('Aplica-se a', ['Reboque'], 'Vazio vale para todos os veículos.');
+
+/* ---------- A ---------- */
+function renderA(s, dev) {
+  const p = ST[s];
+  const pos = p.struct
+    ? field('Posições', `${p.n} ${p.n === 1 ? 'posição' : 'posições'}`, { select: 1, focus: p.menu, before: p.edit ? '4' : null })
+    : field('Posições', 'Não se aplica', { off: 1, select: 1 });
+  const hint = p.struct ? `Na OS: <b>${positionsText(p.n)}</b>, com o lado.` : 'Só para a localização Estrutural.';
+  const menu = p.menu && dev !== 'phone' ? `<div class="fx-menu" style="position:absolute;z-index:5;top:54px;right:0;width:calc(50% - 6px);min-width:0">${[1, 2, 3, 4].map((n) => `<div class="it ${n === 4 ? 'on' : ''}">${n} ${n === 1 ? 'posição' : 'posições'}</div>`).join('')}</div>` : '';
+  const row = `<div style="position:relative"><div class="ps-g2">${multi('Localização', locChips(s), 'A granularidade de onde o serviço é feito.')}<div>${pos}<div class="ps-hint">${hint}</div></div></div>${menu}</div>`;
+  return shell(s, dev, `${top3(s)}${row}${applies}`, p.menu ? 'menu-open' : '');
+}
+
+/* ---------- B ---------- */
+function renderB(s, dev) {
+  const p = ST[s];
+  const seg = p.struct ? `<div class="ps-row"><span class="l">Posições${p.edit ? '<span class="ps-before"> · antes: 4</span>' : ''}</span><div class="ps-seg">${[1, 2, 3, 4].map((n) => `<span class="${n === p.n ? 'on' : ''}">${n}</span>`).join('')}</div><div class="ps-hint" style="margin-top:0">Na OS: <b>${positionsText(p.n)}</b>, com o lado.</div></div>` : '';
+  return shell(s, dev, `${top3(s)}${multi('Localização', locChips(s), 'A granularidade de onde o serviço é feito.')}${seg}${applies}`);
+}
+
+/* ---------- C ---------- */
+function renderC(s, dev) {
+  const p = ST[s];
+  const box = p.struct
+    ? `<div class="ps-box"><div class="ps-step"><span class="${p.n === 1 ? 'off' : ''}">−</span><b>${p.n}</b><span class="${p.n === 4 ? 'off' : ''}">${I('plus', 's16')}</span></div><div class="txt"><span class="l">Posições${p.edit ? '<span class="ps-before"> · antes: 4</span>' : ''} · como a OS vai mostrar</span><div class="ps-chips">${Array.from({ length: p.n }, (_, i) => `<span>Posição ${i + 1}</span>`).join('')}</div></div></div>`
+    : '';
+  return shell(s, dev, `${top3(s)}${multi('Localização', locChips(s), 'A granularidade de onde o serviço é feito.')}${box}${applies}`);
+}
+
+/* ---------- OS: approved Adicionar serviço, model C ---------- */
+function renderOS(s, dev) {
+  const n = s === 'before' ? 4 : 2;
+  const filled = s === 'filled';
+  const h = `<div class="fx-dh"><h3>Adicionar serviço</h3><span class="fx-x">${I('x')}</span></div>`;
+  const type = `<div class="ps-g2">${field('Tipo de serviço', 'Soldar balão de ar', { select: 1 })}${field('Componente<span class="ps-before"> · padrão do serviço</span>', 'Balão de ar', { select: 1 })}</div>`;
+  const fields = `<div class="ps-g3">${field('Veículo', '1º reboque · PTK4C34', { select: 1 })}${field('Posição', filled ? 'Posição 2' : null, { select: 1, focus: !filled })}${field('Lado', filled ? 'Esquerdo' : null, { select: 1 })}</div>`;
+  const menu = !filled && dev !== 'phone' ? `<div class="fx-menu" style="position:absolute;z-index:5;top:54px;left:calc(44.4% + 4px);width:calc(27.8% - 4px);min-width:0">${Array.from({ length: n }, (_, i) => `<div class="it ${i === 0 ? 'hl' : ''}">Posição ${i + 1}</div>`).join('')}</div>` : '';
+  const phoneMenu = !filled && dev === 'phone' ? `<div class="fx-menu" style="min-width:0">${Array.from({ length: n }, (_, i) => `<div class="it ${i === 0 ? 'hl' : ''}">Posição ${i + 1}</div>`).join('')}</div>` : '';
+  const body = `${type}<div style="position:relative">${fields}${menu}</div>${phoneMenu}`;
+  const ft = `<div class="fx-df"><div class="fx-dfb" style="${dev === 'phone' ? 'width:100%' : ''}">${F.btn('Cancelar', { variant: 'outline' })}${F.btn('Adicionar serviço', { disabled: !filled })}</div></div>`;
+  return dev === 'phone'
+    ? `${behind()}<div class="fx-overlay fx-bottom"><div class="fx-sheet"><i class="fx-grab"></i>${h}<div class="fx-db">${body}</div>${ft}</div></div>`
+    : `${behind()}<div class="fx-overlay"><div class="fx-dialog ${filled ? '' : 'menu-open'}" style="width:min(640px,100%)">${h}<div class="fx-db">${body}</div>${ft}</div></div>`;
+}
+
+F.bind({ a: renderA, b: renderB, c: renderC, os: renderOS });
+</script>
+</body>
+</html>
