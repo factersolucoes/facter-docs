@@ -166,6 +166,45 @@
 .seg2>span.on{background:hsl(var(--primary));border-color:hsl(var(--primary));color:#fff}
 .seg2 span .kn{font-size:11px;opacity:.8}
 
+/* ---- adjustments 23/12: DS tones only, lighter weights ---- */
+.hero{background:hsl(var(--primary));box-shadow:none}
+.hero:before,.hero:after{display:none}
+.hero-t h2{font:600 24px Sora,Inter}
+.hero-t .clock{font:600 28px Inter}
+.gc b,.mc b.v{font-family:Inter;font-weight:600}
+.gc .hb i.over{background:hsl(var(--danger-soft))}
+.tile.p,.tile.s,.tile.w,.tile.d{background:hsl(var(--primary-soft));color:hsl(var(--primary))}
+.trk i.p,.trk i.s,.trk i.w{background:hsl(var(--primary))}
+.trk i.d{background:hsl(var(--danger))}
+.fat i{background:hsl(var(--primary));font:600 11.5px Inter}
+.fat i.w{background:hsl(var(--warning))}
+.fat i.d{background:hsl(var(--danger))}
+.fb-r .t .bx{font:600 13.5px Inter}
+.fb-r .t .fr{font-weight:500}
+.fb-r .t .el{font:600 13.5px Inter}
+.trend{font-weight:600}
+.trend.n{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.tp.pv,.tp.co{background:transparent;border:1px solid hsl(var(--border));color:hsl(var(--foreground)/.75);font:600 10.5px Inter}
+.co-name{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.st4 b{font:600 20px Inter}
+.st4 .p,.st4 .s{background:hsl(var(--muted)/.55);color:hsl(var(--foreground))}
+.qi .av,.qi .av.p,.qi .av.s,.qi .av.d{background:hsl(var(--muted));color:hsl(var(--muted-foreground));font:600 11px Inter}
+.qi .m b{font-weight:500}
+.qi .r b{font:600 14px Inter}
+.pn-h h3{font:600 16px Inter}
+.pc.w,.pc.p,.pc.d{background:hsl(var(--card));border-color:hsl(var(--border))}
+.pc .n{font:600 14px Inter}
+.pc h4{font:600 15px Inter}
+.pc .go,.pc.w .go,.pc.p .go,.pc.d .go{background:hsl(var(--card));border:1px solid hsl(var(--input));color:hsl(var(--foreground));font:600 13px Inter}
+.pc.p .ib,.pc.p .n{background:hsl(var(--primary-soft));color:hsl(var(--primary))}
+.pc.w .ib,.pc.w .n{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.pc.d .ib,.pc.d .n{background:hsl(var(--danger-soft));color:hsl(var(--danger-ink))}
+.fe .fic.p,.fe .fic.s{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.fe .tx b{font-weight:600}
+.fe .tx .hl{color:inherit;font-weight:600}
+.wash{display:flex;align-items:center;gap:12px;border-radius:12px;background:hsl(var(--muted)/.4);padding:10px 12px}
+.wash .ib{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:hsl(var(--primary-soft));color:hsl(var(--primary))}
+.g-three{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.2fr);gap:14px}
 .legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
 .legend div{border:1px solid hsl(var(--border));border-radius:10px;padding:10px 12px;font-size:13px;background:hsl(var(--card))}
 .legend b{display:block;margin-bottom:4px}
@@ -180,13 +219,13 @@
   </div>
   <nav class="tabs"><a href="#p1"><b>P1</b> Painel completo</a><a href="#p2"><b>P2</b> Uma tela, para TV</a><a href="#p3"><b>P3</b> Boxes em cartões</a></nav>
 
-  <section class="sc" id="p1"><h2><span class="tag">P1</span>Painel completo, rolando</h2>
-    <p class="why">O desenho da referência inteiro: faixa com os totais, quatro cartões de metas, os 10 boxes em barras grossas (o tempo até a previsão, com a porcentagem dentro), a coluna Ao vivo, a fila de espera e as finalizadas, e no fim as pendências que pedem ação (atrasados, aguardando peça, fila acima da meta). No notebook rola; numa TV mostra só a parte de cima.</p>
+  <section class="sc" id="p1"><h2><span class="tag">P1</span>Painel completo, rolando · escolhido</h2>
+    <p class="why"><b>Ajustado em 23/12:</b> só os tons do DS (azul para o normal, laranja e vermelho só para perto da previsão e atrasado), menos negrito, a transportadora pelo nome e o lavador embaixo, junto da fila e das finalizadas; na faixa, no lugar dele, a próxima liberação. O desenho da referência inteiro: faixa com os totais, quatro cartões de metas, os 10 boxes em barras grossas (o tempo até a previsão, com a porcentagem dentro), a coluna Ao vivo, a fila de espera e as finalizadas, e no fim as pendências que pedem ação (atrasados, aguardando peça, fila acima da meta). No notebook rola; numa TV mostra só a parte de cima.</p>
     <div class="states" data-for="p1"><button data-s="cheio" aria-pressed="true">Agora</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1366 de largura, página inteira</div><fx-app device="web" width="1366" height="1920" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span>"><div data-render="p1" data-device="web"></div></fx-app></div></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1366 de largura, página inteira</div><fx-app device="web" width="1366" height="1980" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span>"><div data-render="p1" data-device="web"></div></fx-app></div></div>
   </section>
 
-  <section class="sc" id="p2"><h2><span class="tag">P2</span>Uma tela só, para a TV · recomendado</h2>
+  <section class="sc" id="p2"><h2><span class="tag">P2</span>Uma tela só, para a TV</h2>
     <p class="why">A mesma linguagem, apertada para caber em 1366 × 768 sem rolar: a faixa traz os totais e as metas juntos, os 10 boxes ficam em barras grossas em duas colunas, e à direita uma coluna troca entre <b>Ao vivo</b>, <b>Fila</b> e <b>Finalizadas</b>, com as pendências em cima. Serve na TV da oficina e no notebook.</p>
     <div class="states" data-for="p2"><button data-s="vivo" aria-pressed="true">Ao vivo</button><button data-s="fila" aria-pressed="false">Fila</button></div>
     <div class="devices"><div class="dv full"><div class="devlabel">Notebook ou TV · 1366 × 768</div><fx-app device="web" width="1366" height="768" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span>"><div data-render="p2" data-device="web"></div></fx-app></div></div>
@@ -222,6 +261,7 @@ const BOXES=[
   {n:9,fr:'22501',pl:'QWE2R44',em:'3T',ty:'CO',el:'1h43',p:71,left:'faltam 42 min',pv:'15:30',s:'w'},
   {n:10,fr:'22512',pl:'TYU5K21',em:'TDL',ty:'PV30',el:'3h28',p:100,left:'atrasado 18 min',pv:'14:30',s:'d'},
 ];
+const CARRIER={"TAB":"Tabajara Log","TEC":"Tecnotrans","AL":"AL Transportes","3T":"3T Cargas","TDL":"TDL Logística"};
 const QUEUE=[['22452','SMP8A72','AL','PV60','05:07','9h41','d'],['22349','GFZ0I27','3T','CO','13:40','1h08','p'],['22410','HJK3L45','TEC','PV30','14:20','0h28','p']];
 const DONE=[['22357','LMN4T20','AL','PV90','09:56','3d 4h44'],['22404','SKL8D44','TDL','CO','10:10','5h10'],['22435','ROM1I95','TEC','CO','14:40','9h36']];
 const FEED=[
@@ -233,7 +273,7 @@ const FEED=[
 ];
 
 const hero=(withGoals)=>`<div class="hero"><div class="hero-t"><h2>Oficina agora</h2><span class="dt">Quarta, 23/12/2026</span><span class="live"><i></i>ao vivo</span><span class="clock">14:48</span></div>
-  <p>Base Curitiba · 8 de 10 boxes ocupados · 1 veículo no lavador</p>
+  <p>Base Curitiba · 8 de 10 boxes ocupados</p>
   <div class="glass">${(withGoals?[
     ['hourglass-medium','Na fila','3','a mais antiga há 9h41',null],
     ['timer','Média na fila','5h25','meta 8h · dentro',68],
@@ -242,7 +282,7 @@ const hero=(withGoals)=>`<div class="hero"><div class="hero-t"><h2>Oficina agora
   ]:[
     ['hourglass-medium','Na fila','3','a mais antiga há 9h41'],
     ['wrench','Em manutenção','8 de 10','2 boxes livres'],
-    ['drop','No lavador','1','desde 14:30'],
+    ['sign-out','Próxima liberação','15:30','box 9 · frota 22501'],
     ['check-circle','Liberadas hoje','3','2 corretivas · 1 preventiva'],
   ]).map(([i,l,v,s,b,o])=>`<div class="gc"><div class="h"><span>${I(i,'s16')}</span>${l}</div><b>${v}</b>${b!=null?`<span class="hb"><i class="${o||''}" style="width:${b}%"></i></span>`:''}<small>${s}</small></div>`).join('')}</div></div>`;
 
@@ -253,10 +293,10 @@ const goalCards=()=>`<div class="mc-row">${[
   ['w','warehouse','p','8 de 10','80%','Boxes ocupados','2 livres agora','Ocupação',80,'p','média hoje','72%'],
 ].map(([t,i,tt,tv,v,l,sub,pl,pct,tone,fl,fv])=>`<div class="mc"><div class="h"><span class="tile ${t}">${I(i,'s20')}</span><span class="trend ${tt}">${tv}</span></div><b class="v">${v}</b><div class="l">${l}</div><div class="sub">${sub}</div><div class="pg"><span>${pl}</span><b>${pct}%</b></div><span class="trk"><i class="${tone}" style="width:${Math.min(100,pct)}%"></i></span><div class="ft"><span>${fl}</span><b>${fv}</b></div></div>`).join('')}</div>`;
 
-const trendOf=(b)=>b.s==='d'?'d':b.s==='w'?'w':'s';
+const trendOf=(b)=>b.s==='d'?'d':b.s==='w'?'w':'n';
 function fatRow(b){
   if(b.free) return `<div class="fb-r"><div class="t"><span class="bx">Box ${b.n}</span></div><div class="fat free"><span>Livre · ${b.free}</span></div></div>`;
-  return `<div class="fb-r"><div class="t"><span class="bx">Box ${b.n}</span><span class="fr">${b.fr}</span>${P(b.pl)}${T(b.ty)}<span class="em">${b.em}</span><span class="r"><span class="trend ${trendOf(b)}">${b.left}</span><span class="el">${b.el}</span></span></div><div class="fat"><i class="${b.s||''}" style="width:${Math.max(b.p,14)}%">${b.p}%</i>${b.p<85?`<span class="pv">previsão ${b.pv}</span>`:''}</div></div>`;
+  return `<div class="fb-r"><div class="t"><span class="bx">Box ${b.n}</span><span class="fr">${b.fr}</span>${P(b.pl)}${T(b.ty)}<span class="co-name" title="Transportadora">${I('truck','s14')}${CARRIER[b.em]}</span><span class="r"><span class="trend ${trendOf(b)}">${b.left}</span><span class="el">${b.el}</span></span></div><div class="fat"><i class="${b.s||''}" style="width:${Math.max(b.p,14)}%">${b.p}%</i>${b.p<85?`<span class="pv">previsão ${b.pv}</span>`:''}</div></div>`;
 }
 const boxesPanel=(o={})=>`<div class="pn"><div class="pn-h"><div><h3>Boxes</h3><p>Tempo de cada um até a previsão de saída</p></div><span class="r"><span class="cnt d"><i></i>1 atrasado</span></span></div>
   <div class="fb ${o.two?'two tight':''}">${(o.two?[0,5,1,6,2,7,3,8,4,9].map(i=>BOXES[i]):BOXES).map(fatRow).join('')}</div>
@@ -265,8 +305,8 @@ const boxesPanel=(o={})=>`<div class="pn"><div class="pn-h"><div><h3>Boxes</h3><
 const feed=(n=5)=>`<div class="feed">${FEED.slice(0,n).map(([t,i,tx,w])=>`<div class="fe"><span class="fic ${t}">${I(i,'s16')}</span><span class="tx">${tx}<small>${w}</small></span></div>`).join('')}</div>`;
 const livePanel=()=>`<div class="pn"><div class="pn-h"><div><h3>Ao vivo</h3><p>O que acabou de acontecer</p></div><span class="r pill-live"><i></i>ao vivo</span></div>${feed()}<span class="link">Ver tudo de hoje</span></div>`;
 
-const queueList=(btn)=>`<div class="ql">${QUEUE.map(([f,p,e,t,i,w,tone])=>`<div class="qi"><span class="av ${tone}">${e}</span><span class="m"><b>${f} ${P(p)} ${T(t)}</b><small>chegou às ${i}</small></span><span class="r"><b class="${tone==='d'?'late':''}" style="${tone==='d'?'color:hsl(var(--danger-ink))':''}">${w}</b><small>na fila</small></span>${btn?'<span class="sbtn">'+I('plus','s12')+'Abrir OS</span>':''}</div>`).join('')}</div>`;
-const doneList=()=>`<div class="ql">${DONE.map(([f,p,e,t,o,w])=>`<div class="qi"><span class="av s">${e}</span><span class="m"><b>${f} ${P(p)} ${T(t)}</b><small>saiu às ${o}</small></span><span class="r"><b>${w}</b><small>total</small></span></div>`).join('')}</div>`;
+const queueList=(btn)=>`<div class="ql">${QUEUE.map(([f,p,e,t,i,w,tone])=>`<div class="qi"><span class="av">${e}</span><span class="m"><b>${f} ${P(p)} ${T(t)}</b><small>${CARRIER[e]} · chegou às ${i}</small></span><span class="r"><b class="${tone==='d'?'late':''}" style="${tone==='d'?'color:hsl(var(--danger-ink))':''}">${w}</b><small>na fila</small></span>${btn?'<span class="sbtn">'+I('plus','s12')+'Abrir OS</span>':''}</div>`).join('')}</div>`;
+const doneList=()=>`<div class="ql">${DONE.map(([f,p,e,t,o,w])=>`<div class="qi"><span class="av">${e}</span><span class="m"><b>${f} ${P(p)} ${T(t)}</b><small>${CARRIER[e]} · saiu às ${o}</small></span><span class="r"><b>${w}</b><small>total</small></span></div>`).join('')}</div>`;
 
 const pending=(sm)=>{
   const items=[['d','warning','Atrasados','1','Box 10 passou da previsão há 18 min','Ver box'],['w','package','Aguardando peça','2','Serviços esperando a peça chegar','Ver peças'],['p','hourglass-medium','Fila acima da meta','1','22452 espera há 9h41; a meta é 8h','Abrir OS']];
@@ -278,7 +318,7 @@ const pending=(sm)=>{
 function rP1(){
   return `<div class="po">${hero(false)}${goalCards()}
     <div class="g-main">${boxesPanel({stats:1})}${livePanel()}</div>
-    <div class="g-two"><div class="pn"><div class="pn-h"><div><h3>Fila de espera</h3><p>Chegaram e esperam um box</p></div></div>${queueList(true)}</div><div class="pn"><div class="pn-h"><div><h3>Finalizadas hoje</h3><p>Saíram da oficina</p></div></div>${doneList()}</div></div>
+    <div class="g-three"><div class="pn"><div class="pn-h"><div><h3>Fila de espera</h3><p>Chegaram e esperam um box</p></div></div>${queueList(true)}</div><div class="pn"><div class="pn-h"><div><h3>Lavador</h3><p>Depois do box, antes da saída</p></div></div><div class="wash"><span class="ib">${I('drop','s16')}</span><span class="m" style="min-width:0"><b style="display:flex;align-items:center;gap:6px;font:500 13px Inter">22445 ${P('KLM4B21')} ${T('PV30')}</b><small style="font-size:11.5px;color:hsl(var(--muted-foreground))">Tecnotrans · lavando desde 14:30</small></span><span style="margin-left:auto;font:600 14px Inter">0h18</span></div></div><div class="pn"><div class="pn-h"><div><h3>Finalizadas hoje</h3><p>Saíram da oficina</p></div></div>${doneList()}</div></div>
     ${pending(false)}</div>`;
 }
 /* ---------- P2 ---------- */
@@ -296,7 +336,7 @@ function card(b){
 function rP3(){
   return `<div class="po fit">${hero(true).replace('class="hero"','class="hero" style="padding:16px 20px"').replace('class="glass"','class="glass" style="margin-top:12px"')}
     <div class="g-main"><div class="pn" style="padding:14px"><div class="pn-h" style="margin-bottom:10px"><div><h3>Boxes</h3><p>Tempo no box e quanto falta para a previsão</p></div><span class="r"><span class="cnt d"><i></i>1 atrasado</span></span></div><div class="bc-g">${BOXES.map(card).join('')}</div></div>
-    <div class="pn" style="overflow:hidden"><div class="pn-h"><div><h3>Ao vivo</h3><p>Fila 3 · lavador 1 · liberadas 3</p></div><span class="r pill-live"><i></i>ao vivo</span></div>${feed(4)}</div></div></div>`;
+    <div class="pn" style="overflow:hidden"><div class="pn-h"><div><h3>Ao vivo</h3><p>Fila 3 · liberadas 3</p></div><span class="r pill-live"><i></i>ao vivo</span></div>${feed(4)}</div></div></div>`;
 }
 FX.bind({p1:rP1,p2:rP2,p3:rP3});
 </script>
