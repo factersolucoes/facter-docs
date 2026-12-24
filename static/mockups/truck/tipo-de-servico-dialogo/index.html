@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diálogo do tipo de serviço · 3 modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%;position:relative}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+.behind{display:flex;flex-direction:column;gap:10px}
+.behind .r{height:58px;border-radius:12px;border:1px solid hsl(var(--border));background:hsl(var(--card))}
+.fx-dialog .fx-db,.fx-sheet .fx-db{gap:14px;padding:14px 20px 18px}
+.fx-dialog .fx-dh,.fx-sheet .fx-dh{padding:16px 20px 12px}
+.fx-dh h3{font-size:17px}
+.fx-dh p{margin:3px 0 0;font-size:13px;color:hsl(var(--muted-foreground))}
+.fx-sheet .fx-df{display:flex;flex-wrap:nowrap;gap:8px}.fx-sheet .fx-df .fx-btn{flex:1}
+
+/* the DS Combobox: label above, 40px, thin border */
+.ts-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ts-f>.l{font:500 12.5px Inter;color:hsl(var(--foreground))}
+.ts-f>.l .req{color:hsl(var(--danger))}
+.ts-f>.h{font-size:12px;color:hsl(var(--muted-foreground))}
+.ts-cb{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:8px;border:1px solid hsl(var(--input));background:hsl(var(--background));font-size:14px;min-width:0}
+.ts-cb>.v{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts-cb>.v.ph{color:hsl(var(--muted-foreground))}
+.ts-cb.focus{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.1)}
+.ts-cb.off{opacity:.6}
+.ts-cb .chips{flex:1;display:flex;gap:4px;min-width:0;overflow:hidden}
+.ts-cb .chips>span{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:6px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font:500 12.5px Inter;white-space:nowrap}
+.ts-g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fx-sheet .ts-g2{grid-template-columns:1fr}
+
+/* B · sections with a label and chips that toggle */
+.ts-sec{display:flex;flex-direction:column;gap:10px}
+.ts-sec+.ts-sec{padding-top:14px;border-top:1px solid hsl(var(--border))}
+.ts-sec>.t{font:600 11.5px Inter;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.ts-chips{display:flex;gap:6px;flex-wrap:wrap}
+.ts-chips .fx-fchip{height:30px;font-size:13px}
+.ts-pos{display:flex;align-items:center;gap:10px;font-size:13px}
+.ts-pos .fx-seg{flex:none}
+.ts-seg{display:inline-flex;border:1px solid hsl(var(--border));border-radius:8px;overflow:hidden}
+.ts-seg>span{display:grid;place-items:center;width:36px;height:30px;font:500 13px Inter;border-left:1px solid hsl(var(--border))}
+.ts-seg>span:first-child{border-left:0}
+.ts-seg>span.on{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.ts-pos .h{color:hsl(var(--muted-foreground));font-size:12px}
+
+/* C · V1 header with an icon tile */
+.ts-v1{display:flex;align-items:center;gap:12px;padding-right:32px}
+.ts-v1 .tile{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:hsl(var(--primary));color:#fff;flex:none;box-shadow:0 8px 16px -6px hsl(var(--primary)/.45)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Diálogo do tipo de serviço · 3 modelos</h1>
+    <p>Hoje o diálogo foge do padrão. Ele tem o chip “Tipos de serviço · Transportadora Demo” no topo, uma descrição de duas linhas, três dicas longas e os selects antigos de 48 px com o rótulo dentro da borda. Isso faz o diálogo rolar. Nos três modelos ele <b>lidera pelo título</b>, sem o chip, e usa o <b>Combobox do DS</b> (40 px, rótulo em cima, borda fina). As dicas ficam só onde ajudam e o rodapé diz o que acontece. Os campos continuam os mesmos, e as Posições continuam como aprovado (1 a 4, só com Estrutural).</p>
+    <div class="meta"><span>Em escolha · 24/12/2026</span><span>Notebook e tablet, celular</span><span>Configurações → Catálogos → Tipos de serviço → Novo ou Editar</span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Mesmo desenho, select novo</a><a href="#b"><b>B</b> Seções com chips</a><a href="#c"><b>C</b> Cabeçalho do V1</a></nav>
+
+  <section class="sc" id="a"><h2><span class="tag">A</span>Mesmo desenho, select novo</h2>
+    <p class="why">A ordem de hoje, mais enxuta. Nome em cima; Categoria e Componente lado a lado; Localização e Posições lado a lado; Aplica-se a embaixo. Todos os selects viram o Combobox do DS. Sobra uma dica só, a das Posições, que diz o que a OS vai mostrar. A Localização e o Aplica-se a mostram o padrão no próprio campo (“Veículo todo”, “Todos os veículos”). Cabe sem rolar. É a menor mudança.</p>
+    <div class="states" data-for="a"><button data-s="new" aria-pressed="true">Novo</button><button data-s="filled" aria-pressed="false">Preenchido · balão de ar</button><button data-s="edit" aria-pressed="false">Editar</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="cadastros" console eyebrow="Configurações" title="Catálogos da oficina" height="640"><div data-render="a" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="cadastros"><div data-render="a" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Seções com chips</h2>
+    <p class="why">Duas seções com rótulo, como no padrão de diálogos. <b>Serviço</b> traz o Nome, a Categoria e o Componente. <b>Onde e em quê</b> traz a Localização e os veículos como <b>chips que ligam e desligam</b>, um toque cada, sem abrir lista. Nenhum chip marcado vale “Veículo todo” e “Todos os veículos”. Com Estrutural ligado, aparece a linha <b>Posições 1 2 3 4</b>. Mostra tudo de uma vez e é o mais rápido no tablet. Em troca, fica um pouco mais alto que o A.</p>
+    <div class="states" data-for="b"><button data-s="new" aria-pressed="false">Novo</button><button data-s="filled" aria-pressed="true">Preenchido · balão de ar</button><button data-s="edit" aria-pressed="false">Editar</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="cadastros" console eyebrow="Configurações" title="Catálogos da oficina" height="640"><div data-render="b" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="cadastros"><div data-render="b" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="c"><h2><span class="tag">C</span>Cabeçalho do V1</h2>
+    <p class="why">Os campos do A com o cabeçalho do Abrir OS aprovado: o <b>ícone num quadrado azul</b> ao lado do título e uma descrição de uma linha. Fica igual aos diálogos de cadastro do V1, que a equipe já conhece. O corpo é o mesmo do A.</p>
+    <div class="states" data-for="c"><button data-s="new" aria-pressed="true">Novo</button><button data-s="filled" aria-pressed="false">Preenchido · balão de ar</button><button data-s="edit" aria-pressed="false">Editar</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="cadastros" console eyebrow="Configurações" title="Catálogos da oficina" height="640"><div data-render="c" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="cadastros"><div data-render="c" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+const behind = () => `<div class="behind">${[1, 2, 3, 4, 5, 6, 7].map(() => '<div class="r"></div>').join('')}</div>`;
+
+const DATA = {
+  new: { name: null, cat: null, comp: null, loc: [], pos: 4, veh: [] },
+  filled: { name: 'Soldar balão de ar', cat: 'Suspensão', comp: 'Balão de ar', loc: ['Estrutural'], pos: 2, veh: ['Semirreboque', 'Reboque'] },
+  edit: { name: 'Soldar balão de ar', cat: 'Suspensão', comp: 'Balão de ar', loc: ['Estrutural'], pos: 2, veh: ['Semirreboque', 'Reboque'], edit: true },
+};
+const LOCS = ['Veículo', 'Lado', 'Direcional', 'Eixo', 'Roda', 'Estrutural'];
+const VEHS = ['Caminhão-trator', 'Caminhão', 'Semirreboque', 'Reboque', 'Dolly'];
+const positionsText = (n) => Array.from({ length: n }, (_, i) => `Posição ${i + 1}`).join(' e ').replace(/ e (?=.* e )/g, ', ');
+
+const cb = (label, val, o = {}) => `<div class="ts-f"><span class="l">${label}${o.req ? ' <span class="req">*</span>' : ''}</span><div class="ts-cb ${o.focus ? 'focus' : ''} ${o.off ? 'off' : ''}">${o.icon ? I(o.icon, 's16') : ''}${o.chips ? `<div class="chips">${o.chips.map((c) => `<span>${c}${I('x', 's12')}</span>`).join('')}</div>` : `<span class="v ${val ? '' : 'ph'}">${val || o.ph}</span>`}${o.input ? '' : I('caret-down', 's14')}</div>${o.hint ? `<span class="h">${o.hint}</span>` : ''}</div>`;
+const nameField = (d) => `<div class="ts-f"><span class="l">Nome <span class="req">*</span></span><div class="ts-cb ${d.name ? '' : 'focus'}"><span class="v ${d.name ? '' : 'ph'}">${d.name || 'Ex.: Troca de lona de freio'}</span></div></div>`;
+const posHint = (d) => `Na OS: ${positionsText(d.pos)}, com o lado.`;
+
+function head(s, v1) {
+  const d = DATA[s];
+  const title = d.edit ? 'Editar Soldar balão de ar' : 'Novo tipo de serviço';
+  const desc = d.edit ? 'As OS já abertas ficam como estão.' : 'O que a oficina faz no veículo.';
+  const inner = v1 ? `<div class="ts-v1"><span class="tile">${I('wrench', 's20')}</span><div><h3>${title}</h3><p>${desc}</p></div></div>` : `<h3>${title}</h3><p>${desc}</p>`;
+  return `<div class="fx-dh">${inner}<span class="fx-x">${I('x')}</span></div>`;
+}
+function foot(s, dev) {
+  const d = DATA[s];
+  const cons = d.edit ? `<span class="fx-cons2">${I('pencil-simple', 's16')}<span><b>1 alteração</b></span></span>` : `<span class="fx-cons2">${I('info', 's16')}<span>Fica disponível para adicionar na OS.</span></span>`;
+  const btns = `<div class="fx-dfb" style="${dev === 'phone' ? 'width:100%' : ''}">${F.btn('Cancelar', { variant: 'outline' })}${F.btn(d.edit ? 'Salvar' : 'Criar', { disabled: !d.name })}</div>`;
+  return `<div class="fx-df">${dev === 'phone' ? '' : cons}${btns}</div>`;
+}
+const shell = (s, dev, body, v1) => dev === 'phone'
+  ? `${behind()}<div class="fx-overlay fx-bottom"><div class="fx-sheet"><i class="fx-grab"></i>${head(s, v1)}<div class="fx-db">${body}</div>${foot(s, dev)}</div></div>`
+  : `${behind()}<div class="fx-overlay"><div class="fx-dialog" style="width:min(560px,100%)">${head(s, v1)}<div class="fx-db">${body}</div>${foot(s, dev)}</div></div>`;
+
+function bodyA(s) {
+  const d = DATA[s];
+  const structural = d.loc.includes('Estrutural');
+  return `${nameField(d)}
+    <div class="ts-g2">${cb('Categoria', d.cat, { ph: 'Sem categoria' })}${cb('Componente sugerido', d.comp, { ph: 'Nenhum' })}</div>
+    <div class="ts-g2">${cb('Localização', null, { ph: 'Veículo todo', chips: d.loc.length ? d.loc : null })}${structural ? cb('Posições', `${d.pos} posições`, { hint: posHint(d) }) : cb('Posições', null, { ph: 'Não se aplica', off: 1 })}</div>
+    ${cb('Aplica-se a', null, { ph: 'Todos os veículos', chips: d.veh.length ? d.veh : null })}`;
+}
+const renderA = (s, dev) => shell(s, dev, bodyA(s));
+const renderC = (s, dev) => shell(s, dev, bodyA(s), true);
+
+function renderB(s, dev) {
+  const d = DATA[s];
+  const structural = d.loc.includes('Estrutural');
+  const chips = (all, on) => `<div class="ts-chips">${all.map((c) => F.fchip(c, { on: on.includes(c) })).join('')}</div>`;
+  const pos = structural ? `<div class="ts-pos"><span class="l" style="font:500 12.5px Inter">Posições</span><div class="ts-seg">${[1, 2, 3, 4].map((n) => `<span class="${n === d.pos ? 'on' : ''}">${n}</span>`).join('')}</div><span class="h">${posHint(d)}</span></div>` : '';
+  const body = `<div class="ts-sec"><span class="t">Serviço</span>${nameField(d)}<div class="ts-g2">${cb('Categoria', d.cat, { ph: 'Sem categoria' })}${cb('Componente sugerido', d.comp, { ph: 'Nenhum' })}</div></div>
+    <div class="ts-sec"><span class="t">Onde e em quê</span>
+      <div class="ts-f"><span class="l">Localização</span>${chips(LOCS, d.loc)}${d.loc.length ? '' : '<span class="h">Nenhuma marcada: veículo todo.</span>'}</div>
+      ${pos}
+      <div class="ts-f"><span class="l">Aplica-se a</span>${chips(VEHS, d.veh)}${d.veh.length ? '' : '<span class="h">Nenhum marcado: todos os veículos.</span>'}</div>
+    </div>`;
+  return shell(s, dev, body);
+}
+
+F.bind({ a: renderA, b: renderB, c: renderC });
+</script>
+</body>
+</html>
