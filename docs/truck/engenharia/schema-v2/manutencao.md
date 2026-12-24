@@ -39,6 +39,7 @@ create table service_types (
   name            text not null,
   applies_to      text[] not null,             -- tipos de veículo: power_unit, semi_trailer…
   location_kinds  text[] not null default '{none}',   -- none, vehicle, side, directional, axle, wheel, structural (é o nível de posição; a 2.14 manteve)
+  structural_positions smallint not null default 4 check (structural_positions between 1 and 4),  -- quantas posições o nível structural pede (balão de ar: 2); 0124
   default_component_id uuid references components(id),  -- pré-sugere o componente (sem atrito)
   active          boolean not null default true,
   unique (org_id, name)
