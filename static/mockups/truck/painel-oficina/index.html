@@ -205,6 +205,49 @@
 .wash{display:flex;align-items:center;gap:12px;border-radius:12px;background:hsl(var(--muted)/.4);padding:10px 12px}
 .wash .ib{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:hsl(var(--primary-soft));color:hsl(var(--primary))}
 .g-three{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.2fr);gap:14px}
+/* ---- capacity card ---- */
+.cap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:stretch}
+.cap-v{display:flex;flex-direction:column;gap:6px;border-radius:14px;padding:14px 16px;background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.cap-v .h{display:flex;align-items:center;gap:8px;font:600 12px Inter;text-transform:uppercase;letter-spacing:.05em}
+.cap-v b{font:600 22px Inter;color:hsl(var(--foreground))}
+.cap-v p{font-size:13px;color:hsl(var(--foreground)/.8)}
+.cap-v.ok{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.cap-b{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cmp-r{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:12.5px}
+.cmp-r .l b{display:block;font:600 13px Inter}.cmp-r .l small{font-size:11px;color:hsl(var(--muted-foreground))}
+.cmp-r .v{text-align:right;font:600 14px Inter}
+.stack{position:relative;display:flex;height:26px;border-radius:9px;background:hsl(var(--muted)/.7);overflow:visible}
+.stack i{display:flex;align-items:center;padding-left:8px;font:600 11px Inter;color:#fff;white-space:nowrap;overflow:hidden}
+.stack i:first-child{border-radius:9px 0 0 9px}.stack i:last-child{border-radius:0 9px 9px 0}
+.stack .a{background:hsl(var(--primary))}.stack .b{background:hsl(var(--primary)/.6)}.stack .c{background:hsl(var(--primary)/.35);color:hsl(var(--primary-ink))}
+.stack .x{background:repeating-linear-gradient(135deg,hsl(var(--danger)/.85) 0 6px,hsl(var(--danger)/.6) 6px 12px)}
+.stack .cap-l{position:absolute;top:-5px;bottom:-5px;width:2px;background:hsl(var(--foreground));border-radius:2px}
+.stack .cap-l span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font:600 10.5px Inter;color:hsl(var(--foreground));white-space:nowrap}
+.stack.cap i{background:hsl(var(--success)/.8)}
+.leg2{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:hsl(var(--muted-foreground))}
+.leg2 span{display:inline-flex;align-items:center;gap:5px}.leg2 i{width:9px;height:9px;border-radius:3px}
+.left-out{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+.left-out span{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px;border-radius:8px;border:1px solid hsl(var(--border));background:hsl(var(--card))}
+.hours{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;height:150px}
+.hcol{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.hcol .bars{position:relative;width:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;border-radius:8px;background:hsl(var(--muted)/.5);overflow:hidden}
+.hcol .bars i{display:block;width:100%;background:hsl(var(--primary))}
+.hcol .bars i.q{background:hsl(var(--primary)/.35)}
+.hcol .bars i.o{background:hsl(var(--danger))}
+.hcol .bars em{position:absolute;left:0;right:0;height:2px;background:hsl(var(--foreground)/.65)}
+.hcol b{font:600 12px Inter}.hcol small{font-size:10.5px;color:hsl(var(--muted-foreground));text-align:center;line-height:1.2;min-height:24px}
+.hcol.now b{color:hsl(var(--primary))}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{display:flex;flex-direction:column;gap:6px;border:1px solid hsl(var(--border));border-radius:12px;padding:10px}
+.day .d{font:600 12.5px Inter}.day .d small{font-weight:400;color:hsl(var(--muted-foreground))}
+.day .pc2{font:600 18px Inter}
+.day .tr{display:block;height:6px;border-radius:99px;background:hsl(var(--muted));overflow:hidden}
+.day .tr i{display:block;height:100%;background:hsl(var(--primary))}
+.day.over{border-color:hsl(var(--danger)/.5);background:hsl(var(--danger-soft)/.45)}.day.over .tr i{background:hsl(var(--danger))}.day.over .pc2{color:hsl(var(--danger-ink))}
+.day.near{border-color:hsl(var(--warning)/.5)}.day.near .tr i{background:hsl(var(--warning))}
+.day.off{background:hsl(var(--muted)/.4);color:hsl(var(--muted-foreground))}
+.day small.n{font-size:11px;color:hsl(var(--muted-foreground))}
+.how{font-size:11.5px;color:hsl(var(--muted-foreground));margin-top:10px;padding-top:10px;border-top:1px solid hsl(var(--border)/.7)}
 .legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
 .legend div{border:1px solid hsl(var(--border));border-radius:10px;padding:10px 12px;font-size:13px;background:hsl(var(--card))}
 .legend b{display:block;margin-bottom:4px}
@@ -220,9 +263,9 @@
   <nav class="tabs"><a href="#p1"><b>P1</b> Painel completo</a><a href="#p2"><b>P2</b> Uma tela, para TV</a><a href="#p3"><b>P3</b> Boxes em cartões</a></nav>
 
   <section class="sc" id="p1"><h2><span class="tag">P1</span>Painel completo, rolando · escolhido</h2>
-    <p class="why"><b>Ajustado em 23/12:</b> só os tons do DS (azul para o normal, laranja e vermelho só para perto da previsão e atrasado), menos negrito, a transportadora pelo nome e o lavador embaixo, junto da fila e das finalizadas; na faixa, no lugar dele, a próxima liberação. O desenho da referência inteiro: faixa com os totais, quatro cartões de metas, os 10 boxes em barras grossas (o tempo até a previsão, com a porcentagem dentro), a coluna Ao vivo, a fila de espera e as finalizadas, e no fim as pendências que pedem ação (atrasados, aguardando peça, fila acima da meta). No notebook rola; numa TV mostra só a parte de cima.</p>
-    <div class="states" data-for="p1"><button data-s="cheio" aria-pressed="true">Agora</button></div>
-    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1366 de largura, página inteira</div><fx-app device="web" width="1366" height="1980" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span>"><div data-render="p1" data-device="web"></div></fx-app></div></div>
+    <p class="why"><b>Novo, 23/12: cartão de Capacidade</b>, logo abaixo das metas, em três versões para escolher: <b>K1</b> se dá conta hoje e quem fica para amanhã, <b>K2</b> hora a hora até o fim do turno, <b>K3</b> os próximos dias. <b>Ajustado em 23/12:</b> só os tons do DS (azul para o normal, laranja e vermelho só para perto da previsão e atrasado), menos negrito, a transportadora pelo nome e o lavador embaixo, junto da fila e das finalizadas; na faixa, no lugar dele, a próxima liberação. O desenho da referência inteiro: faixa com os totais, quatro cartões de metas, os 10 boxes em barras grossas (o tempo até a previsão, com a porcentagem dentro), a coluna Ao vivo, a fila de espera e as finalizadas, e no fim as pendências que pedem ação (atrasados, aguardando peça, fila acima da meta). No notebook rola; numa TV mostra só a parte de cima.</p>
+    <div class="states" data-for="p1"><button data-s="k1" aria-pressed="true">Capacidade · K1 hoje</button><button data-s="k2" aria-pressed="false">K2 próximas horas</button><button data-s="k3" aria-pressed="false">K3 semana</button></div>
+    <div class="devices"><div class="dv full"><div class="devlabel">Notebook · 1366 de largura, página inteira</div><fx-app device="web" width="1366" height="2280" section="yard" console title="Pátio" controls="<span class='bx-ctl'>Base Curitiba ⌄</span>"><div data-render="p1" data-device="web"></div></fx-app></div></div>
   </section>
 
   <section class="sc" id="p2"><h2><span class="tag">P2</span>Uma tela só, para a TV</h2>
@@ -315,8 +358,34 @@ const pending=(sm)=>{
 };
 
 /* ---------- P1 ---------- */
-function rP1(){
-  return `<div class="po">${hero(false)}${goalCards()}
+function capacity(s){
+  const head=(t,sub,right)=>`<div class="pn-h"><div><h3>${t}</h3><p>${sub}</p></div><span class="r">${right||''}</span></div>`;
+  if(s==='k2'){
+    const H=[['15h',8,3,'box 9 libera',1],['16h',8,2,'box 7 libera · 22349 entra'],['17h',9,1,'box 6 libera · 22410 entra'],['18h',10,1,'preventiva agendada chega'],['19h',10,2,'fila acima da capacidade',0,1],['20h',9,1,'boxes 2 e 5 liberam'],['21h',8,0,'fila zera'],['22h',6,0,'fim do turno']];
+    const max=12;
+    const cols=H.map(([h,box,q,note,now,over])=>`<div class="hcol ${now?'now':''}"><span class="bars"><i class="q" style="height:${q/max*100}%"></i><i class="${over?'o':''}" style="height:${box/max*100}%"></i><em style="bottom:${10/max*100}%"></em></span><b>${h}</b><small>${note}</small></div>`).join('');
+    return `<div class="pn">${head('Capacidade · próximas horas','Boxes ocupados e fila esperando, hora a hora até o fim do turno','<span class="leg2"><span><i style="background:hsl(var(--primary))"></i>boxes ocupados</span><span><i style="background:hsl(var(--primary)/.35)"></i>na fila</span><span><i style="background:hsl(var(--foreground)/.65);height:2px"></i>10 boxes</span></span>')}
+      <div class="cap"><div class="cap-v"><span class="h">${I('warning','s16')}Às 19h aperta</span><b>2 veículos esperando sem box</b><p>Entre 18h e 20h a fila passa de 1 para 2. A fila zera às 21h, antes do fim do turno.</p></div><div class="hours">${cols}</div></div>
+      <p class="how">Previsão pela previsão de saída de cada box, a média de tempo do tipo para quem está na fila e as preventivas agendadas para hoje.</p></div>`;
+  }
+  if(s==='k3'){
+    const D=[['Qua','23/12','hoje',118,'over','45h de 38h'],['Qui','24/12','',92,'near','4 preventivas vencem'],['Sex','25/12','Natal',0,'off','oficina fechada'],['Sáb','26/12','',64,'','2 preventivas'],['Dom','27/12','',0,'off','oficina fechada'],['Seg','28/12','',105,'over','7 preventivas vencem'],['Ter','29/12','',78,'','3 preventivas']];
+    return `<div class="pn">${head('Capacidade · próximos dias','Trabalho previsto contra as horas de mecânico de cada dia')}
+      <div class="days">${D.map(([d,dt,tag,p,c,n])=>`<div class="day ${c}"><span class="d">${d} <small>${dt}${tag?' · '+tag:''}</small></span><span class="pc2">${c==='off'?'—':p+'%'}</span><span class="tr"><i style="width:${Math.min(100,p)}%"></i></span><small class="n">${n}</small></div>`).join('')}</div>
+      <p class="how">Previsto = OS abertas + preventivas que vencem no dia (pelo plano de cada veículo) + a média de corretivas daquele dia da semana. Horas de mecânico pela escala de cada um. Segunda 28/12 passa da capacidade: dá para adiantar preventivas para sábado.</p></div>`;
+  }
+  const cap=38,need=[['a','Nos boxes',21],['b','Na fila',15],['c','Agendadas',9]];const total=need.reduce((t,n)=>t+n[2],0);const scale=56;
+  return `<div class="pn">${head('Capacidade de hoje','Até o fim do turno, às 22h','<span class="cnt d"><i></i>passa em 7h</span>')}
+    <div class="cap"><div class="cap-v"><span class="h">${I('warning','s16')}Não dá conta hoje</span><b>45h de trabalho para 38h</b><p>Com 6 mecânicos até as 22h, 2 veículos ficam para amanhã.</p></div>
+    <div class="cap-b">
+      <div class="cmp-r"><span class="l"><b>Trabalho previsto</b><small>o que falta fazer hoje</small></span><span class="stack">${need.map(([c,l,h])=>`<i class="${c}" style="width:${h/scale*100}%">${l} ${h}h</i>`).join('')}<i class="x" style="width:0"></i><span class="cap-l" style="left:${cap/scale*100}%"><span>capacidade 38h</span></span></span><span class="v">${total}h</span></div>
+      <div class="cmp-r"><span class="l"><b>Horas de mecânico</b><small>6 no turno até 22h</small></span><span class="stack cap"><i style="width:${cap/scale*100}%;border-radius:9px">38h</i></span><span class="v">38h</span></div>
+      <div class="left-out"><span class="mut">Ficam para amanhã:</span><span>22410 ${T('PV30')} · na fila · 4h</span><span>Preventiva agendada 18h · 22630 ${T('PV60')} · 6h</span></div>
+    </div></div>
+    <p class="how">Trabalho previsto = o que falta até a previsão de cada box + a média do tipo para cada veículo da fila + as preventivas agendadas para hoje. Horas de mecânico = quem está no turno até o fim da escala, sem as pausas.</p></div>`;
+}
+function rP1(s){
+  return `<div class="po">${hero(false)}${goalCards()}${capacity(s)}
     <div class="g-main">${boxesPanel({stats:1})}${livePanel()}</div>
     <div class="g-three"><div class="pn"><div class="pn-h"><div><h3>Fila de espera</h3><p>Chegaram e esperam um box</p></div></div>${queueList(true)}</div><div class="pn"><div class="pn-h"><div><h3>Lavador</h3><p>Depois do box, antes da saída</p></div></div><div class="wash"><span class="ib">${I('drop','s16')}</span><span class="m" style="min-width:0"><b style="display:flex;align-items:center;gap:6px;font:500 13px Inter">22445 ${P('KLM4B21')} ${T('PV30')}</b><small style="font-size:11.5px;color:hsl(var(--muted-foreground))">Tecnotrans · lavando desde 14:30</small></span><span style="margin-left:auto;font:600 14px Inter">0h18</span></div></div><div class="pn"><div class="pn-h"><div><h3>Finalizadas hoje</h3><p>Saíram da oficina</p></div></div>${doneList()}</div></div>
     ${pending(false)}</div>`;
