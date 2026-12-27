@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Busca nos serviços da OS · 3 modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%;position:relative;display:flex;flex-direction:column;gap:12px}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap}
+
+/* the OS tabs above the panel */
+.sb-tabs{display:flex;gap:22px;border-bottom:1px solid hsl(var(--border));padding:0 4px;font:500 13.5px Inter;color:hsl(var(--muted-foreground))}
+.sb-tabs>span{display:inline-flex;align-items:center;gap:6px;padding:10px 0}
+.sb-tabs>span.on{color:hsl(var(--primary));box-shadow:inset 0 -2px hsl(var(--primary))}
+.sb-tabs em{font-style:normal;font:600 11px Inter;padding:1px 6px;border-radius:99px;background:hsl(var(--muted))}
+.sb-tabs>span.on em{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+
+/* panel */
+.sb-panel{border:1px solid hsl(var(--border)/.6);border-radius:14px;background:hsl(var(--card));overflow:hidden;box-shadow:0 1px 2px hsl(230 30% 10%/.05)}
+.sb-head{display:flex;align-items:center;gap:10px;padding:12px 18px;flex-wrap:wrap}
+.sb-head .grow{flex:1}
+.sb-search{display:flex;align-items:center;gap:8px;height:36px;width:300px;max-width:100%;padding:0 10px;border-radius:8px;border:1px solid hsl(var(--input));background:hsl(var(--background));font-size:13.5px;color:hsl(var(--muted-foreground))}
+.sb-search.on{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.1);color:hsl(var(--foreground))}
+.sb-search .q{flex:1;min-width:0}
+.sb-search kbd{font:500 11px Inter;padding:1px 5px;border-radius:4px;border:1px solid hsl(var(--border));color:hsl(var(--muted-foreground))}
+.sb-search.icon{width:36px;justify-content:center;padding:0}
+.sb-count{font-size:12.5px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.sb-count b{font-weight:600;color:hsl(var(--foreground))}
+.sb-open{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:99px;background:hsl(var(--warning-soft));color:hsl(var(--warning-ink));font:600 12px Inter;white-space:nowrap}
+.sb-open:before{content:"";width:6px;height:6px;border-radius:99px;background:hsl(var(--warning))}
+.sb-add{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 8px;border-radius:8px;color:hsl(var(--primary));font:600 13.5px Inter;white-space:nowrap}
+.sb-chips{display:flex;gap:6px;flex-wrap:wrap}
+.sb-chips .fx-fchip{height:30px;font-size:13px}
+.sb-chips .fx-fchip b{font-weight:600;font-size:12px;opacity:.8}
+.sb-chips .fx-fchip.all{color:hsl(var(--muted-foreground))}
+.sb-sub{display:flex;align-items:center;gap:8px;padding:0 18px 12px;flex-wrap:wrap}
+
+.sb-cols,.sb-row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 140px;gap:16px;align-items:center;padding:0 18px}
+.sb-cols{padding-top:9px;padding-bottom:9px;border-top:1px solid hsl(var(--border)/.6);border-bottom:1px solid hsl(var(--border)/.6);background:hsl(var(--muted)/.3);font:600 11px Inter;letter-spacing:.04em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.sb-cols>:last-child,.sb-row>:last-child{text-align:right}
+.sb-row{min-height:60px;border-bottom:1px solid hsl(var(--border)/.5);font-size:13px}
+.sb-row .n{font:600 14px Inter}.sb-row .n mark{background:hsl(var(--warning-soft));color:inherit;border-radius:3px;padding:0 1px}
+.sb-row .s{display:block;font-size:12.5px;color:hsl(var(--muted-foreground));margin-top:2px}
+.sb-row .s.wait{color:hsl(var(--warning-ink))}
+.sb-row .pl{font:600 12px Inter;letter-spacing:.03em}
+.sb-row .add{color:hsl(var(--primary));font-weight:600;font-size:12.5px}
+.sb-row .who{color:hsl(var(--muted-foreground))}
+.sb-row .st{justify-self:end;white-space:nowrap}
+.sb-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px 18px;text-align:center;font-size:13px;color:hsl(var(--muted-foreground))}
+.sb-empty b{font:600 14px Inter;color:hsl(var(--foreground))}
+.sb-empty .lnk{color:hsl(var(--primary));font-weight:600}
+
+/* phone */
+.ph .sb-tabs{gap:16px;overflow:hidden;font-size:13px}
+.ph .sb-head{padding:12px}
+.ph .sb-search{width:auto;flex:1}
+.ph .sb-cols{display:none}
+.ph .sb-row{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px;gap:4px 10px}
+.ph .sb-row>.c2,.ph .sb-row>.c3,.ph .sb-row>.c4{display:none}
+.ph .sb-sub{padding:0 12px 12px;flex-wrap:nowrap;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Busca nos serviços da OS · 3 modelos</h1>
+    <p>Na aba Serviços da OS, o nome aparece duas vezes, um embaixo do outro: na aba (“Serviços 0/8”) e no título da lista (“Serviços · 8 serviços”). Nos três modelos o <b>título da lista sai</b> e no lugar entra uma <b>busca</b>. Ela procura no nome do serviço, na posição (“2º eixo”, “Posição 3”), na placa e no mecânico, sem acento e sem caixa: “fueiro” acha “Substituir fueiro”. A busca filtra na hora os serviços que a OS já tem, sem ir ao servidor. O “Adicionar serviço” continua à direita.</p>
+    <div class="meta"><span>Em escolha · 27/12/2026</span><span>Notebook e tablet, celular</span><span>Detalhe da OS → aba Serviços</span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Busca no lugar do título</a><a href="#b"><b>B</b> Busca com filtro por situação</a><a href="#c"><b>C</b> Busca com filtro por veículo</a></nav>
+
+  <section class="sc" id="a"><h2><span class="tag">A</span>Busca no lugar do título</h2>
+    <p class="why">O mais simples. Onde estava “Serviços” entra o campo <b>Buscar serviço, posição ou placa</b>. Ao lado fica a contagem, que vira “3 de 8” quando há busca. À direita continuam o “8 abertos” e o Adicionar serviço. Sem resultado, a lista diz o que foi buscado e oferece Limpar busca.</p>
+    <div class="states" data-for="a"><button data-s="rest" aria-pressed="false">Sem busca</button><button data-s="typed" aria-pressed="true">Buscando “fueiro”</button><button data-s="none" aria-pressed="false">Sem resultado</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014 · Plano de manutenção 30D" title="22210" height="620"><div data-render="a" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="a" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Busca com filtro por situação</h2>
+    <p class="why">A busca do A e, embaixo dela, <b>chips por situação</b> com a contagem: Todos 8 · A fazer 5 · Em andamento 2 · Aguardando peça 1 · Concluídos 0. O “Todos” fica apagado, como nos outros filtros. Os chips substituem o “8 abertos”, porque já mostram o mesmo número. Serve para achar rápido o que está parado. Em troca, ocupa uma linha a mais.</p>
+    <div class="states" data-for="b"><button data-s="rest" aria-pressed="false">Sem busca</button><button data-s="chip" aria-pressed="true">Chip: A fazer</button><button data-s="typed" aria-pressed="false">Buscando “fueiro”</button><button data-s="none" aria-pressed="false">Sem resultado</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014 · Plano de manutenção 30D" title="22210" height="660"><div data-render="b" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="b" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+
+  <section class="sc" id="c"><h2><span class="tag">C</span>Busca com filtro por veículo</h2>
+    <p class="why">A busca do A e, ao lado, <b>chips por veículo</b> do conjunto: Todos · PTK7C37 · PTK8C38 · PTK9C39, cada um com quantos serviços tem. É bom para conjunto com muitos reboques. Mas repete em parte a faixa de Frentes que já fica acima das abas.</p>
+    <div class="states" data-for="c"><button data-s="rest" aria-pressed="false">Sem busca</button><button data-s="chip" aria-pressed="true">Chip: PTK7C37</button><button data-s="typed" aria-pressed="false">Buscando “fueiro”</button><button data-s="none" aria-pressed="false">Sem resultado</button></div>
+    <div class="devices">
+      <div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Notebook</div><fx-app device="web" section="os" console eyebrow="OS-000014 · Plano de manutenção 30D" title="22210" height="620"><div data-render="c" data-device="web"></div></fx-app></div>
+      <div><div class="devlabel">Celular</div><fx-app device="phone" section="os"><div data-render="c" data-device="phone"></div></fx-app></div>
+    </div>
+  </section>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const F = FX;
+const I = (n, c = 's16', fill) => F.ic(n, c, fill);
+
+/* name, place, plate, trailer, status, waiting note */
+const SERVICES = [
+  ['Calibrar pneu', '1º eixo · LE', 'PTK7C37', '1º reboque', 'todo'],
+  ['Reposicionar fueiro', 'Posição 1 · Direito', 'PTK7C37', '1º reboque', 'todo'],
+  ['Soldar suporte da caixa de lanterna', null, 'PTK7C37', '1º reboque', 'wait', 'Aguardando barra estabilizadora'],
+  ['Calibrar pneu', '2º eixo · LE', 'PTK7C37', '1º reboque', 'doing'],
+  ['Substituir fueiro', 'Posição 3 · Direito', 'PTK7C37', '1º reboque', 'todo'],
+  ['Reposicionar fueiro', 'Posição 3 · Direito', 'PTK7C37', '1º reboque', 'doing'],
+  ['Alinhar eixo', '2º eixo', 'PTK8C38', '2º reboque', 'todo'],
+  ['Soldar balão de ar', 'Posição 2 · Esquerdo', 'PTK8C38', '2º reboque', 'todo'],
+];
+const STATUS = { todo: ['A fazer', 'muted'], doing: ['Em andamento', 'primary'], wait: ['Aguardando peça', 'warning'] };
+const fold = (s) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+
+const tabs = (dev) => `<div class="sb-tabs">${[['Visão geral'], ['Serviços', '0/8', 1], ['Peças', '8'], ['Checklist'], ...(dev === 'phone' ? [] : [['Histórico'], ['Timeline']])].map(([l, n, on]) => `<span class="${on ? 'on' : ''}">${l}${n ? `<em>${n}</em>` : ''}</span>`).join('')}</div>`;
+const search = (q) => `<div class="sb-search ${q ? 'on' : ''}">${I('magnifying-glass', 's16')}<span class="q">${q || 'Buscar serviço, posição ou placa'}</span>${q ? I('x', 's14') : '<kbd>/</kbd>'}</div>`;
+const add = () => `<span class="sb-add">${I('plus', 's16')}Adicionar serviço</span>`;
+const mark = (name, q) => { if (!q) return name; const i = fold(name).indexOf(fold(q)); return i < 0 ? name : `${name.slice(0, i)}<mark>${name.slice(i, i + q.length)}</mark>${name.slice(i + q.length)}`; };
+const row = (sv, q) => {
+  const [name, place, plate, trailer, st, note] = sv;
+  const [label, tone] = STATUS[st];
+  return `<div class="sb-row"><div><span class="n">${mark(name, q)}</span><span class="s ${note ? 'wait' : ''}">${note || place}</span></div><div class="c2"><span class="pl">${plate}</span><span class="s">${trailer}</span></div><div class="c3"><span class="add">+ Solicitar peça</span></div><div class="c4 who">Designar</div><div class="st">${F.badge(label, { variant: tone })}</div></div>`;
+};
+const cols = () => `<div class="sb-cols"><span>Serviço</span><span>Veículo</span><span>Peças</span><span>Quem</span><span>Situação</span></div>`;
+const list = (items, q) => items.length
+  ? `${cols()}${items.map((sv) => row(sv, q)).join('')}`
+  : `${cols()}<div class="sb-empty">${I('magnifying-glass', 's20')}<b>Nenhum serviço com “${q}”</b><span>Busque pelo nome, pela posição ou pela placa.</span><span class="lnk">Limpar busca</span></div>`;
+const QUERY = { rest: '', typed: 'fueiro', none: 'freio', chip: '' };
+const match = (q) => SERVICES.filter((sv) => !q || fold([sv[0], sv[1] || '', sv[2], sv[3]].join(' ')).includes(fold(q)));
+const countText = (shown, q) => q ? `<b>${shown}</b> de ${SERVICES.length}` : `${SERVICES.length} serviços`;
+const wrap = (dev, panel) => `<div class="${dev === 'phone' ? 'ph' : ''}" style="display:flex;flex-direction:column;gap:12px">${tabs(dev)}<div class="sb-panel">${panel}</div></div>`;
+const openCount = SERVICES.filter((sv) => sv[4] !== 'done').length;
+
+function renderA(s, dev) {
+  const q = QUERY[s];
+  const items = match(q);
+  const head = `<div class="sb-head">${search(q)}<span class="sb-count">${countText(items.length, q)}</span><span class="grow"></span>${dev === 'phone' ? '' : `<span class="sb-open">${openCount} abertos</span>`}${dev === 'phone' ? `<span class="sb-add">${I('plus', 's16')}</span>` : add()}</div>`;
+  return wrap(dev, head + list(items, q));
+}
+
+function renderB(s, dev) {
+  const q = QUERY[s];
+  const chip = s === 'chip' ? 'todo' : null;
+  const items = match(q).filter((sv) => !chip || sv[4] === chip);
+  const n = (st) => SERVICES.filter((sv) => sv[4] === st).length;
+  const chips = `<div class="sb-chips">${F.fchip(`Todos <b>${SERVICES.length}</b>`, { on: !chip }).replace('fx-fchip', `fx-fchip ${chip ? 'all' : ''}`)}${F.fchip(`A fazer <b>${n('todo')}</b>`, { on: chip === 'todo' })}${F.fchip(`Em andamento <b>${n('doing')}</b>`)}${F.fchip(`Aguardando peça <b>${n('wait')}</b>`)}${dev === 'phone' ? '' : F.fchip('Concluídos <b>0</b>')}</div>`;
+  const head = `<div class="sb-head">${search(q)}<span class="sb-count">${countText(items.length, q || chip)}</span><span class="grow"></span>${dev === 'phone' ? `<span class="sb-add">${I('plus', 's16')}</span>` : add()}</div><div class="sb-sub">${chips}</div>`;
+  return wrap(dev, head + list(items, q));
+}
+
+function renderC(s, dev) {
+  const q = QUERY[s];
+  const chip = s === 'chip' ? 'PTK7C37' : null;
+  const items = match(q).filter((sv) => !chip || sv[2] === chip);
+  const n = (pl) => SERVICES.filter((sv) => sv[2] === pl).length;
+  const chips = `<div class="sb-chips">${F.fchip('Todos', { on: !chip }).replace('fx-fchip', `fx-fchip ${chip ? 'all' : ''}`)}${['PTK7C37', 'PTK8C38', 'PTK9C39'].map((pl) => F.fchip(`${pl} <b>${n(pl)}</b>`, { on: chip === pl })).join('')}</div>`;
+  const head = dev === 'phone'
+    ? `<div class="sb-head">${search(q)}<span class="sb-add">${I('plus', 's16')}</span></div><div class="sb-sub">${chips}</div>`
+    : `<div class="sb-head">${search(q)}${chips}<span class="grow"></span><span class="sb-count">${countText(items.length, q || chip)}</span>${add()}</div>`;
+  return wrap(dev, head + list(items, q));
+}
+
+F.bind({ a: renderA, b: renderB, c: renderC });
+</script>
+</body>
+</html>
