@@ -214,6 +214,7 @@
 .oi .blk small{display:block;font-size:12px;color:hsl(var(--muted-foreground));margin:3px 0 0 48px}
 
 .cl{max-height:none}
+.fx-dialog .fx-cons2{flex-basis:120px}
 .svc{overflow:visible}
 .sr .menu{top:62px}
 .sr .menu2{top:62px}
@@ -247,7 +248,7 @@
   <nav class="tabs"><a href="#a"><b>A</b> Os diálogos de hoje</a><a href="#b"><b>B</b> Escolher no diálogo</a><a href="#c"><b>C</b> Motivo direto no menu</a></nav>
 
   <section class="sc" id="a"><h2><span class="tag">A</span>Os diálogos de hoje</h2>
-    <p class="why">O menor passo. O diálogo de designar é o de hoje, mas o botão vira <b>Designar e começar</b>. O <b>Pausar serviço</b> abre o mesmo diálogo da pausa do serviço em andamento, só com os motivos de tempo perdido. Escolhido <b>Aguardando peça</b>, aparecem as peças já solicitadas para o serviço, como no Aguardar peça de hoje. Sem peça solicitada, a lista avisa e o botão vira <b>Pausar e solicitar peça</b>, que abre o Solicitar peças com o serviço escolhido; <b>Só pausar</b> pausa sem solicitação. Escolhido <b>Serviço externo</b>, aparece um campo opcional para dizer onde; escolhido <b>Outro</b>, o campo do porquê. São só três motivos, e o diálogo fica no tamanho padrão, menor que o de hoje.</p>
+    <p class="why">O menor passo. O diálogo de designar é o de hoje, mas o botão vira <b>Designar e começar</b>. O <b>Pausar serviço</b> abre o mesmo diálogo da pausa do serviço em andamento, só com os motivos de tempo perdido. Escolhido <b>Aguardando peça</b>, aparecem as peças já solicitadas para o serviço, como no Aguardar peça de hoje. Sem peça solicitada, a lista avisa e mostra <b>Solicitar a peça agora</b>, já ligado: depois de pausar, abre o Solicitar peças com o serviço escolhido. Desligado, só pausa. O rodapé é sempre o mesmo: uma frase curta do que acontece, Cancelar e Pausar serviço. Escolhido <b>Serviço externo</b>, aparece um campo opcional para dizer onde; escolhido <b>Outro</b>, o campo do porquê. São só três motivos, e o diálogo fica no tamanho padrão, menor que o de hoje.</p>
     <div class="states" data-for="a"><button data-s="designar" aria-pressed="true">Designar</button><button data-s="menu" aria-pressed="false">Menu ⋯</button><button data-s="pausar" aria-pressed="false">Pausar · peça</button><button data-s="vazio" aria-pressed="false">Pausar · sem peça solicitada</button><button data-s="externo" aria-pressed="false">Pausar · externo</button><button data-s="outro" aria-pressed="false">Pausar · outro</button><button data-s="pausado" aria-pressed="false">Pausado</button></div>
     <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Tablet deitado</div><fx-app device="tablet-l" section="os" console eyebrow="OS-000006 · Plano de manutenção 30D" title="22202"><div data-render="a" data-device="tablet"></div></fx-app></div></div>
   </section>
@@ -312,27 +313,28 @@ function assignDialog(model) {
     ? `<div class="fx-dfb">${B('Cancelar', { variant: 'outline' })}${B('Só designar', { variant: 'outline' })}${B('Designar e começar', { action: 1, icon: 'play' })}</div>`
     : `<div class="fx-dfb">${B('Cancelar', { variant: 'outline' })}${B('Designar e começar', { action: 1, icon: 'play' })}</div>`;
   const consequence = model === 'c' ? 'Designar e começar deixa o serviço em andamento agora.' : 'Carlos Souza começa agora. O serviço fica em andamento.';
-  return FX.dialog({ title: 'Designar mecânico', desc: `${NAME} · ${PLACE}`, body, consequence, foot, size: 'lg' });
+  return FX.dialog({ title: 'Designar mecânico', desc: `${NAME} · 2º eixo · LE`, body, consequence, foot, size: 'lg' });
 }
 
 /* 3. pause a service to do */
 const REASONS = [['Aguardando peça', 'package', 'Escolhe a peça'], ['Serviço externo', 'truck', 'Numa oficina de fora'], ['Outro', 'dots-three', 'Diz o porquê']];
 const partRow = (p) => `<div class="wp-r"><span class="cb on"><i>${I('check', 's14')}</i></span><span class="nm"><b>${p.name}</b><small>${p.qty} · ${p.ago}</small></span>${FX.badge(p.st[1], { variant: p.st[0], shape: 'label' })}</div>`;
 const partsSec = () => `<div class="sec"><div class="sec-h"><h4>Aguardando</h4><small>1 peça</small></div><div class="wp">${partRow(DISC)}</div></div>`;
-const emptyPartsSec = () => `<div class="sec"><div class="sec-h"><h4>Aguardando</h4></div><div class="wp-empty"><b>Nenhuma peça solicitada para este serviço</b><small>Solicite agora e ela entra na espera.</small></div></div>`;
+const emptyPartsSec = () => `<div class="sec"><div class="sec-h"><h4>Aguardando</h4></div><div class="wp-empty"><b>Nenhuma peça solicitada para este serviço</b><small>Sem solicitação, a espera conta a partir de agora.</small></div><div class="swrow"><span><b>Solicitar a peça agora</b><small>Depois de pausar, abre o Solicitar peças com este serviço.</small></span><span class="sw on"><i></i></span></div></div>`;
 const externalSec = () => `<div class="fld"><label>Onde está (opcional)</label><span class="bx v">Retífica Três Lagoas · disco para retificar</span></div>`;
 const otherSec = () => `<div class="fld"><label>Por quê</label><span class="bx v">Aguardando liberação do cliente</span></div>`;
 const reasonList = (on) => `<div class="sec"><div class="sec-h"><h4>Motivo</h4></div><div class="cl">${REASONS.map(([l, i, s]) => `<div class="ch ${l === on ? 'on' : ''}"><span class="ib">${I(i, 's18')}</span><span><b>${l}</b><small>${s}</small></span><span class="rd"></span></div>`).join('')}</div></div>`;
 const reasonChips = (on) => `<div class="sec"><div class="sec-h"><h4>Motivo</h4></div><div class="rchips">${REASONS.map(([l, , s]) => `<span class="${l === on ? 'on' : ''}">${l}<small>${s}</small></span>`).join('')}</div></div>`;
+const FOOT = `<div class="fx-dfb">${B('Cancelar', { variant: 'outline' })}${B('Pausar serviço', { action: 1, icon: 'pause' })}</div>`;
 function pauseDialog(model, reason, empty) {
   const detail = reason === 'Aguardando peça' ? (empty ? emptyPartsSec() : partsSec()) : reason === 'Outro' ? otherSec() : externalSec();
   const body = (model === 'b' ? reasonChips(reason) : reasonList(reason)) + detail;
-  const consequence = reason === 'Aguardando peça' ? 'O serviço não começa até a peça chegar. A espera conta desde a solicitação.' : reason === 'Outro' ? 'O serviço fica pausado até retomarem.' : 'O serviço fica pausado até retomarem. O tempo parado conta como serviço externo.';
-  const foot = empty ? `<div class="fx-dfb">${B('Só pausar', { variant: 'outline' })}${B('Pausar e solicitar peça', { action: 1, icon: 'package' })}</div>` : `<div class="fx-dfb">${B('Cancelar', { variant: 'outline' })}${B('Pausar serviço', { action: 1, icon: 'pause' })}</div>`;
+  const consequence = reason === 'Aguardando peça' ? (empty ? 'Pausa e abre o Solicitar peças.' : 'Só começa quando a peça chegar.') : 'Fica pausado até retomarem.';
+  const foot = FOOT;
   return FX.dialog({ title: 'Pausar serviço', desc: `${NAME} · 2º eixo · LE`, body, consequence, foot });
 }
 function partsOnlyDialog() {
-  return FX.dialog({ title: 'Aguardando peça', desc: `${NAME} · ${PLACE}`, body: partsSec(), consequence: 'O serviço não começa até a peça chegar. A espera conta desde a solicitação.', foot: `<div class="fx-dfb">${B('Cancelar', { variant: 'outline' })}${B('Pausar serviço', { action: 1, icon: 'pause' })}</div>` });
+  return FX.dialog({ title: 'Aguardando peça', desc: `${NAME} · 2º eixo · LE`, body: partsSec(), consequence: 'Só começa quando a peça chegar.', foot: FOOT });
 }
 const toast = (text) => `<div class="toast">${I('check-circle', 's16', 1)}${text}<u>Desfazer</u></div>`;
 
