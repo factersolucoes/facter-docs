@@ -322,14 +322,14 @@ const partsSec = () => `<div class="sec"><div class="sec-h"><h4>Aguardando</h4><
 const emptyPartsSec = () => `<div class="sec"><div class="sec-h"><h4>Aguardando</h4></div><div class="wp-empty"><b>Nenhuma peça solicitada para este serviço</b><small>Solicite agora e ela entra na espera.</small></div></div>`;
 const externalSec = () => `<div class="fld"><label>Onde está (opcional)</label><span class="bx v">Retífica Três Lagoas · disco para retificar</span></div>`;
 const otherSec = () => `<div class="fld"><label>Por quê</label><span class="bx v">Aguardando liberação do cliente</span></div>`;
-const reasonList = (on) => `<div class="sec"><div class="sec-h"><h4>Por que está pausando</h4></div><div class="cl">${REASONS.map(([l, i, s]) => `<div class="ch ${l === on ? 'on' : ''}"><span class="ib">${I(i, 's18')}</span><span><b>${l}</b><small>${s}</small></span><span class="rd"></span></div>`).join('')}</div></div>`;
-const reasonChips = (on) => `<div class="sec"><div class="sec-h"><h4>Por que está pausando</h4></div><div class="rchips">${REASONS.map(([l, , s]) => `<span class="${l === on ? 'on' : ''}">${l}<small>${s}</small></span>`).join('')}</div></div>`;
+const reasonList = (on) => `<div class="sec"><div class="sec-h"><h4>Motivo</h4></div><div class="cl">${REASONS.map(([l, i, s]) => `<div class="ch ${l === on ? 'on' : ''}"><span class="ib">${I(i, 's18')}</span><span><b>${l}</b><small>${s}</small></span><span class="rd"></span></div>`).join('')}</div></div>`;
+const reasonChips = (on) => `<div class="sec"><div class="sec-h"><h4>Motivo</h4></div><div class="rchips">${REASONS.map(([l, , s]) => `<span class="${l === on ? 'on' : ''}">${l}<small>${s}</small></span>`).join('')}</div></div>`;
 function pauseDialog(model, reason, empty) {
   const detail = reason === 'Aguardando peça' ? (empty ? emptyPartsSec() : partsSec()) : reason === 'Outro' ? otherSec() : externalSec();
   const body = (model === 'b' ? reasonChips(reason) : reasonList(reason)) + detail;
   const consequence = reason === 'Aguardando peça' ? 'O serviço não começa até a peça chegar. A espera conta desde a solicitação.' : reason === 'Outro' ? 'O serviço fica pausado até retomarem.' : 'O serviço fica pausado até retomarem. O tempo parado conta como serviço externo.';
   const foot = empty ? `<div class="fx-dfb">${B('Só pausar', { variant: 'outline' })}${B('Pausar e solicitar peça', { action: 1, icon: 'package' })}</div>` : `<div class="fx-dfb">${B('Cancelar', { variant: 'outline' })}${B('Pausar serviço', { action: 1, icon: 'pause' })}</div>`;
-  return FX.dialog({ title: `Por que pausar ${NAME}?`, desc: PLACE, body, consequence, foot });
+  return FX.dialog({ title: 'Pausar serviço', desc: `${NAME} · 2º eixo · LE`, body, consequence, foot });
 }
 function partsOnlyDialog() {
   return FX.dialog({ title: 'Aguardando peça', desc: `${NAME} · ${PLACE}`, body: partsSec(), consequence: 'O serviço não começa até a peça chegar. A espera conta desde a solicitação.', foot: `<div class="fx-dfb">${B('Cancelar', { variant: 'outline' })}${B('Pausar serviço', { action: 1, icon: 'pause' })}</div>` });
