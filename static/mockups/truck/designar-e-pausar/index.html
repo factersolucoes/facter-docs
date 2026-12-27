@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designar já começa e pausar o serviço a fazer · 3 modelos · mockups</title>
+<link rel="stylesheet" href="../_kit/kit.css">
+<style>
+.dv.full{flex:1 1 100%;min-width:0;max-width:100%}
+.dv.full fx-app{max-width:100%;overflow-x:auto}
+[data-render]{height:100%}
+.lead .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:hsl(var(--muted-foreground))}
+.mut{color:hsl(var(--muted-foreground))}
+.num{font-variant-numeric:tabular-nums}
+
+/* OS detail, as the app draws it today (work-order-strip + services panel) */
+.os{display:flex;flex-direction:column;gap:12px;min-height:100%}
+.strip{display:flex;align-items:center;gap:14px;border:1px solid hsl(var(--warning)/.3);background:hsl(var(--warning-soft)/.5);border-radius:12px;padding:12px 16px}
+.strip.run{border-color:hsl(var(--primary)/.25);background:hsl(var(--primary-soft)/.45)}
+.strip .pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;background:hsl(var(--warning-soft));color:hsl(var(--warning-ink));font:600 13px Inter;white-space:nowrap}
+.strip.run .pill{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.strip .pill i{width:7px;height:7px;border-radius:99px;background:currentColor}
+.strip .kpi{display:flex;flex-direction:column;gap:1px;font-size:12px;color:hsl(var(--muted-foreground))}
+.strip .kpi b{font:700 14px Inter;color:hsl(var(--foreground))}
+.strip .end{margin-left:auto;display:flex;gap:8px}
+.tabsr{display:flex;gap:4px;border-bottom:1px solid hsl(var(--border));overflow-x:auto}
+.tabsr span{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;font:500 13.5px Inter;color:hsl(var(--muted-foreground));white-space:nowrap;border-bottom:2px solid transparent}
+.tabsr span.on{color:hsl(var(--foreground));font-weight:600;border-color:hsl(var(--primary))}
+.tabsr i{font-style:normal;border-radius:99px;padding:0 7px;font:600 11.5px Inter;background:hsl(var(--muted))}
+
+.svc{overflow:hidden;border-radius:14px;border:1px solid hsl(var(--border)/.6);background:hsl(var(--card));box-shadow:0 1px 2px hsl(233 30% 20%/.06)}
+.svc-h{position:relative;display:flex;align-items:center;gap:12px;padding:14px 18px 14px 22px}
+.svc-h:before{content:"";position:absolute;left:0;top:14px;bottom:13px;width:4px;border-radius:0 4px 4px 0;background:hsl(var(--primary))}
+.svc-h h2{font:700 15px Inter;letter-spacing:-.01em}
+.svc-h small{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.sr{position:relative;border-top:1px solid hsl(var(--border)/.6)}
+.sr-m,.sr-cols{display:grid;grid-template-columns:minmax(0,1fr) 116px 150px 158px 132px;gap:16px;align-items:center}
+.sr-m{min-height:72px;padding:12px 18px}
+.sr-cols{padding:9px 18px;border-top:1px solid hsl(var(--border)/.6);background:hsl(var(--muted)/.3);font:600 11px Inter;letter-spacing:.04em;text-transform:uppercase;color:hsl(var(--muted-foreground))}
+.sr-cols span:last-child{text-align:right}
+.veh{min-width:0}
+.veh b{display:block;font:700 13px ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.veh small{display:block;margin-top:2px;font-size:11.5px;color:hsl(var(--muted-foreground));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcs{justify-self:start;display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:4px 7px;font-size:12px;color:hsl(var(--muted-foreground));white-space:nowrap}
+.pcs b{font-weight:600;color:hsl(var(--foreground))}
+.pcs.ask{color:hsl(var(--primary));font-weight:500}
+.end-c{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.kb{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;border:1px solid hsl(var(--input));background:hsl(var(--card));color:hsl(var(--foreground));flex:none}
+.kb.on{border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.15)}
+.sr-n{min-width:0}
+.sr-n b{display:block;font:500 14.5px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-n .pl{display:block;font-size:12px;color:hsl(var(--muted-foreground));margin-top:2px}
+.sr .tag{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:5px;border-radius:0 0 0 10px;padding:4px 10px;font:500 11px Inter}
+.tag.run{background:hsl(var(--primary-soft));color:hsl(var(--primary-ink))}
+.tag.wait{background:hsl(var(--warning-soft));color:hsl(var(--warning-ink))}
+.tag.done{background:hsl(var(--success-soft));color:hsl(var(--success-ink))}
+.tag.todo{background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0}
+.who .av{display:grid;place-items:center;width:28px;height:28px;border-radius:99px;background:hsl(var(--primary-soft));color:hsl(var(--primary-ink));font:700 10.5px Inter;flex:none}
+.who .av.add{background:transparent;border:1.5px dashed hsl(var(--border));color:hsl(var(--muted-foreground))}
+.who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{text-align:right;font:700 15px Inter;font-variant-numeric:tabular-nums}
+.tm small{display:block;font:400 11.5px Inter;color:hsl(var(--muted-foreground))}
+.acts{display:flex;gap:8px;justify-content:flex-end;padding-top:6px}
+
+/* the waiting line under the service name */
+.wl{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:13px;color:hsl(var(--warning-ink));max-width:100%;border-radius:8px;padding:3px 6px 3px 4px;margin-left:-4px}
+.wl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl .more{flex:none;display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;background:hsl(var(--warning-soft));font:600 11.5px Inter}
+.wl.ok{color:hsl(var(--success-ink))}.wl.bad{color:hsl(var(--danger-ink))}.wl.mt{color:hsl(var(--muted-foreground))}
+.wl .ic{flex:none}
+.wl.tap{background:hsl(var(--warning-soft)/.5)}
+
+/* arrival nudge: a band under the row, the whole width */
+.nudge{display:flex;align-items:center;gap:12px;padding:12px 18px;background:hsl(var(--success-soft)/.7);border-top:1px solid hsl(var(--success)/.25)}
+.nudge.warn{background:hsl(var(--warning-soft)/.6);border-top-color:hsl(var(--warning)/.25)}
+.nudge.bad{background:hsl(var(--danger-soft)/.6);border-top-color:hsl(var(--danger)/.25)}
+.nudge.mt{background:hsl(var(--muted)/.6);border-top-color:hsl(var(--border))}
+.nudge .t{flex:1;min-width:0}
+.nudge .t b{display:block;font:600 14px Inter}
+.nudge .t small{display:block;font-size:12.5px;color:hsl(var(--muted-foreground));margin-top:1px}
+.nudge .fx-btn{height:44px}
+
+/* linked parts list (expanded under the row and inside the dialog) */
+.lk{display:flex;flex-direction:column}
+.lk-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-height:56px;padding:8px 18px;border-top:1px solid hsl(var(--border)/.6);background:hsl(var(--muted)/.25)}
+.lk-r .nm b{display:block;font:500 14px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk-r .nm small{display:block;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.lk-r.off .nm b{color:hsl(var(--muted-foreground));font-weight:400}
+
+/* dialog bits */
+.wk{display:flex;align-items:center;gap:11px;border-radius:12px;border:1px solid hsl(var(--warning)/.35);background:hsl(var(--warning-soft));padding:11px 13px}
+.wk i{width:9px;height:9px;border-radius:99px;background:hsl(var(--warning));box-shadow:0 0 0 4px hsl(var(--warning)/.25);flex:none}
+.wk b{display:block;font:600 14px Inter}.wk small{display:block;font-size:12.5px;color:hsl(var(--warning-ink))}
+.wk .t{margin-left:auto;font:700 17px Inter;color:hsl(var(--warning-ink));font-variant-numeric:tabular-nums}
+.sec{display:flex;flex-direction:column;gap:10px}
+.sec-h{display:flex;align-items:baseline;gap:8px}
+.sec-h h4{font:600 13.5px Inter}
+.sec-h small{margin-left:auto;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.cl{display:flex;flex-direction:column;gap:6px;max-height:228px;overflow:hidden;position:relative}
+.cl.fade:after{content:"";position:absolute;left:0;right:0;bottom:0;height:28px;background:linear-gradient(transparent,hsl(var(--card)))}
+.ch{display:grid;grid-template-columns:36px minmax(0,1fr) 22px;gap:12px;align-items:center;min-height:52px;padding:7px 12px;border:1px solid hsl(var(--border));border-radius:12px}
+.ch .ib{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.ch b{display:flex;align-items:center;gap:8px;font:500 14px Inter}
+.ch small{display:block;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.ch .rd{width:20px;height:20px;border-radius:99px;border:2px solid hsl(var(--border))}
+.ch.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft)/.55)}
+.ch.on .ib{background:hsl(var(--primary-soft));color:hsl(var(--primary))}
+.ch.on .rd{border:6px solid hsl(var(--primary))}
+.pl-tag{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:6px;background:hsl(var(--success-soft));color:hsl(var(--success-ink));font:600 11.5px Inter}
+.wp{display:flex;flex-direction:column;border:1px solid hsl(var(--border));border-radius:12px;overflow:hidden}
+.wp-r{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:58px;padding:6px 12px 6px 4px;border-top:1px solid hsl(var(--border)/.7)}
+.wp-r:first-child{border-top:0}
+.cb{display:grid;place-items:center;width:44px;height:44px}
+.cb i{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:2px solid hsl(var(--input));color:#fff}
+.cb.on i{background:hsl(var(--primary));border-color:hsl(var(--primary))}
+.wp-r .nm b{display:block;font:500 14px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wp-r .nm small{display:block;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.wp-r.off .nm b{color:hsl(var(--muted-foreground));font-weight:400}
+.wp-r.off .fx-badge{opacity:.55}
+.wp-empty{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px;border:1px dashed hsl(var(--border));border-radius:12px}
+.wp-empty b{font:600 14px Inter}.wp-empty small{font-size:13px;color:hsl(var(--muted-foreground))}
+.hint{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.fx-df .fx-btn{height:44px}
+
+/* builder (existing "Pedir peças" screen, simplified) */
+.bld{display:flex;flex-direction:column;gap:12px;height:100%}
+.bld-top{display:flex;align-items:center;gap:10px;font-size:13px;color:hsl(var(--muted-foreground))}
+.bld-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;flex:1;min-height:0}
+.col{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.col-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid hsl(var(--border)/.7)}
+.col-h h3{font:700 14.5px Sora;flex:1}
+.col-b{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px}
+.prow{display:flex;align-items:center;gap:10px;border:1px solid hsl(var(--border));border-radius:12px;padding:9px 10px;min-height:56px}
+.prow .nm{flex:1;min-width:0}.prow .nm b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prow .nm small{font-size:12px;color:hsl(var(--muted-foreground))}
+.add{width:40px;height:40px;border-radius:10px;border:1px solid hsl(var(--border));display:grid;place-items:center;color:hsl(var(--primary));flex:none}
+.add.on{background:hsl(var(--primary));color:#fff;border-color:hsl(var(--primary))}
+.col-f{padding:12px 14px;border-top:1px solid hsl(var(--border)/.7)}
+.col-f .fx-btn{width:100%;height:44px}
+
+.toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:hsl(var(--foreground));color:hsl(var(--background));border-radius:12px;padding:11px 16px;font:500 14px Inter;box-shadow:0 14px 30px -12px rgb(0 0 0/.45);white-space:nowrap;z-index:30}
+.toast u{text-decoration:none;font-weight:600;color:hsl(var(--primary-soft))}
+.qchip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;background:hsl(var(--muted));color:hsl(var(--foreground)/.75);font:600 11.5px Inter;margin-left:8px;vertical-align:middle}
+
+/* notebook: pauses card in the History tab */
+.nb{display:flex;flex-direction:column;gap:12px}
+.pz{overflow:hidden;border-radius:14px;border:1px solid hsl(var(--border)/.6);background:hsl(var(--card))}
+.pz-h{position:relative;display:flex;align-items:baseline;gap:10px;padding:14px 18px 12px 22px}
+.pz-h:before{content:"";position:absolute;left:0;top:14px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:hsl(var(--primary))}
+.pz-h h2{font:700 15px Inter}.pz-h small{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.pz-h .sum{margin-left:auto;display:flex;gap:18px}
+.pz-h .sum span{font-size:12px;color:hsl(var(--muted-foreground))}.pz-h .sum b{font:700 14px Inter;color:hsl(var(--foreground));margin-left:6px;font-variant-numeric:tabular-nums}
+.pg{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(0,1fr) 130px 130px 96px;gap:14px;align-items:center;padding:10px 18px}
+.pg.th{background:hsl(var(--muted)/.35);border-top:1px solid hsl(var(--border)/.6);border-bottom:1px solid hsl(var(--border)/.6);font:600 11px Inter;letter-spacing:.04em;text-transform:uppercase;color:hsl(var(--muted-foreground));padding-top:8px;padding-bottom:8px}
+.pg.th .r,.pg .r{text-align:right}
+.pg.row{border-top:1px solid hsl(var(--border)/.6);font-size:13px;min-height:52px}
+.pg.row:first-of-type{border-top:0}
+.pg .nm b{display:block;font:500 13.5px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg .nm small{display:block;font-size:12px;color:hsl(var(--muted-foreground))}
+.pg .car{color:hsl(var(--muted-foreground))}
+.pg .dur{font:700 14px Inter;font-variant-numeric:tabular-nums}
+.pg .dur.warn{color:hsl(var(--warning-ink))}
+.pg.child{background:hsl(var(--muted)/.22);border-top:1px solid hsl(var(--border)/.4);font-size:12.5px;min-height:44px}
+.pg.child .nm{padding-left:14px;position:relative}
+.pg.child .nm:before{content:"";position:absolute;left:0;top:50%;width:8px;height:1px;background:hsl(var(--border))}
+.pg.child .dur{font:600 13px Inter}
+.sk-row{display:flex;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid hsl(var(--border)/.6)}
+
+/* tablet in portrait with the Socorro quality: pause as a bottom sheet, all reasons visible, 52px footer, status as icon and text, nothing under 13px */
+.ps .ps-sheet{display:flex;flex-direction:column;background:hsl(var(--card));border-radius:24px 24px 0 0;max-height:1100px;box-shadow:0 -12px 40px -16px rgb(0 0 0/.35)}
+.ps .ps-grab{display:block;width:40px;height:4px;border-radius:99px;background:hsl(var(--border));margin:10px auto 0}
+.ps .ps-h{position:relative;padding:14px 72px 14px 24px;border-bottom:1px solid hsl(var(--border)/.6)}
+.ps .ps-h h3{font:600 19px/1.3 Sora}
+.ps .ps-h p{font-size:14px;color:hsl(var(--muted-foreground));margin-top:2px}
+.ps .ps-x{position:absolute;right:16px;top:12px;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:hsl(var(--muted-foreground))}
+.ps .ps-b{display:flex;flex-direction:column;gap:16px;padding:16px 24px;overflow:auto}
+.ps .cl{max-height:none;overflow:visible}
+.ps .wk{display:none}
+.ps .cl.fade:after{display:none}
+.ps .ch{min-height:58px}
+.ps .ch small,.ps .wk small,.ps .wp-r .nm small,.ps .sec-h small{font-size:13.5px}
+.ps .sec-h h4{font-size:15px}
+.ps .pl-tag{height:22px;font-size:13px}
+.ps .ps-st{display:inline-flex;align-items:center;gap:6px;font:600 13.5px Inter;color:hsl(var(--foreground));white-space:nowrap}
+.ps .ps-st.warning .ic{color:hsl(var(--warning))}
+.ps .ps-st.muted .ic{color:hsl(var(--muted-foreground))}
+.ps .wp-r.off .ps-st{opacity:.55}
+.ps .ps-f{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;padding:12px 24px 28px;border-top:1px solid hsl(var(--border)/.6)}
+.ps .ps-cons{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;color:hsl(var(--muted-foreground))}
+.ps .ps-f .fx-btn{height:52px;border-radius:14px;font-size:16px}
+.tablet-p .sr .tag{font:600 13px Inter;padding:5px 12px}
+.tablet-p .sr-n .pl,.tablet-p .svc-h small,.tablet-p .tm small,.tablet-p .strip .kpi{font-size:13px}
+.tablet-p .tabsr i{font-size:13px}
+.tablet-p .who .av{width:32px;height:32px;font-size:13px}
+.ps .hint{font-size:13.5px}
+.ps .fx-notice .fx-btn{height:40px}
+.sw{display:inline-flex;align-items:center;gap:10px;font:500 13.5px Inter}
+.sw i{position:relative;width:38px;height:22px;border-radius:99px;background:hsl(var(--input));flex:none}
+.sw i:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:99px;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.2)}
+.sw.on i{background:hsl(var(--primary))}.sw.on i:after{left:19px}
+.ctx{display:flex;flex-direction:column;gap:2px;border:1px solid hsl(var(--border));border-radius:12px;padding:10px 13px;background:hsl(var(--muted)/.35)}
+.ctx b{font:600 14px Inter}.ctx small{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.menu{position:absolute;right:18px;top:132px;z-index:5;width:250px;border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));box-shadow:0 18px 40px -16px rgb(0 0 0/.35);padding:6px}
+.menu span{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:8px;font:500 14px Inter}
+.menu span.on{background:hsl(var(--warning-soft)/.7);color:hsl(var(--warning-ink))}
+.menu span.dg{color:hsl(var(--danger-ink))}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.legend div{border:1px solid hsl(var(--border));border-radius:10px;padding:10px 12px;font-size:13px;background:hsl(var(--card))}
+.legend b{display:block;margin-bottom:4px}
+.bld-body.one{grid-template-columns:minmax(0,1fr) 380px}
+.oi{display:flex;flex-direction:column;gap:10px;border:1px solid hsl(var(--border));border-radius:12px;padding:11px 12px}
+.oi .top{display:flex;align-items:center;gap:10px}.oi .top b{flex:1;font:500 14px Inter}
+.oi .svcn{font-size:12.5px;color:hsl(var(--muted-foreground))}
+.oi .blk{border-top:1px dashed hsl(var(--border));padding-top:9px}
+.oi .blk small{display:block;font-size:12px;color:hsl(var(--muted-foreground));margin:3px 0 0 48px}
+
+.cl{max-height:none}
+.svc{overflow:visible}
+.sr .menu{top:62px}
+.sr .menu2{top:62px}
+.menu .sub{margin-left:auto}
+.menu .sep{display:block;height:1px;padding:0;margin:4px 6px;background:hsl(var(--border))}
+.menu2{position:absolute;right:274px;top:176px;z-index:6;width:240px;border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));box-shadow:0 18px 40px -16px rgb(0 0 0/.35);padding:6px}
+.menu2 span{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:8px;font:500 14px Inter}
+.menu2 span.on{background:hsl(var(--muted))}
+.mech{display:flex;flex-direction:column;gap:6px}
+.rchips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rchips span{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:58px;padding:8px 12px;border:1px solid hsl(var(--border));border-radius:12px;font:500 14px Inter}
+.rchips span small{font:400 12px Inter;color:hsl(var(--muted-foreground))}
+.rchips span.on{border-color:hsl(var(--primary));background:hsl(var(--primary-soft)/.55);color:hsl(var(--primary-ink))}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font:500 13px Inter}
+.fld .bx{display:flex;align-items:center;height:40px;padding:0 12px;border:1px solid hsl(var(--input));border-radius:8px;font-size:14px;color:hsl(var(--muted-foreground))}
+.fld .bx.v{color:hsl(var(--foreground))}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid hsl(var(--border));border-radius:12px;padding:11px 13px}
+.swrow b{display:block;font:600 14px Inter}.swrow small{display:block;font-size:12.5px;color:hsl(var(--muted-foreground))}
+.fx-dfb.three{display:flex;gap:8px}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="lead">
+    <h1>Designar já começa e pausar o serviço a fazer · 3 modelos</h1>
+    <p>Três ajustes na linha do serviço da OS. <b>1.</b> Hoje, designar só põe o mecânico. Para começar, é preciso abrir o ⋯ de novo. Nos modelos, designar já deixa o serviço <b>Em andamento</b>. Com a OS ainda na fila, designar só designa, porque nada começa antes de a OS entrar em manutenção. Se o mecânico estiver em outro serviço, continua a pergunta de hoje: pausar o outro ou trabalhar nos dois. <b>2.</b> Se a linha já mostra <b>Designar</b>, o ⋯ não repete: ele fica com <b>Pausar serviço</b> e Cancelar serviço. Trocar o mecânico continua no nome dele, na coluna Quem. <b>3.</b> O ⋯ troca <b>Aguardar peça</b> por <b>Pausar serviço</b>, com os motivos que travam um serviço que não começou: peça (escolhe a peça), serviço externo, sem box, sem mão de obra e outro. Os motivos planejados (refeição, descanso, fim de turno) ficam de fora, porque só fazem sentido para quem estava trabalhando. A linha diz o motivo, e <b>Retomar serviço</b> volta para A fazer.</p>
+    <div class="meta"><span>Em escolha · 27/12/2026</span><span>Tablet deitado (operação)</span><span>OS → Serviços → serviço A fazer</span></div>
+  </div>
+  <nav class="tabs"><a href="#a"><b>A</b> Os diálogos de hoje</a><a href="#b"><b>B</b> Escolher no diálogo</a><a href="#c"><b>C</b> Motivo direto no menu</a></nav>
+
+  <section class="sc" id="a"><h2><span class="tag">A</span>Os diálogos de hoje</h2>
+    <p class="why">O menor passo. O diálogo de designar é o de hoje, mas o botão vira <b>Designar e começar</b>. O <b>Pausar serviço</b> abre o mesmo diálogo da pausa do serviço em andamento, só com os motivos de tempo perdido. Escolhido <b>Aguardando peça</b>, aparecem as peças pedidas para o serviço, como no Aguardar peça de hoje. Escolhido <b>Serviço externo</b>, aparece um campo opcional para dizer onde.</p>
+    <div class="states" data-for="a"><button data-s="designar" aria-pressed="true">Designar</button><button data-s="menu" aria-pressed="false">Menu ⋯</button><button data-s="pausar" aria-pressed="false">Pausar · peça</button><button data-s="externo" aria-pressed="false">Pausar · externo</button><button data-s="pausado" aria-pressed="false">Pausado</button></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Tablet deitado</div><fx-app device="tablet-l" section="os" console eyebrow="OS-000006 · Plano de manutenção 30D" title="22202"><div data-render="a" data-device="tablet"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="b"><h2><span class="tag">B</span>Escolher no diálogo</h2>
+    <p class="why">O diálogo de designar ganha <b>Começar agora</b>, já ligado. Desligado, só designa, para quem planeja a fila antes. A pausa mostra os motivos em <b>blocos de um toque</b>, três por linha, e embaixo o detalhe do motivo escolhido: as peças, ou onde está o serviço externo.</p>
+    <div class="states" data-for="b"><button data-s="designar" aria-pressed="true">Designar</button><button data-s="menu" aria-pressed="false">Menu ⋯</button><button data-s="pausar" aria-pressed="false">Pausar · peça</button><button data-s="externo" aria-pressed="false">Pausar · externo</button><button data-s="pausado" aria-pressed="false">Pausado</button></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Tablet deitado</div><fx-app device="tablet-l" section="os" console eyebrow="OS-000006 · Plano de manutenção 30D" title="22202"><div data-render="b" data-device="tablet"></div></fx-app></div></div>
+  </section>
+
+  <section class="sc" id="c"><h2><span class="tag">C</span>Motivo direto no menu</h2>
+    <p class="why">O designar tem dois botões: <b>Só designar</b> e <b>Designar e começar</b>. No ⋯, <b>Pausar serviço</b> abre uma lista com os motivos. Aguardando peça abre o diálogo das peças. Os outros motivos pausam na hora e mostram um aviso com Desfazer. É o mais rápido, mas o serviço externo fica sem o campo de onde está.</p>
+    <div class="states" data-for="c"><button data-s="designar" aria-pressed="true">Designar</button><button data-s="menu" aria-pressed="false">Menu ⋯</button><button data-s="pausar" aria-pressed="false">Pausar · peça</button><button data-s="externo" aria-pressed="false">Pausar · externo</button><button data-s="pausado" aria-pressed="false">Pausado</button></div>
+    <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Tablet deitado</div><fx-app device="tablet-l" section="os" console eyebrow="OS-000006 · Plano de manutenção 30D" title="22202"><div data-render="c" data-device="tablet"></div></fx-app></div></div>
+  </section>
+
+  <div class="legend">
+    <div><b>A · Os diálogos de hoje</b>Designar sempre começa. A pausa usa o diálogo que a oficina já conhece.</div>
+    <div><b>B · Escolher no diálogo</b>Dá para só designar, deixando o planejamento livre. Os motivos ficam em blocos grandes.</div>
+    <div><b>C · Motivo direto no menu</b>Pausar em dois toques, mas sem detalhe para o serviço externo.</div>
+  </div>
+</div>
+<script src="../_kit/kit.js"></script>
+<script>
+const I = (n, c = 's16', f) => FX.ic(n, c, f);
+const B = (label, o = {}) => { const { icon, ...rest } = o; return FX.btn(icon ? I(icon) + label : label, rest); };
+
+const NAME = 'Trocar disco de freio do 2º eixo';
+const PLACE = 'Disco de freio · 2º eixo · LE';
+const DISC = { name: 'Disco de freio 410 mm', qty: '2 un', st: ['warning', 'Comprando', 'clock'], ago: 'pedido há 3 dias' };
+
+function row(o) {
+  const who = o.who ? `<span class="av">${o.who.split(' ').map((w) => w[0]).join('')}</span><span>${o.who}</span>` : `<span class="av add">${I('plus', 's14')}</span><span class="mut">Designar</span>`;
+  const parts = o.parts ? `<span class="pcs">${I('package', 's14')}<b>Peças</b><span class="num">${o.parts}</span>${I('caret-right', 's12')}</span>` : `<span class="pcs ask">${I('plus', 's14')}Pedir peça</span>`;
+  return `<div class="sr"><span class="tag ${o.tag[0]}">${I(o.tag[2], 's12')}${o.tag[1]}</span>
+    <div class="sr-m"><div class="sr-n"><b title="${o.name}">${o.name}</b>${o.wait || `<span class="pl">${o.place}</span>`}</div>
+    <div class="veh"><b>${o.plate}</b><small>${o.loc}</small></div>
+    ${parts}
+    <div class="who">${who}</div>
+    <div class="end-c">${o.time ? `<div class="tm">${o.time}<small>trabalhadas</small></div>` : ''}<span class="kb ${o.open ? 'on' : ''}">${I('dots-three', 's18', 1)}</span></div></div>${o.after || ''}</div>`;
+}
+const MAIN = { name: NAME, place: PLACE, plate: 'PTK8B28', loc: 'Reboque 2', parts: 1 };
+const OTHERS = [
+  row({ name: 'Soldar suporte do amortecedor', place: 'Suporte do amortecedor · LD', plate: 'PTK9B29', loc: 'Reboque 1', tag: ['run', 'Em andamento', 'play'], who: 'Ana Lima', time: '1h 10min' }),
+  row({ name: 'Reposicionar fueiro', place: 'Fueiro · posição 3 · LE', plate: 'PTK8B28', loc: 'Reboque 2', tag: ['todo', 'A fazer', 'clock'] }),
+];
+const tabs = () => `<div class="tabsr"><span>Visão geral</span><span class="on">Serviços <i>0/3</i></span><span>Peças <i>1</i></span><span>Checklist</span><span>Histórico</span></div>`;
+const head = () => `<div class="svc-h"><span class="fx-searchf" style="width:280px">${I('magnifying-glass', 's16')}<span>Buscar serviço, posição ou placa</span></span><small>3 serviços</small></div><div class="sr-cols"><span>Serviço</span><span>Veículo</span><span>Peças</span><span>Quem</span><span></span></div>`;
+const page = (main, extra = '') => `<div class="os" style="position:relative">${tabs()}<div class="svc" style="position:relative">${head()}${main}${OTHERS.join('')}</div>${extra}</div>`;
+const todoRow = (o = {}) => row({ ...MAIN, tag: ['todo', 'A fazer', 'clock'], ...o });
+const menu = (items) => `<div class="menu">${items.map(([t, i, c, sub]) => t === '-' ? '<span class="sep"></span>' : `<span class="${c || ''}">${I(i, 's16')}${t}${sub ? `<i class="sub">${I('caret-right', 's14')}</i>` : ''}</span>`).join('')}</div>`;
+const pausedRow = (line, o = {}) => row({ ...MAIN, wait: `<span class="wl">${I(line[0], 's14')}<span>${line[1]}</span></span>`, tag: ['wait', 'Pausado', 'pause'], ...o });
+
+/* 1. assign */
+const MECHS = [['Carlos Souza', 'Livre', 1], ['Ana Lima', 'Em Soldar suporte do amortecedor'], ['Bruno Reis', 'Livre']];
+const mechList = () => `<div class="mech">${MECHS.map(([n, s, on]) => `<div class="ch ${on ? 'on' : ''}"><span class="ib">${n.split(' ').map((w) => w[0]).join('')}</span><span><b>${n}</b><small>${s}</small></span><span class="rd"></span></div>`).join('')}</div>`;
+function assignDialog(model) {
+  const body = model === 'b'
+    ? `${mechList()}<div class="swrow"><span><b>Começar agora</b><small>Desligado, só designa. Ele começa depois, pelo ⋯.</small></span><span class="sw on"><i></i></span></div>`
+    : mechList();
+  const foot = model === 'c'
+    ? `<div class="fx-dfb">${B('Cancelar', { variant: 'outline' })}${B('Só designar', { variant: 'outline' })}${B('Designar e começar', { action: 1, icon: 'play' })}</div>`
+    : `<div class="fx-dfb">${B('Cancelar', { variant: 'outline' })}${B('Designar e começar', { action: 1, icon: 'play' })}</div>`;
+  const consequence = model === 'c' ? 'Designar e começar deixa o serviço em andamento agora.' : 'Carlos Souza começa agora. O serviço fica em andamento.';
+  return FX.dialog({ title: 'Designar mecânico', desc: `${NAME} · ${PLACE}`, body, consequence, foot, size: 'lg' });
+}
+
+/* 3. pause a service to do */
+const REASONS = [['Aguardando peça', 'package', 'Escolhe a peça'], ['Serviço externo', 'truck', 'Numa oficina de fora'], ['Sem box', 'garage', 'O veículo saiu do box'], ['Sem mão de obra', 'users', 'Ninguém livre'], ['Outro', 'dots-three', 'Diz o porquê']];
+const partRow = (p) => `<div class="wp-r"><span class="cb on"><i>${I('check', 's14')}</i></span><span class="nm"><b>${p.name}</b><small>${p.qty} · ${p.ago}</small></span>${FX.badge(p.st[1], { variant: p.st[0], shape: 'label' })}</div>`;
+const partsSec = () => `<div class="sec"><div class="sec-h"><h4>Aguardando</h4><small>1 peça</small></div><div class="wp">${partRow(DISC)}</div></div>`;
+const externalSec = () => `<div class="fld"><label>Onde está (opcional)</label><span class="bx v">Retífica Três Lagoas · disco para retificar</span></div>`;
+const reasonList = (on) => `<div class="sec"><div class="sec-h"><h4>Por que está pausando</h4></div><div class="cl">${REASONS.map(([l, i, s]) => `<div class="ch ${l === on ? 'on' : ''}"><span class="ib">${I(i, 's18')}</span><span><b>${l}</b><small>${s}</small></span><span class="rd"></span></div>`).join('')}</div></div>`;
+const reasonChips = (on) => `<div class="sec"><div class="sec-h"><h4>Por que está pausando</h4></div><div class="rchips">${REASONS.map(([l, , s]) => `<span class="${l === on ? 'on' : ''}">${l}<small>${s}</small></span>`).join('')}</div></div>`;
+function pauseDialog(model, reason) {
+  const detail = reason === 'Aguardando peça' ? partsSec() : externalSec();
+  const body = (model === 'b' ? reasonChips(reason) : reasonList(reason)) + detail;
+  const consequence = reason === 'Aguardando peça' ? 'O serviço não começa até a peça chegar. A espera conta desde o pedido.' : 'O serviço fica pausado até retomarem. O tempo parado conta como serviço externo.';
+  return FX.dialog({ title: `Por que pausar ${NAME}?`, desc: PLACE, body, consequence, foot: `<div class="fx-dfb">${B('Cancelar', { variant: 'outline' })}${B('Pausar serviço', { action: 1, icon: 'pause' })}</div>`, size: 'lg' });
+}
+function partsOnlyDialog() {
+  return FX.dialog({ title: 'Aguardando peça', desc: `${NAME} · ${PLACE}`, body: partsSec(), consequence: 'O serviço não começa até a peça chegar. A espera conta desde o pedido.', foot: `<div class="fx-dfb">${B('Cancelar', { variant: 'outline' })}${B('Pausar serviço', { action: 1, icon: 'pause' })}</div>`, size: 'lg' });
+}
+const toast = (text) => `<div class="toast">${I('check-circle', 's16', 1)}${text}<u>Desfazer</u></div>`;
+
+const TODO_MENU = [['Pausar serviço', 'pause', 'on'], ['Cancelar serviço', 'x', 'dg']];
+const PAUSED_MENU = [['Retomar serviço', 'play', 'on'], ['Cancelar serviço', 'x', 'dg']];
+const PAUSED_EXT = ['truck', 'Serviço externo · Retífica Três Lagoas · há 10 min'];
+
+function render(model) {
+  return (s) => {
+    if (s === 'designar') return page(todoRow()) + assignDialog(model);
+    if (s === 'menu') {
+      if (model === 'c') return page(todoRow({ open: 1, after: menu([['Pausar serviço', 'pause', 'on', 1], ['Cancelar serviço', 'x', 'dg']]) + `<div class="menu2">${REASONS.map(([l, i], k) => `<span class="${k === 0 ? 'on' : ''}">${I(i, 's16')}${l}</span>`).join('')}</div>` }));
+      return page(todoRow({ open: 1, after: menu(TODO_MENU) }));
+    }
+    if (s === 'pausar') return page(todoRow()) + (model === 'c' ? partsOnlyDialog() : pauseDialog(model, 'Aguardando peça'));
+    if (s === 'externo') {
+      if (model === 'c') return page(pausedRow(['truck', 'Serviço externo · há 1 min'])) + toast('Serviço pausado · Serviço externo');
+      return page(todoRow()) + pauseDialog(model, 'Serviço externo');
+    }
+    return page(pausedRow(model === 'c' ? ['truck', 'Serviço externo · há 10 min'] : PAUSED_EXT, { open: 1, after: menu(PAUSED_MENU) }));
+  };
+}
+FX.bind({ a: render('a'), b: render('b'), c: render('c') });
+</script>
+</body>
+</html>
