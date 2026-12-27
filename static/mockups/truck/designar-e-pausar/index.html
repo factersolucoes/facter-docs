@@ -248,8 +248,8 @@
   <nav class="tabs"><a href="#a"><b>A</b> Os diálogos de hoje</a><a href="#b"><b>B</b> Escolher no diálogo</a><a href="#c"><b>C</b> Motivo direto no menu</a></nav>
 
   <section class="sc" id="a"><h2><span class="tag">A</span>Os diálogos de hoje</h2>
-    <p class="why">O menor passo. O diálogo de designar é o de hoje, mas o botão vira <b>Designar e começar</b>. O <b>Pausar serviço</b> abre o mesmo diálogo da pausa do serviço em andamento, só com os motivos de tempo perdido. Escolhido <b>Aguardando peça</b>, aparecem as peças já solicitadas para o serviço, como no Aguardar peça de hoje. Sem peça solicitada, a lista avisa e mostra <b>Solicitar a peça agora</b>, já ligado: depois de pausar, abre o Solicitar peças com o serviço escolhido. Desligado, só pausa. O rodapé é sempre o mesmo: uma frase curta do que acontece, Cancelar e Pausar serviço. Escolhido <b>Serviço externo</b>, aparece um campo opcional para dizer onde; escolhido <b>Outro</b>, o campo do porquê. São só três motivos, e o diálogo fica no tamanho padrão, menor que o de hoje.</p>
-    <div class="states" data-for="a"><button data-s="designar" aria-pressed="true">Designar</button><button data-s="menu" aria-pressed="false">Menu ⋯</button><button data-s="pausar" aria-pressed="false">Pausar · peça</button><button data-s="vazio" aria-pressed="false">Pausar · sem peça solicitada</button><button data-s="externo" aria-pressed="false">Pausar · externo</button><button data-s="outro" aria-pressed="false">Pausar · outro</button><button data-s="pausado" aria-pressed="false">Pausado</button></div>
+    <p class="why">O menor passo. O diálogo de designar é o de hoje, mas o botão vira <b>Designar e começar</b>. O <b>Pausar serviço</b> abre o mesmo diálogo da pausa do serviço em andamento, só com os motivos de tempo perdido. Escolhido <b>Aguardando peça</b>, aparecem as peças já solicitadas para o serviço, como no Aguardar peça de hoje. Sem peça solicitada, a lista avisa e mostra <b>Solicitar a peça agora</b>, já ligado: depois de pausar, abre o Solicitar peças com o serviço escolhido. Desligado, só pausa. Enviada a solicitação, a peça entra na espera e a linha passa a dizer “Aguardando disco de freio 410 mm”. O rodapé é sempre o mesmo: uma frase curta do que acontece, Cancelar e Pausar serviço. Escolhido <b>Serviço externo</b>, aparece um campo opcional para dizer onde; escolhido <b>Outro</b>, o campo do porquê. São só três motivos, e o diálogo fica no tamanho padrão, menor que o de hoje.</p>
+    <div class="states" data-for="a"><button data-s="designar" aria-pressed="true">Designar</button><button data-s="menu" aria-pressed="false">Menu ⋯</button><button data-s="pausar" aria-pressed="false">Pausar · peça</button><button data-s="vazio" aria-pressed="false">Pausar · sem peça solicitada</button><button data-s="solicitar" aria-pressed="false">Depois: Solicitar peças</button><button data-s="externo" aria-pressed="false">Pausar · externo</button><button data-s="outro" aria-pressed="false">Pausar · outro</button><button data-s="pausado" aria-pressed="false">Pausado</button></div>
     <div class="devices"><div class="dv full" style="flex:1 1 100%;min-width:0"><div class="devlabel">Tablet deitado</div><fx-app device="tablet-l" section="os" console eyebrow="OS-000006 · Plano de manutenção 30D" title="22202"><div data-render="a" data-device="tablet"></div></fx-app></div></div>
   </section>
 
@@ -336,6 +336,14 @@ function pauseDialog(model, reason, empty) {
 function partsOnlyDialog() {
   return FX.dialog({ title: 'Aguardando peça', desc: `${NAME} · 2º eixo · LE`, body: partsSec(), consequence: 'Só começa quando a peça chegar.', foot: FOOT });
 }
+function requestScreen() {
+  const prow = (n, q, on) => `<div class="prow"><span class="nm"><b>${n}</b><small>${q}</small></span><span class="add ${on ? 'on' : ''}">${I(on ? 'check' : 'plus', 's16')}</span></div>`;
+  return `<div class="bld" style="position:relative"><div class="bld-top">${I('arrow-left', 's16')}<span>OS-000006 · Solicitar peças para <b style="color:hsl(var(--foreground))">${NAME}</b></span></div>
+    ${FX.notice('warning', 'pause', 'Serviço pausado aguardando peça. A peça que você solicitar aqui entra na espera.')}
+    <div class="bld-body one"><div class="col"><div class="col-h"><h3>Peças</h3></div><div class="col-b">${prow('Disco de freio 410 mm', 'Sem estoque · compra', 1)}${prow('Pastilha de freio 2º eixo', '12 em estoque', 0)}${prow('Parafuso do disco M16', '84 em estoque', 0)}</div></div>
+    <div class="col"><div class="col-h"><h3>Solicitação</h3><small class="mut">1 item</small></div><div class="col-b"><div class="oi"><div class="top"><b>Disco de freio 410 mm</b><span class="num">2 un</span></div><div class="svcn">${NAME}</div></div></div>
+    <div class="col-f">${B('Enviar solicitação', { action: 1 })}</div></div></div></div>`;
+}
 const toast = (text) => `<div class="toast">${I('check-circle', 's16', 1)}${text}<u>Desfazer</u></div>`;
 
 const TODO_MENU = [['Pausar serviço', 'pause', 'on'], ['Cancelar serviço', 'x', 'dg']];
@@ -350,6 +358,7 @@ function render(model) {
       return page(todoRow({ open: 1, after: menu(TODO_MENU) }));
     }
     if (s === 'pausar') return page(todoRow()) + (model === 'c' ? partsOnlyDialog() : pauseDialog(model, 'Aguardando peça'));
+    if (s === 'solicitar') return requestScreen();
     if (s === 'vazio') return page(todoRow({ parts: 0 })) + pauseDialog(model, 'Aguardando peça', true);
     if (s === 'outro') return page(todoRow()) + pauseDialog(model, 'Outro');
     if (s === 'externo') {
