@@ -138,6 +138,8 @@ O status só muda por comando (WO-1). Toda mudança grava uma linha em `work_ord
 
 **Serviço a fazer aguardando peça (20/12/2026).** `POST /work-orders/:id/services/:serviceId/await-part` abre, num serviço `pending`, uma pausa `waiting_part` em `work_order_service_pauses` sem fechar sessão (não há), com os itens do serviço ainda a entregar (`awaitedPartRequestItemIds`/`excludedPartRequestItemIds`, como na pausa); o serviço continua `pending` e a versão sobe. `stop-awaiting-part` encerra a pausa; começar, concluir ou cancelar o serviço também. Peça pedida depois entra na espera. O detalhe oferece `await_part` ou `stop_awaiting_part` em `availableCommands`. Recusas: `WORK_ORDER_SERVICE_NOT_PENDING`, `WORK_ORDER_SERVICE_NOT_AWAITING_PART`; dois ao mesmo tempo, 409.
 
+**Pausar o serviço a fazer (27/12/2026).** O mesmo `await-part` aceita `pauseReason` (`waiting_part`, padrão; `external_service`; `other`) e `note` (até 300). `other` exige a `note` (`WORK_ORDER_PAUSE_NOTE_REQUIRED`); peças só com `waiting_part` (`WORK_ORDER_PAUSE_WAIT_NOT_WAITING_PART`), e a peça pedida depois só entra numa pausa por peça. `stop-awaiting-part` encerra qualquer uma dessas pausas. A `note` não muda depois de gravada (gatilho `service_pause_only_ends`) e sai em `pauses[].note` no detalhe.
+
 **Eventos de fato (outbox, mesma transação do comando; KPI-4):** `work_order.opened` (tipo, base, veículos, conjunto, prioridade, parada), `work_order.status_changed` (de/para, `transitionId`, `pauseReason`, `awaitedPartRequestItemIds`, box), `work_order.front_closed` (veículo, `done` ou saída com OS de continuação), `work_order_service.created` (tipo de serviço, componente, veículo, tipo da OS, ciclo preventivo), `work_order_service.completed` (com componente e tipo da OS), `work_session.closed` (executor, início, fim, motivo, custo congelado), `stoppage.recorded` e `stoppage.released`.
 
 ```sql
@@ -161,6 +163,7 @@ create table work_order_service_pauses (       -- fato (SPA-1, SPA-2, migration 
   pause_reason          text not null references pause_reasons(code),
   paused_at             timestamptz not null default clock_timestamp(),  -- relógio do servidor
   paused_by             uuid references actors(id),   -- nulo só nas pausas trazidas das sessões (backfill)
+  note                  text,                  -- migration 0125: onde está o serviço externo ou o porquê de outro motivo; sem espaço nas pontas, 1 a 300
   ended_at              timestamptz,           -- preenchido uma vez: retomar, concluir ou cancelar (gatilho service_pause_only_ends)
   check (ended_at >= paused_at),
   unique (id, work_order_id, org_id)
@@ -439,6 +442,8 @@ O status só muda por comando (WO-1). Toda mudança grava uma linha em `work_ord
 
 **Serviço a fazer aguardando peça (20/12/2026).** `POST /work-orders/:id/services/:serviceId/await-part` abre, num serviço `pending`, uma pausa `waiting_part` em `work_order_service_pauses` sem fechar sessão (não há), com os itens do serviço ainda a entregar (`awaitedPartRequestItemIds`/`excludedPartRequestItemIds`, como na pausa); o serviço continua `pending` e a versão sobe. `stop-awaiting-part` encerra a pausa; começar, concluir ou cancelar o serviço também. Peça pedida depois entra na espera. O detalhe oferece `await_part` ou `stop_awaiting_part` em `availableCommands`. Recusas: `WORK_ORDER_SERVICE_NOT_PENDING`, `WORK_ORDER_SERVICE_NOT_AWAITING_PART`; dois ao mesmo tempo, 409.
 
+**Pausar o serviço a fazer (27/12/2026).** O mesmo `await-part` aceita `pauseReason` (`waiting_part`, padrão; `external_service`; `other`) e `note` (até 300). `other` exige a `note` (`WORK_ORDER_PAUSE_NOTE_REQUIRED`); peças só com `waiting_part` (`WORK_ORDER_PAUSE_WAIT_NOT_WAITING_PART`), e a peça pedida depois só entra numa pausa por peça. `stop-awaiting-part` encerra qualquer uma dessas pausas. A `note` não muda depois de gravada (gatilho `service_pause_only_ends`) e sai em `pauses[].note` no detalhe.
+
 **Eventos de fato (outbox, mesma transação do comando; KPI-4):** `work_order.opened` (tipo, base, veículos, conjunto, prioridade, parada), `work_order.status_changed` (de/para, `transitionId`, `pauseReason`, `awaitedPartRequestItemIds`, box), `work_order.front_closed` (veículo, `done` ou saída com OS de continuação), `work_order_service.created` (tipo de serviço, componente, veículo, tipo da OS, ciclo preventivo), `work_order_service.completed` (com componente e tipo da OS), `work_session.closed` (executor, início, fim, motivo, custo congelado), `stoppage.recorded` e `stoppage.released`.
 
 ```sql
@@ -462,6 +467,7 @@ create table work_order_service_pauses (       -- fato (SPA-1, SPA-2, migration 
   pause_reason          text not null references pause_reasons(code),
   paused_at             timestamptz not null default clock_timestamp(),  -- relógio do servidor
   paused_by             uuid references actors(id),   -- nulo só nas pausas trazidas das sessões (backfill)
+  note                  text,                  -- migration 0125: onde está o serviço externo ou o porquê de outro motivo; sem espaço nas pontas, 1 a 300
   ended_at              timestamptz,           -- preenchido uma vez: retomar, concluir ou cancelar (gatilho service_pause_only_ends)
   check (ended_at >= paused_at),
   unique (id, work_order_id, org_id)
