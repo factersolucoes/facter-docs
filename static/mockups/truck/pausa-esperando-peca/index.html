@@ -308,15 +308,15 @@ function waitBlock(s,dev){
 }
 function pauseDialog(s,dev,o={}){
   const reason=s==='outro'?'Sem pessoal':'Esperando peça';
-  const body=`${o.top||''}<div class="wk"><i></i><span><b>Carlos Souza · trabalhando</b><small>em andamento · desde 08:40</small></span><span class="t">1h 32min</span></div>
+  const body=`${o.top||''}<div class="wk"><i></i><span><b>Revisar freio do 1º eixo</b><small>em andamento · desde 08:40</small></span><span class="t">1h 32min</span></div>
     <div class="sec"><div class="sec-h"><h4>Por que está pausando</h4></div>${reasons(reason)}</div>
     ${reason==='Esperando peça'?waitBlock(s,dev):''}`;
   if(dev==='tablet-p'&&!o.foot) return `<div class="fx-overlay fx-bottom ps"><div class="ps-sheet"><i class="ps-grab"></i>
     <div class="ps-h"><h3>Pausar o serviço</h3><p>Revisar freio do 1º eixo</p><span class="ps-x" role="button" aria-label="Fechar">${I('x','s20')}</span></div>
     <div class="ps-b">${body}</div>
-    <div class="ps-f"><span class="ps-cons">${I('info','s16')}<span>Fecha a sessão de Carlos Souza (1h 32min)</span></span>${B('Cancelar',{variant:'outline'})}${B('Pausar',{action:1,icon:'pause'})}</div></div></div>`;
+    <div class="ps-f"><span class="ps-cons">${I('info','s16')}<span>Para o tempo de Carlos.</span></span>${B('Cancelar',{variant:'outline'})}${B('Pausar',{action:1,icon:'pause'})}</div></div></div>`;
   const foot=o.foot||`<div class="fx-dfb">${B('Cancelar',{variant:'outline'})}${B('Pausar',{action:1,icon:'pause'})}</div>`;
-  const d=FX.dialog({eyebrow:'Ordem de serviço · OS-001042',title:'Pausar o serviço',body,consequence:'Fecha a sessão de Carlos Souza (1h 32min)',consequenceIcon:'info',foot,size:dev==='tablet-p'?'':'lg'});
+  const d=FX.dialog({eyebrow:'Ordem de serviço · OS-001042',title:'Pausar o serviço',body,consequence:'Para o tempo de Carlos.',consequenceIcon:'info',foot,size:dev==='tablet-p'?'':'lg'});
   return d;
 }
 
